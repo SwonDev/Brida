@@ -1,0 +1,19 @@
+{
+  "version_contrato": 1,
+  "estado": "deshecho",
+  "aplicacion_id": "23d0532e13e64d4e978998639823cb0a",
+  "pasos": [
+    {
+      "accion": "permisos.restaurar",
+      "ok": true,
+      "detalle": "permisos 0o755",
+      "datos": {},
+      "efecto_parcial": false
+    }
+  ],
+  "verificacion": {
+    "ok": true,
+    "detalle": "permisos 0o755; se esperaban 0o755"
+  },
+  "error": null
+}

@@ -1,0 +1,62 @@
+{
+  "version_contrato": 1,
+  "estado": "correcto",
+  "capturado": "2026-12-04T16:46:55Z",
+  "objetivo": {
+    "tipo": "modelo",
+    "id": "qwen2.5-0.5b-instruct"
+  },
+  "causa": null,
+  "evidencias": [
+    {
+      "fuente": "volumen",
+      "esperado": "DiscoTrabajo montado",
+      "observado": "montado",
+      "fecha": null
+    },
+    {
+      "fuente": "archivo",
+      "esperado": "/Users/usuario-prueba/.minimax/modelos-mlx/qwen2.5-0.5b-instruct",
+      "observado": "presente",
+      "fecha": null
+    },
+    {
+      "fuente": "registro",
+      "esperado": "actualizador",
+      "observado": "mantenido_fuera",
+      "fecha": null
+    },
+    {
+      "fuente": "binario",
+      "esperado": "presente",
+      "observado": "/Users/usuario-prueba/AI/runtimes/mlx-serve/actual/mlx-serve",
+      "fecha": null
+    },
+    {
+      "fuente": "version",
+      "esperado": "la instalada por el registro",
+      "observado": "/Users/usuario-prueba/AI/runtimes/mlx-serve/26.11.4-pre-release.1",
+      "fecha": null
+    },
+    {
+      "fuente": "integridad",
+      "esperado": "sha256 calculado antes",
+      "observado": "coincide (2026-12-04T11:35:27Z)",
+      "fecha": "2026-12-04T11:35:27Z"
+    }
+  ],
+  "afectados": [
+    "qwen2.5-0.5b-instruct"
+  ],
+  "reparable": false,
+  "requiere_red": false,
+  "error": null,
+  "integridad": {
+    "verificada": true,
+    "ok": true,
+    "fecha": "2026-12-04T11:35:27Z",
+    "archivos": 1,
+    "con_referencia": 1,
+    "accion": null
+  }
+}

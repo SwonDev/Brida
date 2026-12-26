@@ -1,0 +1,49 @@
+Mantiene al día los runtimes de modelos locales, sin romper nunca el que funciona.
+
+Qué runtimes y por qué (todos los binarios que usan omp y mcode fuera de npm):
+
+  · **mlx-serve** (ddalcu/mlx-serve) — uno de los motores elegibles de Inkling 2 Mini en el menú. Se retiró
+    con el Bonsai y vuelve porque sirve el checkpoint oficial de Inkling. El soporte de Inkling solo existe en
+    la pre-release 26.11.4, así que se admiten pre-releases; si una falla, `anterior` sigue.
+  · **llama.cpp oficial** (ggml-org/llama.cpp) — LFM, Ornith y Qwen en el gestor. La
+    de Homebrew se quedaba semanas atrás (0.3.0 = build 10621 con la b11157 fuera) y
+    no se puede volver atrás; aquí sí. La de Homebrew queda como último respaldo.
+  · **github-mcp-server** (github/github-mcp-server) — el MCP oficial de GitHub para
+    mcode; el paquete npm `@modelcontextprotocol/server-github` está retirado.
+    Solo se mantiene al día si ya está: Brida no lo instala.
+  · **bun** (oven-sh/bun) — el motor con el que corre omp.
+  · **Node 26** (nodejs.org) y **uv** (astral-sh/uv) — motores compartidos por
+    los CLI y los entornos Python; se conservan las versiones anteriores.
+
+La regla de oro: **la versión nueva sólo sustituye a la buena después de pasar las
+pruebas**. Cada runtime vive en `~/AI/runtimes/<nombre>/<versión>/` y el resto del
+sistema apunta a dos enlaces:
+
+    actual   → la versión en uso (la que arranca el gestor de modelos)
+    anterior → la previa; el gestor vuelve a ella SOLO si la actual no arranca
+
+  · **MLX** (entornos Python: oMLX, mtplx, mflux, mlx-vlm…). No es un binario: `gestor_modelos.mlx_entornos`
+    decide la última versión compatible con los pines de cada entorno, la prueba en una sombra (SDPA y, con
+    mlx-lm, tokens greedy), la cambia solo si es apta y ningún proceso la usa, y vuelve sola si falla. Solo en
+    ventana ociosa (sin generaciones ni agentes trabajando). Nunca reinicia un servicio.
+
+Garantías, en el orden en que se comprueban:
+
+  1. **Edad mínima de 24 h** desde la publicación. Es la misma protección contra
+     ataques de cadena de suministro que ya aplica pnpm (`minimumReleaseAge`): una
+     release comprometida suele retirarse en horas.
+  2. **SHA-256** del tarball contra el `digest` de GitHub o el SHASUMS de Node.
+  3. **Firma**: mlx-serve tiene que venir firmado con el Developer ID de su autor
+     (David Dalcu, S77TW432YG) y pasar `codesign --verify --strict`. El fork de
+     PrismML publica binarios con firma ad hoc: ahí manda el SHA-256.
+  4. **Arranque en seco**: `--version` tiene que responder y declarar la versión
+     esperada. Un binario que no arranca nunca llega a `actual`.
+  5. Nunca se borra una versión que esté en uso por un proceso vivo, ni `actual`
+     ni `anterior`. Se conservan como mucho las 3 más recientes.
+
+Uso:
+    runtimes-locales             comprueba y actualiza lo que toque (idempotente)
+    runtimes-locales --estado    qué versión hay en cada enlace
+    runtimes-locales --forzar    ignora el intervalo de 6 h entre comprobaciones
+    runtimes-locales --solo mlx  solo MLX de los entornos Python (sin los runtimes binarios)
+    runtimes-locales --solo mlx --aplicar  aplica los cambios de MLX verificados (seco por defecto)

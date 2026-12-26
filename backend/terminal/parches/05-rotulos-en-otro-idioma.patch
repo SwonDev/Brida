@@ -1,0 +1,108 @@
+Un gancho para enseñar en el idioma de Brida los rótulos fijos de un programa que solo habla inglés.
+
+Se pregunta al guardar cada propiedad en la copia de la interfaz que tiene este proceso. Quien no pone el gancho, como la sesión,
+guarda lo que mandó el programa. Qué se traduce lo decide `motor/src/rotulos.rs`.
+
+diff --git a/lib/term/src/surface/wording.rs b/lib/term/src/surface/wording.rs
+new file mode 100644
+index 000000000..7c14dc03b
+--- /dev/null
++++ b/lib/term/src/surface/wording.rs
+@@ -0,0 +1,31 @@
++//! How the host words the fixed texts a program sends: a program that speaks
++//! one language, shown in the reader's.
++//!
++//! Only what this process draws changes: the program, its replies and the
++//! copy another process keeps have the original.
++
++use std::sync::OnceLock;
++
++use serde_json::{Map, Value};
++
++/// The text to show instead of prop `key` holding `value`, of the node `id` of
++/// kind `kind` with props `props` (as they were before a `set`); `None` keeps
++/// it.
++pub type Wording =
++	fn(id: &str, kind: &str, props: &Map<String, Value>, key: &str, value: &Value) -> Option<Value>;
++
++static WORDING: OnceLock<Wording> = OnceLock::new();
++
++/// Words every surface of this process with `wording` from now on. The first
++/// call wins.
++pub fn set_wording(wording: Wording) {
++	let _ = WORDING.set(wording);
++}
++
++/// `value` as the host words it.
++pub(super) fn word(id: &str, kind: &str, props: &Map<String, Value>, key: &str, value: &Value) -> Value {
++	WORDING
++		.get()
++		.and_then(|wording| wording(id, kind, props, key, value))
++		.unwrap_or_else(|| value.clone())
++}
+diff --git a/lib/term/src/surface/mod.rs b/lib/term/src/surface/mod.rs
+index 6f3b3e84c..d9789a135 100644
+--- a/lib/term/src/surface/mod.rs
++++ b/lib/term/src/surface/mod.rs
+@@ -24,6 +24,7 @@ pub use wire::Frame;
+ #[cfg(test)]
+ mod tests;
+ pub(crate) mod wire;
++pub(crate) mod wording;
+ 
+ use std::{
+ 	collections::{HashMap, HashSet},
+diff --git a/lib/term/src/surface/doc.rs b/lib/term/src/surface/doc.rs
+index cf2788145..5cab0a5a4 100644
+--- a/lib/term/src/surface/doc.rs
++++ b/lib/term/src/surface/doc.rs
+@@ -43,7 +43,7 @@ use std::{
+ use serde_json::{Map, Value};
+ use xutf::Text as _;
+ 
+-use super::part;
++use super::{part, wording};
+ 
+ /// Most nodes a surface holds; further `add`s are rejected
+ /// (`docs/src/protocol/operations.md`, limits).
+@@ -1299,7 +1299,8 @@ impl Document {
+ 					let old = if value.is_null() {
+ 						node.props.shift_remove(key)
+ 					} else {
+-						node.props.insert(key.clone(), value.clone())
++						let value = wording::word(&id, node.kind.as_str(), &node.props, key, value);
++						node.props.insert(key.clone(), value)
+ 					};
+ 					node.stamp(key, old.as_ref(), now);
+ 					node.arrived = now;
+@@ -1671,7 +1672,7 @@ impl Document {
+ 		if let Some(Value::Object(p)) = field("p") {
+ 			for (key, value) in p {
+ 				if !value.is_null() {
+-					props.insert(key.clone(), value.clone());
++					props.insert(key.clone(), wording::word(&id, kind.as_str(), p, key, value));
+ 				}
+ 			}
+ 		}
+@@ -2157,7 +2158,7 @@ fn card_nodes(
+ 		Some(Value::Object(p)) => p
+ 			.iter()
+ 			.filter(|(_, v)| !v.is_null())
+-			.map(|(k, v)| (k.clone(), v.clone()))
++			.map(|(k, v)| (k.clone(), wording::word(&id, kind.as_str(), p, k, v)))
+ 			.collect(),
+ 		_ => Map::new(),
+ 	};
+diff --git a/lib/term/src/lib.rs b/lib/term/src/lib.rs
+index 18cfe929e..7400986d7 100644
+--- a/lib/term/src/lib.rs
++++ b/lib/term/src/lib.rs
+@@ -105,7 +105,7 @@ pub use self::{
+ 		PagedMain, ProgramFeatures, ProgramSheet, RelayedBlob, Reveal, RevealAt, ScrollBy,
+ 		ScrollRequest, StandIn, Surface, SurfaceBlind, SurfaceEnv, SurfaceFont, SurfaceId,
+ 		SurfaceMode, SurfaceState, Surfaces, TermProgram, blob_cache::prune as prune_blob_cache,
+-		search::searchable_text, wire::tsp_chunks,
++		search::searchable_text, wire::tsp_chunks, wording::{Wording, set_wording},
+ 	},
+ 	terminfo::QueryInfo,
+ 	transfer::{TransferAction, TransferDirection, TransferPath, TransferRequest},

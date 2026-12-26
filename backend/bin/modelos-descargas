@@ -1,0 +1,51 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Trabajador de la cola de descargas del gestor de modelos.
+
+Lo lanza `modelos-control descargar-modelo` (por el comando de acceso, que puede escribir en la raíz de datos) y procesa la
+cola de ~/.local/state/modelos-motores/descargas.json de uno en uno: descarga verificada a la raíz de datos y alta
+automática (chat: prueba sin publicar y override; imagen: catálogo de imagen y su servicio).
+
+Uso: modelos-descargas                 procesa la cola y termina
+     modelos-descargas --pendientes    reintenta las altas que quedaron pendientes de prueba
+     modelos-descargas --pendientes --concurrente <id>   y mide ese alta aunque otro modelo esté respondiendo
+"""
+import os
+import sys
+
+sys.dont_write_bytecode = True
+
+def _biblioteca() -> str:
+    """El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+    `GESTOR_LIB` manda: borradores y pruebas aíslan el paquete con ella."""
+    propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.environ.get("GESTOR_LIB"):
+        return os.environ["GESTOR_LIB"]
+    return propia if os.path.isdir(os.path.join(propia, "gestor_modelos")) else os.path.expanduser("~/.local/lib")
+
+
+LIB = _biblioteca()
+sys.path.insert(0, LIB)
+
+from gestor_modelos import alta, descargas  # noqa: E402
+from gestor_modelos.argumentos import revisar  # noqa: E402
+
+if __name__ == "__main__":
+    _r = revisar("modelos-descargas", sys.argv[1:], __doc__, {"--pendientes", "--concurrente"}, {"--concurrente"})
+    if _r is not None:
+        raise SystemExit(_r)
+    # «Cancelar descarga» envía SIGTERM a este grupo: se convierte en una salida normal para que corran los
+    # `finally` (apagar el servidor de una prueba en curso, que vive en su propia sesión, y soltar los cerrojos).
+    import signal
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    if "--pendientes" in sys.argv:
+        # --concurrente <id>: ese alta se mide aunque otro modelo esté respondiendo
+        concurrente = None
+        if "--concurrente" in sys.argv:
+            i = sys.argv.index("--concurrente")
+            concurrente = sys.argv[i + 1] if i + 1 < len(sys.argv) else ""
+            if not __import__("re").fullmatch(r"[a-z0-9][a-z0-9._-]{0,99}", concurrente):
+                raise SystemExit("--concurrente necesita el id del modelo pendiente")
+        for r in alta.reintentar_pendientes(concurrente=concurrente):
+            print(f"{r['ident']}: {r['estado']} — {r['detalle']}")
+        raise SystemExit(0)
+    raise SystemExit(descargas.trabajar())

@@ -1,0 +1,33 @@
+{
+  "version_contrato": 1,
+  "job_id": "b6a803d5",
+  "tipo": "refrescar_recomendaciones",
+  "estado": "completado",
+  "progreso": {
+    "hechos": 54,
+    "total": 55,
+    "unidad": "llamadas"
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "huggingface"
+    ],
+    "peticiones_estimadas": 55,
+    "coste_conocido": "hasta ~55 peticiones HF; sin coste de API, cupo anónimo 500/5 min"
+  },
+  "lee_llavero": true,
+  "propagacion": {
+    "automatizacion": null,
+    "estado": "no_aplica",
+    "destinos": [],
+    "iniciada_por_app": false
+  },
+  "cancelable": false,
+  "error": null,
+  "refresco": {
+    "candidatos": 12,
+    "fecha": "2026-11-24 18:09",
+    "llamadas_hf": 54
+  }
+}

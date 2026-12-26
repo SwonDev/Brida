@@ -1,0 +1,15 @@
+[package]
+name = "brida-prueba"
+description = "Binario de prueba mínimo que ejercita brida-nucleo y el gestor de brida-ordenes de punta a punta."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+brida-nucleo = { path = "../brida-nucleo", version = "0.1.0" }
+brida-ordenes = { path = "../brida-ordenes", version = "0.1.0" }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

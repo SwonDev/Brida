@@ -1,0 +1,81 @@
+{
+ "id": "mflux-flux-controlnet",
+ "version": 1,
+ "motor": "mflux",
+ "binario": "mflux-generate-controlnet",
+ "tipo": "imagen",
+ "modo": "img2img",
+ "familias": [
+  "flux"
+ ],
+ "descripcion": "ControlNet Canny de FLUX.1-dev con MFLUX (MLX): la imagen de entrada es la referencia de bordes. Necesita los pesos de InstantX/FLUX.1-dev-Controlnet-Canny en la caché de HF del almacenamiento de datos.",
+ "admite_negativo": false,
+ "carpeta_modelo": null,
+ "modelo_oficial": {
+  "nombre": "FLUX.1"
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 50,
+   "defecto": 20
+  },
+  "guia": {
+   "tipo": "real",
+   "min": 0.0,
+   "max": 10.0,
+   "defecto": 3.5
+  },
+  "fuerza_control": {
+   "tipo": "real",
+   "min": 0.0,
+   "max": 1.0,
+   "defecto": 0.4
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ },
+ "orden": [
+  "--steps",
+  "$pasos",
+  "--seed",
+  "$seed",
+  "--width",
+  "$ancho",
+  "--height",
+  "$alto",
+  "--guidance",
+  "$guia"
+ ],
+ "bases_mflux": [
+  "dev"
+ ],
+ "controlnet": {
+  "tipo": "canny",
+  "repo": "InstantX/FLUX.1-dev-Controlnet-Canny",
+  "revision": "e7cee4b2afa335bf8f913f2b044764b1a1b01881",
+  "base": "dev"
+ },
+ "entradas_requeridas": [
+  "imagen"
+ ],
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": true
+}

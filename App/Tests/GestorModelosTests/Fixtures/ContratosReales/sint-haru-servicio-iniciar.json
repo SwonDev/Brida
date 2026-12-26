@@ -1,0 +1,14 @@
+{
+  "version_contrato": 1,
+  "estado": "activo",
+  "url_tiempo_real": "ws://127.0.0.1:8766/v1/duplex",
+  "cabecera_token": "X-Gestor-Token",
+  "token": null,
+  "modelo": "haru",
+  "pid": 4243,
+  "reposo_s": 600,
+  "muestreo_hz": 24000,
+  "muestras_por_trama": 3200,
+  "aplazado": null,
+  "error": null
+}

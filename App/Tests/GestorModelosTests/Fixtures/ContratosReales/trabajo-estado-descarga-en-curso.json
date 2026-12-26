@@ -1,0 +1,182 @@
+{
+  "version_contrato": 1,
+  "plan_id": "iD70eEHf2hHIk9QJDVPXHLCHIJdxynpM",
+  "job_id": "92a21b32",
+  "estado": "descargando",
+  "paso": "descargando ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+  "archivos": [
+    {
+      "nombre": "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+      "bytes_total": 54817524224,
+      "bytes_hechos": 24024973312,
+      "sha256_esperado": "4c1eb2ceb4915e1192f4f386021897bde56a97f40a0bb78bb86465e0f7d2aca3",
+      "sha256_verificado": false,
+      "reanudable": true,
+      "trozo_bytes": 67108864,
+      "transferencia": "rangos"
+    },
+    {
+      "nombre": "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00002-of-00002.gguf",
+      "bytes_total": 28800138432,
+      "bytes_hechos": 0,
+      "sha256_esperado": "316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113",
+      "sha256_verificado": false,
+      "reanudable": true,
+      "trozo_bytes": 67108864,
+      "transferencia": "rangos"
+    },
+    {
+      "nombre": "README.md",
+      "bytes_total": 15693,
+      "bytes_hechos": 0,
+      "sha256_esperado": null,
+      "sha256_verificado": false,
+      "reanudable": false,
+      "trozo_bytes": null,
+      "transferencia": "xet"
+    },
+    {
+      "nombre": "assets/banner.png",
+      "bytes_total": 309501,
+      "bytes_hechos": 0,
+      "sha256_esperado": "42ce97689e7497dcc46a2fe4701e70ee39ad856f9edffaae3b3220ea5628e076",
+      "sha256_verificado": false,
+      "reanudable": false,
+      "trozo_bytes": null,
+      "transferencia": "xet"
+    },
+    {
+      "nombre": "assets/plots/Qwen3.8-Flash-Next-aime25_vs_avg_bit_width.png",
+      "bytes_total": 63324,
+      "bytes_hechos": 0,
+      "sha256_esperado": null,
+      "sha256_verificado": false,
+      "reanudable": false,
+      "trozo_bytes": null,
+      "transferencia": "xet"
+    },
+    {
+      "nombre": "assets/plots/Qwen3.8-Flash-Next-gpqa_diamond_vs_avg_bit_width.png",
+      "bytes_total": 70514,
+      "bytes_hechos": 0,
+      "sha256_esperado": null,
+      "sha256_verificado": false,
+      "reanudable": false,
+      "trozo_bytes": null,
+      "transferencia": "xet"
+    },
+    {
+      "nombre": "assets/plots/Qwen3.8-Flash-Next-lcb_vs_avg_bit_width.png",
+      "bytes_total": 68136,
+      "bytes_hechos": 0,
+      "sha256_esperado": null,
+      "sha256_verificado": false,
+      "reanudable": false,
+      "trozo_bytes": null,
+      "transferencia": "xet"
+    },
+    {
+      "nombre": "assets/plots/Qwen3.8-Flash-Next-prefill_throughput.png",
+      "bytes_total": 86320,
+      "bytes_hechos": 0,
+      "sha256_esperado": null,
+      "sha256_verificado": false,
+      "reanudable": false,
+      "trozo_bytes": null,
+      "transferencia": "xet"
+    },
+    {
+      "nombre": "assets/plots/Qwen3.8-Flash-Next-task_avg_vs_avg_bit_width.png",
+      "bytes_total": 73744,
+      "bytes_hechos": 0,
+      "sha256_esperado": null,
+      "sha256_verificado": false,
+      "reanudable": false,
+      "trozo_bytes": null,
+      "transferencia": "xet"
+    },
+    {
+      "nombre": "mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+      "bytes_total": 907543008,
+      "bytes_hechos": 0,
+      "sha256_esperado": "b1a82259702816a5330d7bd7607cd9676b11780e79ff7348c21103ff3ce49bd0",
+      "sha256_verificado": false,
+      "reanudable": true,
+      "trozo_bytes": 67108864,
+      "transferencia": "rangos"
+    },
+    {
+      "nombre": "tensor-allocation/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.rco-allocation.txt",
+      "bytes_total": 39556,
+      "bytes_hechos": 0,
+      "sha256_esperado": null,
+      "sha256_verificado": false,
+      "reanudable": false,
+      "trozo_bytes": null,
+      "transferencia": "xet"
+    },
+    {
+      "nombre": "tensor-allocation/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.rco-allocation.txt",
+      "bytes_total": 39368,
+      "bytes_hechos": 0,
+      "sha256_esperado": null,
+      "sha256_verificado": false,
+      "reanudable": false,
+      "trozo_bytes": null,
+      "transferencia": "xet"
+    },
+    {
+      "nombre": "tensor-allocation/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.rco-allocation.txt",
+      "bytes_total": 39445,
+      "bytes_hechos": 0,
+      "sha256_esperado": null,
+      "sha256_verificado": false,
+      "reanudable": false,
+      "trozo_bytes": null,
+      "transferencia": "xet"
+    },
+    {
+      "nombre": "tensor-allocation/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.rco-allocation.txt",
+      "bytes_total": 39062,
+      "bytes_hechos": 0,
+      "sha256_esperado": null,
+      "sha256_verificado": false,
+      "reanudable": false,
+      "trozo_bytes": null,
+      "transferencia": "xet"
+    }
+  ],
+  "efectos": [
+    "Descargar hf"
+  ],
+  "propagacion": {
+    "automatizacion": "ai.gestor-modelos-app.modelos-autodetectar → modelos-sincronizar",
+    "estado": "desconocido",
+    "destinos": [
+      "harnesses locales"
+    ],
+    "iniciada_por_app": false
+  },
+  "cancelable": true,
+  "rollback": {
+    "disponible": false,
+    "estado": null
+  },
+  "red": {
+    "coste_conocido": null,
+    "peticiones_estimadas": null,
+    "proveedores": [
+      "hf"
+    ],
+    "usa": true
+  },
+  "lee_llavero": true,
+  "aplazado": null,
+  "requiere_confirmacion": true,
+  "confirmacion": {
+    "requerida": true,
+    "huella": null,
+    "confirmado": false
+  },
+  "error": null
+}

@@ -1,0 +1,90 @@
+{
+  "version_contrato": 1,
+  "estado": "listo",
+  "plan_id": "54878fa5ad4343e7",
+  "huella": "sha256:a0dc93648c7c6a7c4ae1969278289d37b2003a854bf53da5343ab505234c0b5d",
+  "capturado": "2026-11-25T17:47:04Z",
+  "objetivo": {
+    "tipo": "modelo",
+    "id": "qwen2.5-0.5b-instruct"
+  },
+  "accion": "preparar",
+  "elementos": [
+    {
+      "tipo": "modelo",
+      "id": "modelo:qwen2.5-0.5b-instruct",
+      "version": null,
+      "origen": {
+        "proveedor": null,
+        "repo": null,
+        "revision": null,
+        "archivo": null,
+        "sha256": null
+      },
+      "destino": "/Users/usuario-prueba/.minimax/modelos-mlx/qwen2.5-0.5b-instruct",
+      "bytes_descarga": 0,
+      "bytes_instalados": 0,
+      "estimado": false,
+      "verificacion": "catálogo del gestor",
+      "reutilizado": true
+    },
+    {
+      "tipo": "motor",
+      "id": "motor:mlx-serve",
+      "version": "/Users/usuario-prueba/AI/runtimes/mlx-serve/26.11.4-pre-release.1",
+      "origen": {
+        "proveedor": "github",
+        "repo": "ddalcu/mlx-serve",
+        "revision": null,
+        "archivo": null,
+        "sha256": null
+      },
+      "destino": null,
+      "bytes_descarga": 0,
+      "bytes_instalados": 0,
+      "estimado": false,
+      "verificacion": "digest",
+      "reutilizado": true
+    }
+  ],
+  "dependencias": [
+    {
+      "de": "modelo:qwen2.5-0.5b-instruct",
+      "a": "motor:mlx-serve",
+      "relacion": "requiere"
+    }
+  ],
+  "pasos": [
+    {
+      "accion": "comprobar",
+      "via": "B25",
+      "elemento": "modelo:qwen2.5-0.5b-instruct",
+      "orden": 1
+    }
+  ],
+  "bytes": {
+    "descarga": 0,
+    "instalacion": 0,
+    "temporales_maximos": 0,
+    "libres": 591842959360,
+    "reserva": 21474836480,
+    "estimados": false
+  },
+  "efectos": [],
+  "precondiciones": [
+    {
+      "codigo": "volumen",
+      "cumple": true,
+      "detalle": "DiscoTrabajo montado"
+    },
+    {
+      "codigo": "espacio",
+      "cumple": true,
+      "detalle": "hacen falta 20.0 GiB con la reserva; hay 551.2 GiB libres"
+    }
+  ],
+  "bloqueos": [],
+  "reversible": true,
+  "requiere_confirmacion": false,
+  "error": null
+}

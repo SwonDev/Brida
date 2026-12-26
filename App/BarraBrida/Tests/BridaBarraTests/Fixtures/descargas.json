@@ -1,0 +1,127 @@
+[
+ {
+  "id": "b954513a",
+  "entrada": {
+   "origen": "hf",
+   "repo": "SulphurAI/Sulphur-3",
+   "revision": "main",
+   "archivo": "s3_raw_lora.safetensors"
+  },
+  "resumen": {
+   "que": "SulphurAI/Sulphur-3 (componente-comfyui)",
+   "bytes": 4771092296,
+   "destino": "la caché de Hugging Face de DiscoTrabajo"
+  },
+  "estado": "hecho",
+  "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/loras/huggingface",
+  "bytes_total": 4771092296,
+  "bytes_hechos": 4771092296,
+  "creado": 1796034809.90672,
+  "actualizado": 1796035006.7519581,
+  "pid": 29874,
+  "inicio": 182833827286,
+  "plan": {
+   "origen": "hf",
+   "repo": "SulphurAI/Sulphur-3",
+   "sha": "988224b9913740d60ee54b5a53c7a892467edc76",
+   "clasificacion": {
+    "formato": "componente-comfyui",
+    "vision": false,
+    "tipo": "imagen",
+    "motivo": "archivo suelto para ComfyUI (loras)",
+    "carpeta_comfyui": "loras"
+   },
+   "plan": {
+    "patrones": [
+     "s3_raw_lora.safetensors"
+    ],
+    "archivos": [
+     "s3_raw_lora.safetensors"
+    ],
+    "bytes": 4771092296,
+    "gguf": null,
+    "mmproj": null
+   },
+   "modalidad": "imagen",
+   "base_motor": null,
+   "archivos_info": [
+    {
+     "ruta": "s3_raw_lora.safetensors",
+     "tam": 4771092296,
+     "sha256": "9ecc541adf8f09ca21dbea44d00ffa39d9376aee5b4bc8aa25aa60ba7eedb50f"
+    }
+   ],
+   "bytes": 4771092296,
+   "destino": "/Volumes/DiscoTrabajo/AI/huggingface/hub",
+   "licencia": "other",
+   "gated": false,
+   "con_token": true,
+   "config": {},
+   "civitai": null,
+   "sensible": false
+  },
+  "ident": null
+ },
+ {
+  "id": "ce4eb203",
+  "entrada": {
+   "origen": "hf",
+   "repo": "SulphurAI/Sulphur-3",
+   "revision": "main",
+   "archivo": "s3.safetensors"
+  },
+  "resumen": {
+   "que": "SulphurAI/Sulphur-3 (componente-comfyui)",
+   "bytes": 40225724328,
+   "destino": "la caché de Hugging Face de DiscoTrabajo"
+  },
+  "estado": "descargando",
+  "mensaje": "descargando SulphurAI/Sulphur-3",
+  "bytes_total": 40225724328,
+  "bytes_hechos": 27118344008,
+  "creado": 1796034818.160258,
+  "actualizado": 1796035879.737407,
+  "pid": 29874,
+  "inicio": 182833827286,
+  "plan": {
+   "origen": "hf",
+   "repo": "SulphurAI/Sulphur-3",
+   "sha": "988224b9913740d60ee54b5a53c7a892467edc76",
+   "clasificacion": {
+    "formato": "componente-comfyui",
+    "vision": false,
+    "tipo": "imagen",
+    "motivo": "archivo suelto para ComfyUI (checkpoints)",
+    "carpeta_comfyui": "checkpoints"
+   },
+   "plan": {
+    "patrones": [
+     "s3.safetensors"
+    ],
+    "archivos": [
+     "s3.safetensors"
+    ],
+    "bytes": 40225724328,
+    "gguf": null,
+    "mmproj": null
+   },
+   "modalidad": "imagen",
+   "base_motor": null,
+   "archivos_info": [
+    {
+     "ruta": "s3.safetensors",
+     "tam": 40225724328,
+     "sha256": "410bfffc7dd999a56dbabad5c2801bd67bcdc81557abfff513155b332d8c0a64"
+    }
+   ],
+   "bytes": 40225724328,
+   "destino": "/Volumes/DiscoTrabajo/AI/huggingface/hub",
+   "licencia": "other",
+   "gated": false,
+   "con_token": true,
+   "config": {},
+   "civitai": null,
+   "sensible": false
+  }
+ }
+]

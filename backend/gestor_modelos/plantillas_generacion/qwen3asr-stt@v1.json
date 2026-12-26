@@ -1,0 +1,25 @@
+{
+ "id": "qwen3asr-stt",
+ "version": 1,
+ "motor": "mlx-audio",
+ "tipo": "audio_voz",
+ "ejecutor": "voz",
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": true,
+ "carpeta_modelo": null,
+ "modo": "stt",
+ "familias": [
+  "qwen3_asr"
+ ],
+ "requiere_prompt": false,
+ "entradas_requeridas": [
+  "audio"
+ ],
+ "descripcion": "Qwen3-ASR 1,7B: voz a texto con el menor error medido en español (idioma automático).",
+ "modelo_oficial": {
+  "nombre": "Qwen3-ASR 1.7B",
+  "archivo": "Qwen3-ASR-1.7B-8bit"
+ },
+ "parametros": {}
+}

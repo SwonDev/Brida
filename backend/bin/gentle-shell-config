@@ -1,0 +1,300 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Pone los modelos de Brida en Gentle Shell. Idempotente.
+
+Gentle Shell guarda lo suyo en ~/.gentle-shell/agent, que crea él la primera vez que se abre:
+hasta entonces no se hace nada. Lo que la persona elige dentro del programa se respeta.
+
+  · models.json → el proveedor `local`, con los modelos instalados que sirve su gestor
+    (mcode-servidor --instancia gentle-shell). Los demás proveedores no se tocan.
+  · settings.json → el modelo de arranque si no hay ninguno, el razonamiento de fábrica de
+    cada modelo local y cuánto contexto se reserva para resumir.
+
+Uso: gentle-shell-config [--ver]
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+H = os.path.expanduser("~")
+def _brida_lib() -> str:
+    import importlib.util as _iu
+    _dir_bin = os.path.dirname(os.path.realpath(__file__))
+    for _cand in (os.environ.get("GESTOR_LIB"), os.path.dirname(_dir_bin),
+                  os.path.join(os.path.dirname(_dir_bin), "lib")):
+        if _cand and os.path.isdir(os.path.join(_cand, "gestor_modelos")):
+            if _cand not in sys.path:
+                sys.path.insert(0, _cand)
+            return _cand
+    _spec = _iu.find_spec("gestor_modelos")
+    if _spec and _spec.submodule_search_locations:
+        return os.path.dirname(os.path.abspath(next(iter(_spec.submodule_search_locations))))
+    _legado = os.path.expanduser("~/.local/lib")
+    if os.path.isdir(os.path.join(_legado, "gestor_modelos")) and _legado not in sys.path:
+        sys.path.insert(0, _legado)
+    return _legado
+
+_BRIDA_LIB = _brida_lib()
+from gestor_modelos import modelo_omision, puertos_gestores  # noqa: E402
+from gestor_modelos.argumentos import revisar  # noqa: E402
+
+HOME_GS = f"{H}/.gentle-shell"
+AGENTE = f"{HOME_GS}/agent"
+CATALOGO = f"{H}/.minimax/modelos-locales.json"
+
+
+VER = "--ver" in sys.argv
+
+PROVEEDOR = "local"
+URL = puertos_gestores.url("gentle-shell")
+
+NOMBRES = {
+    "bonsai2-27b": "Bonsai 2 27B (local, 131k, visión)",
+    "qwen3.6-35b-a3b-uncensored": "Qwen3.6 35B A3B sin censura (local, visión)",
+    "ornith-1.5-9b": "Ornith 1.5 9B (local, visión)",
+    "lfm2.5-8b-a1b": "LFM2.5 8B A1B (local)",
+    "mimo-v2.6-9b": "MiMo V2.6 9B (local, 262k, visión)",
+    "inkling-2-mini": "Inkling 2 Mini (local, visión, contexto largo)",
+    "qwen4-35b-a3b": "Qwen4 35B A3B (local, visión, 256K)",
+    "qwen4-35b-a3b-uncensored": "Qwen4 35B A3B sin censura (local, visión, 256K)",
+    "hy4-flash": "Hy4 Flash 220B (local, visión)",
+    "sensenova-loop-9b": "SenseNova Loop 9B 8 bits (local, 512K, solo texto)",
+}
+
+# Lo común a los modelos del gestor. Es un llama-server: Pi lo autodetecta como
+# OpenAI estándar y le mandaría el rol `developer`, `store` y `max_completion_tokens`.
+# Sin tope de razonamiento por petición (`thinkingTokenBudgetField`): Pi cortaría cada
+# nivel a 1k/2k/8k/16k tokens, que no es lo que significa el esfuerzo oficial de ningún
+# modelo (con Bonsai `medium` quedaba en 8k). El tope lo pone el gestor, igual para todos
+# los harness: `--reasoning-budget 16384` (mcode-catalogo).
+COMPAT_BASE = {"supportsDeveloperRole": False, "supportsStore": False, "maxTokensField": "max_tokens"}
+
+# Razonamiento de cada modelo según su ficha oficial y la plantilla de chat de su GGUF
+# (revisadas). `/thinking` ofrece solo lo que el modelo admite de verdad y el nivel de
+# arranque es el que trae el modelo de fábrica. llama-server solo respeta
+# `enable_thinking` dentro de `chat_template_kwargs` (tools/server/server-common.cpp):
+# sin declararlo, «off» no mandaba nada y Ornith, Qwen y LFM seguían razonando.
+#  · Bonsai 2 27B (PrismML, plantilla Qwen 3.8): `reasoning_effort` xhigh (el de fábrica)
+#    o medium («for shorter responses and a balance of speed and accuracy»). `low` NO:
+#    «is not supported and when selected the model will behave close to xhigh».
+#  · Ornith 1.5, MiMo V2.6 y Qwen3.6: razonan por defecto y su plantilla solo tiene
+#    `enable_thinking` (sin niveles). En Pi: «off» o «high» (= razonamiento activado).
+#    Pi manda también `preserve_thinking: true` (Qwen3.6 lo recomienda para agentes; las
+#    otras dos plantillas no lo usan).
+#  · LFM2.5 8B A1B: «a reasoning model», siempre razona y su plantilla no tiene
+#    interruptor. Solo «high»; no se le manda ningún parámetro de razonamiento.
+SOLO_SI_NO = {"minimal": None, "low": None, "medium": None}
+RAZONAMIENTO = {
+    "bonsai2-27b": {
+        "compat": {"thinkingFormat": "chat-template", "chatTemplateKwargs": {
+            "enable_thinking": {"$var": "thinking.enabled"},
+            "reasoning_effort": {"$var": "thinking.effort", "omitWhenOff": True}}},
+        "thinkingLevelMap": {"minimal": None, "low": None, "medium": "medium", "high": None,
+                             "xhigh": "xhigh", "max": None},
+        "nivel": "xhigh",
+    },
+    # Qwen3.8-Flash-Next (Strata): enable_thinking de su plantilla Qwen, sí o no.
+    "qwen3.8-flash-next": {"compat": {"thinkingFormat": "qwen-chat-template"},
+                           "thinkingLevelMap": SOLO_SI_NO, "nivel": "high"},
+    "lfm3-1.7b": {"compat": {"thinkingFormat": "qwen-chat-template"},
+                    "thinkingLevelMap": SOLO_SI_NO, "nivel": "high"},
+    "lfm3-vl-2b": {"compat": {"thinkingFormat": "qwen-chat-template"},
+                   "thinkingLevelMap": SOLO_SI_NO, "nivel": "high"},
+    "ornith-1.5-9b": {"compat": {"thinkingFormat": "qwen-chat-template"},
+                      "thinkingLevelMap": SOLO_SI_NO, "nivel": "high"},
+    "mimo-v2.6-9b": {"compat": {"thinkingFormat": "qwen-chat-template"},
+                     "thinkingLevelMap": SOLO_SI_NO, "nivel": "high"},
+    "qwen3.6-35b-a3b-uncensored": {"compat": {"thinkingFormat": "qwen-chat-template"},
+                                   "thinkingLevelMap": SOLO_SI_NO, "nivel": "high"},
+    # Inkling y Hy4: `reasoning_effort` estándar; el gestor lo traduce a su plantilla
+    # (razonamiento_plantilla del catálogo). «off» llega como «none» (Inkling: esfuerzo 0;
+    # Hy4: no_think).
+    "inkling-2-mini": {"compat": {"thinkingFormat": "openai"},
+                       "thinkingLevelMap": {"off": "none", "minimal": "minimal", "low": "low",
+                                            "medium": "medium", "high": "high", "xhigh": "xhigh",
+                                            "max": None},
+                       "nivel": "high"},
+    "hy4-flash": {"compat": {"thinkingFormat": "openai"},
+                  "thinkingLevelMap": {"off": "none", "minimal": None, "low": "low", "medium": None,
+                                       "high": "high", "xhigh": None, "max": None},
+                  "nivel": "high"},
+    # Mistral 5 Nano 95B: reasoning_effort admite none, low, high y max.
+    "mistral-5-nano-95b": {"compat": {"thinkingFormat": "openai"},
+                           "thinkingLevelMap": {"off": "none", "minimal": None, "low": "low", "medium": None,
+                                                "high": "high", "xhigh": None, "max": "max"},
+                           "nivel": "high"},
+    "sensenova-loop-9b": {"compat": {"thinkingFormat": "qwen-chat-template"},
+                          "thinkingLevelMap": SOLO_SI_NO, "nivel": "high"},
+    "lfm2.5-8b-a1b": {"compat": {"thinkingFormat": "chat-template", "chatTemplateKwargs": {}},
+                      "thinkingLevelMap": {"off": None, **SOLO_SI_NO}, "nivel": "high"},
+}
+
+def razonamiento_de(ident: str, spec: dict) -> dict:
+    """La entrada de RAZONAMIENTO del modelo o, si no la tiene (un alta automática del gestor de modelos v2 o uno
+    añadido a mano), la que se deduce de su `razonamiento_plantilla` del catálogo: con `enable_thinking`, sí/no
+    como Qwen; con `reasoning_effort` (o sin plantilla), `reasoning_effort` estándar, que el gestor traduce. Sin
+    esto un modelo nuevo quedaba sin razonamiento declarado."""
+    if ident in RAZONAMIENTO:
+        return RAZONAMIENTO[ident]
+    plantilla = spec.get("razonamiento_plantilla") or {}
+    if plantilla.get("clave") in ("enable_thinking", "thinking", "enable_reasoning"):
+        return {"compat": {"thinkingFormat": "qwen-chat-template"}, "thinkingLevelMap": SOLO_SI_NO, "nivel": "high"}
+    mapa = plantilla.get("mapa") or {}
+    niveles = {n: (n if n in mapa or not mapa else None) for n in ("minimal", "low", "medium", "high", "xhigh")}
+    niveles.update({"off": "none", "max": None})
+    return {"compat": {"thinkingFormat": "openai"}, "thinkingLevelMap": niveles, "nivel": "high"}
+
+
+cambios: list[str] = []
+
+
+def leer_json(ruta: str, defecto):
+    try:
+        with open(ruta, encoding="utf-8") as fh:
+            return json.load(fh)
+    except FileNotFoundError:
+        return defecto
+
+
+def escribir(ruta: str, texto: str, modo: int | None = None) -> bool:
+    try:
+        with open(ruta, encoding="utf-8") as fh:
+            if fh.read() == texto:
+                return False
+    except OSError:
+        pass
+    cambios.append(ruta.replace(H, "~"))
+    if VER:
+        return True
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    tmp = ruta + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(texto)
+    if modo is None and os.path.exists(ruta):
+        modo = os.stat(ruta).st_mode & 0o777
+    if modo is not None:
+        os.chmod(tmp, modo)
+    os.replace(tmp, ruta)
+    return True
+
+
+def escribir_json(ruta: str, datos, modo: int | None = None) -> bool:
+    return escribir(ruta, json.dumps(datos, indent=2, ensure_ascii=False) + "\n", modo)
+
+
+# ─── models.json ─────────────────────────────────────────────────────────────────
+
+def modelos(catalogo: dict) -> list[dict]:
+    salida = []
+    for ident in sorted(catalogo):
+        spec = catalogo[ident]
+        if spec.get("ambiguo"):
+            continue
+        # La ventana de trabajo del harness, no el máximo teórico del servidor.
+        ctx = int(spec.get("ventana_harness") or spec.get("contexto", 32768))
+        m = {
+            "id": ident,
+            # El nombre completo del catálogo (proveedor/modelo y cuantización) manda; si falta, el de siempre.
+            "name": spec.get("nombre") or NOMBRES.get(ident, f"{ident} (local)"),
+            "reasoning": True,
+            "input": ["text", "image"] if spec.get("vision") else ["text"],
+            "contextWindow": ctx,
+            # Salida = contexto entero: no cuesta
+            # memoria y llama-server corta al llenarse el contexto.
+            "maxTokens": ctx,
+            "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0},
+        }
+        extra = razonamiento_de(ident, spec)
+        m["compat"] = {**COMPAT_BASE, **extra.get("compat", {})}
+        if "thinkingLevelMap" in extra:
+            m["thinkingLevelMap"] = extra["thinkingLevelMap"]
+        salida.append(m)
+    return salida
+
+
+def asegurar_models(catalogo: dict) -> None:
+    ruta = f"{AGENTE}/models.json"
+    datos = leer_json(ruta, {})
+    proveedores = datos.setdefault("providers", {})
+    proveedores[PROVEEDOR] = {
+        "name": "Modelos locales (mcode-servidor)",
+        "baseUrl": URL,
+        "api": "openai-completions",
+        # El gestor no pide clave; Pi exige una para mostrar el proveedor.
+        "apiKey": "local",
+        "models": modelos(catalogo),
+    }
+    escribir_json(ruta, datos, 0o600)
+
+
+# ─── settings.json ───────────────────────────────────────────────────────────────
+
+def asegurar_settings(catalogo: dict) -> None:
+    ruta = f"{AGENTE}/settings.json"
+    s = leer_json(ruta, {})
+    # Pi corta a los 5 min sin datos; una hora evita cortar las respuestas largas.
+    # Se respeta cualquier valor elegido manualmente.
+    s.setdefault("httpIdleTimeoutMs", 3_600_000)
+
+    # Modelo por defecto: solo si falta o apunta a un modelo local que ya no existe.
+    # Si el usuario elige otro (Ctrl+S en /model o un perfil), se respeta.
+    if s.get("defaultProvider") == PROVEEDOR and s.get("defaultModel") not in catalogo:
+        s.pop("defaultModel", None)
+    if not s.get("defaultProvider") or not s.get("defaultModel"):
+        elegido = modelo_omision.elegir(catalogo)
+        if elegido:
+            s["defaultProvider"], s["defaultModel"] = PROVEEDOR, elegido
+    # Nivel de arranque de cada modelo: el que trae de fábrica (ver RAZONAMIENTO). Lo que
+    # guardes con Ctrl+S en /thinking se respeta.
+    niveles = s.setdefault("modelThinkingLevels", {})
+    # Los locales que ya no están en el catálogo no dejan niveles huérfanos.
+    for clave in [c for c in niveles if c.startswith(f"{PROVEEDOR}/") and c.split("/", 1)[1] not in catalogo]:
+        del niveles[clave]
+    for ident, spec in catalogo.items():
+        niveles.setdefault(f"{PROVEEDOR}/{ident}", razonamiento_de(ident, spec)["nivel"])
+    # Compactación: el mismo punto para todos los locales y en los tres harness
+    # (`compactar_en` del catálogo, 98.304). Pi compacta en `contextWindow - reserveTokens`
+    # y aquí la ventana es la real del modelo, así que la reserva sale por modelo. Se
+    # respeta lo que fije el usuario: solo se reescriben valores que puso este script.
+    overrides = s.setdefault("compaction", {}).setdefault("modelOverrides", {})
+    # Los modelos locales que ya no están en el catálogo no dejan reservas huérfanas.
+    for clave in [c for c in overrides if c.startswith(f"{PROVEEDOR}/") and c.split("/", 1)[1] not in catalogo]:
+        del overrides[clave]
+    for ident, spec in catalogo.items():
+        if spec.get("ambiguo"):
+            continue
+        clave = f"{PROVEEDOR}/{ident}"
+        # Ventana del harness (la que ve Gentle Shell) menos el punto de compactación: así
+        # compacta en `compactar_en` (75 % de la ventana). Sigue siempre al catálogo, que es
+        # quien cambia con el menú de contexto.
+        ventana = int(spec.get("ventana_harness") or spec.get("contexto", 32768))
+        reserva = ventana - int(spec.get("compactar_en", 98304))
+        if reserva > 0:
+            overrides[clave] = {**(overrides.get(clave) or {}), "reserveTokens": reserva}
+    escribir_json(ruta, s)
+
+
+def main() -> int:
+    r = revisar("gentle-shell-config", sys.argv[1:], __doc__, {"--ver"})
+    if r is not None:
+        return r
+    if not os.path.isdir(AGENTE):
+        # Lo crea el propio lanzador en su primer arranque; hasta entonces, nada.
+        return 0
+    try:
+        catalogo = json.load(open(CATALOGO, encoding="utf-8"))
+    except Exception as e:
+        print(f"gentle-shell-config: no pude leer el catálogo ({e}); no toco los modelos", file=sys.stderr)
+        catalogo = None
+    if catalogo:
+        asegurar_models(catalogo)
+        asegurar_settings(catalogo)
+    if cambios:
+        print(("cambiaría: " if VER else "gentle-shell-config: ") + " · ".join(cambios))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

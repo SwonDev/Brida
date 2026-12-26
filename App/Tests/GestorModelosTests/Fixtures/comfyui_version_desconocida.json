@@ -1,0 +1,31 @@
+{
+  "last_node_id": 2,
+  "last_link_id": 1,
+  "version": 99.4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "inputs": [],
+      "outputs": [
+        { "name": "MODEL", "type": "MODEL", "links": [1] }
+      ],
+      "widgets_values": ["sd_xl_base_1.0.safetensors"]
+    },
+    {
+      "id": 2,
+      "type": "SaveImage",
+      "inputs": [
+        { "name": "images", "type": "IMAGE", "link": 1 }
+      ],
+      "outputs": [],
+      "widgets_values": ["salida_v99"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"]
+  ],
+  "future_schema_block": {
+    "graph_v99": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "fecha": "2026-11-23 19:02",
+ "chip": "Apple M5 Max",
+ "ram_gib": 128.0,
+ "techo_gib": 104.0,
+ "calibracion": {
+  "mlx-serve": 0.2734,
+  "mtplx": 0.2586,
+  "omlx": 0.1971
+ },
+ "evaluados": 25,
+ "con_token": false,
+ "candidatos": [
+  {
+   "repo": "Edge0/Edge0-8B-A1B-preview",
+   "formato": "mlx",
+   "vision": false,
+   "motor": "mlx-serve",
+   "bytes": 4576187583,
+   "cuantizacion": null,
+   "contexto": 131072,
+   "memoria_gib": 9.3,
+   "tok_s": 222.0,
+   "parametros": 7923998112,
+   "descargas": 2868,
+   "licencia": "apache-2.0",
+   "motivo": "cabe con 131072 tokens: 9.3 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+   "puntuacion": 0.7665
+  },
+  {
+   "repo": "ccore/CCORE-Web-Coder-4B",
+   "formato": "gguf",
+   "vision": true,
+   "motor": "llamacpp",
+   "bytes": 5177811287,
+   "cuantizacion": "Q8_0",
+   "contexto": 262144,
+   "memoria_gib": 14.6,
+   "tok_s": 65.0,
+   "parametros": 4539265536,
+   "descargas": 1881,
+   "licencia": "apache-2.0",
+   "motivo": "cabe con 262144 tokens: 14.6 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+   "puntuacion": 0.7633
+  },
+  {
+   "repo": "sevren-ai/Embla1-4bit",
+   "formato": "mlx",
+   "vision": false,
+   "motor": "mlx-serve",
+   "bytes": 5624263491,
+   "cuantizacion": null,
+   "contexto": 262144,
+   "memoria_gib": 8.2,
+   "tok_s": 194.0,
+   "parametros": 6967751584,
+   "descargas": 1580,
+   "licencia": "mit",
+   "motivo": "cabe con 262144 tokens: 8.2 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+   "puntuacion": 0.7561
+  }
+ ],
+ "descartes": {
+  "ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-iQ-MLX-3.0bpw": "no cabe ni con 32768 tokens: 421.8 GiB + wired base 4.3 > techo 104.0 GiB"
+ }
+}

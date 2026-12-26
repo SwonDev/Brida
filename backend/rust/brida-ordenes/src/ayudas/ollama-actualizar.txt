@@ -1,0 +1,6 @@
+Ollama: el actualizador legado queda retirado. La vía real es motores-registro-actualizar, que gestiona
+el motor del registro y adopta su instalación previa sin descargar nada. Este script solo delega:
+  --estado  muestra la versión activa;
+  --volver  prepara la vuelta atrás con el flujo: se confirma en la app, nada cambia por sí solo;
+  sin opciones: adopta la instalación previa si procede y delega en motores-registro-actualizar.
+Uso: ollama-actualizar [--estado | --volver]

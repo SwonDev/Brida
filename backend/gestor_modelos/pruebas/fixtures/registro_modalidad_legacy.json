@@ -1,0 +1,24 @@
+{
+  "registro": {
+    "repo": "pruebas/audio-mlx-legacy",
+    "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "pipeline_tag": "automatic-speech-recognition",
+    "modalidad": "audio_voz",
+    "library_name": "mlx-audio",
+    "tags": ["mlx-audio"],
+    "config": {"num_hidden_layers": 1},
+    "archivos": [
+      {"ruta": "config.json", "tam": 64, "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},
+      {"ruta": "model.safetensors", "tam": 1024, "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"}
+    ],
+    "base_models": [],
+    "gated": false,
+    "licencia": "apache-2.0",
+    "safetensors_total": 1,
+    "gguf": null,
+    "chat_template": null,
+    "descargas": 418,
+    "likes": 12,
+    "modificado": "2026-12-10T12:00:00Z"
+  }
+}

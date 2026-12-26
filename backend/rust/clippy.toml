@@ -1,0 +1,11 @@
+# Procedencia: configuración de clippy derivada de BeautifulRust (Morgan Linton, MIT); la atribución completa está en NOTICE.
+
+# Marca cualquier función con un parámetro bool, no solo las de cuatro o más:
+# un argumento bool es ilegible en la llamada (report(true)) y no puede crecer
+# a un tercer modo; usa un enum de dos variantes o dos métodos.
+max-fn-params-bools = 0
+
+# Permite unwrap, expect e impresión en pruebas, donde el pánico es la aserción.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-print-in-tests = true

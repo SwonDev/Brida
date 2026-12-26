@@ -1,0 +1,26 @@
+[package]
+name = "brida-puerta"
+description = "Puerta de entrada de Brida en Rust (generada por rust-anything): responde las órdenes en Rust y deriva el resto al CLI en Python"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "brida"
+path = "src/main.rs"
+
+[dependencies]
+clap = "4.6"
+libc.workspace = true
+brida-agentes = { path = "../brida-agentes", version = "0.1.0" }
+brida-nucleo = { path = "../brida-nucleo", version = "0.1.0" }
+brida-ordenes = { path = "../brida-ordenes", version = "0.1.0" }
+brida-recinto = { path = "../brida-recinto", version = "0.1.0" }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

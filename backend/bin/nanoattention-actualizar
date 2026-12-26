@@ -1,0 +1,478 @@
+#!/usr/bin/env bash
+# Mantenedor del motor nanoattention (justrach/nanoattention, binario `nano`). Instala la revisión FIJADA
+# (etiqueta anotada con su objeto y commit, y sha256 del binario compilado) y la compila con Zig 0.17.0 y Lean
+# 4.35.0 e instala Transformers 5.27.0 en el runtime versionado de Brida (rutas.RUNTIMES_DEDICADOS, disco
+# interno; los pesos del modelo siguen en el volumen de datos, solo lectura). Deja `actual` apuntando a ella,
+# conserva la anterior en `anterior` y permite volver.
+#   nanoattention-actualizar --estado          versión activa, anterior, revisión fijada y validación
+#   nanoattention-actualizar --instalar        instala la revisión fijada si no está (idempotente); si falta
+#                                             Zig o Lean, los instala solo con nanoattention-toolchain
+#   nanoattention-actualizar --instalar --forzar  reactiva la fijada aunque haya una vuelta atrás
+#   nanoattention-actualizar --volver          reactiva la versión anterior conservada
+#   nanoattention-actualizar --validar --checkpoint <ruta> ejecuta el banco local Qwen3.5
+# NANOATTENTION_RAIZ permite una raíz de prueba; sin ella se usa la de rutas.RUNTIMES_DEDICADOS.
+set -euo pipefail
+
+ETIQUETA="v0.3.75"
+OBJETO_ETIQUETA="9c54a162fc95bd062d30fd60ff0f880ed728a9fa"   # objeto de la etiqueta anotada v0.3.75
+COMMIT="3177694056381261e505c0d22058c545f5eae271"             # peel del objeto anterior
+REPO="https://github.com/justrach/nanoattention.git"
+TRANSFORMERS_VERSION="5.27.0"
+BANCO="qwen35-numpy-float64-v0.3.75"
+SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+resolver_python_312() {
+  local candidato version
+  case "$NANOATTENTION_PYTHON" in
+    */*) candidato="$NANOATTENTION_PYTHON" ;;
+    *) candidato="$(command -v -- "$NANOATTENTION_PYTHON" 2>/dev/null || true)" ;;
+  esac
+  [ -n "$candidato" ] && [ -x "$candidato" ] || return 1
+  version="$("$candidato" -I -B -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")' 2>/dev/null)" || return 1
+  [ "$version" = "3.12" ] || return 1
+  printf '%s\n' "$candidato"
+}
+# PYTHON_BIN ejecuta los ayudantes de este guion; PYTHON_ENTORNO crea el entorno del motor y se busca al instalar.
+PYTHON_BIN="$SCRIPT_DIR/../python-control"
+PYTHON_ENTORNO=""
+if [ -n "${NANOATTENTION_PYTHON:-}" ]; then
+  PYTHON_BIN="$(resolver_python_312)" || {
+    echo "se requiere Python 3.12 y NANOATTENTION_PYTHON no lo es: no hago nada" >&2
+    exit 78
+  }
+  PYTHON_ENTORNO="$PYTHON_BIN"
+fi
+# El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+BIBLIOTECA="${GESTOR_LIB:-$SCRIPT_DIR/..}"
+[ -d "$BIBLIOTECA/gestor_modelos" ] || BIBLIOTECA="$HOME/.local/lib"
+TRANSFORMERS_LOCK=""
+PARIDAD_SCRIPT=""
+for candidato in \
+  "$SCRIPT_DIR/../gestor_modelos/datos/nanoattention-transformers-5.27.0.txt" \
+  "$HOME/.local/lib/gestor_modelos/datos/nanoattention-transformers-5.27.0.txt"; do
+  if [ -f "$candidato" ]; then TRANSFORMERS_LOCK="$candidato"; break; fi
+done
+for candidato in \
+  "$SCRIPT_DIR/../gestor_modelos/nanoattention_paridad.py" \
+  "$HOME/.local/lib/gestor_modelos/nanoattention_paridad.py"; do
+  if [ -f "$candidato" ]; then PARIDAD_SCRIPT="$candidato"; break; fi
+done
+
+uso() {
+  echo "uso: nanoattention-actualizar --estado | --instalar [--forzar] | --volver | --validar --checkpoint <ruta>" >&2
+  exit 2
+}
+case "${1:-}" in
+  --estado|--volver) [ "$#" -eq 1 ] || uso ;;
+  --instalar) [ "$#" -eq 1 ] || { [ "$#" -eq 2 ] && [ "$2" = --forzar ]; } || uso ;;
+  --validar) [ "$#" -eq 3 ] && [ "$2" = --checkpoint ] && [ -n "$3" ] || uso ;;
+  *) uso ;;
+esac
+
+if [ -n "${NANOATTENTION_RAIZ:-}" ]; then
+  # Con una raíz de prueba, Zig y Lean salen de su carpeta padre (la raíz `runtimes`), no de la real.
+  RAIZ="$NANOATTENTION_RAIZ"
+  RUNTIMES="$(dirname "$RAIZ")"
+else
+  # Vacío si la raíz no se puede resolver, no responde o está en red (también a través de un enlace local).
+  RUNTIMES="$("$PYTHON_BIN" -I -B -c 'import sys; sys.path.insert(0, sys.argv[1])
+from gestor_modelos import almacenamiento_config as a, rutas
+estado, real = a.real_de_la_ruta(rutas.RUNTIMES_DEDICADOS)
+if estado != a.INACCESIBLE and not a.en_volumen_de_red(real or rutas.RUNTIMES_DEDICADOS):
+    print(rutas.RUNTIMES_DEDICADOS)' "$BIBLIOTECA" 2>/dev/null || true)"
+  if [ -z "$RUNTIMES" ] || [ ! -d "${RUNTIMES%/runtimes}" ]; then
+    echo "la raíz de runtimes dedicados de Brida no está disponible (sin resolver, en red o sin responder): no hago nada" >&2
+    exit 75
+  fi
+  RAIZ="$RUNTIMES/nanoattention"
+fi
+VERSION="$ETIQUETA-${COMMIT:0:8}"
+ZIG="$RUNTIMES/zig/0.17.0/zig"
+ELAN_HOME="$RUNTIMES/lean/elan"   # sin elan instalado: exportarlo evita que lake mire el ~/.elan del usuario
+LEAN_BIN="$ELAN_HOME/toolchains/leanprover--lean4---v4.35.0/bin"
+ZIG_CACHE="$RUNTIMES/zig/cache-global"
+
+instalada() {
+  [ -x "$RAIZ/versiones/$VERSION/zig-out/bin/nano" ] \
+    && [ -x "$RAIZ/versiones/$VERSION/.venv/bin/python" ] \
+    && [ "$(cat "$RAIZ/versiones/$VERSION/.venv/.brida-transformers-version" 2>/dev/null || true)" = "$TRANSFORMERS_VERSION" ] \
+    && grep -q "^commit: $COMMIT\$" "$RAIZ/versiones/$VERSION/ORIGEN.txt" 2>/dev/null \
+    && grep -q "^transformers: $TRANSFORMERS_VERSION (requirements sha256 [0-9a-f]\{64\})\$" \
+         "$RAIZ/versiones/$VERSION/ORIGEN.txt" 2>/dev/null
+}
+
+# Cambia el enlace con un único rename: nunca hay un instante sin él.
+enlace_atomico() {
+  local destino="$1" objetivo="$2" temporal="$1.tmp.$$"
+  ln -sfn "$objetivo" "$temporal"
+  mv -fh "$temporal" "$destino"
+}
+
+activar() {
+  local destino="versiones/$VERSION" previa=""
+  if [ -L "$RAIZ/actual" ]; then previa="$(readlink "$RAIZ/actual")"; fi
+  if [ -n "$previa" ] && [ "$previa" != "$destino" ]; then enlace_atomico "$RAIZ/anterior" "$previa"; fi
+  enlace_atomico "$RAIZ/actual" "$destino"
+  rm -f "$RAIZ/.volver"
+}
+
+ruta_version_valida() {
+  local ruta="$1" nombre
+  case "$ruta" in versiones/?*) ;; *) return 1 ;; esac
+  nombre="${ruta#versiones/}"
+  case "$nombre" in *..*|*/*) return 1 ;; esac
+  [ ! -L "$RAIZ/versiones" ] && [ ! -L "$RAIZ/$ruta" ] && [ -x "$RAIZ/$ruta/zig-out/bin/nano" ] \
+    && grep -q '^commit: [0-9a-f]\{40\}$' "$RAIZ/$ruta/ORIGEN.txt" 2>/dev/null
+}
+
+validada() {
+  local activo binario sha
+  [ -f "$RAIZ/.validado.json" ] && [ -L "$RAIZ/actual" ] || return 1
+  activo="$(readlink "$RAIZ/actual")"
+  ruta_version_valida "$activo" || return 1
+  binario="$RAIZ/$activo/zig-out/bin/nano"
+  sha="$(shasum -a 256 "$binario" | cut -d' ' -f1)"
+  "$PYTHON_BIN" -I -B -c '
+import json, math, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as f:
+        d = json.load(f)
+    max_abs = d.get("logits_max_abs")
+    ocultos_abs = d.get("ocultos_max_abs")
+    feed_logits_abs = d.get("feed_1_4_logits_max_abs")
+    feed_ocultos_abs = d.get("feed_1_4_ocultos_max_abs")
+    ok = (
+        isinstance(d, dict)
+        and d.get("commit") == sys.argv[2]
+        and d.get("binario_sha256") == sys.argv[3]
+        and d.get("banco") == sys.argv[4]
+        and d.get("tokens_identicos") is True
+        and type(d.get("cantidad_prompts")) is int and d["cantidad_prompts"] >= 3
+        and isinstance(max_abs, (int, float)) and math.isfinite(max_abs) and 0 <= max_abs < 1e-3
+        and isinstance(ocultos_abs, (int, float)) and math.isfinite(ocultos_abs) and 0 <= ocultos_abs < 1e-3
+        and isinstance(feed_logits_abs, (int, float)) and math.isfinite(feed_logits_abs) and 0 <= feed_logits_abs < 1e-3
+        and isinstance(feed_ocultos_abs, (int, float)) and math.isfinite(feed_ocultos_abs) and 0 <= feed_ocultos_abs < 1e-3
+        and d.get("temperatura") == 0
+    )
+except (OSError, ValueError, TypeError):
+    ok = False
+sys.exit(0 if ok else 1)
+' "$RAIZ/.validado.json" "$COMMIT" "$sha" "$BANCO"
+}
+
+escribir_vuelta() {
+  local estado="$1" destino_actual="$2" destino_anterior="$3" temporal="$RAIZ/.volver.tmp.$$"
+  (umask 077; printf 'estado=%s\nactual=%s\nanterior=%s\n' \
+    "$estado" "$destino_actual" "$destino_anterior" > "$temporal")
+  mv -f "$temporal" "$RAIZ/.volver"
+}
+
+recuperar_vuelta() {
+  [ -f "$RAIZ/.volver" ] || return 0
+  local estado destino_actual destino_anterior
+  estado="$(sed -n 's/^estado=//p' "$RAIZ/.volver")"
+  [ "$estado" = pendiente ] || [ "$estado" = completada ] || {
+    echo "la marca de vuelta atrás está dañada; no cambio los enlaces" >&2; return 1;
+  }
+  [ "$estado" = pendiente ] || return 0
+  destino_actual="$(sed -n 's/^actual=//p' "$RAIZ/.volver")"
+  destino_anterior="$(sed -n 's/^anterior=//p' "$RAIZ/.volver")"
+  ruta_version_valida "$destino_actual" || {
+    echo "la vuelta atrás pendiente apunta a una versión incompleta; no cambio los enlaces" >&2; return 1;
+  }
+  if [ "$destino_anterior" != ninguna ] && ! ruta_version_valida "$destino_anterior"; then
+    echo "la vuelta atrás pendiente no conserva una versión anterior válida; no cambio los enlaces" >&2; return 1
+  fi
+  enlace_atomico "$RAIZ/actual" "$destino_actual"
+  if [ "$destino_anterior" = ninguna ]; then rm -f "$RAIZ/anterior"; else
+    enlace_atomico "$RAIZ/anterior" "$destino_anterior"
+  fi
+  escribir_vuelta completada "$destino_actual" "$destino_anterior"
+}
+
+# Zig y Lean en las rutas fijadas, respondiendo la versión esperada; no publica ni descarga nada.
+toolchain_listo() {
+  [ -x "$ZIG" ] && [ "$("$ZIG" version 2>/dev/null || true)" = "0.17.0" ] \
+    && [ -x "$LEAN_BIN/lake" ] && "$LEAN_BIN/lean" --version 2>/dev/null | grep -q "4.35.0"
+}
+
+# Mensaje de la vía de diagnóstico y de --volver: nombra al instalador del toolchain.
+avisa_toolchain_faltante() {
+  if [ ! -x "$ZIG" ] || [ "$("$ZIG" version 2>/dev/null || true)" != "0.17.0" ]; then
+    echo "falta Zig 0.17.0 en $ZIG; instálalo con nanoattention-toolchain --instalar" >&2
+  fi
+  if [ ! -x "$LEAN_BIN/lake" ] || ! "$LEAN_BIN/lean" --version 2>/dev/null | grep -q "4.35.0"; then
+    echo "falta el toolchain Lean 4.35.0 en $LEAN_BIN; instálalo con nanoattention-toolchain --instalar" >&2
+  fi
+}
+
+# --instalar no encadena comandos; llama él mismo a nanoattention-toolchain (la misma lógica, con su
+# verificación de hash y en la raíz de runtimes de disco local). Este proceso ya sostiene el candado de la
+# raíz, así que el hijo entra marcado (NANOATTENTION_BLOQUEADO=1) y no lo vuelve a tomar.
+autoinstala_toolchain() {
+  local script="$SCRIPT_DIR/nanoattention-toolchain" rc=0
+  if [ ! -f "$script" ]; then
+    echo "no encuentro nanoattention-toolchain en $SCRIPT_DIR: sin él no puedo instalar Zig 0.17.0 ni Lean 4.35.0" >&2
+    return 1
+  fi
+  # En una superposición (borrador o checkout) la librería cuelga del propio árbol; en la instalación
+  # vive en ~/.local/lib y la encuentra el propio toolchain.
+  if [ -z "${GESTOR_LIB:-}" ] && [ -d "$SCRIPT_DIR/../gestor_modelos" ]; then
+    export GESTOR_LIB="$SCRIPT_DIR/.."
+  fi
+  echo "falta el toolchain de compilación (Zig 0.17.0, Lean 4.35.0); lo instalo solo con nanoattention-toolchain --instalar"
+  NANOATTENTION_TOOLCHAIN_RAIZ="$RUNTIMES" NANOATTENTION_BLOQUEADO=1 \
+    "$PYTHON_BIN" -B "$script" --instalar || rc=$?
+  if [ "$rc" != 0 ]; then
+    echo "nanoattention-toolchain falló al instalar el toolchain (rc $rc): nanoattention queda sin instalar." >&2
+    echo "corrige la causa indicada arriba y repite nanoattention-actualizar --instalar" >&2
+    return 1
+  fi
+  return 0
+}
+
+volver() {
+  if [ ! -L "$RAIZ/anterior" ]; then echo "no hay versión anterior guardada" >&2; return 1; fi
+  local destino activa
+  destino="$(readlink "$RAIZ/anterior")"
+  case "$destino" in
+    versiones/*/*|*..*) echo "la versión anterior no es un nombre de versión simple" >&2; return 1 ;;
+    versiones/?*) ;;
+    *) echo "la versión anterior no tiene una ruta de versión válida" >&2; return 1 ;;
+  esac
+  if [ -d "$RAIZ/$destino" ] && [ ! -L "$RAIZ/versiones" ] && [ ! -L "$RAIZ/$destino" ] \
+      && { [ ! -r "$RAIZ/$destino/ORIGEN.txt" ] \
+        || ! grep -q '^commit: [0-9a-f]\{40\}$' "$RAIZ/$destino/ORIGEN.txt" 2>/dev/null; }; then
+    echo "la versión anterior carece de un ORIGEN.txt válido" >&2; return 1
+  fi
+  if ! ruta_version_valida "$destino"; then
+    echo "la versión anterior ($destino) no está instalada completa" >&2; return 1
+  fi
+  activa="$(readlink "$RAIZ/actual" 2>/dev/null || true)"
+  if [ "$activa" = "$destino" ]; then echo "la versión anterior ($destino) ya es la activa" >&2; return 1; fi
+  if [ -n "$activa" ] && ! ruta_version_valida "$activa"; then
+    echo "la versión activa ($activa) no está instalada completa; no hago la vuelta atrás" >&2; return 1
+  fi
+  if ! toolchain_listo; then
+    avisa_toolchain_faltante
+    return 1
+  fi
+  escribir_vuelta pendiente "$destino" "${activa:-ninguna}"
+  enlace_atomico "$RAIZ/actual" "$destino"
+  if [ -n "$activa" ]; then enlace_atomico "$RAIZ/anterior" "$activa"; else rm -f "$RAIZ/anterior"; fi
+  escribir_vuelta completada "$destino" "${activa:-ninguna}"
+  echo "activa: $destino"
+  echo "aviso: el lanzador solo la arranca si .validado.json corresponde a ella, y --instalar no volverá a la fijada sin --forzar"
+}
+
+estado() {
+  local enlace nombre
+  for enlace in actual anterior; do
+    nombre="ninguna"
+    if [ -L "$RAIZ/$enlace" ]; then nombre="$(readlink "$RAIZ/$enlace")"; fi
+    if [ "$enlace" = actual ]; then echo "activa: $nombre"; else echo "anterior: $nombre"; fi
+  done
+  if instalada; then echo "instalada: sí ($ETIQUETA, commit $COMMIT)"; else echo "instalada: no"; fi
+  if [ -f "$RAIZ/.volver" ]; then echo "vuelta_atras: sí"; else echo "vuelta_atras: no"; fi
+  if validada; then echo "validada: sí (3 o más prompts, logits < 1e-3 y tokens idénticos)"; else
+    echo "validada: no (falta una marca íntegra del banco de paridad)"
+  fi
+}
+
+# Cita el sha256 solo si nanoattention-toolchain lo verificó y lo dejó anotado junto a la herramienta.
+origen_herramienta() {
+  if [ -r "$1/BRIDA-SHA256" ]; then
+    echo "tarball verificado, sha256 $(cat "$1/BRIDA-SHA256")"
+  else
+    echo "instalado fuera de nanoattention-toolchain, sha256 del tarball sin registrar"
+  fi
+}
+
+preparar_fuente_qwen35() {
+  "$PYTHON_BIN" -I -B -c '
+from pathlib import Path
+import sys
+
+ruta = Path(sys.argv[1])
+contenido = ruta.read_text(encoding="utf-8")
+inicio = contenido.index("pub const lfm_source =")
+fin = contenido.index(";", inicio)
+segmento = contenido[inicio:fin]
+if "@embedFile(\"qwen4.metal\")" in segmento and "@embedFile(\"m1_opt.metal\")" in segmento:
+    raise SystemExit("los kernels Qwen3.5 ya están incorporados")
+needle = "@embedFile(\"exact2.metal\")"
+if segmento.count(needle) != 1:
+    raise SystemExit("el cierre de lfm_source no coincide con nanoattention v0.3.75")
+agregado = r""" ++ "\n" ++ @embedFile("qwen4.metal") ++ "\n" ++ @embedFile("m1_opt.metal")"""
+reemplazado = segmento.replace(needle, needle + agregado, 1)
+ruta.write_text(contenido[:inicio] + reemplazado + contenido[fin:], encoding="utf-8")
+' "$1" || {
+    echo "no pude incorporar los kernels Metal Qwen3.5 requeridos por el checkpoint" >&2
+    return 1
+  }
+}
+
+instalar() {
+  local forzar="$1" enlace
+  if [ -f "$RAIZ/.volver" ] && [ "$forzar" != 1 ]; then
+    if [ "$(readlink "$RAIZ/actual" 2>/dev/null || true)" != "versiones/$VERSION" ]; then
+      echo "hay una vuelta atrás activa; usa --instalar --forzar para reactivar la revisión fijada $VERSION" >&2
+      return 1
+    fi
+    rm -f "$RAIZ/.volver"
+  fi
+  if instalada; then
+    echo "ya instalada: $RAIZ/versiones/$VERSION"
+    activar
+    return 0
+  fi
+  if ! /usr/bin/xcode-select -p >/dev/null 2>&1; then
+    echo "nanoattention necesita las herramientas de desarrollo de Apple y este Mac no las tiene" >&2; return 1
+  fi
+  if ! toolchain_listo; then
+    autoinstala_toolchain || return 1
+    if ! toolchain_listo; then
+      avisa_toolchain_faltante
+      echo "el toolchain instalado no responde con la versión esperada; nanoattention queda sin instalar" >&2
+      return 1
+    fi
+  fi
+  if [ -z "$TRANSFORMERS_LOCK" ] || [ ! -r "$TRANSFORMERS_LOCK" ]; then
+    echo "no encuentro el cierre con hashes de Transformers 5.27.0 junto al backend de Brida" >&2; return 1
+  fi
+  if [ -z "$PYTHON_ENTORNO" ]; then
+    PYTHON_ENTORNO="$("$PYTHON_BIN" -I -B -c 'import sys; sys.path.insert(0, sys.argv[1])
+from gestor_modelos import motores
+try:
+    print(motores.python_gestionado())
+except motores.SinMotor as e:
+    sys.exit(str(e))' "$BIBLIOTECA")" || {
+      echo "falta Python 3.12 para crear el entorno aislado de Transformers" >&2; return 1
+    }
+  fi
+  for enlace in actual anterior; do
+    if [ -e "$RAIZ/versiones/$VERSION" ] && [ "$RAIZ/$enlace" -ef "$RAIZ/versiones/$VERSION" ]; then
+      echo "la versión $VERSION está referenciada por $enlace; no la reemplazo" >&2; return 1
+    fi
+  done
+  mkdir -p "$RAIZ/versiones" "$RAIZ/tmp"
+  trabajo="$(mktemp -d "$RAIZ/tmp/instalacion.XXXXXX")"
+  limpiar_trabajo() {
+    rm -rf -- "$trabajo"
+    rmdir "$RAIZ/tmp" 2>/dev/null || true
+  }
+  trap limpiar_trabajo EXIT
+  git clone --quiet "$REPO" "$trabajo/fuente"
+  # La etiqueta anotada debe ser exactamente la fijada y resolver al commit fijado: ni una etiqueta movida ni
+  # un commit distinto pasan esta puerta.
+  [ "$(git -C "$trabajo/fuente" rev-parse "refs/tags/$ETIQUETA")" = "$OBJETO_ETIQUETA" ] \
+    || { echo "el objeto de la etiqueta $ETIQUETA no coincide con $OBJETO_ETIQUETA" >&2; return 1; }
+  [ "$(git -C "$trabajo/fuente" rev-parse "refs/tags/$ETIQUETA^{}")" = "$COMMIT" ] \
+    || { echo "la etiqueta $ETIQUETA no resuelve al commit $COMMIT" >&2; return 1; }
+  git -C "$trabajo/fuente" checkout --quiet --detach "$COMMIT"
+  [ "$(git -C "$trabajo/fuente" rev-parse HEAD)" = "$COMMIT" ] || { echo "el commit no coincide con $COMMIT" >&2; return 1; }
+  preparar_fuente_qwen35 "$trabajo/fuente/src/mega/gpu.zig"
+  (
+    cd "$trabajo/fuente"
+    export ELAN_HOME ZIG_GLOBAL_CACHE_DIR="$ZIG_CACHE"
+    export PATH="$LEAN_BIN:$PATH"
+    "$ZIG" build nano -Doptimize=ReleaseSafe
+  )
+  [ -x "$trabajo/fuente/zig-out/bin/nano" ] || { echo "la compilación no produjo nano" >&2; return 1; }
+  rm -rf "$trabajo/fuente/.zig-cache" "$trabajo/fuente/proofs/.lake"   # intermedios que nadie vuelve a leer
+  local binario_sha256 transformers_lock_sha256
+  binario_sha256="$(shasum -a 256 "$trabajo/fuente/zig-out/bin/nano" | cut -d" " -f1)"
+  transformers_lock_sha256="$(shasum -a 256 "$TRANSFORMERS_LOCK" | cut -d' ' -f1)"
+  printf '%s\n' \
+    'repo: justrach/nanoattention (público, MIT)' \
+    "etiqueta: $ETIQUETA (objeto de etiqueta $OBJETO_ETIQUETA, peel a commit)" \
+    "commit: $COMMIT" \
+    "zig: 0.17.0 ($(origen_herramienta "$RUNTIMES/zig/0.17.0"))" \
+    "lean: 4.35.0 (leanprover/lean4:v4.35.0 sin elan; $(origen_herramienta "${LEAN_BIN%/bin}"))" \
+    'compilación: zig build nano -Doptimize=ReleaseSafe, en la raíz de runtimes dedicados de Brida' \
+    'parche-local: qwen35-m1-metal-v1 (añade qwen4.metal y m1_opt.metal a lfm_source)' \
+    "binario_sha256: $binario_sha256" \
+    "transformers: $TRANSFORMERS_VERSION (requirements sha256 $transformers_lock_sha256)" \
+    > "$trabajo/fuente/ORIGEN.txt"
+  if [ -e "$RAIZ/versiones/$VERSION" ]; then
+    if ! mv "$RAIZ/versiones/$VERSION" "$trabajo/reemplazada"; then
+      echo "no puedo apartar la versión fijada anterior sin tocar su contenido" >&2; return 1
+    fi
+  fi
+  if ! mv "$trabajo/fuente" "$RAIZ/versiones/$VERSION"; then
+    if [ -e "$trabajo/reemplazada" ]; then mv "$trabajo/reemplazada" "$RAIZ/versiones/$VERSION"; fi
+    echo "no puedo colocar la versión compilada en $RAIZ/versiones/$VERSION" >&2; return 1
+  fi
+  if ! instalar_transformers "$RAIZ/versiones/$VERSION"; then
+    rm -rf -- "$RAIZ/versiones/$VERSION"
+    if [ -e "$trabajo/reemplazada" ]; then mv "$trabajo/reemplazada" "$RAIZ/versiones/$VERSION"; fi
+    echo "falló la instalación verificada de Transformers; se conserva la versión activa anterior" >&2
+    return 1
+  fi
+  activar
+  echo "instalada: $RAIZ/versiones/$VERSION"
+}
+
+instalar_transformers() {
+  local venv="$1/.venv" python="$1/.venv/bin/python" real
+  local -a pip_args=(--disable-pip-version-check --no-input --no-cache-dir --require-hashes)
+  if [ -n "${NANOATTENTION_TRANSFORMERS_WHEELS:-}" ]; then
+    pip_args+=(--no-index --find-links "$NANOATTENTION_TRANSFORMERS_WHEELS")
+  else
+    pip_args+=(--index-url https://pypi.org/simple)
+  fi
+  if [ -e "$venv" ] || [ -L "$venv" ]; then rm -rf -- "$venv"; fi
+  if ! PIP_CONFIG_FILE=/dev/null PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_INPUT=1 \
+       "$PYTHON_ENTORNO" -I -B -m venv "$venv"; then
+    echo "no se pudo crear el entorno virtual de nanoattention" >&2; return 1
+  fi
+  if ! PIP_CONFIG_FILE=/dev/null PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_INPUT=1 \
+       "$python" -I -B -m pip install "${pip_args[@]}" -r "$TRANSFORMERS_LOCK"; then
+    echo "no se pudo instalar Transformers 5.27.0 con el cierre SHA-256 fijado" >&2; return 1
+  fi
+  if ! "$python" -I -B -m pip check; then echo "pip check detectó dependencias incompatibles" >&2; return 1; fi
+  real="$("$python" -I -B -c 'import transformers; print(transformers.__version__)' 2>/dev/null)" || {
+    echo "el entorno aislado no puede importar Transformers" >&2; return 1;
+  }
+  if [ "$real" != "$TRANSFORMERS_VERSION" ]; then
+    echo "Transformers no coincide con la versión fijada ($TRANSFORMERS_VERSION): $real" >&2; return 1
+  fi
+  printf '%s\n' "$TRANSFORMERS_VERSION" > "$venv/.brida-transformers-version"
+}
+
+if [ "$1" = --estado ] && [ ! -d "$RAIZ" ]; then estado; exit 0; fi
+
+if [ "$1" = --instalar ]; then
+  FRENO="$("$PYTHON_BIN" -I -B -c 'import sys; sys.path.insert(0, sys.argv[1])
+from gestor_modelos import motores_desinstalados as d
+print(d.frenado("nanoattention") or "")' "$BIBLIOTECA" 2>/dev/null || true)"
+  if [ -n "$FRENO" ]; then echo "$FRENO"; exit 0; fi
+  # Sin poder saber de quién es la versión activa no se toca.
+  SUYA="$("$PYTHON_BIN" -I -B -c 'import sys; sys.path.insert(0, sys.argv[1])
+from gestor_modelos import procedencia as p
+print(p.motivo("nanoattention", sys.argv[2]) or p.motivo_carpeta("nanoattention", sys.argv[3]) or "")' \
+    "$BIBLIOTECA" "$RAIZ" "$RAIZ/versiones/$VERSION")"
+  if [ -n "$SUYA" ]; then echo "$SUYA"; exit 0; fi
+fi
+
+# Estado, instalación, toolchain y vuelta atrás comparten este candado en la raíz común de runtimes.
+if [ "${NANOATTENTION_BLOQUEADO:-}" != 1 ]; then
+  if [ ! -d "$RUNTIMES" ]; then mkdir -p "$RUNTIMES"; fi
+  NANOATTENTION_BLOQUEADO=1 exec /usr/bin/lockf -k -t 900 "$RUNTIMES/.nanoattention.lock" "$0" "$@"
+fi
+
+recuperar_vuelta
+if [ "$1" = --estado ]; then estado; exit 0; fi
+
+if [ "$1" = --volver ]; then
+  volver
+elif [ "$1" = --validar ]; then
+  [ -n "$PARIDAD_SCRIPT" ] || { echo "no encuentro el banco nanoattention_paridad.py junto al backend de Brida" >&2; exit 1; }
+  PYTHON_ACTIVO="$RAIZ/actual/.venv/bin/python"
+  [ -x "$PYTHON_ACTIVO" ] || { echo "falta el entorno Python 3.12 de la versión activa" >&2; exit 1; }
+  env -i HOME="$RAIZ" TMPDIR="$RAIZ" PATH="/usr/bin:/bin" PYTHONUTF8=1 \
+    NANOATTENTION_PARIDAD_DEBUG="${NANOATTENTION_PARIDAD_DEBUG:-0}" \
+    HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
+    "$PYTHON_ACTIVO" -I -B "$PARIDAD_SCRIPT" --root "$RAIZ" --checkpoint "$3"
+else
+  instalar "$([ "${2:-}" = --forzar ] && echo 1 || echo 0)"
+fi

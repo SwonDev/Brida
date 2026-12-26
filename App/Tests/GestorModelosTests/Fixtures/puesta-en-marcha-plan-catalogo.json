@@ -1,0 +1,233 @@
+{
+ "version_contrato": 1,
+ "estado": "pendiente",
+ "error": null,
+ "capacidades": [
+  {
+   "id": "chat",
+   "candidato": "chat-qwen4-35b-a3b",
+   "modelo": "Qwen4 35B A3B",
+   "estado": "por_instalar",
+   "memoria_minima_gib": null,
+   "opciones": [
+    {
+     "id": "capaz",
+     "modelo": "Qwen4 35B A3B",
+     "bytes": 32179112232,
+     "elegida": true
+    },
+    {
+     "id": "ligera",
+     "modelo": "Gemma 4 12B",
+     "bytes": 11020138609,
+     "elegida": false
+    }
+   ]
+  },
+  {
+   "id": "imagen",
+   "candidato": "imagen-krea2-turbo",
+   "modelo": "Krea 2 Turbo",
+   "estado": "por_instalar",
+   "memoria_minima_gib": null,
+   "opciones": [
+    {
+     "id": "capaz",
+     "modelo": "Krea 2 Turbo",
+     "bytes": 18988960710,
+     "elegida": true
+    },
+    {
+     "id": "ligera",
+     "modelo": "FLUX.2 Klein 4B",
+     "bytes": 4619699951,
+     "elegida": false
+    }
+   ]
+  },
+  {
+   "id": "tts",
+   "candidato": "tts-qwen3-4bit",
+   "modelo": "Qwen3-TTS 1.7B",
+   "estado": "por_instalar",
+   "memoria_minima_gib": null,
+   "opciones": []
+  },
+  {
+   "id": "musica",
+   "candidato": "musica-ace-music-flash",
+   "modelo": "ACE Music v1 Flash",
+   "estado": "por_instalar",
+   "memoria_minima_gib": null,
+   "opciones": [
+    {
+     "id": "capaz",
+     "modelo": "ACE Music v1 Flash",
+     "bytes": 13667240441,
+     "elegida": true
+    },
+    {
+     "id": "ligera",
+     "modelo": "ACE-Step 1.5 Turbo",
+     "bytes": 10025478736,
+     "elegida": false
+    }
+   ]
+  },
+  {
+   "id": "3d",
+   "candidato": "3d-idol",
+   "modelo": "Idol",
+   "estado": "por_instalar",
+   "memoria_minima_gib": null,
+   "opciones": []
+  }
+ ],
+ "motores": [
+  {
+   "id": "rapid-mlx",
+   "nombre": "Rapid-MLX",
+   "descarga_bytes": 400000000,
+   "ocupa_bytes": 1360000000
+  },
+  {
+   "id": "comfyui",
+   "nombre": "ComfyUI",
+   "descarga_bytes": 930000000,
+   "ocupa_bytes": 2150000000
+  },
+  {
+   "id": "mlx-audio",
+   "nombre": "MLX-Audio",
+   "descarga_bytes": 210000000,
+   "ocupa_bytes": 720000000
+  },
+  {
+   "id": "acemusic",
+   "nombre": "ACE Music v1 Flash",
+   "descarga_bytes": 500000000,
+   "ocupa_bytes": 1500000000
+  }
+ ],
+ "modelos": [
+  {
+   "id": "chat-qwen4-35b-a3b",
+   "nombre": "Qwen4 35B A3B",
+   "motor": "rapid-mlx",
+   "repo": "mlx-community/Qwen4-35B-A3B-4bit",
+   "revision": "8f55c0174eea7d6ee46ccaefdc1b59b219800209",
+   "bytes": 32179112232,
+   "falta_bytes": 32179112232,
+   "reutilizado_bytes": 0,
+   "licencia": {
+    "nombre": "Apache 2.0",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE"
+   }
+  },
+  {
+   "id": "imagen-krea2-turbo",
+   "nombre": "Krea 2 Turbo",
+   "motor": "comfyui",
+   "repo": "Comfy-Org/Krea-2",
+   "revision": "588feaf955b08b9ac4723eeb751752ab045dba71",
+   "bytes": 18988960710,
+   "falta_bytes": 18988960710,
+   "reutilizado_bytes": 0,
+   "licencia": {
+    "nombre": "Krea 2 Community License",
+    "url": "https://huggingface.co/Comfy-Org/Krea-2/blob/588feaf955b08b9ac4723eeb751752ab045dba71/LICENSE.pdf"
+   }
+  },
+  {
+   "id": "tts-qwen3-4bit",
+   "nombre": "Qwen3-TTS 1.7B",
+   "motor": "mlx-audio",
+   "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit",
+   "revision": "f35faf19b0cc2160865af64ecf0f22f83d335135",
+   "bytes": 2312056829,
+   "falta_bytes": 2312056829,
+   "reutilizado_bytes": 0,
+   "licencia": {
+    "nombre": "Apache 2.0",
+    "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+   }
+  },
+  {
+   "id": "musica-ace-music-flash",
+   "nombre": "ACE Music v1 Flash",
+   "motor": "acemusic",
+   "repo": "ACE-Music/ACE-Music-V1-Flash",
+   "revision": "c01db1a4d8a63356c1cc624fe7a170b2cb98176d",
+   "bytes": 13667240441,
+   "falta_bytes": 13667240441,
+   "reutilizado_bytes": 0,
+   "licencia": {
+    "nombre": "ACE Music v1 Flash Community License",
+    "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/c01db1a4d8a63356c1cc624fe7a170b2cb98176d/LICENSE"
+   }
+  },
+  {
+   "id": "3d-idol",
+   "nombre": "Idol",
+   "motor": "comfyui",
+   "repo": "Comfy-Org/Idol",
+   "revision": "e907d8dca6c465735eaf4ce9b3a3c2c6401d5705",
+   "bytes": 3779188020,
+   "falta_bytes": 3779188020,
+   "reutilizado_bytes": 0,
+   "licencia": {
+    "nombre": "DINOv3 License",
+    "url": "https://github.com/facebookresearch/dinov3/blob/6876159a11b4df116f30f667f8c9888617df0751/LICENSE.md"
+   }
+  }
+ ],
+ "licencias": [
+  {
+   "id": "krea-2-community-license",
+   "nombre": "Krea 2 Community License",
+   "url": "https://huggingface.co/Comfy-Org/Krea-2/blob/588feaf955b08b9ac4723eeb751752ab045dba71/LICENSE.pdf",
+   "condicion": "Uso comercial permitido si tu empresa factura menos de 1 000 000 USD al año; por encima necesitas una licencia de Krea.",
+   "sha256": "b82a2805162bde714a4eb27b9063c4fc3345d08a30be055134a6160e5430ba74",
+   "bytes": 137711,
+   "revision": "588feaf955b08b9ac4723eeb751752ab045dba71",
+   "modelos": [
+    "Krea 2 Turbo"
+   ],
+   "aceptada": false
+  },
+  {
+   "id": "ace-music-v1-flash-community-license",
+   "nombre": "ACE Music v1 Flash Community License",
+   "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/c01db1a4d8a63356c1cc624fe7a170b2cb98176d/LICENSE",
+   "condicion": "Uso comercial permitido citando acemusic.ai. Desde 500 000 USD de ingresos al año hay que pedir otra licencia. No se puede imitar a artistas reales ni entrenar otros modelos con las canciones.",
+   "sha256": "a1a67b8bb86ac2b13a203a5029acf119c79b72f6e7c8715d848d5fe1316a4f16",
+   "bytes": 14145,
+   "revision": "c01db1a4d8a63356c1cc624fe7a170b2cb98176d",
+   "modelos": [
+    "ACE Music v1 Flash"
+   ],
+   "aceptada": false
+  },
+  {
+   "id": "dinov3-license",
+   "nombre": "DINOv3 License",
+   "url": "https://github.com/facebookresearch/dinov3/blob/6876159a11b4df116f30f667f8c9888617df0751/LICENSE.md",
+   "condicion": "Uso comercial permitido. Prohíbe usos militares, armas y vigilancia ilegal.",
+   "sha256": "25d122eb8f5b880fd23c736fb6ea8018ee45c12237e00b8a86d14c653904999e",
+   "bytes": 7503,
+   "revision": "e907d8dca6c465735eaf4ce9b3a3c2c6401d5705",
+   "modelos": [
+    "Idol"
+   ],
+   "aceptada": false
+  }
+ ],
+ "descarga_bytes": 72966558232,
+ "ocupa_bytes": 76656558232,
+ "biblioteca_por_crear": null,
+ "disponible_bytes": 323354333184,
+ "faltan_bytes": 0,
+ "cabe": true,
+ "motivo": null,
+ "huella": "sha256:80e4cadafe23337a67ee5e4528368a65"
+}

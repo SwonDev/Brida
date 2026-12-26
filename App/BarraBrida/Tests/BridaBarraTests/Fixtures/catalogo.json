@@ -1,0 +1,46 @@
+{
+  "inkling-2-mini": {
+    "motor": "mtplx",
+    "contexto": 262144,
+    "contexto_max": 1048576,
+    "vision": true,
+    "pesos_gib": 18.8,
+    "kv_kib_por_token": 192,
+    "razonamiento_plantilla": {"clave": "reasoning_effort", "mapa": {
+      "off": "none", "minimal": "minimal", "low": "low", "medium": "medium",
+      "high": "high", "xhigh": "xhigh", "none": "none"
+    }},
+    "motores": {"omlx": {}, "mtplx": {}},
+    "motor_elegido": "mtplx",
+    "compartido": {"puerto": 8811, "servicio": "ai.gestor-modelos-app.modelo.inkling-2-mini"}
+  },
+  "hy4-flash": {
+    "motor": "omlx",
+    "contexto": 262144,
+    "vision": true,
+    "pesos_gib": 60.0,
+    "kv_kib_por_token": 64,
+    "razonamiento_plantilla": {"clave": "reasoning_effort", "mapa": {
+      "off": "no_think", "none": "no_think", "minimal": "no_think",
+      "low": "low", "medium": "high", "high": "high", "xhigh": "high"
+    }},
+    "motores": {"llamacpp": {}, "omlx": {}}
+  },
+  "qwen2.5-0.5b-instruct": {
+    "motor": "mlx-serve",
+    "contexto": 32768,
+    "vision": false,
+    "pesos_gib": 0.3,
+    "kv_kib_por_token": 32,
+    "motores": {"llamacpp": {}, "mlx-serve": {}}
+  },
+  "qwen2.5-0.5b-instruct-4bit": {
+    "motor": "omlx",
+    "contexto": 32768,
+    "vision": false,
+    "pesos_gib": 0.2,
+    "kv_kib_por_token": 32,
+    "motores": {"mlx-serve": {}, "omlx": {}}
+  },
+  "modelo-ambiguo": {"ambiguo": true}
+}

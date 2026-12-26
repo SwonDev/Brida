@@ -1,0 +1,8 @@
+Diez flujos oficiales de ComfyUI con las fichas de sus nodos y el grafo que saca de ellos la propia interfaz.
+
+- `flujos`: del paquete `comfyui-workflow-templates-json` 0.1.165 (licencia MIT, Comfy Org), el que trae ComfyUI v0.49.3. Se
+  quitan las notas y los datos de dibujo (posición, color, tamaño).
+- `fichas`: las de los nodos que usan, sacadas de ComfyUI v0.49.3 con `nodos_comfyui.py`, sin arrancar el servidor ni cargar
+  modelos. Se quitan las ayudas y, de las listas largas, las opciones que ningún flujo usa.
+- `interfaz`: el resultado de «Exportar (API)» (`app.graphToPrompt`) en la interfaz de ese ComfyUI, abierta el 22-12-2026 en
+  una carpeta temporal y sin ejecutar nada.

@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "nota": "Corpus fijo de la comparación ciega por perfil. Cada ítem se comprueba de forma determinista: la calidad de un modelo en un ítem es la fracción de palabras clave esperadas presentes (sin distinguir mayúsculas ni acentos). La calidad publicada es el porcentaje medio sobre ítems y repeticiones. Aquí no se ejecuta ningún modelo.",
+ "items": [
+  {"id": "codigo-multiplo", "perfil": "codigo", "tipo": "texto", "prompt": "Responde solo con el número entero resultante de multiplicar 123456 por 789.", "esperado": ["97406784"]},
+  {"id": "codigo-primo", "perfil": "codigo", "tipo": "texto", "prompt": "Responde solo con el número entero resultante de multiplicar 17 por 23.", "esperado": ["391"]},
+  {"id": "codigo-explica-arbol", "perfil": "codigo", "tipo": "texto", "prompt": "Explica en dos frases qué hace una función que recorre un árbol binario y suma los valores de sus nodos.", "esperado": ["árbol", "suma", "nodo"]},
+  {"id": "texto-capital-francia", "perfil": "texto", "tipo": "texto", "prompt": "Di en una frase corta cuál es la capital de Francia.", "esperado": ["parís"]},
+  {"id": "texto-fotosintesis", "perfil": "texto", "tipo": "texto", "prompt": "Resume en una frase qué es la fotosíntesis y qué produce.", "esperado": ["fotosíntesis", "luz", "oxígeno"]},
+  {"id": "texto-planeta-grande", "perfil": "texto", "tipo": "texto", "prompt": "Di en una frase cuál es el planeta más grande del sistema solar.", "esperado": ["júpiter"]},
+  {"id": "vision-color", "perfil": "vision", "tipo": "imagen", "imagen": "imagen.png", "prompt": "¿De qué color es esta imagen? Responde una sola palabra.", "esperado": ["rojo"]},
+  {"id": "vision-describe", "perfil": "vision", "tipo": "imagen", "imagen": "imagen.png", "prompt": "Describe esta imagen en una frase.", "esperado": ["rojo"]}
+ ]
+}

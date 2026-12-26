@@ -1,0 +1,18 @@
+{
+  "version_contrato": 1,
+  "estado": "error",
+  "tarea": "diagnosticar",
+  "resumen": null,
+  "evidencias": [],
+  "propuesta": {
+    "referencia": null,
+    "ids_archivos": [],
+    "motivo": "",
+    "incertidumbres": []
+  },
+  "requiere_confirmacion": true,
+  "error": {
+    "codigo": "entrada",
+    "mensaje": "tarea o versión de contrato no permitidas"
+  }
+}

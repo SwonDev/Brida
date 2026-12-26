@@ -1,0 +1,136 @@
+{
+ "id": "yue2-txt2music",
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "musica",
+ "admite_negativo": false,
+ "admite_loras": false,
+ "carpeta_modelo": "checkpoints",
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "requiere_letra": true,
+ "nodo_checkpoint": "1",
+ "modo": "txt2music",
+ "familias": [
+  "yue2"
+ ],
+ "entradas_requeridas": [],
+ "modelo_oficial": {
+  "nombre": "YuE2 3B"
+ },
+ "parametros": {
+  "duracion": {
+   "tipo": "real",
+   "min": 5.0,
+   "max": 360.0,
+   "defecto": 120.0
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 100,
+   "defecto": 32
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ },
+ "descripcion": "YuE2 3B (ComfyUI, blueprint oficial): canción con estilo y letra ([verse], [chorus]…).",
+ "grafo": {
+  "1": {
+   "class_type": "CheckpointLoaderSimple",
+   "inputs": {
+    "ckpt_name": "$modelo"
+   }
+  },
+  "2": {
+   "class_type": "YuE2GenerateMusic",
+   "inputs": {
+    "clip": [
+     "1",
+     1
+    ],
+    "style": "$prompt",
+    "lyrics": "$letra",
+    "abc": "",
+    "seed": "$seed",
+    "mode": "full",
+    "max_duration": "$duracion",
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 100,
+    "repetition_penalty": 1.2
+   }
+  },
+  "3": {
+   "class_type": "ConditioningZeroOut",
+   "inputs": {
+    "conditioning": [
+     "2",
+     0
+    ]
+   }
+  },
+  "4": {
+   "class_type": "EmptyYuE2LatentAudio",
+   "inputs": {
+    "seconds": [
+     "2",
+     1
+    ],
+    "batch_size": 1
+   }
+  },
+  "5": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "seed": "$seed",
+    "steps": "$pasos",
+    "cfg": 1.0,
+    "sampler_name": "dpm_2",
+    "scheduler": "sgm_uniform",
+    "positive": [
+     "2",
+     0
+    ],
+    "negative": [
+     "3",
+     0
+    ],
+    "latent_image": [
+     "4",
+     0
+    ],
+    "denoise": 1.0
+   }
+  },
+  "6": {
+   "class_type": "VAEDecodeAudio",
+   "inputs": {
+    "samples": [
+     "5",
+     0
+    ],
+    "vae": [
+     "1",
+     2
+    ]
+   }
+  },
+  "7": {
+   "class_type": "SaveAudioAdvanced",
+   "inputs": {
+    "audio": [
+     "6",
+     0
+    ],
+    "filename_prefix": "$prefijo",
+    "format": "flac"
+   }
+  }
+ }
+}

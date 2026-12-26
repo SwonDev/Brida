@@ -1,0 +1,11 @@
+{
+  "version_contrato": 1,
+  "job_id": "gen-91",
+  "estado": "aceptado",
+  "cancelable": true,
+  "posicion": 1,
+  "progreso": { "hechos": 0, "total": 20, "unidad": "pasos" },
+  "red": { "usa": false, "proveedores": [], "peticiones_estimadas": 0, "coste_conocido": null },
+  "lee_llavero": false,
+  "error": null
+}

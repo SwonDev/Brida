@@ -1,0 +1,389 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Mantiene Qwegn (qwegnai/qwegn), el motor de SenseNova Loop 9B, en su última versión estable.
+
+Qwegn publica binarios con firma ad hoc (sin Developer ID), así que se compila desde el código
+fuente de la release, como se hizo con la 0.28.2:
+1. Última release estable de GitHub y el commit de su tag (API). El clon superficial de ese tag
+   tiene que estar exactamente en ese commit.
+2. Compila los kernels Metal y `qwg` en modo release (dependencias fijadas en Package.resolved:
+   swift-argument-parser, swift-collections y swift-jinja).
+3. Deja la versión en ~/AI/runtimes/qwegn/<versión> y la prueba con un modelo real del catálogo
+   (motores_prueba). Solo si genera, mueve el enlace `actual`; la anterior queda en `anterior`.
+   Si la prueba falla, la versión se veta hasta que salga otra; si no hay memoria libre, queda
+   compilada y se prueba en la siguiente pasada. Sin `actual` no hay nada que servir — si la prueba
+   se aplaza y el binario al menos arranca en seco (`--version`), se enlaza ya y queda «pendiente de
+   prueba»: la siguiente pasada ejecuta la prueba completa sobre ella y, si falla, la veta y vuelve a
+   la anterior. La retención (como mucho `actual`, `anterior` y la versión compilada pendiente de
+   prueba) corre en toda salida: las versiones no se acumulan.
+Uso: qwegn-actualizar [--estado | --manual]
+  --manual  acción explícita del usuario: actualiza aunque el motor no se actualice solo
+"""
+from __future__ import annotations
+
+import calendar
+import contextlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+def _brida_lib() -> str:
+    import importlib.util as _iu
+    _dir_bin = os.path.dirname(os.path.realpath(__file__))
+    for _cand in (os.environ.get("GESTOR_LIB"), os.path.dirname(_dir_bin),
+                  os.path.join(os.path.dirname(_dir_bin), "lib")):
+        if _cand and os.path.isdir(os.path.join(_cand, "gestor_modelos")):
+            if _cand not in sys.path:
+                sys.path.insert(0, _cand)
+            return _cand
+    _spec = _iu.find_spec("gestor_modelos")
+    if _spec and _spec.submodule_search_locations:
+        return os.path.dirname(os.path.abspath(next(iter(_spec.submodule_search_locations))))
+    _legado = os.path.expanduser("~/.local/lib")
+    if os.path.isdir(os.path.join(_legado, "gestor_modelos")) and _legado not in sys.path:
+        sys.path.insert(0, _legado)
+    return _legado
+
+_BRIDA_LIB = _brida_lib()
+from harness_mantenimiento import edad_actualizaciones_h
+from gestor_modelos import procedencia
+from gestor_modelos.mantenedores import con_red
+from gestor_modelos.util import candado
+from gestor_modelos.motores_prueba import ESPERA_TRAS_COMPILAR_S, EX_TEMPFAIL, anotar_estado, anotar_fallo, fallo_reciente, probar
+from gestor_modelos.argumentos import revisar
+
+H = os.path.expanduser("~")
+RAIZ = f"{H}/AI/runtimes/qwegn"
+REPO = "qwegnai/qwegn"
+VETOS = f"{RAIZ}/.vetadas.json"
+PENDIENTE = f"{RAIZ}/.prueba-pendiente.json"
+LOG = f"{H}/.minimax/qwegn-actualizar.log"
+SWIFT_ENV = {**os.environ, "PATH": "/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin"}
+
+
+def log(msg: str) -> None:
+    linea = f"[{time.strftime('%F %T')}] {msg}"
+    print(linea, flush=True)
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(linea + "\n")
+
+
+def api(ruta: str):
+    from gestor_modelos import cliente_github
+    return cliente_github.obtener(f"{cliente_github.API_GITHUB}{ruta}", plazo=30)
+
+
+def enlace(cual: str) -> str | None:
+    ruta = f"{RAIZ}/{cual}"
+    return os.readlink(ruta) if os.path.islink(ruta) else None
+
+
+def apuntar(cual: str, carpeta: str) -> None:
+    tmp = f"{RAIZ}/.{cual}.tmp"
+    if os.path.lexists(tmp):
+        os.unlink(tmp)
+    os.symlink(carpeta, tmp)
+    os.replace(tmp, f"{RAIZ}/{cual}")
+
+
+def numeros(v: str) -> tuple:
+    return tuple(int(x) for x in v.split(".") if x.isdigit())
+
+
+def _nombre_simple(nombre: str) -> bool:
+    """True si `nombre` es un nombre simple de versión, apto para operarse de forma segura bajo RAIZ:
+    no vacío, sin separadores de ruta, sin «..» y sin ser «.» (la propia raíz)."""
+    return bool(nombre) and nombre not in (".", "..") and "/" not in nombre and os.sep not in nombre
+
+
+def vetadas() -> set[str]:
+    try:
+        return set(json.load(open(VETOS)))
+    except (OSError, ValueError):
+        return set()
+
+
+def pendiente() -> str | None:
+    """La versión enlazada cuyo prueba completa quedó aplazada («pendiente de prueba»), o None."""
+    try:
+        with open(PENDIENTE, encoding="utf-8") as f:
+            datos = json.load(f)
+        version = str((datos or {}).get("version") or "")
+        return version or None
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def marcar_pendiente(version: str) -> None:
+    tmp = PENDIENTE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"version": version}, f, ensure_ascii=False)
+    os.replace(tmp, PENDIENTE)   # atómica: el marcador nunca queda a medio escribir
+
+
+def desmarcar_pendiente() -> None:
+    with contextlib.suppress(OSError):
+        os.unlink(PENDIENTE)
+
+
+def prueba_pendiente() -> None:
+    """La versión enlazada con la prueba aplazada queda «pendiente de prueba»;
+    esta pasada ejecuta `probar()` sobre ella. Si pasa, se desmarca. Si falla, se veta la versión, se
+    retira su carpeta y se vuelve a la anterior (o se retira el enlace si no hay anterior). Si sigue
+    aplazada, se deja para la siguiente pasada. Un marcador viejo (el enlace cambió) se retira solo."""
+    actual = enlace("actual") or ""
+    marcada = pendiente()
+    if not marcada:
+        return
+    if marcada != actual:
+        desmarcar_pendiente()
+        return
+    estado, detalle = probar("qwegn", f"{RAIZ}/actual/qwg")
+    if estado == "ok":
+        desmarcar_pendiente()
+        log(f"Qwegn {actual} pasó su prueba pendiente ({detalle})")
+        anotar_estado("qwegn", instalada=actual,
+                      resultado=f"prueba completa de {actual}: {detalle}", prueba=detalle)
+    elif estado == "fallo":
+        tmp = VETOS + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(sorted(vetadas() | {actual}), f)
+        os.replace(tmp, VETOS)
+        desmarcar_pendiente()
+        anterior = enlace("anterior")
+        if anterior:
+            apuntar("actual", anterior)   # vuelta atrás a la anterior
+        else:
+            with contextlib.suppress(OSError):
+                os.unlink(os.path.join(RAIZ, "actual"))
+        if _nombre_simple(actual) and procedencia.puesta_por_brida(f"{RAIZ}/{actual}"):   # no se borra a ciegas
+            shutil.rmtree(f"{RAIZ}/{actual}", ignore_errors=True)
+        else:
+            log(f"⛔ {actual!r} no es una versión que compilara Brida; no se borra")
+        log(f"⛔ {actual} falló su prueba pendiente ({detalle}); queda vetada y se vuelve a {anterior or '—'}")
+        anotar_estado("qwegn", instalada=anterior,
+                      resultado=f"{actual} vetada tras su prueba pendiente: {detalle}")
+    else:
+        log(f"{actual} sigue pendiente de prueba ({detalle}); se reintenta en la siguiente pasada")
+
+
+def publicada_en(rel: dict) -> float:
+    """Cuándo se publicó una release; sin una fecha legible cuenta como recién publicada."""
+    try:
+        return float(calendar.timegm(time.strptime(str(rel.get("published_at")), "%Y-%m-%dT%H:%M:%SZ")))
+    except (ValueError, OverflowError):
+        return time.time()
+
+
+def commit_del_tag(tag: str) -> str:
+    ref = api(f"repos/{REPO}/git/ref/tags/{tag}")["object"]
+    while ref["type"] == "tag":   # tag anotado: se sigue hasta el commit
+        ref = api(f"repos/{REPO}/git/tags/{ref['sha']}")["object"]
+    return ref["sha"]
+
+
+def compilar(tag: str, version: str) -> str | None:
+    destino = f"{RAIZ}/{version}"
+    if procedencia.puesta_por_brida(destino):
+        return destino
+    from gestor_modelos import motores   # aquí: `motores` carga `rutas`
+    try:
+        motores.exigir_herramientas_apple(motores.registro()["qwegn"])
+    except motores.SinMotor as e:
+        log(f"⛔ {e}")
+        return None
+    commit = commit_del_tag(tag)
+    obra = f"{RAIZ}/.compilar-{version}"
+    shutil.rmtree(obra, ignore_errors=True)
+    try:
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", tag, f"https://github.com/{REPO}", obra],
+                       check=True, timeout=900, capture_output=True)
+        head = subprocess.run(["git", "-C", obra, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        if head != commit:
+            log(f"⛔ {tag}: el clon está en {head[:12]} y GitHub dice {commit[:12]}; no lo compilo")
+            return None
+        with open(f"{RAIZ}/.compilar-{version}.log", "w") as salida:
+            for orden in (["./Scripts/build_metallib.sh"], ["nice", "-n", "10", "swift", "build", "-j", "2", "-c", "release", "--product", "qwg"]):
+                r = subprocess.run(orden, cwd=obra, stdout=salida, stderr=subprocess.STDOUT, timeout=3600, env=SWIFT_ENV)
+                if r.returncode != 0:
+                    log(f"⛔ {tag}: falló {' '.join(orden)} (registro en {salida.name})")
+                    if con_red():   # al compilar se descargan sus dependencias
+                        anotar_fallo("qwegn", version, "no se pudo compilar")
+                    return None
+        binario = f"{obra}/.build/release/qwg"
+        v = subprocess.run([binario, "--version"], capture_output=True, text=True, timeout=60).stdout.strip()
+        if v != version:
+            log(f"⛔ {tag}: `qwg --version` dice {v!r}")
+            anotar_fallo("qwegn", version, "lo compilado no es esa versión")
+            return None
+        tmp = f"{destino}.tmp"
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+        for f in (binario, f"{obra}/Sources/QWMetal/kernel.metallib", f"{obra}/Sources/QWMetal/kernel_std.metallib",
+                  f"{obra}/LICENSE"):
+            shutil.copy2(f, tmp)
+        subprocess.run(["ditto", f"{obra}/.build/out/Products/Release/qwegine_QWServer.bundle",
+                        f"{tmp}/qwegine_QWServer.bundle"], check=True)
+        swift = subprocess.run(["swift", "--version"], capture_output=True, text=True, env=SWIFT_ENV).stdout.splitlines()
+        with open(f"{tmp}/ORIGEN.txt", "w", encoding="utf-8") as f:
+            f.write(f"Qwegn {tag} compilado desde el código fuente (commit {commit}) el {time.strftime('%F')} "
+                    f"con {(swift or ['Swift'])[0].split('Apple ')[-1]}.\n")
+        os.replace(tmp, destino)
+        log(f"{tag} compilado en {destino.replace(H, '~')}")
+        return destino
+    finally:
+        shutil.rmtree(obra, ignore_errors=True)
+
+
+def limpiar(pendiente: str | None = None) -> None:
+    """Solo borra lo que compiló Brida; lo demás que haya en la carpeta es de la persona.
+    Retención vigente: como mucho `actual`, `anterior` y la versión compilada pendiente de prueba
+    (la que se probará en la pasada siguiente; borrarla antes impediría esa prueba). Si falta `actual`
+    no hay nada en uso, así que también se conserva la versión compilada más reciente —esa es la que el
+    vigilante reenlaza a `actual` cuando pase la prueba de humo."""
+    protegidas = {v for v in (enlace("actual"), enlace("anterior"), pendiente) if v}
+    if not enlace("actual"):
+        compiladas = [d for d in os.listdir(RAIZ)
+                      if not d.startswith(".") and procedencia.puesta_por_brida(f"{RAIZ}/{d}")
+                      and os.path.isfile(f"{RAIZ}/{d}/qwg")]
+        if compiladas:
+            protegidas.add(max(compiladas, key=numeros))
+    from gestor_modelos.tabla_procesos import salida_ps   # exacta: `ruta/` se compara byte a byte
+    procesos = salida_ps(["ps", "-axo", "command="], exacta=True)
+    for d in os.listdir(RAIZ):
+        ruta = f"{RAIZ}/{d}"
+        propia = procedencia.puesta_por_brida(ruta) or (d.endswith(".tmp") and d[0].isdigit())   # o una copia a medias
+        if d.startswith(".") or d in protegidas or not propia or f"{ruta}/" in procesos:
+            continue
+        shutil.rmtree(ruta, ignore_errors=True)
+        log(f"borrada la versión vieja {d}")
+
+
+def enlazar_si_arranca(destino: str, version: str) -> bool:
+    """Prueba de humo de arranque en seco: si `qwg --version` responde, enlaza `actual`
+    a la versión compilada —sin `actual` no hay nada que servir— y queda «pendiente de prueba»: la
+    siguiente pasada ejecuta `prueba_pendiente()` sobre ella (veta y vuelta atrás si falla). True si enlazó."""
+    try:
+        r = subprocess.run([f"{destino}/qwg", "--version"], capture_output=True, text=True,
+                           timeout=60, env=SWIFT_ENV)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    if r.returncode != 0:
+        return False
+    apuntar("actual", version)
+    marcar_pendiente(version)   # la prueba completa corre en la siguiente pasada
+    log(f"Qwegn enlazado a {version} (arranca en seco; la prueba queda pendiente)")
+    anotar_estado("qwegn", instalada=version, resultado=f"{version} enlazada, arranca; prueba pendiente",
+                  prueba="arranque en seco")
+    return True
+
+
+def main() -> int:
+    actual = enlace("actual") or ""
+    if "--estado" in sys.argv:
+        print(f"qwegn actual={actual or '—'} anterior={enlace('anterior') or '—'}")
+        return 0
+
+    from gestor_modelos import motores_desinstalados
+    if motivo := motores_desinstalados.frenado("qwegn", "Qwegn"):
+        print(motivo)
+        return 0
+    if motivo := procedencia.motivo("qwegn", RAIZ, "Qwegn"):
+        print(motivo)
+        return 0
+    ajena = procedencia.es_suya(RAIZ)   # la persona ha pedido pasar a la de Brida, sea más nueva o no
+
+    prueba_pendiente()   # la prueba aplazada de la versión enlazada corre en esta pasada
+    actual = enlace("actual") or ""   # la prueba pendiente puede haber vetado la
+                                      # versión enlazada y vuelto atrás; el enlace en disco manda, no el viejo.
+    from gestor_modelos.motores import etiqueta_estable, solo_manual   # aquí: `motores` carga `rutas`
+    # Se compila código recién publicado: la pasada automática espera la edad mínima, como con los demás programas.
+    limite = time.time() - (0 if "--manual" in sys.argv else edad_actualizaciones_h() * 3600)
+    try:
+        publicadas = api(f"repos/{REPO}/releases?per_page=10")
+    except Exception as error:
+        from gestor_modelos import cliente_github
+        if not cliente_github.es_pasajero(error):
+            raise
+        print(f"Qwegn: no se puede consultar GitHub ahora ({error})")
+        return EX_TEMPFAIL
+    rel = next((r for r in publicadas
+                # reloj: una versión recién publicada espera, diga lo que diga la fecha
+                if publicada_en(r) <= limite and not r.get("draft") and not r.get("prerelease") and etiqueta_estable(r["tag_name"])), None)
+    if not rel:
+        log("ninguna release estable")
+        return 0
+    tag, version = rel["tag_name"], rel["tag_name"].lstrip("v")
+    if not _nombre_simple(version):   # una etiqueta que no es un nombre simple
+        log(f"⛔ la etiqueta {tag!r} no es un nombre de versión simple; no la proceso")
+        return 0
+    anotar_estado("qwegn", instalada=actual, publicada=version)
+    if actual and not ajena and numeros(version) <= numeros(actual):
+        anotar_estado("qwegn", resultado="al día")
+        limpiar()   # la retención corre en toda salida; las versiones no se acumulan
+        print(f"Qwegn {actual} al día")
+        return 0
+    from gestor_modelos.motores import desvetar_probada, version_frenada
+    if version in vetadas() or ("--manual" not in sys.argv and version_frenada("qwegn", version)):
+        print(f"Qwegn {version} falló su prueba en este Mac; espero a la siguiente")
+        limpiar()
+        return 0
+    motivo = solo_manual("qwegn", actual, sys.argv)
+    if motivo:
+        anotar_estado("qwegn", resultado=f"{version} disponible, sin actualización automática: {motivo}"[:200])
+        print(f"Qwegn {version} disponible, sin actualización automática: {motivo}")
+        return 0
+    if suya := procedencia.motivo_carpeta("Qwegn", f"{RAIZ}/{version}"):
+        anotar_estado("qwegn", resultado=suya)
+        print(suya)
+        return 0
+    if "--manual" not in sys.argv and fallo_reciente("qwegn", version, ESPERA_TRAS_COMPILAR_S):
+        print(f"Qwegn {version} no se pudo compilar hace poco; se reintenta más tarde")
+        return EX_TEMPFAIL
+    destino = compilar(tag, version)
+    if not destino:
+        anotar_estado("qwegn", resultado=f"no pude compilar la {version}")
+        return 1 if con_red() else EX_TEMPFAIL
+    estado, detalle = probar("qwegn", f"{destino}/qwg")
+    if estado == "aplazada":
+        log(f"{version} compilada; la prueba queda para la siguiente pasada ({detalle})")
+        # sin `actual` no hay nada que servir. Si la prueba se aplaza y el binario
+        # al menos arranca en seco (`--version` responde), se enlaza ya —esa es la prueba de humo de
+        # los runtimes— y la prueba completa corre en la siguiente pasada; `anterior` es la vuelta
+        # atrás si algo falla después.
+        if not actual and enlazar_si_arranca(destino, version):
+            limpiar()
+            return 0
+        anotar_estado("qwegn", resultado=f"{version} lista, pendiente de prueba ({detalle})")
+        limpiar(version)   # la versión compilada se conserva: su prueba corre en la pasada siguiente
+        return EX_TEMPFAIL
+    if estado == "fallo":
+        tmp = VETOS + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(sorted(vetadas() | {version}), f)
+        os.replace(tmp, VETOS)   # atómica como el resto de escrituras
+        shutil.rmtree(destino, ignore_errors=True)
+        log(f"⛔ {version} no pasa la prueba ({detalle}); sigo con {actual}")
+        anotar_estado("qwegn", resultado=f"{version} descartada: {detalle}")
+        limpiar()   # la retención corre en toda salida
+        return 1
+    if actual:
+        apuntar("anterior", actual)
+    apuntar("actual", version)
+    desmarcar_pendiente()   # la versión nueva pasó su prueba completa: el marcador viejo, sin sujeto
+    desvetar_probada("qwegn", version)
+    log(f"Qwegn {actual or '—'} → {version} ({detalle})")
+    anotar_estado("qwegn", instalada=version, resultado=f"actualizado de {actual} a {version}", prueba=detalle)
+    limpiar()
+    return 0
+
+
+if __name__ == "__main__":
+    _r = revisar("qwegn-actualizar", sys.argv[1:], __doc__, {"--estado", "--manual"})
+    if _r is not None:
+        raise SystemExit(_r)
+    with candado("qwegn-actualizar"):
+        raise SystemExit(main())

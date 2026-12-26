@@ -1,0 +1,215 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Mantiene Strata (Niko1221/Strata), el motor Metal de Qwen3.8 Flash Next, en su última versión.
+
+Usa el actualizador oficial de Strata: lee su feed FIRMADO (claves integradas), descarga el
+motor y el «control», comprueba el SHA-256 y solo cambia de versión tras una prueba de
+arranque propia. Aquí se añade lo que el oficial no sabe de este Mac:
+- La carpeta de componentes es la del almacenamiento configurado (STRATA_COMPONENTS_DIR del catálogo). Sin ella,
+  instalaría un motor nuevo bajo ~.
+- Nunca para un modelo cargado (sin --stop-model ni --start-again) y solo actualiza con la
+  memoria libre, porque su prueba de arranque carga el modelo.
+- Después, prueba de humo propia con el servicio real (motores_prueba). Si no genera, vuelve
+  a la versión anterior con `strata components rollback`, comprueba que ha vuelto y no lo repite con esa versión.
+Uso: strata-actualizar [--comprobar | --manual]
+  --manual  acción explícita del usuario: actualiza aunque el motor no se actualice solo
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+
+def _brida_lib() -> str:
+    import importlib.util as _iu
+    _dir_bin = os.path.dirname(os.path.realpath(__file__))
+    for _cand in (os.environ.get("GESTOR_LIB"), os.path.dirname(_dir_bin),
+                  os.path.join(os.path.dirname(_dir_bin), "lib")):
+        if _cand and os.path.isdir(os.path.join(_cand, "gestor_modelos")):
+            if _cand not in sys.path:
+                sys.path.insert(0, _cand)
+            return _cand
+    _spec = _iu.find_spec("gestor_modelos")
+    if _spec and _spec.submodule_search_locations:
+        return os.path.dirname(os.path.abspath(next(iter(_spec.submodule_search_locations))))
+    _legado = os.path.expanduser("~/.local/lib")
+    if os.path.isdir(os.path.join(_legado, "gestor_modelos")) and _legado not in sys.path:
+        sys.path.insert(0, _legado)
+    return _legado
+
+_BRIDA_LIB = _brida_lib()
+from gestor_modelos import rutas
+from gestor_modelos.util import candado
+from gestor_modelos.motores_prueba import EX_TEMPFAIL, anotar_estado, memoria_libre, modelos_con_motor, probar
+from gestor_modelos.argumentos import revisar
+
+H = os.path.expanduser("~")
+STRATA = f"{H}/.local/bin/strata"
+LOG = f"{H}/.minimax/strata-actualizar.log"
+
+
+def log(msg: str) -> None:
+    linea = f"[{time.strftime('%F %T')}] {msg}"
+    print(linea, flush=True)
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(linea + "\n")
+
+
+def strata(*args: str, timeout: int = 120) -> dict:
+    modelos = modelos_con_motor("strata")
+    entorno = dict((modelos[0][1].get("entorno") if modelos else None) or {})
+    if not entorno.get("STRATA_COMPONENTS_DIR"):
+        print("Strata: ningún modelo del catálogo fija STRATA_COMPONENTS_DIR; no actualizo para no instalar bajo ~")
+        raise SystemExit(EX_TEMPFAIL)
+    orden = [STRATA, *args, "--output", "json"]
+    r = subprocess.run(orden, capture_output=True, text=True, timeout=timeout, cwd=rutas.cwd_seguro(),
+                       env={**os.environ, **entorno}, stdin=subprocess.DEVNULL)
+    try:
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return {"ok": False, "problem": (r.stdout + r.stderr)[-400:]}
+
+
+def version(bloque) -> str:
+    if isinstance(bloque, dict):
+        return str(bloque.get("version") or "")
+    return str(bloque or "")
+
+
+def clave_veto(pieza: str, v: str) -> str:
+    """El motor («engine») y su programa de control («control») llevan versiones distintas: un veto es de uno de los dos."""
+    return v if pieza == "engine" else f"{pieza}-{v}"
+
+
+def puestas(piezas) -> dict[str, str] | None:
+    """La versión instalada de cada pieza (vacía si no está), según el propio Strata; `None` si no responde."""
+    plan = strata("update", "--check")
+    if not plan.get("ok"):
+        return None
+    return {p: version((plan.get(p) or {}).get("installed")) for p in piezas}
+
+
+def volver(cambio: dict[str, list[str]], perfil: str) -> bool:
+    """Vuelve a las versiones anteriores. Lo que cuenta es lo que queda instalado, no lo que responde el programa."""
+    vuelta = strata("components", "rollback", "--model-config", perfil, timeout=1800)
+    quedan = puestas(cambio)
+    if quedan is not None and all(quedan[p] == antes for p, (antes, _) in cambio.items()):
+        return True
+    log(f"⛔ la vuelta atrás no terminó: queda {quedan} y debía quedar { {p: a for p, (a, _) in cambio.items()} } "
+        f"({str(vuelta.get('problem') or vuelta)[:200]})")
+    return False
+
+
+def juzgar(cambio: dict[str, list[str]], perfil: str) -> int:
+    """La prueba con un modelo de lo recién puesto (`cambio`: de qué versión a cuál, por pieza): se queda, se vuelve atrás
+    o, si ahora no se puede hacer, se anota para la pasada siguiente. No se sabe qué pieza falla: se vetan todas."""
+    from gestor_modelos.motores import desvetar_probada, vetar_version
+    anterior, nueva = cambio.get("engine") or next(iter(cambio.values()))
+    estado, detalle = probar("strata")
+    if estado == "aplazada":
+        anotar_estado("strata", instalada=nueva, resultado=f"{nueva} puesta, pendiente de prueba ({detalle})"[:200],
+                      pendiente=cambio)
+        print(f"Strata {nueva} puesta; su prueba queda pendiente ({detalle})")
+        return EX_TEMPFAIL
+    if estado == "ok":
+        log(f"Strata {anterior} → {nueva} ({detalle})")
+        anotar_estado("strata", instalada=nueva, resultado=f"actualizado de {anterior} a {nueva}", prueba=detalle,
+                      pendiente=None)
+        for pieza, (_, puesta) in cambio.items():
+            desvetar_probada("strata", clave_veto(pieza, puesta))
+        return 0
+    log(f"⛔ {nueva} no pasa la prueba ({detalle})")
+    for pieza, (_, puesta) in cambio.items():
+        vetar_version("strata", clave_veto(pieza, puesta), detalle)
+    if volver(cambio, perfil):
+        anotar_estado("strata", instalada=anterior, pendiente=None,
+                      resultado=f"{nueva} descartada y vuelta a {anterior}: {detalle}"[:200])
+    else:
+        anotar_estado("strata", instalada=nueva, resultado=f"{nueva} falla y no se pudo volver a {anterior}"[:200],
+                      pendiente=cambio)   # la pasada siguiente lo vuelve a intentar
+    return 1
+
+
+def prueba_pendiente() -> int | None:
+    """Termina la prueba que se aplazó al poner la versión instalada; `None` si no hay ninguna."""
+    from gestor_modelos import motores_prueba
+    from gestor_modelos.util import leer_json
+    cambio = ((leer_json(motores_prueba.ESTADO, {}) or {}).get("strata") or {}).get("pendiente")
+    modelos = modelos_con_motor("strata")
+    if not isinstance(cambio, dict) or not cambio or not modelos or "--comprobar" in sys.argv:
+        return None
+    quedan = puestas(cambio)
+    if quedan is None:
+        print("Strata no dice qué versión tiene puesta; su prueba queda pendiente")
+        return EX_TEMPFAIL
+    if not any(quedan[p] == nueva for p, (_, nueva) in cambio.items()):   # no se llegó a poner, o lo cambió otra cosa
+        anotar_estado("strata", pendiente=None)
+        return None
+    return juzgar(cambio, modelos[0][1].get("ruta"))
+
+
+def main() -> int:
+    from gestor_modelos import motores_desinstalados
+    if motivo := motores_desinstalados.frenado("strata", "Strata"):
+        print(motivo)
+        return 0
+    if (codigo := prueba_pendiente()) is not None:
+        return codigo
+    plan = strata("update", "--check")
+    motor, control = plan.get("engine") or {}, plan.get("control") or {}
+    cambio = {p: [version(b.get("installed")), version(b.get("offered"))] for p, b in (("engine", motor), ("control", control))
+              if b.get("status") in ("available", "install")}
+    instalada = version(motor.get("installed")) or version(control.get("installed"))
+    publicada = version(motor.get("offered")) or version(control.get("offered"))
+    anotar_estado("strata", instalada=instalada, publicada=publicada)
+    if not plan.get("ok") or not cambio:
+        if not plan.get("ok"):
+            log(f"no pude leer el feed: {plan.get('problem')}")
+        anotar_estado("strata", resultado="al día" if plan.get("ok") else "sin acceso al feed")
+        print(f"Strata {instalada} al día" if plan.get("ok") else "Strata: sin acceso al feed")
+        return 0 if plan.get("ok") else EX_TEMPFAIL
+    if "--comprobar" in sys.argv:
+        nombres = {"engine": "motor", "control": "control"}
+        print(f"Strata {instalada} → {publicada} disponible ({', '.join(nombres[p] for p in cambio)})")
+        return 0
+    from gestor_modelos.motores import solo_manual, version_frenada   # aquí: `motores` carga `rutas`, que mira el volumen
+    # El programa de Strata pone todas las piezas a la vez: basta una vetada para no lanzarlo.
+    frenos = [f for p, (_, nueva) in cambio.items() if (f := version_frenada("strata", clave_veto(p, nueva)))]
+    if "--manual" not in sys.argv and (freno := next(iter(frenos), None)):
+        anotar_estado("strata", resultado=f"{publicada} no se instala: {freno}"[:200])
+        print(f"Strata {publicada} no se instala: {freno}")
+        return 0
+    motivo_manual = solo_manual("strata", instalada, sys.argv)
+    if motivo_manual:
+        anotar_estado("strata", resultado=f"{publicada} disponible, sin actualización automática: {motivo_manual}"[:200])
+        print(f"Strata {publicada} disponible, sin actualización automática: {motivo_manual}")
+        return 0
+    libre, motivo = memoria_libre()
+    if not libre:
+        anotar_estado("strata", resultado=f"{publicada} disponible; espero a que no haya modelos cargados")
+        print(f"Strata {publicada} disponible; aplazada ({motivo})")
+        return EX_TEMPFAIL
+    perfil = modelos_con_motor("strata")[0][1].get("ruta")
+    # Antes de ponerla: si algo corta esto, la pasada siguiente sabe que hay una versión sin probar.
+    anotar_estado("strata", pendiente=cambio)
+    res = strata("update", "--yes", "--model-config", perfil, timeout=3600)
+    if not res.get("ok"):
+        log(f"⛔ la actualización oficial no terminó: {str(res.get('problem') or res)[:300]}")
+        anotar_estado("strata", resultado=f"{publicada} no se instaló (lo dice Strata)")
+        codigo = prueba_pendiente()   # pudo quedarse a medias, con una pieza nueva y otra no
+        return 1 if codigo is None else codigo
+    return juzgar(cambio, perfil)
+
+
+if __name__ == "__main__":
+    _r = revisar("strata-actualizar", sys.argv[1:], __doc__, {"--comprobar", "--manual"})
+    if _r is not None:
+        raise SystemExit(_r)
+    # La carpeta de componentes puede estar en un disco que solo «Acceso almacenamiento» puede leer.
+    if os.path.isfile(rutas.ACCESO) and not rutas.aislado() and os.environ.get("BRIDA_ACCESO") != "1":
+        os.environ["BRIDA_ACCESO"] = "1"
+        os.execv(rutas.ACCESO, [rutas.ACCESO, rutas.orden_propia("strata-actualizar"), *sys.argv[1:]])
+    with candado("strata-actualizar"):
+        raise SystemExit(main())

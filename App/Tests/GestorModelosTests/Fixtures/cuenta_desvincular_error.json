@@ -1,0 +1,17 @@
+{
+  "version_contrato": 1,
+  "proveedor": "civitai",
+  "vinculada": false,
+  "usuario": null,
+  "fecha": null,
+  "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": null
+  },
+  "error": {
+    "codigo": "rechazada",
+    "mensaje": "el proveedor no aceptó la solicitud"
+  }
+}

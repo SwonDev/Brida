@@ -1,0 +1,118 @@
+{
+ "actualizado de {1} a {2}": [
+  "updated from {1} to {2}",
+  "已从 {1} 更新到 {2}"
+ ],
+ "Brida lo comprueba sola una vez al día": [
+  "Brida checks it on its own once a day",
+  "Brida 每天自动检查一次"
+ ],
+ "no terminó a tiempo": [
+  "it didn’t finish in time",
+  "未能按时完成"
+ ],
+ "no arrancó: {1}": [
+  "it didn’t start: {1}",
+  "未能启动：{1}"
+ ],
+ "falta en el disco el modelo con el que se comprueba (Qwen3.5 2B de 4 bits)": [
+  "the model used to check it (Qwen3.5 2B, 4-bit) isn’t on the disk",
+  "磁盘上缺少用于检查的模型（Qwen3.5 2B，4 位）"
+ ],
+ "{1}; no se pudo volver a la versión anterior ({2})": [
+  "{1}; couldn’t go back to the previous version ({2})",
+  "{1}；无法恢复到上一版本（{2}）"
+ ],
+ "la persona lo desinstaló": [
+  "you uninstalled it",
+  "你已将其卸载"
+ ],
+ "se está usando": [
+  "it’s in use",
+  "正在使用中"
+ ],
+ "la persona no quiere que se actualice sola": [
+  "you chose not to update it automatically",
+  "你已选择不自动更新"
+ ],
+ "la persona volvió a la versión anterior": [
+  "you went back to the previous version",
+  "你已恢复到上一版本"
+ ],
+ "la memoria está al límite": [
+  "memory is at its limit",
+  "内存已达上限"
+ ],
+ "{1}: mantenimiento.verificacion es {tipo: {2}} o null": [
+  "{1}: mantenimiento.verificacion is {tipo: {2}} or null",
+  "{1}：mantenimiento.verificacion 应为 {tipo: {2}} 或 null"
+ ],
+ "{1}: la verificación commit_exacto exige la referencia de dónde sale el commit": [
+  "{1}: commit_exacto verification requires a reference to where the commit comes from",
+  "{1}：commit_exacto 验证需要注明提交的来源"
+ ],
+ "pasó la prueba": [
+  "it passed the test",
+  "已通过测试"
+ ],
+ "se conserva {1}; {2} no se activa: {3}": [
+  "{1} is kept; {2} isn’t activated: {3}",
+  "保留 {1}；不启用 {2}：{3}"
+ ],
+ "sin versión": [
+  "no version",
+  "无版本"
+ ],
+ "no hay conexión": [
+  "there’s no connection",
+  "没有网络连接"
+ ],
+ "no se pudo instalar hace poco; se reintenta más tarde": [
+  "it couldn’t be installed recently; it will be tried again later",
+  "最近安装失败；稍后会重试"
+ ],
+ "no se pudo instalar": [
+  "it couldn’t be installed",
+  "无法安装"
+ ],
+ "Qwegn {1} no se pudo compilar hace poco; se reintenta más tarde": [
+  "Qwegn {1} couldn’t be built recently; it will be tried again later",
+  "Qwegn {1} 最近编译失败；稍后会重试"
+ ],
+ "megakernel {1} no se pudo instalar hace poco; se reintenta más tarde": [
+  "megakernel {1} couldn’t be installed recently; it will be tried again later",
+  "megakernel {1} 最近安装失败；稍后会重试"
+ ],
+ "Strata no dice qué versión tiene puesta; su prueba queda pendiente": [
+  "Strata doesn’t say which version is in place; its test is still pending",
+  "Strata 未说明当前使用的版本；测试仍待进行"
+ ],
+ "{1}: no se pudo compilar": [
+  "{1}: it couldn’t be built",
+  "{1}：无法编译"
+ ],
+ "{1}: lo compilado no es esa versión": [
+  "{1}: the build isn’t that version",
+  "{1}：编译结果不是该版本"
+ ],
+ "{1}: no se pudo crear su entorno": [
+  "{1}: its environment couldn’t be created",
+  "{1}：无法创建其环境"
+ ],
+ "la versión que pusiste tú no responde": [
+  "the version you set up isn’t responding",
+  "你设置的版本没有响应"
+ ],
+ "{1} {2}, verificada e instalada según el registro de runtimes-locales": [
+  "{1} {2}, verified and installed according to the runtimes-locales log",
+  "{1} {2}，根据 runtimes-locales 的记录已验证并安装"
+ ],
+ "Qwegn: no se puede consultar GitHub ahora ({1})": [
+  "Qwegn: GitHub can’t be reached right now ({1})",
+  "Qwegn：目前无法访问 GitHub（{1}）"
+ ],
+ "Splash: no se puede consultar GitHub ahora ({1})": [
+  "Splash: GitHub can’t be reached right now ({1})",
+  "Splash：目前无法访问 GitHub（{1}）"
+ ]
+}

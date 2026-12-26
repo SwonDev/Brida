@@ -1,0 +1,17 @@
+mcode-servidor — gestor de modelos locales de una instancia (una por harness).
+
+  mcode-servidor                                  levanta el gestor de la instancia (demonio)
+  mcode-servidor --instancia <nombre>             elige la instancia (mcode, omp, gentle-shell…)
+  mcode-servidor --estado | --parar | --descargar estado, parada o descarga de su gestor
+  mcode-servidor --prever <modelo> [--motor m] [--contextos a,b]
+                                                  solo lectura: qué memoria pide y si cabe
+  mcode-servidor --servir-modelo <id> --puerto <p> [--motor m] [--binario ruta]
+                                                  sirve un modelo con su motor (LaunchAgent)
+  mcode-servidor --servir-imagen <id> --puerto <p> sirve un modelo de imagen
+  mcode-servidor --probar-spec <id> --puerto <p>  prueba una spec sin publicarla
+  mcode-servidor --motor-simulado --puerto <p>    motor de prueba (solo con GESTOR_PRUEBA)
+  mcode-servidor --conversion <orden>            planificar, ejecutar, estado, cancelar, revertir o trabajar
+                                                  (convierte y cuantiza sin borrar el original)
+
+Con -h, --help o help se muestra esta ayuda sin levantar nada; una opción desconocida
+también la muestra y sale con 2.

@@ -1,0 +1,2842 @@
+{
+ "{1} no arrancó a tiempo": [
+  "{1} didn’t start in time",
+  "{1} 未能及时启动"
+ ],
+ "no hay ningún modelo instalado": [
+  "no model is installed",
+  "没有已安装的模型"
+ ],
+ "hay una prueba de modelos en curso": [
+  "a model test is in progress",
+  "模型测试进行中"
+ ],
+ "hay modelos respondiendo: no cargo otro ahora": [
+  "some models are responding: no other one is loaded now",
+  "有模型正在响应：现在不加载其他模型"
+ ],
+ "no hay puerto de prueba libre": [
+  "no free test port",
+  "没有可用的测试端口"
+ ],
+ "no cabe sin desplazar a otro modelo": [
+  "it doesn’t fit without displacing another model",
+  "不移走其他模型就放不下"
+ ],
+ "el servidor de prueba salió con {1}": [
+  "the test server exited with {1}",
+  "测试服务器以 {1} 退出"
+ ],
+ "descargado al terminar": [
+  "unloaded when finished",
+  "完成后已移出内存"
+ ],
+ "sin agente": [
+  "no agent",
+  "没有智能体"
+ ],
+ "la transferencia terminó con error (red, hueco en el Hub o un archivo que no cuadra) y la cola quedó en «fallo»": [
+  "the transfer ended with an error (network, a gap on the Hub or a file that doesn’t match) and the queue was left as failed",
+  "传输出错结束（网络、Hub 上缺少内容或文件不符），队列状态为失败"
+ ],
+ "el proceso de la descarga sigue vivo pero no actualiza su avance: la conexión se quedó colgada o el trabajador espera a un motor": [
+  "the download process is still alive but its progress isn’t moving: the connection hung or the worker is waiting for an engine",
+  "下载进程仍在运行但没有进展：连接已挂起，或工作进程在等待引擎"
+ ],
+ "Motor caído": [
+  "Engine down",
+  "引擎已停止"
+ ],
+ "el servicio del modelo salió con error o su proceso desapareció; launchd no lo ha relanzado": [
+  "the model service exited with an error or its process disappeared; launchd hasn’t restarted it",
+  "模型服务出错退出或其进程已消失；launchd 没有重新启动它"
+ ],
+ "el servicio está en marcha pero no responde: el motor está bloqueado o a medio arrancar": [
+  "the service is running but isn’t responding: the engine is blocked or half started",
+  "服务正在运行但没有响应：引擎卡住或尚未完全启动"
+ ],
+ "el gestor no está en marcha y launchd no lo ha relanzado (la última parada salió con 0)": [
+  "the manager isn’t running and launchd hasn’t restarted it",
+  "管理器未运行，launchd 也没有重新启动它"
+ ],
+ "Generación sin memoria": [
+  "Generation out of memory",
+  "生成时内存不足"
+ ],
+ "la guardia de memoria no dejó sitio: los chats cargados reservan lo que la generación necesita y no se desplaza a nadie": [
+  "the memory guard left no room: the loaded chats reserve what the generation needs, and nobody is displaced",
+  "内存保护没有留出空间：已加载的聊天占用了生成所需的内存，且不会移走任何模型"
+ ],
+ "Servicio de voz caído": [
+  "Voice service down",
+  "语音服务已停止"
+ ],
+ "el registro del servicio de voz apunta a un proceso que ya no existe o a un puerto que no escucha": [
+  "the voice service record points to a process that no longer exists or a port that isn’t listening",
+  "语音服务记录指向已不存在的进程或未监听的端口"
+ ],
+ "Haru caído": [
+  "Haru down",
+  "Haru 已停止"
+ ],
+ "el registro de Haru apunta a un proceso que ya no existe; el ejecutor se apagó o lo cerró algo": [
+  "the Haru record points to a process that no longer exists; the runner shut down or something closed it",
+  "Haru 记录指向已不存在的进程；执行程序已关闭或被其他程序关闭"
+ ],
+ "Almacenamiento no conectado": [
+  "Storage not connected",
+  "存储未连接"
+ ],
+ "el disco de los pesos no está conectado, hay otro en su lugar o no responde": [
+  "the disk with the weights isn’t connected, another one is in its place, or it isn’t responding",
+  "存放权重的磁盘未连接、其位置上是另一个磁盘，或它没有响应"
+ ],
+ "Caché corrupta": [
+  "Damaged cache",
+  "缓存已损坏"
+ ],
+ "un archivo de estado o un enlace de la caché de HF quedó a medias y su lectura falla": [
+  "a state file or a Hugging Face cache link was left half written and can’t be read",
+  "某个状态文件或 Hugging Face 缓存链接未写完，无法读取"
+ ],
+ "Permisos del estado": [
+  "State permissions",
+  "状态文件权限"
+ ],
+ "el estado del gestor tiene permisos de grupo u otros: debería ser 0700 en carpetas y 0600 en archivos": [
+  "the manager’s state has group or other permissions: it should be 0700 for folders and 0600 for files",
+  "管理器的状态文件带有组或其他用户权限：文件夹应为 0700，文件应为 0600"
+ ],
+ "Modelo incompatible con su motor": [
+  "Model incompatible with its engine",
+  "模型与其引擎不兼容"
+ ],
+ "el motor elegido no está instalado o no figura entre los motores del modelo": [
+  "the chosen engine isn’t installed or isn’t among the model’s engines",
+  "所选引擎未安装，或不在该模型的引擎之中"
+ ],
+ "una descarga": [
+  "a download",
+  "一个下载"
+ ],
+ "el gestor mcode-servidor": [
+  "the mcode-servidor manager",
+  "管理器 mcode-servidor"
+ ],
+ "el servicio de voz": [
+  "the voice service",
+  "语音服务"
+ ],
+ "la conversación era con Fish Realtime: vuelve a iniciarla desde Voz": [
+  "the conversation was with Fish Realtime: start it again from Voice",
+  "该对话使用的是 Fish Realtime：请在“语音”中重新开始"
+ ],
+ "el servicio de Haru": [
+  "the Haru service",
+  "Haru 服务"
+ ],
+ "hay otro volumen en la ruta del almacenamiento de datos: no se desmonta solo, revisa los volúmenes conectados": [
+  "another volume is at the data storage path: it isn’t unmounted automatically, check the connected volumes",
+  "数据存储路径上是另一个卷：不会自动卸载，请检查已连接的卷"
+ ],
+ "el volumen del almacenamiento de datos no responde; comprueba la conexión": [
+  "the data storage volume isn’t responding; check the connection",
+  "数据存储卷没有响应；请检查连接"
+ ],
+ "el volumen del almacenamiento de datos no está montado": [
+  "the data storage volume isn’t mounted",
+  "数据存储卷未挂载"
+ ],
+ "el almacenamiento de datos ({1})": [
+  "the data storage ({1})",
+  "数据存储（{1}）"
+ ],
+ "Devolver mcode a su estado anterior: si estaba cargado antes, NUNCA se descarga; si lo usan los workers, no se toca": [
+  "Return mcode to its previous state: if it was loaded before, it’s never unloaded; if workers are using it, it isn’t touched",
+  "将 mcode 恢复到之前的状态：若之前已加载则绝不卸载；若工作进程正在使用则不改动"
+ ],
+ "Descargar el LaunchAgent que la reparación cargó (no estaba cargado antes), si no está en uso": [
+  "Unload the LaunchAgent that the repair loaded (it wasn’t loaded before), if it isn’t in use",
+  "如未在使用，卸载修复时加载的 LaunchAgent（之前未加载）"
+ ],
+ "Reintentar la descarga desde sus tramos guardados": [
+  "Retry the download from its saved parts",
+  "从已保存的分段重试下载"
+ ],
+ "la fila sale de «fallo» y su avance se actualiza": [
+  "the item leaves the failed state and its progress updates",
+  "该项不再是失败状态，并更新进度"
+ ],
+ "Pausar y reanudar la transferencia atascada": [
+  "Pause and resume the stuck transfer",
+  "暂停并继续卡住的传输"
+ ],
+ "la fila actualiza su avance y sigue en curso o en cola": [
+  "the item updates its progress and is still in progress or queued",
+  "该项更新进度，并继续进行或排队"
+ ],
+ "Relanzar el servicio del modelo con launchctl": [
+  "Restart the model service with launchctl",
+  "用 launchctl 重新启动模型服务"
+ ],
+ "launchd lo tiene en marcha y /health responde": [
+  "launchd has it running and /health responds",
+  "launchd 正在运行它，且 /health 有响应"
+ ],
+ "Reiniciar el servicio del modelo colgado": [
+  "Restart the hung model service",
+  "重新启动卡住的模型服务"
+ ],
+ "launchd tiene el gestor en marcha y su proceso vive": [
+  "launchd has the manager running and its process is alive",
+  "launchd 正在运行管理器，且其进程存活"
+ ],
+ "Liberar un modelo ocioso para dejar sitio": [
+  "Free an idle model to make room",
+  "将一个空闲模型移出内存以腾出空间"
+ ],
+ "el modelo liberado ya no está cargado y la memoria queda libre": [
+  "the freed model is no longer loaded and its memory is free",
+  "已移出内存的模型不再加载，内存已释放"
+ ],
+ "Relanzar el servicio de voz": [
+  "Restart the voice service",
+  "重新启动语音服务"
+ ],
+ "el servicio consta activo y su puerto escucha": [
+  "the service is listed as active and its port is listening",
+  "服务显示为活动状态，且其端口正在监听"
+ ],
+ "Relanzar Haru con su referencia privada": [
+  "Restart Haru with its private reference",
+  "用私有参考音频重新启动 Haru"
+ ],
+ "Montar el volumen de datos por su UUID": [
+  "Mount the data volume by its UUID",
+  "按 UUID 挂载数据卷"
+ ],
+ "el volumen consta montado y sigue siendo el disco fijado": [
+  "the volume is mounted and is still the pinned disk",
+  "卷已挂载，且仍是固定的磁盘"
+ ],
+ "Poner en cuarentena el archivo ilegible": [
+  "Quarantine the unreadable file",
+  "隔离无法读取的文件"
+ ],
+ "el archivo ya no está en su ruta y la caché vuelve a leerse": [
+  "the file is no longer at its path and the cache can be read again",
+  "文件已不在原路径，缓存可再次读取"
+ ],
+ "Ajustar los permisos del estado": [
+  "Fix the state permissions",
+  "修正状态文件权限"
+ ],
+ "los permisos efectivos son los esperados": [
+  "the effective permissions are the expected ones",
+  "实际权限符合预期"
+ ],
+ "Cambiar el modelo al motor compatible ya instalado": [
+  "Switch the model to the compatible engine already installed",
+  "将模型切换到已安装的兼容引擎"
+ ],
+ "el override y el catálogo usan el motor nuevo": [
+  "the override and the catalog use the new engine",
+  "覆盖设置和目录均使用新引擎"
+ ],
+ "la descarga quedó en «{1}» y su avance {2}": [
+  "the download was left as “{1}” with progress {2}",
+  "下载状态为“{1}”，进度 {2}"
+ ],
+ "permisos {1}; se esperaban {2}": [
+  "permissions {1}; {2} expected",
+  "权限为 {1}；应为 {2}"
+ ],
+ "el motor efectivo es «{1}»; se esperaba «{2}»": [
+  "the effective engine is “{1}”; “{2}” was expected",
+  "实际引擎为“{1}”；应为“{2}”"
+ ],
+ "descarga pausada y reanudada desde los tramos guardados": [
+  "download paused and resumed from the saved parts",
+  "下载已暂停，并从已保存的分段继续"
+ ],
+ "launchd rechazó la parada": [
+  "launchd rejected the stop",
+  "launchd 拒绝停止"
+ ],
+ "launchd rechazó la descarga": [
+  "launchd rejected the unload",
+  "launchd 拒绝卸载"
+ ],
+ "liberación aceptada": [
+  "release accepted",
+  "已接受移出内存请求"
+ ],
+ "servicio de voz activo": [
+  "voice service active",
+  "语音服务已启用"
+ ],
+ "servicio de voz parado": [
+  "voice service stopped",
+  "语音服务已停止"
+ ],
+ "Haru parado; la referencia se conserva (o se restauró de su copia fechada)": [
+  "Haru stopped; the reference is kept (or was restored from its dated copy)",
+  "Haru 已停止；参考音频已保留（或已从带日期的副本恢复）"
+ ],
+ "archivo movido a la cuarentena": [
+  "file moved to quarantine",
+  "文件已移至隔离区"
+ ],
+ "motor de {1}: {2}": [
+  "engine of {1}: {2}",
+  "{1} 的引擎：{2}"
+ ],
+ "motor de {1} restaurado": [
+  "engine of {1} restored",
+  "已恢复 {1} 的引擎"
+ ],
+ "reparación de los archivos en marcha": [
+  "repair of the files in progress",
+  "正在修复文件"
+ ],
+ "la reparación ya había terminado": [
+  "the repair had already finished",
+  "修复此前已完成"
+ ],
+ "la generación {1} ({2})": [
+  "generation {1} ({2})",
+  "生成任务 {1}（{2}）"
+ ],
+ "falta la copia privada de la referencia: vuelve a abrir la conversación de Haru": [
+  "the private copy of the reference is missing: open the Haru conversation again",
+  "缺少参考音频的私有副本：请重新打开 Haru 对话"
+ ],
+ "caché de HF: {1} en {2}": [
+  "Hugging Face cache: {1} in {2}",
+  "Hugging Face 缓存：{2} 中的 {1}"
+ ],
+ "la carpeta de estado": [
+  "the state folder",
+  "状态文件夹"
+ ],
+ "la carpeta de firmas": [
+  "the signatures folder",
+  "签名文件夹"
+ ],
+ "el motor «{1}» no está en el registro del gestor": [
+  "engine “{1}” isn’t in the manager’s registry",
+  "引擎“{1}”不在管理器的登记中"
+ ],
+ "el modelo no viene de un override del gestor: instala el motor que le falta": [
+  "the model doesn’t come from a manager override: install the engine it’s missing",
+  "该模型不是来自管理器的覆盖设置：请安装它缺少的引擎"
+ ],
+ "Reintentar la descarga desde su plan y los tramos ya verificados (no borra nada)": [
+  "Retry the download from its plan and the parts already verified (nothing is deleted)",
+  "按计划和已验证的分段重试下载（不删除任何内容）"
+ ],
+ "Devolver la descarga a «fallo» con su mensaje anterior; los tramos se conservan": [
+  "Return the download to the failed state with its previous message; the parts are kept",
+  "将下载恢复为失败状态并保留原消息；分段会保留"
+ ],
+ "Pausar y reanudar la transferencia para que el trabajador retome desde los tramos": [
+  "Pause and resume the transfer so the worker picks up from the parts",
+  "暂停并继续传输，让工作进程从分段处继续"
+ ],
+ "Volver a pausarla; los tramos se conservan (no restaura el estado atascado anterior)": [
+  "Pause it again; the parts are kept (the previous stuck state isn’t restored)",
+  "再次暂停；分段会保留（不会恢复之前卡住的状态）"
+ ],
+ "Reiniciar el servicio {1} con launchctl; el modelo y su configuración no cambian": [
+  "Restart the {1} service with launchctl; the model and its settings don’t change",
+  "用 launchctl 重新启动服务 {1}；模型及其设置不变"
+ ],
+ "Devolver el servicio {1} al estado anterior: nunca descarga un agente que ya estaba cargado; si el bootstrap de la reparación lo cargó, lo descarga; si estaba en marcha antes o lo usan los workers, no lo toca": [
+  "Return the {1} service to its previous state: an agent that was already loaded is never unloaded; if the repair loaded it, it is unloaded; if it was running before or workers use it, it isn’t touched",
+  "将服务 {1} 恢复到之前的状态：之前已加载的代理绝不卸载；若由修复加载则卸载；若之前就在运行或工作进程正在使用，则不改动"
+ ],
+ "Relanzar mcode-servidor con launchctl; no toca modelos ni conversaciones": [
+  "Restart mcode-servidor with launchctl; models and conversations aren’t touched",
+  "用 launchctl 重新启动 mcode-servidor；不影响模型和对话"
+ ],
+ "Liberar el modelo ocioso «{1}» (sin usuarios ni peticiones en vuelo) para dejar sitio a la generación; no se desplaza a nadie": [
+  "Free the idle model “{1}” (no users or requests in flight) to make room for the generation; nobody is displaced",
+  "将空闲模型“{1}”（没有用户或进行中的请求）移出内存，为生成腾出空间；不会移走任何正在使用的模型"
+ ],
+ "Volver a cargar «{1}» con su contexto configurado": [
+  "Load “{1}” again with its configured context",
+  "用已配置的上下文重新加载“{1}”"
+ ],
+ "Relanzar el servicio de voz con el modo que tenía registrado": [
+  "Restart the voice service in the mode it had recorded",
+  "以记录的模式重新启动语音服务"
+ ],
+ "Parar el servicio de voz: vuelve a quedar caído, como antes": [
+  "Stop the voice service: it’s left down again, as before",
+  "停止语音服务：恢复为之前的停止状态"
+ ],
+ "Relanzar Haru con la referencia y el consentimiento que ya estaban registrados": [
+  "Restart Haru with the reference and consent already recorded",
+  "用已记录的参考音频和授权重新启动 Haru"
+ ],
+ "Parar Haru: vuelve a quedar caído, como antes": [
+  "Stop Haru: it’s left down again, as before",
+  "停止 Haru：恢复为之前的停止状态"
+ ],
+ "Montar el volumen {1} en {2} con diskutil (sin tocar su contenido)": [
+  "Mount volume {1} at {2} with diskutil (its contents aren’t touched)",
+  "用 diskutil 将卷 {1} 挂载到 {2}（不改动其内容）"
+ ],
+ "Desmontar el volumen: vuelve a quedar sin montar, como antes": [
+  "Unmount the volume: it’s left unmounted again, as before",
+  "卸载该卷：恢复为之前的未挂载状态"
+ ],
+ "Mover el archivo ilegible a la cuarentena del gestor (no se borra; se puede restaurar)": [
+  "Move the unreadable file to the manager’s quarantine (it isn’t deleted; it can be restored)",
+  "将无法读取的文件移至管理器的隔离区（不会删除，可恢复）"
+ ],
+ "Devolver el archivo desde la cuarentena a su ruta original": [
+  "Return the file from quarantine to its original path",
+  "将文件从隔离区移回原路径"
+ ],
+ "Dejar {1} en {2} (antes {3})": [
+  "Set {1} to {2} (it was {3})",
+  "将 {1} 设为 {2}（之前为 {3}）"
+ ],
+ "Devolver los permisos anteriores ({1})": [
+  "Restore the previous permissions ({1})",
+  "恢复之前的权限（{1}）"
+ ],
+ "Cambiar «{1}» de {2} a {3}: escribe el override y sincroniza catálogo y servicios": [
+  "Switch “{1}” from {2} to {3}: it writes the override and syncs the catalog and services",
+  "将“{1}”从 {2} 切换到 {3}：写入覆盖设置并同步目录和服务"
+ ],
+ "Restaurar el motor anterior de «{1}» ({2})": [
+  "Restore the previous engine of “{1}” ({2})",
+  "恢复“{1}”之前的引擎（{2}）"
+ ],
+ "Volver a bajar {1} a una zona aparte, comprobar su huella y solo entonces sustituir el archivo dañado; el resto del modelo no se toca": [
+  "Download {1} again to a separate area, check its fingerprint and only then replace the damaged file; the rest of the model isn’t touched",
+  "将 {1} 重新下载到单独的位置，核对指纹后才替换损坏的文件；不影响模型的其余部分"
+ ],
+ "Cancelar la reparación si sigue en marcha; el modelo se queda como estaba y lo descargado se conserva": [
+  "Cancel the repair if it’s still running; the model stays as it was and what was downloaded is kept",
+  "如修复仍在进行则取消；模型保持原样，已下载的内容会保留"
+ ],
+ "la descarga quedó en «{1}»": [
+  "the download was left as “{1}”",
+  "下载状态为“{1}”"
+ ],
+ "el volumen consta montado": [
+  "the volume is mounted",
+  "卷已挂载"
+ ],
+ "el volumen sigue sin montar": [
+  "the volume is still not mounted",
+  "卷仍未挂载"
+ ],
+ "la caché vuelve a leerse": [
+  "the cache can be read again",
+  "缓存可再次读取"
+ ],
+ "el archivo sigue ilegible": [
+  "the file is still unreadable",
+  "文件仍无法读取"
+ ],
+ "no hay comprobación registrada para este diagnóstico": [
+  "there’s no check registered for this diagnosis",
+  "此诊断没有登记的检查"
+ ],
+ "el plan tiene demasiados pasos": [
+  "the plan has too many steps",
+  "计划步骤过多"
+ ],
+ "ese diagnóstico no existe en el catálogo": [
+  "that diagnosis isn’t in the catalog",
+  "目录中没有该诊断"
+ ],
+ "falta el identificador del diagnóstico": [
+  "the diagnosis identifier is missing",
+  "缺少诊断标识符"
+ ],
+ "el identificador del diagnóstico no es válido": [
+  "the diagnosis identifier isn’t valid",
+  "诊断标识符无效"
+ ],
+ "ese diagnóstico ya no está presente: vuelve a diagnosticar": [
+  "that diagnosis is no longer present: diagnose again",
+  "该诊断已不存在：请重新诊断"
+ ],
+ "el plan no tiene una inversa por paso": [
+  "the plan doesn’t have an undo for each step",
+  "计划缺少每一步的撤销操作"
+ ],
+ "identificador de descarga no válido": [
+  "invalid download identifier",
+  "下载标识符无效"
+ ],
+ "la descarga no está en «fallo» o ya no existe": [
+  "the download isn’t in the failed state or no longer exists",
+  "该下载不是失败状态或已不存在"
+ ],
+ "la descarga ya terminó o no se puede deshacer": [
+  "the download already finished or can’t be undone",
+  "下载已完成或无法撤销"
+ ],
+ "la descarga ya terminó y no se puede cancelar": [
+  "the download already finished and can’t be canceled",
+  "下载已完成，无法取消"
+ ],
+ "la descarga no admite pausa en su estado actual": [
+  "the download can’t be paused in its current state",
+  "下载在当前状态下无法暂停"
+ ],
+ "no se pudo reanudar la descarga": [
+  "the download couldn’t be resumed",
+  "无法继续下载"
+ ],
+ "la descarga no admite pausa ahora": [
+  "the download can’t be paused now",
+  "下载目前无法暂停"
+ ],
+ "no se encontró mcode-servidor para pedirle la parada": [
+  "mcode-servidor wasn’t found to ask it to stop",
+  "找不到 mcode-servidor，无法请求其停止"
+ ],
+ "gestor parado con --parar": [
+  "manager stopped with --parar",
+  "已用 --parar 停止管理器"
+ ],
+ "mcode-servidor rechazó la parada": [
+  "mcode-servidor rejected the stop",
+  "mcode-servidor 拒绝停止"
+ ],
+ "etiqueta de servicio no válida": [
+  "invalid service label",
+  "服务标签无效"
+ ],
+ "launchd rechazó el reinicio": [
+  "launchd rejected the restart",
+  "launchd 拒绝重新启动"
+ ],
+ "el servicio ya no está cargado o cambió desde la reparación; no se toca": [
+  "the service is no longer loaded or changed since the repair; it isn’t touched",
+  "服务已不再加载或在修复后有变化；不改动"
+ ],
+ "el servicio está en uso; no se para": [
+  "the service is in use; it isn’t stopped",
+  "服务正在使用；不会停止"
+ ],
+ "ya estaba en marcha antes de la reparación; no hubo efecto previo que deshacer": [
+  "it was already running before the repair; there was nothing to undo",
+  "修复前它已在运行；没有需要撤销的内容"
+ ],
+ "el servicio ya no está en marcha; no hubo efecto previo que deshacer": [
+  "the service is no longer running; there was nothing to undo",
+  "服务已不再运行；没有需要撤销的内容"
+ ],
+ "el servicio ya no estaba en marcha": [
+  "the service was no longer running",
+  "服务此前已停止"
+ ],
+ "el servicio ya estaba cargado antes; no se descarga": [
+  "the service was already loaded before; it isn’t unloaded",
+  "服务此前已加载；不会卸载"
+ ],
+ "no consta que el servicio estuviera descargado antes; no se descarga": [
+  "there’s no record that the service was unloaded before; it isn’t unloaded",
+  "没有服务此前未加载的记录；不会卸载"
+ ],
+ "el servicio está en uso; no se descarga": [
+  "the service is in use; it isn’t unloaded",
+  "服务正在使用；不会卸载"
+ ],
+ "el LaunchAgent ya no está cargado": [
+  "the LaunchAgent is no longer loaded",
+  "LaunchAgent 已不再加载"
+ ],
+ "LaunchAgent descargado (se deshizo el bootstrap)": [
+  "LaunchAgent unloaded (the bootstrap was undone)",
+  "已卸载 LaunchAgent（已撤销 bootstrap）"
+ ],
+ "el LaunchAgent ya no estaba cargado": [
+  "the LaunchAgent was no longer loaded",
+  "LaunchAgent 此前已不再加载"
+ ],
+ "etiqueta de gestor no válida": [
+  "invalid manager label",
+  "管理器标签无效"
+ ],
+ "mcode ya no está cargado o cambió desde la reparación; no se toca": [
+  "mcode is no longer loaded or changed since the repair; it isn’t touched",
+  "mcode 已不再加载或在修复后有变化；不改动"
+ ],
+ "mcode no estaba cargado antes; la inversa sería descargarlo, no pararlo": [
+  "mcode wasn’t loaded before; undoing it would mean unloading it, not stopping it",
+  "mcode 此前未加载；撤销应为卸载，而非停止"
+ ],
+ "mcode está en uso por los workers; no se para ni se descarga": [
+  "workers are using mcode; it isn’t stopped or unloaded",
+  "工作进程正在使用 mcode；不会停止或卸载"
+ ],
+ "mcode ya no está en marcha; no hubo efecto previo que deshacer": [
+  "mcode is no longer running; there was nothing to undo",
+  "mcode 已不再运行；没有需要撤销的内容"
+ ],
+ "mcode ya estaba cargado antes; NUNCA se descarga (ni bootout)": [
+  "mcode was already loaded before; it’s never unloaded",
+  "mcode 此前已加载；绝不卸载"
+ ],
+ "no consta que mcode estuviera descargado antes; no se descarga": [
+  "there’s no record that mcode was unloaded before; it isn’t unloaded",
+  "没有 mcode 此前未加载的记录；不会卸载"
+ ],
+ "mcode está en uso por los workers; no se descarga": [
+  "workers are using mcode; it isn’t unloaded",
+  "工作进程正在使用 mcode；不会卸载"
+ ],
+ "el LaunchAgent de mcode ya no está cargado": [
+  "the mcode LaunchAgent is no longer loaded",
+  "mcode 的 LaunchAgent 已不再加载"
+ ],
+ "LaunchAgent de mcode descargado (se deshizo el bootstrap)": [
+  "mcode LaunchAgent unloaded (the bootstrap was undone)",
+  "已卸载 mcode 的 LaunchAgent（已撤销 bootstrap）"
+ ],
+ "modelo no válido": [
+  "invalid model",
+  "模型无效"
+ ],
+ "el modelo tiene un bloqueo: no se libera": [
+  "the model is locked: it isn’t freed",
+  "模型已锁定：不会移出内存"
+ ],
+ "el modelo ya estaba libre": [
+  "the model was already free",
+  "模型此前已释放"
+ ],
+ "el modelo está respondiendo: no se desplaza": [
+  "the model is responding: it won’t be unloaded",
+  "模型正在响应：不会移走"
+ ],
+ "la liberación no se pudo aceptar": [
+  "the release couldn’t be accepted",
+  "无法接受移出内存请求"
+ ],
+ "el modelo tiene un bloqueo: no se carga": [
+  "the model is locked: it isn’t loaded",
+  "模型已锁定：不会加载"
+ ],
+ "el modelo ya estaba cargado": [
+  "the model was already loaded",
+  "模型此前已加载"
+ ],
+ "la carga no se pudo aceptar": [
+  "the load couldn’t be accepted",
+  "无法接受加载请求"
+ ],
+ "modo de voz no válido": [
+  "invalid voice mode",
+  "语音模式无效"
+ ],
+ "el servicio de voz no arrancó": [
+  "the voice service didn’t start",
+  "语音服务未能启动"
+ ],
+ "la referencia privada de Haru ya no está": [
+  "Haru’s private reference is gone",
+  "Haru 的私有参考音频已不存在"
+ ],
+ "el consentimiento registrado no permite relanzar Haru": [
+  "the recorded consent doesn’t allow restarting Haru",
+  "已记录的授权不允许重新启动 Haru"
+ ],
+ "Haru no arrancó; la referencia queda intacta y su copia fechada en la papelera": [
+  "Haru didn’t start; the reference is intact and its dated copy is in the trash",
+  "Haru 未能启动；参考音频完好，带日期的副本在废纸篓中"
+ ],
+ "UUID de volumen no válido": [
+  "invalid volume UUID",
+  "卷 UUID 无效"
+ ],
+ "punto de montaje no válido": [
+  "invalid mount point",
+  "挂载点无效"
+ ],
+ "diskutil no pudo montar el volumen": [
+  "diskutil couldn’t mount the volume",
+  "diskutil 无法挂载该卷"
+ ],
+ "diskutil no pudo desmontar el volumen": [
+  "diskutil couldn’t unmount the volume",
+  "diskutil 无法卸载该卷"
+ ],
+ "ruta de caché no válida": [
+  "invalid cache path",
+  "缓存路径无效"
+ ],
+ "la raíz de la caché no es del gestor": [
+  "the cache root doesn’t belong to the manager",
+  "缓存根目录不属于管理器"
+ ],
+ "el archivo ilegible ya no está": [
+  "the unreadable file is gone",
+  "无法读取的文件已不存在"
+ ],
+ "ya hay un archivo con ese nombre en la cuarentena": [
+  "there’s already a file with that name in quarantine",
+  "隔离区中已有同名文件"
+ ],
+ "datos de restauración no válidos": [
+  "invalid restore data",
+  "恢复数据无效"
+ ],
+ "la cuarentena o su destino no son del gestor": [
+  "the quarantine or its destination don’t belong to the manager",
+  "隔离区或其目标不属于管理器"
+ ],
+ "el archivo de la cuarentena ya no está": [
+  "the file is no longer in quarantine",
+  "文件已不在隔离区"
+ ],
+ "ya hay un archivo nuevo en la ruta original": [
+  "there’s already a new file at the original path",
+  "原路径上已有新文件"
+ ],
+ "ruta de estado no válida": [
+  "invalid state path",
+  "状态路径无效"
+ ],
+ "modo esperado no válido": [
+  "invalid expected mode",
+  "预期模式无效"
+ ],
+ "la ruta ya no existe": [
+  "the path no longer exists",
+  "路径已不存在"
+ ],
+ "modo anterior no válido": [
+  "invalid previous mode",
+  "之前的模式无效"
+ ],
+ "no hay una entrada anterior del modelo que se pueda cambiar": [
+  "there’s no previous entry of the model to change",
+  "没有可更改的模型旧条目"
+ ],
+ "el modelo no viene de un override del gestor": [
+  "the model doesn’t come from a manager override",
+  "该模型不是来自管理器的覆盖设置"
+ ],
+ "el motor nuevo no está entre los del modelo": [
+  "the new engine isn’t among the model’s engines",
+  "新引擎不在该模型的引擎之中"
+ ],
+ "el motor nuevo no está instalado": [
+  "the new engine isn’t installed",
+  "新引擎未安装"
+ ],
+ "no se pudo sincronizar el catálogo y los servicios": [
+  "the catalog and the services couldn’t be synced",
+  "无法同步目录和服务"
+ ],
+ "la entrada anterior del modelo no es válida": [
+  "the model’s previous entry isn’t valid",
+  "模型的旧条目无效"
+ ],
+ "la entrada del modelo cambió después de la reparación (contexto u otros campos); no se pisa un cambio posterior": [
+  "the model’s entry changed after the repair (context or other fields); a later change isn’t overwritten",
+  "模型条目在修复后有变化（上下文或其他字段）；不会覆盖后来的更改"
+ ],
+ "ese modelo no tiene archivos dañados": [
+  "that model has no damaged files",
+  "该模型没有损坏的文件"
+ ],
+ "reparación cancelada; el modelo no ha cambiado": [
+  "repair canceled; the model hasn’t changed",
+  "已取消修复；模型未改变"
+ ],
+ "operación no permitida": [
+  "operation not allowed",
+  "不允许的操作"
+ ],
+ "la huella del plan no es válida": [
+  "the plan’s fingerprint isn’t valid",
+  "计划指纹无效"
+ ],
+ "hace falta la confirmación ligada a la huella del plan": [
+  "a confirmation tied to the plan’s fingerprint is needed",
+  "需要与计划指纹绑定的确认"
+ ],
+ "el identificador del plan no es válido": [
+  "the plan’s identifier isn’t valid",
+  "计划标识符无效"
+ ],
+ "la entrada debe ser un objeto con version_contrato 1": [
+  "the input must be an object with version_contrato 1",
+  "输入必须是 version_contrato 为 1 的对象"
+ ],
+ "campos no admitidos en la entrada": [
+  "fields not allowed in the input",
+  "输入包含不允许的字段"
+ ],
+ "el plan no existe o ya se usó": [
+  "the plan doesn’t exist or was already used",
+  "计划不存在或已使用"
+ ],
+ "ese plan no es una reparación del Asistente": [
+  "that plan isn’t an Assistant repair",
+  "该计划不是助手的修复计划"
+ ],
+ "el estado cambió desde que se preparó el plan: vuelve a diagnosticar": [
+  "the state changed since the plan was prepared: diagnose again",
+  "准备计划后状态已变化：请重新诊断"
+ ],
+ "ese diagnóstico no tiene reparación": [
+  "that diagnosis has no repair",
+  "该诊断没有对应的修复"
+ ],
+ "el plan no coincide con el estado actual: vuelve a diagnosticar": [
+  "the plan doesn’t match the current state: diagnose again",
+  "计划与当前状态不符：请重新诊断"
+ ],
+ "el plan caducó o ya se usó": [
+  "the plan expired or was already used",
+  "计划已过期或已使用"
+ ],
+ "la reparación no se pudo comprobar: {1}": [
+  "the repair couldn’t be checked: {1}",
+  "无法核实修复结果：{1}"
+ ],
+ "el identificador de la aplicación no es válido": [
+  "the apply identifier isn’t valid",
+  "应用标识符无效"
+ ],
+ "hace falta {version_contrato: 1, deshacer: true, confirmacion}": [
+  "{version_contrato: 1, deshacer: true, confirmacion} is needed",
+  "需要 {version_contrato: 1, deshacer: true, confirmacion}"
+ ],
+ "no existe ese registro de reparación": [
+  "that repair record doesn’t exist",
+  "该修复记录不存在"
+ ],
+ "esa reparación no se puede deshacer en su estado actual": [
+  "that repair can’t be undone in its current state",
+  "该修复在当前状态下无法撤销"
+ ],
+ "el registro de deshacer caducó (o no tiene caducidad): no se repite": [
+  "the undo record expired (or has no expiry): it isn’t repeated",
+  "撤销记录已过期（或没有有效期）：不会重复执行"
+ ],
+ "el registro no tiene una vuelta atrás válida": [
+  "the record has no valid way back",
+  "记录没有有效的还原方式"
+ ],
+ "se deshizo, pero no se pudo comprobar: {1}": [
+  "it was undone, but it couldn’t be checked: {1}",
+  "已撤销，但无法核实：{1}"
+ ],
+ "el gestor no está en marcha y launchd no lo relanzó (una parada ajena salió con 0 y KeepAlive no relanza las salidas limpias)": [
+  "the manager isn’t running and launchd didn’t restart it (something else stopped it cleanly, and launchd doesn’t restart clean exits)",
+  "管理器未运行，launchd 也没有重新启动它（其他程序正常停止了它，而 launchd 不会重启正常退出的程序）"
+ ],
+ "haru-mlx no está instalado": [
+  "haru-mlx isn’t installed",
+  "未安装 haru-mlx"
+ ],
+ "el consentimiento guardado no permite relanzar la voz": [
+  "the saved consent doesn’t allow restarting the voice",
+  "已保存的授权不允许重新启动语音"
+ ],
+ "el motor «{1}» no está instalado": [
+  "engine “{1}” isn’t installed",
+  "引擎“{1}”未安装"
+ ],
+ "no hay otro motor instalado entre los del modelo": [
+  "none of the model’s other engines is installed",
+  "该模型的其他引擎均未安装"
+ ],
+ "comprobación no válida": [
+  "invalid check",
+  "检查无效"
+ ],
+ "launchd no tiene el servicio en marcha": [
+  "launchd doesn’t have the service running",
+  "launchd 没有运行该服务"
+ ],
+ "el servicio responde a /health": [
+  "the service responds to /health",
+  "服务响应 /health"
+ ],
+ "el servicio está en marcha pero /health no responde": [
+  "the service is running but /health isn’t responding",
+  "服务正在运行，但 /health 没有响应"
+ ],
+ "el gestor está en marcha y su proceso vive": [
+  "the manager is running and its process is alive",
+  "管理器正在运行，且其进程存活"
+ ],
+ "launchd no tiene el gestor en marcha": [
+  "launchd doesn’t have the manager running",
+  "launchd 没有运行管理器"
+ ],
+ "el servicio está activo y escucha": [
+  "the service is active and listening",
+  "服务处于活动状态并正在监听"
+ ],
+ "el servicio no consta activo": [
+  "the service isn’t listed as active",
+  "服务未显示为活动状态"
+ ],
+ "el volumen ya no está montado": [
+  "the volume is no longer mounted",
+  "卷已不再挂载"
+ ],
+ "el volumen sigue montado": [
+  "the volume is still mounted",
+  "卷仍处于挂载状态"
+ ],
+ "el archivo volvió a estar ilegible, como antes": [
+  "the file is unreadable again, as before",
+  "文件恢复为之前无法读取的状态"
+ ],
+ "el archivo no volvió a su estado anterior": [
+  "the file didn’t return to its previous state",
+  "文件未恢复到之前的状态"
+ ],
+ "no se pudo comprobar el resultado": [
+  "the result couldn’t be checked",
+  "无法核实结果"
+ ],
+ "el plan contiene una operación que no existe en el catálogo": [
+  "the plan contains an operation that isn’t in the catalog",
+  "计划包含目录中没有的操作"
+ ],
+ "no se pudo comprobar ese diagnóstico": [
+  "that diagnosis couldn’t be checked",
+  "无法检查该诊断"
+ ],
+ "no hay una reparación segura": [
+  "there’s no safe repair",
+  "没有安全的修复方式"
+ ],
+ "no se pudo guardar el plan para confirmarlo": [
+  "the plan couldn’t be saved to confirm it",
+  "无法保存计划以供确认"
+ ],
+ "la operación no se pudo completar": [
+  "the operation couldn’t be completed",
+  "无法完成操作"
+ ],
+ "mcode-servidor no atendió la parada": [
+  "mcode-servidor didn’t respond to the stop",
+  "mcode-servidor 没有响应停止请求"
+ ],
+ "no se pudo comprobar el modelo": [
+  "the model couldn’t be checked",
+  "无法检查该模型"
+ ],
+ "no se pudo iniciar la liberación": [
+  "the release couldn’t be started",
+  "无法开始移出内存"
+ ],
+ "no se pudo iniciar la carga": [
+  "the load couldn’t be started",
+  "无法开始加载"
+ ],
+ "no se pudo guardar la copia fechada de la referencia": [
+  "the dated copy of the reference couldn’t be saved",
+  "无法保存参考音频的带日期副本"
+ ],
+ "no se pudieron cambiar los permisos": [
+  "the permissions couldn’t be changed",
+  "无法更改权限"
+ ],
+ "no se pudieron restaurar los permisos": [
+  "the permissions couldn’t be restored",
+  "无法恢复权限"
+ ],
+ "no se pudo escribir el override del modelo": [
+  "the model’s override couldn’t be written",
+  "无法写入模型的覆盖设置"
+ ],
+ "no se pudo restaurar el override del modelo": [
+  "the model’s override couldn’t be restored",
+  "无法恢复模型的覆盖设置"
+ ],
+ "respuesta no válida": [
+  "invalid response",
+  "响应无效"
+ ],
+ "no se pudo volver a comprobar el diagnóstico": [
+  "the diagnosis couldn’t be checked again",
+  "无法再次检查该诊断"
+ ],
+ "ya no hay una reparación segura": [
+  "there’s no longer a safe repair",
+  "已没有安全的修复方式"
+ ],
+ "no se pudo aplicar el plan: {1}": [
+  "the plan couldn’t be applied: {1}",
+  "无法应用计划：{1}"
+ ],
+ "la reparación se aplicó pero no se pudo guardar el registro para deshacerla": [
+  "the repair was applied, but the record to undo it couldn’t be saved",
+  "修复已应用，但无法保存撤销记录"
+ ],
+ "no se pudo reservar la vuelta atrás; no se ejecutó nada": [
+  "the way back couldn’t be reserved; nothing was run",
+  "无法预留还原方式；未执行任何操作"
+ ],
+ "no se pudo deshacer: {1}": [
+  "it couldn’t be undone: {1}",
+  "无法撤销：{1}"
+ ],
+ "se deshizo, pero no se pudo cerrar el registro; no se repite": [
+  "it was undone, but the record couldn’t be closed; it isn’t repeated",
+  "已撤销，但无法关闭记录；不会重复执行"
+ ],
+ "mlx-audio no está instalado: instálalo antes de relanzar la voz": [
+  "mlx-audio isn’t installed: install it before restarting the voice",
+  "未安装 mlx-audio：请先安装再重新启动语音"
+ ],
+ "{1}. No hay una reparación segura automática": [
+  "{1}. There’s no safe automatic repair",
+  "{1}。没有安全的自动修复方式"
+ ],
+ "el motor «{1}» no figura entre los motores del modelo": [
+  "engine “{1}” isn’t among the model’s engines",
+  "引擎“{1}”不在该模型的引擎之中"
+ ],
+ "no cambió": [
+  "it didn’t change",
+  "没有变化"
+ ],
+ "el servicio ya no está en marcha": [
+  "the service is no longer running",
+  "服务已不再运行"
+ ],
+ "el servicio sigue en marcha": [
+  "the service is still running",
+  "服务仍在运行"
+ ],
+ "el gestor ya no está en marcha": [
+  "the manager is no longer running",
+  "管理器已不再运行"
+ ],
+ "el gestor sigue en marcha": [
+  "the manager is still running",
+  "管理器仍在运行"
+ ],
+ "el servicio ya no está activo": [
+  "the service is no longer active",
+  "服务已不再处于活动状态"
+ ],
+ "el servicio sigue activo": [
+  "the service is still active",
+  "服务仍处于活动状态"
+ ],
+ "el servicio salió con código {1} y launchd no lo ha relanzado": [
+  "the service exited with code {1} and launchd hasn’t restarted it",
+  "服务以代码 {1} 退出，launchd 没有重新启动它"
+ ],
+ "no hay ningún modelo cargado y ocioso que liberar; cierra una conversación o espera a que termine": [
+  "there’s no loaded, idle model to free; close a conversation or wait for it to finish",
+  "没有可移出内存的已加载空闲模型；请关闭一个对话或等待其结束"
+ ],
+ "quedó libre": [
+  "it’s free",
+  "已释放"
+ ],
+ "no se pudo comprobar": [
+  "it couldn’t be checked",
+  "无法检查"
+ ],
+ "launchd cree que el servicio está en marcha pero su proceso ya no existe": [
+  "launchd thinks the service is running but its process no longer exists",
+  "launchd 认为服务正在运行，但其进程已不存在"
+ ],
+ "no se desplazó": [
+  "it wasn’t displaced",
+  "未被移走"
+ ],
+ "no cabe": [
+  "it doesn’t fit",
+  "放不下"
+ ],
+ "volvió a cargarse": [
+  "it loaded again",
+  "已重新加载"
+ ],
+ "no hay ningún ajuste automático que deshacer en {1}": [
+  "there’s no automatic adjustment to undo in {1}",
+  "{1} 中没有可撤销的自动调整"
+ ],
+ "el registro no fija todavía una versión ni un origen verificable": [
+  "the registry doesn’t set a version or a verifiable origin yet",
+  "登记中尚未固定版本或可验证的来源"
+ ],
+ "{1} y los destinos de los runtimes, disponibles": [
+  "{1} and the runtime destinations, available",
+  "{1} 和运行时目标位置可用"
+ ],
+ "{1}: acepta la licencia en {2} y reintenta": [
+  "{1}: accept the license at {2} and retry",
+  "{1}：请在 {2} 接受许可证后重试"
+ ],
+ "el modelo está cargado o en uso": [
+  "the model is loaded or in use",
+  "模型已加载或正在使用"
+ ],
+ "falta version_contrato 1": [
+  "version_contrato 1 is missing",
+  "缺少 version_contrato 1"
+ ],
+ "el id tiene que ser uno de los registros (sin rutas ni URL)": [
+  "the id must be one from the registry (no paths or URLs)",
+  "id 必须来自登记（不能是路径或 URL）"
+ ],
+ "servicio existente: se usa y se prueba, nunca se instala ni se reinicia": [
+  "existing service: it’s used and tested, never installed or restarted",
+  "现有服务：仅使用和测试，绝不安装或重启"
+ ],
+ "lo mantiene su actualizador ({1})": [
+  "its own updater maintains it ({1})",
+  "由其自身的更新程序维护（{1}）"
+ ],
+ "versión fija, con su origen y su huella comprobados, y prueba de humo": [
+  "fixed version, with its origin and fingerprint checked, and a smoke test",
+  "版本固定，来源和指纹已验证，并通过冒烟测试"
+ ],
+ "pendiente de {1}: {2}": [
+  "waiting for {1}: {2}",
+  "等待 {1}：{2}"
+ ],
+ "catálogo del gestor": [
+  "manager catalog",
+  "管理器目录"
+ ],
+ "no se puede medir el espacio de {1}": [
+  "the space on {1} can’t be measured",
+  "无法测量 {1} 的空间"
+ ],
+ "siguen en el Mac: {1}; se migran con su plan": [
+  "still on the Mac: {1}; they’re moved with their plan",
+  "仍在 Mac 上：{1}；将按其计划迁移"
+ ],
+ "la instalada por el registro": [
+  "the one installed by the registry",
+  "由登记安装的版本"
+ ],
+ "volumen de datos montado": [
+  "data volume mounted",
+  "数据卷已挂载"
+ ],
+ "no se pudo leer el estado de los modelos ({1})": [
+  "couldn’t read the model status ({1})",
+  "无法读取模型状态（{1}）"
+ ],
+ "el archivo del modelo no está": [
+  "the model file is gone",
+  "模型文件已不存在"
+ ],
+ "calcula la huella del archivo registrado; no modifica ningún archivo": [
+  "computes the registered file’s fingerprint; it doesn’t modify any file",
+  "计算已登记文件的指纹；不修改任何文件"
+ ],
+ "la descarga superó el plazo": [
+  "the download took longer than allowed",
+  "下载超时"
+ ],
+ "la única migración es «{1}»": [
+  "the only migration is “{1}”",
+  "唯一的迁移是“{1}”"
+ ],
+ "ese motor no está en el registro": [
+  "that engine isn’t in the registry",
+  "该引擎不在登记中"
+ ],
+ "{1}: la revisión fijada no es un commit de 40 hexadecimales": [
+  "{1}: the pinned revision isn’t a 40-hex-digit commit",
+  "{1}：固定的修订版不是 40 位十六进制提交"
+ ],
+ "huella de cada archivo, comparada con la lista de Brida para este motor": [
+  "each file’s fingerprint, compared with Brida’s list for this engine",
+  "将每个文件的指纹与 Brida 为此引擎保存的列表比对"
+ ],
+ "prueba de humo «{1}»": [
+  "smoke test “{1}”",
+  "冒烟测试“{1}”"
+ ],
+ "huella de cada archivo, comparada con la que publica Hugging Face": [
+  "each file’s fingerprint, compared with the one Hugging Face publishes",
+  "将每个文件的指纹与 Hugging Face 发布的指纹比对"
+ ],
+ "el catálogo apunta a una ruta que no existe": [
+  "the catalog points to a path that doesn’t exist",
+  "目录指向不存在的路径"
+ ],
+ "ciclo de dependencias: {1}": [
+  "dependency cycle: {1}",
+  "依赖循环：{1}"
+ ],
+ "a «{1}» no le falta nada": [
+  "“{1}” isn’t missing anything",
+  "“{1}”不缺少任何内容"
+ ],
+ "{1} en el almacenamiento de datos": [
+  "{1} on the data storage",
+  "数据存储上的 {1}"
+ ],
+ "la migración está en curso": [
+  "the migration is in progress",
+  "迁移正在进行"
+ ],
+ "instalado y, si tiene salud, activo": [
+  "installed and, if it reports health, active",
+  "已安装，且如有健康状态则为活动"
+ ],
+ "todos los pesos de su lista cerrada": [
+  "all the weights on its closed list",
+  "其封闭列表中的全部权重"
+ ],
+ "faltan {1} pesos de su lista cerrada": [
+  "{1} weights from its closed list are missing",
+  "其封闭列表中缺少 {1} 个权重"
+ ],
+ "no montado": [
+  "not mounted",
+  "未挂载"
+ ],
+ "modelo nuevo: hace falta un plan": [
+  "new model: a plan is needed",
+  "新模型：需要计划"
+ ],
+ "sin dato en caché": [
+  "no cached data",
+  "没有缓存数据"
+ ],
+ "la huella de algún archivo no coincide con la esperada": [
+  "a file’s fingerprint doesn’t match the expected one",
+  "某个文件的指纹与预期不符"
+ ],
+ "calcula la huella de sus archivos y la compara con la de Hugging Face; solo con el modelo sin cargar ni en uso": [
+  "computes its files’ fingerprint and compares it with Hugging Face’s; only with the model not loaded or in use",
+  "计算其文件的指纹并与 Hugging Face 的比对；仅在模型未加载且未使用时进行"
+ ],
+ "{1}: se verificará cuando esté ocioso": [
+  "{1}: it will be verified when idle",
+  "{1}：空闲时会进行验证"
+ ],
+ "vuelve a bajar {1}, comprueba su huella y solo entonces sustituye al dañado": [
+  "downloads {1} again, checks its fingerprint and only then replaces the damaged one",
+  "重新下载 {1}，校验其指纹后才替换损坏的文件"
+ ],
+ "job_id no válido": [
+  "invalid job_id",
+  "job_id 无效"
+ ],
+ "civitai:<id de versión>": [
+  "civitai:<version id>",
+  "civitai:<版本 id>"
+ ],
+ "ese modelo no está en el catálogo (para uno nuevo: hf:<repo> o civitai:<versión>)": [
+  "that model isn’t in the catalog (for a new one: hf:<repo> or civitai:<version>)",
+  "该模型不在目录中（新模型请用：hf:<repo> 或 civitai:<version>）"
+ ],
+ "{1}/{2}: falta en la instantánea fijada": [
+  "{1}/{2}: missing from the pinned snapshot",
+  "{1}/{2}：固定的快照中缺少"
+ ],
+ "{1}/{2}: el tamaño no es el del catálogo": [
+  "{1}/{2}: the size isn’t the catalog’s",
+  "{1}/{2}：大小与目录不符"
+ ],
+ "{1}/{2}: la huella no es la del catálogo": [
+  "{1}/{2}: the fingerprint isn’t the catalog’s",
+  "{1}/{2}：指纹与目录中的不符"
+ ],
+ "{1}: su destino ({2}) no está disponible": [
+  "{1}: its destination ({2}) isn’t available",
+  "{1}：其目标位置（{2}）不可用"
+ ],
+ "el almacenamiento de datos": [
+  "the data storage",
+  "数据存储"
+ ],
+ "servicio externo no instalado: {1}": [
+  "external service not installed: {1}",
+  "未安装外部服务：{1}"
+ ],
+ "no está instalado; Brida puede instalarlo": [
+  "it isn’t installed; Brida can install it",
+  "未安装；Brida 可以安装"
+ ],
+ "el entorno está incompleto (falta su archivo principal)": [
+  "the environment is incomplete (its main file is missing)",
+  "环境不完整（缺少主文件）"
+ ],
+ "todos presentes": [
+  "all present",
+  "全部存在"
+ ],
+ "el disco no puede leer {1} y no hay huella con la que repararlo": [
+  "the disk can’t read {1} and there’s no fingerprint to repair it with",
+  "磁盘无法读取 {1}，且没有可用于修复的指纹"
+ ],
+ "esa causa ya no es la del diagnóstico actual": [
+  "that cause is no longer the current diagnosis",
+  "该原因已不是当前诊断"
+ ],
+ "No hay una reparación automática disponible para esta causa": [
+  "There’s no automatic repair for this cause",
+  "此原因没有可用的自动修复"
+ ],
+ "hace falta la confirmación con la huella del plan": [
+  "the confirmation with the plan’s fingerprint is needed",
+  "需要带计划指纹的确认"
+ ],
+ "ese plan no es de lo que se ha pedido": [
+  "that plan isn’t for what was requested",
+  "该计划与请求的内容不符"
+ ],
+ "el plan caducó": [
+  "the plan expired",
+  "计划已过期"
+ ],
+ "un plan bloqueado no se ejecuta": [
+  "a blocked plan isn’t run",
+  "被阻止的计划不会执行"
+ ],
+ "esta huella ya falló una vez: sin un cambio de evidencia no se reintenta solo": [
+  "this fingerprint already failed once: without new evidence it isn’t retried automatically",
+  "该指纹已失败过一次：没有新依据时不会自动重试"
+ ],
+ "plan de migración desconocido o huella distinta": [
+  "unknown migration plan or different fingerprint",
+  "未知的迁移计划或指纹不同"
+ ],
+ "un plan bloqueado no se ensaya": [
+  "a blocked plan isn’t rehearsed",
+  "被阻止的计划不会预演"
+ ],
+ "paso {1} de {2}: {3} {4}": [
+  "step {1} of {2}: {3} {4}",
+  "第 {1} 步，共 {2} 步：{3} {4}"
+ ],
+ "ningún motor sirve para este modelo": [
+  "no engine was found for this model",
+  "找不到适用于此模型的引擎"
+ ],
+ "NO coincide": [
+  "does NOT match",
+  "不符"
+ ],
+ "{1}: se verifica cuando esté ocioso": [
+  "{1}: it’s verified when idle",
+  "{1}：空闲时进行验证"
+ ],
+ "el grafo cambió desde el plan: hay que revisarlo": [
+  "the graph changed since the plan: it has to be reviewed",
+  "计划之后依赖图有变化：需要重新检查"
+ ],
+ "la propuesta para {1} ya no coincide con el plan": [
+  "the proposal for {1} no longer matches the plan",
+  "{1} 的提案已与计划不符"
+ ],
+ "la propuesta para {1} no trae una «version» de texto; sin versión no se puede revalidar el veto ni el canal": [
+  "the proposal for {1} has no text “version”; without a version neither the block nor the channel can be checked again",
+  "{1} 的提案没有文本“version”；没有版本就无法重新核实阻止记录或渠道"
+ ],
+ "la versión {1} de {2} está vetada o con CVE; el automático no la reinstala": [
+  "version {1} of {2} is blocked or has a CVE; it isn’t reinstalled automatically",
+  "{2} 的版本 {1} 已被阻止或存在 CVE；不会自动重新安装"
+ ],
+ "el canal de {1} está congelado; el automático no reinstala su versión": [
+  "the {1} channel is frozen; its version isn’t reinstalled automatically",
+  "{1} 的渠道已冻结；不会自动重新安装其版本"
+ ],
+ "el canal de {1} está fijado; el automático no reinstala su versión": [
+  "the {1} channel is pinned; its version isn’t reinstalled automatically",
+  "{1} 的渠道已固定；不会自动重新安装其版本"
+ ],
+ "no se instaló {1}: {2}": [
+  "{1} wasn’t installed: {2}",
+  "未安装 {1}：{2}"
+ ],
+ "cancelado; lo descargado queda reanudable y nada se borra": [
+  "canceled; what was downloaded can be resumed and nothing is deleted",
+  "已取消；已下载的内容可继续使用，不会删除任何内容"
+ ],
+ "se conserva la versión anterior; no se borra nada": [
+  "the previous version is kept; nothing is deleted",
+  "保留之前的版本；不删除任何内容"
+ ],
+ "ya no se prepara {1}: {2}": [
+  "{1} is no longer being prepared: {2}",
+  "不再准备 {1}：{2}"
+ ],
+ "la revisión de {1} ya no es la del plan": [
+  "the revision of {1} is no longer the plan’s",
+  "{1} 的修订版已与计划不符"
+ ],
+ "no se aceptó la descarga de {1}": [
+  "the download of {1} wasn’t accepted",
+  "未接受 {1} 的下载"
+ ],
+ "no se completó {1}: {2}": [
+  "{1} wasn’t completed: {2}",
+  "{1} 未完成：{2}"
+ ],
+ "antes del cambio: el origen no se tocó": [
+  "before the change: the source wasn’t touched",
+  "更改之前：未改动来源"
+ ],
+ "los archivos de {1} ya no son los del plan": [
+  "the files of {1} are no longer the plan’s",
+  "{1} 的文件已与计划不符"
+ ],
+ "la comprobación final da «{1}»: {2}": [
+  "the final check says “{1}”: {2}",
+  "最终检查结果为“{1}”：{2}"
+ ],
+ "cancelado tras el cambio: la migración queda hecha y probada": [
+  "canceled after the change: the migration is done and tested",
+  "在更改后取消：迁移已完成并通过测试"
+ ],
+ "cancelado antes del cambio: nada cambió": [
+  "canceled before the change: nothing changed",
+  "在更改前取消：没有任何变化"
+ ],
+ "la huella no coincide en: {1}": [
+  "the fingerprint doesn’t match in: {1}",
+  "以下内容的指纹不符：{1}"
+ ],
+ "apareció trabajo ajeno": [
+  "someone else’s work appeared",
+  "出现了其他任务"
+ ],
+ "un chat volvió a cargarse": [
+  "a chat loaded again",
+  "有聊天重新加载"
+ ],
+ "presión de memoria": [
+  "memory pressure",
+  "内存压力"
+ ],
+ "la memoria cayó": [
+  "available memory dropped",
+  "可用内存下降"
+ ],
+ "{1} no está montado": [
+  "{1} isn’t mounted",
+  "{1} 未挂载"
+ ],
+ "el modelo ya no está en el catálogo": [
+  "the model is no longer in the catalog",
+  "该模型已不在目录中"
+ ],
+ "los servicios ya están corregidos": [
+  "the services are already fixed",
+  "服务已修正"
+ ],
+ "aviso sin detalle": [
+  "alert with no details",
+  "没有详细信息的提醒"
+ ],
+ "información de un ajuste: va al Historial": [
+  "information about a setting: it goes to History",
+  "关于某项设置的信息：记入历史记录"
+ ],
+ "la respuesta oficial supera el límite de tamaño": [
+  "the official response is over the size limit",
+  "官方响应超过大小上限"
+ ],
+ "OSV devolvió una respuesta incompleta": [
+  "OSV returned an incomplete response",
+  "OSV 返回的响应不完整"
+ ],
+ "PyPI no publica versiones del paquete": [
+  "PyPI publishes no versions of the package",
+  "PyPI 没有发布该软件包的版本"
+ ],
+ "{1}: se esperaba texto": [
+  "{1}: text was expected",
+  "{1}：应为文本"
+ ],
+ "{1}: vacío o de más de {2} caracteres": [
+  "{1}: empty or over {2} characters",
+  "{1}：为空或超过 {2} 个字符"
+ ],
+ "{1}: control o ruta local no admitidos": [
+  "{1}: control characters or local paths aren’t allowed",
+  "{1}：不允许控制字符或本地路径"
+ ],
+ "correcto: no lleva causa": [
+  "correct: it carries no cause",
+  "正常：不含原因"
+ ],
+ "codigo: solo minúsculas, cifras y guion bajo": [
+  "codigo: only lowercase letters, digits and underscores",
+  "codigo：仅限小写字母、数字和下划线"
+ ],
+ "evidencias: se esperaba una lista": [
+  "evidencias: a list was expected",
+  "evidencias：应为列表"
+ ],
+ "cada comprobación tiene que ser un objeto": [
+  "each check has to be an object",
+  "每项检查必须是对象"
+ ],
+ "id: solo minúsculas, cifras y ._:- (máximo 64)": [
+  "id: only lowercase letters, digits and ._:- (64 at most)",
+  "id：仅限小写字母、数字和 ._:-（最多 64 个）"
+ ],
+ "categoria: una de {1}": [
+  "categoria: one of {1}",
+  "categoria：应为 {1} 之一"
+ ],
+ "estado: uno de {1}": [
+  "estado: one of {1}",
+  "estado：应为 {1} 之一"
+ ],
+ "peso: entero entre 1 y {1} para {2}": [
+  "peso: whole number between 1 and {1} for {2}",
+  "peso：{2} 应为 1 到 {1} 之间的整数"
+ ],
+ "reparable: se esperaba booleano": [
+  "reparable: a boolean was expected",
+  "reparable：应为布尔值"
+ ],
+ "{1}: no puede ser reparable": [
+  "{1}: it can’t be repairable",
+  "{1}：不能标为可修复"
+ ],
+ "comprobaciones: se esperaba un iterable de objetos": [
+  "comprobaciones: an iterable of objects was expected",
+  "comprobaciones：应为对象的可迭代集合"
+ ],
+ "se esperaban enteros no negativos y total > 0": [
+  "non-negative whole numbers and total > 0 were expected",
+  "应为非负整数且 total > 0"
+ ],
+ "{1}: instante UTC con formato AAAA-MM-DDTHH:MM:SSZ": [
+  "{1}: UTC instant in the format YYYY-MM-DDTHH:MM:SSZ",
+  "{1}：UTC 时间，格式为 YYYY-MM-DDTHH:MM:SSZ"
+ ],
+ "proxima_comprobacion: tiene que ser posterior a capturado": [
+  "proxima_comprobacion: it has to be later than capturado",
+  "proxima_comprobacion：必须晚于 capturado"
+ ],
+ "cada evidencia exige exactamente {tipo, valor}": [
+  "each piece of evidence needs exactly {tipo, valor}",
+  "每条依据必须且只能包含 {tipo, valor}"
+ ],
+ "tipo: solo minúsculas, cifras y guion bajo": [
+  "tipo: only lowercase letters, digits and underscores",
+  "tipo：仅限小写字母、数字和下划线"
+ ],
+ "peso: el grupo {1} supera {2}": [
+  "peso: group {1} is over {2}",
+  "peso：分组 {1} 超过 {2}"
+ ],
+ "{1}: fecha inválida ({2})": [
+  "{1}: invalid date ({2})",
+  "{1}：日期无效（{2}）"
+ ],
+ "El Centro de salud informa de una causa.": [
+  "The Health center reports a cause.",
+  "健康中心报告了一个原因。"
+ ],
+ "El almacenamiento no responde.": [
+  "The storage isn’t responding.",
+  "存储没有响应。"
+ ],
+ "El espacio libre no cubre la próxima operación.": [
+  "The free space doesn’t cover the next operation.",
+  "可用空间不足以完成下一项操作。"
+ ],
+ "El servicio local no respondió a la última comprobación.": [
+  "The local service didn’t respond to the last check.",
+  "本地服务没有响应上次检查。"
+ ],
+ "La versión del contrato no es la esperada.": [
+  "The contract version isn’t the expected one.",
+  "约定版本与预期不符。"
+ ],
+ "Fallo no clasificado del servicio local.": [
+  "Unclassified local service failure.",
+  "未分类的本地服务故障。"
+ ],
+ "la instantánea de salud no es un objeto": [
+  "the health snapshot isn’t an object",
+  "健康快照不是对象"
+ ],
+ "el informe no es un objeto": [
+  "the report isn’t an object",
+  "报告不是对象"
+ ],
+ "el informe contenía un patrón prohibido": [
+  "the report contained a forbidden pattern",
+  "报告包含禁止的内容"
+ ],
+ "el Centro de salud no está instalado": [
+  "the Health center isn’t installed",
+  "未安装健康中心"
+ ],
+ "el informe no es JSON estricto": [
+  "the report isn’t strict JSON",
+  "报告不是严格的 JSON"
+ ],
+ "el informe supera el tamaño máximo": [
+  "the report is over the maximum size",
+  "报告超过大小上限"
+ ],
+ "el Centro de salud rechazó la instantánea": [
+  "the Health center rejected the snapshot",
+  "健康中心拒绝了该快照"
+ ],
+ "ningún modelo respondiendo": [
+  "no model responding",
+  "没有正在响应的模型"
+ ],
+ "el volumen de destino dejó de estar disponible": [
+  "the destination volume is no longer available",
+  "目标卷已不可用"
+ ],
+ "la revisión del plan no es válida": [
+  "the plan’s revision isn’t valid",
+  "计划修订版无效"
+ ],
+ "plan inexistente, expirado o ya consumido": [
+  "the plan doesn’t exist, expired or was already used",
+  "计划不存在、已过期或已使用"
+ ],
+ "confirmación no ligada a este plan": [
+  "confirmation not tied to this plan",
+  "确认与此计划不匹配"
+ ],
+ "el plan no tiene una referencia utilizable": [
+  "the plan has no usable reference",
+  "计划没有可用的引用"
+ ],
+ "el plan dejó de ser válido; vuelva a presentarlo": [
+  "the plan is no longer valid; prepare it again",
+  "计划已失效；请重新准备"
+ ],
+ "el modelo no está en el catálogo": [
+  "the model isn’t in the catalog",
+  "该模型不在目录中"
+ ],
+ "este ajuste de carga solo lo aplica el motor llama.cpp": [
+  "only the llama.cpp engine applies this load setting",
+  "只有 llama.cpp 引擎支持此加载设置"
+ ],
+ "acción de ajuste no permitida": [
+  "setting action not allowed",
+  "不允许的设置操作"
+ ],
+ "el entorno aislado no ejecuta ajustes reales": [
+  "the isolated environment doesn’t run real settings",
+  "隔离环境不执行实际设置"
+ ],
+ "las condiciones cambiaron desde el plan": [
+  "the conditions changed since the plan",
+  "计划之后条件已变化"
+ ],
+ "Descargar y dar de alta {1} archivo(s)": [
+  "Download and add {1} file(s)",
+  "下载并添加 {1} 个文件"
+ ],
+ "no se pudo iniciar el trabajador de la cola": [
+  "the queue worker couldn’t be started",
+  "无法启动队列工作进程"
+ ],
+ "la descarga o el alta no se completó; el paso trae el detalle": [
+  "the download or the registration didn’t complete; the step has the details",
+  "下载或添加未完成；详情见该步骤"
+ ],
+ "el trabajo ya terminó": [
+  "the job already finished",
+  "任务已完成"
+ ],
+ "fase no cancelable sin riesgo; espere a que termine": [
+  "this phase can’t be canceled safely; wait for it to finish",
+  "此阶段无法安全取消；请等待完成"
+ ],
+ "parámetro no válido: {1}": [
+  "invalid parameter: {1}",
+  "参数无效：{1}"
+ ],
+ "la orden de ajuste no se pudo completar": [
+  "the setting command couldn’t be completed",
+  "无法完成设置命令"
+ ],
+ "la orden de ajuste no se pudo aplicar": [
+  "the setting command couldn’t be applied",
+  "无法应用设置命令"
+ ],
+ "Rinde mejor con más memoria libre: libera otros modelos": [
+  "It performs better with more free memory: free other models",
+  "可用内存越多性能越好：请将其他模型移出内存"
+ ],
+ "formato de credencial o proveedor no válido": [
+  "invalid credential format or provider",
+  "凭据格式或提供商无效"
+ ],
+ "el proveedor rechazó la credencial o sigue presente": [
+  "the provider rejected the credential or it’s still present",
+  "提供商拒绝了该凭据，或凭据仍然存在"
+ ],
+ "no se pudo contactar con el proveedor": [
+  "the provider couldn’t be reached",
+  "无法连接提供商"
+ ],
+ "{1} (versión instalada: {2})": [
+  "{1} (installed version: {2})",
+  "{1}（已安装版本：{2}）"
+ ],
+ "instalado (se arranca bajo demanda)": [
+  "installed (started on demand)",
+  "已安装（按需启动）"
+ ],
+ "al día": [
+  "up to date",
+  "已是最新"
+ ],
+ "su almacenamiento no responde": [
+  "its storage isn’t responding",
+  "其存储没有响应"
+ ],
+ "no instalado": [
+  "not installed",
+  "未安装"
+ ],
+ "huella comprobada al instalar (esta no se guardó; las de las versiones nuevas, sí)": [
+  "fingerprint checked during installation (this one wasn’t saved; newer versions’ are)",
+  "安装时已校验指纹（该指纹未保存；新版本的会保存）"
+ ],
+ "sin fuentes de actividad locales disponibles": [
+  "no local activity sources available",
+  "没有可用的本地活动来源"
+ ],
+ "de la rama {1}": [
+  "from branch {1}",
+  "来自分支 {1}"
+ ],
+ "instalado, sin salud": [
+  "installed, no health check",
+  "已安装，无健康状态"
+ ],
+ "sin detalle": [
+  "no details",
+  "没有详细信息"
+ ],
+ "estado de motor": [
+  "engine status",
+  "引擎状态"
+ ],
+ "falta el modelo": [
+  "the model is missing",
+  "缺少模型"
+ ],
+ "el motivo no es válido": [
+  "the reason isn’t valid",
+  "原因无效"
+ ],
+ "no sé qué motor estaba en uso": [
+  "I don’t know which engine was in use",
+  "无法确定当时使用的引擎"
+ ],
+ "no se pudo leer el perfil de memoria": [
+  "couldn’t read the memory profile",
+  "无法读取内存配置档"
+ ],
+ "se agotó el tiempo del cambio": [
+  "the time for the switch ran out",
+  "切换超时"
+ ],
+ "ya hay un cambio de motor en curso": [
+  "an engine switch is already in progress",
+  "已有引擎切换正在进行"
+ ],
+ "el cambio de motor falló": [
+  "the engine switch failed",
+  "引擎切换失败"
+ ],
+ "el cambio de motor falló de forma inesperada": [
+  "the engine switch failed unexpectedly",
+  "引擎切换意外失败"
+ ],
+ "el cambio de motor no devolvió resultado": [
+  "the engine switch returned no result",
+  "引擎切换没有返回结果"
+ ],
+ "el estado guardado no es válido; vuelve a intentarlo": [
+  "the saved state isn’t valid; try again",
+  "已保存的状态无效；请重试"
+ ],
+ "no se pudo reservar el cambio; no se aplica a ciegas": [
+  "couldn’t reserve the switch; it isn’t applied blindly",
+  "无法预留此次切换；不会盲目执行"
+ ],
+ "el modelo está sirviendo una petición; no se interrumpe": [
+  "the model is serving a request; it isn’t interrupted",
+  "模型正在处理请求；不会中断"
+ ],
+ "la versión {1} está vetada": [
+  "version {1} is blocked",
+  "版本 {1} 已被阻止"
+ ],
+ "el motor está vetado por seguridad ({1})": [
+  "the engine is blocked for security ({1})",
+  "该引擎因安全原因被阻止（{1}）"
+ ],
+ "la versión {1} está vetada por seguridad ({2})": [
+  "version {1} is blocked for security ({2})",
+  "版本 {1} 因安全原因被阻止（{2}）"
+ ],
+ "los pesos no están en el disco": [
+  "the weights aren’t on the disk",
+  "磁盘上没有权重"
+ ],
+ "no se puede medir la memoria del Mac ahora mismo: no se cambia de motor a ciegas": [
+  "can’t measure the Mac’s memory right now: engines aren’t switched blindly",
+  "目前无法测量 Mac 的内存：不会盲目切换引擎"
+ ],
+ "el modelo y el motor deben estar identificados": [
+  "the model and the engine must be identified",
+  "必须明确指定模型和引擎"
+ ],
+ "el motor está bloqueado en el registro": [
+  "the engine is blocked in the registry",
+  "该引擎在登记中被阻止"
+ ],
+ "LM Studio está instalado, pero su servidor no responde": [
+  "LM Studio is installed, but its server isn’t responding",
+  "已安装 LM Studio，但其服务器没有响应"
+ ],
+ "el programa de {1} no está instalado": [
+  "the {1} program isn’t installed",
+  "未安装 {1} 程序"
+ ],
+ "el motor no está en el registro de Brida": [
+  "the engine isn’t in Brida’s registry",
+  "该引擎不在 Brida 的登记中"
+ ],
+ "no es de la misma modalidad que el modelo": [
+  "it isn’t the same modality as the model",
+  "与模型的模态不同"
+ ],
+ "no se puede calcular cuánta memoria necesita este motor": [
+  "can’t work out how much memory this engine needs",
+  "无法计算此引擎所需的内存"
+ ],
+ "No se cambió de motor: ningún otro motor del catálogo está disponible y cabe ahora.": [
+  "Didn’t switch engines: no other engine in the catalog is available and fits right now.",
+  "未切换引擎：目前目录中没有其他可用且放得下的引擎。"
+ ],
+ "el plazo de la degradación agotó el cambio de motor": [
+  "the engine switch ran out of time",
+  "引擎切换已超时"
+ ],
+ "no se pudo guardar el par del vigilante": [
+  "the monitor’s pair couldn’t be saved",
+  "无法保存监控程序的配对"
+ ],
+ "LM Studio no está instalado en este Mac": [
+  "LM Studio isn’t installed on this Mac",
+  "这台 Mac 上未安装 LM Studio"
+ ],
+ "no se pudo comprobar LM Studio": [
+  "couldn’t check LM Studio",
+  "无法检查 LM Studio"
+ ],
+ "el programa de {1} está en un almacenamiento que no responde": [
+  "the {1} program is on storage that isn’t responding",
+  "{1} 程序位于没有响应的存储上"
+ ],
+ "no sé cuánto ocupa este motor": [
+  "I don’t know how much space this engine takes",
+  "无法确定此引擎占用的空间"
+ ],
+ "los pesos están en un almacenamiento que no responde ({1})": [
+  "the weights are on storage that isn’t responding ({1})",
+  "权重位于没有响应的存储上（{1}）"
+ ],
+ "Se probó {1} pero no respondió; se volvió a {2}.": [
+  "Tried {1} but it didn’t respond; went back to {2}.",
+  "已尝试 {1} 但没有响应；已恢复使用 {2}。"
+ ],
+ "excepción al degradar ({1})": [
+  "exception while switching ({1})",
+  "切换时发生异常（{1}）"
+ ],
+ "Se probó {1} pero no respondió y no se pudo confirmar la vuelta a {2}.": [
+  "Tried {1} but it didn’t respond, and couldn’t confirm the return to {2}.",
+  "已尝试 {1} 但没有响应，且无法确认是否已恢复为 {2}。"
+ ],
+ "excepción al degradar": [
+  "exception while switching",
+  "切换时发生异常"
+ ],
+ "no cabe ni con el contexto mínimo": [
+  "it doesn’t fit even with the minimum context",
+  "即使使用最小上下文也放不下"
+ ],
+ "{1} no cabe o falla, y el motor lo elegiste tú, así que no se ha cambiado. Se podría usar {2}; cámbialo en Ajustes del modelo.": [
+  "{1} doesn’t fit or fails, and you chose that engine, so it hasn’t been changed. It could use {2}; change it in the model’s settings.",
+  "{1} 放不下或出现故障，而该引擎由你选择，因此未更改。可以改用 {2}；请在模型设置中更改。"
+ ],
+ "No se pudo cambiar de motor: {1}.": [
+  "Couldn’t switch engines: {1}.",
+  "无法切换引擎：{1}。"
+ ],
+ "el cambio de motor fue rechazado; no se aplicó nada": [
+  "the engine switch was rejected; nothing was applied",
+  "引擎切换被拒绝；未应用任何更改"
+ ],
+ "el cambio de motor agotó el plazo": [
+  "the engine switch took longer than allowed",
+  "引擎切换超过了时限"
+ ],
+ "la vuelta al motor anterior no se pudo confirmar": [
+  "the return to the previous engine couldn’t be confirmed",
+  "无法确认是否已恢复为之前的引擎"
+ ],
+ "el cambio de motor no terminó": [
+  "the engine switch didn’t finish",
+  "引擎切换未完成"
+ ],
+ "carga temporal del modelo en un puerto de prueba; se descarga al terminar": [
+  "temporary load of the model on a test port; it’s unloaded when finished",
+  "在测试端口上临时加载模型；完成后移出内存"
+ ],
+ "se aplaza si hay modelos en uso, si no cabe sin desplazar a otro o (Ollama, Atomic, megakernel) si hay algo cargado": [
+  "it’s postponed if models are in use, if it doesn’t fit without displacing another one, or (Ollama, Atomic, Megakernel) if anything is loaded",
+  "如有模型正在使用、不移走其他模型就放不下，或（Ollama、Atomic、Megakernel）已有内容加载，则会推迟"
+ ],
+ "registro local de la medida en medidas.jsonl": [
+  "local record of the measurement in medidas.jsonl",
+  "在 medidas.jsonl 中本地记录测量结果"
+ ],
+ "hay procesos de modelos sueltos": [
+  "there are detached model processes",
+  "存在独立的模型进程"
+ ],
+ "hasta ~55 peticiones HF (según su cupo)": [
+  "up to ~55 Hugging Face requests (depending on your quota)",
+  "最多约 55 次 Hugging Face 请求（取决于你的配额）"
+ ],
+ "{1}; sin coste por llamada declarado": [
+  "{1}; no declared cost per call",
+  "{1}；未声明每次调用的费用"
+ ],
+ "prueba local de los modelos pendientes": [
+  "local test of the pending models",
+  "对待测模型进行本地测试"
+ ],
+ "escritura de overrides locales (puede activar la automatización existente)": [
+  "writing local overrides (it may trigger existing automation)",
+  "写入本地覆盖设置（可能触发现有自动化）"
+ ],
+ "propagación a {1} sin señal verificable: desconocido": [
+  "propagation to {1} with no verifiable signal: unknown",
+  "同步到 {1}，没有可验证的信号：未知"
+ ],
+ "arranca su propio servidor en un puerto de prueba": [
+  "it starts its own server on a test port",
+  "会在测试端口上启动自己的服务器"
+ ],
+ "mediana de {1} ejecuciones iguales (la última, {2})": [
+  "median of {1} equal runs (the last one, {2})",
+  "{1} 次相同运行的中位数（最近一次：{2}）"
+ ],
+ "medida del {1}": [
+  "measured on {1}",
+  "测量于 {1}"
+ ],
+ "cache «mixta»: el prefill mide en frío (nonce nuevo), en caliente y en incremental; el detalle por fila está en la entrada «prefill» de medidas": [
+  "“mixta” cache: prefill is measured cold (new nonce), warm and incremental; the detail per row is in the “prefill” entry of medidas",
+  "“mixta”缓存：预填充分别在冷启动（新 nonce）、热启动和增量情况下测量；每行详情见 medidas 的“prefill”项"
+ ],
+ "1 petición de metadatos; sin coste de API": [
+  "1 metadata request; no API cost",
+  "1 次元数据请求；无 API 费用"
+ ],
+ "hasta ~55 peticiones HF (según su cupo); sin coste por llamada declarado": [
+  "up to ~55 Hugging Face requests (depending on your quota); no declared cost per call",
+  "最多约 55 次 Hugging Face 请求（取决于你的配额）；未声明每次调用的费用"
+ ],
+ "local: sin red ni coste de API": [
+  "local: no network or API cost",
+  "本地：无需联网，也无 API 费用"
+ ],
+ "y hasta 2 a Civitai para las bases instaladas": [
+  "and up to 2 to Civitai for the installed bases",
+  "以及最多 2 次 Civitai 请求以获取已安装的基础模型"
+ ],
+ "modelo sin origen HF verificable": [
+  "model with no verifiable Hugging Face origin",
+  "模型没有可验证的 Hugging Face 来源"
+ ],
+ "repositorio o revisión no válidos": [
+  "invalid repository or revision",
+  "仓库或修订版无效"
+ ],
+ "sin huellas publicadas para comparar": [
+  "no published fingerprints to compare",
+  "没有已发布的指纹可供比对"
+ ],
+ "ningún archivo del modelo está en la caché local": [
+  "none of the model’s files is in the local cache",
+  "本地缓存中没有该模型的任何文件"
+ ],
+ "el conjunto confirmado cambió; reconfirme": [
+  "the confirmed set changed; confirm again",
+  "已确认的集合有变化；请重新确认"
+ ],
+ "ninguna alta pendiente se pudo completar": [
+  "no pending registration could be completed",
+  "无法完成任何待处理的添加"
+ ],
+ "motor no válido": [
+  "invalid engine",
+  "引擎无效"
+ ],
+ "limite: entero entre 1 y 200": [
+  "limite: whole number between 1 and 200",
+  "limite：应为 1 到 200 之间的整数"
+ ],
+ "tipo o versión de contrato no permitidos": [
+  "type or contract version not allowed",
+  "不允许的类型或约定版本"
+ ],
+ "falta un modelo_id válido": [
+  "a valid modelo_id is missing",
+  "缺少有效的 modelo_id"
+ ],
+ "nombre de archivo no válido": [
+  "invalid file name",
+  "文件名无效"
+ ],
+ "{1}: ruta fuera de la caché": [
+  "{1}: path outside the cache",
+  "{1}：路径在缓存之外"
+ ],
+ "{1}: su huella no es la publicada": [
+  "{1}: its fingerprint isn’t the published one",
+  "{1}：指纹与已发布的不同"
+ ],
+ "sin probador": [
+  "no tester",
+  "没有测试程序"
+ ],
+ "{1}: lista no vacía de {2}": [
+  "{1}: non-empty list of {2}",
+  "{1}：应为非空的{2}列表"
+ ],
+ "contexto: entero entre 1024 y 1048576": [
+  "contexto: whole number between 1024 and 1048576",
+  "contexto：应为 1024 到 1048576 之间的整数"
+ ],
+ "{1} solo se mide sin nada cargado ({2})": [
+  "{1} is only measured with nothing loaded ({2})",
+  "{1} 仅在没有加载任何内容时测量（{2}）"
+ ],
+ "faltan un modelo y un motor válidos": [
+  "a valid model and engine are missing",
+  "缺少有效的模型和引擎"
+ ],
+ "medidas: lista de ttft, prefill, decode o memoria": [
+  "medidas: list of ttft, prefill, decode or memoria",
+  "medidas：ttft、prefill、decode 或 memoria 的列表"
+ ],
+ "ese modelo no tiene ese motor": [
+  "that model doesn’t have that engine",
+  "该模型没有该引擎"
+ ],
+ "ya hay un benchmark en marcha (cola de uno)": [
+  "a benchmark is already running (one at a time)",
+  "已有基准测试正在运行（一次一个）"
+ ],
+ "confirme la carga temporal del modelo y la medida antes de empezar": [
+  "confirm the temporary load of the model and the measurement before starting",
+  "开始前请确认临时加载模型和测量"
+ ],
+ "confirme los efectos y la propagación antes de dar de alta": [
+  "confirm the effects and the propagation before adding it",
+  "添加前请确认影响和同步"
+ ],
+ "no se pudo registrar el inicio del hijo; no se ejecutó": [
+  "the start of the child process couldn’t be recorded; it wasn’t run",
+  "无法记录子进程的启动；未执行"
+ ],
+ "cancelación aplicada tras la escritura atómica": [
+  "canceled after the atomic write",
+  "在原子写入后取消"
+ ],
+ "cancelación segura antes de continuar": [
+  "canceled safely before continuing",
+  "在继续之前已安全取消"
+ ],
+ "el trabajo no se pudo completar ({1})": [
+  "the job couldn’t be completed ({1})",
+  "无法完成任务（{1}）"
+ ],
+ "el proceso del trabajo terminó sin registrar su resultado": [
+  "the job’s process ended without recording its result",
+  "任务进程结束时没有记录结果"
+ ],
+ "se aplicará al terminar la escritura atómica del override": [
+  "it will be applied when the atomic write of the override finishes",
+  "覆盖设置的原子写入完成后生效"
+ ],
+ "no se pudo completar el alta": [
+  "the registration couldn’t be completed",
+  "无法完成添加"
+ ],
+ "{1}: no se pudo leer": [
+  "{1}: couldn’t be read",
+  "{1}：无法读取"
+ ],
+ "guardia de memoria (prever, {1})": [
+  "memory guard (forecast, {1})",
+  "内存保护（预测，{1}）"
+ ],
+ "el trabajo no tiene PID e inicio registrados; no se ejecuta": [
+  "the job has no recorded PID and start; it isn’t run",
+  "任务没有记录 PID 和启动时间；不会执行"
+ ],
+ "prueba sin GESTOR_PRUEBA: no se escribe el estado real": [
+  "test without GESTOR_PRUEBA: the real state isn’t written",
+  "测试时未设置 GESTOR_PRUEBA：不写入实际状态"
+ ],
+ "identificador de plan no válido": [
+  "invalid plan identifier",
+  "计划标识符无效"
+ ],
+ "integridad: compruebo los archivos de {1}": [
+  "integrity: checking the files of {1}",
+  "完整性：正在检查 {1} 的文件"
+ ],
+ "integridad: hay actividad; dejo la comprobación para cuando el Mac esté en reposo": [
+  "integrity: there’s activity; the check waits until the Mac is idle",
+  "完整性：有活动正在进行；将在 Mac 空闲时检查"
+ ],
+ "integridad: reparo {1} archivo(s) de {2}": [
+  "integrity: repairing {1} file(s) of {2}",
+  "完整性：正在修复 {2} 的 {1} 个文件"
+ ],
+ "{1} debe ser un objeto JSON": [
+  "{1} must be a JSON object",
+  "{1} 必须是 JSON 对象"
+ ],
+ "no hay rutas muertas que reparar": [
+  "there are no dead paths to repair",
+  "没有需要修复的失效路径"
+ ],
+ "no se puede proponer {1}: {2}": [
+  "{1} can’t be proposed: {2}",
+  "无法提议 {1}：{2}"
+ ],
+ "el artefacto no es identificable": [
+  "the artifact can’t be identified",
+  "无法识别该项目"
+ ],
+ "no se puede leer {1}: {2}": [
+  "{1} can’t be read: {2}",
+  "无法读取 {1}：{2}"
+ ],
+ "Brida no gestiona este runtime; usa su actualizador": [
+  "Brida doesn’t manage this runtime; use its updater",
+  "Brida 不管理此运行时；请使用其更新程序"
+ ],
+ "la raíz de almacenamiento configurada está muerta; repara el almacenamiento antes de reencuadrar rutas": [
+  "the configured storage root is dead; repair the storage before re-pointing paths",
+  "已配置的存储根目录失效；请先修复存储再重新定位路径"
+ ],
+ "la propuesta no trae una «version» de texto; sin versión no se puede revalidar el veto ni el canal": [
+  "the proposal has no text “version”; without a version neither the block nor the channel can be checked again",
+  "提案没有文本“version”；没有版本就无法重新核实阻止记录或渠道"
+ ],
+ "la versión de la propuesta está vetada o con CVE": [
+  "the proposal’s version is blocked or has a CVE",
+  "提案的版本已被阻止或存在 CVE"
+ ],
+ "el canal del motor está congelada": [
+  "the engine’s channel is frozen",
+  "该引擎的渠道已冻结"
+ ],
+ "el canal del motor está fijada": [
+  "the engine’s channel is pinned",
+  "该引擎的渠道已固定"
+ ],
+ "la propuesta/instalación falló: {1}": [
+  "the proposal/installation failed: {1}",
+  "提案或安装失败：{1}"
+ ],
+ "la reparación se revirtió: {1}": [
+  "the repair was rolled back: {1}",
+  "修复已回滚：{1}"
+ ],
+ "El disco «{1}» no está disponible. Conéctalo; no cambiaré nada automáticamente.": [
+  "The disk “{1}” isn’t available. Connect it; I won’t change anything automatically.",
+  "磁盘“{1}”不可用。请连接；不会自动更改任何内容。"
+ ],
+ "no se puede resolver la carpeta local del runtime": [
+  "the runtime’s local folder can’t be resolved",
+  "无法确定运行时的本地文件夹"
+ ],
+ "el artefacto no es identificable; lo pedirá el catálogo/alta cuando tenga el descriptor": [
+  "the artifact can’t be identified; the catalog or the registration will ask for it when it has the descriptor",
+  "无法识别该项目；目录或添加流程获得描述后会请求它"
+ ],
+ "no se pudo encolar la descarga: {1}": [
+  "the download couldn’t be queued: {1}",
+  "无法将下载加入队列：{1}"
+ ],
+ "ninguna: las vistas previas (text_preview) se redactan en origen y no se copian las respuestas cortadas": [
+  "none: previews (text_preview) are redacted at the source and cut-off responses aren’t copied",
+  "无：预览（text_preview）在来源处已隐去，不会复制被截断的响应"
+ ],
+ "ninguna: sin fichero propio y con su salida filtrada (los prompts quedan en «[redactado]»)": [
+  "none: no file of its own and its output is filtered (prompts are left as “[redactado]”)",
+  "无：没有自己的文件，且输出已过滤（提示词显示为“[redactado]”）"
+ ],
+ "ninguna con la configuración actual (sin --verbose)": [
+  "none with the current settings (without --verbose)",
+  "当前设置下没有（未使用 --verbose）"
+ ],
+ "ninguna: el registro propio del motor va apagado": [
+  "none: the engine’s own log is turned off",
+  "无：引擎自身的日志已关闭"
+ ],
+ "ninguna (solo progreso y estadísticas)": [
+  "none (only progress and statistics)",
+  "无（仅进度和统计）"
+ ],
+ "ninguna (solo métricas y avisos)": [
+  "none (only metrics and alerts)",
+  "无（仅指标和提醒）"
+ ],
+ "ninguna (solo el estado del servidor)": [
+  "none (only the server status)",
+  "无（仅服务器状态）"
+ ],
+ "este proceso de MTPLX arrancó sin la redacción: guarda en su registro los primeros 120 caracteres de cada respuesta y, si una se corta, la respuesta entera, hasta que se vuelva a cargar": [
+  "this MTPLX process started without redaction: its log keeps the first 120 characters of each response and, if one is cut off, the whole response, until it’s loaded again",
+  "此 MTPLX 进程启动时未启用隐去功能：其日志会保存每个响应的前 120 个字符，若响应被截断则保存完整响应，直到重新加载"
+ ],
+ "este proceso de mlx-serve arrancó sin la redacción: guarda el inicio de cada prompt hasta que se vuelva a cargar": [
+  "this mlx-serve process started without redaction: it keeps the start of each prompt until it’s loaded again",
+  "此 mlx-serve 进程启动时未启用隐去功能：会保存每条提示词的开头，直到重新加载"
+ ],
+ "no comprobado para este motor": [
+  "not checked for this engine",
+  "未针对此引擎检查"
+ ],
+ "la entrada debe ser un objeto JSON": [
+  "the input must be a JSON object",
+  "输入必须是 JSON 对象"
+ ],
+ "«modelo» no es un id válido": [
+  "“modelo” isn’t a valid id",
+  "“modelo”不是有效的 id"
+ ],
+ "«motor» no es válido": [
+  "“motor” isn’t valid",
+  "“motor”无效"
+ ],
+ "el contexto debe ser un entero entre 1 y 2097152": [
+  "the context must be a whole number between 1 and 2097152",
+  "上下文必须是 1 到 2097152 之间的整数"
+ ],
+ "«{1}» no está en el catálogo": [
+  "“{1}” isn’t in the catalog",
+  "“{1}”不在目录中"
+ ],
+ "«mensajes» debe tener de 1 a {1} mensajes (o usa «prompt»)": [
+  "“mensajes” must have 1 to {1} messages (or use “prompt”)",
+  "“mensajes”必须包含 1 到 {1} 条消息（或使用“prompt”）"
+ ],
+ "el último mensaje debe ser de «user»": [
+  "the last message must be from “user”",
+  "最后一条消息必须来自“user”"
+ ],
+ "«max_tokens» debe estar entre 1 y {1}": [
+  "“max_tokens” must be between 1 and {1}",
+  "“max_tokens”必须在 1 到 {1} 之间"
+ ],
+ "«temperatura» debe estar entre 0 y 2": [
+  "“temperatura” must be between 0 and 2",
+  "“temperatura”必须在 0 到 2 之间"
+ ],
+ "«razonamiento» debe ser uno de {1}": [
+  "“razonamiento” must be one of {1}",
+  "“razonamiento”必须是 {1} 之一"
+ ],
+ "~{1} tokens con la salida: el playground admite hasta {2} (un cuarto del contexto del modelo, para no apretar la caché de nadie)": [
+  "~{1} tokens with the output: the playground allows up to {2} (a quarter of the model’s context, so nobody’s cache is squeezed)",
+  "含输出约 {1} 个 token：试用区最多允许 {2} 个（模型上下文的四分之一，以免挤占他人的缓存）"
+ ],
+ "«contextos» debe ser una lista de 1 a 8 enteros entre 1 y 2097152": [
+  "“contextos” must be a list of 1 to 8 whole numbers between 1 and 2097152",
+  "“contextos”必须是 1 到 8 个介于 1 和 2097152 之间的整数"
+ ],
+ "la guardia de memoria no respondió": [
+  "the memory guard didn’t respond",
+  "内存保护没有响应"
+ ],
+ "el modelo ya está cargado: su memoria ya cuenta en wired_gib": [
+  "the model is already loaded: its memory already counts in wired_gib",
+  "模型已加载：其内存已计入 wired_gib"
+ ],
+ "megakernel solo arranca con nada cargado y hay {1} servidores de modelos vivos ({2})": [
+  "Megakernel only starts with nothing loaded, and {1} model servers are alive ({2})",
+  "Megakernel 仅在没有加载任何内容时启动，而目前有 {1} 个模型服务器在运行（{2}）"
+ ],
+ "el motor no respondió en la comprobación «{1}»": [
+  "the engine didn’t respond to the “{1}” check",
+  "引擎没有响应检查“{1}”"
+ ],
+ "«{1}» no tiene el motor «{2}»": [
+  "“{1}” doesn’t have the engine “{2}”",
+  "“{1}”没有引擎“{2}”"
+ ],
+ "no está cargado: con «cargar»: true se carga solo para la comprobación y luego se quita de la memoria": [
+  "it isn’t loaded: with “cargar”: true it’s loaded only for the check and then unloaded from memory",
+  "未加载：设置“cargar”: true 时仅为检查而加载，之后移出内存"
+ ],
+ "cada mensaje necesita «role» (system, user o assistant) y «content» de texto": [
+  "each message needs a “role” (system, user or assistant) and text “content”",
+  "每条消息都需要“role”（system、user 或 assistant）和文本“content”"
+ ],
+ "no está cargado; el playground nunca lo carga": [
+  "it isn’t loaded; the playground never loads it",
+  "未加载；试用区绝不会加载它"
+ ],
+ "el modelo está respondiendo a alguien; prueba cuando quede libre": [
+  "the model is responding to someone; try when it’s free",
+  "模型正在响应他人；请在空闲时再试"
+ ],
+ "el modelo dejó de estar cargado": [
+  "the model is no longer loaded",
+  "模型已不再加载"
+ ],
+ "el motor respondió HTTP {1}": [
+  "the engine responded with HTTP {1}",
+  "引擎返回 HTTP {1}"
+ ],
+ "el motor no respondió": [
+  "the engine didn’t respond",
+  "引擎没有响应"
+ ],
+ "el modelo está respondiendo a alguien; la comprobación espera a que quede libre": [
+  "the model is responding to someone; the check waits until it’s free",
+  "模型正在响应他人；检查将等待其空闲"
+ ],
+ "el modelo dejó de estar cargado durante la comprobación": [
+  "the model stopped being loaded during the check",
+  "检查期间模型不再处于加载状态"
+ ],
+ "{1} (no se pudo comprobar el proceso cargado)": [
+  "{1} (couldn’t check the loaded process)",
+  "{1}（无法检查已加载的进程）"
+ ],
+ "/v1/models no respondió en menos de 10 s durante {1} comprobaciones consecutivas": [
+  "/v1/models didn’t respond in under 10 s for {1} checks in a row",
+  "/v1/models 连续 {1} 次检查未在 10 秒内响应"
+ ],
+ "se quedó sin memoria de Metal": [
+  "it ran out of Metal memory",
+  "Metal 内存已用尽"
+ ],
+ "{1}: {2}; lo he apagado.": [
+  "{1}: {2}; I turned it off.",
+  "{1}：{2}；已将其关闭。"
+ ],
+ "no hay versión instalada y Brida no pudo reinstalarlo": [
+  "no version is installed and it couldn’t be reinstalled",
+  "没有已安装的版本，且无法重新安装"
+ ],
+ "Disco del Mac": [
+  "Mac disk",
+  "Mac 磁盘"
+ ],
+ "{1}: se cambió de motor": [
+  "{1}: switched engines",
+  "{1}：已切换引擎"
+ ],
+ "tras agotar los reinicios de una hora, el motor que fijaste sigue fallando": [
+  "after using up an hour’s restarts, the engine you chose still fails",
+  "一小时内的重启次数已用完，你指定的引擎仍然失败"
+ ],
+ "no hay otro motor instalado, compatible y que quepa en memoria": [
+  "no other engine is installed, compatible and fits in memory",
+  "没有其他已安装、兼容且放得下的引擎"
+ ],
+ "se alcanzó el límite de cambios de motor en 24 horas": [
+  "the limit of engine switches in 24 hours was reached",
+  "已达到 24 小时内的引擎切换上限"
+ ],
+ "se alcanzó el límite de errores de degradación en una hora": [
+  "the limit of switching errors in one hour was reached",
+  "已达到一小时内的切换错误上限"
+ ],
+ "Podría usar {1}; cámbialo en Ajustes del modelo.": [
+  "It could use {1}; change it in the model’s settings.",
+  "可以改用 {1}；请在模型设置中更改。"
+ ],
+ "No encuentro una alternativa segura que pueda usar ahora.": [
+  "I can’t find a safe alternative to use right now.",
+  "目前找不到可用的安全替代方案。"
+ ],
+ "`--version` salió con {1}": [
+  "`--version` exited with {1}",
+  "`--version` 以 {1} 退出"
+ ],
+ "su runtime está en un volumen que ya no existe": [
+  "its runtime is on a volume that no longer exists",
+  "其运行时位于已不存在的卷上"
+ ],
+ "su runtime no está en el catálogo": [
+  "its runtime isn’t in the catalog",
+  "其运行时不在目录中"
+ ],
+ "ninguna versión instalada pasa la prueba de humo": [
+  "no installed version passes the smoke test",
+  "没有已安装的版本通过冒烟测试"
+ ],
+ "no he podido reinstalar {1}": [
+  "I couldn’t reinstall {1}",
+  "无法重新安装 {1}"
+ ],
+ "{1} es un modelo antiguo: sale del inventario activo. No se mantiene como recomendado.": [
+  "{1} is an old model: it leaves the active inventory. It isn’t kept as recommended.",
+  "{1} 是旧模型：已移出当前清单，不再作为推荐保留。"
+ ],
+ "{1} sale del inventario activo: se le perdieron los archivos con el volumen y su fuente no es descargable.": [
+  "{1} leaves the active inventory: its files were lost with the volume and its source can’t be downloaded.",
+  "{1} 已移出当前清单：其文件随卷丢失，且来源无法下载。"
+ ],
+ "{1} no responde: lo guardado allí no está disponible por ahora": [
+  "{1} isn’t responding: what’s stored there isn’t available for now",
+  "{1} 没有响应：存放在那里的内容暂不可用"
+ ],
+ "Un modelo tiene un archivo dañado.": [
+  "A model has a damaged file.",
+  "某个模型的文件已损坏。"
+ ],
+ "Lo que Brida enseña no coincide con lo que hay en este Mac.": [
+  "What Brida shows doesn’t match what is on this Mac.",
+  "Brida 显示的内容与这台 Mac 上的实际情况不符。"
+ ],
+ "El catálogo de modelos está vacío.": [
+  "The model catalog is empty.",
+  "模型目录为空。"
+ ],
+ "{1} no está montado: los modelos guardados allí no están disponibles. Brida sigue intentando reconectarlo y no retira nada mientras tanto.": [
+  "{1} isn’t mounted: the models stored there aren’t available. Brida keeps trying to reconnect it and removes nothing in the meantime.",
+  "{1} 未挂载：存放在那里的模型不可用。Brida 会继续尝试重新连接，期间不会移除任何内容。"
+ ],
+ "{1} no está montado: los modelos guardados allí no están disponibles. Brida no conoce este volumen y no puede reconectarlo sola. Conecta el disco {2} para recuperar el acceso; no se retira nada mientras tanto.": [
+  "{1} isn’t mounted: the models stored there aren’t available. Brida doesn’t know this volume and can’t reconnect it on its own. Connect the disk {2} to get access back; nothing is removed in the meantime.",
+  "{1} 未挂载：存放在那里的模型不可用。Brida 不认识此卷，无法自行重新连接。请连接磁盘 {2} 以恢复访问；期间不会移除任何内容。"
+ ],
+ "no responde y no está trabajando": [
+  "it isn’t responding and isn’t busy",
+  "没有响应，也没有在工作"
+ ],
+ "{1} está conectado pero no se pudo verificar: {2}": [
+  "{1} is connected but couldn’t be verified: {2}",
+  "{1} 已连接但无法验证：{2}"
+ ],
+ "{1} no está conectado: lo guardado allí no está disponible": [
+  "{1} isn’t connected: what’s stored there isn’t available",
+  "{1} 未连接：存放在那里的内容不可用"
+ ],
+ "La revisión de almacenamiento no terminó a tiempo.": [
+  "The storage check didn’t finish in time.",
+  "存储检查未能及时完成。"
+ ],
+ "La biblioteca configurada no responde.": [
+  "The configured library isn’t responding.",
+  "已配置的模型库没有响应。"
+ ],
+ "No se pudo inventariar el almacenamiento.": [
+  "The storage couldn’t be inventoried.",
+  "无法清点存储。"
+ ],
+ "No hay almacenamientos configurados.": [
+  "There’s no storage configured.",
+  "没有已配置的存储。"
+ ],
+ "Hay un almacenamiento conectado sin verificar.": [
+  "Some connected storage hasn’t been verified.",
+  "有已连接的存储尚未验证。"
+ ],
+ "La revisión de espacio no terminó a tiempo.": [
+  "The space check didn’t finish in time.",
+  "空间检查未能及时完成。"
+ ],
+ "No se pudo medir el espacio libre.": [
+  "The free space couldn’t be measured.",
+  "无法测量可用空间。"
+ ],
+ "No hay motores configurados.": [
+  "No engines are configured.",
+  "没有已配置的引擎。"
+ ],
+ "No hay modelos configurados.": [
+  "No models are configured.",
+  "没有已配置的模型。"
+ ],
+ "LaunchAgents que provocan avisos de segundo plano: {1}": [
+  "LaunchAgents that cause background alerts: {1}",
+  "引发后台提醒的 LaunchAgent：{1}"
+ ],
+ "{1} se cerró con error ({2}){3}. Se volverá a cargar cuando un programa lo pida.": [
+  "{1} closed with an error ({2}){3}. It will load again when an app asks for it.",
+  "{1} 因错误关闭（{2}）{3}。应用需要时会重新加载。"
+ ],
+ "{1}. Solo es un aviso: no se cambia nada.": [
+  "{1}. It’s only a notice: nothing is changed.",
+  "{1}。仅为提示：不会更改任何内容。"
+ ],
+ "La biblioteca está conectada pero no se pudo verificar.": [
+  "The library is connected but couldn’t be verified.",
+  "模型库已连接但无法验证。"
+ ],
+ "La biblioteca configurada no está disponible.": [
+  "The configured library isn’t available.",
+  "已配置的模型库不可用。"
+ ],
+ "El servicio configurado no responde.": [
+  "The configured service isn’t responding.",
+  "已配置的服务没有响应。"
+ ],
+ "Falta el archivo del motor configurado.": [
+  "The configured engine’s file is missing.",
+  "缺少已配置引擎的文件。"
+ ],
+ "El servicio se cerró con error; se cargará al pedirlo.": [
+  "The service closed with an error; it will load when requested.",
+  "服务因错误关闭；请求时会加载。"
+ ],
+ "No se pudo verificar un modelo configurado.": [
+  "A configured model couldn’t be verified.",
+  "无法验证某个已配置的模型。"
+ ],
+ "El vigilante no se ejecutaba desde hace más de 3 minutos.": [
+  "The monitor hadn’t run for more than 3 minutes.",
+  "监控程序已超过 3 分钟未运行。"
+ ],
+ "Falta un archivo de un modelo configurado.": [
+  "A file of a configured model is missing.",
+  "缺少某个已配置模型的文件。"
+ ],
+ "Estado de verificación no concluyente.": [
+  "Inconclusive verification status.",
+  "验证状态不确定。"
+ ],
+ "«{1}» sigue cargado": [
+  "“{1}” is still loaded",
+  "“{1}”仍处于加载状态"
+ ],
+ "«{1}» quedó libre": [
+  "“{1}” was unloaded",
+  "“{1}”已移出内存"
+ ],
+ "«{1}» volvió a cargarse": [
+  "“{1}” was loaded again",
+  "“{1}”已重新加载"
+ ],
+ "«{1}» sigue libre": [
+  "“{1}” is still unloaded",
+  "“{1}”仍未加载"
+ ],
+ "huella calculada antes": [
+  "fingerprint calculated earlier",
+  "之前计算的指纹"
+ ],
+ "NO coincide ({1})": [
+  "it does NOT match ({1})",
+  "不匹配（{1}）"
+ ],
+ "max_registros: 1 a {1}": [
+  "max_registros: 1 to {1}",
+  "max_registros：1 到 {1}"
+ ],
+ "plan desconocido o huella distinta": [
+  "unknown plan or different fingerprint",
+  "未知方案或指纹不同"
+ ],
+ "{1} (y {2} más)": [
+  "{1} (and {2} more)",
+  "{1}（以及另外 {2} 个）"
+ ],
+ "{1} de datos": [
+  "{1} data paths",
+  "{1} 条数据路径"
+ ],
+ "{1} Podría usar {2}; cámbialo en Ajustes del modelo.": [
+  "{1} It could use {2}; change it in the model’s Settings.",
+  "{1}可以改用 {2}；请在模型的“设置”中更改。"
+ ],
+ "{1} No encuentro una alternativa segura que pueda usar ahora.": [
+  "{1} There’s no safe alternative it can use right now.",
+  "{1}目前没有可用的安全替代方案。"
+ ],
+ "{1} se cerró con error ({2}). Se volverá a cargar cuando un programa lo pida.": [
+  "{1} closed with an error ({2}). It’ll load again when a program asks for it.",
+  "{1} 因错误关闭（{2}）。当有程序请求时会重新加载。"
+ ],
+ "modelo descargado tras reposo": [
+  "model unloaded after being idle",
+  "模型因闲置已移出内存"
+ ],
+ "la instalación no terminó: {1}": [
+  "the installation didn’t finish: {1}",
+  "安装未完成：{1}"
+ ],
+ "Descarga fallida": [
+  "Failed download",
+  "下载失败"
+ ],
+ "Descarga atascada": [
+  "Stuck download",
+  "下载卡住"
+ ],
+ "Motor colgado": [
+  "Engine not responding",
+  "引擎无响应"
+ ],
+ "mcode-servidor parado": [
+  "mcode-servidor stopped",
+  "mcode-servidor 已停止"
+ ],
+ "servicio reiniciado": [
+  "service restarted",
+  "服务已重启"
+ ],
+ "servicio detenido": [
+  "service stopped",
+  "服务已停止"
+ ],
+ "carga aceptada": [
+  "load accepted",
+  "已接受加载"
+ ],
+ "volumen montado": [
+  "volume mounted",
+  "卷已挂载"
+ ],
+ "volumen desmontado": [
+  "volume unmounted",
+  "卷已卸载"
+ ],
+ "archivo restaurado": [
+  "file restored",
+  "文件已恢复"
+ ],
+ "rutas reparadas": [
+  "paths repaired",
+  "路径已修复"
+ ],
+ "paso fallido": [
+  "failed step",
+  "步骤失败"
+ ],
+ "ensayo cancelado": [
+  "trial canceled",
+  "试运行已取消"
+ ],
+ "memoria libre": [
+  "free memory",
+  "空闲内存"
+ ],
+ "id duplicado: {1}": [
+  "duplicate id: {1}",
+  "id 重复：{1}"
+ ],
+ "id duplicado": [
+  "duplicate id",
+  "id 重复"
+ ],
+ "reparadas {1} rutas": [
+  "{1} paths repaired",
+  "已修复 {1} 条路径"
+ ],
+ "{1}. Usa modelos-control avisos reintentar {2}": [
+  "{1}. Use modelos-control avisos reintentar {2}",
+  "{1}。请使用 modelos-control avisos reintentar {2}"
+ ],
+ "{1} montado ({2})": [
+  "{1} mounted ({2})",
+  "{1} 已挂载（{2}）"
+ ],
+ "Relanzar mcode-servidor": [
+  "Restart mcode-servidor",
+  "重新启动 mcode-servidor"
+ ],
+ "permisos {1}": [
+  "permissions {1}",
+  "权限 {1}"
+ ],
+ "{1} ilegible: {2}": [
+  "{1} can’t be read: {2}",
+  "无法读取{1}：{2}"
+ ],
+ "faltan {1}, sobran {2}": [
+  "missing {1}, extra {2}",
+  "缺少 {1}，多出 {2}"
+ ],
+ "{1}: exige causa {codigo, resumen}": [
+  "{1}: it requires causa {codigo, resumen}",
+  "{1}：需要 causa {codigo, resumen}"
+ ],
+ "causa: exige exactamente {codigo, resumen}": [
+  "causa: it requires exactly {codigo, resumen}",
+  "causa：必须恰好包含 {codigo, resumen}"
+ ],
+ "{1} de runtime y {2} de dato": [
+  "{1} runtime path and {2} data path",
+  "{1} 条运行时路径和 {2} 条数据路径"
+ ],
+ "{1} de runtime y {2} de datos": [
+  "{1} runtime path and {2} data paths",
+  "{1} 条运行时路径和 {2} 条数据路径"
+ ],
+ "{1} de runtimes y {2} de dato": [
+  "{1} runtime paths and {2} data path",
+  "{1} 条运行时路径和 {2} 条数据路径"
+ ],
+ "{1} de runtimes y {2} de datos": [
+  "{1} runtime paths and {2} data paths",
+  "{1} 条运行时路径和 {2} 条数据路径"
+ ],
+ "Falta el programa {1} de {2}: {3}. El Asistente puede repararlo con un clic.": [
+  "The program {1} of {2} is missing: {3}. The Assistant can repair it with one click.",
+  "{2} 缺少程序 {1}：{3}。助手可一键修复。"
+ ],
+ "Falta un programa que estaba instalado.": [
+  "A program that was installed is missing.",
+  "曾已安装的程序缺失。"
+ ],
+ "Se está volviendo a instalar un programa que faltaba.": [
+  "A missing program is being installed again.",
+  "正在重新安装缺失的程序。"
+ ],
+ "el Estudio lo está usando": [
+  "the Studio is using it",
+  "工作室正在使用它"
+ ],
+ "hacen falta {1} con la reserva; hay {2} libres en {3} destino(s)": [
+  "{1} needed including the reserve; {2} free on {3} destination(s)",
+  "需要 {1}（含预留）；{3} 个目标位置共有 {2} 可用"
+ ],
+ "hacen falta {1} con la reserva en {2}; hay {3} libres": [
+  "{1} needed including the reserve on {2}; {3} free",
+  "{2} 需要 {1}（含预留）；可用 {3}"
+ ],
+ "la memoria del sistema ya está en {1} y el límite es {2}: arrancar otro motor ahora podría colgar el Mac": [
+  "system memory is already at {1} and the limit is {2}: starting another engine now could freeze the Mac",
+  "系统内存已达 {1}，上限为 {2}：现在启动其他引擎可能导致 Mac 卡死"
+ ],
+ "megakernel solo arranca con ≤ {1} de memoria cableada": [
+  "Megakernel only starts with ≤ {1} of wired memory",
+  "Megakernel 仅在联动内存 ≤ {1} 时启动"
+ ],
+ "ocupa {1} estando ocioso (más de {2})": [
+  "it takes {1} while idle (more than {2})",
+  "空闲时占用 {1}（超过 {2}）"
+ ],
+ "Presión de memoria CRÍTICA y {1} de swap en uso. Solo es un aviso: no se descarga nada.": [
+  "Memory pressure is CRITICAL, with {1} of swap in use. It’s only a notice: nothing is unloaded.",
+  "内存压力严重，已使用 {1} 交换空间。仅为提示：不会将任何模型移出内存。"
+ ],
+ "Presión de memoria alta y {1} de swap en uso. Solo es un aviso: no se descarga nada.": [
+  "Memory pressure is high, with {1} of swap in use. It’s only a notice: nothing is unloaded.",
+  "内存压力较高，已使用 {1} 交换空间。仅为提示：不会将任何模型移出内存。"
+ ],
+ "Presión de memoria normal y {1} de swap en uso. Solo es un aviso: no se descarga nada.": [
+  "Memory pressure is normal, with {1} of swap in use. It’s only a notice: nothing is unloaded.",
+  "内存压力正常，已使用 {1} 交换空间。仅为提示：不会将任何模型移出内存。"
+ ],
+ "aplicado": [
+  "applied",
+  "已应用"
+ ],
+ "revertido": [
+  "undone",
+  "已撤销"
+ ],
+ "en_curso": [
+  "under way",
+  "进行中"
+ ],
+ "el sha256 no coincide en: {1}": [
+  "the sha256 doesn’t match in: {1}",
+  "sha256 不匹配：{1}"
+ ],
+ "el almacenamiento de datos de Brida está conectado pero no responde: revisa la conexión del disco o de la red; no descargo ni doy de alta nada hasta que vuelva": [
+  "Brida’s data storage is connected but not responding: check the disk or network connection; nothing is downloaded or added until it’s back",
+  "Brida 的数据存储已连接但没有响应：请检查磁盘或网络连接；恢复之前不会下载或添加任何内容"
+ ],
+ "El disco «{1}» lleva siete días sin aparecer con el Mac encendido: Brida deja de buscar ahí sus archivos.": [
+  "The “{1}” disk hasn’t appeared for seven days with the Mac on: Brida stops looking for its files there.",
+  "磁盘“{1}”在 Mac 开机状态下已有七天未出现：Brida 不再在其中查找文件。"
+ ],
+ "El disco «{1}» está desconectado. Conéctalo: si pasan siete días sin él, Brida dejará de buscar ahí sus archivos.": [
+  "The “{1}” disk is disconnected. Connect it: after seven days without it, Brida will stop looking for its files there.",
+  "磁盘“{1}”未连接。请连接它：如果七天没有连接，Brida 将不再在其中查找文件。"
+ ],
+ "Unos motores y unas carpetas de datos no estaban donde Brida los guarda. Los vuelve a poner en su sitio sola.": [
+  "Some engines and data folders weren’t where Brida keeps them. It’s putting them back on its own.",
+  "有些引擎和数据文件夹不在 Brida 存放它们的位置。Brida 会自行将它们放回原处。"
+ ],
+ "Un motor no estaba donde Brida lo guarda. Lo vuelve a poner en su sitio sola.": [
+  "An engine wasn’t where Brida keeps it. It’s putting it back on its own.",
+  "有一个引擎不在 Brida 存放它的位置。Brida 会自行将它放回原处。"
+ ],
+ "{1} motores no estaban donde Brida los guarda. Los vuelve a poner en su sitio sola.": [
+  "{1} engines weren’t where Brida keeps them. It’s putting them back on its own.",
+  "{1} 个引擎不在 Brida 存放它们的位置。Brida 会自行将它们放回原处。"
+ ],
+ "Una carpeta de datos no estaba donde Brida la guarda. La vuelve a poner en su sitio sola.": [
+  "A data folder wasn’t where Brida keeps it. It’s putting it back on its own.",
+  "有一个数据文件夹不在 Brida 存放它的位置。Brida 会自行将它放回原处。"
+ ],
+ "{1} carpetas de datos no estaban donde Brida las guarda. Las vuelve a poner en su sitio sola.": [
+  "{1} data folders weren’t where Brida keeps them. It’s putting them back on its own.",
+  "{1} 个数据文件夹不在 Brida 存放它们的位置。Brida 会自行将它们放回原处。"
+ ],
+ "Brida ha encontrado rutas muertas: {1} de runtimes. Brida las repara sola; no hace falta que hagas nada.": [
+  "{1} engines weren’t where Brida keeps them. It’s putting them back on its own.",
+  "{1} 个引擎不在 Brida 存放它们的位置。Brida 会自行将它们放回原处。"
+ ],
+ "Brida ha encontrado rutas muertas: 1 de runtime. Brida las repara sola; no hace falta que hagas nada.": [
+  "An engine wasn’t where Brida keeps it. It’s putting it back on its own.",
+  "有一个引擎不在 Brida 存放它的位置。Brida 会自行将它放回原处。"
+ ],
+ "Instala {1}. La versión que ya tienes se conserva.": [
+  "It installs {1}. The version you already have is kept.",
+  "安装 {1}。你现有的版本会保留。"
+ ],
+ "Descarga {1} ({2}). No borra nada.": [
+  "It downloads {1} ({2}). It deletes nothing.",
+  "下载 {1}（{2}）。不会删除任何内容。"
+ ],
+ "disco de los modelos conectado": [
+  "model disk connected",
+  "模型磁盘已连接"
+ ],
+ "sin conectar": [
+  "not connected",
+  "未连接"
+ ],
+ "sha256 de la rueda publicado en PyPI y dependencias con --require-hashes, solo ruedas": [
+  "sha256 of the wheel published on PyPI and dependencies with --require-hashes, wheels only",
+  "PyPI 上发布的 wheel 的 sha256，依赖项使用 --require-hashes，仅限 wheel"
+ ]
+}

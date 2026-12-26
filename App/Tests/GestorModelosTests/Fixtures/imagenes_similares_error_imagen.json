@@ -1,0 +1,1 @@
+{"version_contrato": 1, "estado": "error", "consulta": null, "resultados": [], "indexadas": null, "nuevas": null, "pendientes": null, "dimensiones": 256, "modelo": "embeddinggemma-2", "red": {"usa": false, "local": "http://127.0.0.1:8737"}, "lee_llavero": false, "error": {"codigo": "imagen", "mensaje": "la imagen no existe o está fuera de las generaciones y la caché"}}

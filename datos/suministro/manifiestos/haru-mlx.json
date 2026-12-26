@@ -1,0 +1,26 @@
+{
+  "schema": "brida.suministro/v1",
+  "id": "haru-mlx",
+  "resolver": {
+    "tipo": "github-tag",
+    "repo": "higurashi-ai/Haru",
+    "tag": "haru-speech-v0.2.0",
+    "commit": "69442f20726c72d72c43e8ed09328dfe2aec1772",
+    "version": "0.2.0"
+  },
+  "artefacto": {
+    "url": "https://codeload.github.com/higurashi-ai/Haru/tar.gz/69442f20726c72d72c43e8ed09328dfe2aec1772",
+    "sha256_asset": "5e05b1c9a156c1670ced4b38269bf669ddc60dc2b707939edef17ed6be5008d2",
+    "bytes": 1331383,
+    "formato": "source.tar.gz",
+    "nombre": "haru-0.2.0.tar.gz"
+  },
+  "lock": {
+    "ruta": "datos/suministro/locks/haru-mlx.txt",
+    "sha256": "a168d0a8d2193a4b53b228c7ec8177eac0e752951305c88aadd489c25667bd57"
+  },
+  "sbom": {
+    "ruta": "datos/suministro/sbom/haru-mlx.cdx.json"
+  },
+  "licencia": "Apache-2.0"
+}

@@ -1,0 +1,47 @@
+{
+  "version_contrato": 1,
+  "estado": "ok",
+  "error": null,
+  "modelo": "qwen2.5-0.5b-instruct",
+  "motor": "mlx-serve",
+  "contexto_configurado": 32768,
+  "contexto_maximo": 32768,
+  "wired_gib": 55.9,
+  "techo_wired_gib": 85.3,
+  "techo_resultante_gib": 104.0,
+  "umbral_justo_gib": 93.6,
+  "requiere_liberar": false,
+  "evaluaciones": [
+    {
+      "contexto": 4096,
+      "configurado": false,
+      "pedira_gib": 2.2,
+      "origen": "estimado",
+      "resultante_gib": 58.1,
+      "veredicto": "cabe",
+      "cabe_ahora": true,
+      "motivo": null,
+      "supera_maximo": false,
+      "puede_cargar": true
+    },
+    {
+      "contexto": 32768,
+      "configurado": true,
+      "pedira_gib": 2.5,
+      "origen": "estimado",
+      "resultante_gib": 58.5,
+      "veredicto": "cabe",
+      "cabe_ahora": true,
+      "motivo": null,
+      "supera_maximo": false,
+      "puede_cargar": true
+    }
+  ],
+  "fuente": "motivo_no_cabe",
+  "cargado": false,
+  "arranque_bloqueado": {
+    "bloqueado": false,
+    "motivo": null
+  },
+  "nota": null
+}

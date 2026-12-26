@@ -1,0 +1,90 @@
+{
+  "version_contrato": 1,
+  "ambito": "galeria",
+  "total": 7,
+  "elementos": [
+    {
+      "job_id": "j-img-1",
+      "tipo": "imagen",
+      "modo": "texto-a-imagen",
+      "motor_id": "comfyui",
+      "estado": "completado",
+      "fecha": "2026-01-05",
+      "bytes": 3145728,
+      "salidas": [],
+      "modelo": { "id": "flux-1-schnell" },
+      "textos": null
+    },
+    {
+      "job_id": "j-img-2",
+      "tipo": "imagen",
+      "modo": "texto-a-imagen",
+      "motor_id": "lmstudio",
+      "estado": "completado",
+      "fecha": "2026-01-06",
+      "bytes": 2097152,
+      "salidas": [],
+      "modelo": { "id": "sdxl-base" },
+      "textos": null
+    },
+    {
+      "job_id": "j-vid-1",
+      "tipo": "video",
+      "modo": "texto-a-video",
+      "motor_id": "comfyui",
+      "estado": "completado",
+      "fecha": "2026-01-07",
+      "bytes": 52428800,
+      "duracion_s": 5,
+      "salidas": [],
+      "modelo": { "id": "wan-2-1" },
+      "textos": null
+    },
+    {
+      "job_id": "j-voz-1",
+      "tipo": "audio_voz",
+      "modo": "voz",
+      "motor_id": "llama",
+      "estado": "completado",
+      "fecha": "2026-01-08",
+      "bytes": 512000,
+      "duracion_s": 12.5,
+      "salidas": [],
+      "modelo": { "id": "f5-tts" },
+      "textos": null
+    },
+    {
+      "job_id": "j-mus-1",
+      "tipo": "musica",
+      "modo": "musica",
+      "motor_id": "comfyui",
+      "estado": "completado",
+      "fecha": "2026-01-09",
+      "bytes": 1048576,
+      "duracion_s": 30,
+      "salidas": [],
+      "modelo": { "id": "ace-step" },
+      "textos": null
+    },
+    {
+      "job_id": "j-3d-1",
+      "tipo": "3d",
+      "modo": "texto-a-3d",
+      "motor_id": "comfyui",
+      "estado": "completado",
+      "fecha": "2026-01-10",
+      "bytes": 8388608,
+      "salidas": [],
+      "modelo": { "id": "trellis" },
+      "textos": null
+    },
+    {
+      "job_id": "j-otr-1",
+      "tipo": "otros",
+      "estado": "completado",
+      "fecha": "2026-01-11",
+      "salidas": [],
+      "textos": null
+    }
+  ]
+}

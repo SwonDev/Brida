@@ -1,0 +1,15 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "barra-ayudante.titulo" : {
+      "comment" : "Título accesible del panel de la barra auxiliar.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brida menu" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Barra de Brida" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Brida 栏" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

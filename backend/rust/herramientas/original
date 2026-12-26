@@ -1,0 +1,25 @@
+#!/bin/sh
+# Ejecuta un CLI original de backend/bin: es el camino de vuelta del despachador Rust (`brida`) para las
+# órdenes que resuelve Python.
+#   original <ejecutable> [argumentos…]
+# Con BRIDA_GRABACION=1 (grabación y reproducción) el original corre aislado con `aislar`; si ya
+# está dentro del aislamiento (BRIDA_AISLADO=1, lo lanzó la puerta Rust aislada), se ejecuta tal cual.
+# Sin ella, se ejecuta tal cual. `original __sonda <código>` corre Python aislado (herramientas/sondas.sh).
+[ $# -ge 1 ] || { echo "uso: original <ejecutable> [argumentos…]" >&2; exit 2; }
+EJ=$1; shift
+if [ "${BRIDA_AISLADO:-}" = 1 ] && [ -n "${BRIDA_BACKEND:-}" ]; then
+    # Dentro del sandbox no se puede recorrer el HOME real con cd: la ruta la da `aislar`.
+    B=$BRIDA_BACKEND; H=$B/rust/herramientas
+else
+    H=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+    B=$(CDPATH= cd -- "$H/../.." && pwd)
+fi
+if [ "$EJ" = __sonda ] && [ "${BRIDA_GRABACION:-}" = 1 ]; then
+    exec sh "$H/aislar" "${RUST_ANYTHING_PYTHON:-$B/python-control}" -c "$@"
+fi
+case "$EJ" in */*|.*) echo "ejecutable no válido: $EJ" >&2; exit 2 ;; esac
+[ -x "$B/bin/$EJ" ] || { echo "no existe el ejecutable: $EJ" >&2; exit 127; }
+if [ "${BRIDA_GRABACION:-}" = 1 ] && [ "${BRIDA_AISLADO:-}" != 1 ]; then
+    exec sh "$H/aislar" "$B/bin/$EJ" "$@"
+fi
+exec "$B/bin/$EJ" "$@"

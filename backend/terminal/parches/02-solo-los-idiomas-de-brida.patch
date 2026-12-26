@@ -1,0 +1,16 @@
+Compilar solo los textos en los idiomas de Brida: español, inglés y chino simplificado.
+
+diff --git a/lib/i18n-macros/src/lib.rs b/lib/i18n-macros/src/lib.rs
+index 3fbc2ac..3ef087d 100644
+--- a/lib/i18n-macros/src/lib.rs
++++ b/lib/i18n-macros/src/lib.rs
+@@ -61,7 +61,8 @@ fn expand(input: TokenStream) -> Result<TokenStream, String> {
+ 		.zip(&texts)
+ 		.map(|(path, text)| Source { path, text })
+ 		.collect();
+-	let (keys, languages) = Messages::parse(&sources)?.lower();
++	let (keys, mut languages) = Messages::parse(&sources)?.lower();
++	languages.retain(|(tag, _)| ["en", "es", "zh-Hans"].contains(tag));
+ 	Ok(catalog(krate, domain, &keys, &languages))
+ }
+ 

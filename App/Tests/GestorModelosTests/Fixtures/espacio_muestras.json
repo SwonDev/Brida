@@ -1,0 +1,1907 @@
+{
+ "es": {
+  "limpieza": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "elementos": [
+    {
+     "id": "0000000000000001",
+     "tipo": "sin_uso",
+     "ruta": "/muestra/sin_uso/1",
+     "bytes": 19400000000,
+     "riesgo": "bajo",
+     "motivo": "sin peticiones en 30 días y sin cargar",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Qwen3.8 27B",
+     "ultimo_uso": 1757878400,
+     "pierde": "El modelo deja de estar en Brida.",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000002",
+     "tipo": "conversaciones",
+     "ruta": "/muestra/cache/glimmer",
+     "bytes": 14200000000,
+     "riesgo": "bajo",
+     "motivo": "conversaciones que guarda Splash para responder antes",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Muse Glimmer 1.5",
+     "ultimo_uso": 1766000000,
+     "pierde": "Tus chats no se borran. La próxima respuesta de cada uno tardará más, porque se vuelve a leer entero.",
+     "recuperable": "solo",
+     "motor": "splash"
+    },
+    {
+     "id": "0000000000000003",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/3",
+     "bytes": 4300000000,
+     "riesgo": "bajo",
+     "motivo": "motor que no usas",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "ComfyUI",
+     "ultimo_uso": 1760729600,
+     "pierde": "Seguirán con otro motor: Krea 2 (MFLUX). Hasta que lo instales otra vez no podrás usar Wan 3. Ningún otro motor instalado sirve para: vídeo.",
+     "recuperable": "descarga",
+     "motor": "comfyui"
+    },
+    {
+     "id": "0000000000000004",
+     "tipo": "cache_paquetes",
+     "ruta": "/muestra/cache_paquetes/4",
+     "bytes": 3100000000,
+     "riesgo": "bajo",
+     "motivo": "paquetes que se descargaron para instalarlos",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Archivos de instalación de los motores",
+     "ultimo_uso": null,
+     "pierde": "Los motores siguen igual. La próxima actualización tardará algo más.",
+     "recuperable": "solo"
+    },
+    {
+     "id": "0000000000000005",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/5",
+     "bytes": 1800000000,
+     "riesgo": "bajo",
+     "motivo": "motor del que no consta ningún uso",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "MFLUX",
+     "ultimo_uso": null,
+     "pierde": "Los modelos y los ajustes se quedan. Podrás instalarlo otra vez.",
+     "recuperable": "descarga",
+     "motor": "mflux"
+    },
+    {
+     "id": "0000000000000006",
+     "tipo": "version_anterior_motor",
+     "ruta": "/muestra/version_anterior_motor/6",
+     "bytes": 600000000,
+     "riesgo": "bajo",
+     "motivo": "versiones que ya no se usan: b13040, b13046",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "llama.cpp",
+     "ultimo_uso": null,
+     "pierde": "No podrás volver a esa versión si la de ahora falla.",
+     "recuperable": "no",
+     "motor": "llamacpp"
+    },
+    {
+     "id": "0000000000000007",
+     "tipo": "descarga_a_medias",
+     "ruta": "/muestra/descarga_a_medias/7",
+     "bytes": 400000000,
+     "riesgo": "bajo",
+     "motivo": "descarga sin terminar",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "flux-3.safetensors",
+     "ultimo_uso": null,
+     "pierde": "Lo ya descargado: si la retomas, empieza de cero.",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000008",
+     "tipo": "huerfano_carpeta",
+     "ruta": "/muestra/huerfano_carpeta/8",
+     "bytes": 7700000000,
+     "riesgo": "bajo",
+     "motivo": "no lo nombra ningún modelo ni ajuste conocido",
+     "ejecutable": false,
+     "motivo_no_ejecutable": "puede usarlo otro programa: solo se borra si lo pides expresamente",
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "pruebas-antiguas",
+     "ultimo_uso": null,
+     "pierde": "Puede usarla otro programa. Compruébalo antes de borrarla.",
+     "recuperable": "papelera"
+    }
+   ],
+   "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": null
+   },
+   "lee_llavero": false,
+   "bytes_antes": {
+    "volumen_usado": 700000000000,
+    "volumen_libre": 240000000000
+   },
+   "bytes_recuperables": 43800000000,
+   "papelera": false,
+   "bytes_despues_estimado": 600000000000
+  },
+  "limpieza_preparada": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "elementos": [
+    {
+     "id": "0000000000000001",
+     "tipo": "sin_uso",
+     "ruta": "/muestra/sin_uso/1",
+     "bytes": 19400000000,
+     "riesgo": "bajo",
+     "motivo": "sin peticiones en 30 días y sin cargar",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Qwen3.8 27B",
+     "ultimo_uso": 1757878400,
+     "pierde": "El modelo deja de estar en Brida.",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000002",
+     "tipo": "conversaciones",
+     "ruta": "/muestra/cache/glimmer",
+     "bytes": 14200000000,
+     "riesgo": "bajo",
+     "motivo": "conversaciones que guarda Splash para responder antes",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Muse Glimmer 1.5",
+     "ultimo_uso": 1766000000,
+     "pierde": "Tus chats no se borran. La próxima respuesta de cada uno tardará más, porque se vuelve a leer entero.",
+     "recuperable": "solo",
+     "motor": "splash"
+    },
+    {
+     "id": "0000000000000003",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/3",
+     "bytes": 4300000000,
+     "riesgo": "bajo",
+     "motivo": "motor que no usas",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "ComfyUI",
+     "ultimo_uso": 1760729600,
+     "pierde": "Seguirán con otro motor: Krea 2 (MFLUX). Hasta que lo instales otra vez no podrás usar Wan 3. Ningún otro motor instalado sirve para: vídeo.",
+     "recuperable": "descarga",
+     "motor": "comfyui"
+    },
+    {
+     "id": "0000000000000004",
+     "tipo": "cache_paquetes",
+     "ruta": "/muestra/cache_paquetes/4",
+     "bytes": 3100000000,
+     "riesgo": "bajo",
+     "motivo": "paquetes que se descargaron para instalarlos",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Archivos de instalación de los motores",
+     "ultimo_uso": null,
+     "pierde": "Los motores siguen igual. La próxima actualización tardará algo más.",
+     "recuperable": "solo"
+    },
+    {
+     "id": "0000000000000005",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/5",
+     "bytes": 1800000000,
+     "riesgo": "bajo",
+     "motivo": "motor del que no consta ningún uso",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "MFLUX",
+     "ultimo_uso": null,
+     "pierde": "Los modelos y los ajustes se quedan. Podrás instalarlo otra vez.",
+     "recuperable": "descarga",
+     "motor": "mflux"
+    },
+    {
+     "id": "0000000000000006",
+     "tipo": "version_anterior_motor",
+     "ruta": "/muestra/version_anterior_motor/6",
+     "bytes": 600000000,
+     "riesgo": "bajo",
+     "motivo": "versiones que ya no se usan: b13040, b13046",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "llama.cpp",
+     "ultimo_uso": null,
+     "pierde": "No podrás volver a esa versión si la de ahora falla.",
+     "recuperable": "no",
+     "motor": "llamacpp"
+    },
+    {
+     "id": "0000000000000007",
+     "tipo": "descarga_a_medias",
+     "ruta": "/muestra/descarga_a_medias/7",
+     "bytes": 400000000,
+     "riesgo": "bajo",
+     "motivo": "descarga sin terminar",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "flux-3.safetensors",
+     "ultimo_uso": null,
+     "pierde": "Lo ya descargado: si la retomas, empieza de cero.",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000008",
+     "tipo": "huerfano_carpeta",
+     "ruta": "/muestra/huerfano_carpeta/8",
+     "bytes": 7700000000,
+     "riesgo": "bajo",
+     "motivo": "no lo nombra ningún modelo ni ajuste conocido",
+     "ejecutable": false,
+     "motivo_no_ejecutable": "puede usarlo otro programa: solo se borra si lo pides expresamente",
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "pruebas-antiguas",
+     "ultimo_uso": null,
+     "pierde": "Puede usarla otro programa. Compruébalo antes de borrarla.",
+     "recuperable": "papelera"
+    }
+   ],
+   "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": null
+   },
+   "lee_llavero": false,
+   "bytes_antes": {
+    "volumen_usado": 700000000000,
+    "volumen_libre": 240000000000
+   },
+   "bytes_recuperables": 43800000000,
+   "papelera": false,
+   "bytes_despues_estimado": 600000000000,
+   "seleccion": {
+    "ids": [
+     "0000000000000002",
+     "0000000000000003"
+    ],
+    "bytes": 18500000000,
+    "elementos": [
+     {
+      "id": "0000000000000002",
+      "tipo": "conversaciones",
+      "ruta": "/muestra/cache/glimmer",
+      "bytes": 14200000000,
+      "riesgo": "bajo",
+      "motivo": "conversaciones que guarda Splash para responder antes",
+      "ejecutable": true,
+      "motivo_no_ejecutable": null,
+      "conserva": null,
+      "modelo_id": null,
+      "nombre": "Muse Glimmer 1.5",
+      "ultimo_uso": 1766000000,
+      "pierde": "Tus chats no se borran. La próxima respuesta de cada uno tardará más, porque se vuelve a leer entero.",
+      "recuperable": "solo",
+      "motor": "splash"
+     },
+     {
+      "id": "0000000000000003",
+      "tipo": "motor",
+      "ruta": "/muestra/motor/3",
+      "bytes": 4300000000,
+      "riesgo": "bajo",
+      "motivo": "motor que no usas",
+      "ejecutable": true,
+      "motivo_no_ejecutable": null,
+      "conserva": null,
+      "modelo_id": null,
+      "nombre": "ComfyUI",
+      "ultimo_uso": 1760729600,
+      "pierde": "Seguirán con otro motor: Krea 2 (MFLUX). Hasta que lo instales otra vez no podrás usar Wan 3. Ningún otro motor instalado sirve para: vídeo.",
+      "recuperable": "descarga",
+      "motor": "comfyui"
+     }
+    ],
+    "destino": "Se borra para siempre: este disco no tiene Papelera."
+   },
+   "confirmacion": {
+    "requerida": true,
+    "huella": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "confirmado": false
+   }
+  },
+  "limpieza_hecha": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "modo": "definitivo",
+   "bytes_antes": {
+    "volumen_usado": 700000000000,
+    "volumen_libre": 240000000000
+   },
+   "bytes_despues": {
+    "volumen_usado": 695000000000,
+    "volumen_libre": 245000000000
+   },
+   "liberados": 4200000000,
+   "en_papelera": 0,
+   "borrados": [
+    {
+     "id": "0000000000000003",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/3",
+     "bytes": 4300000000,
+     "papelera": null,
+     "nombre": "ComfyUI"
+    }
+   ],
+   "omitidos": [],
+   "esperan": [
+    {
+     "id": "0000000000000002",
+     "tipo": "conversaciones",
+     "ruta": "/muestra/cache/glimmer",
+     "bytes": 14200000000,
+     "papelera": null,
+     "nombre": "Muse Glimmer 1.5"
+    }
+   ],
+   "confirmacion": null,
+   "propagacion": null
+  },
+  "conversaciones": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "limite_gib": 46,
+   "automatico": true,
+   "bytes": 23600000000,
+   "disco": {
+    "bytes": 994000000000,
+    "libre": 240000000000
+   },
+   "conversaciones": [
+    {
+     "ruta": "/muestra/cache/glimmer",
+     "motor": "splash",
+     "nombre_motor": "Splash",
+     "modelo": "glimmer",
+     "nombre": "Muse Glimmer 1.5",
+     "bytes": 14200000000,
+     "limite_gib": 24.0,
+     "fijado": false,
+     "sin_modelo": false,
+     "en_marcha": true,
+     "por_vaciar": false
+    },
+    {
+     "ruta": "/muestra/cache/qwen4",
+     "motor": "splash",
+     "nombre_motor": "Splash",
+     "modelo": "qwen4",
+     "nombre": "Qwen4 35B A3B",
+     "bytes": 8300000000,
+     "limite_gib": 12.0,
+     "fijado": true,
+     "sin_modelo": false,
+     "en_marcha": true,
+     "por_vaciar": true
+    },
+    {
+     "ruta": "/muestra/cache/mlx-serve",
+     "motor": "mlx-serve",
+     "nombre_motor": "MLX Serve",
+     "modelo": null,
+     "nombre": null,
+     "bytes": 800000000,
+     "limite_gib": 6.0,
+     "fijado": false,
+     "sin_modelo": false,
+     "en_marcha": false,
+     "por_vaciar": false
+    },
+    {
+     "ruta": "/muestra/cache/viejo",
+     "motor": "omlx",
+     "nombre_motor": "oMLX",
+     "modelo": "qwen3-8b",
+     "nombre": "Qwen3 8B",
+     "bytes": 300000000,
+     "limite_gib": null,
+     "fijado": false,
+     "sin_modelo": true,
+     "en_marcha": false,
+     "por_vaciar": false
+    }
+   ]
+  },
+  "retenido": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "bytes": 93000000000,
+   "avisar": true,
+   "programas": [
+    {
+     "programa": "useractivityd",
+     "pid": 412,
+     "bytes": 80000000000,
+     "del_sistema": true,
+     "modelo": null,
+     "nombre_modelo": null,
+     "que_hacer": "Es el portapapeles compartido entre tus dispositivos de macOS: guarda una copia de lo que copias. Copia un texto corto y espera unos minutos; si no baja, cierra la sesión y vuelve a entrar."
+    },
+    {
+     "programa": "splash",
+     "pid": 990,
+     "bytes": 13000000000,
+     "del_sistema": false,
+     "modelo": "glimmer",
+     "nombre_modelo": "Muse Glimmer 1.5",
+     "que_hacer": "Son conversaciones de Muse Glimmer 1.5, que está en marcha. Al apagarlo se recupera el espacio."
+    }
+   ]
+  },
+  "desinstalar_previa": {
+   "version_contrato": 1,
+   "error": null,
+   "motor": "comfyui",
+   "estado": "preparado",
+   "nombre": "ComfyUI",
+   "version": "0.9.2",
+   "bytes": 4300000000,
+   "modelos": [
+    {
+     "id": "krea-2",
+     "nombre": "Krea 2",
+     "motor_despues": "mflux",
+     "nombre_motor_despues": "MFLUX"
+    },
+    {
+     "id": "wan-3",
+     "nombre": "Wan 3",
+     "motor_despues": null,
+     "nombre_motor_despues": null
+    }
+   ],
+   "deja_de_poderse": [
+    "vídeo",
+    "3D"
+   ],
+   "en_uso": true,
+   "ultimo_uso": 1760729600,
+   "se_queda": [
+    "models"
+   ],
+   "confirmacion": {
+    "requerida": true,
+    "huella": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "confirmado": false
+   }
+  },
+  "desinstalar_hecho": {
+   "version_contrato": 1,
+   "error": null,
+   "motor": "comfyui",
+   "estado": "desinstalado",
+   "nombre": "ComfyUI",
+   "bytes": 4300000000,
+   "liberados": 4200000000,
+   "modelos": []
+  },
+  "motores": {
+   "version_contrato": 1,
+   "error": null,
+   "capturado": "2026-12-23T10:00:00+00:00",
+   "motores": [
+    {
+     "version_instalada": null,
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "video"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "comfyui",
+     "estado": "no instalado",
+     "instalable": true,
+     "desinstalable": false,
+     "motivo_no_desinstalable": null,
+     "desinstalado": {
+      "fecha": "2026-12-23T09:12:00",
+      "bytes": 4300000000,
+      "estado": "desinstalado"
+     }
+    },
+    {
+     "version_instalada": "0.12.1",
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "imagen"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "mflux",
+     "estado": "instalado",
+     "instalable": true,
+     "desinstalable": true,
+     "motivo_no_desinstalable": null,
+     "desinstalado": null
+    },
+    {
+     "version_instalada": "1.9.0",
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "texto"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "splash",
+     "estado": "instalado",
+     "instalable": true,
+     "desinstalable": false,
+     "motivo_no_desinstalable": null,
+     "desinstalado": {
+      "fecha": "2026-12-23T09:12:00",
+      "bytes": 900000000,
+      "estado": "esperando"
+     }
+    },
+    {
+     "version_instalada": "b13051",
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "texto"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "llamacpp",
+     "estado": "instalado",
+     "instalable": true,
+     "desinstalable": false,
+     "motivo_no_desinstalable": "Brida lo necesita para funcionar",
+     "desinstalado": null
+    }
+   ]
+  }
+ },
+ "en": {
+  "limpieza": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "elementos": [
+    {
+     "id": "0000000000000001",
+     "tipo": "sin_uso",
+     "ruta": "/muestra/sin_uso/1",
+     "bytes": 19400000000,
+     "riesgo": "bajo",
+     "motivo": "no requests in 30 days and not loaded",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Qwen3.8 27B",
+     "ultimo_uso": 1757878400,
+     "pierde": "The model is no longer in Brida.",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000002",
+     "tipo": "conversaciones",
+     "ruta": "/muestra/cache/glimmer",
+     "bytes": 14200000000,
+     "riesgo": "bajo",
+     "motivo": "conversations Splash saves to answer sooner",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Muse Glimmer 1.5",
+     "ultimo_uso": 1766000000,
+     "pierde": "Your chats are not deleted. The next answer in each one will take longer, because it is read again from the start.",
+     "recuperable": "solo",
+     "motor": "splash"
+    },
+    {
+     "id": "0000000000000003",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/3",
+     "bytes": 4300000000,
+     "riesgo": "bajo",
+     "motivo": "engine you do not use",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "ComfyUI",
+     "ultimo_uso": 1760729600,
+     "pierde": "They will continue with another engine: Krea 2 (MFLUX). Until you install it again you cannot use Wan 3. No other installed engine can handle: video.",
+     "recuperable": "descarga",
+     "motor": "comfyui"
+    },
+    {
+     "id": "0000000000000004",
+     "tipo": "cache_paquetes",
+     "ruta": "/muestra/cache_paquetes/4",
+     "bytes": 3100000000,
+     "riesgo": "bajo",
+     "motivo": "packages downloaded to install them",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Engine installation files",
+     "ultimo_uso": null,
+     "pierde": "The engines stay the same. The next update will take a little longer.",
+     "recuperable": "solo"
+    },
+    {
+     "id": "0000000000000005",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/5",
+     "bytes": 1800000000,
+     "riesgo": "bajo",
+     "motivo": "engine with no recorded use",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "MFLUX",
+     "ultimo_uso": null,
+     "pierde": "Your models and settings stay. You can install it again.",
+     "recuperable": "descarga",
+     "motor": "mflux"
+    },
+    {
+     "id": "0000000000000006",
+     "tipo": "version_anterior_motor",
+     "ruta": "/muestra/version_anterior_motor/6",
+     "bytes": 600000000,
+     "riesgo": "bajo",
+     "motivo": "versions no longer in use: b13040, b13046",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "llama.cpp",
+     "ultimo_uso": null,
+     "pierde": "You will not be able to go back to it if the current version fails.",
+     "recuperable": "no",
+     "motor": "llamacpp"
+    },
+    {
+     "id": "0000000000000007",
+     "tipo": "descarga_a_medias",
+     "ruta": "/muestra/descarga_a_medias/7",
+     "bytes": 400000000,
+     "riesgo": "bajo",
+     "motivo": "unfinished download",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "flux-3.safetensors",
+     "ultimo_uso": null,
+     "pierde": "What was already downloaded: if you resume it, it starts over.",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000008",
+     "tipo": "huerfano_carpeta",
+     "ruta": "/muestra/huerfano_carpeta/8",
+     "bytes": 7700000000,
+     "riesgo": "bajo",
+     "motivo": "no known model or setting names it",
+     "ejecutable": false,
+     "motivo_no_ejecutable": "another program may use it: it is only deleted if you ask for it expressly",
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "pruebas-antiguas",
+     "ultimo_uso": null,
+     "pierde": "Another program may use it. Check before deleting it.",
+     "recuperable": "papelera"
+    }
+   ],
+   "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": null
+   },
+   "lee_llavero": false,
+   "bytes_antes": {
+    "volumen_usado": 700000000000,
+    "volumen_libre": 240000000000
+   },
+   "bytes_recuperables": 43800000000,
+   "papelera": false,
+   "bytes_despues_estimado": 600000000000
+  },
+  "limpieza_preparada": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "elementos": [
+    {
+     "id": "0000000000000001",
+     "tipo": "sin_uso",
+     "ruta": "/muestra/sin_uso/1",
+     "bytes": 19400000000,
+     "riesgo": "bajo",
+     "motivo": "no requests in 30 days and not loaded",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Qwen3.8 27B",
+     "ultimo_uso": 1757878400,
+     "pierde": "The model is no longer in Brida.",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000002",
+     "tipo": "conversaciones",
+     "ruta": "/muestra/cache/glimmer",
+     "bytes": 14200000000,
+     "riesgo": "bajo",
+     "motivo": "conversations Splash saves to answer sooner",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Muse Glimmer 1.5",
+     "ultimo_uso": 1766000000,
+     "pierde": "Your chats are not deleted. The next answer in each one will take longer, because it is read again from the start.",
+     "recuperable": "solo",
+     "motor": "splash"
+    },
+    {
+     "id": "0000000000000003",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/3",
+     "bytes": 4300000000,
+     "riesgo": "bajo",
+     "motivo": "engine you do not use",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "ComfyUI",
+     "ultimo_uso": 1760729600,
+     "pierde": "They will continue with another engine: Krea 2 (MFLUX). Until you install it again you cannot use Wan 3. No other installed engine can handle: video.",
+     "recuperable": "descarga",
+     "motor": "comfyui"
+    },
+    {
+     "id": "0000000000000004",
+     "tipo": "cache_paquetes",
+     "ruta": "/muestra/cache_paquetes/4",
+     "bytes": 3100000000,
+     "riesgo": "bajo",
+     "motivo": "packages downloaded to install them",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Engine installation files",
+     "ultimo_uso": null,
+     "pierde": "The engines stay the same. The next update will take a little longer.",
+     "recuperable": "solo"
+    },
+    {
+     "id": "0000000000000005",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/5",
+     "bytes": 1800000000,
+     "riesgo": "bajo",
+     "motivo": "engine with no recorded use",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "MFLUX",
+     "ultimo_uso": null,
+     "pierde": "Your models and settings stay. You can install it again.",
+     "recuperable": "descarga",
+     "motor": "mflux"
+    },
+    {
+     "id": "0000000000000006",
+     "tipo": "version_anterior_motor",
+     "ruta": "/muestra/version_anterior_motor/6",
+     "bytes": 600000000,
+     "riesgo": "bajo",
+     "motivo": "versions no longer in use: b13040, b13046",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "llama.cpp",
+     "ultimo_uso": null,
+     "pierde": "You will not be able to go back to it if the current version fails.",
+     "recuperable": "no",
+     "motor": "llamacpp"
+    },
+    {
+     "id": "0000000000000007",
+     "tipo": "descarga_a_medias",
+     "ruta": "/muestra/descarga_a_medias/7",
+     "bytes": 400000000,
+     "riesgo": "bajo",
+     "motivo": "unfinished download",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "flux-3.safetensors",
+     "ultimo_uso": null,
+     "pierde": "What was already downloaded: if you resume it, it starts over.",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000008",
+     "tipo": "huerfano_carpeta",
+     "ruta": "/muestra/huerfano_carpeta/8",
+     "bytes": 7700000000,
+     "riesgo": "bajo",
+     "motivo": "no known model or setting names it",
+     "ejecutable": false,
+     "motivo_no_ejecutable": "another program may use it: it is only deleted if you ask for it expressly",
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "pruebas-antiguas",
+     "ultimo_uso": null,
+     "pierde": "Another program may use it. Check before deleting it.",
+     "recuperable": "papelera"
+    }
+   ],
+   "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": null
+   },
+   "lee_llavero": false,
+   "bytes_antes": {
+    "volumen_usado": 700000000000,
+    "volumen_libre": 240000000000
+   },
+   "bytes_recuperables": 43800000000,
+   "papelera": false,
+   "bytes_despues_estimado": 600000000000,
+   "seleccion": {
+    "ids": [
+     "0000000000000002",
+     "0000000000000003"
+    ],
+    "bytes": 18500000000,
+    "elementos": [
+     {
+      "id": "0000000000000002",
+      "tipo": "conversaciones",
+      "ruta": "/muestra/cache/glimmer",
+      "bytes": 14200000000,
+      "riesgo": "bajo",
+      "motivo": "conversations Splash saves to answer sooner",
+      "ejecutable": true,
+      "motivo_no_ejecutable": null,
+      "conserva": null,
+      "modelo_id": null,
+      "nombre": "Muse Glimmer 1.5",
+      "ultimo_uso": 1766000000,
+      "pierde": "Your chats are not deleted. The next answer in each one will take longer, because it is read again from the start.",
+      "recuperable": "solo",
+      "motor": "splash"
+     },
+     {
+      "id": "0000000000000003",
+      "tipo": "motor",
+      "ruta": "/muestra/motor/3",
+      "bytes": 4300000000,
+      "riesgo": "bajo",
+      "motivo": "engine you do not use",
+      "ejecutable": true,
+      "motivo_no_ejecutable": null,
+      "conserva": null,
+      "modelo_id": null,
+      "nombre": "ComfyUI",
+      "ultimo_uso": 1760729600,
+      "pierde": "They will continue with another engine: Krea 2 (MFLUX). Until you install it again you cannot use Wan 3. No other installed engine can handle: video.",
+      "recuperable": "descarga",
+      "motor": "comfyui"
+     }
+    ],
+    "destino": "It is deleted forever: this disk has no Trash."
+   },
+   "confirmacion": {
+    "requerida": true,
+    "huella": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "confirmado": false
+   }
+  },
+  "limpieza_hecha": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "modo": "definitivo",
+   "bytes_antes": {
+    "volumen_usado": 700000000000,
+    "volumen_libre": 240000000000
+   },
+   "bytes_despues": {
+    "volumen_usado": 695000000000,
+    "volumen_libre": 245000000000
+   },
+   "liberados": 4200000000,
+   "en_papelera": 0,
+   "borrados": [
+    {
+     "id": "0000000000000003",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/3",
+     "bytes": 4300000000,
+     "papelera": null,
+     "nombre": "ComfyUI"
+    }
+   ],
+   "omitidos": [],
+   "esperan": [
+    {
+     "id": "0000000000000002",
+     "tipo": "conversaciones",
+     "ruta": "/muestra/cache/glimmer",
+     "bytes": 14200000000,
+     "papelera": null,
+     "nombre": "Muse Glimmer 1.5"
+    }
+   ],
+   "confirmacion": null,
+   "propagacion": null
+  },
+  "conversaciones": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "limite_gib": 46,
+   "automatico": true,
+   "bytes": 23600000000,
+   "disco": {
+    "bytes": 994000000000,
+    "libre": 240000000000
+   },
+   "conversaciones": [
+    {
+     "ruta": "/muestra/cache/glimmer",
+     "motor": "splash",
+     "nombre_motor": "Splash",
+     "modelo": "glimmer",
+     "nombre": "Muse Glimmer 1.5",
+     "bytes": 14200000000,
+     "limite_gib": 24.0,
+     "fijado": false,
+     "sin_modelo": false,
+     "en_marcha": true,
+     "por_vaciar": false
+    },
+    {
+     "ruta": "/muestra/cache/qwen4",
+     "motor": "splash",
+     "nombre_motor": "Splash",
+     "modelo": "qwen4",
+     "nombre": "Qwen4 35B A3B",
+     "bytes": 8300000000,
+     "limite_gib": 12.0,
+     "fijado": true,
+     "sin_modelo": false,
+     "en_marcha": true,
+     "por_vaciar": true
+    },
+    {
+     "ruta": "/muestra/cache/mlx-serve",
+     "motor": "mlx-serve",
+     "nombre_motor": "MLX Serve",
+     "modelo": null,
+     "nombre": null,
+     "bytes": 800000000,
+     "limite_gib": 6.0,
+     "fijado": false,
+     "sin_modelo": false,
+     "en_marcha": false,
+     "por_vaciar": false
+    },
+    {
+     "ruta": "/muestra/cache/viejo",
+     "motor": "omlx",
+     "nombre_motor": "oMLX",
+     "modelo": "qwen3-8b",
+     "nombre": "Qwen3 8B",
+     "bytes": 300000000,
+     "limite_gib": null,
+     "fijado": false,
+     "sin_modelo": true,
+     "en_marcha": false,
+     "por_vaciar": false
+    }
+   ]
+  },
+  "retenido": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "bytes": 93000000000,
+   "avisar": true,
+   "programas": [
+    {
+     "programa": "useractivityd",
+     "pid": 412,
+     "bytes": 80000000000,
+     "del_sistema": true,
+     "modelo": null,
+     "nombre_modelo": null,
+     "que_hacer": "It is macOS’s clipboard shared between your devices: it keeps a copy of what you copy. Copy a short text and wait a few minutes; if it does not go down, log out and back in."
+    },
+    {
+     "programa": "splash",
+     "pid": 990,
+     "bytes": 13000000000,
+     "del_sistema": false,
+     "modelo": "glimmer",
+     "nombre_modelo": "Muse Glimmer 1.5",
+     "que_hacer": "These are conversations of Muse Glimmer 1.5, which is running. Turning it off gets the space back."
+    }
+   ]
+  },
+  "desinstalar_previa": {
+   "version_contrato": 1,
+   "error": null,
+   "motor": "comfyui",
+   "estado": "preparado",
+   "nombre": "ComfyUI",
+   "version": "0.9.2",
+   "bytes": 4300000000,
+   "modelos": [
+    {
+     "id": "krea-2",
+     "nombre": "Krea 2",
+     "motor_despues": "mflux",
+     "nombre_motor_despues": "MFLUX"
+    },
+    {
+     "id": "wan-3",
+     "nombre": "Wan 3",
+     "motor_despues": null,
+     "nombre_motor_despues": null
+    }
+   ],
+   "deja_de_poderse": [
+    "video",
+    "3D"
+   ],
+   "en_uso": true,
+   "ultimo_uso": 1760729600,
+   "se_queda": [
+    "models"
+   ],
+   "confirmacion": {
+    "requerida": true,
+    "huella": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "confirmado": false
+   }
+  },
+  "desinstalar_hecho": {
+   "version_contrato": 1,
+   "error": null,
+   "motor": "comfyui",
+   "estado": "desinstalado",
+   "nombre": "ComfyUI",
+   "bytes": 4300000000,
+   "liberados": 4200000000,
+   "modelos": []
+  },
+  "motores": {
+   "version_contrato": 1,
+   "error": null,
+   "capturado": "2026-12-23T10:00:00+00:00",
+   "motores": [
+    {
+     "version_instalada": null,
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "video"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "comfyui",
+     "estado": "no instalado",
+     "instalable": true,
+     "desinstalable": false,
+     "motivo_no_desinstalable": null,
+     "desinstalado": {
+      "fecha": "2026-12-23T09:12:00",
+      "bytes": 4300000000,
+      "estado": "desinstalado"
+     }
+    },
+    {
+     "version_instalada": "0.12.1",
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "imagen"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "mflux",
+     "estado": "instalado",
+     "instalable": true,
+     "desinstalable": true,
+     "motivo_no_desinstalable": null,
+     "desinstalado": null
+    },
+    {
+     "version_instalada": "1.9.0",
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "texto"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "splash",
+     "estado": "instalado",
+     "instalable": true,
+     "desinstalable": false,
+     "motivo_no_desinstalable": null,
+     "desinstalado": {
+      "fecha": "2026-12-23T09:12:00",
+      "bytes": 900000000,
+      "estado": "esperando"
+     }
+    },
+    {
+     "version_instalada": "b13051",
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "texto"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "llamacpp",
+     "estado": "instalado",
+     "instalable": true,
+     "desinstalable": false,
+     "motivo_no_desinstalable": "Brida needs it to work",
+     "desinstalado": null
+    }
+   ]
+  }
+ },
+ "zh-Hans": {
+  "limpieza": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "elementos": [
+    {
+     "id": "0000000000000001",
+     "tipo": "sin_uso",
+     "ruta": "/muestra/sin_uso/1",
+     "bytes": 19400000000,
+     "riesgo": "bajo",
+     "motivo": "30 天内没有请求，也未加载",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Qwen3.8 27B",
+     "ultimo_uso": 1757878400,
+     "pierde": "该模型将不再出现在 Brida 中。",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000002",
+     "tipo": "conversaciones",
+     "ruta": "/muestra/cache/glimmer",
+     "bytes": 14200000000,
+     "riesgo": "bajo",
+     "motivo": "Splash 为加快回复而保存的对话",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Muse Glimmer 1.5",
+     "ultimo_uso": 1766000000,
+     "pierde": "你的聊天不会被删除。每个聊天的下一次回复会更慢，因为需要重新读取全部内容。",
+     "recuperable": "solo",
+     "motor": "splash"
+    },
+    {
+     "id": "0000000000000003",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/3",
+     "bytes": 4300000000,
+     "riesgo": "bajo",
+     "motivo": "你不使用的引擎",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "ComfyUI",
+     "ultimo_uso": 1760729600,
+     "pierde": "将改用其他引擎：Krea 2 (MFLUX)。 重新安装之前，无法使用 Wan 3。 没有其他已安装的引擎支持：视频。",
+     "recuperable": "descarga",
+     "motor": "comfyui"
+    },
+    {
+     "id": "0000000000000004",
+     "tipo": "cache_paquetes",
+     "ruta": "/muestra/cache_paquetes/4",
+     "bytes": 3100000000,
+     "riesgo": "bajo",
+     "motivo": "为安装引擎而下载的软件包",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "引擎安装文件",
+     "ultimo_uso": null,
+     "pierde": "引擎保持不变。下次更新会稍慢一些。",
+     "recuperable": "solo"
+    },
+    {
+     "id": "0000000000000005",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/5",
+     "bytes": 1800000000,
+     "riesgo": "bajo",
+     "motivo": "没有使用记录的引擎",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "MFLUX",
+     "ultimo_uso": null,
+     "pierde": "模型和设置会保留。你可以重新安装它。",
+     "recuperable": "descarga",
+     "motor": "mflux"
+    },
+    {
+     "id": "0000000000000006",
+     "tipo": "version_anterior_motor",
+     "ruta": "/muestra/version_anterior_motor/6",
+     "bytes": 600000000,
+     "riesgo": "bajo",
+     "motivo": "不再使用的版本：b13040, b13046",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "llama.cpp",
+     "ultimo_uso": null,
+     "pierde": "如果当前版本出现问题，将无法恢复到该版本。",
+     "recuperable": "no",
+     "motor": "llamacpp"
+    },
+    {
+     "id": "0000000000000007",
+     "tipo": "descarga_a_medias",
+     "ruta": "/muestra/descarga_a_medias/7",
+     "bytes": 400000000,
+     "riesgo": "bajo",
+     "motivo": "未完成的下载",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "flux-3.safetensors",
+     "ultimo_uso": null,
+     "pierde": "已下载的部分：如果继续下载，将从头开始。",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000008",
+     "tipo": "huerfano_carpeta",
+     "ruta": "/muestra/huerfano_carpeta/8",
+     "bytes": 7700000000,
+     "riesgo": "bajo",
+     "motivo": "没有已知的模型或设置引用它",
+     "ejecutable": false,
+     "motivo_no_ejecutable": "其他程序可能在使用它：只有在你明确要求时才会删除",
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "pruebas-antiguas",
+     "ultimo_uso": null,
+     "pierde": "其他程序可能正在使用它。删除前请确认。",
+     "recuperable": "papelera"
+    }
+   ],
+   "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": null
+   },
+   "lee_llavero": false,
+   "bytes_antes": {
+    "volumen_usado": 700000000000,
+    "volumen_libre": 240000000000
+   },
+   "bytes_recuperables": 43800000000,
+   "papelera": false,
+   "bytes_despues_estimado": 600000000000
+  },
+  "limpieza_preparada": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "elementos": [
+    {
+     "id": "0000000000000001",
+     "tipo": "sin_uso",
+     "ruta": "/muestra/sin_uso/1",
+     "bytes": 19400000000,
+     "riesgo": "bajo",
+     "motivo": "30 天内没有请求，也未加载",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Qwen3.8 27B",
+     "ultimo_uso": 1757878400,
+     "pierde": "该模型将不再出现在 Brida 中。",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000002",
+     "tipo": "conversaciones",
+     "ruta": "/muestra/cache/glimmer",
+     "bytes": 14200000000,
+     "riesgo": "bajo",
+     "motivo": "Splash 为加快回复而保存的对话",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "Muse Glimmer 1.5",
+     "ultimo_uso": 1766000000,
+     "pierde": "你的聊天不会被删除。每个聊天的下一次回复会更慢，因为需要重新读取全部内容。",
+     "recuperable": "solo",
+     "motor": "splash"
+    },
+    {
+     "id": "0000000000000003",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/3",
+     "bytes": 4300000000,
+     "riesgo": "bajo",
+     "motivo": "你不使用的引擎",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "ComfyUI",
+     "ultimo_uso": 1760729600,
+     "pierde": "将改用其他引擎：Krea 2 (MFLUX)。 重新安装之前，无法使用 Wan 3。 没有其他已安装的引擎支持：视频。",
+     "recuperable": "descarga",
+     "motor": "comfyui"
+    },
+    {
+     "id": "0000000000000004",
+     "tipo": "cache_paquetes",
+     "ruta": "/muestra/cache_paquetes/4",
+     "bytes": 3100000000,
+     "riesgo": "bajo",
+     "motivo": "为安装引擎而下载的软件包",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "引擎安装文件",
+     "ultimo_uso": null,
+     "pierde": "引擎保持不变。下次更新会稍慢一些。",
+     "recuperable": "solo"
+    },
+    {
+     "id": "0000000000000005",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/5",
+     "bytes": 1800000000,
+     "riesgo": "bajo",
+     "motivo": "没有使用记录的引擎",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "MFLUX",
+     "ultimo_uso": null,
+     "pierde": "模型和设置会保留。你可以重新安装它。",
+     "recuperable": "descarga",
+     "motor": "mflux"
+    },
+    {
+     "id": "0000000000000006",
+     "tipo": "version_anterior_motor",
+     "ruta": "/muestra/version_anterior_motor/6",
+     "bytes": 600000000,
+     "riesgo": "bajo",
+     "motivo": "不再使用的版本：b13040, b13046",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "llama.cpp",
+     "ultimo_uso": null,
+     "pierde": "如果当前版本出现问题，将无法恢复到该版本。",
+     "recuperable": "no",
+     "motor": "llamacpp"
+    },
+    {
+     "id": "0000000000000007",
+     "tipo": "descarga_a_medias",
+     "ruta": "/muestra/descarga_a_medias/7",
+     "bytes": 400000000,
+     "riesgo": "bajo",
+     "motivo": "未完成的下载",
+     "ejecutable": true,
+     "motivo_no_ejecutable": null,
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "flux-3.safetensors",
+     "ultimo_uso": null,
+     "pierde": "已下载的部分：如果继续下载，将从头开始。",
+     "recuperable": "papelera"
+    },
+    {
+     "id": "0000000000000008",
+     "tipo": "huerfano_carpeta",
+     "ruta": "/muestra/huerfano_carpeta/8",
+     "bytes": 7700000000,
+     "riesgo": "bajo",
+     "motivo": "没有已知的模型或设置引用它",
+     "ejecutable": false,
+     "motivo_no_ejecutable": "其他程序可能在使用它：只有在你明确要求时才会删除",
+     "conserva": null,
+     "modelo_id": null,
+     "nombre": "pruebas-antiguas",
+     "ultimo_uso": null,
+     "pierde": "其他程序可能正在使用它。删除前请确认。",
+     "recuperable": "papelera"
+    }
+   ],
+   "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": null
+   },
+   "lee_llavero": false,
+   "bytes_antes": {
+    "volumen_usado": 700000000000,
+    "volumen_libre": 240000000000
+   },
+   "bytes_recuperables": 43800000000,
+   "papelera": false,
+   "bytes_despues_estimado": 600000000000,
+   "seleccion": {
+    "ids": [
+     "0000000000000002",
+     "0000000000000003"
+    ],
+    "bytes": 18500000000,
+    "elementos": [
+     {
+      "id": "0000000000000002",
+      "tipo": "conversaciones",
+      "ruta": "/muestra/cache/glimmer",
+      "bytes": 14200000000,
+      "riesgo": "bajo",
+      "motivo": "Splash 为加快回复而保存的对话",
+      "ejecutable": true,
+      "motivo_no_ejecutable": null,
+      "conserva": null,
+      "modelo_id": null,
+      "nombre": "Muse Glimmer 1.5",
+      "ultimo_uso": 1766000000,
+      "pierde": "你的聊天不会被删除。每个聊天的下一次回复会更慢，因为需要重新读取全部内容。",
+      "recuperable": "solo",
+      "motor": "splash"
+     },
+     {
+      "id": "0000000000000003",
+      "tipo": "motor",
+      "ruta": "/muestra/motor/3",
+      "bytes": 4300000000,
+      "riesgo": "bajo",
+      "motivo": "你不使用的引擎",
+      "ejecutable": true,
+      "motivo_no_ejecutable": null,
+      "conserva": null,
+      "modelo_id": null,
+      "nombre": "ComfyUI",
+      "ultimo_uso": 1760729600,
+      "pierde": "将改用其他引擎：Krea 2 (MFLUX)。 重新安装之前，无法使用 Wan 3。 没有其他已安装的引擎支持：视频。",
+      "recuperable": "descarga",
+      "motor": "comfyui"
+     }
+    ],
+    "destino": "将被永久删除：此磁盘没有废纸篓。"
+   },
+   "confirmacion": {
+    "requerida": true,
+    "huella": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "confirmado": false
+   }
+  },
+  "limpieza_hecha": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "modo": "definitivo",
+   "bytes_antes": {
+    "volumen_usado": 700000000000,
+    "volumen_libre": 240000000000
+   },
+   "bytes_despues": {
+    "volumen_usado": 695000000000,
+    "volumen_libre": 245000000000
+   },
+   "liberados": 4200000000,
+   "en_papelera": 0,
+   "borrados": [
+    {
+     "id": "0000000000000003",
+     "tipo": "motor",
+     "ruta": "/muestra/motor/3",
+     "bytes": 4300000000,
+     "papelera": null,
+     "nombre": "ComfyUI"
+    }
+   ],
+   "omitidos": [],
+   "esperan": [
+    {
+     "id": "0000000000000002",
+     "tipo": "conversaciones",
+     "ruta": "/muestra/cache/glimmer",
+     "bytes": 14200000000,
+     "papelera": null,
+     "nombre": "Muse Glimmer 1.5"
+    }
+   ],
+   "confirmacion": null,
+   "propagacion": null
+  },
+  "conversaciones": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "limite_gib": 46,
+   "automatico": true,
+   "bytes": 23600000000,
+   "disco": {
+    "bytes": 994000000000,
+    "libre": 240000000000
+   },
+   "conversaciones": [
+    {
+     "ruta": "/muestra/cache/glimmer",
+     "motor": "splash",
+     "nombre_motor": "Splash",
+     "modelo": "glimmer",
+     "nombre": "Muse Glimmer 1.5",
+     "bytes": 14200000000,
+     "limite_gib": 24.0,
+     "fijado": false,
+     "sin_modelo": false,
+     "en_marcha": true,
+     "por_vaciar": false
+    },
+    {
+     "ruta": "/muestra/cache/qwen4",
+     "motor": "splash",
+     "nombre_motor": "Splash",
+     "modelo": "qwen4",
+     "nombre": "Qwen4 35B A3B",
+     "bytes": 8300000000,
+     "limite_gib": 12.0,
+     "fijado": true,
+     "sin_modelo": false,
+     "en_marcha": true,
+     "por_vaciar": true
+    },
+    {
+     "ruta": "/muestra/cache/mlx-serve",
+     "motor": "mlx-serve",
+     "nombre_motor": "MLX Serve",
+     "modelo": null,
+     "nombre": null,
+     "bytes": 800000000,
+     "limite_gib": 6.0,
+     "fijado": false,
+     "sin_modelo": false,
+     "en_marcha": false,
+     "por_vaciar": false
+    },
+    {
+     "ruta": "/muestra/cache/viejo",
+     "motor": "omlx",
+     "nombre_motor": "oMLX",
+     "modelo": "qwen3-8b",
+     "nombre": "Qwen3 8B",
+     "bytes": 300000000,
+     "limite_gib": null,
+     "fijado": false,
+     "sin_modelo": true,
+     "en_marcha": false,
+     "por_vaciar": false
+    }
+   ]
+  },
+  "retenido": {
+   "version_contrato": 1,
+   "error": null,
+   "estado": "ok",
+   "bytes": 93000000000,
+   "avisar": true,
+   "programas": [
+    {
+     "programa": "useractivityd",
+     "pid": 412,
+     "bytes": 80000000000,
+     "del_sistema": true,
+     "modelo": null,
+     "nombre_modelo": null,
+     "que_hacer": "这是 macOS 在你的设备之间共享的剪贴板：它会保留你所复制内容的副本。复制一小段文字并等待几分钟；如果没有减少，请注销后重新登录。"
+    },
+    {
+     "programa": "splash",
+     "pid": 990,
+     "bytes": 13000000000,
+     "del_sistema": false,
+     "modelo": "glimmer",
+     "nombre_modelo": "Muse Glimmer 1.5",
+     "que_hacer": "这些是正在运行的 Muse Glimmer 1.5 的对话。将其关闭即可收回空间。"
+    }
+   ]
+  },
+  "desinstalar_previa": {
+   "version_contrato": 1,
+   "error": null,
+   "motor": "comfyui",
+   "estado": "preparado",
+   "nombre": "ComfyUI",
+   "version": "0.9.2",
+   "bytes": 4300000000,
+   "modelos": [
+    {
+     "id": "krea-2",
+     "nombre": "Krea 2",
+     "motor_despues": "mflux",
+     "nombre_motor_despues": "MFLUX"
+    },
+    {
+     "id": "wan-3",
+     "nombre": "Wan 3",
+     "motor_despues": null,
+     "nombre_motor_despues": null
+    }
+   ],
+   "deja_de_poderse": [
+    "视频",
+    "3D"
+   ],
+   "en_uso": true,
+   "ultimo_uso": 1760729600,
+   "se_queda": [
+    "models"
+   ],
+   "confirmacion": {
+    "requerida": true,
+    "huella": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "confirmado": false
+   }
+  },
+  "desinstalar_hecho": {
+   "version_contrato": 1,
+   "error": null,
+   "motor": "comfyui",
+   "estado": "desinstalado",
+   "nombre": "ComfyUI",
+   "bytes": 4300000000,
+   "liberados": 4200000000,
+   "modelos": []
+  },
+  "motores": {
+   "version_contrato": 1,
+   "error": null,
+   "capturado": "2026-12-23T10:00:00+00:00",
+   "motores": [
+    {
+     "version_instalada": null,
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "video"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "comfyui",
+     "estado": "no instalado",
+     "instalable": true,
+     "desinstalable": false,
+     "motivo_no_desinstalable": null,
+     "desinstalado": {
+      "fecha": "2026-12-23T09:12:00",
+      "bytes": 4300000000,
+      "estado": "desinstalado"
+     }
+    },
+    {
+     "version_instalada": "0.12.1",
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "imagen"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "mflux",
+     "estado": "instalado",
+     "instalable": true,
+     "desinstalable": true,
+     "motivo_no_desinstalable": null,
+     "desinstalado": null
+    },
+    {
+     "version_instalada": "1.9.0",
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "texto"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "splash",
+     "estado": "instalado",
+     "instalable": true,
+     "desinstalable": false,
+     "motivo_no_desinstalable": null,
+     "desinstalado": {
+      "fecha": "2026-12-23T09:12:00",
+      "bytes": 900000000,
+      "estado": "esperando"
+     }
+    },
+    {
+     "version_instalada": "b13051",
+     "version_disponible": null,
+     "origen_oficial": "muestra/motor",
+     "sha256": null,
+     "salud": null,
+     "modelos_compatibles": [],
+     "modalidades": [
+      "texto"
+     ],
+     "tipo": "motor",
+     "alias": [],
+     "modelos": [],
+     "modelos_conocidos": [],
+     "id": "llamacpp",
+     "estado": "instalado",
+     "instalable": true,
+     "desinstalable": false,
+     "motivo_no_desinstalable": "Brida 运行需要它",
+     "desinstalado": null
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "version_contrato": 1,
+  "job_id": null,
+  "motor": "sd-cpp",
+  "estado": "preparado",
+  "version": "master-1122-3b12781",
+  "origen_oficial": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1122-3b12781/sd-master-3b12781-bin-Darwin-macOS-26.7.2-arm64.zip",
+  "sha256_esperado": "efb501ec271393e43b08d25eed37ab26c154134fa495501923a5c17417b8782a",
+  "sha256_verificado": false,
+  "paso": null,
+  "cancelable": false,
+  "rollback": {
+    "disponible": false,
+    "estado": null
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "github"
+    ],
+    "peticiones_estimadas": 2,
+    "coste_conocido": null
+  },
+  "confirmacion": {
+    "requerida": true,
+    "huella": "cda8018ff2a9f5c4f74c1ef95626101fcba57fb7267bdc01edbe9cde8e9a8aa9",
+    "confirmado": false
+  },
+  "destino": {
+    "ruta": "/Users/usuario-prueba/AI/runtimes/sd-cpp",
+    "staging_nvme": false
+  },
+  "compilacion": {
+    "max_jobs": 2,
+    "makeflags": "-j2",
+    "cmake_build_parallel_level": "2"
+  },
+  "prueba": {
+    "turno_separado": true,
+    "estado": null,
+    "detalle": null
+  },
+  "progreso": {
+    "fases": [],
+    "pasos": []
+  },
+  "requiere_confirmacion": true,
+  "error": null,
+  "artefacto": "sd-master-3b12781-bin-Darwin-macOS-26.7.2-arm64.zip",
+  "url_artefacto": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1122-3b12781/sd-master-3b12781-bin-Darwin-macOS-26.7.2-arm64.zip",
+  "bytes_artefacto": 39644163
+}

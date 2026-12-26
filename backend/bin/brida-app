@@ -1,0 +1,10 @@
+#!/bin/sh
+# Lo que solo sabe hacer la app (conexiones de los harnesses, preferencias y lo que guarda la persona), como una orden más de Brida.
+# Abre el ejecutable de la app con --orden: responde con JSON y sale sin crear ninguna ventana.
+aqui=$(dirname -- "$(/usr/bin/readlink -f -- "$0")")
+for app in "$aqui/../../../MacOS/Brida" "$aqui/../../App/.build/debug/GestorModelos"; do
+    # macOS escribe avisos propios en la salida de error, y quien llama la lee junto con la respuesta.
+    [ -x "$app" ] && exec "$app" --orden "$@" 2>/dev/null
+done
+echo '{"error":{"codigo":"sin_app","mensaje":"No encuentro la app de Brida. Vuelve a instalarla."}}'
+exit 1

@@ -1,0 +1,18 @@
+Mantiene Qwegn (qwegnai/qwegn), el motor de SenseNova Loop 9B, en su última versión estable.
+
+Qwegn publica binarios con firma ad hoc (sin Developer ID), así que se compila desde el código
+fuente de la release, como se hizo con la 0.28.2:
+1. Última release estable de GitHub y el commit de su tag (API). El clon superficial de ese tag
+   tiene que estar exactamente en ese commit.
+2. Compila los kernels Metal y `qwg` en modo release (dependencias fijadas en Package.resolved:
+   swift-argument-parser, swift-collections y swift-jinja).
+3. Deja la versión en ~/AI/runtimes/qwegn/<versión> y la prueba con un modelo real del catálogo
+   (motores_prueba). Solo si genera, mueve el enlace `actual`; la anterior queda en `anterior`.
+   Si la prueba falla, la versión se veta hasta que salga otra; si no hay memoria libre, queda
+   compilada y se prueba en la siguiente pasada. Sin `actual` no hay nada que servir — si la prueba
+   se aplaza y el binario al menos arranca en seco (`--version`), se enlaza ya y queda «pendiente de
+   prueba»: la siguiente pasada ejecuta la prueba completa sobre ella y, si falla, la veta y vuelve a
+   la anterior. La retención (como mucho `actual`, `anterior` y la versión compilada pendiente de
+   prueba) corre en toda salida: las versiones no se acumulan.
+Uso: qwegn-actualizar [--estado | --manual]
+  --manual  acción explícita del usuario: actualiza aunque el motor no se actualice solo

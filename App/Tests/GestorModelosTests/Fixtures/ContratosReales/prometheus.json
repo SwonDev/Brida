@@ -1,0 +1,8 @@
+{
+  "version_contrato": 1,
+  "error": null,
+  "archivo": false,
+  "http": false,
+  "ruta": "/Users/usuario-prueba/.local/state/modelos-motores/metricas.prom",
+  "endpoint": "http://127.0.0.1:<puerto del gestor>/metrics (solo con http on)"
+}

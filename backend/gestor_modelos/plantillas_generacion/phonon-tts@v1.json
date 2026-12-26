@@ -1,0 +1,35 @@
+{
+ "id": "phonon-tts",
+ "version": 1,
+ "nombre": "Phonon (Gradium)",
+ "motor": "mlx-audio",
+ "tipo": "audio_voz",
+ "ejecutor": "voz",
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": true,
+ "carpeta_modelo": null,
+ "modo": "tts",
+ "familias": [
+  "gradium_phonon_tts"
+ ],
+ "requiere_prompt": true,
+ "entradas_requeridas": [],
+ "descripcion": "Síntesis local de voz; el modelo elegido determina los idiomas. No admite cambio de velocidad en mlx-audio.",
+ "modelo_oficial": {
+  "nombre": "Phonon"
+ },
+ "parametros": {
+  "voz": {
+   "tipo": "del_modelo",
+   "lista": "voces",
+   "preferidos": [
+    "Tilly",
+    "default"
+   ]
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ }
+}

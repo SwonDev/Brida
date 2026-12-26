@@ -1,0 +1,43 @@
+{
+  "version_contrato": 1,
+  "estado": "activo",
+  "url_tiempo_real": "ws://127.0.0.1:8765/v1/realtime",
+  "url_http": "http://127.0.0.1:8765",
+  "cabecera_token": "X-Gestor-Token",
+  "token": null,
+  "modelo": "hf:mlx-community/Qwen3-ASR@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "pid": 4242,
+  "reposo_s": 600,
+  "aplazado": null,
+  "error": null,
+  "modelo_tts": "qwen3-tts",
+  "voces_tts": [
+    "serena",
+    "ryan",
+    "aiden"
+  ],
+  "dictado": {
+    "alias": "qwen3-asr",
+    "modelo": "hf:mlx-community/Qwen3-ASR@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "nombre": "Qwen3-ASR",
+    "familia": "qwen3_asr",
+    "bytes": 2500000000,
+    "voces": [],
+    "voz": null,
+    "idioma": null
+  },
+  "tts": {
+    "alias": "qwen3-tts",
+    "modelo": "hf:mlx-community/Qwen3-TTS@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "nombre": "Qwen3-TTS",
+    "familia": "qwen3_tts_custom",
+    "bytes": 4500000000,
+    "voces": [
+      "serena",
+      "ryan",
+      "aiden"
+    ],
+    "voz": "serena",
+    "idioma": "auto"
+  }
+}

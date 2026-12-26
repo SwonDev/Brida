@@ -1,0 +1,43 @@
+{
+ "id": "embedding-pares-v1",
+ "version": 1,
+ "descripcion": "Pares fijos: cada ancla con una paráfrasis (positivo) y un texto sin relación (negativo), en español e inglés. Acierto: similitud(ancla, positivo) > similitud(ancla, negativo).",
+ "casos": [
+  {
+   "idioma": "es",
+   "ancla": "El gato duerme en el sofá del salón.",
+   "positivo": "Un gato está durmiendo sobre el sillón de la sala.",
+   "negativo": "La bolsa de valores cayó un tres por ciento esta mañana."
+  },
+  {
+   "idioma": "es",
+   "ancla": "¿Cómo se cambia una rueda pinchada?",
+   "positivo": "Pasos para sustituir un neumático desinflado del coche.",
+   "negativo": "Receta tradicional de paella valenciana con arroz y azafrán."
+  },
+  {
+   "idioma": "es",
+   "ancla": "El servidor devuelve un error 500 al iniciar sesión.",
+   "positivo": "Fallo interno del servidor cuando el usuario intenta entrar.",
+   "negativo": "Los girasoles siguen la luz del sol durante el día."
+  },
+  {
+   "idioma": "en",
+   "ancla": "The train to Madrid leaves at nine.",
+   "positivo": "The Madrid-bound train departs at 9 o'clock.",
+   "negativo": "Photosynthesis converts light into chemical energy."
+  },
+  {
+   "idioma": "en",
+   "ancla": "How do I reset my password?",
+   "positivo": "Steps to recover access when you forgot your password.",
+   "negativo": "The orchestra played Beethoven's ninth symphony."
+  },
+  {
+   "idioma": "en",
+   "ancla": "Heavy rain is expected this weekend.",
+   "positivo": "The forecast says it will pour on Saturday and Sunday.",
+   "negativo": "This laptop has sixteen gigabytes of memory."
+  }
+ ]
+}

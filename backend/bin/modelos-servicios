@@ -1,0 +1,402 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Un servidor compartido por cada modelo del catálogo. Idempotente.
+
+Para cada modelo del catálogo resuelto por `rutas.CATALOGO`:
+- Le asigna un puerto ESTABLE (desde 8810; se guarda en servicios.json y no cambia).
+- Escribe el LaunchAgent `ai.gestor-modelos-app.modelo.<id>`, que ejecuta
+  `mcode-servidor --servir-modelo <id> --puerto <p>` con el motor que diga el catálogo.
+  No arranca al iniciar sesión ni se relanza solo: lo encienden el gestor (cuando un
+  harness pide el modelo) o el menú, y lo apaga `modelos-control reposo` sin uso.
+- Retira los LaunchAgents de modelos que ya no están (sin residuos).
+- No tumba un modelo en uso: un servicio sano y ocioso (puerto cerrado, o `/health` con cero
+  peticiones en vuelo y cero entradas KV activas) se recarga en el momento; solo se aplaza si
+  tiene trabajo en curso o no se puede probar su descanso (un error HTTP, un timeout o un JSON
+  roto con el puerto abierto). Un servicio que el usuario paró a propósito no se recarga ni se
+  vuelve a cargar hasta que lo vuelva a arrancar. El plist anterior se respalda para poder
+  restaurarlo. La recarga va verificada (bootout comprobado, espera a que el servicio salga,
+  bootstrap con reintentos y carga confirmada con launchctl print); si sigue fallando, restaura
+  el plist anterior y lo recarga, y el fallo queda registrado con su causa. Un plist
+  semánticamente equivalente (otro orden o formato) no provoca recarga. El cerrojo del servicio
+  evita recargar o descargar mientras un arranque está en curso.
+Después regenera el catálogo, que marca esos modelos como «compartido».
+
+Uso: modelos-servicios [--ver]
+"""
+from __future__ import annotations
+
+import json
+import os
+import plistlib
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+H = os.path.expanduser("~")
+def _brida_lib() -> str:
+    import importlib.util as _iu
+    _dir_bin = os.path.dirname(os.path.realpath(__file__))
+    for _cand in (os.environ.get("GESTOR_LIB"), os.path.dirname(_dir_bin),
+                  os.path.join(os.path.dirname(_dir_bin), "lib")):
+        if _cand and os.path.isdir(os.path.join(_cand, "gestor_modelos")):
+            if _cand not in sys.path:
+                sys.path.insert(0, _cand)
+            return _cand
+    _spec = _iu.find_spec("gestor_modelos")
+    if _spec and _spec.submodule_search_locations:
+        return os.path.dirname(os.path.abspath(next(iter(_spec.submodule_search_locations))))
+    _legado = os.path.expanduser("~/.local/lib")
+    if os.path.isdir(os.path.join(_legado, "gestor_modelos")) and _legado not in sys.path:
+        sys.path.insert(0, _legado)
+    return _legado
+
+_BRIDA_LIB = _brida_lib()
+from gestor_modelos.argumentos import revisar  # noqa: E402
+from gestor_modelos import acceso_almacenamiento, cuarentena, registro_puertos, rutas  # noqa: E402
+
+UID = os.getuid()
+CATALOGO = rutas.CATALOGO
+SERVICIOS = rutas.SERVICIOS
+LOGS = rutas.LOGS_SERVICIOS
+AGENTES = rutas.AGENTES
+LANZADOR = rutas.ACCESO
+PREFIJO = rutas.ETIQUETA + ".modelo."
+# Techo del sondeo a que el servicio salga de verdad tras el bootout, y reintentos del
+# bootstrap. El error 5 («servicio inaccesible») y el 37 («ya cargado») son transitorios:
+# se reintenta con una espera creciente corta.
+MAX_SONDEO_SALIDA = 10
+REINTENTOS_BOOTSTRAP = 4
+ESPERA_SALIDA_S = 0.2
+ESPERA_BOOTSTRAP_S = 0.5
+# Plazo de la sonda de `/health` de `_en_uso` (las pruebas lo acortan).
+TIMEOUT_SALUD_S = 3
+
+
+def _plists_equivalentes(a: bytes, b: bytes) -> bool:
+    """True si dos plists son semánticamente iguales: el orden de las claves y el formato
+    XML no importan, solo el contenido. Un plist equivalente no provoca recarga."""
+    try:
+        return plistlib.loads(a) == plistlib.loads(b)
+    except Exception:
+        return False
+
+
+def _descansa_sano(datos) -> bool:
+    """True si el informe de `/health` prueba que el servicio no tiene trabajo en curso.
+
+    Solo un informe sano con `en_vuelo == 0` y `kv.activas == 0` prueba el descanso; sin esos
+    campos, o con valores que no son enteros, no se puede afirmar y el servicio se trata como
+    ocupado.
+    """
+    if not isinstance(datos, dict):
+        return False
+    try:
+        en_vuelo = int(datos.get("en_vuelo"))
+        activas = int((datos.get("kv") or {}).get("activas"))
+    except (TypeError, ValueError, AttributeError):
+        return False
+    return en_vuelo == 0 and activas == 0
+
+
+def _en_uso(puerto: int) -> bool:
+    """True si el servicio está sirviendo ahora mismo, o no se puede probar que esté ocioso.
+
+    Ocioso: la conexión rehusada (puerto cerrado), o un `/health` sano que reporta cero
+    peticiones en vuelo y cero entradas KV activas — un servicio sano y ocioso se recarga en
+    el momento. Todo lo demás con el puerto abierto — trabajo en curso, un error HTTP, un
+    timeout o un JSON roto— es ocupado o desconocido: la recarga se aplaza (el criterio es
+    no hacer nunca bootout de un servicio que puede estar sirviendo).
+    """
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{puerto}/health", timeout=TIMEOUT_SALUD_S) as r:
+            datos = json.load(r)
+    except urllib.error.HTTPError:
+        return True    # el puerto responde con un error: el servicio vive
+    except urllib.error.URLError as error:
+        if isinstance(error.reason, ConnectionRefusedError):
+            return False   # puerto cerrado: no está sirviendo
+        return True        # otro fallo de conexión con el puerto posible: desconocido
+    except Exception:
+        return True        # timeout, JSON roto u otro fallo: desconocido
+    return not _descansa_sano(datos)
+
+
+def _causa(resultado: subprocess.CompletedProcess) -> str:
+    """Código de salida y stderr de un launchctl, para que el fallo nunca quede en silencio."""
+    texto = (resultado.stderr or b"").decode("utf-8", "replace").strip()
+    return f"código {resultado.returncode}" + (f": {texto}" if texto else "")
+
+
+def _ruta_recargas() -> str:
+    return os.path.join(LOGS, "recargas-pendientes.json")
+
+
+def _leer_pendientes() -> dict:
+    """Recargas aplazadas de pasadas anteriores (ident → True), porque el servicio estaba ocupado."""
+    try:
+        with open(_ruta_recargas(), encoding="utf-8") as f:
+            datos = json.load(f)
+        return datos if isinstance(datos, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _guardar_pendientes(pendientes: dict) -> None:
+    os.makedirs(LOGS, exist_ok=True)
+    ruta = _ruta_recargas()
+    temporal = ruta + ".tmp"
+    try:
+        with open(temporal, "w", encoding="utf-8") as f:
+            json.dump(pendientes, f, indent=2, ensure_ascii=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temporal, ruta)
+    finally:
+        try:
+            os.remove(temporal)
+        except FileNotFoundError:
+            pass
+
+
+def _ruta_respaldo(etiqueta: str) -> str:
+    """Dónde vive el plist anterior de una recarga aplazada. Se guarda en LOGS, junto al
+    registro de pendientes, y no en LaunchAgents: el respaldo no debe convivir con los
+    agentes que launchd carga."""
+    return os.path.join(LOGS, f"{etiqueta}.plist.anterior")
+
+
+def _recargar(ruta: str, etiqueta: str, nuevo: bytes, anterior: bytes | None) -> tuple[bool, str]:
+    """Recarga verificada de un LaunchAgent. Devuelve (ok, motivo).
+
+    Toma el cerrojo del servicio: si un arranque pedido o otra recarga están en curso, lanza
+    `ServicioEnCurso` y no toca al servicio. Dentro del cerrojo: descarga el servicio
+    comprobando el código de `bootout` y espera a que salga de verdad con un sondeo acotado
+    de `launchctl print`; si el servicio no sale, no se escribe ni se recarga y la recarga
+    queda pendiente. Escribe el plist nuevo y lo carga con reintentos ante el error 5 o el
+    37, y exige que el `bootstrap` haya devuelto 0 y que `print` confirme la carga. Si sigue
+    fallando, restaura el plist anterior y lo recarga, y devuelve el motivo con su causa.
+    """
+    objetivo = f"gui/{UID}/{etiqueta}"
+    with rutas.cerrojo_servicio(etiqueta):
+        bootout = subprocess.run(["launchctl", "bootout", objetivo], capture_output=True)
+        salio = False
+        for _ in range(MAX_SONDEO_SALIDA):
+            if subprocess.run(["launchctl", "print", objetivo], capture_output=True).returncode != 0:
+                salio = True
+                break
+            time.sleep(ESPERA_SALIDA_S)
+        if not salio:
+            # El servicio no sale: con el bootout fallido no se escribe ni se recarga (la recarga
+            # queda pendiente para la próxima pasada); si el bootout dijo OK y el servicio sigue
+            # cargado es un estado anómalo de launchd que tampoco se recarga.
+            if bootout.returncode != 0:
+                return False, (f"no se pudo descargar {etiqueta} ({_causa(bootout)}); "
+                               "el servicio sigue cargado y el plist no se ha tocado")
+            return False, (f"el servicio {etiqueta} sigue cargado después del bootout; "
+                           "el plist no se ha tocado")
+        with open(ruta, "wb") as f:
+            f.write(nuevo)
+        cuarentena.quitar(ruta)
+        ultimo = None
+        carga_ok = False
+        for _ in range(REINTENTOS_BOOTSTRAP):
+            ultimo = subprocess.run(["launchctl", "bootstrap", f"gui/{UID}", ruta], capture_output=True)
+            if ultimo.returncode == 0:
+                carga_ok = True
+                break
+            if ultimo.returncode not in (5, 37):
+                break
+            time.sleep(ESPERA_BOOTSTRAP_S)
+        if carga_ok and subprocess.run(["launchctl", "print", objetivo], capture_output=True).returncode == 0:
+            return True, ""
+        # Sigue sin cargarse: se restaura el plist anterior y se recarga con él; el fallo queda fuera.
+        if carga_ok:
+            causa = "bootstrap aceptado pero launchctl print no confirma la carga"
+        else:
+            causa = _causa(ultimo) if ultimo is not None else "sin intento"
+        if anterior is not None:
+            with open(ruta, "wb") as f:
+                f.write(anterior)
+            subprocess.run(["launchctl", "bootout", objetivo], capture_output=True)
+            restauracion = subprocess.run(["launchctl", "bootstrap", f"gui/{UID}", ruta], capture_output=True)
+            if restauracion.returncode == 0:
+                return False, f"no se pudo cargar {etiqueta} ({causa}); se restauró el plist anterior"
+            return False, (f"no se pudo cargar {etiqueta} ({causa}); se restauró el plist anterior "
+                           f"pero su recarga falló ({_causa(restauracion)})")
+        return False, f"no se pudo cargar {etiqueta} ({causa}); no hay plist anterior que restaurar"
+
+
+def main() -> int:
+    global LANZADOR
+    r = revisar("modelos-servicios", sys.argv[1:], __doc__, {"--ver"})
+    if r is not None:
+        return r
+    ver = "--ver" in sys.argv
+    with open(CATALOGO, encoding="utf-8") as archivo:
+        d = json.load(archivo)
+    cat = {k: v for k, v in d.get("modelos", d).items() if not v.get("ambiguo") and v.get("motor") != "externo"}
+    try:
+        previos, servicios = registro_puertos.sincronizar(cat, ruta=SERVICIOS, guardar=not ver)
+    except (ValueError, OSError) as error:
+        print(f"modelos-servicios: {error}", file=sys.stderr)
+        return 1
+    pendientes = {} if ver else _leer_pendientes()
+    cambios = []
+    if not ver:
+        os.makedirs(AGENTES, exist_ok=True)
+        if not rutas.aislado() and LANZADOR == rutas.ACCESO:
+            try:
+                # Los servicios de modelos los reconcilia el bucle siguiente respetando `_en_uso`,
+                # `hay_parada_deliberada` y `cerrojo_servicio`; aquí se asegura el bundle y los
+                # demás agentes auxiliares.
+                res_aux = acceso_almacenamiento.asegurar_auxiliar(
+                    home=H,
+                    launchagents_dir=AGENTES,
+                    excluir_prefijos=tuple(filter(None, (PREFIJO, rutas.etiqueta_heredada("modelo.")))),
+                )
+                LANZADOR = res_aux["ejecutable"]
+                if res_aux.get("aviso_permiso"):
+                    print(f"modelos-servicios: aviso: {res_aux['aviso_permiso']}", file=sys.stderr)
+            except (acceso_almacenamiento.ErrorAuxiliar, OSError) as exc:
+                print(f"modelos-servicios: aviso: no se pudo preparar «Acceso almacenamiento»: {exc}", file=sys.stderr)
+    for ident in sorted(cat):
+        if not ver:   # un arranque puede haberlo cambiado mientras se recargaban los anteriores
+            servicios[ident] = registro_puertos.leer(SERVICIOS).get(ident, servicios[ident])
+        puerto = servicios[ident]["puerto"]
+        etiqueta = PREFIJO + ident
+        plist = {
+            "Label": etiqueta,
+            "ProgramArguments": [*([LANZADOR] if LANZADOR else []), rutas.orden_propia("mcode-servidor"), "--servir-modelo", ident,
+                                 "--puerto", str(puerto)],
+            "EnvironmentVariables": {"HOME": H, "PATH": f"{H}/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"},
+            "RunAtLoad": False,
+            "ProcessType": "Interactive",
+            "StandardOutPath": f"{LOGS}/{ident}.log",
+            "StandardErrorPath": f"{LOGS}/{ident}.log",
+        }
+        ruta = f"{AGENTES}/{etiqueta}.plist"
+        nuevo = plistlib.dumps(plist, fmt=plistlib.FMT_XML)
+        en_uso = not ver and _en_uso(puerto)
+        if not ver and not en_uso:
+            # La etiqueta heredada se retira aunque el plist nuevo ya coincida. Con el modelo respondiendo se espera: es
+            # ella quien lo sirve, y descargarla cortaría la respuesta.
+            rutas.migrar_agente(etiqueta)
+        try:
+            with open(ruta, "rb") as archivo:
+                anterior = archivo.read()
+        except FileNotFoundError:
+            anterior = None
+        # Comparación semántica: un plist equivalente (orden o formato) no es un cambio.
+        cambia = anterior is None or not _plists_equivalentes(anterior, nuevo)
+        if servicios[ident] != previos.get(ident) and not cambia:
+            cambios.append(f"registro {ident} → :{puerto}{' (fijo)' if servicios[ident]['puerto_fijo'] else ''}")
+        if cambia:
+            cambios.append(f"servicio {ident} → :{puerto}{' (fijo)' if servicios[ident]['puerto_fijo'] else ''}")
+        if ver:
+            continue
+        if not cambia:
+            cuarentena.quitar(ruta)   # solo al que dice lo que debe: con ella, launchd no lo cargaría
+        elif cuarentena.tiene(ruta):
+            anterior = None   # no se sabe de quién es: no se guarda para volver a él
+        if en_uso:
+            # Servicio ocupado: nunca se le hace bootout. Se escribe el plist nuevo y la recarga
+            # queda pendiente para la próxima pasada en que esté ocioso. El plist anterior se
+            # respalda una sola vez, para que la recarga aplazada pueda restaurarlo si falla.
+            if cambia or ident in pendientes:
+                if cambia:
+                    os.makedirs(LOGS, exist_ok=True)
+                    respaldo = _ruta_respaldo(etiqueta)
+                    if anterior is not None and not os.path.isfile(respaldo):
+                        with open(respaldo, "wb") as f:
+                            f.write(anterior)
+                    with open(ruta, "wb") as f:
+                        f.write(nuevo)
+                    cuarentena.quitar(ruta)   # reescribirlo en su sitio la conserva
+                pendientes[ident] = True
+                cambios.append(f"servicio {ident}: en uso, recarga aplazada")
+            continue
+        if rutas.hay_parada_deliberada(etiqueta):
+            # Parada deliberada del usuario: ni se recarga ni se vuelve a cargar hasta que
+            # el usuario lo vuelva a arrancar. Un cambio o una recarga pendiente esperan a
+            # la pasada posterior al arrancarlo.
+            if cambia or ident in pendientes:
+                pendientes[ident] = True
+            continue
+        if cambia or ident in pendientes:
+            # Ocioso: se aplica la recarga (o la aplazada de una pasada anterior), verificada.
+            # La recarga aplazada restaura el plist respaldado en la pasada ocupada: el que
+            # está en disco ya es el nuevo, y restaurarlo sería recargar el plist que falló.
+            os.makedirs(LOGS, exist_ok=True)
+            respaldo = _ruta_respaldo(etiqueta)
+            if os.path.isfile(respaldo):
+                with open(respaldo, "rb") as f:
+                    anterior_aplicada = f.read()
+            elif cambia:
+                # Cambio fresco (o reintento de un fallo sin respaldo): el disco aún es el anterior.
+                anterior_aplicada = anterior
+            else:
+                # Aplazado sin plist previo: no hay nada que restaurar.
+                anterior_aplicada = None
+            try:
+                ok, motivo = _recargar(ruta, etiqueta, nuevo, anterior_aplicada)
+            except rutas.ServicioEnCurso:
+                # Un arranque o una recarga están en curso: no se descarga un servicio que
+                # está arrancando; la recarga espera a la pasada siguiente.
+                pendientes[ident] = True
+                cambios.append(f"servicio {ident}: arrancando o recargándose, recarga aplazada")
+                continue
+            if ok:
+                pendientes.pop(ident, None)
+                try:
+                    os.remove(respaldo)
+                except OSError:
+                    pass
+            else:
+                print(f"modelos-servicios: {motivo}", file=sys.stderr)
+                cambios.append(f"servicio {ident}: {motivo}")
+                pendientes[ident] = True   # el fallo se informa y se reintenta en la próxima pasada
+        else:
+            rutas.asegurar_cargado(ruta, etiqueta)
+    # Sin residuos: fuera los servicios de modelos que ya no existen.
+    agentes = os.listdir(AGENTES) if os.path.isdir(AGENTES) else []
+    for f in agentes:
+        if f.startswith(PREFIJO) and f.endswith(".plist") and f[len(PREFIJO):-6] not in servicios:
+            cambios.append(f"retiro {f[len(PREFIJO):-6]}")
+            if not ver:
+                subprocess.run(["launchctl", "bootout", f"gui/{UID}/{f[:-6]}"], capture_output=True)
+                os.remove(f"{AGENTES}/{f}")
+                rutas.olvidar_parada_deliberada(f[:-6])   # sin residuos: la marca del modelo retirado
+    # Limpieza de recargas pendientes de modelos que ya no están; sin residuos si no queda ninguna.
+    for ident in list(pendientes):
+        if ident not in servicios:
+            pendientes.pop(ident)
+            try:
+                os.remove(_ruta_respaldo(PREFIJO + ident))
+            except OSError:
+                pass
+            rutas.olvidar_parada_deliberada(PREFIJO + ident)
+    if not ver:
+        if pendientes:
+            _guardar_pendientes(pendientes)
+        else:
+            try:
+                os.remove(_ruta_recargas())
+            except OSError:
+                pass
+            if not rutas.aislado() and LANZADOR in (rutas.ACCESO, rutas.acceso()):
+                try:
+                    acceso_almacenamiento.retirar_heredado_si_sin_uso(home=H, launchagents_dir=AGENTES)
+                except (acceso_almacenamiento.ErrorAuxiliar, OSError) as exc:
+                    print(f"modelos-servicios: aviso: no se pudo retirar el auxiliar heredado: {exc}", file=sys.stderr)
+    if ver:
+        print("\n".join(cambios) or "nada que cambiar")
+        return 0
+    if servicios != previos or any(registro_puertos.desfasado(cat[ident], servicios[ident]) for ident in cat):
+        subprocess.run([rutas.orden_propia("mcode-catalogo")], capture_output=True)
+    print("\n".join(f"  {c}" for c in cambios) or "  servicios al día")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

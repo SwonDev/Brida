@@ -1,0 +1,674 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Deja `config.yaml` de mcode con el proveedor local y sus límites al día.
+
+Por qué existe: mcode **reescribe su `config.yaml`** (se sabe que se lleva por
+delante los comentarios y deja los permisos en 644). Si el proveedor desaparece
+en una de esas reescrituras, los modelos locales dejan de estar y el síntoma es un
+«model unavailable» opaco.
+
+Por eso esto no se ejecuta una vez al conectarlo, sino cada vez que cambian los
+modelos: verifica y repara.
+
+Qué escribe, y por qué hacen falta las dos fuentes:
+
+  · **El proveedor** `local` → el puerto de su gestor. Es lo que hace que mcode hable
+    con el gestor. El catálogo lo anuncia el propio gestor por `/v1/models`.
+  · **El bloque `models:`** con `limit.context` y `attachment` por modelo. El
+    descubrimiento NO trae ventana de contexto: mcode busca los límites en
+    config.yaml **por id exacto**, y si no los encuentra asume 200.000 — con un
+    modelo local de 64k, eso corta la conversación al llenarse.
+
+Los ids del catálogo y las claves de `models:` tienen que coincidir carácter a
+carácter o los límites se pierden en silencio; por eso ambos salen del mismo
+sitio y hay una comprobación al final.
+
+Solo toca lo que tiene que tocar: si ya está bien, no escribe nada.
+
+Uso:
+    mcode-config            repara si hace falta
+    mcode-config --ver      enseña qué haría, sin tocar el fichero
+"""
+
+from __future__ import annotations
+
+import contextlib
+import errno
+import json
+import os
+import re
+import sys
+
+H = os.path.expanduser("~")
+def _brida_lib() -> str:
+    import importlib.util as _iu
+    _dir_bin = os.path.dirname(os.path.realpath(__file__))
+    for _cand in (os.environ.get("GESTOR_LIB"), os.path.dirname(_dir_bin),
+                  os.path.join(os.path.dirname(_dir_bin), "lib")):
+        if _cand and os.path.isdir(os.path.join(_cand, "gestor_modelos")):
+            if _cand not in sys.path:
+                sys.path.insert(0, _cand)
+            return _cand
+    _spec = _iu.find_spec("gestor_modelos")
+    if _spec and _spec.submodule_search_locations:
+        return os.path.dirname(os.path.abspath(next(iter(_spec.submodule_search_locations))))
+    _legado = os.path.expanduser("~/.local/lib")
+    if os.path.isdir(os.path.join(_legado, "gestor_modelos")) and _legado not in sys.path:
+        sys.path.insert(0, _legado)
+    return _legado
+
+_BRIDA_LIB = _brida_lib()
+from gestor_modelos import modelo_omision, puertos_gestores  # noqa: E402
+from gestor_modelos.argumentos import revisar  # noqa: E402
+
+CONFIG = f"{H}/.minimax/config.yaml"
+CATALOGO = f"{H}/.minimax/modelos-locales.json"
+ID_PROVEEDOR = "local"
+URL = puertos_gestores.url("mcode")
+
+# Plantilla del proveedor. `kind: custom` + `api: openai-completions` es lo que
+# usa mcode para cualquier endpoint OpenAI-compatible. El `models:` va incluido
+# aunque esté vacío: es el ancla donde se insertan las entradas después, y sin él
+# no habría dónde meterlas.
+BLOQUE = f"""  {ID_PROVEEDOR}:
+    name: Modelos locales (mcode-servidor)
+    kind: custom
+    enabled: true
+    api: openai-completions
+    options:
+      apiKey: local
+      baseURL: {URL}
+      authMode: api-key
+    # Se mantienen en la raíz por compatibilidad: mcode las ignora, pero algún
+    # script de fuera (o una versión vieja) puede leerlas de aquí.
+    baseUrl: {URL}
+    apiKey: local
+    models:
+"""
+
+
+def cargar_catalogo() -> dict:
+    try:
+        with open(CATALOGO, encoding="utf-8") as fh:
+            datos = json.load(fh)
+    except Exception:
+        return {}
+    if not isinstance(datos, dict):
+        return {}
+    return {k: v for k, v in datos.items() if isinstance(v, dict)}
+
+
+def entrada_modelo(ident: str, spec: dict) -> list[str]:
+    """Las líneas de un modelo. Mismo criterio que el gestor: los bloques
+    opcionales solo aparecen si el modelo los tiene."""
+    lineas = [
+        f"      {ident}:\n",
+        # Nombre completo del catálogo (proveedor/modelo y cuantización), para saber de quién es.
+        *([f"        name: {json.dumps(spec['nombre'], ensure_ascii=False)}\n"] if spec.get("nombre") else []),
+        "        reasoning: true\n",
+        "        thinking_config:\n",
+        "          mode: switchable\n",
+        "          default_value: 'true'\n",
+        "        limit:\n",
+        f"          context: {ventana(spec)}\n",
+        f"          output: {salida_max(spec)}\n",
+        "        tool_call: true\n",
+    ]
+    if spec.get("vision"):
+        lineas.append("        attachment: true\n")
+        lineas += MODALIDADES_VISION
+    return lineas
+
+
+def actualizar_puerto(lineas: list[str]) -> list[str]:
+    """El gestor puede haberse mudado. Una dirección que no puso Brida se queda como está."""
+    ini = next((i for i, l in enumerate(lineas) if l.rstrip("\n") == f"  {ID_PROVEEDOR}:"), None)
+    if ini is None:
+        return []
+    cambio, suyos = None, puertos_gestores.suyos("mcode")
+    for k in range(ini + 1, len(lineas)):
+        if lineas[k].strip() and not lineas[k].startswith("   ") or lineas[k].rstrip("\n") == "    models:":
+            break
+        m = re.match(r"^( +base(?:URL|Url): )http://127\.0\.0\.1:(\d+)/v1\s*$", lineas[k])
+        if m and int(m.group(2)) in suyos and (nueva := f"{m.group(1)}{URL}\n") != lineas[k]:
+            cambio, lineas[k] = m.group(2), nueva
+    return [f"puerto {cambio} → {puertos_gestores.puerto('mcode')}"] if cambio else []
+
+
+def modelos_declarados(lineas: list[str]) -> set[str]:
+    """Los ids que ya están bajo el bloque `models:` del proveedor local."""
+    dentro_prov, dentro_models, ids = False, False, set()
+    for l in lineas:
+        if l.rstrip("\n") == f"  {ID_PROVEEDOR}:":
+            dentro_prov = True
+            continue
+        if dentro_prov and l.strip() and not l.startswith("   "):
+            break
+        if dentro_prov and l.rstrip("\n") == "    models:":
+            dentro_models = True
+            continue
+        if dentro_models:
+            m = re.match(r"^      (\S+):\s*$", l)
+            if m:
+                ids.add(m.group(1))
+            elif l.strip() and not l.startswith("        "):
+                break
+    return ids
+
+
+def subloques_modelo(lineas: list[str]) -> dict[str, tuple[int, int]]:
+    """id → (primera línea del sub-bloque, línea donde acaba) del proveedor local.
+
+    El rango NO incluye la línea del id (`      id:`) ni la del siguiente id: son
+    las líneas de dentro, que es donde viven `limit.context` y `attachment`.
+    """
+    ini = None
+    for i, l in enumerate(lineas):
+        if l.rstrip("\n") == f"  {ID_PROVEEDOR}:":
+            for j in range(i + 1, len(lineas)):
+                if lineas[j].strip() and not lineas[j].startswith("   "):
+                    break
+                if lineas[j].rstrip("\n") == "    models:":
+                    ini = j + 1
+                    break
+            break
+    if ini is None:
+        return {}
+
+    bloques: dict[str, tuple[int, int]] = {}
+    ident = None
+    for k in range(ini, len(lineas)):
+        l = lineas[k]
+        if l.strip() and not l.startswith("      "):
+            if ident:
+                bloques[ident] = (bloques[ident][0], k)
+            break
+        m = re.match(r"^      (\S+):\s*$", l)
+        if m:
+            if ident:
+                bloques[ident] = (bloques[ident][0], k)
+            ident = m.group(1)
+            bloques[ident] = (k + 1, len(lineas))
+    return bloques
+
+
+def actualizar_existentes(lineas: list[str], catalogo: dict) -> list[str]:
+    """Pone al día el contexto y la visión de los modelos YA declarados.
+
+    A diferencia de los que faltan, estos sí se reescriben: el contexto del catálogo
+    es un dato medido, no un retoque a mano, y dejarlo desfasado es justo el fallo
+    que esto existe para evitar — mcode asume 200.000 si no lo encuentra, y con un
+    modelo local eso significa que la conversación se corta mucho antes de lo que
+    el modelo aguanta (o, al revés, que se le pide más de lo que cabe en RAM).
+    """
+    cambios: list[str] = []
+    bloques = subloques_modelo(lineas)
+
+    for ident, (ini, fin) in bloques.items():
+        spec = catalogo.get(ident)
+        if not spec:
+            continue
+        ctx = ventana(spec)
+        for k in range(ini, fin):
+            m = re.match(r"^          context:\s*(\d+)\s*$", lineas[k])
+            if m and int(m.group(1)) != ctx:
+                cambios.append(f"{ident}: contexto {m.group(1)} → {ctx}")
+                lineas[k] = f"          context: {ctx}\n"
+                break
+
+    # Salida por respuesta = el contexto entero (ver salida_max).
+    for ident, (ini, fin) in bloques.items():
+        if ident not in catalogo:
+            continue
+        objetivo = salida_max(catalogo[ident])
+        for k in range(ini, fin):
+            m = re.match(r"^          output:\s*(\d+)\s*$", lineas[k])
+            if m and int(m.group(1)) != objetivo:
+                cambios.append(f"{ident}: salida {m.group(1)} → {objetivo}")
+                lineas[k] = f"          output: {objetivo}\n"
+                break
+
+    # Nombre completo del catálogo (proveedor/modelo y cuantización): se pone o se corrige justo tras el id.
+    for ident, (ini, fin) in reversed(list(subloques_modelo(lineas).items())):
+        nombre = (catalogo.get(ident) or {}).get("nombre")
+        if not nombre:
+            continue
+        linea = f"        name: {json.dumps(nombre, ensure_ascii=False)}\n"
+        actual = next((k for k in range(ini, fin) if re.match(r"^        name:", lineas[k])), None)
+        if actual is None:
+            lineas[ini:ini] = [linea]
+            cambios.append(f"{ident}: nombre «{nombre}»")
+        elif lineas[actual] != linea:
+            lineas[actual] = linea
+            cambios.append(f"{ident}: nombre «{nombre}»")
+
+    # `attachment` puede faltar donde ahora hace falta: se inserta de atrás hacia
+    # delante para que los índices de los bloques anteriores sigan valiendo.
+    for ident, (ini, fin) in reversed(list(subloques_modelo(lineas).items())):
+        spec = catalogo.get(ident)
+        if not spec or not spec.get("vision"):
+            continue
+        if any("attachment:" in lineas[k] for k in range(ini, fin)):
+            continue
+        lineas[fin:fin] = ["        attachment: true\n"]
+        cambios.append(f"{ident}: visión declarada")
+
+    # `modalities.input` es lo que de verdad decide si mcode le pasa imágenes al
+    # modelo: `attachment` solo habilita adjuntar en la interfaz. Sin él, el Read de
+    # una imagen devolvía «Current model does not support images» y el Bonsai acababa
+    # instalando Pillow para adivinar las formas por píxeles (visto).
+    for ident, (ini, fin) in reversed(list(subloques_modelo(lineas).items())):
+        spec = catalogo.get(ident)
+        if not spec or not spec.get("vision"):
+            continue
+        if any(lineas[k].rstrip("\n") == "        modalities:" for k in range(ini, fin)):
+            continue
+        lineas[fin:fin] = list(MODALIDADES_VISION)
+        cambios.append(f"{ident}: entrada de imagen declarada (modalities)")
+
+    # Y al revés: si el catálogo dice que NO ve (el Bonsai MLX, que PrismML publica
+    # sin visión), se quita el `attachment` para que mcode no le mande imágenes.
+    for ident, (ini, fin) in reversed(list(subloques_modelo(lineas).items())):
+        spec = catalogo.get(ident)
+        if not spec or spec.get("vision"):
+            continue
+        for k in range(fin - 1, ini - 1, -1):
+            if lineas[k].rstrip("\n") == "        attachment: true":
+                del lineas[k]
+                cambios.append(f"{ident}: sin visión")
+            elif lineas[k].rstrip("\n") == "        modalities:":
+                # mcode reescribe el bloque en forma de lista (`- text`), así que se
+                # borra hasta la primera línea con sangría de 8 o menos, no 3 líneas fijas.
+                fin_mod = k + 1
+                while fin_mod < len(lineas) and lineas[fin_mod].startswith("          "):
+                    fin_mod += 1
+                del lineas[k:fin_mod]
+                cambios.append(f"{ident}: sin entrada de imagen")
+
+    # Dialecto de razonamiento (bloque `compat` del modelo). El Bonsai es un Qwen3.8: su
+    # llama-server solo respeta `enable_thinking` dentro de `chat_template_kwargs`
+    # (probado). Sin esto el título de la sesión —mcode lo pide con 10 s de límite y sin
+    # razonar— se ponía a pensar, se cortaba y se reintentaba en bucle, gastando cómputo
+    # en paralelo al turno. Las conversaciones siguen razonando.
+    for ident, (ini, fin) in reversed(list(subloques_modelo(lineas).items())):
+        compat = COMPAT_MODELOS.get(ident)
+        if not compat or any(lineas[k].rstrip("\n") == "        compat:" for k in range(ini, fin)):
+            continue
+        lineas[fin:fin] = ["        compat:\n"] + [f"          {k}: {v}\n" for k, v in compat.items()]
+        cambios.append(f"{ident}: compat {compat}")
+
+    return cambios
+
+
+MODALIDADES_VISION = [
+    "        modalities:\n",
+    "          input: [text, image]\n",
+    "          output: [text]\n",
+]
+
+
+def ventana(spec: dict) -> int:
+    """La ventana con la que trabaja mcode: `ventana_harness` del catálogo (como mucho
+    131.072; mcode-catalogo). mcode compacta en `ventana - min(32k, ventana/4)`, así
+    que con 131.072 lo hace en 98.304, el punto común de los tres harness. El servidor
+    sigue sirviendo el contexto completo del modelo (MiMo, 262.144)."""
+    crudo = spec.get("ventana_harness")
+    if not crudo:
+        crudo = spec.get("contexto", 32768)
+    try:
+        return int(crudo)
+    except (TypeError, ValueError):
+        return 32768
+
+
+def salida_max(spec: dict) -> int:
+    """Salida por respuesta = el contexto del modelo.
+
+    Con 8.192 (y luego 32.768) un modelo que razona y escribe un fichero grande en
+    una sola llamada se quedaba sin tokens a mitad de la herramienta. En mcode no
+    tiene coste: al pedir, recorta la salida a lo que quede libre del contexto
+    (mínimo 16.384) y el umbral de autocompactación sale de `contexto - min(32k,
+    contexto/4)`, así que no se adelanta. Tampoco cuesta memoria: la KV ya está
+    reservada para el contexto completo.
+    """
+    return ventana(spec)
+
+COMPAT_MODELOS = {
+    "bonsai2-27b": {"thinkingFormat": "qwen-chat-template"},
+    "mimo-v2.6-9b": {"thinkingFormat": "qwen-chat-template"},
+    "lfm3-1.7b": {"thinkingFormat": "qwen-chat-template"},
+    "lfm3-vl-2b": {"thinkingFormat": "qwen-chat-template"},
+    "sensenova-loop-9b": {"thinkingFormat": "qwen-chat-template"},
+    # Ornith 1.5 y Qwen3.6 también razonan por defecto con `enable_thinking` en la
+    # plantilla (revisado): sin esto, apagarlo no llegaba al modelo.
+    "ornith-1.5-9b": {"thinkingFormat": "qwen-chat-template"},
+    "qwen3.6-35b-a3b-uncensored": {"thinkingFormat": "qwen-chat-template"},
+}
+
+
+# Búsqueda diferida de herramientas MCP. mcode la trae ENCENDIDA pero con la lista
+# blanca de modelos VACÍA (visto en el código de 0.5.2: `modelWhitelist` por defecto
+# `[]`, y `fne()` exige casar provider/modelo), así que en la práctica no se aplica a
+# ningún modelo y los esquemas de las ~217 herramientas de los 12 MCP van enteros en
+# cada petición. Medido: el prompt de un turno con un modelo local era de 58.376
+# tokens — con el Bonsai, casi 4 minutos de prefill antes de la primera palabra.
+#
+# Con la lista a `*`, mcode sustituye los esquemas por una herramienta de búsqueda
+# cuando superan `thresholdPct` de la ventana del modelo: 5 % de 65.536 = 3.277
+# tokens para el Bonsai (siempre se difieren) y 5 % de 1M = 50.000 para DeepSeek (se
+# difieren solo si pasan de eso). Las herramientas siguen todas disponibles: el
+# modelo las encuentra por nombre/descripción y se cargan cuando las pide.
+BLOQUE_TOOL_SEARCH = """mcpToolSearch:
+  enabled: true
+  modelWhitelist:
+    - '*'
+  thresholdPct: 0.05
+"""
+
+
+def sincronizar_ventana_por_defecto(lineas: list[str], catalogo: dict) -> list[str]:
+    """`defaultModelContextWindow` debe ser la ventana REAL del modelo por defecto.
+
+    mcode usa ese valor como `context_limit` del modelo por defecto y MANDA sobre el
+    `limit.context` del proveedor (visto en el código: `contextLimit:
+    e.config.defaultModelContextWindow`). Si se queda en 262.144 con un Bonsai que se
+    sirve a 65.536, mcode no compacta a tiempo y manda conversaciones que el backend
+    ya no admite.
+    """
+    defecto = next((l.split(":", 1)[1].strip() for l in lineas
+                    if l.startswith("defaultModel:")), "")
+    prefijo = f"custom_provider:{ID_PROVEEDOR}/"
+    if not defecto.startswith(prefijo):
+        return []
+    spec = catalogo.get(defecto[len(prefijo):])
+    if not spec:
+        return []
+    ctx = ventana(spec)
+    for i, l in enumerate(lineas):
+        m = re.match(r"^defaultModelContextWindow:\s*(\d+)\s*$", l)
+        if m:
+            if int(m.group(1)) == ctx:
+                return []
+            lineas[i] = f"defaultModelContextWindow: {ctx}\n"
+            return [f"ventana del modelo por defecto {m.group(1)} → {ctx}"]
+    return []
+
+
+# La herramienta `web_search` de mcode es un servicio de MiniMax («matrix») que sin
+# su cuenta falla siempre con MATRIX_TOOL_REQUEST_FAILED, y el modelo insistía en
+# ella (3 intentos por pregunta) antes de probar otra cosa. Se apaga; la búsqueda
+# web la da el MCP de Exa, que no pide clave ni instalar nada (ver `buscador_mcp`).
+# `agents.default` lo lee un cargador tolerante (ignora claves que no conoce).
+BLOQUE_AGENTE = """agents:
+  default:
+    features:
+      webSearch: false
+"""
+
+
+def asegurar_sin_web_search_de_minimax(lineas: list[str]) -> list[str]:
+    if any(l.startswith("agents:") for l in lineas):
+        return []   # si ya hay una sección agents, no se toca a ciegas
+    if lineas and not lineas[-1].endswith("\n"):
+        lineas[-1] += "\n"
+    lineas.extend(BLOQUE_AGENTE.splitlines(keepends=True))
+    return ["web_search de MiniMax apagado (la búsqueda va por el MCP de Exa)"]
+
+
+EXA = {"type": "http", "url": "https://mcp.exa.ai/mcp", "enabled": True}
+
+
+# Lo que delata a Exa y a otro buscador web entre los servidores MCP de la persona. «brave» a secas es también el navegador.
+DE_EXA = ("mcp.exa.ai", "exa-mcp")
+OTROS_BUSCADORES = ("web-search", "web_search", "websearch", "brave-search", "server-brave", "search.brave.com", "tavily", "kagi",
+                    "serpapi", "serper", "searx", "perplexity", "firecrawl")
+
+
+def _junto(nombre: str) -> str:
+    """Un archivo junto a la configuración de mcode."""
+    return os.path.join(os.path.dirname(CONFIG), nombre)
+
+
+def leer_mcp() -> dict | None:
+    """`mcp.json`, vacío si no existe; `None` si no se entiende."""
+    try:
+        with open(_junto("mcp.json"), encoding="utf-8") as fh:
+            datos = json.load(fh)
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError):
+        return None
+    return datos if isinstance(datos, dict) and isinstance(datos.get("mcpServers", {}), dict) else None
+
+
+def _menciona(nombre: str, servidor: object, textos: tuple[str, ...]) -> bool:
+    """Si el nombre, la dirección, la orden o los argumentos de un servidor MCP contienen alguno de `textos`."""
+    partes = [nombre]
+    if isinstance(servidor, dict):
+        argumentos = servidor.get("args")
+        partes += [servidor.get("url"), servidor.get("command"), *(argumentos if isinstance(argumentos, list) else [])]
+    return any(t in p.lower() for p in partes if isinstance(p, str) for t in textos)
+
+
+def buscador_mcp(datos: dict, sin_buscador: bool) -> tuple[list[str], str | None]:
+    """Los cambios de `mcp.json` y su texto nuevo, o `None` si no hay que tocarlo.
+
+    DuckDuckGo sale siempre: sus enlaces no se podían abrir. Exa entra en su lugar si estaba encendido, o si mcode está
+    `sin_buscador` y no hay otro encendido. Una Exa apagada es decisión de la persona. Los demás servidores no se tocan.
+    """
+    servidores = datos.get("mcpServers", {})
+    retirados = {k: v for k, v in servidores.items() if _menciona(k, v, ("duckduckgo",))}
+    quedan = {k: v for k, v in servidores.items() if k not in retirados}
+
+    def encendido(servidor: object) -> bool:
+        return not isinstance(servidor, dict) or servidor.get("enabled") is not False
+
+    cambios = ["buscador DuckDuckGo retirado"] if retirados else []
+    hay_otro = "exa" in quedan or any(_menciona(k, v, DE_EXA) or encendido(v) and _menciona(k, v, OTROS_BUSCADORES)
+                                      for k, v in quedan.items())
+    if (sin_buscador or any(map(encendido, retirados.values()))) and not hay_otro:
+        quedan["exa"] = EXA
+        cambios.append("buscador Exa añadido")
+    if not cambios:
+        return [], None
+    return cambios, json.dumps({**datos, "mcpServers": quedan}, ensure_ascii=False, indent=2) + "\n"
+
+
+def asegurar_tool_search(lineas: list[str]) -> list[str]:
+    if any(l.startswith("mcpToolSearch:") for l in lineas):
+        return []
+    if lineas and not lineas[-1].endswith("\n"):
+        lineas[-1] += "\n"
+    lineas.extend(BLOQUE_TOOL_SEARCH.splitlines(keepends=True))
+    return ["búsqueda diferida de herramientas MCP activada"]
+
+
+def _causa_so(err: OSError) -> str:
+    """Describe un `OSError` en español legible."""
+    mapa = {
+        errno.EACCES: "permiso denegado",
+        errno.EPERM: "operación no permitida",
+        errno.ENOENT: "no existe la ruta",
+        errno.EROFS: "sistema de archivos de solo lectura",
+        errno.ENOSPC: "sin espacio en disco",
+        errno.EISDIR: "es un directorio",
+    }
+    return mapa.get(err.errno, err.strerror or str(err))
+
+
+def _escribir_atomico_600(ruta: str, contenido: str) -> None:
+    """Escribe `ruta` (resolviendo enlaces) de forma atómica con permisos 0600 desde su creación."""
+    destino = os.path.realpath(ruta)
+    carpeta = os.path.dirname(destino) or "."
+    base = os.path.basename(destino)
+    datos = contenido.encode("utf-8")
+    temporal = None
+    for intento in range(16):
+        cand = os.path.join(carpeta, f".{base}.tmp.{os.getpid()}.{intento}")
+        try:
+            fd = os.open(cand, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        except FileExistsError:
+            continue
+        temporal = cand
+        try:
+            with os.fdopen(fd, "wb") as fh:
+                fh.write(datos)
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.chmod(temporal, 0o600)
+            os.replace(temporal, destino)
+            return
+        except BaseException:
+            with contextlib.suppress(OSError):
+                os.unlink(temporal)
+            raise
+    raise OSError("no se pudo crear un archivo temporal")
+
+
+def main() -> int:
+    r = revisar("mcode-config", sys.argv[1:], __doc__, {"--ver"})
+    if r is not None:
+        return r
+    solo_ver = "--ver" in sys.argv
+    if not os.path.isfile(CONFIG):
+        print(f"mcode-config: no existe {CONFIG}", file=sys.stderr)
+        return 1
+
+    catalogo = cargar_catalogo()
+    if not catalogo:
+        print("  catálogo vacío o ilegible; no toco nada", file=sys.stderr)
+        return 0
+
+    try:
+        with open(CONFIG, encoding="utf-8") as fh:
+            lineas = fh.readlines()
+    except OSError as err:
+        print(f"mcode-config: no se pudo leer {CONFIG}: {_causa_so(err)}", file=sys.stderr)
+        return 1
+    except UnicodeDecodeError:
+        print(f"mcode-config: no se pudo leer {CONFIG}: UTF-8 no válido", file=sys.stderr)
+        return 1
+    if lineas and not lineas[-1].endswith("\n"):
+        lineas[-1] += "\n"
+
+    cambios: list[str] = []
+
+    # 1. El proveedor
+    if not any(l.rstrip("\n") == f"  {ID_PROVEEDOR}:" for l in lineas):
+        # Justo antes del bloque gestionado `provider:`, igual que los demás.
+        # `lineas` es una lista de líneas, así que el bloque se parte: meterlo
+        # entero como un solo elemento rompería todas las comparaciones después.
+        idx = next((i for i, l in enumerate(lineas) if l.startswith("provider:")), len(lineas))
+        lineas[idx:idx] = BLOQUE.splitlines(keepends=True)
+        cambios.append(f"proveedor «{ID_PROVEEDOR}» añadido")
+
+    # 2. Los modelos: solo se añaden los que falten. Nunca se reescriben los que ya
+    #    están, para no pisar un retoque a mano.
+    ya = modelos_declarados(lineas)
+    faltan = {k: v for k, v in catalogo.items() if k not in ya}
+    if faltan:
+        idx = None
+        for i, l in enumerate(lineas):
+            if l.rstrip("\n") == f"  {ID_PROVEEDOR}:":
+                for j in range(i + 1, len(lineas)):
+                    if lineas[j].strip() and not lineas[j].startswith("   "):
+                        break
+                    if lineas[j].rstrip("\n") == "    models:":
+                        idx = j
+                        break
+                break
+        if idx is None:
+            print(f"  ⚠ el proveedor existe pero no tiene `models:`; no toco nada",
+                  file=sys.stderr)
+            return 1
+        j = idx + 1
+        while j < len(lineas) and (not lineas[j].strip() or lineas[j].startswith("      ")):
+            j += 1
+        inserto: list[str] = []
+        for ident in sorted(faltan):
+            inserto += entrada_modelo(ident, faltan[ident])
+        lineas[j:j] = inserto
+        cambios.append(f"{len(faltan)} modelos añadidos")
+
+    elif not cambios:
+        cambios = []   # nada que añadir; siguen los pasos de puesta al día
+
+    # 3. Los que ya estaban: contexto y visión al día. Va DESPUÉS del paso 2 porque
+    #    aquel inserta líneas y desplaza todos los índices.
+    cambios += actualizar_existentes(lineas, catalogo)
+
+    cambios += actualizar_puerto(lineas)
+
+    # 4. Herramientas MCP diferidas (ver BLOQUE_TOOL_SEARCH).
+    cambios += asegurar_tool_search(lineas)
+    # Sin poder leer dónde iría Exa, el buscador de mcode se queda como está: es el único que habría.
+    mcp = leer_mcp()
+    if mcp is None:
+        print("  ⚠ mcp.json no se entiende; no toco el buscador web", file=sys.stderr)
+    else:
+        cambios += asegurar_sin_web_search_de_minimax(lineas)
+    cambios += sincronizar_ventana_por_defecto(lineas, catalogo)
+
+    nuevo = "".join(lineas)
+    # Exa se propone una vez, la primera que mcode se queda sin buscador: si la persona lo quita después, no vuelve.
+    marca = _junto("brida-buscador")
+    apagado = re.search(r"(?m)^\s+webSearch:\s*false\s*(#.*)?$", nuevo) is not None
+    propuesto = os.path.exists(marca)
+    cambios_mcp, nuevo_mcp = ([], None) if mcp is None else buscador_mcp(mcp, apagado and not propuesto)
+    estrena_marca = "propuesto\n" if mcp is not None and apagado and not propuesto else None
+    if not cambios and not cambios_mcp and not estrena_marca:
+        return 0   # ya está todo bien: no se toca el fichero
+
+    # Comprobación antes de escribir: si no parsea, no se toca nada.
+    try:
+        import yaml
+        yaml.safe_load(nuevo)
+    except ImportError:
+        bun = next((b for b in (f"{H}/AI/runtimes/bun/actual/bun", f"{H}/.bun/bin/bun", "/opt/homebrew/bin/bun")
+                    if os.path.isfile(b)), None)
+        if bun:
+            import subprocess
+            r = subprocess.run([bun, "-e", "Bun.YAML.parse(await Bun.stdin.text())"], input=nuevo,
+                               capture_output=True, text=True, timeout=30)
+            if r.returncode != 0:
+                print("  ⚠ el resultado no parsea (YAML no válido); no escribo", file=sys.stderr)
+                return 1
+    except Exception:
+        print("  ⚠ el resultado no parsea (YAML no válido); no escribo", file=sys.stderr)
+        return 1
+
+    # 3. Comprobación de coherencia: los ids tienen que cuadrar o mcode pierde los
+    #    límites de contexto en silencio.
+    declarados = modelos_declarados([l for l in nuevo.splitlines(keepends=True)])
+    descuadran = set(catalogo) - declarados
+    if descuadran:
+        print(f"  ⚠ quedan sin declarar: {', '.join(sorted(descuadran))}", file=sys.stderr)
+
+    resumen = " · ".join(cambios + cambios_mcp)
+    if solo_ver:
+        if resumen:
+            print(f"  haría: {resumen}")
+        return 0
+
+    # Primero Exa y al final `config.yaml`, que apaga el otro buscador: si algo falla, mcode no se queda sin ninguno y la
+    # próxima vez se repite.
+    for ruta, texto in ((_junto("mcp.json"), nuevo_mcp), (marca, estrena_marca), (CONFIG, nuevo if cambios else None)):
+        try:
+            if texto is not None:
+                _escribir_atomico_600(ruta, texto)
+        except OSError as err:
+            print(f"mcode-config: no se pudo escribir {ruta}: {_causa_so(err)}", file=sys.stderr)
+            return 1
+    if resumen:
+        print(f"  {resumen}")
+
+    # El modelo por defecto, si nunca se ha elegido uno local.
+    if cambios and f"defaultModel: custom_provider:{ID_PROVEEDOR}/" not in nuevo:
+        sugerido = modelo_omision.elegir(catalogo)
+        if sugerido and f"defaultModel: {sugerido}" not in nuevo:
+            print(f"  (el modelo por defecto sigue siendo el que tenías; "
+                  f"cámbialo con /model → {sugerido})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

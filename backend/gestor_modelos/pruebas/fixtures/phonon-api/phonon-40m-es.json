@@ -1,0 +1,183 @@
+{
+  "_id": "6ad606cde82833d16740ba1e",
+  "id": "gradium/phonon-40m-es",
+  "private": false,
+  "pipeline_tag": "text-to-speech",
+  "library_name": "transformers",
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "gradium_phonon_tts",
+    "text-to-audio",
+    "text-to-speech",
+    "tts",
+    "streaming",
+    "on-device",
+    "phonon",
+    "es",
+    "license:cc-by-nc-4.0",
+    "endpoints_compatible",
+    "region:us"
+  ],
+  "downloads": 27204,
+  "likes": 69,
+  "modelId": "gradium/phonon-40m-es",
+  "author": "gradium",
+  "sha": "10ebf088aa5f45982b1c418ecba239e6198efa40",
+  "lastModified": "2026-12-08T19:04:32.000Z",
+  "gated": "auto",
+  "disabled": false,
+  "model-index": null,
+  "config": {
+    "architectures": [
+      "GradiumPhononTTSForConditionalGeneration"
+    ],
+    "model_type": "gradium_phonon_tts",
+    "tokenizer_config": {
+      "bos_token": "\u0000<s>",
+      "eos_token": "\u0000</s>",
+      "unk_token": "\u0000<unk>",
+      "pad_token": "\u0000<pad>"
+    },
+    "chat_template_jinja": "{%- set training = messages | length == 2 -%}\n{%- if messages | length > 2 or messages[0]['role'] != 'user' or (training and messages[1]['role'] != 'assistant') -%}\n    {{- raise_exception('Gradium Phonon TTS takes one `user` message per conversation, followed by the `assistant` target audio to train on.') -}}\n{%- endif -%}\n{%- if training -%}\n    {%- set target = messages[1]['content'] -%}\n    {%- if target is string or target | length != 1 or target[0]['type'] != 'audio' -%}\n        {{- raise_exception('The `assistant` turn holds one `audio` item, the target.') -}}\n    {%- endif -%}\n{%- endif -%}\n{%- set content = messages[0]['content'] -%}\n{%- if content is string -%}\n    {%- set texts = [content] -%}\n    {%- set num_audio = 0 -%}\n{%- else -%}\n    {%- set texts = content | selectattr('type', 'equalto', 'text') | map(attribute='text') | list -%}\n    {%- set num_audio = content | selectattr('type', 'equalto', 'audio') | list | length -%}\n{%- endif -%}\n{%- if texts | length > 1 or (texts | length == 0 and not training) or num_audio > 1 -%}\n    {{- raise_exception('The `user` turn holds one `text` item and at most one `audio` item (the voice).') -}}\n{%- endif -%}\n{%- set voice = '<|audio_prompt|>' if num_audio else '' -%}\n{%- set text = (texts[0] if texts else '') | trim -%}\n{%- if training -%}\n    {{- voice ~ text ~ '<|audio_bos|><|audio_prompt|>' -}}\n{%- else -%}\n    {{- voice ~ text -}}\n    {%- if add_generation_prompt -%}\n        {{- '<|audio_bos|>' -}}\n    {%- endif -%}\n{%- endif -%}\n"
+  },
+  "cardData": {
+    "license": "cc-by-nc-4.0",
+    "language": [
+      "es"
+    ],
+    "pipeline_tag": "text-to-speech",
+    "library_name": "transformers",
+    "tags": [
+      "text-to-speech",
+      "tts",
+      "streaming",
+      "on-device",
+      "phonon"
+    ]
+  },
+  "transformersInfo": {
+    "auto_model": "AutoModelForTextToWaveform",
+    "pipeline_tag": "text-to-audio",
+    "processor": "AutoProcessor"
+  },
+  "gguf": {
+    "total": 50539363,
+    "totalFileSize": 60397792
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "c5971c21f545c008aeee92d87182a05cfd4cbe96",
+      "size": 1620
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "9d95ad13a872d845c66a1b2e9d097174fbc5aad0",
+      "size": 10503
+    },
+    {
+      "rfilename": "chat_template.jinja",
+      "blobId": "39eb3a9fe332cfedb49e17a50e5ae53deb294de4",
+      "size": 1513
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "eb971fe8e5150119e927209dcbba5a7124f58a68",
+      "size": 4634
+    },
+    {
+      "rfilename": "default-voice.safetensors",
+      "blobId": "ebe9807a61ca910cc3dda5e22635ed4fbfa50b2f",
+      "size": 256136,
+      "lfs": {
+        "sha256": "be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2",
+        "size": 256136,
+        "pointerSize": 131
+      }
+    },
+    {
+      "rfilename": "generation_config.json",
+      "blobId": "4626eedd4e8a443ed054f1aa2767c401e840f73c",
+      "size": 220
+    },
+    {
+      "rfilename": "model.q4k.gguf",
+      "blobId": "b101c400932639182b0dfb193bf21e3d0eea0a8c",
+      "size": 60397792,
+      "lfs": {
+        "sha256": "a229d6f52f7569e9b13fa20c1a3f3041dc57a2facbea7e7ae375576646446877",
+        "size": 60397792,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "model.q8.gguf",
+      "blobId": "fd94c2a6200fd7143c1c2b73e64f71caba6e9de3",
+      "size": 74553568,
+      "lfs": {
+        "sha256": "b90d5897e5e663c56a8975a8b2d6f7db557b9bad59ad82a82361ac56614c2a5c",
+        "size": 74553568,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "model.safetensors",
+      "blobId": "9a79689d6b2ab2d6c5338e166aa62c80f4a37742",
+      "size": 121713400,
+      "lfs": {
+        "sha256": "fab5eaeda2a738dfaa8559bfca045cf4bd92fbbb98b30f85315a4d08f04a5d30",
+        "size": 121713400,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "processor_config.json",
+      "blobId": "a6d9a43860cfd0e930e3d905bdfe1f86936c33e9",
+      "size": 747
+    },
+    {
+      "rfilename": "tokenizer.5.0.0.json",
+      "blobId": "cc895e17a192da4e004797a5ddfa396d45f108f2",
+      "size": 296147
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "731a051ef2b816bf148443f6f18056fecbdafad7",
+      "size": 278837
+    },
+    {
+      "rfilename": "tokenizer.model",
+      "blobId": "a3983e873f038917ad386397eaa20d1197428b78",
+      "size": 66115,
+      "lfs": {
+        "sha256": "f9c63d69a1c56d54f173a8bed519cd5578816efdfe2fcd002b2fe59b625b1c01",
+        "size": 66115,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "89101f16a3ea9bdd36dea4460b0e5fcf394d7cd8",
+      "size": 575
+    }
+  ],
+  "spaces": [
+    "gradium/phonon",
+    "andito/phonon-webgpu",
+    "zermok/ebook2audiobook",
+    "eustlb/phonon-on-the-hub"
+  ],
+  "createdAt": "2026-10-19T12:02:21.000Z",
+  "safetensors": {
+    "parameters": {
+      "F32": 10305313,
+      "BF16": 40234050
+    },
+    "total": 50539363
+  },
+  "usedStorage": 257755419,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

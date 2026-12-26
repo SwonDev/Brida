@@ -1,0 +1,168 @@
+{
+ "motor": "ollama",
+ "casos": [
+  {
+   "nombre": "dos servidores mapean el mismo archivo",
+   "servidores": [
+    101,
+    201
+   ],
+   "ram_gib": 6.6,
+   "procesos": [
+    {
+     "pid": 101,
+     "padre": null,
+     "huella_gib": 0.1,
+     "pesos_gib": {}
+    },
+    {
+     "pid": 102,
+     "padre": 101,
+     "huella_gib": 0.2,
+     "pesos_gib": {}
+    },
+    {
+     "pid": 103,
+     "padre": 102,
+     "huella_gib": 0.6,
+     "pesos_gib": {
+      "/m/blobs/sha256-0a": 5.0
+     }
+    },
+    {
+     "pid": 201,
+     "padre": null,
+     "huella_gib": 0.1,
+     "pesos_gib": {}
+    },
+    {
+     "pid": 202,
+     "padre": 201,
+     "huella_gib": 0.2,
+     "pesos_gib": {}
+    },
+    {
+     "pid": 203,
+     "padre": 202,
+     "huella_gib": 0.4,
+     "pesos_gib": {
+      "/m/blobs/sha256-0a": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "los pesos están copiados en la memoria del proceso",
+   "servidores": [
+    101
+   ],
+   "ram_gib": 6.3,
+   "procesos": [
+    {
+     "pid": 101,
+     "padre": null,
+     "huella_gib": 0.1,
+     "pesos_gib": {}
+    },
+    {
+     "pid": 102,
+     "padre": 101,
+     "huella_gib": 0.2,
+     "pesos_gib": {}
+    },
+    {
+     "pid": 103,
+     "padre": 102,
+     "huella_gib": 6.0,
+     "pesos_gib": {}
+    }
+   ]
+  },
+  {
+   "nombre": "el proceso que lleva el modelo no deja leer sus pesos",
+   "servidores": [
+    101
+   ],
+   "ram_gib": null,
+   "procesos": [
+    {
+     "pid": 101,
+     "padre": null,
+     "huella_gib": 0.1,
+     "pesos_gib": {}
+    },
+    {
+     "pid": 102,
+     "padre": 101,
+     "huella_gib": 0.2,
+     "pesos_gib": {}
+    },
+    {
+     "pid": 103,
+     "padre": 102,
+     "huella_gib": 0.6,
+     "pesos_gib": null
+    }
+   ]
+  },
+  {
+   "nombre": "un proceso ilegible no tapa los pesos que sí se leen",
+   "servidores": [
+    101
+   ],
+   "ram_gib": 5.9,
+   "procesos": [
+    {
+     "pid": 101,
+     "padre": null,
+     "huella_gib": 0.1,
+     "pesos_gib": null
+    },
+    {
+     "pid": 102,
+     "padre": 101,
+     "huella_gib": 0.2,
+     "pesos_gib": {}
+    },
+    {
+     "pid": 103,
+     "padre": 102,
+     "huella_gib": 0.6,
+     "pesos_gib": {
+      "/m/blobs/sha256-0a": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "un servidor no se deja medir",
+   "servidores": [
+    101,
+    201
+   ],
+   "ram_gib": null,
+   "procesos": [
+    {
+     "pid": 101,
+     "padre": null,
+     "huella_gib": 0.1,
+     "pesos_gib": {}
+    },
+    {
+     "pid": 103,
+     "padre": 101,
+     "huella_gib": 0.6,
+     "pesos_gib": {
+      "/m/blobs/sha256-0a": 5.0
+     }
+    },
+    {
+     "pid": 201,
+     "padre": null,
+     "huella_gib": null,
+     "pesos_gib": null
+    }
+   ]
+  }
+ ]
+}

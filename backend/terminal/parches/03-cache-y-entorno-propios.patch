@@ -1,0 +1,29 @@
+No mezclarse con el Tern de la persona ni cambiar el entorno que da la app.
+
+Los archivos que la biblioteca guarda para los programas van en una caché propia: compartida, dos versiones distintas se la
+reescribirían una a otra. Y si quien lanza el programa ya eligió `TERM`, se respeta.
+
+diff --git a/lib/term/src/pty.rs b/lib/term/src/pty.rs
+index ded7d50..67847e3 100644
+--- a/lib/term/src/pty.rs
++++ b/lib/term/src/pty.rs
+@@ -2141,7 +2141,9 @@ fn child_env(
+ ) {
+ 	// The terminal's own name only with its entry to look up: without one, a
+ 	// name every system has an entry for.
+-	if let Some(dir) = terminfo_dir() {
++	if env.get("TERM").is_some() {
++		// Whoever starts the program chose it.
++	} else if let Some(dir) = terminfo_dir() {
+ 		env.set("TERM", terminfo::term_name());
+ 		env.set("TERMINFO", dir);
+ 	} else {
+@@ -2228,7 +2230,7 @@ fn next_window_id() -> u64 {
+ /// ([`Env::cache_dir`](stencil_os::user::Env::cache_dir)).
+ #[cfg(native)]
+ fn cache_dir() -> Option<PathBuf> {
+-	stencil_os::user::Env::current().cache_dir("stencil-term")
++	stencil_os::user::Env::current().cache_dir("brida-terminal")
+ }
+ 
+ /// Files the terminal keeps in its cache directory for the programs it starts.

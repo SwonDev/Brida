@@ -1,0 +1,11 @@
+{
+  "version_contrato": 1,
+  "job_id": null,
+  "tipo": "identificar",
+  "estado": "error",
+  "cancelable": false,
+  "error": {
+    "codigo": "ruta",
+    "mensaje": "solo archivos de DiscoTrabajo, Descargas, Escritorio o Documentos"
+  }
+}

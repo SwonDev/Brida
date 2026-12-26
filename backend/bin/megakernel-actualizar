@@ -1,0 +1,335 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Mantiene megakernel-zoo (dangxingyu/megakernel-zoo, `mkserve`), motor EXPERIMENTAL de CONTEXTO CORTO (32K) de
+Inkling 2 Mini. Se prueba con cautela.
+
+No tiene releases ni firma, así que no se instala nada nuevo solo (patrón de Atomic):
+1. Se instala el commit FIJADO (el archivo de ESE commit, comprobado contra su árbol de git) en
+   ~/AI/runtimes/megakernel-zoo/c-<commit>, con su entorno: dependencias de un lock con hashes
+   (gestor_modelos/megakernel-requisitos.txt), solo wheels, `--require-hashes` y sin el propio proyecto (se ejecuta
+   desde él). Se comprueba que el código del motor es el que registró su autor (sha256 de `mkserve`).
+2. El entorno lleva el tope de memoria cableada (tope_wired_mk.py por un `.pth`) y se verifica que se aplica.
+3. La prueba de humo real (`mkserve doctor` y luego `motores_prueba` con el modelo del catálogo) solo se hace con
+   NADA cargado. Si pasa sin síntomas de watchdog/IOGPU, se activa (enlace «actual»).
+4. Los commits nuevos se anotan como publicados para revisarlos; para avanzar hay que cambiar FIJADO aquí.
+Uso: megakernel-actualizar [--estado | --volver | --desbloquear | --manual]
+  --manual  acción explícita del usuario: cambia al commit fijado aunque el motor no se actualice solo
+  --desbloquear: quita el bloqueo por síntomas (SOLO por decisión del usuario) y vuelve a probar.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+def _brida_lib() -> str:
+    import importlib.util as _iu
+    _dir_bin = os.path.dirname(os.path.realpath(__file__))
+    for _cand in (os.environ.get("GESTOR_LIB"), os.path.dirname(_dir_bin),
+                  os.path.join(os.path.dirname(_dir_bin), "lib")):
+        if _cand and os.path.isdir(os.path.join(_cand, "gestor_modelos")):
+            if _cand not in sys.path:
+                sys.path.insert(0, _cand)
+            return _cand
+    _spec = _iu.find_spec("gestor_modelos")
+    if _spec and _spec.submodule_search_locations:
+        return os.path.dirname(os.path.abspath(next(iter(_spec.submodule_search_locations))))
+    _legado = os.path.expanduser("~/.local/lib")
+    if os.path.isdir(os.path.join(_legado, "gestor_modelos")) and _legado not in sys.path:
+        sys.path.insert(0, _legado)
+    return _legado
+
+_BRIDA_LIB = _brida_lib()
+from gestor_modelos.util import candado  # noqa: E402
+from gestor_modelos.motores_prueba import (ESPERA_TRAS_COMPILAR_S, EX_TEMPFAIL, anotar_estado, anotar_fallo,  # noqa: E402
+                                           fallo_reciente, memoria_libre, modelos_con_motor, probar_spec)
+from gestor_modelos import motores, procedencia, rutas  # noqa: E402
+from gestor_modelos.mantenedores import con_red  # noqa: E402
+
+H = os.path.expanduser("~")
+RAIZ = f"{H}/AI/runtimes/megakernel-zoo"
+REPO = "dangxingyu/megakernel-zoo"
+FIJADO = "95e315c808a7d935c10ef924a8fc0d901bfc3b89"
+ARBOL = "5df44f4e0213ffd5ee3416c51a83f5df20480b9c"   # el contenido de ese commit, según git
+VERSION = f"c-{FIJADO[:7]}"
+MODELO_HF = "thinkingmachines/Inkling-2-Mini"
+MOTOR_REGISTRO = ("m5max", "offline-c")   # (tarjeta, motor) del registro de mkserve para este Mac
+LIB = f"{_BRIDA_LIB}/gestor_modelos"
+REQUISITOS = f"{LIB}/megakernel-requisitos.txt"
+# Las dependencias del proyecto (pyproject.toml del commit fijado); huggingface_hub no se pide (con --model-dir no
+# descarga nada), aunque entra igual como dependencia de tokenizers: las descargas las cierran HF_HUB_OFFLINE=1 y
+# --model-dir. mlx subido a 0.32.5; su autor lo validó con 0.32.4.
+DIRECTAS = ["mlx==0.32.5", "numpy", "safetensors", "tokenizers", "aiohttp", "jinja2"]
+SINTOMAS = f"{RAIZ}/.sintomas.json"
+LOG = f"{H}/.minimax/megakernel-actualizar.log"
+PRUEBA_LOG = rutas.estado("prueba-megakernel.log")
+ENTORNO = motores.entorno_instalacion()
+
+
+def log(msg: str) -> None:
+    linea = f"[{time.strftime('%F %T')}] {msg}"
+    print(linea, flush=True)
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(linea + "\n")
+
+
+def enlace(cual: str) -> str | None:
+    ruta = f"{RAIZ}/{cual}"
+    return os.readlink(ruta) if os.path.islink(ruta) else None
+
+
+def apuntar(cual: str, carpeta: str) -> None:
+    tmp = f"{RAIZ}/.{cual}.tmp"
+    if os.path.lexists(tmp):
+        os.unlink(tmp)
+    os.symlink(carpeta, tmp)
+    os.replace(tmp, f"{RAIZ}/{cual}")
+
+
+def _run(orden: list[str], salida, cwd: str | None = None, timeout: int = 1800, entorno: dict | None = None) -> bool:
+    return subprocess.run(orden, cwd=cwd, stdout=salida, stderr=subprocess.STDOUT, timeout=timeout,
+                          env=entorno or ENTORNO).returncode == 0
+
+
+def _lock(uv: str, salida) -> bool:
+    """El lock con hashes se genera UNA vez (resolución de PyPI oficial) y se guarda junto al gestor: las
+    reinstalaciones usan exactamente las mismas versiones y hashes."""
+    if os.path.isfile(REQUISITOS):
+        return True
+    entrada = f"{REQUISITOS}.in"
+    with open(entrada, "w", encoding="utf-8") as f:
+        f.write("\n".join(DIRECTAS) + "\n")
+    # Contra el intérprete y el macOS reales: con --python-platform uv supone macOS 13 y MLX pide 14 o más.
+    ok = _run([uv, "pip", "compile", entrada, "--generate-hashes", "--only-binary", ":all:", "--python", motores.PYTHON_ENTORNOS,
+               "--no-header", "-o", REQUISITOS], salida)
+    os.unlink(entrada)
+    return ok and os.path.isfile(REQUISITOS)
+
+
+def instalar_fijado() -> str | None:
+    destino = f"{RAIZ}/{VERSION}"
+    if procedencia.puesta_por_brida(destino):
+        return destino
+    try:
+        uv = motores._uv()
+    except motores.SinMotor as e:
+        log(f"⛔ {e}")
+        return None
+    etapa = f"{RAIZ}/.etapa-{VERSION}"
+    shutil.rmtree(etapa, ignore_errors=True)
+    os.makedirs(RAIZ, exist_ok=True)
+    registro = f"{RAIZ}/.instalar-{VERSION}.log"
+    try:
+        with open(registro, "w") as salida:
+            try:
+                motores.descargar_codigo(REPO, FIJADO, etapa, ARBOL)
+            except (motores.SinMotor, OSError) as e:
+                log(f"⛔ {e}")
+                return None
+            venv = f"{etapa}/.venv"
+            if not (_lock(uv, salida) and _run([uv, "venv", "-q", "--python", motores.PYTHON_ENTORNOS, venv], salida)
+                    and _run([uv, "pip", "install", "-q", "--python", f"{venv}/bin/python", "--require-hashes",
+                              "--only-binary", ":all:", "--no-deps", "-r", REQUISITOS], salida, timeout=3600)):
+                log(f"⛔ no pude crear el entorno con el lock de hashes (registro en {registro})")
+                if con_red():
+                    anotar_fallo("megakernel", VERSION, "no se pudo crear su entorno")
+                return None
+        # Con -P el cwd no entra en sys.path y el cwd es el privado de Brida; un sysconfig.py
+        # plantado en el cwd ya no se ejecuta.
+        sitio = subprocess.run([f"{venv}/bin/python", "-P", "-c", "import sysconfig; print(sysconfig.get_paths()['purelib'])"],
+                               capture_output=True, text=True, cwd=rutas.cwd_seguro()).stdout.strip()
+        shutil.copy(f"{LIB}/tope_wired_mk.py", f"{sitio}/tope_wired_mk.py")
+        with open(f"{sitio}/zz_tope_wired_mk.pth", "w", encoding="utf-8") as f:
+            f.write("import tope_wired_mk\n")
+        if (problema := verificar(etapa)):
+            log(f"⛔ {problema}; no lo instalo")
+            anotar_fallo("megakernel", VERSION, problema)
+            return None
+        with open(f"{etapa}/ORIGEN.txt", "w", encoding="utf-8") as f:
+            f.write(f"megakernel-zoo EXPERIMENTAL: {REPO}, commit {FIJADO} (sin release ni firma), instalado el "
+                    f"{time.strftime('%F')}. Entorno con {os.path.basename(REQUISITOS)} (hashes, solo wheels). Motor "
+                    f"{'/'.join(MOTOR_REGISTRO)} verificado contra el sha256 del registro de mkserve.\n")
+        os.replace(etapa, destino)
+        return destino
+    finally:
+        shutil.rmtree(etapa, ignore_errors=True)
+
+
+def verificar(carpeta: str) -> str:
+    """'' si el código del motor es el registrado por su autor y el tope de memoria cableada se aplica."""
+    python = f"{carpeta}/.venv/bin/python"
+    codigo = ("import json,sys; sys.path.insert(0, sys.argv[1]); from mkserve.__main__ import HERE, source_digest; "
+              "reg = json.loads((HERE / 'registry.json').read_text()); "
+              f"e = reg['models']['{MODELO_HF}']['{MOTOR_REGISTRO[0]}']['engines']['{MOTOR_REGISTRO[1]}']; "
+              "print(source_digest(HERE / e['source']), e['sha256'])")
+    r = subprocess.run([python, "-P", "-c", codigo, carpeta], capture_output=True, text=True, cwd=rutas.cwd_seguro(),
+                       env={**ENTORNO, "PYTHONNOUSERSITE": "1"})
+    partes = r.stdout.split()
+    if len(partes) != 2 or not partes[0].startswith(partes[1]):
+        return f"el código del motor no coincide con el sha256 registrado ({r.stdout.strip() or r.stderr[-300:]})"
+    r = subprocess.run([python, "-P", "-c", "import mlx.core as mx; mx.set_wired_limit(mx.device_info()"
+                                      "['max_recommended_working_set_size'])"],
+                       capture_output=True, text=True, env={**ENTORNO, "MK_TOPE_WIRED_GIB": "40", "PYTHONNOUSERSITE": "1"},
+                       cwd=rutas.cwd_seguro())
+    if "aplicado 40.0 GB" not in r.stderr:
+        return f"no se pudo verificar el tope de memoria cableada ({(r.stderr or r.stdout)[-300:]})"
+    return ""
+
+
+def doctor(carpeta: str) -> str:
+    """`mkserve doctor`: todo en verde (la línea de huggingface_hub no cuenta: el motor no descarga nada)."""
+    r = subprocess.run(rutas.orden_python("mkserve", "doctor", MODELO_HF,
+                                          interprete=f"{carpeta}/.venv/bin/python"), cwd=carpeta,
+                       capture_output=True, text=True, timeout=300,
+                       env={**ENTORNO, "PYTHONPATH": carpeta, "PYTHONNOUSERSITE": "1", "HF_HUB_OFFLINE": "1",
+                            "HOME": os.path.join(rutas.NVME, "megakernel-zoo", "home")})
+    malas = [l.strip() for l in r.stdout.splitlines() if l.strip().startswith("NO ") and "huggingface_hub" not in l]
+    return "; ".join(malas) if malas or "engine offline-c" not in r.stdout else ""
+
+
+def prueba(destino: str) -> tuple[str, str]:
+    if os.path.exists(SINTOMAS):
+        return "bloqueado", "hay síntomas de watchdog/IOGPU registrados"
+    libre, motivo = memoria_libre()   # NADA cargado, ni el servicio dedicado de MTPLX
+    if not libre:
+        return "aplazada", motivo
+    if (malas := doctor(destino)):
+        return "fallo", f"mkserve doctor: {malas}"
+    candidatos = modelos_con_motor("megakernel")
+    if not candidatos:
+        return "aplazada", "ningún modelo del catálogo usa megakernel"
+    ident, spec = candidatos[0]
+    estado, detalle, _ = probar_spec({**spec, "motor": "megakernel", "binario": f"{destino}/.venv/bin/python"}, ident,
+                                     con_cargados=False)
+    if os.path.exists(SINTOMAS):
+        return "bloqueado", "síntomas de watchdog/IOGPU en la prueba: " + json.load(open(SINTOMAS)).get("linea", "")[:200]
+    if estado == "ok":
+        try:
+            texto = open(PRUEBA_LOG, encoding="utf-8", errors="replace").read()
+        except OSError:
+            texto = ""
+        tope = re.search(r"\[tope-wired\][^\n]*", texto)
+        detalle += f"; {tope.group(0)}" if tope else "; ⚠ no se pudo verificar el tope de memoria cableada en el arranque"
+    return estado, detalle
+
+
+def activar(destino: str, actual: str, detalle: str) -> None:
+    version = os.path.basename(destino)
+    if actual and actual != version:
+        apuntar("anterior", actual)
+    apuntar("actual", version)
+    motores.desvetar_probada("megakernel", version)
+    log(f"megakernel {actual or '—'} → {version} ({detalle})")
+    anotar_estado("megakernel", instalada=version, resultado=f"activa {version} (experimental, contexto 32K)",
+                  prueba=detalle)
+
+
+def volver() -> int:
+    actual, anterior = enlace("actual"), enlace("anterior")
+    destino = os.path.join(RAIZ, anterior or "")   # una versión de la persona puede estar en otra carpeta
+    if not anterior or not os.path.isfile(f"{destino}/.venv/bin/python"):
+        print("No hay versión anterior a la que volver")
+        return 1
+    estado, detalle = prueba(destino)
+    if estado != "ok":
+        print(f"No vuelvo a {anterior}: su prueba dio «{estado}» ({detalle})")
+        return 1
+    apuntar("actual", anterior)
+    if actual:
+        apuntar("anterior", actual)
+        motores.vetar_version("megakernel", actual, "la persona volvió a la versión anterior", causa="persona")
+    log(f"vuelta atrás: {actual} → {anterior} ({detalle})")
+    print(f"megakernel vuelve a {anterior}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if argv is not None:
+        from gestor_modelos.argumentos import revisar
+        _r = revisar("megakernel-actualizar", argv, __doc__, {"--estado", "--volver", "--desbloquear", "--manual"}, set())
+        if _r is not None:
+            return _r
+    from gestor_modelos import motores_desinstalados
+    if "--estado" not in args and (motivo := motores_desinstalados.frenado("megakernel", "megakernel-zoo")):
+        print(motivo)
+        return 0
+    os.makedirs(RAIZ, exist_ok=True)
+    actual = enlace("actual") or ""
+    if "--estado" in args:
+        bloqueo = json.load(open(SINTOMAS)) if os.path.exists(SINTOMAS) else None
+        print(f"megakernel actual={actual or '—'} anterior={enlace('anterior') or '—'} fijado={FIJADO[:7]}"
+              + (f" BLOQUEADO ({bloqueo.get('fecha')}: {bloqueo.get('origen')})" if bloqueo else ""))
+        return 0
+    if "--volver" in args:
+        return volver()
+    if "--desbloquear" in args:
+        if os.path.exists(SINTOMAS):
+            datos = json.load(open(SINTOMAS))
+            os.replace(SINTOMAS, f"{RAIZ}/.sintomas-{time.strftime('%Y%m%d-%H%M%S')}.json")   # se conserva
+            log(f"desbloqueado por decisión del usuario (síntomas del {datos.get('fecha')}: {datos.get('origen')})")
+    elif os.path.exists(SINTOMAS):
+        datos = json.load(open(SINTOMAS))
+        anotar_estado("megakernel", resultado=f"bloqueado por síntomas del {datos.get('fecha')} ({datos.get('origen')})")
+        print(f"megakernel bloqueado por síntomas del {datos.get('fecha')}: {datos.get('linea', '')[:200]}")
+        return 0
+    try:
+        from gestor_modelos import cliente_github
+        cabeza = cliente_github.obtener(f"{cliente_github.API_GITHUB}repos/{REPO}/commits/main")["sha"]
+        anotar_estado("megakernel", publicada=None if cabeza == FIJADO else
+                      f"commit {cabeza[:7]} (sin release; revisar antes de fijarlo; fijado {FIJADO[:7]})")
+    except Exception as e:   # noqa: BLE001
+        log(f"no puedo consultar el repositorio: {e}")
+    if actual == VERSION and procedencia.puesta_por_brida(f"{RAIZ}/{VERSION}"):
+        anotar_estado("megakernel", instalada=actual, resultado=f"al día (experimental, commit {FIJADO[:7]})")
+        print(f"megakernel {actual} al día")
+        return 0
+    if motivo := procedencia.motivo("megakernel", RAIZ, "megakernel-zoo"):
+        print(motivo)
+        return 0
+    motivo = motores.solo_manual("megakernel", actual, args)
+    if motivo:
+        anotar_estado("megakernel", resultado=f"{VERSION} disponible, sin actualización automática: {motivo}"[:200])
+        print(f"megakernel {VERSION} disponible, sin actualización automática: {motivo}")
+        return 0
+    if "--manual" not in args and (freno := motores.version_frenada("megakernel", VERSION)):
+        anotar_estado("megakernel", resultado=f"{VERSION} no se activa: {freno}"[:200])
+        print(f"megakernel {VERSION} no se activa: {freno}")
+        return 0
+    if suya := procedencia.motivo_carpeta("megakernel-zoo", f"{RAIZ}/{VERSION}"):
+        anotar_estado("megakernel", resultado=suya)
+        print(suya)
+        return 0
+    if "--manual" not in args and fallo_reciente("megakernel", VERSION, ESPERA_TRAS_COMPILAR_S):
+        print(f"megakernel {VERSION} no se pudo instalar hace poco; se reintenta más tarde")
+        return EX_TEMPFAIL
+    destino = instalar_fijado()
+    if not destino:
+        anotar_estado("megakernel", resultado=f"no pude instalar {VERSION}")
+        return 1 if con_red() else EX_TEMPFAIL
+    estado, detalle = prueba(destino)
+    if estado == "aplazada":
+        log(f"{VERSION} lista; la prueba queda pendiente ({detalle})")
+        anotar_estado("megakernel", resultado=f"{VERSION} lista, pendiente de prueba ({detalle})")
+        return EX_TEMPFAIL
+    if estado != "ok":
+        if estado == "fallo":   # sin el veto se volvería a cargar un modelo para probarla en cada pasada
+            motores.vetar_version("megakernel", VERSION, detalle)
+        log(f"⛔ {VERSION} no pasa la prueba ({estado}: {detalle}); queda sin activar")
+        anotar_estado("megakernel", resultado=f"{VERSION} sin activar: {detalle}")
+        return 1
+    activar(destino, actual, detalle)
+    return 0
+
+
+if __name__ == "__main__":
+    from gestor_modelos.argumentos import revisar
+    _r = revisar("megakernel-actualizar", sys.argv[1:], __doc__, {"--estado", "--volver", "--desbloquear", "--manual"}, set())
+    if _r is not None:
+        raise SystemExit(_r)
+    with candado("megakernel-actualizar"):
+        raise SystemExit(main(sys.argv[1:]))

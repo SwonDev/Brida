@@ -1,0 +1,58 @@
+{
+  "version_contrato": 1,
+  "job_id": "16495b01",
+  "tipo": "identificar",
+  "estado": "completado",
+  "paso": "sin coincidencia",
+  "progreso": {
+    "hechos": 273,
+    "total": 273,
+    "unidad": "bytes"
+  },
+  "aplazado": null,
+  "vista_previa": null,
+  "salidas": [],
+  "resultado": {
+    "sha256": "84e4c8f9ca0cc64ba5961b42ab714c7708823d667f3b0d405fa77c3ef111dc0f",
+    "sha256_por_archivo": {
+      "otro.gguf": "84e4c8f9ca0cc64ba5961b42ab714c7708823d667f3b0d405fa77c3ef111dc0f"
+    },
+    "bytes": 273,
+    "clase": "archivo",
+    "descripcion": {
+      "formato": "gguf",
+      "arquitectura": "qwen3",
+      "familia": "qwen3",
+      "cuantizacion": "Q4_K_M",
+      "nombre": null,
+      "tamano": null,
+      "contexto": 32768,
+      "pistas_repo": [
+        "org/repo-GGUF"
+      ]
+    },
+    "referencia": null,
+    "coincidencia": "ninguna",
+    "plan": {
+      "destino": "/Volumes/DiscoTrabajo/AI/pruebas-gestor/locales/84e4c8f9ca0c/otro.gguf",
+      "acciones": [
+        "enlazar",
+        "mover"
+      ],
+      "destino_existe": false,
+      "efectos": [
+        "enlazar: /Volumes/DiscoTrabajo/AI/pruebas-gestor/b22-fixture/otro.gguf → /Volumes/DiscoTrabajo/AI/pruebas-gestor/locales/84e4c8f9ca0c/otro.gguf",
+        "mover: /Volumes/DiscoTrabajo/AI/pruebas-gestor/b22-fixture/otro.gguf → /Volumes/DiscoTrabajo/AI/pruebas-gestor/locales/84e4c8f9ca0c/otro.gguf"
+      ],
+      "siguiente": null,
+      "huella": "sha256:a0aeaea8ca0e15084ec02abe7713011df13101621641e8aaa4b6aade917e9bed",
+      "requiere_confirmacion": true,
+      "huellas_por_accion": {
+        "enlazar": "sha256:accion-enlazar-0000",
+        "mover": "sha256:accion-mover-0001"
+      }
+    }
+  },
+  "cancelable": false,
+  "error": null
+}

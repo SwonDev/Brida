@@ -1,0 +1,15 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "barra.panel.etiqueta" : {
+      "comment" : "Etiqueta accesible del panel de estado de la barra de menús.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brida menu" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Panel de Brida" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Brida 面板" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

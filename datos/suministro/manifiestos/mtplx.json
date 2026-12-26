@@ -1,0 +1,31 @@
+{
+  "schema": "brida.suministro/v1",
+  "id": "mtplx",
+  "resolver": {
+    "tipo": "pypi",
+    "repo": "youssofal/MTPLX",
+    "tag": "v3.1.0",
+    "commit": "e7d32597646a98a00f74c04d64ec6c46961f068a",
+    "version": "3.1.0"
+  },
+  "artefacto": {
+    "url": "https://files.pythonhosted.org/packages/4f/79/b64ad353f324debb5421a2dc79040885ac1ea89ed9f02e3e2fca803c6e6e/mtplx-3.1.0-cp312-cp312-macosx_15_0_arm64.whl",
+    "sha256_asset": "a43fb386d45b9cca3a4ad73acb18ea2346edfece2c8cabae27103b434a0a99e7",
+    "bytes": 7752402,
+    "formato": "wheel",
+    "nombre": "mtplx-3.1.0-cp312-cp312-macosx_15_0_arm64.whl"
+  },
+  "lock": {
+    "ruta": "datos/suministro/locks/mtplx.txt",
+    "sha256": "cc3536fb95a08e91d5b930866cbf245411c64a8721ad966d0024cac9b1e7811f"
+  },
+  "sbom": {
+    "ruta": "datos/suministro/sbom/mtplx.cdx.json"
+  },
+  "licencia": "Apache-2.0",
+  "raiz": {
+    "paquete": "mtplx",
+    "version": "3.1.0",
+    "en_lock": true
+  }
+}

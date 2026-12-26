@@ -1,0 +1,36 @@
+{
+  "version_contrato": 1,
+  "job_id": "c6f29360",
+  "tipo": "verificar_modelo",
+  "estado": "fallido",
+  "progreso": {
+    "hechos": 675710816,
+    "total": 5372532320,
+    "unidad": "bytes"
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "huggingface"
+    ],
+    "peticiones_estimadas": 1,
+    "coste_conocido": "1 petición de metadatos; sin coste de API"
+  },
+  "lee_llavero": true,
+  "propagacion": {
+    "automatizacion": null,
+    "estado": "no_aplica",
+    "destinos": [],
+    "iniciada_por_app": false
+  },
+  "cancelable": false,
+  "error": {
+    "codigo": "hash",
+    "mensaje": "qwen2.5-0.5b-instruct-fp16.gguf: no se pudo leer; qwen2.5-0.5b-instruct-q2_k.gguf: no se pudo leer; qwen2.5-0.5b-instruct-q3_k_m.gguf: no se pudo leer; qwen2.5-0.5b-instruct-q4_0.gguf: no se pudo leer; qwen2.5-0.5b-instruct-q4_k_m.gguf: no se pudo leer"
+  },
+  "verificacion": {
+    "archivos": 9,
+    "verificados": 1,
+    "bytes_leidos": 675710816
+  }
+}

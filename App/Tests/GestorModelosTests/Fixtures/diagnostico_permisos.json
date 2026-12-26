@@ -1,0 +1,52 @@
+{
+  "version_contrato": 1,
+  "estado": "ok",
+  "capturado": "2026-12-01T10:49:48Z",
+  "diagnosticos": [
+    {
+      "id": "permisos:4eda1f037c4f6780",
+      "codigo": "permisos",
+      "titulo": "Permisos del estado",
+      "severidad": "aviso",
+      "detectado": true,
+      "datos": {
+        "tipo": "carpeta",
+        "ruta": "/Volumes/DiscoTrabajo/DATOS_ANTIGUOS/Brida/tmp/pruebas-gestor/fixtures-asis01b-real/estado",
+        "modo_actual": 493,
+        "modo_esperado": 448,
+        "modo_actual_texto": "0o755",
+        "resumen": "la carpeta de estado"
+      },
+      "causa_probable": "el estado del gestor tiene permisos de grupo u otros: debería ser 0700 en carpetas y 0600 en archivos",
+      "reparable": true,
+      "motivo_no_reparable": null,
+      "reparacion": {
+        "accion": "permisos.corregir",
+        "resumen": "Ajustar los permisos del estado"
+      },
+      "objetivo": {
+        "tipo": "permisos",
+        "ruta": "/Volumes/DiscoTrabajo/DATOS_ANTIGUOS/Brida/tmp/pruebas-gestor/fixtures-asis01b-real/estado",
+        "modo_actual": 493,
+        "modo_esperado": 448
+      },
+      "huella": "sha256:8d89d74306de8e7fcb59dba3be2a3b8ac54c5c69642ad2017ff334e87229539f",
+      "aviso": {
+        "texto": "Permisos del estado: la carpeta de estado",
+        "severidad": "aviso",
+        "origen": "asistente",
+        "accion": "arreglar:permisos:4eda1f037c4f6780"
+      }
+    }
+  ],
+  "catalogo": [
+    {
+      "codigo": "permisos",
+      "titulo": "Permisos del estado",
+      "severidad": "aviso",
+      "causa": "el estado del gestor tiene permisos de grupo u otros: debería ser 0700 en carpetas y 0600 en archivos"
+    }
+  ],
+  "errores": [],
+  "error": null
+}

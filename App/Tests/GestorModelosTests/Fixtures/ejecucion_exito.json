@@ -1,0 +1,33 @@
+{
+  "version_contrato": 1,
+  "plan_id": "plan-4d21",
+  "job_id": "desc-91",
+  "estado": "descargando",
+  "paso": "descargar",
+  "archivos": [
+    {
+      "nombre": "qwen3.8-27b-Q4_K_M.gguf",
+      "bytes_total": 16056478688,
+      "bytes_hechos": 4026531840,
+      "sha256_esperado": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sha256_verificado": false
+    }
+  ],
+  "efectos": [
+    "descarga en cola existente"
+  ],
+  "propagacion": {
+    "automatizacion": null,
+    "estado": "desconocido",
+    "destinos": [
+      "harnesses locales"
+    ],
+    "iniciada_por_app": false
+  },
+  "cancelable": true,
+  "rollback": {
+    "disponible": false,
+    "estado": null
+  },
+  "error": null
+}

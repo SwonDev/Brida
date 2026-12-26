@@ -1,0 +1,5 @@
+# El código de Tern que imitamos en vez de usar. Si cambia, que lo nuestro compile y pase las pruebas no significa que esté al día:
+# hay que leer el cambio. Lo miran `seguir-version.sh` y `al-dia.sh`.
+app/tern-player/src/pane.rs
+app/tern/src/view/surface.rs
+app/tern/src/view/find.rs

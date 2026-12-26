@@ -1,0 +1,8 @@
+{
+  "version_contrato": 1,
+  "error": null,
+  "modelo": "modelo-1",
+  "retencion": {
+    "ttl_s": 3600
+  }
+}

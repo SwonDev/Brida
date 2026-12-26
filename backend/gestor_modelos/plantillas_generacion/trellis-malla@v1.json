@@ -1,0 +1,45 @@
+{
+ "id": "trellis-malla",
+ "version": 1,
+ "motor": "trellis-silicon",
+ "tipo": "3d",
+ "modo": "img2mesh",
+ "ejecutor": "trellis",
+ "familias": [],
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": false,
+ "requiere_prompt": false,
+ "carpeta_modelo": null,
+ "modelo_fijo": {
+  "id": "microsoft/TRELLIS.2-4B",
+  "revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+  "licencia": "MIT"
+ },
+ "entradas_requeridas": [
+  "imagen"
+ ],
+ "descripcion": "TRELLIS.2-4B: una imagen de un objeto → malla GLB texturizada (PBR) en MPS/Metal; remesh y cierre de agujeros con el stack Metal fijado.",
+ "modelo_oficial": {
+  "nombre": "TRELLIS.2 4B"
+ },
+ "parametros": {
+  "pipeline": {
+   "tipo": "lista",
+   "valores": [
+    "512",
+    "1024"
+   ],
+   "defecto": "512"
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 50,
+   "defecto": 12
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ }
+}

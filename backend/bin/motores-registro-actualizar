@@ -1,0 +1,374 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Mantiene al día los motores que instaló el registro del gestor de modelos v2 (stable-diffusion.cpp y, ComfyUI y MFLUX, que se prueban como motor sin modelo).
+
+Lo llama la pasada diaria de Brida (`actualizaciones_elemento`), después de los motores con mantenedor propio, y el
+botón «Actualizar motores». Para cada motor de gestión «registro» instalado: última release estable con hash publicado → instalación por etapas → prueba real con un
+modelo del catálogo que lo use (solo con nada respondiendo) → activación, conservando la versión anterior. Si
+la prueba se aplaza (memoria ocupada) se deja para la siguiente pasada; si falla, la versión queda anotada como
+mala y se sigue con la instalada. Sin modelos que lo usen no se actualiza (no habría con qué probarlo).
+
+Los motores con `canal: ultima-estable-verificada` (oMLX) avanzan solos cuando una versión nueva pasa el humo; `ultima_verificada` es el suelo y el estado guarda la
+que avanzó. `canal: fijada` no se mueve, y `canal: congelada` (llama.cpp de PrismML) se queda en su `version_fijada` con el motivo estructurado.
+
+La pasada desatendida instala como máximo UNA vez y no encadena: cada instalación pasa por la autorización por elemento (la puerta de `aplicar`), el candado es el
+compartido con el `aplicar` manual y, tras un fallo, el resto se deja para la siguiente pasada; si el bucle no lanzó nada, `main()` restaura un motor ausente.
+"""
+import os
+import sys
+
+sys.dont_write_bytecode = True
+
+def _biblioteca() -> str:
+    """El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+    `GESTOR_LIB` manda: borradores y pruebas aíslan el paquete con ella."""
+    propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.environ.get("GESTOR_LIB"):
+        return os.environ["GESTOR_LIB"]
+    return propia if os.path.isdir(os.path.join(propia, "gestor_modelos")) else os.path.expanduser("~/.local/lib")
+
+
+LIB = _biblioteca()
+sys.path.insert(0, LIB)
+
+from gestor_modelos import actualizaciones_elemento, avisos_seguridad, decisiones_motores, imagen, motores, motores_reconciliar, util  # noqa: E402
+from gestor_modelos import idioma, motores_prueba, prueba_oficio  # noqa: E402
+
+# Dos pasadas seguidas (la diaria y la que lanza la app con omlx-actualizar) no pueden instalar a la vez: la que llega con
+# otra en curso sale sin tocar nada, porque la que está corriendo ya cubre el registro entero. Es el MISMO candado que
+# mira `motores_reconciliar.aplicar`, así que el `aplicar` manual en curso también bloquea esta pasada.
+CANDADO = motores_reconciliar.ruta_candado()
+
+
+# EX_TEMPFAIL: quien lo lanza lo cuenta como retenido, no como hecho.
+RETENIDA = 75
+_SIN_FIRMA: list[str] = []
+
+
+def _guardas_para_pasada(ident: str, tam: int, nombre: str) -> tuple[bool, str]:
+    """Una guarda que falla cerrada y deja un motivo visible si su comprobación lanza."""
+    try:
+        return motores_reconciliar.guardas_instalacion(ident, tam=tam)
+    except Exception as e:  # noqa: BLE001 — un error al medir ocupado, memoria o disco no autoriza instalar
+        motivo = f"no se pudieron comprobar las condiciones de instalación ({e})"
+        print(f"{nombre}: {motivo}; se omite esta pasada")
+        return False, motivo
+
+
+def main() -> int:
+    os.makedirs(os.path.dirname(CANDADO), mode=0o700, exist_ok=True)
+    with util.cerrojo(CANDADO, no_bloqueante=True, plazo_s=0.05) as cerrojo:
+        if not cerrojo.adquirido:
+            print("motores del registro: ya hay una actualización en marcha; esta pasada no se repite")
+            return 0
+        try:
+            # Una sola instalación por pasada, contando el bucle y la restauración.
+            _SIN_FIRMA.clear()
+            try:
+                avisos_seguridad.revisar_instalaciones(motores.registro(), motores.carpeta, motores.INSTALADOS)
+            except Exception as e:  # noqa: BLE001 — un fallo de consulta no borra los avisos ya guardados
+                print(f"motores del registro: no se pudieron revisar sus avisos de seguridad ({e})")
+            if not _reparar() and not _pasada():
+                _reconciliar_ausentes()
+            if _SIN_FIRMA:
+                print("retenido: sin firma no se actualiza " + ", ".join(_SIN_FIRMA))
+                return RETENIDA
+            return 0
+        except motores.VetosIlegibles as e:
+            # Sin vetos fiables no se propone ni se activa ninguna versión.
+            print(f"motores del registro: {e}")
+            return 1
+
+
+def autorizado(ident: str) -> bool:
+    """La autorización por elemento de la pasada desatendida, la MISMA que usa `aplicar`."""
+    try:
+        ok, motivo = motores_reconciliar.autorizado_para_instalar(ident)
+    except Exception as e:  # noqa: BLE001 — no se instala con una política que no se pudo comprobar
+        print(f"{ident}: no se pudo comprobar su autorización ({e}); se omite en esta pasada")
+        return False
+    if not ok:
+        nombre = (motores.registro().get(ident) or {}).get("nombre") or ident
+        print(f"{nombre}: su actualización automática no está autorizada ({motivo}); no se instala")
+        if actualizaciones_elemento.sin_politica_guardada(f"motor:{ident}"):
+            _SIN_FIRMA.append(nombre)   # no lo decidió el usuario: algo impide firmar
+    return ok
+
+
+def _congelado(m: dict) -> bool:
+    """¿El registro congela este motor? Una congelación con motivo manda: no se reprueba una versión más nueva."""
+    try:
+        return motores.congelada(m.get("origen") or {}) is not None
+    except motores.SinMotor:
+        return True
+
+
+def _identidad_del_registro(m: dict, version: str) -> str:
+    """La identidad que el registro instala hoy para la base de esa versión: con `origen.sufijo_version`, la
+    compuesta. Se reprueba la identidad vigente, no una base que ya no se instala."""
+    if (m.get("origen") or {}).get("tipo") != "github-commit":
+        return version
+    return motores.identidad_version(m, motores.base_identidad(version))
+
+
+def _veto_reprobable(m: dict, actual: str, veto: dict) -> bool:
+    """¿Esta versión vetada es la que el canal querría? Los commits y las fijadas no se ordenan por número: si el
+    veto es del pin vigente, se reprueba aunque su cadena no sea «mayor» que la instalada. Con identidad compuesta
+    se comparan las bases: el veto de `c-8db7003` es el del pin `c-8db7003+t2.15`. Fuera de los pines del
+    registro, una previa no se reprueba sola: la pasada automática no instala versiones no estables."""
+    origen = m.get("origen") or {}
+    if origen.get("tipo") == "github-commit":
+        return motores.base_identidad(veto["version"]) == f"c-{str(origen.get('commit') or '')[:7]}"
+    if origen.get("version_fijada"):
+        return motores._sin_v(veto["version"]) == motores._sin_v(origen["version_fijada"])
+    return (motores.etiqueta_estable(veto["version"])
+            and motores._clave_version(veto["version"]) > motores._clave_version(actual))
+
+
+def _reprobar_vetos(ident: str, m: dict, actual: str, turno_consumido: bool) -> bool:
+    """Si el canal solo puede mantener la instalada (todo lo nuevo está vetado), reprueba en staging el veto más
+    nuevo que venció por fecha o por cambio del backend. Uno por pasada. Intentarlo consume el turno aunque falle
+    o se aplace; en ese caso se conserva el veto y se reintenta en la próxima pasada."""
+    if turno_consumido:
+        return turno_consumido
+    try:
+        vencidos = [v for v in motores.vetos_vencidos(ident)
+                    if v.get("causa") not in ("entorno", "cve") and _veto_reprobable(m, actual, v)]
+    except motores.VetosIlegibles as e:
+        # Sin vetos fiables no se reprueba, no se rehabilita y no se activa nada de este motor. Se dice con el
+        # error tipado en vez de dejar morir la pasada con un volcado.
+        print(f"{m['nombre']}: {e}")
+        return turno_consumido
+    if not vencidos:
+        return turno_consumido
+    veto = max(vencidos, key=lambda v: motores._clave_version(v["version"]))
+    version = _identidad_del_registro(m, veto["version"])
+    # La reprueba instala y activa la versión, así que pasa por la MISMA puerta que `aplicar`:
+    # autorización por elemento, ocupado, memoria y espacio. El tamaño del artefacto sale del veto cuando lo
+    # conoce (hoy el veto no lo anota: se usa el suelo de 50 GiB).
+    try:
+        ok, motivo = motores_reconciliar.autorizado_para_instalar(ident)
+    except Exception as e:   # noqa: BLE001
+        print(f"{m['nombre']}: no se pudo comprobar su política ({e}); el veto no se reprueba")
+        return turno_consumido
+    if not ok:
+        print(f"{m['nombre']}: su reprueba no está autorizada ({motivo}); el veto no se reprueba")
+        return turno_consumido
+    puede, motivo = _guardas_para_pasada(ident, int(veto.get("tam") or 0), m["nombre"])
+    if not puede:
+        print(f"{m['nombre']}: no hay condiciones para la reprueba ({motivo}); el veto no se reprueba")
+        return turno_consumido
+    print(f"{m['nombre']}: repruebo {version} ({veto['motivo_reprueba']}); la instalada no se toca hasta que pase")
+    from gestor_modelos import humo_motores, paridad_motores
+    try:
+        r = motores.reprobar_version(ident, version,
+                                     paridad_motores.con_paridad(
+                                         ident, lambda b: humo_motores.probar_con_espera(ident, b)))
+    except motores.Aplazada as e:
+        print(f"{m['nombre']} {veto['version']}: {e}; se reintenta en la siguiente pasada")
+        return True
+    except Exception as e:   # noqa: BLE001
+        motores_prueba.anotar_estado(ident, resultado=f"reprueba {veto['version']}: {e}"[:200])
+        print(f"{m['nombre']} {veto['version']}: sigue vetada ({e})")
+        return True
+    motores_prueba.anotar_estado(ident, instalada=r["version"], resultado=f"reprobada y desvetada {r['version']}",
+                                 prueba=r["detalle"], fallo=None)
+    print(f"{m['nombre']}: {veto['version']} pasó la reprueba y se desvetó")
+    return True
+
+
+def _avisar_segura(ident: str, m: dict, actual: str) -> None:
+    """La persona decidió usar esta versión pese a su veto: no se actualiza, no se reprueba y no se vuelve atrás. Se le
+    dice si han aparecido avisos de seguridad después o si el canal ya ofrece otra más nueva y sin vetos."""
+    decisiones_motores.avisar_seguridad_posterior(ident, m["nombre"], actual)
+    print(f"{m['nombre']} {actual}: en uso por decisión de la persona; no la cambio")
+    try:
+        segura = motores.ultima_version(ident)["version"]
+        if motores.veto_vigente(ident, segura) or motores._sin_v(segura) == motores._sin_v(actual):
+            return
+        if motores.es_posterior(segura, actual) is not False:
+            decisiones_motores.avisar_version_segura(ident, m["nombre"], actual, segura)
+    except Exception as e:  # noqa: BLE001 — sin red o sin versión sin vetar no hay nada que avisar todavía
+        print(f"{m['nombre']}: no se puede comprobar si hay una versión sin vetos ({e})")
+
+
+def _reparar() -> int:
+    """Comprueba que cada motor instalado hace su trabajo, si nadie lo ha hecho con esa versión, y rehace el que no.
+
+    Una versión se activaba con solo importar: Haru quedó instalado con una dependencia con la que no podía leer una frase.
+    Se rehace con el conjunto de dependencias probado y la averiada solo se retira cuando la nueva pasa; si tampoco, vuelve a
+    la anterior, siempre que esa sí funcione. Devuelve 1 si gastó el turno de la pasada."""
+    from gestor_modelos import humo_motores
+    for ident, m in motores.registro().items():
+        version = motores.version_instalada(ident) if prueba_oficio.por_comprobar(ident) else None
+        if not version or motores.activa_autorizada(ident) or motores_prueba.fallo_reciente(ident, version):
+            continue
+        # Por la carpeta de su versión, no por «actual»: hay pruebas que leen de ahí qué versión esperan.
+        binario = motores.binario_instalado(ident, m, os.path.join(motores.carpeta(ident), version))
+        if not motores.binario(ident) or not os.path.isfile(binario):
+            continue
+        estado, causa = humo_motores.probar(ident, binario)
+        if estado != "fallo":
+            print(f"{m['nombre']} {version}: {causa}")
+            continue
+        if not autorizado(ident):
+            continue
+        puede, motivo = _guardas_para_pasada(ident, 0, m["nombre"])
+        if not puede:
+            print(f"{m['nombre']} {version}: {causa}; no se repara todavía ({motivo})")
+            continue
+        try:
+            r = motores.instalar(ident, lambda b: humo_motores.probar_con_espera(ident, b),
+                                 motores.version_exacta(ident, version), rehacer=True)
+        except motores.Aplazada as e:
+            # Aplazada es falta de turno o de memoria, no un intento fallido: no se apunta como fallo ni gasta intentos.
+            print(f"{m['nombre']} {version}: {causa}; {e}")
+            return 1
+        except Exception as e:  # noqa: BLE001 — sin reparar, el motor se queda como estaba y su fila lo dice
+            anterior = prueba_oficio.volver_a_la_anterior(ident)
+            motores_prueba.anotar_fallo(ident, version, idioma.texto("oficio_sin_reparar", causa=causa, motivo=e))
+            if anterior:
+                motores_prueba.anotar_estado(ident, instalada=anterior,
+                                             resultado=idioma.texto("oficio_vuelta", causa=causa, version=anterior))
+            print(f"{m['nombre']} {version}: {causa}; no se pudo reparar ({e})" + (f"; vuelvo a {anterior}" if anterior else ""))
+            return 1
+        motores_prueba.anotar_estado(ident, instalada=r["version"], resultado=idioma.texto("oficio_reparado", causa=causa),
+                                     prueba=r["detalle"], fallo=None)
+        print(f"{m['nombre']} {version}: {causa}; reparado, {r['detalle']}")
+        return 1
+    return 0
+
+
+def _pasada() -> int:
+    """Recorre el registro; devuelve 1 si instaló o consumió el turno con una reprueba, y 0 si no.
+    No encadena: tras instalar, fallar o aplazar una reprueba, deja el resto para la siguiente pasada."""
+    # Antes de nada, la instalación legada de Ollama pasa a ser del registro (sin descargar).
+    for aviso in motores.adoptar_legados():
+        print(aviso)
+    motores.limpiar_cache_canal()
+    turno_consumido = False
+    for ident, m in motores.registro().items():
+        if m.get("gestion") != "registro":
+            continue
+        actual = motores.version_instalada(ident)
+        if not actual:
+            # Los motores deseados sin versión activa se restauran al final de la pasada por `aplicar`.
+            continue
+        if motores.activa_autorizada(ident):
+            _avisar_segura(ident, m, actual)
+            continue
+        try:
+            nueva = motores.ultima_version(ident)
+        except Exception as e:
+            print(f"{m['nombre']}: no se puede consultar su última versión ({e})")
+            if m.get("humo") and not _congelado(m):
+                turno_consumido = _reprobar_vetos(ident, m, actual, turno_consumido)
+            continue
+        motores_prueba.anotar_estado(ident, instalada=actual, publicada=nueva["version"], canal=nueva.get("canal"))
+        if motores._sin_v(nueva["version"]) == motores._sin_v(actual):   # «v0.40.24» y «0.40.24» son la misma
+            # Una congelada lo dice (y por qué); las demás, «al día» solo si de verdad no hay nada mejor.
+            print(f"{m['nombre']} {actual} " + (f"congelada ({nueva['motivo']})" if nueva.get("canal") == "congelada" else "al día"))
+            # Aunque el canal ofrezca una anterior sin vetar, un veto más nuevo y vencido se reprueba.
+            if m.get("humo") and not _congelado(m):
+                turno_consumido = _reprobar_vetos(ident, m, actual, turno_consumido)
+            continue
+        if nueva.get("canal") == "congelada":
+            print(f"{m['nombre']}: congelada en {nueva['version']} ({nueva['motivo']}); sigo con {actual}")
+            continue
+        if motores.retrocede_de_previa(actual, nueva["version"]):
+            print(f"{m['nombre']}: sigues en la Beta {actual}; la estable {nueva['version']} es anterior")
+            continue
+        # Una reprueba intentada consume el turno aunque falle o se aplace: se reintenta en la siguiente pasada.
+        if turno_consumido:
+            print(f"{m['nombre']}: hay {nueva['version']}, pero esta pasada ya atendió una reprueba; sigo con {actual}")
+            continue
+        if motores_prueba.fallo_reciente(ident, nueva["version"]):
+            print(f"{m['nombre']}: {nueva['version']} falló hace poco; se reintenta más tarde y sigo con {actual}")
+            continue
+        # Toda actualización pasa por autorización por elemento y por las guardas compartidas antes de descargar.
+        if not autorizado(ident):
+            motores_prueba.anotar_estado(ident, resultado=f"{nueva['version']}: actualización automática no autorizada")
+            continue
+        if m.get("humo"):
+            # La MISMA guarda de instalación que `aplicar` — ocupado, memoria y espacio — antes de descargar
+            # (nunca se reinstala ni se promueve un motor a mitad de una generación).
+            puede, motivo = _guardas_para_pasada(ident, int(nueva.get("tam") or 0), m["nombre"])
+            if not puede:
+                print(f"{m['nombre']}: no se actualiza a {nueva['version']} ({motivo}); lo dejo para la siguiente pasada")
+                continue
+            # ComfyUI y MFLUX se prueban como motor (arranque, GPU y nodos base), sin modelo; la prueba solo
+            # corre en el turno global y con nadie usando un modelo, y nunca apaga a nadie.
+            from gestor_modelos import humo_motores, paridad_motores
+            probar = paridad_motores.con_paridad(ident, lambda b: humo_motores.probar_con_espera(ident, b))
+            try:
+                # El humo espera su turno en el sitio (sin reinstalar) y, si aun así se aplaza, queda anotado con su antigüedad en
+                # vez de repetirse en silencio. Una versión que falla se anota mala y se sigue con la actual.
+                r = prueba_oficio.actualizar(ident, probar, nueva, marcar_mala=True)
+            except motores.Aplazada as e:
+                a = humo_motores.anotar_aplazamiento(ident, nueva["version"], str(e))
+                print(f"{m['nombre']} {nueva['version']}: {e}; sigo con {actual}"
+                      + (f" (lleva {a['horas']:.0f} h aplazada en {a['pasadas']} pasadas; no se promueve)" if a["avisar"] else ""))
+                continue
+            except Exception as e:
+                print(f"{m['nombre']} {nueva['version']}: {e}; sigo con {actual}")
+                motores_prueba.anotar_fallo(ident, nueva["version"], e)
+                return 1   # Un fallo no encadena instalaciones; el resto se deja para la siguiente pasada
+            humo_motores.limpiar_aplazamiento(ident)
+            motores_prueba.anotar_estado(ident, instalada=r["version"], resultado=f"actualizado de {actual} a {r['version']}",
+                                         prueba=r["detalle"])
+            print(f"{m['nombre']}: {actual} → {r['version']}; {r['detalle']}")
+            return 1   # una sola instalación por pasada: la restauración ya no se intenta
+        usa = [(i, s) for i, s in imagen.catalogo().items() if s.get("motor") == ident] if m["tipo"] == "imagen" else []
+        if not usa:
+            print(f"{m['nombre']}: hay {nueva['version']}, pero ningún modelo lo usa para probarlo; sigo con {actual}")
+            continue
+        ident_modelo, spec = usa[0]
+        # La MISMA guarda de instalación que `aplicar` — ocupado, memoria y espacio — antes de descargar
+        # (antes esta rama no tenía chequeo de ocupado).
+        puede, motivo = _guardas_para_pasada(ident, int(nueva.get("tam") or 0), m["nombre"])
+        if not puede:
+            print(f"{m['nombre']}: no se actualiza ({motivo}); lo dejo para la siguiente pasada")
+            continue
+        # Como los demás actualizadores: solo con la memoria libre. El modelo ya funcionaba con la versión
+        # instalada, así que si falla con la nueva la culpa es de la versión (se anota como mala).
+        probar = lambda b: motores_prueba.probar_imagen_spec({**spec, "binario": b}, ident_modelo, con_cargados=False)[:2]
+        try:
+            r = motores.instalar(ident, probar, nueva, marcar_mala=True)
+        except Exception as e:
+            print(f"{m['nombre']} {nueva['version']}: {e}; sigo con {actual}")
+            motores_prueba.anotar_fallo(ident, nueva["version"], e)
+            return 1   # Un fallo no encadena instalaciones; el resto se deja para la siguiente pasada
+        motores_prueba.anotar_estado(ident, instalada=r["version"], resultado=f"actualizado de {actual} a {r['version']}",
+                                     prueba=r["detalle"])
+        print(f"{m['nombre']}: {actual} → {r['version']}; {r['detalle']}")
+        return 1   # una sola instalación por pasada: la restauración ya no se intenta
+    return 1 if turno_consumido else 0
+
+
+def _reconciliar_ausentes() -> None:
+    """Un motor deseado y ausente vuelve solo por la vía desatendida. UNO por pasada (el
+    primero de `ORDEN_RESTAURACION` deseado y ausente); `aplicar` aplica sus guardas —nunca ocupado, nunca
+    sin espacio— y la autorización del elemento.
+    Conserva la versión anterior cuando exista. Reconciliar los
+    12 tarda ~12 pasadas horarias; «no hay nada que restaurar» no es una avería y no se informa.
+
+    El candado de la pasada ya está tomado aquí: `aplicar` recibe `YA_EN_LA_PASADA` para no volver a bloquearlo."""
+    try:
+        salida = motores_reconciliar.aplicar({}, _automatico=True,
+                                             candado_fn=lambda: motores_reconciliar.YA_EN_LA_PASADA)
+    except Exception as e:  # noqa: BLE001 — una excepción no debe dejar un traceback en la pasada horaria
+        print(f"reconciliación: no se pudo restaurar un motor ({e}); se reintentará en la siguiente pasada")
+        return
+    estado_ = salida.get("estado")
+    pasada = salida.get("pasada") or {}
+    if estado_ == "ok":
+        print(f"reconciliación: {pasada.get('motor')} restaurado a {pasada.get('version')}")
+    elif estado_ in ("aplazado", "colgado"):
+        print(f"reconciliación: {salida.get('motivo')}")
+    elif estado_ == "error":
+        error = salida.get("error") or {}
+        if error.get("codigo") != "entrada":   # sin nada que restaurar no es un aviso
+            print(f"reconciliación: {error.get('mensaje')}")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

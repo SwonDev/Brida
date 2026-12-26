@@ -1,0 +1,42 @@
+{
+ "id": "ace-music-flash-txt2music",
+ "version": 1,
+ "motor": "acemusic",
+ "tipo": "musica",
+ "modo": "txt2music",
+ "familias": [
+  "ace_music_flash"
+ ],
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "requiere_letra": false,
+ "admite_letra": true,
+ "carpeta_modelo": null,
+ "entradas_requeridas": [],
+ "descripcion": "ACE Music v1 Flash: canción entera desde una descripción, con letra opcional (secciones [verse], [chorus]…) o instrumental, 48 kHz estéreo, hasta 600 s.",
+ "modelo_oficial": {
+  "nombre": "ACE Music v1 Flash",
+  "archivo": "ACE-Music-V1-Flash"
+ },
+ "parametros": {
+  "duracion": {
+   "tipo": "real",
+   "min": 10.0,
+   "max": 600.0,
+   "defecto": 30.0
+  },
+  "instrumental": {
+   "tipo": "lista",
+   "valores": [
+    "no",
+    "sí"
+   ],
+   "defecto": "no"
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ }
+}

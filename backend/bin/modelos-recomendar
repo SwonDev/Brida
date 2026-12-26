@@ -1,0 +1,41 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Calcula qué modelos podría mover este Mac (gestor de modelos v2) y lo deja para el panel.
+
+Uso: modelos-recomendar            recalcula ahora (lo lanza el panel de la barra con «Buscar recomendaciones ahora»)
+     modelos-recomendar --si-vieja  solo si el último cálculo tiene más de 12 h (lo llama el vigilante)
+"""
+import os
+import sys
+
+sys.dont_write_bytecode = True
+
+def _biblioteca() -> str:
+    """El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+    `GESTOR_LIB` manda: borradores y pruebas aíslan el paquete con ella."""
+    propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.environ.get("GESTOR_LIB"):
+        return os.environ["GESTOR_LIB"]
+    return propia if os.path.isdir(os.path.join(propia, "gestor_modelos")) else os.path.expanduser("~/.local/lib")
+
+
+LIB = _biblioteca()
+sys.path.insert(0, LIB)
+
+from gestor_modelos import cantidades, panel, recomendaciones, rutas, util  # noqa: E402
+from gestor_modelos.argumentos import revisar  # noqa: E402
+
+if __name__ == "__main__":
+    _r = revisar("modelos-recomendar", sys.argv[1:], __doc__, {"--si-vieja"})
+    if _r is not None:
+        raise SystemExit(_r)
+    if "--si-vieja" in sys.argv and not recomendaciones.vieja():
+        raise SystemExit(0)
+    os.makedirs(rutas.ESTADO, exist_ok=True)
+    with util.cerrojo(rutas.estado("recomendaciones.lock"), no_bloqueante=True, plazo_s=0.05) as cerrojo:
+        if not cerrojo.adquirido:
+            raise SystemExit(0)   # ya se está calculando
+        r = recomendaciones.calcular()
+        print(f"{len(r['candidatos'])} recomendados de {r['evaluados']} evaluados")
+        for c in r["candidatos"][:6]:
+            print(f"  {c['repo']}: {cantidades.disco(c['bytes'])}, ~{c['tok_s'] or 0:.0f} tok/s, {c['contexto'] // 1024}K")
+    panel.avisar("modelos-recomendar")

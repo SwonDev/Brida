@@ -1,0 +1,12 @@
+Instala y actualiza Magnitude en su raíz única, solo con versiones verificadas.
+
+La última release estable se descarga a una etapa; se comprueban su sha256 (el que publica GitHub) y la firma
+Developer ID notarizada de cada ejecutable, y solo se activa si pasa el humo real: `serve` hasta `/health` Ready,
+`status`, `models list` y parada. Cualquier fallo deja «actual» como estaba; una versión que no pasa el humo queda
+en `motores-malos.json`.
+
+Uso: magnitude-actualizar [--estado | --instalar | --volver]
+  --estado    versión activa, anterior y vetadas (por defecto; no escribe ni usa la red)
+  --instalar  instala o actualiza a la última estable que pase el humo
+  --volver    vuelve a la versión anterior
+Salida: 0 hecho; 1 rechazado; 75 aplazado (sin destino, sin red o con el puerto ocupado).

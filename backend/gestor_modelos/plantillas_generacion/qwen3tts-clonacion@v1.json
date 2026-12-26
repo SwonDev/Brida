@@ -1,0 +1,52 @@
+{
+ "id": "qwen3tts-clonacion",
+ "version": 1,
+ "motor": "mlx-audio",
+ "tipo": "audio_voz",
+ "ejecutor": "voz",
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": true,
+ "carpeta_modelo": null,
+ "modo": "clonacion",
+ "familias": [
+  "qwen3_tts_base"
+ ],
+ "requiere_prompt": true,
+ "requiere_texto_referencia": true,
+ "entradas_requeridas": [
+  "referencia"
+ ],
+ "referencia_min_s": 3,
+ "descripcion": "Qwen3-TTS Base 1,7B: clona una voz desde una referencia de 3 s o más con su transcripción.",
+ "modelo_oficial": {
+  "nombre": "Qwen3-TTS 1.7B Base",
+  "archivo": "Qwen3-TTS-12Hz-1.7B-Base-4bit"
+ },
+ "parametros": {
+  "idioma": {
+   "tipo": "del_modelo",
+   "lista": "idiomas",
+   "preferidos": [
+    "spanish",
+    "auto"
+   ]
+  },
+  "velocidad": {
+   "tipo": "real",
+   "min": 0.5,
+   "max": 2.0,
+   "defecto": 1.0
+  },
+  "temperatura": {
+   "tipo": "real",
+   "min": 0.1,
+   "max": 1.5,
+   "defecto": 0.9
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ },
+ "requiere_consentimiento": true
+}

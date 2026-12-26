@@ -1,0 +1,37 @@
+{
+  "wired_gib": 0.0,
+  "memoria_usada_gib": 0.0,
+  "ram_total_gib": 0.0,
+  "presion": 1,
+  "modelos": [
+    {
+      "id": "modelo-prueba",
+      "nombre": "Modelo de prueba",
+      "motor": null,
+      "servidor_propio": false,
+      "activo": false,
+      "trabajando": false,
+      "ram_gib": 0.0,
+      "usuarios": [],
+      "contexto": 32768,
+      "contexto_max": null,
+      "contexto_cargado": null,
+      "cargado_desde": null,
+      "version_motor": null,
+      "vision": false,
+      "flash_attn": null,
+      "n_gpu_layers": null,
+      "carga_ajustable": false,
+      "opciones_contexto": [],
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "niveles_razonamiento": [],
+      "motores": [],
+      "motor_elegido": null,
+      "aceleradores": [],
+      "motores_bloqueados": {}
+    }
+  ],
+  "sueltos": [],
+  "otros_programas": []
+}

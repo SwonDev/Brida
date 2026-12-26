@@ -1,0 +1,179 @@
+{
+  "id": "stable-audio-3-small-sfx",
+  "version": 1,
+  "motor": "comfyui",
+  "tipo": "sfx",
+  "modo": "txt2sfx",
+  "familias": [
+    "stable_audio_3_sfx"
+  ],
+  "descripcion": "Stable Audio 3 Small-SFX genera efectos y ambientes breves desde texto, hasta 120 segundos. El uso comercial requiere registro con Stability; revisa la licencia. El codificador T5Gemma también se rige por Gemma Terms of Use.",
+  "descripcion_en": "Stable Audio 3 Small-SFX generates short effects and ambience from text, up to 120 seconds. Commercial use requires registration with Stability; review the license. The T5Gemma encoder is also governed by the Gemma Terms of Use.",
+  "descripcion_zh": "Stable Audio 3 Small-SFX 可根据文本生成最长 120 秒的短音效和环境声。商业用途须向 Stability 注册并遵守许可条款。T5Gemma 编码器也受 Gemma Terms of Use 约束。",
+  "modelo_recomendado": {
+    "repositorio": "Comfy-Org/stable-audio-3",
+    "archivo": "checkpoints/stable_audio_3_small_sfx.safetensors",
+    "licencia": "Stability Community License",
+    "licencia_url": "https://stability.ai/community-license-agreement",
+    "terminos_previos": false,
+    "registro_comercial": true,
+    "limite_ingresos_anuales_usd": 1000000
+  },
+  "modelo_oficial": {
+    "nombre": "Stable Audio 3 Small",
+    "archivo": "stable_audio_3_small_sfx.safetensors",
+    "carpeta": "checkpoints",
+    "repo": "Comfy-Org/stable-audio-3",
+    "ruta": "checkpoints/stable_audio_3_small_sfx.safetensors",
+    "revision": "75aad8836271cb5a5123fb58304fae5d3bb4b0f9",
+    "bytes": 2270384940,
+    "licencia": {
+      "nombre": "Stability AI Community License",
+      "url": "https://stability.ai/community-license-agreement",
+      "uso_comercial": "con_limite",
+      "acceso": false
+    }
+  },
+  "admite_negativo": false,
+  "admite_loras": false,
+  "requiere_modelo": true,
+  "requiere_prompt": true,
+  "carpeta_modelo": "checkpoints",
+  "nodo_checkpoint": "1",
+  "componentes": {
+    "codificador": {
+      "carpeta": "text_encoders",
+      "familia": "t5gemma",
+      "oficiales": [
+        "t5gemma_b_b_ul2.safetensors"
+      ]
+    }
+  },
+  "entradas_requeridas": [],
+  "parametros": {
+    "duracion": {
+      "tipo": "real",
+      "min": 1.0,
+      "max": 120.0,
+      "defecto": 6.0
+    },
+    "pasos": {
+      "tipo": "entero",
+      "min": 1,
+      "max": 30,
+      "defecto": 8
+    },
+    "seed": {
+      "tipo": "semilla"
+    }
+  },
+  "grafo": {
+    "1": {
+      "class_type": "CheckpointLoaderSimple",
+      "inputs": {
+        "ckpt_name": "$modelo"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "$codificador",
+        "type": "stable_audio",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "$prompt",
+        "clip": [
+          "2",
+          0
+        ]
+      }
+    },
+    "4": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "",
+        "clip": [
+          "2",
+          0
+        ]
+      }
+    },
+    "9": {
+      "class_type": "ConditioningStableAudio",
+      "inputs": {
+        "positive": [
+          "3",
+          0
+        ],
+        "negative": [
+          "4",
+          0
+        ],
+        "seconds_start": 0.0,
+        "seconds_total": "$duracion"
+      }
+    },
+    "5": {
+      "class_type": "EmptyLatentAudio",
+      "inputs": {
+        "seconds": "$duracion",
+        "batch_size": 1
+      }
+    },
+    "6": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "seed": "$seed",
+        "steps": "$pasos",
+        "cfg": 1.0,
+        "sampler_name": "lcm",
+        "scheduler": "simple",
+        "positive": [
+          "9",
+          0
+        ],
+        "negative": [
+          "9",
+          1
+        ],
+        "latent_image": [
+          "5",
+          0
+        ],
+        "denoise": 1.0
+      }
+    },
+    "7": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "6",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      }
+    },
+    "8": {
+      "class_type": "SaveAudioAdvanced",
+      "inputs": {
+        "audio": [
+          "7",
+          0
+        ],
+        "filename_prefix": "$prefijo",
+        "format": "flac"
+      }
+    }
+  }
+}

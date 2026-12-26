@@ -1,0 +1,58 @@
+{
+  "version_contrato": 1,
+  "estado": "ok",
+  "error": null,
+  "recetas": [
+    {
+      "id": "krea2-raw-lora",
+      "nombre": "Krea 2 Raw · LoRA q8",
+      "base": {
+        "repo": "krea/Krea-2-Raw",
+        "gated": true,
+        "licencia": "LicenseRef-krea-2-community-license",
+        "bytes_aprox": 35700000000
+      },
+      "entrenador": {
+        "nombre": "mflux",
+        "version": "0.24.0",
+        "rueda_sha256": "682368f04a1b2b0871144a8d57b7f7866e84dd0fd2bc3a765d1d57918e21237e"
+      },
+      "perfil_dataset": "krea-2-raw",
+      "qlora": {
+        "quantize": 8,
+        "rank": 16,
+        "bloques": 28,
+        "batch": 1,
+        "max_resolution": 512,
+        "gradient_checkpointing": true,
+        "optimizer": "AdamW",
+        "learning_rate": 0.0002
+      },
+      "aplicacion": {
+        "motor": "comfyui",
+        "nodo": "LoraLoaderModelOnly",
+        "plantilla": "krea2-txt2img",
+        "familia": "krea2"
+      }
+    }
+  ],
+  "runtime": {
+    "instalado": false,
+    "version": null,
+    "entrenador": false,
+    "motivo": "el runtime MFLUX no está instalado"
+  },
+  "espacio": {
+    "suficiente": true,
+    "necesario_bytes": 63107068493,
+    "disponible_bytes": 496265768960,
+    "motivo": null
+  },
+  "memoria": {
+    "estado": "sin_dato",
+    "medicion": null,
+    "nota": "sin dato en este Mac: la primera ejecución medirá el consumo y los tiempos"
+  },
+  "trabajos": [],
+  "adaptadores": []
+}

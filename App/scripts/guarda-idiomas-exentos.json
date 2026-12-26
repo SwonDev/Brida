@@ -1,0 +1,691 @@
+{
+  "BarraBrida/Sources/BarraBrida/ModelosBarra.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo. Datos de muestra de las capturas. Los signos que cierran una frase.",
+    "textos": [
+      "en cola",
+      "Revisar a mano.",
+      "No se reintenta solo.",
+      "no se reintenta solo.",
+      "descargando SulphurAI/Sulphur-3",
+      ".»”。…"
+    ]
+  },
+  "BarraBrida/Sources/BarraBrida/Utilidades/Limpieza/UtilidadLimpieza.swift": {
+    "motivo": "Nombres de carpeta que la gente usa para sus proyectos, para buscarlas en el disco.",
+    "textos": [
+      "Proyectos"
+    ]
+  },
+  "Sources/BridaWidget/BridaWidget.swift": {
+    "motivo": "Separa la cifra de memoria que guarda la app.",
+    "textos": [
+      " de "
+    ],
+    "cifras": "El widget sigue el idioma del Mac."
+  },
+  "Sources/GestorModelos/AlmacenApp+Actividad.swift": {
+    "motivo": "Procedencia técnica de una lectura; no se pinta.",
+    "textos": [
+      "modelos-control actividad",
+      "modelos-control trabajo estado"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenApp+Almacenamiento.swift": {
+    "motivo": "Procedencia técnica de una lectura; no se pinta.",
+    "textos": [
+      "modelos-control almacenamiento"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenApp+Capacidad.swift": {
+    "motivo": "Procedencia técnica de una lectura; no se pinta.",
+    "textos": [
+      "modelos-control capacidad"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenApp+Carga.swift": {
+    "motivo": "Procedencia técnica de una lectura; no se pinta.",
+    "textos": [
+      "modelos-control motores",
+      "modelos-control almacenamiento"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenApp+Cuentas.swift": {
+    "motivo": "Procedencia técnica de una lectura; no se pinta.",
+    "textos": [
+      "modelos-control cuentas"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenApp+Harnesses.swift": {
+    "motivo": "Procedencia técnica de una lectura; no se pinta.",
+    "textos": [
+      "modelos-control peticiones"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenApp+Motores.swift": {
+    "motivo": "Procedencia técnica de una lectura; no se pinta.",
+    "textos": [
+      "modelos-control motores"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenApp+Uso.swift": {
+    "motivo": "Procedencia técnica de una lectura; no se pinta.",
+    "textos": [
+      "modelos-control uso"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenDescargas+Recuperacion.swift": {
+    "motivo": "Comilla que se busca para recortar un texto.",
+    "textos": [
+      "»"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenDescargas+Transferencia.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo.",
+    "textos": [
+      "en cola"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenEstudio+Cola.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo.",
+    "textos": [
+      "en cola"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenFavoritos.swift": {
+    "motivo": "Datos de muestra de las capturas.",
+    "textos": [
+      "Trabajo"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenHistorial.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo.",
+    "textos": [
+      "en curso"
+    ]
+  },
+  "Sources/GestorModelos/AlmacenIdentificar.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo. Datos de muestra de las capturas.",
+    "textos": [
+      "en cola"
+    ]
+  },
+  "Sources/GestorModelos/AppEntry.swift": {
+    "motivo": "Salida de una comprobación de terminal.",
+    "textos": [
+      "H30_KEYCHAIN_SMOKE_FAIL motivo=bundle_id_no_privado\n",
+      "H30_KEYCHAIN_SMOKE_OK bundle=… motor=software_temporal almacen=memoria guardar=s⋯"
+    ]
+  },
+  "Sources/GestorModelos/Asistente/ArgumentosSesionOmp.swift": {
+    "motivo": "Instrucciones que recibe el modelo.",
+    "textos": [
+      "\n        Eres el Asistente de Brida, la app que gestiona los modelos de IA de es⋯"
+    ]
+  },
+  "Sources/GestorModelos/Asistente/TransporteSesionHarness.swift": {
+    "motivo": "Texto que se envía al modelo y nombres de canal de los registros.",
+    "textos": [
+      "Conversación anterior de este chat:\n",
+      "\n[Fin de la conversación anterior]\n\n",
+      "Usuario",
+      "Asistente",
+      "…[recortado]",
+      "escritor stdout del padre",
+      "lector stdin del padre"
+    ]
+  },
+  "Sources/GestorModelos/AutocomprobacionInstalacion.swift": {
+    "motivo": "Comprueba los propios catálogos.",
+    "textos": [],
+    "decisiones": "Comprueba los propios catálogos."
+  },
+  "Sources/GestorModelos/Benchmarks/TarjetaBenchmarkDibujo.swift": {
+    "motivo": "Coordenadas de un SVG.",
+    "textos": [],
+    "cifras": "Coordenadas de un SVG."
+  },
+  "Sources/GestorModelos/ChatVLM/AlmacenChatVLM.swift": {
+    "motivo": "Diagnóstico de las capturas.",
+    "textos": [
+      "consulta modificada"
+    ]
+  },
+  "Sources/GestorModelos/ChatVLM/InternetChatVLM.swift": {
+    "cifras": "La fecha ISO de la búsqueda va al modelo, no a la pantalla.",
+    "motivo": "Texto que lee el modelo, no la persona."
+  },
+  "Sources/GestorModelos/ComandosBrida.swift": {
+    "motivo": "Identificadores de los menús; `etiquetaGrupoAtajos` pinta su traducción.",
+    "textos": [
+      "Archivo",
+      "Edición",
+      "Trabajar",
+      "Ver",
+      "Ventana"
+    ]
+  },
+  "Sources/GestorModelos/Documentos/AlmacenDocumentos.swift": {
+    "motivo": "Marcas que delimitan para el modelo un dato que no es de confianza.",
+    "textos": [
+      "<<<DATO EXTERNO NO CONFIABLE …>>>",
+      "<<<FIN DEL DATO EXTERNO …>>>"
+    ]
+  },
+  "Sources/GestorModelos/ErrorLegible.swift": {
+    "motivo": "Forma técnica de un error, que se guarda en el registro.",
+    "textos": [
+      "fallo(…): …"
+    ]
+  },
+  "Sources/GestorModelosCore/RedaccionDiagnostico.swift": {
+    "motivo": "Patrón que busca secretos en un texto.",
+    "textos": [
+      "\\b(api[_-]?key|access[_-]?token|auth[_-]?token|token|secret|password|passwd|clav⋯"
+    ]
+  },
+  "Sources/GestorModelos/ExportacionUso.swift": {
+    "motivo": "Procedencia técnica de una lectura; no se pinta.",
+    "textos": [
+      "servicio local uso"
+    ]
+  },
+  "Sources/GestorModelos/FPSPerfil.swift": {
+    "motivo": "Medición de rendimiento que se escribe en un archivo para desarrollo.",
+    "textos": "*",
+    "cifras": "Registro de medidas."
+  },
+  "Sources/GestorModelos/FirmaBrida.swift": {
+    "motivo": "Mensaje que se firma y salida de una comprobación de terminal.",
+    "textos": [
+      "#barrera",
+      "brida-confirmacion:v1\noperador.registrar\n…\n…\n…",
+      "brida-confirmacion:v2\nreal\noperador.registrar\n…\n…\n…",
+      "Lectura del llavero: OK\n",
+      "Lectura del llavero: OK (sin clave previa)\n"
+    ]
+  },
+  "Sources/GestorModelos/Galeria/EditorRapidoImagen.swift": {
+    "motivo": "Identificador guardado.",
+    "textos": [
+      "giro1"
+    ]
+  },
+  "Sources/GestorModelos/GeneradorAyudaBrida.swift": {
+    "motivo": "Código HTML.",
+    "textos": [
+      "<a name=\"inicio\"></a>\n",
+      "<p class=\"fila\">…</p>"
+    ]
+  },
+  "Sources/GestorModelos/InstantaneaSQLite.swift": {
+    "motivo": "Sentencias SQL y nombres de operación de los registros.",
+    "textos": "*"
+  },
+  "Sources/GestorModelos/Intents/IntentsBrida.swift": {
+    "motivo": "Frases de Atajos y Siri: se traducen en `AppShortcuts.xcstrings`.",
+    "textos": [
+      "Cargar …",
+      "Ejecutar el benchmark de …",
+      "Abrir … en Brida",
+      "Abrir la ficha de …",
+      "¿Cómo está …?",
+      "Estado de Brida en …",
+      "Cargar … en …",
+      "Ejecutar el benchmark de … en …",
+      "Abrir una sección en …",
+      "Abrir un modelo en …",
+      "Nuevo chat en …",
+      "Empezar una conversación en …",
+      "Generar una imagen en …",
+      "Pausar las descargas de …",
+      "Reanudar las descargas de …",
+      "Cuánta memoria usa …",
+      "Estado de memoria de …"
+    ]
+  },
+  "Sources/GestorModelos/Intents/Intents.swift": {
+    "motivo": "Frases de Atajos y Siri: se traducen en `AppShortcuts.xcstrings`.",
+    "textos": [
+      "Generar una imagen con …",
+      "Trabajar con … en …: …"
+    ]
+  },
+  "Sources/GestorModelos/MarcaBrida.swift": {
+    "motivo": "Nombre de una carpeta de recursos.",
+    "textos": [
+      "Marca"
+    ]
+  },
+  "Sources/GestorModelos/MotorDatos.swift": {
+    "motivo": "Estados tal como los escribe el servicio local, para compararlos; la columna pinta su traducción.",
+    "textos": [
+      "b… → b… (la actualización se instala desde la propuesta)",
+      "b… → … (la anterior queda de respaldo)"
+    ]
+  },
+  "Sources/GestorModelos/Motores/RegistroOperacionMotor.swift": {
+    "motivo": "Marca con la que se tapa un secreto o una ruta; la reconocen también el servicio local y las pruebas.",
+    "textos": [
+      "[redactado]"
+    ]
+  },
+  "Sources/GestorModelos/PrimeraEjecucion/AsistentePrimeraEjecucion.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo.",
+    "textos": [
+      "sin salud",
+      "no pasó",
+      "no respondió",
+      "no instalado"
+    ]
+  },
+  "Sources/GestorModelos/RegistroActividad.swift": {
+    "motivo": "Marca con la que se tapa un secreto o una ruta; la reconocen también el servicio local y las pruebas.",
+    "textos": [
+      "https://[redactado]@",
+      "[redactado]",
+      "Bearer [redactado]",
+      "?[redactado]",
+      "[ruta]"
+    ]
+  },
+  "Sources/GestorModelos/RegistroClaveBridaPruebas.swift": {
+    "motivo": "Orden de terminal para dar de alta la clave de las pruebas; pide una frase exacta que no se traduce.",
+    "textos": "*"
+  },
+  "Sources/GestorModelos/RejillaSimilares.swift": {
+    "motivo": "x",
+    "textos": [
+      "similitud"
+    ]
+  },
+  "Sources/GestorModelos/Revision/ReglasLenguaje.swift": {
+    "motivo": "Las palabras de Python, para reconocerlas en el código; no se pintan.",
+    "textos": [
+      "False None True and as assert⋯"
+    ]
+  },
+  "Sources/GestorModelos/ServicioPruebaEndpointHarness.swift": {
+    "motivo": "Petición de prueba que se envía al modelo.",
+    "textos": [
+      "Llama a brida_validar_endpoint con {\"confirmacion\":\"Brida\"}.",
+      "{\"ejecutada\":true,\"escritura\":false}",
+      "Valida una conexión de Brida sin leer ni escribir datos."
+    ]
+  },
+  "Sources/GestorModelos/ServicioPruebaUnificadaHarness.swift": {
+    "motivo": "Petición de prueba que se envía al modelo.",
+    "textos": [
+      "Llama a … con {\"confirmacion\":\"Brida\"}.",
+      "{\"ejecutada\":true,\"escritura\":false}",
+      "Valida una conexión de Brida sin leer ni escribir datos."
+    ]
+  },
+  "Sources/GestorModelos/TarifasUso.swift": {
+    "motivo": "Reconoce una tabla anterior en los tres idiomas.",
+    "textos": [],
+    "decisiones": "Una tabla anterior se reconoce mirando los tres idiomas."
+  },
+  "Sources/GestorModelos/TarjetaModelo.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo.",
+    "textos": [
+      "medido en un contexto"
+    ]
+  },
+  "Sources/GestorModelos/TextosEstilos.swift": {
+    "motivo": "Nombre del catálogo.",
+    "textos": [
+      "Estilos"
+    ]
+  },
+  "Sources/GestorModelos/TresD/VisorSplatMetal.swift": {
+    "motivo": "Datos de muestra o código, no texto de la interfaz.",
+    "textos": [
+      "\n            #include <metal_stdlib>\n            using namespace metal;\n\n       ⋯"
+    ]
+  },
+  "Sources/GestorModelos/VistaAjustes+Estilos.swift": {
+    "motivo": "Nombre propio de una familia de letra.",
+    "textos": [
+      "Archivo"
+    ]
+  },
+  "Sources/GestorModelos/VistaConectarHarnesses.swift": {
+    "motivo": "Identificador guardado; la pantalla pinta su traducción.",
+    "textos": [
+      "Todos"
+    ]
+  },
+  "Sources/GestorModelos/VistaDescargas+Tabla.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo.",
+    "textos": [
+      "en cola"
+    ]
+  },
+  "Sources/GestorModelos/VistaHarnesses+Filas.swift": {
+    "motivo": "Nombre propio de una orden.",
+    "textos": [
+      "Programar"
+    ]
+  },
+  "Sources/GestorModelos/VistaMotores+PruebasPesadas.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo.",
+    "textos": [
+      "sin firma",
+      "sin componentes",
+      "sin modelo",
+      "sin salida",
+      "«{1}» no se completó tras {2} intentos ({3}); no se reintenta solo. Revisar a mano."
+    ]
+  },
+  "Sources/GestorModelos/VistaNovedadesX.swift": {
+    "motivo": "Procedencia técnica de una lectura; no se pinta.",
+    "textos": [
+      "caché de novedades-x"
+    ]
+  },
+  "Sources/GestorModelos/VistaRecomendados.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo.",
+    "textos": [
+      "(sin configuración: velocidad calculada suponiendo un modelo denso)"
+    ]
+  },
+  "Sources/GestorModelos/VistaUso+Coste.swift": {
+    "motivo": "Traza de depuración.",
+    "textos": [
+      "render vigencia=… errorVig=… aplicarHabilitado=…",
+      "onChange vigencia=… errorVig=… aplicarHabilitado=…"
+    ]
+  },
+  "Sources/GestorModelos/Visual/ArgumentosCaptura.swift": {
+    "motivo": "Opción de la línea de órdenes de las capturas.",
+    "textos": [
+      "2col",
+      "4col"
+    ]
+  },
+  "Sources/GestorModelos/Visual/Efectos/MedicionCPUEfectos.swift": {
+    "motivo": "Registro de medidas.",
+    "textos": [],
+    "cifras": "Registro de medidas."
+  },
+  "Sources/GestorModelos/Visual/LogoProveedor.swift": {
+    "motivo": "Por qué una marca no tiene logotipo propio: documenta el recurso y no se pinta.",
+    "textos": [
+      "Repositorio personal Plachtaa/seed-vc sin logo ni web de marca; glifo neutro de voz.",
+      "Organización qwegnai con identicon por defecto en GitHub y sin logotipo en el re⋯",
+      "Adaptación comunitaria de TRELLIS para Apple Silicon sin logo propio; glifo neutro de 3D.",
+      "Programa sin logo de marca verificado en el árbol; glifo neutro de 3D.",
+      "Recomendado ccore/CCORE-Web-Coder-4B sin marca publicada; glifo neutro de texto.",
+      "Servidor LM Studio externo sin logo de marca verificado en e⋯",
+      "Nombre de la app de LM Studio en el Mac, sin logo de marca propio; glifo neutro de texto.",
+      "Adaptación comunitaria de Practical-RIFE para Metal sin logo de marca verificado⋯",
+      "Motor de texto sin logo de marca verificado en el árbol; glifo neutro de texto.",
+      "Proyecto sin logo de marca verificado en el árbol; glifo neutro de texto.",
+      "Biblioteca sin logo propio distinto del de su editor; glifo neutro de texto.",
+      "Modelo de música sin logo de marca verificado en el árbol; glifo neutro de música.",
+      "Proyecto sin logo de marca verificado en el árbol; glifo neutro de música.",
+      "Adaptación comunitaria de Parakeet para MLX sin logo propio; glifo neutro de voz.",
+      "DreamShaper y Lykon no tienen logotipo de marca publicado distinto de una ilustración de portada; glifo neutro de imagen.",
+      "Cuenta de Hugging Face sin logotipo de marca publicado; glifo neutro de imagen."
+    ]
+  },
+  "Sources/GestorModelos/Visual/MedidorTecladoBrida.swift": {
+    "motivo": "Medición de rendimiento que se escribe en un archivo para desarrollo.",
+    "textos": "*",
+    "cifras": "Registro de medidas."
+  },
+  "Sources/GestorModelosCore/AlmacenBrida.swift": {
+    "motivo": "Aviso por el error estándar, antes de que exista la interfaz.",
+    "textos": [
+      "aviso: …\n"
+    ]
+  },
+  "Sources/GestorModelosCore/Almacenamiento/ConfiguracionAlmacenamiento.swift": {
+    "motivo": "Cabecera de un archivo de configuración para terminal.",
+    "textos": [
+      "# Rutas únicas de modelos locales, generadas por Brida.",
+      "# No editar a mano: el volumen troncal se cambia en Ajustes → Almacenamiento."
+    ]
+  },
+  "Sources/GestorModelosCore/Almacenamiento/RaizModelos.swift": {
+    "motivo": "Nombre de una carpeta de recursos.",
+    "textos": [
+      "Datos"
+    ]
+  },
+  "Sources/GestorModelosCore/Asistente/LectorAdjuntosAsistente.swift": {
+    "motivo": "Respaldo de claves del catálogo.",
+    "textos": [
+      "«%@» no se ha podido abrir. Comprueba que es un archivo normal y vuelve a adjuntarlo.",
+      "«%@» está vacío. Escribe algo dentro o adjunta otro archivo.",
+      "«%@» ocupa demasiado al abrirlo. Adjunta una copia más pequeña.",
+      "El contenido de «%@» no corresponde a su tipo de archivo. Comprueba la extensión o guarda el archivo en el formato correcto.",
+      "«%@» está protegido con contraseña. Guarda una copia sin contraseña y adjúntala.",
+      "«%@» lleva programas, acciones automáticas o archivos incrustados. Imprímelo com⋯",
+      "«%@» está dañado o usa un formato que Brida no puede comprobar. Ábrelo y guarda una copia nueva, o adjunta otro archivo.",
+      "No hay texto legible en «%@». Adjunta un archivo con texto o una imagen más nítida.",
+      "«%@» tiene demasiadas páginas. Adjunta solo las que necesites.",
+      "«%@» tiene demasiado texto. Adjunta solo la parte que necesites.",
+      "«%@» tiene demasiados píxeles. Adjunta una copia más pequeña.",
+      "Brida no tiene permiso para leer «%@». Concede permiso de lectura o copia el archivo a una carpeta accesible y vuelve a adjuntarlo."
+    ]
+  },
+  "Sources/GestorModelosCore/Asistente/MemoriaPersonasAsistente.swift": {
+    "motivo": "Encabezado de las instrucciones que recibe el modelo.",
+    "textos": [
+      "Datos que la persona usuaria ha pedido recordar (úsalos solo si son pertinentes):"
+    ]
+  },
+  "Sources/GestorModelosCore/Catalogo/ClienteCatalogo.swift": {
+    "motivo": "Causa técnica que `ErrorLegible` cambia por una frase para la persona.",
+    "textos": [
+      "código de salida …"
+    ]
+  },
+  "Sources/GestorModelosCore/Catalogo/MarkdownSaneado.swift": {
+    "motivo": "Marca que sustituye a un enlace no permitido.",
+    "textos": [
+      "[enlace]"
+    ]
+  },
+  "Sources/GestorModelosCore/ComfyUI/InspectorComfyUI.swift": {
+    "motivo": "Marcas con las que se tapa una ruta o se resume un dato del flujo.",
+    "textos": [
+      "DATO",
+      "[ruta redactada]",
+      "[secreto redactado]",
+      "[… elementos]",
+      "{… campos}"
+    ]
+  },
+  "Sources/GestorModelosCore/Contratos/Benchmarks.swift": {
+    "motivo": "Claves con las que se agrupan las ejecuciones; no se pintan.",
+    "textos": [
+      "sin modelo",
+      "sin motor",
+      "sin versión",
+      "sin cuantización",
+      "sin revisión",
+      "sin contexto",
+      "sin perfil",
+      "sin caché",
+      "sin chip",
+      "sin RAM",
+      "sin macOS",
+      "sin concurrencia",
+      "sin longitudes",
+      "sin profundidades"
+    ]
+  },
+  "Sources/GestorModelosCore/Contratos/Sistema.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo.",
+    "textos": [
+      "sin respuesta",
+      "al día",
+      "al dia"
+    ]
+  },
+  "Sources/GestorModelosCore/Contratos/PuertosYRedContratos.swift": {
+    "motivo": "Causa técnica; Ajustes enseña su propia frase.",
+    "textos": [
+      "código de salida …"
+    ]
+  },
+  "Sources/GestorModelosCore/Contratos/ActualizacionesElemento.swift": {
+    "motivo": "Datos de muestra o código, no texto de la interfaz.",
+    "textos": [
+      "{\"version_contrato\":1}"
+    ]
+  },
+  "Sources/GestorModelosCore/FormatoNumeros.swift": {
+    "motivo": "Respaldo de claves del catálogo.",
+    "textos": [
+      "%@ archivo",
+      "%@ archivos"
+    ],
+    "cifras": "Duración con forma de reloj, igual en los tres idiomas."
+  },
+  "Sources/GestorModelosCore/Frescura.swift": {
+    "motivo": "Respaldo de claves del catálogo.",
+    "textos": [
+      "hace %@ min",
+      "hace %@ h",
+      "hace %@ días"
+    ]
+  },
+  "Sources/GestorModelosCore/GuardiaUI.swift": {
+    "motivo": "Herramienta de automatización de pruebas: sus mensajes los lee quien ejecuta los guiones, no la persona.",
+    "textos": "*"
+  },
+  "Sources/GestorModelosCore/Harnesses/ConfiguracionReversibleJSONC.swift": {
+    "motivo": "Marca con la que se tapa un secreto o una ruta; la reconocen también el servicio local y las pruebas.",
+    "textos": [
+      "[oculto]"
+    ]
+  },
+  "Sources/GestorModelosCore/Harnesses/PerfilConfiguracionHarness.swift": {
+    "motivo": "Orden de terminal.",
+    "textos": [
+      "CLAUDE_CONFIG_DIR=\"$HOME/…/claude-code/estado\" claude --settings \"$HOME/…/claude-code/ajustes.json\""
+    ]
+  },
+  "Sources/GestorModelosCore/Presentacion/EjemploApiLocal.swift": {
+    "motivo": "Código de ejemplo.",
+    "textos": [
+      "\n        from openai import OpenAI\n\n        cliente = OpenAI(base_url=\"…\", api_k⋯"
+    ]
+  },
+  "Sources/GestorModelosCore/Presentacion/NombreVisible.swift": {
+    "motivo": "Parte del nombre que el catálogo da al modelo; se compara y se conserva tal cual.",
+    "textos": [
+      "sin censura"
+    ]
+  },
+  "Sources/GestorModelosCore/RenderSinPantallaSalida.swift": {
+    "motivo": "Aviso de una herramienta de capturas.",
+    "textos": [
+      "aviso: no se pudo borrar el temporal del render …: …\n"
+    ]
+  },
+  "Sources/GestorModelosCore/RestauracionBrida.swift": {
+    "motivo": "Identificador guardado; la pantalla pinta su traducción.",
+    "textos": [
+      "Nombre"
+    ]
+  },
+  "Sources/GestorModelosCore/Runner/BackendCliente+Acciones.swift": {
+    "motivo": "Causa técnica que `ErrorLegible` cambia por una frase para la persona.",
+    "textos": [
+      "código de salida …"
+    ]
+  },
+  "Sources/GestorModelosCore/Runner/BackendCliente+AsistenteReparacion.swift": {
+    "motivo": "Datos de muestra o código, no texto de la interfaz.",
+    "textos": [
+      "{\"version_contrato\":1}",
+      "código de salida …"
+    ]
+  },
+  "Sources/GestorModelosCore/Runner/BackendCliente+Gestion.swift": {
+    "motivo": "Causa técnica que `ErrorLegible` cambia por una frase para la persona.",
+    "textos": [
+      "código de salida …"
+    ]
+  },
+  "Sources/GestorModelosCore/Runner/BackendCliente+Grafo.swift": {
+    "motivo": "Causa técnica que `ErrorLegible` cambia por una frase para la persona.",
+    "textos": [
+      "código de salida …"
+    ]
+  },
+  "Sources/GestorModelosCore/Runner/BackendCliente+MejoraPrompt.swift": {
+    "motivo": "Causa técnica que `ErrorLegible` cambia por una frase para la persona.",
+    "textos": [
+      "código de salida …"
+    ]
+  },
+  "Sources/GestorModelosCore/Runner/BackendCliente+Salud.swift": {
+    "motivo": "Causa técnica que `ErrorLegible` cambia por una frase para la persona.",
+    "textos": [
+      "código de salida …"
+    ]
+  },
+  "Sources/GestorModelosCore/Runner/BackendCliente+Transferencia.swift": {
+    "motivo": "Causa técnica que `ErrorLegible` cambia por una frase para la persona.",
+    "textos": [
+      "código de salida …"
+    ]
+  },
+  "Sources/GestorModelosCore/Runner/ContratoRunner.swift": {
+    "motivo": "Causa técnica que `ErrorLegible` cambia por una frase para la persona.",
+    "textos": [
+      "código de salida …"
+    ]
+  },
+  "Sources/GestorModelosCore/Video/EnsambladoVideoNucleo.swift": {
+    "motivo": "Metadatos que se escriben en el archivo de vídeo.",
+    "textos": [
+      "comment=Ensamblado con Brida; clips=…",
+      "title=Ensamblado Brida"
+    ],
+    "cifras": "Argumentos de FFmpeg."
+  },
+  "Sources/GestorModelosCore/Video/VideoEdicionNucleo.swift": {
+    "motivo": "Estado tal como lo escribe el servicio local, para compararlo.",
+    "textos": [
+      "versión sin comprobar"
+    ],
+    "cifras": "Argumentos de FFmpeg."
+  },
+  "Sources/GestorModelosCore/Widget/EstadoWidgetBrida.swift": {
+    "textos": [
+      "Sin dato",
+      "Ningún modelo cargado",
+      "Descarga en curso"
+    ],
+    "motivo": "Valor guardado: el widget lo traduce al pintarlo."
+  },
+  "Sources/GestorModelosCore/X/AlmacenColeccionesX.swift": {
+    "motivo": "Nombre con el que se guarda la colección por omisión; se enseña traducido.",
+    "textos": [
+      "Guardados"
+    ]
+  },
+  "Sources/GestorModelosCore/X/ExtractoraX.swift": {
+    "motivo": "Instrucciones que recibe el modelo.",
+    "textos": [
+      "chino simplificado",
+      "\n        Clasificas publicaciones de X para una biblioteca personal. Recibes una publicación en⋯"
+    ]
+  },
+  "Sources/GestorModelos/Asistente/VozAsistente.swift": {
+    "motivo": "La puntuación que se oye al leer un texto en voz alta.",
+    "textos": [
+      ".,;:¿?¡!«»“”\"'()%€-…，。；：？！、（）"
+    ]
+  },
+  "Sources/GestorModelosCore/VozTiempoReal/ConfirmacionHablada.swift": {
+    "motivo": "Lo que puede decir la persona para aprobar o cancelar, en los tres idiomas. Se reconoce al oírlo; no se pinta.",
+    "textos": "*"
+  }
+}

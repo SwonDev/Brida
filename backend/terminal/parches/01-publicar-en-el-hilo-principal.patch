@@ -1,0 +1,78 @@
+Publicar los fotogramas en el hilo principal.
+
+Tern los publica desde un hilo de Metal cuando la GPU va atrasada. Esa transacción maqueta también las demás vistas pendientes
+de la ventana, y las de AppKit escritas en Swift cierran la app si no están en el hilo principal. La espera pasa de 250 a 8 ms
+para no parar la ventana de Brida con la GPU ocupada: pasado ese tiempo, el fotograma sale en cuanto esté.
+
+diff --git a/lib/gfx/Cargo.toml b/lib/gfx/Cargo.toml
+index a907343..9136740 100644
+--- a/lib/gfx/Cargo.toml
++++ b/lib/gfx/Cargo.toml
+@@ -66,6 +66,9 @@ workspace = true
+ [target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies.block2]
+ workspace = true
+ 
++[target.'cfg(target_os = "macos")'.dependencies.dispatch2]
++workspace = true
++
+ # Images drawn from an engine's GPU buffers (`ExternalImage`, macOS):
+ # `IOSurface`s and Metal textures over them.
+ [target.'cfg(target_os = "macos")'.dependencies.objc2-io-surface]
+diff --git a/lib/gfx/src/gpu/metal/pool.rs b/lib/gfx/src/gpu/metal/pool.rs
+index 1ebf156..acd701b 100644
+--- a/lib/gfx/src/gpu/metal/pool.rs
++++ b/lib/gfx/src/gpu/metal/pool.rs
+@@ -38,6 +38,7 @@ use std::{
+ };
+ 
+ use block2::RcBlock;
++use dispatch2::DispatchQueue;
+ use objc2::runtime::{AnyObject, ProtocolObject};
+ use objc2_core_foundation::{CFDictionary, CFNumber, CFRetained, CFType, CGPoint};
+ use objc2_core_graphics::{CGColorSpace, kCGColorSpaceSRGB};
+@@ -416,6 +417,14 @@ impl Lease {
+ 		self.pool.publish(&self, true);
+ 	}
+ 
++	/// Shows the frame from the main thread, in the transaction its run loop
++	/// commits. A transaction committed on Metal's thread also lays out the
++	/// window's other pending layers there, and AppKit views written in Swift
++	/// trap when they run off the main thread.
++	fn publish_on_main(self) {
++		DispatchQueue::main().exec_async(move || self.publish_nested());
++	}
++
+ 	/// Shows the frame inside the window's open Core Animation transaction,
+ 	/// on the thread committing it, once `buffer` (not committed yet) is
+ 	/// scheduled ([`Nest::publish`]).
+@@ -436,7 +445,7 @@ impl Lease {
+ 			drop(state);
+ 			handed.scheduled.notify_all();
+ 			if let Some(lease) = late {
+-				lease.pool.publish(&lease, false);
++				lease.publish_on_main();
+ 			}
+ 		});
+ 		// SAFETY: the buffer is not committed yet; Metal copies the block
+@@ -454,7 +463,7 @@ impl Lease {
+ 		let handler = RcBlock::new(move |_: NonNull<ProtocolObject<dyn MTLCommandBuffer>>| {
+ 			let lease = lease.lock().take();
+ 			if let Some(lease) = lease {
+-				lease.pool.publish(&lease, false);
++				lease.publish_on_main();
+ 			}
+ 		});
+ 		// SAFETY: the buffer is not committed yet; Metal copies the block
+diff --git a/lib/gfx/src/gpu/metal/surface.rs b/lib/gfx/src/gpu/metal/surface.rs
+index 2fc0748..4523a4c 100644
+--- a/lib/gfx/src/gpu/metal/surface.rs
++++ b/lib/gfx/src/gpu/metal/surface.rs
+@@ -326,7 +326,7 @@ pub struct Drawable {
+ /// change): Metal schedules within a millisecond unless the GPU is backed up
+ /// or hung, when the frame shows from its scheduled handler instead.
+ #[cfg(target_os = "macos")]
+-const NEST_WAIT: Duration = Duration::from_millis(250);
++const NEST_WAIT: Duration = Duration::from_millis(8);
+ 
+ /// A frame to show inside the window's Core Animation transaction, on the
+ /// thread committing it, once its command buffer is scheduled.

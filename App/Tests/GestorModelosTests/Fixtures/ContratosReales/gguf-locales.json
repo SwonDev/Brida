@@ -1,0 +1,1 @@
+{"version_contrato": 1, "estado": "ok", "solo_lectura": true, "modelos": [{"ruta": "/tmp/brida-fixture/aislados/79010/hub/modelo-prueba-Q4_K_M.gguf", "nombre": "modelo-prueba-Q4_K_M.gguf", "fuente": "pruebas", "bytes": 22, "cuantizacion": "Q4_K_M", "formato": "gguf"}], "raices": 1, "entradas_revisadas": 1, "truncado": false}

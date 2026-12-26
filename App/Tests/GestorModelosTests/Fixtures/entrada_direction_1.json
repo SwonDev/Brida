@@ -1,0 +1,22 @@
+{
+  "version_contrato": 1,
+  "proveedor": "hf",
+  "operacion": "buscar",
+  "consulta": "flux",
+  "cursor": "mc1:eyJjIjogImZpcnN0IiwgImYiOiAiMjlmYWM2NGVkMDY1NjQwNSIsICJwIjogImNpdml0YWkifQ",
+  "limite": 2,
+  "referencia": {
+    "repo": null,
+    "revision": null,
+    "ruta": null,
+    "modelo_id": null,
+    "version_id": null,
+    "file_id": null,
+    "sha256": null
+  },
+  "filtros_hf": {
+    "sort": "likes",
+    "direction": 1
+  },
+  "filtros_civitai": {}
+}

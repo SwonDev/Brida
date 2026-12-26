@@ -1,0 +1,36 @@
+{
+  "version_contrato": 1,
+  "estado": "ok",
+  "error": null,
+  "estado_indice": "sin_indice",
+  "modelo_embed": "embeddinggemma-2",
+  "dimension": 256,
+  "cuantizacion_embed": "bf16",
+  "ram_libre_gib": 24.0,
+  "aplazado_ram": null,
+  "modelos_disponibles": [
+    {
+      "id": "embeddinggemma-2",
+      "nombre": "EmbeddingGemma 2",
+      "dimension": 256,
+      "cuantizacion": "bf16",
+      "licencia": "Apache-2.0",
+      "disponible": true,
+      "motivo": "servicio local en 127.0.0.1:8737"
+    },
+    {
+      "id": "mistral-multimodal-embed-1b",
+      "nombre": "Mistral Multimodal Embed 1B",
+      "dimension": 1024,
+      "cuantizacion": "4bit",
+      "licencia": "apache-2.0",
+      "disponible": false,
+      "motivo": "pesos de Mistral Multimodal Embed no descargados en DiscoTrabajo"
+    }
+  ],
+  "trabajando": false,
+  "trabajo": null,
+  "archivos": { "total": 0, "indexados": 0, "con_error": 0 },
+  "errores": [],
+  "actualizado": null
+}

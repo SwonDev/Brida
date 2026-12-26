@@ -1,0 +1,13 @@
+{
+  "version_contrato": 1,
+  "accion": "liberar",
+  "estado": "fallo",
+  "cambios": [],
+  "efectos": [],
+  "propagacion_remota": false,
+  "requiere_confirmacion": true,
+  "error": {
+    "codigo": "no-propio",
+    "mensaje": "proceso no propio"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "aceptados": [
+    {
+      "aviso": "GHSA-rr9w-vmjp-9cg9",
+      "paquete": "pillow",
+      "donde": [
+        "App/python/requisitos.txt"
+      ],
+      "motivo": "Afecta a PIL.ImageMath y no hay versión corregida. App/python/preparar.sh retira ese módulo del intérprete de la app y falla si sigue ahí.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "GHSA-rr9w-vmjp-9cg9",
+      "paquete": "pillow",
+      "donde": [
+        "backend/gestor_modelos/locks/idol-sdk-macos-arm64.lock",
+        "backend/gestor_modelos/locks/trellis-silicon.lock"
+      ],
+      "motivo": "Afecta a PIL.ImageMath, que evalúa expresiones de texto, y no hay versión corregida. Estos motores 3D abren imágenes y no evalúan ninguna expresión.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2026-0574",
+      "paquete": "heapless",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Llega por faster-hex, que solo lo usa sin su opción alloc. El motor la lleva activada (std la incluye), así que no ejecuta nada de heapless. faster-hex aún no admite la versión corregida, la 0.9.4.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2026-0575",
+      "paquete": "heapless",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Llega por faster-hex, que solo lo usa sin su opción alloc. El motor la lleva activada (std la incluye), así que no ejecuta nada de heapless. faster-hex aún no admite la versión corregida, la 0.9.4.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2026-0576",
+      "paquete": "heapless",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Llega por faster-hex, que solo lo usa sin su opción alloc. El motor la lleva activada (std la incluye), así que no ejecuta nada de heapless. faster-hex aún no admite la versión corregida, la 0.9.4.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2026-0577",
+      "paquete": "heapless",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Llega por faster-hex, que solo lo usa sin su opción alloc. El motor la lleva activada (std la incluye), así que no ejecuta nada de heapless. faster-hex aún no admite la versión corregida, la 0.9.4.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2026-0578",
+      "paquete": "heapless",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Llega por faster-hex, que solo lo usa sin su opción alloc. El motor la lleva activada (std la incluye), así que no ejecuta nada de heapless. faster-hex aún no admite la versión corregida, la 0.9.4.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2026-0579",
+      "paquete": "heapless",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Llega por faster-hex, que solo lo usa sin su opción alloc. El motor la lleva activada (std la incluye), así que no ejecuta nada de heapless. faster-hex aún no admite la versión corregida, la 0.9.4.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2026-0580",
+      "paquete": "heapless",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Llega por faster-hex, que solo lo usa sin su opción alloc. El motor la lleva activada (std la incluye), así que no ejecuta nada de heapless. faster-hex aún no admite la versión corregida, la 0.9.4.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2026-0581",
+      "paquete": "heapless",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Llega por faster-hex, que solo lo usa sin su opción alloc. El motor la lleva activada (std la incluye), así que no ejecuta nada de heapless. faster-hex aún no admite la versión corregida, la 0.9.4.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2026-0582",
+      "paquete": "heapless",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Llega por faster-hex, que solo lo usa sin su opción alloc. El motor la lleva activada (std la incluye), así que no ejecuta nada de heapless. faster-hex aún no admite la versión corregida, la 0.9.4.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2025-0141",
+      "paquete": "bincode",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Sin mantenimiento y sin fallo conocido. Lee las gramáticas y los temas compilados dentro del motor, nunca datos de fuera.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2024-0320",
+      "paquete": "yaml-rust",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Sin mantenimiento y sin fallo conocido. Lee gramáticas de la persona, y el motor nunca las carga: solo usa las suyas.",
+      "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2024-0436",
+      "paquete": "paste",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Sin mantenimiento y sin fallo conocido. Es una macro: actúa al compilar y no viaja en la app.",
+      "caduca": "2027-02-15"
+    }
+  ]
+}

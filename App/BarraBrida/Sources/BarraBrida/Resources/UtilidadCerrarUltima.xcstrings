@@ -1,0 +1,190 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "ultima.ayuda": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the apps that should quit with their last window. If something isn’t saved, the app asks you. If it has windows in another space, it stays open."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca las apps que quieras cerrar del todo con su última ventana. Si hay algo sin guardar, la app te pregunta. Si tiene ventanas en otro espacio, sigue abierta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勾选要随最后一个窗口一起退出的 App。如果有未保存的内容，App 会询问你。如果其他空间中还有窗口，它会继续运行。"
+          }
+        }
+      }
+    },
+    "ultima.descripcion": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fully quits the apps you choose."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierra del todo las apps que elijas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让你选择的 App 完全退出。"
+          }
+        }
+      }
+    },
+    "ultima.estado.cerro": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ quit at %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ se cerró a las %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”已于 %@ 退出"
+          }
+        }
+      }
+    },
+    "ultima.estado.elegidas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ {app|apps} chosen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ {app elegida|apps elegidas}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已选择 %@ 个 App"
+          }
+        }
+      }
+    },
+    "ultima.estado.ninguna": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You haven’t chosen any apps yet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no has elegido ninguna app"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未选择任何 App"
+          }
+        }
+      }
+    },
+    "ultima.permiso.motivo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS only reports that another app closed a window if you’ve granted permission to control other apps. Brida uses it to count the windows of the apps you choose, not to read what’s in them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS solo avisa de que otra app ha cerrado una ventana si tienes dado el permiso para controlar otras apps. Brida lo usa para contar las ventanas de las apps que elijas, no para leer lo que hay en ellas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有授予控制其他 App 的权限，macOS 才会通知其他 App 关闭了窗口。Brida 仅用它统计你所选 App 的窗口数量，不会读取其中的内容。"
+          }
+        }
+      }
+    },
+    "ultima.vacio": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No apps are open."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay ninguna app abierta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有打开的 App。"
+          }
+        }
+      }
+    },
+    "ultima.vacio.ayuda": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the one you want to choose."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la que quieras elegir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请打开你想选择的 App。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,73 @@
+{
+  "version_contrato": 1,
+  "descripcion": "Casos del contrato de mejora-prompt. Las pruebas los EJECUTAN con operar(): el motor, el catálogo y la memoria son simulados; «@TMP» se sustituye por una carpeta que existe. Solo se comparan los campos de «esperado».",
+  "casos": [
+    {
+      "nombre": "traducir con LoRA, peso y nombre propio (motor simulado ya cargado)",
+      "entrada": {
+        "version_contrato": 1,
+        "operacion": "traducir_ingles",
+        "texto": "Una mujer <lora:sulphur-3:0.8> con (ojos azules:1.2) en Madrid, trigger SULPHUR_STYLE",
+        "protegidos": ["SULPHUR_STYLE"]
+      },
+      "motor_ident": "qwen2.5-0.5b-instruct-4bit",
+      "respuesta_motor": "A woman ⟦0⟧ with (blue eyes⟦1⟧ in ⟦2⟧, trigger ⟦3⟧",
+      "esperado": {
+        "estado": "ok",
+        "texto_resultado": "A woman <lora:sulphur-3:0.8> with (blue eyes:1.2) in Madrid, trigger SULPHUR_STYLE",
+        "protegidos_conservados": 4,
+        "modelo": {"ident": "qwen2.5-0.5b-instruct-4bit", "origen": "cargado"}
+      }
+    },
+    {
+      "nombre": "mejorar vídeo con un modelo capaz instalado que cabe: pide cargarlo",
+      "entrada": {
+        "version_contrato": 1,
+        "operacion": "mejorar",
+        "modalidad": "video",
+        "texto": "un tren atraviesa un puerto de montaña al amanecer"
+      },
+      "catalogo": {
+        "qwen3.5-0.8b": {"pesos_gib": 1.6, "ruta": "@TMP", "vision": true, "propio": false}
+      },
+      "vivos": [],
+      "libre_gib": 50.0,
+      "esperado": {
+        "estado": "requiere_carga",
+        "accion_sugerida": {"accion": "cargar", "ident": "qwen3.5-0.8b"},
+        "modelo": null
+      }
+    },
+    {
+      "nombre": "mejorar con solo un 0,5B instalado: no se usa; se propone un plan (1,7B)",
+      "entrada": {
+        "version_contrato": 1,
+        "operacion": "mejorar",
+        "modalidad": "imagen",
+        "texto": "retrato de una mujer con vestido rojo"
+      },
+      "catalogo": {
+        "qwen2.5-0.5b-instruct-4bit": {"pesos_gib": 0.3, "ruta": "@TMP", "vision": false, "propio": false}
+      },
+      "vivos": [],
+      "esperado": {
+        "estado": "sin_modelo",
+        "error": {"codigo": "sin-modelo", "mensaje": "no hay ningún modelo instalado que sirva para esta operación"}
+      }
+    },
+    {
+      "nombre": "traducir un texto que ya está en inglés: no elige modelo ni llama al motor",
+      "entrada": {
+        "version_contrato": 1,
+        "operacion": "traducir_ingles",
+        "idioma": "en",
+        "texto": "a red fox in the snow"
+      },
+      "esperado": {
+        "estado": "sin_cambios",
+        "texto_resultado": "a red fox in the snow",
+        "modelo": null
+      }
+    }
+  ]
+}

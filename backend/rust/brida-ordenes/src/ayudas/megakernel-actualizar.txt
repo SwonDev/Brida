@@ -1,0 +1,15 @@
+Mantiene megakernel-zoo (dangxingyu/megakernel-zoo, `mkserve`), motor EXPERIMENTAL de CONTEXTO CORTO (32K) de
+Inkling 2 Mini. Se prueba con cautela.
+
+No tiene releases ni firma, así que no se instala nada nuevo solo (patrón de Atomic):
+1. Se instala el commit FIJADO (el archivo de ESE commit, comprobado contra su árbol de git) en
+   ~/AI/runtimes/megakernel-zoo/c-<commit>, con su entorno: dependencias de un lock con hashes
+   (gestor_modelos/megakernel-requisitos.txt), solo wheels, `--require-hashes` y sin el propio proyecto (se ejecuta
+   desde él). Se comprueba que el código del motor es el que registró su autor (sha256 de `mkserve`).
+2. El entorno lleva el tope de memoria cableada (tope_wired_mk.py por un `.pth`) y se verifica que se aplica.
+3. La prueba de humo real (`mkserve doctor` y luego `motores_prueba` con el modelo del catálogo) solo se hace con
+   NADA cargado. Si pasa sin síntomas de watchdog/IOGPU, se activa (enlace «actual»).
+4. Los commits nuevos se anotan como publicados para revisarlos; para avanzar hay que cambiar FIJADO aquí.
+Uso: megakernel-actualizar [--estado | --volver | --desbloquear | --manual]
+  --manual  acción explícita del usuario: cambia al commit fijado aunque el motor no se actualice solo
+  --desbloquear: quita el bloqueo por síntomas (SOLO por decisión del usuario) y vuelve a probar.

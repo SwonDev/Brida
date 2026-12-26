@@ -1,0 +1,1129 @@
+{
+  "version_contrato": 1,
+  "proveedor": "civitai",
+  "operacion": "buscar",
+  "capturado": "2026-11-25T17:45:17+00:00",
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "civitai"
+    ],
+    "peticiones_estimadas": 1,
+    "coste_conocido": null
+  },
+  "lee_llavero": true,
+  "estado": "ok",
+  "items": [
+    {
+      "nombre": "FLUX",
+      "revision": "691639",
+      "tipo": "Checkpoint",
+      "tarea": null,
+      "library_name": null,
+      "gguf_architecture": null,
+      "gguf_context_length": null,
+      "gguf_total_file_size": null,
+      "bytes_total": 40881824510,
+      "cabe_ahora": null,
+      "compatibilidad_motivo": null,
+      "compatibilidad_fuente": null,
+      "licencia_hf": null,
+      "permisos_civitai": {
+        "allow_no_credit": true,
+        "allow_commercial_use": [
+          "Image",
+          "RentCivit",
+          "Rent",
+          "Sell",
+          "SellMerge"
+        ],
+        "allow_derivatives": true,
+        "allow_different_license": true,
+        "matriz": {
+          "vender_imagenes": true,
+          "servicios_de_pago": true,
+          "en_civitai": true,
+          "vender_modelo": true,
+          "alguno": true,
+          "sin_credito": true,
+          "derivados": true,
+          "licencia_distinta": true
+        }
+      },
+      "availability": "Public",
+      "nsfw": false,
+      "descargas": 356746,
+      "likes": null,
+      "actualizado": null,
+      "model_card_markdown": null,
+      "imagen_previa": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/f905bc28-9db6-4f83-85ae-93c94718881d/width=450/22496037.jpeg",
+      "parametros": null,
+      "estadisticas": {
+        "descargas": 356746,
+        "me_gusta": 24713,
+        "no_me_gusta": 245,
+        "comentarios": 738,
+        "propinas": 230,
+        "favoritos": null,
+        "valoracion": null
+      },
+      "creador": null,
+      "modalidad": "imagen",
+      "modalidad_fuente": "civitai:type=Checkpoint,baseModel=Flux.1 D",
+      "autor": null,
+      "autor_avatar": null,
+      "libreria": null,
+      "creado": null,
+      "arbol_completo": null,
+      "local": null,
+      "instalado": false,
+      "subtipo": null,
+      "evidencia": null,
+      "descripcion": null,
+      "actualizacion_disponible": false,
+      "acceso_anticipado": false,
+      "arbol_commits_completos": null,
+      "id": "618692",
+      "formatos": [
+        "safetensors"
+      ],
+      "cuantizaciones": [],
+      "parametros_por_tipo": [],
+      "metadatos_completos": false,
+      "tags": [
+        "base model",
+        "flux.1"
+      ],
+      "base_models": [
+        "Flux.1 D",
+        "Flux.1 Krea"
+      ],
+      "gated": false,
+      "archivos": [],
+      "galeria": [
+        {
+          "miniatura": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/f905bc28-9db6-4f83-85ae-93c94718881d/width=450/22496037.jpeg",
+          "grande": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/f905bc28-9db6-4f83-85ae-93c94718881d/width=1280/22496037.jpeg",
+          "video": null,
+          "ancho": 576,
+          "alto": 1024,
+          "nsfw_level": 1,
+          "tipo": "imagen",
+          "meta": null,
+          "media": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/f905bc28-9db6-4f83-85ae-93c94718881d/width=768/22496037.jpeg",
+          "tiene_meta": false
+        },
+        {
+          "miniatura": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/20df020a-9433-4429-8635-7e331a3a1d15/width=450/22493595.jpeg",
+          "grande": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/20df020a-9433-4429-8635-7e331a3a1d15/width=1280/22493595.jpeg",
+          "video": null,
+          "ancho": 1024,
+          "alto": 768,
+          "nsfw_level": 1,
+          "tipo": "imagen",
+          "meta": null,
+          "media": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/20df020a-9433-4429-8635-7e331a3a1d15/width=768/22493595.jpeg",
+          "tiene_meta": false
+        },
+        {
+          "miniatura": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/cf1c5a5e-c2d0-4d3f-a011-c1bc09939eb8/width=450/22493594.jpeg",
+          "grande": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/cf1c5a5e-c2d0-4d3f-a011-c1bc09939eb8/width=1280/22493594.jpeg",
+          "video": null,
+          "ancho": 1024,
+          "alto": 768,
+          "nsfw_level": 1,
+          "tipo": "imagen",
+          "meta": null,
+          "media": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/cf1c5a5e-c2d0-4d3f-a011-c1bc09939eb8/width=768/22493594.jpeg",
+          "tiene_meta": false
+        },
+        {
+          "miniatura": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/6a90929a-3dea-400b-a574-a13df97a79dd/width=450/22493592.jpeg",
+          "grande": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/6a90929a-3dea-400b-a574-a13df97a79dd/width=1280/22493592.jpeg",
+          "video": null,
+          "ancho": 1024,
+          "alto": 768,
+          "nsfw_level": 1,
+          "tipo": "imagen",
+          "meta": null,
+          "media": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/6a90929a-3dea-400b-a574-a13df97a79dd/width=768/22493592.jpeg",
+          "tiene_meta": false
+        }
+      ],
+      "versiones": [
+        {
+          "id": "691639",
+          "nombre": "Dev",
+          "instalado": false,
+          "base_model": "Flux.1 D",
+          "publicada": "2024-08-02T23:46:31.363Z",
+          "palabras_entrenadas": [],
+          "archivos": [
+            {
+              "id": "1134793",
+              "nombre": "flux1-dev.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": "fp32",
+              "tamano": "full",
+              "bytes": 23802932552,
+              "sha256": "4610115bb0c89560703c892c59ac2742fa821e60ef5871b33493ba544683abd7",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": false
+            },
+            {
+              "id": "639902",
+              "nombre": "flux.1_dev_8x8_e4m3fn-marduk191.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": "fp32",
+              "tamano": "pruned",
+              "bytes": 17078891958,
+              "sha256": "2eda627c8aee140edc77e28ed8dd3c662928ae60f0f960f36824f8862dcbb713",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "699279",
+          "nombre": "Schnell",
+          "instalado": false,
+          "base_model": "Flux.1 D",
+          "publicada": "2024-08-05T22:14:22.921Z",
+          "palabras_entrenadas": [],
+          "archivos": [
+            {
+              "id": "614182",
+              "nombre": "flux1-schnell.sft",
+              "rol": "auxiliar",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": "fp32",
+              "tamano": "full",
+              "bytes": 23782506688,
+              "sha256": "9403429e0052277ac2a87ad800adece5481eecefd9ed334e1f348723621d2a0a",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": false
+            },
+            {
+              "id": "640253",
+              "nombre": "flux.1_schnell_8x8_e4m3fn-marduk191.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": "fp32",
+              "tamano": "pruned",
+              "bytes": 17068661710,
+              "sha256": "1e9040691d8829798f2d4a513ea4b607db4d3b0bf2a6842f85f11569481fb0b8",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "699332",
+          "nombre": "Pro (Legacy)",
+          "instalado": false,
+          "base_model": "Flux.1 D",
+          "publicada": "2024-08-06T09:48:21.000Z",
+          "palabras_entrenadas": [],
+          "archivos": [],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "922358",
+          "nombre": "Pro 1.1",
+          "instalado": false,
+          "base_model": "Flux.1 D",
+          "publicada": "2024-10-04T21:01:34.714Z",
+          "palabras_entrenadas": [],
+          "archivos": [],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "1088507",
+          "nombre": "Pro 1.1 Ultra",
+          "instalado": false,
+          "base_model": "Flux.1 D",
+          "publicada": "2024-11-22T14:57:33.692Z",
+          "palabras_entrenadas": [],
+          "archivos": [],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "2068000",
+          "nombre": "Krea Dev",
+          "instalado": false,
+          "base_model": "Flux.1 Krea",
+          "publicada": "2025-07-31T17:15:36.946Z",
+          "palabras_entrenadas": [],
+          "archivos": [
+            {
+              "id": "1964491",
+              "nombre": "flux1-krea-dev.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": "fp16",
+              "tamano": "full",
+              "bytes": 23802958224,
+              "sha256": "f6315581b7cddd450b9aba72b4e9ccf8b6580dc1a6b9538aff43ee26a1a3b6c2",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        }
+      ],
+      "arbol": [],
+      "derivados": [],
+      "rol": "modelo",
+      "descripcion_enlaces": [],
+      "cabe_por_cuantizacion": []
+    },
+    {
+      "nombre": "Velvet's Mythic Fantasy Styles | Flux + Pony + illustrious + ZiT + Anima + Krea2",
+      "revision": "3452384",
+      "tipo": "LORA",
+      "tarea": null,
+      "library_name": null,
+      "gguf_architecture": null,
+      "gguf_context_length": null,
+      "gguf_total_file_size": null,
+      "bytes_total": 129017208,
+      "cabe_ahora": null,
+      "compatibilidad_motivo": null,
+      "compatibilidad_fuente": null,
+      "licencia_hf": null,
+      "permisos_civitai": {
+        "allow_no_credit": true,
+        "allow_commercial_use": [
+          "RentCivit",
+          "Image",
+          "Rent",
+          "Sell",
+          "SellMerge"
+        ],
+        "allow_derivatives": true,
+        "allow_different_license": true,
+        "matriz": {
+          "vender_imagenes": true,
+          "servicios_de_pago": true,
+          "en_civitai": true,
+          "vender_modelo": true,
+          "alguno": true,
+          "sin_credito": true,
+          "derivados": true,
+          "licencia_distinta": true
+        }
+      },
+      "availability": "Public",
+      "nsfw": false,
+      "descargas": 253519,
+      "likes": null,
+      "actualizado": null,
+      "model_card_markdown": null,
+      "imagen_previa": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/88069066-c0d7-4eaf-ae8e-231e050feeb2/width=450/148003081.jpeg",
+      "parametros": null,
+      "estadisticas": {
+        "descargas": 253519,
+        "me_gusta": 15016,
+        "no_me_gusta": 6,
+        "comentarios": 146,
+        "propinas": 13736,
+        "favoritos": null,
+        "valoracion": null
+      },
+      "creador": {
+        "nombre": "VelvetS",
+        "avatar": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/62ac588f-38f2-48eb-8fef-8e646c1515aa/width=96/VelvetS.jpeg"
+      },
+      "modalidad": "imagen",
+      "modalidad_fuente": "civitai:type=LORA,baseModel=MOSS Image",
+      "autor": null,
+      "autor_avatar": null,
+      "libreria": null,
+      "creado": null,
+      "arbol_completo": null,
+      "local": null,
+      "instalado": false,
+      "subtipo": null,
+      "evidencia": null,
+      "descripcion": null,
+      "actualizacion_disponible": false,
+      "acceso_anticipado": false,
+      "arbol_commits_completos": null,
+      "id": "599757",
+      "formatos": [
+        "safetensors"
+      ],
+      "cuantizaciones": [],
+      "parametros_por_tipo": [],
+      "metadatos_completos": false,
+      "tags": [
+        "anime",
+        "art",
+        "manga",
+        "style",
+        "epic",
+        "woman",
+        "fantasy",
+        "man",
+        "nsfw",
+        "sfw",
+        "styles",
+        "ponyxl"
+      ],
+      "base_models": [
+        "MOSS Image",
+        "Anima",
+        "Krea 2",
+        "ZImageTurbo",
+        "Illustrious",
+        "Flux.1 D",
+        "Pony"
+      ],
+      "gated": false,
+      "archivos": [],
+      "galeria": [
+        {
+          "miniatura": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/88069066-c0d7-4eaf-ae8e-231e050feeb2/width=450/148003081.jpeg",
+          "grande": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/88069066-c0d7-4eaf-ae8e-231e050feeb2/width=1280/148003081.jpeg",
+          "video": null,
+          "ancho": 1024,
+          "alto": 1536,
+          "nsfw_level": 1,
+          "tipo": "imagen",
+          "meta": null,
+          "media": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/88069066-c0d7-4eaf-ae8e-231e050feeb2/width=768/148003081.jpeg",
+          "tiene_meta": true
+        },
+        {
+          "miniatura": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/6fbce00c-a656-4cb2-94ea-61d312640544/width=450/148003090.jpeg",
+          "grande": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/6fbce00c-a656-4cb2-94ea-61d312640544/width=1280/148003090.jpeg",
+          "video": null,
+          "ancho": 1024,
+          "alto": 1536,
+          "nsfw_level": 1,
+          "tipo": "imagen",
+          "meta": null,
+          "media": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/6fbce00c-a656-4cb2-94ea-61d312640544/width=768/148003090.jpeg",
+          "tiene_meta": true
+        },
+        {
+          "miniatura": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/9ac0d397-948f-4fd5-b5da-ffa4ee453a53/width=450/148003084.jpeg",
+          "grande": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/9ac0d397-948f-4fd5-b5da-ffa4ee453a53/width=1280/148003084.jpeg",
+          "video": null,
+          "ancho": 1024,
+          "alto": 1536,
+          "nsfw_level": 1,
+          "tipo": "imagen",
+          "meta": null,
+          "media": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/9ac0d397-948f-4fd5-b5da-ffa4ee453a53/width=768/148003084.jpeg",
+          "tiene_meta": true
+        },
+        {
+          "miniatura": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/a9b54a5b-86df-4aba-8b9d-d465f1ced236/width=450/148003089.jpeg",
+          "grande": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/a9b54a5b-86df-4aba-8b9d-d465f1ced236/width=1280/148003089.jpeg",
+          "video": null,
+          "ancho": 1024,
+          "alto": 1536,
+          "nsfw_level": 1,
+          "tipo": "imagen",
+          "meta": null,
+          "media": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/a9b54a5b-86df-4aba-8b9d-d465f1ced236/width=768/148003089.jpeg",
+          "tiene_meta": true
+        }
+      ],
+      "versiones": [
+        {
+          "id": "3452384",
+          "nombre": "MOSS Dark Lines",
+          "instalado": false,
+          "base_model": "MOSS Image",
+          "publicada": "2026-11-05T09:42:14.059Z",
+          "palabras_entrenadas": [
+            "D4rkL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "3352619",
+              "nombre": "MossMythD4rkL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": "bf16",
+              "tamano": null,
+              "bytes": 129017208,
+              "sha256": "18109a47a21837c55e0e837d7904438c3a7cc710a0ef2876da42814007caeb43",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "3226360",
+          "nombre": "Anima Smooth Lines",
+          "instalado": false,
+          "base_model": "Anima",
+          "publicada": "2026-08-13T23:38:20.136Z",
+          "palabras_entrenadas": [
+            "Smo0thL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "3108500",
+              "nombre": "AnimaMythSmo0thL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": "bf16",
+              "tamano": null,
+              "bytes": 138663755,
+              "sha256": "9be17d7ac7fa441d751ed98fbb5e3e7f08e55a025e55f644751b318782f7fff9",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "3135757",
+          "nombre": "Krea 2",
+          "instalado": false,
+          "base_model": "Krea 2",
+          "publicada": "2026-07-16T18:17:45.178Z",
+          "palabras_entrenadas": [
+            "mythp0rt"
+          ],
+          "archivos": [
+            {
+              "id": "3016472",
+              "nombre": "Krea2MythP0rtr4itStyle.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": "bf16",
+              "tamano": null,
+              "bytes": 228588890,
+              "sha256": "0cd9ec0f3ee9d111af79bfbf1cecfd1d1a874e9df08c17c168998fa89107b1a5",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "3084665",
+          "nombre": "Anima Portrait Style",
+          "instalado": false,
+          "base_model": "Anima",
+          "publicada": "2026-06-30T12:16:44.194Z",
+          "palabras_entrenadas": [
+            "mythp0rt"
+          ],
+          "archivos": [
+            {
+              "id": "2964030",
+              "nombre": "AnimaMythP0rtr4itStyleV1.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": "bf16",
+              "tamano": null,
+              "bytes": 138663759,
+              "sha256": "cd9639b03d4458323e696e3792ff7535ae03f9f70368d6d0dc17fe86fa4f354f",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "3016131",
+          "nombre": "Anima Colorful Lines",
+          "instalado": false,
+          "base_model": "Anima",
+          "publicada": "2026-06-09T00:00:46.520Z",
+          "palabras_entrenadas": [],
+          "archivos": [
+            {
+              "id": "2895067",
+              "nombre": "AnimaMythC0lorL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 138663776,
+              "sha256": "44d80369ab66faae838abf55ce77befc53093deb6023bb47e7de74fbade64f89",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "2918615",
+          "nombre": "ANIMA",
+          "instalado": false,
+          "base_model": "Anima",
+          "publicada": "2026-05-04T23:30:00.000Z",
+          "palabras_entrenadas": [
+            "D4rkL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "2796968",
+              "nombre": "AnimaMythD4rkL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 69460624,
+              "sha256": "6bb38dea8a09fe58d24db215b15b32e98071b77672ad33f4c4008383c2a0cf55",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "2924569",
+          "nombre": "ZiT Gothic Lines",
+          "instalado": false,
+          "base_model": "ZImageTurbo",
+          "publicada": "2026-05-07T00:05:13.677Z",
+          "palabras_entrenadas": [
+            "G0thicL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "2803185",
+              "nombre": "ZiTMythG0thicL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": "bf16",
+              "tamano": null,
+              "bytes": 170129464,
+              "sha256": "96e6c9a2fb844013146a3c78387590b9fccc84a4549a2bc2138050af1688f4cf",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "2620790",
+          "nombre": "illustrious Colorful Line",
+          "instalado": false,
+          "base_model": "Illustrious",
+          "publicada": "2026-01-22T23:30:00.000Z",
+          "palabras_entrenadas": [
+            "C0lorL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "2508276",
+              "nombre": "iLLC0lorL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 228467964,
+              "sha256": "147a4f0c5d5511a97e999800d0fd3bf92f88025778f8cf219a320c22b9ac6102",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "2547883",
+          "nombre": "ZiT Realistic Fantasy",
+          "instalado": false,
+          "base_model": "ZImageTurbo",
+          "publicada": "2025-12-29T23:30:00.000Z",
+          "palabras_entrenadas": [
+            "R3alisticF"
+          ],
+          "archivos": [
+            {
+              "id": "2436183",
+              "nombre": "ZiTMythR3alisticF.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 170127768,
+              "sha256": "b4ed5275d14176a3ad4052090c54b7233756790f63ac02de2c3f95d77dacb18a",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "2504197",
+          "nombre": "ZiT Detailed Anime",
+          "instalado": false,
+          "base_model": "ZImageTurbo",
+          "publicada": "2025-12-14T23:30:00.000Z",
+          "palabras_entrenadas": [
+            "D3tailed4nime"
+          ],
+          "archivos": [
+            {
+              "id": "2392210",
+              "nombre": "ZiTD3tailed4nime.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 170127768,
+              "sha256": "99a6767b4d90bb71d94d8585a4ee00ad70c9ebb87f10b272cb05c786a94c505c",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "2466747",
+          "nombre": "ZiT Anime Lines",
+          "instalado": false,
+          "base_model": "ZImageTurbo",
+          "publicada": "2025-12-03T23:30:00.000Z",
+          "palabras_entrenadas": [
+            "An1meL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "2355335",
+              "nombre": "ZiTAn1meL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 170127768,
+              "sha256": "048c23ae326bfb376fc21cadd731cc4a82671e0a028a2c77fe2ac12f347803d9",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "2291129",
+          "nombre": "illustrious Dark Lines V2",
+          "instalado": false,
+          "base_model": "Illustrious",
+          "publicada": "2025-10-07T23:30:00.000Z",
+          "palabras_entrenadas": [
+            "D4rkL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "2182292",
+              "nombre": "iLLMythD4rkL1nesV2.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 228465884,
+              "sha256": "13d59804266ceb4fdece3a7bb0c7799c41b355e2b53aa52d5e1cd5bddc4b2d0c",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "2228091",
+          "nombre": "Flux Sharp Lines",
+          "instalado": false,
+          "base_model": "Flux.1 D",
+          "publicada": "2025-09-18T23:30:00.000Z",
+          "palabras_entrenadas": [
+            "SharpL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "2121151",
+              "nombre": "FluxMythSharpL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 76701352,
+              "sha256": "6249169cf8b673b5170d4277a73dbf9c23f47581c79d65eb87a379e7756f911d",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "2110071",
+          "nombre": "illustrious Dark Lines",
+          "instalado": false,
+          "base_model": "Illustrious",
+          "publicada": "2025-08-13T23:30:00.000Z",
+          "palabras_entrenadas": [
+            "D4rkL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "2004753",
+              "nombre": "iLLMythD4rkL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 228458156,
+              "sha256": "de0cf168878f8e185e7c81a74c9e500e3f8e8ec47109ffad5604501ce22e384e",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "1982022",
+          "nombre": "illustrious Smooth Lines",
+          "instalado": false,
+          "base_model": "Illustrious",
+          "publicada": "2025-07-06T23:30:00.000Z",
+          "palabras_entrenadas": [
+            "Smo0thL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "1879535",
+              "nombre": "iLLMythSmo0thL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 228465172,
+              "sha256": "c015896a2c77ac64e6abba0f0b39bbbbdb6deb1e98b56f14d8ce2238cb364252",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "1675131",
+          "nombre": "illustrious Magical Lines",
+          "instalado": false,
+          "base_model": "Illustrious",
+          "publicada": "2025-04-17T23:30:00.000Z",
+          "palabras_entrenadas": [
+            "M4gicalL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "1576044",
+              "nombre": "iLLMythM4gicalL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 228457700,
+              "sha256": "cc253b190c9b5e657f62dac216429a6939787546b6aa937343a92efac3fe6d58",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "1529480",
+          "nombre": "illustrious Gothic Lines",
+          "instalado": false,
+          "base_model": "Illustrious",
+          "publicada": "2025-03-13T23:30:00.000Z",
+          "palabras_entrenadas": [
+            "G0thicL1nes"
+          ],
+          "archivos": [
+            {
+              "id": "1429402",
+              "nombre": "iLLMythG0thicL1nes.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 228457724,
+              "sha256": "65edcfa4ef7136c40dae557f7161bb457149f1cc81d1b350dd2e109951d11fea",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "1492934",
+          "nombre": "illustrious V2",
+          "instalado": false,
+          "base_model": "Illustrious",
+          "publicada": "2025-03-04T23:44:01.660Z",
+          "palabras_entrenadas": [
+            "MythAn1m3"
+          ],
+          "archivos": [
+            {
+              "id": "1392878",
+              "nombre": "iLLMythAn1m3Style.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 228473132,
+              "sha256": "ba7a040786872ece73b59406ce60239109fcb9661ed8769a08c8d7e595b64e74",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "753053",
+          "nombre": "Flux Original",
+          "instalado": false,
+          "base_model": "Flux.1 D",
+          "publicada": "2024-08-22T05:40:04.985Z",
+          "palabras_entrenadas": [
+            "mythp0rt"
+          ],
+          "archivos": [
+            {
+              "id": "666431",
+              "nombre": "FluxMythP0rtr4itStyle.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 19264840,
+              "sha256": "c12dbc58856651aa6bfa214ddfca07c812d9e32fb36d803258632ac207825ae1",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        },
+        {
+          "id": "1227179",
+          "nombre": "Flux Realistic Fantasy",
+          "instalado": false,
+          "base_model": "Flux.1 D",
+          "publicada": "2025-01-01T12:13:58.925Z",
+          "palabras_entrenadas": [
+            "R3alisticF"
+          ],
+          "archivos": [
+            {
+              "id": "1132633",
+              "nombre": "FluxMythR3alisticF.safetensors",
+              "rol": "principal",
+              "instalado": false,
+              "formato": "safetensors",
+              "fp": null,
+              "tamano": null,
+              "bytes": 76704688,
+              "sha256": "254057068cf98e79616d56879fae5b30badda645821288aca01cced93bf50288",
+              "pickle_scan": "Success",
+              "virus_scan": "Success",
+              "principal": true
+            }
+          ],
+          "availability": "Public",
+          "acceso_anticipado": false,
+          "acceso_anticipado_hasta": null,
+          "galeria": [],
+          "descripcion": null,
+          "descripcion_enlaces": []
+        }
+      ],
+      "arbol": [],
+      "derivados": [],
+      "rol": "modelo",
+      "descripcion_enlaces": [],
+      "cabe_por_cuantizacion": []
+    }
+  ],
+  "enums": null,
+  "siguiente_cursor": "mc1:Mg.896261a912ed740a",
+  "retry_after_s": null,
+  "error": null
+}

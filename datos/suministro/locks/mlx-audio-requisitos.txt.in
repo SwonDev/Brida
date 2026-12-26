@@ -1,0 +1,4 @@
+mlx-audio[server,stt,tts]==0.6.12
+misaki==0.9.4
+espeakng-loader==0.2.4
+phonemizer-fork==3.3.2

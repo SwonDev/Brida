@@ -1,0 +1,161 @@
+{
+ "version_contrato": 1,
+ "capturado": "2026-11-30T16:16:24+00:00",
+ "error": null,
+ "motores": [
+  {
+   "id": "egemma",
+   "version_instalada": "0.1.0",
+   "version_disponible": null,
+   "origen_oficial": null,
+   "sha256": null,
+   "estado": "activo",
+   "salud": null,
+   "modelos_compatibles": [],
+   "modalidades": [
+    "embeddings"
+   ],
+   "tipo": "runtime_dedicado",
+   "alias": [
+    "embeddinggemma"
+   ],
+   "modelos": [
+    {
+     "id": "embeddinggemma-2",
+     "nombre": "EmbeddingGemma 2",
+     "modalidad": "embeddings",
+     "modalidades": [
+      "embeddings"
+     ],
+     "fuente": "servicio"
+    }
+   ],
+   "modelos_conocidos": [],
+   "canal": "estable",
+   "canal_motivo": null,
+   "verificacion": null,
+   "comprobado": null,
+   "actualizacion_pendiente": null,
+   "instalable": false,
+   "motivo_no_instalable": "es un servicio que ya existe fuera del gestor"
+  },
+  {
+   "id": "mlx-audio",
+   "version_instalada": "0.6.8",
+   "version_disponible": "0.6.8",
+   "origen_oficial": "Neywa-Labs/mlx-audio",
+   "sha256": "65b85dae7f42440253674db6db9ffa6b64c3f76a67214144a3a3d426474730d9",
+   "estado": "instalado",
+   "salud": null,
+   "modelos_compatibles": [
+    "hf:mlx-community/Kokoro-82M-bf16@a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+    "hf:mlx-community/MiniMax-Music3-mxfp8@d00a12c3c7f80eb66379dd02dd0f30ed0ce2d96e",
+    "hf:mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16@a6eb4f68e4b056f1215157bb696209bc82a6db48",
+    "hf:mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16@52f4770fd9726457eae3d3b6aa92047a25a10776",
+    "hf:mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16@9977a0f5c0fce8472083af92957497118adc412b",
+    "hf:mlx-community/whisper-large-v3-turbo@a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+    "hf:openai/whisper-small@973afd24965f72e36ca33b3055d56a652f456b4d"
+   ],
+   "modalidades": [
+    "musica",
+    "audio_voz"
+   ],
+   "tipo": "motor",
+   "alias": [],
+   "modelos": [
+    {
+     "id": "hf:mlx-community/Kokoro-82M-bf16@a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+     "nombre": "mlx-community/Kokoro-82M-bf16",
+     "modalidad": "audio_voz",
+     "modalidades": [
+      "audio_voz"
+     ],
+     "familia": "kokoro",
+     "fuente": "inventario",
+     "bytes": 355323319,
+     "memoria_gib": 2.5
+    },
+    {
+     "id": "hf:mlx-community/MiniMax-Music3-mxfp8@d00a12c3c7f80eb66379dd02dd0f30ed0ce2d96e",
+     "nombre": "mlx-community/MiniMax-Music3-mxfp8",
+     "modalidad": "musica",
+     "modalidades": [
+      "musica"
+     ],
+     "familia": "minimax_music3",
+     "fuente": "inventario",
+     "bytes": 13868667908,
+     "memoria_gib": 20.79
+    },
+    {
+     "id": "hf:mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16@a6eb4f68e4b056f1215157bb696209bc82a6db48",
+     "nombre": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+     "modalidad": "audio_voz",
+     "modalidades": [
+      "audio_voz"
+     ],
+     "familia": "qwen3_tts_base",
+     "fuente": "inventario",
+     "bytes": 4544211220,
+     "memoria_gib": 8.35
+    },
+    {
+     "id": "hf:mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16@52f4770fd9726457eae3d3b6aa92047a25a10776",
+     "nombre": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16",
+     "modalidad": "audio_voz",
+     "modalidades": [
+      "audio_voz"
+     ],
+     "familia": "qwen3_tts_custom",
+     "fuente": "inventario",
+     "bytes": 4520194094,
+     "memoria_gib": 8.31
+    },
+    {
+     "id": "hf:mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16@9977a0f5c0fce8472083af92957497118adc412b",
+     "nombre": "mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16",
+     "modalidad": "audio_voz",
+     "modalidades": [
+      "audio_voz"
+     ],
+     "familia": "voxtral_realtime",
+     "fuente": "inventario",
+     "bytes": 8885523434,
+     "memoria_gib": 14.41
+    },
+    {
+     "id": "hf:mlx-community/whisper-large-v3-turbo@a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+     "nombre": "mlx-community/whisper-large-v3-turbo",
+     "modalidad": "audio_voz",
+     "modalidades": [
+      "audio_voz"
+     ],
+     "familia": "whisper",
+     "fuente": "inventario",
+     "bytes": 1613979758,
+     "memoria_gib": 4.25
+    },
+    {
+     "id": "hf:openai/whisper-small@973afd24965f72e36ca33b3055d56a652f456b4d",
+     "nombre": "openai/whisper-small",
+     "modalidad": "audio_voz",
+     "modalidades": [
+      "audio_voz"
+     ],
+     "familia": "whisper",
+     "fuente": "inventario",
+     "bytes": 971367937,
+     "memoria_gib": 3.36
+    }
+   ],
+   "modelos_conocidos": [],
+   "canal": "estable",
+   "canal_motivo": null,
+   "verificacion": null,
+   "comprobado": "2026-11-30 15:53:37",
+   "actualizacion_pendiente": false,
+   "instalable": true,
+   "motivo_no_instalable": null
+  }
+ ]
+}

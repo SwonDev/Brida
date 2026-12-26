@@ -1,0 +1,6 @@
+Entradas de los nodos que usan ideogram46-txt2img@v1 e ideogram46-edicion@v1, tal como las declara ComfyUI v0.49.3.
+
+Capturado el 22-12-2026 importando los nodos del ComfyUI instalado, sin arrancar el servidor ni cargar modelos: `--cpu`,
+HOME y carpeta base temporales, y archivos vacíos en lugar de pesos (de ahí `m`, `c`, `v`, `r` y `e` en las listas de
+archivos). De cada nodo se guarda solo `input`. En la misma sesión, `execution.validate_prompt` de ComfyUI dio por válidos
+los dos grafos completos.

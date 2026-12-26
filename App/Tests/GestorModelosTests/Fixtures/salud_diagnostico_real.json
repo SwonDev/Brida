@@ -1,0 +1,100 @@
+{
+  "version_contrato": 1,
+  "tipo": "diagnostico_salud",
+  "error": null,
+  "generado": "2026-12-08T10:00:01Z",
+  "aplicacion": {
+    "sistema": "macOS 27.2.1",
+    "arquitectura": "arm64",
+    "version": "0.9.12"
+  },
+  "resumen": {
+    "estado": "critico",
+    "puntuacion": 66,
+    "cobertura": 0.8,
+    "capturado": "2026-12-08T10:00:00Z",
+    "proxima_comprobacion": "2026-12-08T10:15:00Z"
+  },
+  "pesos": {
+    "motores": 30,
+    "almacenamiento": 25,
+    "espacio": 20,
+    "backend": 15,
+    "modelos": 10
+  },
+  "comprobaciones": [
+    {
+      "id": "espacio:elemento-1",
+      "categoria": "espacio",
+      "estado": "critico",
+      "peso": 20,
+      "causa": {
+        "codigo": "espacio_critico",
+        "resumen": "El espacio libre no cubre la próxima operación."
+      },
+      "reparable": false,
+      "evidencias": [
+        {
+          "tipo": "volumen",
+          "valor": "volumen-1"
+        }
+      ]
+    },
+    {
+      "id": "almacenamiento:elemento-1",
+      "categoria": "almacenamiento",
+      "estado": "aviso",
+      "peso": 15,
+      "causa": {
+        "codigo": "volumen_inaccesible",
+        "resumen": "El almacenamiento no responde."
+      },
+      "reparable": true,
+      "evidencias": []
+    },
+    {
+      "id": "modelos:integridad",
+      "categoria": "modelos",
+      "estado": "desconocido",
+      "peso": 10,
+      "causa": {
+        "codigo": "modelo_sin_verificar",
+        "resumen": "El Centro de salud informa de una causa."
+      },
+      "reparable": false,
+      "evidencias": []
+    },
+    {
+      "id": "backend:vigilante",
+      "categoria": "backend",
+      "estado": "correcto",
+      "peso": 15,
+      "reparable": false,
+      "evidencias": []
+    },
+    {
+      "id": "motores:servicio",
+      "categoria": "motores",
+      "estado": "correcto",
+      "peso": 30,
+      "reparable": false,
+      "evidencias": []
+    }
+  ],
+  "errores": [],
+  "capacidades": {
+    "motores_instalados": 3,
+    "vigilante_version": "0.9.12"
+  },
+  "truncado": false,
+  "omitidos": [
+    {
+      "campo": "id",
+      "razon": "alias_ordinal"
+    },
+    {
+      "campo": "valor",
+      "razon": "alias_ordinal"
+    }
+  ]
+}

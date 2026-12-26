@@ -1,0 +1,14 @@
+[package]
+name = "brida-terminal-protocolo"
+description = "Mensajes entre el panel de Brida y el proceso que mantiene viva una sesión."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+libc.workspace = true
+stencil-term.workspace = true
+
+[lints]
+workspace = true

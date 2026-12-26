@@ -1,0 +1,30 @@
+{
+  "version_contrato": 1,
+  "estado": "completado",
+  "job_id": "job-r503ui-0001",
+  "paso": "validando el resultado",
+  "progreso": 1.0,
+  "origen": "/Users/modelos/Qwen3-8B.gguf",
+  "destino": "/Users/modelos/Qwen3-8B-q4_k_m.gguf",
+  "formato": "gguf",
+  "cuantizacion": "q4_k_m",
+  "cancelable": false,
+  "resultado": {
+    "destino": "/Users/modelos/Qwen3-8B-q4_k_m.gguf",
+    "formato": "gguf",
+    "cuantizacion": "q4_k_m",
+    "tamano_destino_bytes": 5368709120,
+    "herramienta": "llamacpp",
+    "hash_destino": "sha256:0000"
+  },
+  "validacion": {
+    "estado": "ok",
+    "arquitectura": "qwen3",
+    "carga": {
+      "estado": "ok",
+      "motivo": null
+    }
+  },
+  "revertir_huella": null,
+  "error": null
+}

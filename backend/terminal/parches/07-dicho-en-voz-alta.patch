@@ -1,0 +1,125 @@
+Que VoiceOver diga qué hace cada cosa, y en el idioma de Brida.
+
+En el Mac, Tern lee la tecla de enviar como la imagen de una tecla, «Return», aunque se pueda pulsar; en el teléfono sí es un botón con
+su nombre. Aquí lo es siempre. Y el estado de cada herramienta («Bash, running») lo decía en inglés: pasa por el gancho del parche 05.
+Tern sabe que un archivo es nuevo por el título de la tarjeta, «Create», que ese gancho también cambia: vale en los dos idiomas.
+
+diff --git a/app/tern-surface/src/kinds/chips.rs b/app/tern-surface/src/kinds/chips.rs
+index 93a52ef..57b6b76 100644
+--- a/app/tern-surface/src/kinds/chips.rs
++++ b/app/tern-surface/src/kinds/chips.rs
+@@ -74,16 +74,16 @@ pub fn render(cx: &mut Cx<'_>, node: &Node, m: &mut Mounted, pass: Pass) {
+ 					.map(|k| spoken_key(k))
+ 					.collect::<Vec<_>>()
+ 					.join(" ");
+-				// The phone's button says what it does: its title's words
+-				// before the shortcut (`Send  ⏎`).
++				// A button says what it does: its title's words before the
++				// shortcut (`Send  ⏎`).
+ 				let label = match p
+ 					.str("title")
+ 					.map(|t| t.split("  ").next().unwrap_or(t).trim())
+ 				{
+-					Some(t) if phone && tap && !t.is_empty() => t.to_owned(),
++					Some(t) if tap && !t.is_empty() => t.to_owned(),
+ 					_ => spoken,
+ 				};
+-				ui.set_attr(m.el, "role", if phone && tap { "button" } else { "img" });
++				ui.set_attr(m.el, "role", if tap { "button" } else { "img" });
+ 				ui.set_attr(m.el, "aria-label", label);
+ 			}
+ 		},
+diff --git a/app/tern-surface/src/kinds/tool.rs b/app/tern-surface/src/kinds/tool.rs
+index 3c1ba0b..0a53d4e 100644
+--- a/app/tern-surface/src/kinds/tool.rs
++++ b/app/tern-surface/src/kinds/tool.rs
+@@ -811,7 +811,7 @@ fn props(cx: &mut Cx<'_>, node: &Node, m: &mut Mounted, first: bool) {
+ 	} else {
+ 		text::plain(&title)
+ 	};
+-	let label = [verb, text::plain(&target), status_word(status).to_owned()]
++	let label = [verb, text::plain(&target), stencil_term::worded("omp.run.state", status_word(status))]
+ 		.into_iter()
+ 		.filter(|t| !t.is_empty())
+ 		.collect::<Vec<_>>()
+diff --git a/app/tern-surface/src/kinds/trace.rs b/app/tern-surface/src/kinds/trace.rs
+index 5e28375..8cc67c2 100644
+--- a/app/tern-surface/src/kinds/trace.rs
++++ b/app/tern-surface/src/kinds/trace.rs
+@@ -404,7 +404,7 @@ fn build(cx: &mut Cx<'_>, node: &Node, m: &mut Mounted, first: bool) {
+ 			ui.set_attr(
+ 				row,
+ 				"aria-label",
+-				format!("{}{}, {}", text::plain(&title), spaced(&text::plain(&target)), line.status),
++				format!("{}{}, {}", text::plain(&title), spaced(&text::plain(&target)), stencil_term::worded("omp.run.state", line.status)),
+ 			);
+ 			if has_body {
+ 				let chev = el(ui, row, Tag::Span, "sf-chev");
+diff --git a/app/tern-surface/src/kinds/work.rs b/app/tern-surface/src/kinds/work.rs
+index 2ecd22d..b456a85 100644
+--- a/app/tern-surface/src/kinds/work.rs
++++ b/app/tern-surface/src/kinds/work.rs
+@@ -629,7 +629,7 @@ fn item_row(ui: &mut Document, parent: NodeId, item: &Item, fresh: bool) {
+ 	}
+ 	let t = el(ui, row, Tag::Span, "sf-ck-t");
+ 	text::append(ui, t, &item.text);
+-	ui.set_attr(row, "aria-label", format!("{}, {status}", text::plain(&item.text)));
++	ui.set_attr(row, "aria-label", format!("{}, {}", text::plain(&item.text), stencil_term::worded("omp.run.state", status)));
+ 	if !item.note.is_empty() {
+ 		let n = el(ui, row, Tag::Div, "sf-ck-note");
+ 		text::append(ui, n, &item.note);
+@@ -1230,7 +1230,7 @@ fn agent_props(cx: &mut Cx<'_>, node: &Node, m: &mut Mounted, first: bool) {
+ 	}
+ 	let ui = &mut *cx.ui;
+ 	// Accessibility.
+-	ui.set_attr(row, "aria-label", format!("{name}, {status}"));
++	ui.set_attr(row, "aria-label", format!("{name}, {}", stencil_term::worded("omp.run.state", status)));
+ 	if collapsible || open {
+ 		ui.set_attr(row, "role", "button");
+ 		ui.set_attr(row, "tabindex", "0");
+diff --git a/lib/term/src/lib.rs b/lib/term/src/lib.rs
+index 9f8cd51..2bb43e4 100644
+--- a/lib/term/src/lib.rs
++++ b/lib/term/src/lib.rs
+@@ -105,7 +105,7 @@ pub use self::{
+ 		PagedMain, ProgramFeatures, ProgramSheet, RelayedBlob, Reveal, RevealAt, ScrollBy,
+ 		ScrollRequest, StandIn, Surface, SurfaceBlind, SurfaceEnv, SurfaceFont, SurfaceId,
+ 		SurfaceMode, SurfaceState, Surfaces, TermProgram, blob_cache::prune as prune_blob_cache,
+-		search::searchable_text, wire::tsp_chunks, wording::{Wording, set_wording},
++		search::searchable_text, wire::tsp_chunks, wording::{Wording, set_wording, worded},
+ 	},
+ 	terminfo::QueryInfo,
+ 	transfer::{TransferAction, TransferDirection, TransferPath, TransferRequest},
+diff --git a/lib/term/src/surface/wording.rs b/lib/term/src/surface/wording.rs
+index 7c14dc0..7c650a3 100644
+--- a/lib/term/src/surface/wording.rs
++++ b/lib/term/src/surface/wording.rs
+@@ -29,3 +29,14 @@ pub(super) fn word(id: &str, kind: &str, props: &Map<String, Value>, key: &str, value: &Va
+ 		.and_then(|wording| wording(id, kind, props, key, value))
+ 		.unwrap_or_else(|| value.clone())
+ }
++
++/// `text`, one of the words a view says itself about a node with `role`, as
++/// the host words it.
++#[must_use]
++pub fn worded(role: &str, text: &str) -> String {
++	let props = Map::from_iter([("role".to_owned(), role.into())]);
++	match word("", "text", &props, "title", &text.into()) {
++		Value::String(text) => text,
++		_ => text.to_owned(),
++	}
++}
+diff --git a/app/tern-surface/src/work_changes.rs b/app/tern-surface/src/work_changes.rs
+index f23f0a6..4f9feeb 100644
+--- a/app/tern-surface/src/work_changes.rs
++++ b/app/tern-surface/src/work_changes.rs
+@@ -365,7 +365,8 @@ impl Capture<'_> {
+ 		// edit, never translated, titles a call that creates its file `Create`;
+ 		// Tern's own agent cards put a `/dev/null` header on the patch instead.
+ 		let edit = changed.then(|| {
+-			if p.str("title") == Some("Create") {
++			let created = |t| t == "Create" || t == stencil_term::worded("omp.tool.edit", "Create");
++			if p.str("title").is_some_and(created) {
+ 				FileChange::Added
+ 			} else {
+ 				FileChange::Modified

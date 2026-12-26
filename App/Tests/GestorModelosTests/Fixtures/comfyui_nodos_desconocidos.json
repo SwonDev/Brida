@@ -1,0 +1,58 @@
+{
+  "_portabilidad": "portabilidad: fixture sintético — fixture de nodos desconocidos de ComfyUI",
+  "last_node_id": 5,
+  "last_link_id": 3,
+  "version": 0.4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "inputs": [],
+      "outputs": [
+        { "name": "MODEL", "type": "MODEL", "links": [1] }
+      ],
+      "widgets_values": ["/Users/usuario-prueba/modelos-secretos/flux1-dev.safetensors"]
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "inputs": [],
+      "outputs": [
+        { "name": "IMAGE", "type": "IMAGE", "links": [2] }
+      ],
+      "widgets_values": ["/Users/usuario-prueba/Pictures/retrato_privado.png", "image"]
+    },
+    {
+      "id": 3,
+      "type": "MyCustomSuperSampler",
+      "title": "Sampler comunitario",
+      "inputs": [
+        { "name": "model", "type": "MODEL", "link": 1 },
+        { "name": "image", "type": "IMAGE", "link": 2 }
+      ],
+      "outputs": [
+        { "name": "IMAGE", "type": "IMAGE", "links": [3] }
+      ],
+      "widgets_values": [
+        "hf_abcdefghijklmnopqrstuvwxyz123456",
+        "sk-proj-SecretoSuperSensible1234567890",
+        "C:\\Users\\usuario-prueba\\Documents\\clave.txt",
+        42
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ComfyUI_MagicDetailer",
+      "inputs": [
+        { "name": "image", "type": "IMAGE", "link": 3 }
+      ],
+      "outputs": [],
+      "widgets_values": ["ultra_detail_x4.pth", 0.65]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 3, 0, "MODEL"],
+    [2, 2, 0, 3, 1, "IMAGE"],
+    [3, 3, 0, 4, 0, "IMAGE"]
+  ]
+}

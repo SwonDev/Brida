@@ -1,0 +1,99 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""oMLX: el actualizador legado queda retirado. La vía real es motores-registro-actualizar, que gestiona la rueda del
+registro (canal «última estable verificada»: sha256 publicado, instalación por etapas, prueba de humo y avance de la
+verificada solo si pasa; sin descargar la app). Este script solo delega:
+  --estado    muestra la versión activa del registro (solo lectura);
+  --verificar comprueba, sin cambiar nada, que la versión activa existe y es ejecutable; informa su última prueba
+              anotada y si hay una versión nueva publicada. Sale con 0 si la instalación es válida, o con 1;
+  --volver    prepara la vuelta atrás con el flujo: se confirma en la app, nada cambia por sí solo;
+  sin opciones: delega en motores-registro-actualizar, que actualiza todos los motores del registro.
+El árbol del actualizador antiguo (<almacenamiento>/runtimes/omlx) no se toca desde aquí: se retira cuando su línea de
+harness-mantenimiento desaparezca, y el registro usa su propia carpeta (<almacenamiento>/runtimes/omlx-registro).
+Uso: omlx-actualizar [--estado | --volver | --verificar]
+"""
+import json
+import os
+import sys
+
+sys.dont_write_bytecode = True
+
+def _biblioteca() -> str:
+    """El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+    `GESTOR_LIB` manda: borradores y pruebas aíslan el paquete con ella."""
+    propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.environ.get("GESTOR_LIB"):
+        return os.environ["GESTOR_LIB"]
+    return propia if os.path.isdir(os.path.join(propia, "gestor_modelos")) else os.path.expanduser("~/.local/lib")
+
+
+LIB = _biblioteca()
+sys.path.insert(0, LIB)
+
+from gestor_modelos import motores, reversibles, rutas  # noqa: E402
+from gestor_modelos.argumentos import revisar  # noqa: E402
+
+REGISTRADOR = os.path.join(os.path.dirname(os.path.realpath(__file__)), "motores-registro-actualizar")
+
+
+def verificar() -> int:
+    """Solo lectura: no instala, no descarga y no anota nada en el estado."""
+    try:
+        m = motores.registro().get("omlx") or {}
+        version = motores.version_instalada("omlx")
+        if m.get("gestion") != "registro" or not m.get("binario") or not version:
+            print("omlx: sin versión activa en el registro")
+            return 1
+        ruta = os.path.join(motores.carpeta("omlx"), "actual", m["binario"])
+    except Exception as e:
+        print(f"omlx: no se puede leer el registro ({e})")
+        return 1
+    if not (os.path.isfile(ruta) and rutas.permiso_ruta(ruta, os.X_OK, archivo=True) == rutas.SI):
+        print(f"omlx {version}: el binario de la versión activa no existe o no es ejecutable")
+        return 1
+    from gestor_modelos import motores_prueba   # solo se lee su estado; el probador no se invoca
+    try:
+        with open(motores_prueba.ESTADO, encoding="utf-8") as f:
+            estado = json.load(f).get("omlx") or {}
+    except (OSError, ValueError, AttributeError):
+        estado = {}
+    prueba = estado.get("prueba") or estado.get("resultado") or "sin prueba anotada"
+    print(f"omlx {version} válida; última prueba: {prueba} ({estado.get('comprobado') or '—'})")
+    try:
+        nueva = motores.ultima_version("omlx")["version"]
+        print(f"omlx: hay {nueva} publicada" if nueva != version else "omlx: al día")
+    except Exception as e:
+        print(f"omlx: no se pudo consultar la última versión publicada ({e})")
+    return 0
+
+
+def main() -> int:
+    if "--estado" in sys.argv:
+        print(f"omlx instalada={motores.version_instalada('omlx') or '—'}")
+        return 0
+    if "--verificar" in sys.argv:
+        return verificar()
+    if "--volver" in sys.argv:
+        # El contrato del CLI exige la versión (una errata no cambia nada); la orden de la app solo vuelve a
+        # la anterior.
+        pedida = sys.argv[sys.argv.index("--volver") + 1].lstrip("v")
+        datos = reversibles.motor_preparar("omlx")
+        if datos["estado"] != "preparado":
+            print(f"omlx: {datos.get('error', {}).get('mensaje') or datos['estado']}")
+            return 1
+        if pedida != str(datos.get("a")).lstrip("v"):
+            print(f"omlx: la vuelta atrás solo va a la versión anterior ({datos['a']}); pide esa")
+            return 2
+        print(f"omlx: {datos['estado']} de {datos.get('de') or '—'} a {datos.get('a') or '—'}; confirma la vuelta en la app")
+        return 0
+    if not os.path.isfile(REGISTRADOR):
+        print(f"omlx: falta {REGISTRADOR}; el gestor de modelos no está completo (reinstálalo)")
+        return 1
+    os.execv(REGISTRADOR, [REGISTRADOR])
+
+
+if __name__ == "__main__":
+    _r = revisar("omlx-actualizar", sys.argv[1:], __doc__,
+                 {"--estado", "--volver", "--verificar"}, {"--volver"})
+    if _r is not None:
+        raise SystemExit(_r)
+    raise SystemExit(main())

@@ -1,0 +1,291 @@
+[
+  {
+    "id": "brida",
+    "familia": "material",
+    "nombre": {
+      "es": "Brida",
+      "en": "Brida",
+      "zh-Hans": "Brida"
+    },
+    "descripcion": {
+      "es": "Dos pilares azul petróleo y una cinta turquesa sobre fondo verde azulado.",
+      "en": "Two deep teal pillars and a turquoise ribbon on a blue-green background.",
+      "zh-Hans": "两根深青色立柱之间穿过一条绿松石色的缎带，背景为蓝绿色。"
+    },
+    "arte": "marca/iconos/brida/arte.png",
+    "miniatura-32": "marca/iconos/brida/miniatura-32.png",
+    "miniatura-16": "marca/iconos/brida/miniatura-16.png"
+  },
+  {
+    "id": "vidrio",
+    "familia": "material",
+    "nombre": {
+      "es": "Vidrio",
+      "en": "Glass",
+      "zh-Hans": "玻璃"
+    },
+    "descripcion": {
+      "es": "La luz turquesa atraviesa los pilares de vidrio.",
+      "en": "Turquoise light shines through the glass pillars.",
+      "zh-Hans": "青绿色的光透过玻璃立柱。"
+    },
+    "arte": "marca/iconos/vidrio/arte.png",
+    "miniatura-32": "marca/iconos/vidrio/miniatura-32.png",
+    "miniatura-16": "marca/iconos/vidrio/miniatura-16.png"
+  },
+  {
+    "id": "titanio",
+    "familia": "material",
+    "nombre": {
+      "es": "Titanio",
+      "en": "Titanium",
+      "zh-Hans": "钛金属"
+    },
+    "descripcion": {
+      "es": "Una cinta verde agua cruza dos bloques de titanio satinado.",
+      "en": "An aqua ribbon runs between two blocks of satin titanium.",
+      "zh-Hans": "水绿色缎带穿过两块哑光钛金属。"
+    },
+    "arte": "marca/iconos/titanio/arte.png",
+    "miniatura-32": "marca/iconos/titanio/miniatura-32.png",
+    "miniatura-16": "marca/iconos/titanio/miniatura-16.png"
+  },
+  {
+    "id": "porcelana",
+    "familia": "material",
+    "nombre": {
+      "es": "Porcelana",
+      "en": "Porcelain",
+      "zh-Hans": "瓷器"
+    },
+    "descripcion": {
+      "es": "Una cinta de color salvia une dos piezas de porcelana blanca.",
+      "en": "A sage green ribbon links two pieces of white porcelain.",
+      "zh-Hans": "鼠尾草绿色缎带连接着两块白瓷。"
+    },
+    "arte": "marca/iconos/porcelana/arte.png",
+    "miniatura-32": "marca/iconos/porcelana/miniatura-32.png",
+    "miniatura-16": "marca/iconos/porcelana/miniatura-16.png"
+  },
+  {
+    "id": "obsidiana",
+    "familia": "material",
+    "nombre": {
+      "es": "Obsidiana",
+      "en": "Obsidian",
+      "zh-Hans": "黑曜石"
+    },
+    "descripcion": {
+      "es": "Una cinta turquesa brilla entre dos piedras negras veteadas.",
+      "en": "A turquoise ribbon glows between two veined black stones.",
+      "zh-Hans": "青绿色缎带在两块带纹理的黑色石柱之间发光。"
+    },
+    "arte": "marca/iconos/obsidiana/arte.png",
+    "miniatura-32": "marca/iconos/obsidiana/miniatura-32.png",
+    "miniatura-16": "marca/iconos/obsidiana/miniatura-16.png"
+  },
+  {
+    "id": "laton",
+    "familia": "material",
+    "nombre": {
+      "es": "Latón",
+      "en": "Brass",
+      "zh-Hans": "黄铜"
+    },
+    "descripcion": {
+      "es": "Una cinta verde menta destaca sobre el latón dorado.",
+      "en": "A mint green ribbon stands out against golden brass.",
+      "zh-Hans": "金黄色的黄铜衬托出薄荷绿色缎带。"
+    },
+    "arte": "marca/iconos/laton/arte.png",
+    "miniatura-32": "marca/iconos/laton/miniatura-32.png",
+    "miniatura-16": "marca/iconos/laton/miniatura-16.png"
+  },
+  {
+    "id": "nogal",
+    "familia": "material",
+    "nombre": {
+      "es": "Nogal",
+      "en": "Walnut",
+      "zh-Hans": "胡桃木"
+    },
+    "descripcion": {
+      "es": "Las vetas oscuras del nogal enmarcan una cinta verde claro.",
+      "en": "Dark walnut grain frames a pale green ribbon.",
+      "zh-Hans": "深色胡桃木纹衬着浅绿色缎带。"
+    },
+    "arte": "marca/iconos/nogal/arte.png",
+    "miniatura-32": "marca/iconos/nogal/miniatura-32.png",
+    "miniatura-16": "marca/iconos/nogal/miniatura-16.png"
+  },
+  {
+    "id": "cuero-cosido",
+    "familia": "material",
+    "nombre": {
+      "es": "Cuero cosido",
+      "en": "Stitched leather",
+      "zh-Hans": "缝线皮革"
+    },
+    "descripcion": {
+      "es": "Las puntadas recorren los bordes del cuero marrón y de la cinta verde.",
+      "en": "Stitches trace the edges of the brown leather and green ribbon.",
+      "zh-Hans": "针脚沿着棕色皮革和绿色缎带的边缘排列。"
+    },
+    "arte": "marca/iconos/cuero-cosido/arte.png",
+    "miniatura-32": "marca/iconos/cuero-cosido/miniatura-32.png",
+    "miniatura-16": "marca/iconos/cuero-cosido/miniatura-16.png"
+  },
+  {
+    "id": "laca",
+    "familia": "material",
+    "nombre": {
+      "es": "Laca",
+      "en": "Lacquer",
+      "zh-Hans": "漆面"
+    },
+    "descripcion": {
+      "es": "Una cinta de oro cruza dos pilares de laca roja brillante.",
+      "en": "A gold ribbon crosses two glossy red lacquer pillars.",
+      "zh-Hans": "金色缎带穿过两根光亮的红漆立柱。"
+    },
+    "arte": "marca/iconos/laca/arte.png",
+    "miniatura-32": "marca/iconos/laca/miniatura-32.png",
+    "miniatura-16": "marca/iconos/laca/miniatura-16.png"
+  },
+  {
+    "id": "aurora",
+    "familia": "material",
+    "nombre": {
+      "es": "Aurora",
+      "en": "Aurora",
+      "zh-Hans": "极光"
+    },
+    "descripcion": {
+      "es": "La cinta pasa del verde al violeta y tiñe de luz el suelo.",
+      "en": "The ribbon fades from green to violet, casting a glow on the ground.",
+      "zh-Hans": "缎带从绿色渐变为紫色，在地面投下彩色光晕。"
+    },
+    "arte": "marca/iconos/aurora/arte.png",
+    "miniatura-32": "marca/iconos/aurora/miniatura-32.png",
+    "miniatura-16": "marca/iconos/aurora/miniatura-16.png"
+  },
+  {
+    "id": "neon",
+    "familia": "material",
+    "nombre": {
+      "es": "Neón",
+      "en": "Neon",
+      "zh-Hans": "霓虹"
+    },
+    "descripcion": {
+      "es": "Una cinta luminosa proyecta un halo verde sobre el fondo negro.",
+      "en": "A glowing ribbon casts a green halo against black.",
+      "zh-Hans": "发光的缎带在黑色背景上投下绿色光晕。"
+    },
+    "arte": "marca/iconos/neon/arte.png",
+    "miniatura-32": "marca/iconos/neon/miniatura-32.png",
+    "miniatura-16": "marca/iconos/neon/miniatura-16.png"
+  },
+  {
+    "id": "arcilla",
+    "familia": "material",
+    "nombre": {
+      "es": "Arcilla",
+      "en": "Clay",
+      "zh-Hans": "陶土"
+    },
+    "descripcion": {
+      "es": "Una cinta de color crema ondula entre dos piezas de terracota.",
+      "en": "A cream ribbon curves between two terracotta blocks.",
+      "zh-Hans": "奶油色缎带在两块陶土之间起伏。"
+    },
+    "arte": "marca/iconos/arcilla/arte.png",
+    "miniatura-32": "marca/iconos/arcilla/miniatura-32.png",
+    "miniatura-16": "marca/iconos/arcilla/miniatura-16.png"
+  },
+  {
+    "id": "papel-plegado",
+    "familia": "material",
+    "nombre": {
+      "es": "Papel plegado",
+      "en": "Folded paper",
+      "zh-Hans": "折纸"
+    },
+    "descripcion": {
+      "es": "Dos bloques de cartulina verde azulado y una tira de papel menta sobre crema.",
+      "en": "Two teal card blocks and a strip of mint paper on cream.",
+      "zh-Hans": "两块青色卡纸与一条薄荷绿纸带，衬着奶油色背景。"
+    },
+    "arte": "marca/iconos/papel-plegado/arte.png",
+    "miniatura-32": "marca/iconos/papel-plegado/miniatura-32.png",
+    "miniatura-16": "marca/iconos/papel-plegado/miniatura-16.png"
+  },
+  {
+    "id": "relieve-blanco",
+    "familia": "material",
+    "nombre": {
+      "es": "Relieve blanco",
+      "en": "White relief",
+      "zh-Hans": "白色浮雕"
+    },
+    "descripcion": {
+      "es": "Las sombras perfilan los pilares y la cinta blancos sobre un fondo gris azulado.",
+      "en": "Shadows outline the white pillars and ribbon against blue-grey.",
+      "zh-Hans": "蓝灰色背景上，阴影勾勒出白色立柱和缎带的轮廓。"
+    },
+    "arte": "marca/iconos/relieve-blanco/arte.png",
+    "miniatura-32": "marca/iconos/relieve-blanco/miniatura-32.png",
+    "miniatura-16": "marca/iconos/relieve-blanco/miniatura-16.png"
+  },
+  {
+    "id": "plano",
+    "familia": "vector",
+    "nombre": {
+      "es": "Plano",
+      "en": "Flat",
+      "zh-Hans": "纯色"
+    },
+    "descripcion": {
+      "es": "Caras planas en tres tonos de verde azulado y una cinta de color menta.",
+      "en": "Three shades of teal define the flat faces beneath a mint ribbon.",
+      "zh-Hans": "三种深浅不同的青色块面衬着薄荷绿色缎带。"
+    },
+    "arte": "marca/iconos/plano/arte.svg",
+    "miniatura-32": "marca/iconos/plano/miniatura-32.png",
+    "miniatura-16": "marca/iconos/plano/miniatura-16.png"
+  },
+  {
+    "id": "linea-tecnica",
+    "familia": "vector",
+    "nombre": {
+      "es": "Línea técnica",
+      "en": "Technical line",
+      "zh-Hans": "技术线稿"
+    },
+    "descripcion": {
+      "es": "Líneas de color menta dibujan los pilares sobre azul marino.",
+      "en": "Mint outlines trace the pillars on a navy background.",
+      "zh-Hans": "薄荷绿色线条在深蓝色背景上勾勒出立柱。"
+    },
+    "arte": "marca/iconos/linea-tecnica/arte.svg",
+    "miniatura-32": "marca/iconos/linea-tecnica/miniatura-32.png",
+    "miniatura-16": "marca/iconos/linea-tecnica/miniatura-16.png"
+  },
+  {
+    "id": "pixel",
+    "familia": "vector",
+    "nombre": {
+      "es": "Píxel",
+      "en": "Pixel",
+      "zh-Hans": "像素"
+    },
+    "descripcion": {
+      "es": "Los pilares y la cinta, dibujados a cuadros como en un juego clásico.",
+      "en": "Pillars and ribbon drawn in squares, like a classic video game.",
+      "zh-Hans": "立柱和缎带由方格拼成，宛如经典电子游戏。"
+    },
+    "arte": "marca/iconos/pixel/arte.svg",
+    "miniatura-32": "marca/iconos/pixel/miniatura-32.png",
+    "miniatura-16": "marca/iconos/pixel/miniatura-16.png"
+  }
+]

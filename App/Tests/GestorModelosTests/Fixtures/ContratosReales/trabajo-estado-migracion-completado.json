@@ -1,0 +1,77 @@
+{
+  "version_contrato": 1,
+  "job_id": "bd9e3371",
+  "tipo": "autopiloto",
+  "estado": "completado",
+  "paso": "completado",
+  "progreso": {
+    "hechos": 2,
+    "total": 5,
+    "unidad": "pasos"
+  },
+  "aplazado": null,
+  "vista_previa": null,
+  "salidas": [],
+  "hijos": [],
+  "plan_id": "075592f8c30843a7",
+  "huella": "sha256:eddc92c52577e93b8fee83cb6d4015ca61046172ee7dc05bfa412c64cd48d7d5",
+  "comprobacion": {
+    "comfyui": "correcto",
+    "mflux": "correcto",
+    "mlx-audio": "correcto"
+  },
+  "rollback": null,
+  "cancelable": false,
+  "error": null,
+  "modo": "migrar",
+  "migracion": {
+    "ensayo": null,
+    "pruebas_motor": {
+      "comfyui": {
+        "estado": "ok",
+        "detalle": "ComfyUI 0.46.0 arranca en 127.0.0.1:8870 con MPS (--offline, sin nodos de pago ni personalizados, guardia activa); 702 nodos; las 26 plantillas encajan con sus entradas; sin modelo"
+      },
+      "mflux": {
+        "estado": "ok",
+        "detalle": "MFLUX 0.24.0 importa con MLX en Device(gpu, 0); mflux-generate responde; sin modelo"
+      },
+      "mlx-audio": {
+        "estado": "ok",
+        "detalle": "mlx-audio 0.6.8 importa con MLX en Device(gpu, 0); TTS, STT y música responden; sin modelo"
+      }
+    },
+    "funcional": {
+      "comfyui": {
+        "estado": "ok",
+        "job_id": "3dbba994",
+        "detalle": "",
+        "salidas": [
+          "/Volumes/DiscoTrabajo/AI/generaciones/imagen/2026-11-25/3dbba994/salida_00001_.png"
+        ]
+      },
+      "mflux": {
+        "estado": "ok",
+        "job_id": "e9bfb053",
+        "detalle": "",
+        "salidas": [
+          "/Volumes/DiscoTrabajo/AI/generaciones/imagen/2026-11-25/e9bfb053/salida.png"
+        ]
+      },
+      "mlx-audio": {
+        "estado": "ok",
+        "job_id": "ac3c42ad",
+        "detalle": "",
+        "salidas": [
+          "/Volumes/DiscoTrabajo/AI/generaciones/audio_voz/2026-11-25/ac3c42ad/salida.wav"
+        ]
+      }
+    },
+    "origenes_conservados": {
+      "comfyui": "/Users/usuario-prueba/AI/runtimes/comfyui.antes-nvme-20261125-110530",
+      "mflux": "/Users/usuario-prueba/AI/runtimes/mflux.antes-nvme-20261125-110530",
+      "mlx-audio": "/Users/usuario-prueba/AI/runtimes/mlx-audio.antes-nvme-20261125-110530"
+    },
+    "vuelta_atras": null,
+    "cancelado_tras_conmutar": null
+  }
+}

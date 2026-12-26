@@ -1,0 +1,57 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}-I${IFS}"$0"${IFS}"$@"
+"""Lo que la app necesita del backend mientras cambia de versión.
+
+`pedir` contesta con una línea JSON, `{"libre": true|false, "motivo": null|"trabajo"|"descarga"|"motores"}`. Con el turno concedido sigue en
+marcha, y con él los candados que apartan al vigilante y a los actualizadores de motores, hasta que se le cierra la entrada.
+
+`anotar` deja en Actividad que la app cambió de versión o que la nueva no se pudo abrir.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import select
+import sys
+
+sys.dont_write_bytecode = True   # un .pyc dentro de Brida.app invalida su firma
+sys.path.insert(0, os.environ.get("GESTOR_LIB") or os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+
+AYUDA = """uso: brida-turno pedir
+     brida-turno anotar instalada|revertida <versión> <versión anterior>
+
+pedir   dice si Brida puede cambiar de versión ahora y, si puede, aparta el mantenimiento hasta que se cierre la entrada
+anotar  lo apunta en Actividad"""
+VERSION = re.compile(r"[0-9]{1,9}(\.[0-9]{1,9}){0,5}(-[0-9A-Za-z.-]{1,40})?")
+
+
+def pedir() -> int:
+    from gestor_modelos import turno_app
+    try:
+        with turno_app.turno() as motivo:
+            print(json.dumps({"libre": motivo is None, "motivo": motivo}), flush=True)
+            if motivo is None:
+                select.select([sys.stdin], [], [], turno_app.DURACION_MAXIMA_S)
+        return 0
+    except Exception as error:  # noqa: BLE001 — sin saber qué hay en marcha no se cambia nada
+        print(f"brida-turno: {type(error).__name__}", file=sys.stderr)
+        return 1
+
+
+def main(argumentos: list[str]) -> int:
+    if argumentos in (["-h"], ["--help"]):
+        print(AYUDA)
+        return 0
+    if argumentos == ["pedir"]:
+        return pedir()
+    if len(argumentos) == 4 and argumentos[0] == "anotar" and argumentos[1] in ("instalada", "revertida") \
+            and all(VERSION.fullmatch(v) for v in argumentos[2:]):
+        from gestor_modelos import operaciones
+        operaciones.registrar_version_app(*argumentos[1:])
+        return 0
+    print(AYUDA, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

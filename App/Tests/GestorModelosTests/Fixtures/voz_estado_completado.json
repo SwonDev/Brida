@@ -1,0 +1,28 @@
+{
+  "version_contrato": 1,
+  "job_id": "voz-914",
+  "tipo": "audio_voz",
+  "estado": "completado",
+  "paso": "terminado",
+  "progreso": {
+    "hechos": 1,
+    "total": 1
+  },
+  "salidas": [
+    {
+      "ruta": "/Volumes/DiscoTrabajo/AI/generaciones/audio_voz/2026-11-25/voz-914/salida.wav",
+      "mime": "audio/wav",
+      "bytes": 72044
+    }
+  ],
+  "aplazado": null,
+  "cancelable": false,
+  "error": null,
+  "metricas": {
+    "duracion_audio_s": 1.5,
+    "factor_tiempo_real": 9.6,
+    "muestreo_hz": 24000,
+    "memoria_pico_gib": 2.1,
+    "duracion_s": 0.16
+  }
+}

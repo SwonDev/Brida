@@ -1,0 +1,21 @@
+{
+ "omlx": "0.8.4",
+ "mlx-serve": "26.11.4-pre-release.1",
+ "qwegn": "0.47.0",
+ "llamacpp": "b12855",
+ "atomic": "rama-e110381",
+ "ollama": "v0.40.19",
+ "megakernel": "c-95e315c",
+ "splash": "1.7.4",
+ "mtplx": "2.13.3",
+ "strata": "0.1.70",
+ "mlx-vlm": "0.8.1",
+ "comfyui": "v0.46.0",
+ "mflux": "0.24.0",
+ "mlx-audio": "0.6.8",
+ "acestep": "v0.1.8",
+ "idol-sdk": "c-8db7003",
+ "haru-mlx": "c-7fe6b76",
+ "seed-vc": "c-51383ef",
+ "llamacpp-prism": "prism-b12178-03ec600"
+}

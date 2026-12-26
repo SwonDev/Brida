@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Muestra sintética de X: inicio con dos publicaciones seguidas (fixture de prueba)</title>
+</head>
+<body>
+  <main>
+    <article data-testid="tweet">
+      <div data-testid="User-Name"><a href="/usuario">Usuario de prueba</a></div>
+      <a href="/usuario/status/1001"><time datetime="2026-11-27T10:15:00.000Z">27 nov</time></a>
+      <div data-testid="tweetText">Primera publicación de la mañana, sin relación con la siguiente.</div>
+      <div role="group"><span>Responder</span></div>
+    </article>
+    <article data-testid="tweet">
+      <div data-testid="User-Name"><a href="/usuario">Usuario de prueba</a></div>
+      <a href="/usuario/status/1002"><time datetime="2026-11-27T10:17:00.000Z">27 nov</time></a>
+      <div data-testid="tweetText">Segunda publicación, del mismo autor, en el inicio: no es continuación.</div>
+      <div role="group"><span>Responder</span></div>
+    </article>
+  </main>
+</body>
+</html>

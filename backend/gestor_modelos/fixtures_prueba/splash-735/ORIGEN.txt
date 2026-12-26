@@ -1,0 +1,12 @@
+Fixture de humo de Splash #735
+
+- `splash-735-config.json` procede de `thinkingmachines/Inkling-2-Mini/config.json`, revisión `5703cc202c340ac1bfcaa761345d5fd4cfc1d21c`.
+- `splash-735-headers/Inkling-2-Mini-IQ4_NL.gguf` conserva únicamente la cabecera GGUF del fichero homónimo de `ggml-org/Inkling-2-Mini-GGUF`, revisión `0bdc580634ceac4c4d921f452777bf44228de9af`. Se retiraron los metadatos `tokenizer.*` para reducir el fixture; permanecen los metadatos de arquitectura y los 704 descriptores de tensor. No contiene datos de tensores ni pesos.
+- La fuente original mide 17 627 940 768 bytes; el fixture GGUF de cabecera mide 48 544 bytes. No se descargaron pesos.
+- Se verificó el fixture con el ejecutable firmado de Splash 1.8.2 obtenido de su release oficial: `engine/splash model-check gguf none <config> <headers>` devolvió código 0 y familia `Inkling-2-Mini`.
+
+Fuentes:
+
+- https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/5703cc202c340ac1bfcaa761345d5fd4cfc1d21c/config.json
+- https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/blob/0bdc580634ceac4c4d921f452777bf44228de9af/Inkling-2-Mini-IQ4_NL.gguf
+- https://github.com/incoai/splash/releases/tag/1.8.2

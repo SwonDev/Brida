@@ -1,0 +1,24 @@
+{
+ "id": "voxtral-stt",
+ "version": 1,
+ "motor": "mlx-audio",
+ "tipo": "audio_voz",
+ "ejecutor": "voz",
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": true,
+ "carpeta_modelo": null,
+ "modo": "stt",
+ "familias": [
+  "voxtral_realtime"
+ ],
+ "requiere_prompt": false,
+ "entradas_requeridas": [
+  "audio"
+ ],
+ "descripcion": "Voxtral Mini 4B Realtime: voz a texto por lotes (idioma automático).",
+ "modelo_oficial": {
+  "nombre": "Voxtral Mini 4B Realtime"
+ },
+ "parametros": {}
+}

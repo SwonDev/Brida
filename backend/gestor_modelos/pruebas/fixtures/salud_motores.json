@@ -1,0 +1,32 @@
+{
+  "mlx-serve": {
+    "/health": [200, {"status": "ok"}],
+    "/v1/models": [200, {"object": "list", "data": [{"id": "{modelo}", "object": "model", "created": 1798041381, "owned_by": "mlx-serve", "loaded": true, "state": "ready"}]}],
+    "/slots": [404, {"error": {"message": "Unknown endpoint", "type": "not_found", "param": null, "code": 404}}]
+  },
+  "splash": {
+    "/health": [200, {"status": "ok"}],
+    "/v1/models": [200, {"object": "list", "data": [{"id": "{modelo}", "object": "model", "created": 0, "owned_by": "splash", "vision": true}]}],
+    "/slots": [404, {"error": {"message": "not found", "type": "not_found"}}]
+  },
+  "llamacpp": {
+    "/health": [200, {"status": "ok"}],
+    "/v1/models": [200, {"object": "list", "data": [{"id": "{modelo}", "object": "model", "owned_by": "llamacpp"}]}],
+    "/slots": [200, [{"id": 0, "is_processing": false}, {"id": 1, "is_processing": false}]]
+  },
+  "omlx": {
+    "/health": [200, {"status": "healthy", "default_model": "{modelo}", "engine_pool": {"model_count": 1, "loaded_count": 1, "final_ceiling": 37589496528, "current_model_memory": 5368709120}, "mcp": null, "pid": 22819}],
+    "/v1/models": [200, {"object": "list", "data": [{"id": "{modelo}", "object": "model", "created": 1798041381, "owned_by": "omlx", "max_model_len": 32768}]}],
+    "/slots": [404, {"detail": "Not Found"}]
+  },
+  "uzu": {
+    "/health": [404, {}],
+    "/v1/models": [200, {"object": "list", "data": [{"id": "{modelo}", "object": "model"}]}],
+    "/slots": [404, {}]
+  },
+  "arrancando": {
+    "llamacpp": [503, {"error": {"message": "Loading model", "type": "unavailable_error", "code": 503}}],
+    "omlx": [503, {"status": "loading", "default_model": "{modelo}", "engine_pool": null, "mcp": null, "pid": 22819}],
+    "splash": [503, {"status": "engine_exit_overdue"}]
+  }
+}

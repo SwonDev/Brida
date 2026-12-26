@@ -1,0 +1,32 @@
+Cabecera GGUF sintética para pruebas (sin origen externo).
+
+Fichero: cabecera-sintetica.gguf.bin (227 bytes).
+SHA-256: 6c8dbb0fb02263e41c93d1dc060bcde309d42a6db64edf382d537a380d14975f
+
+Qué es: una cabecera GGUF v3 mínima inventada en el propio repositorio para
+comprobar que `gguf_cabecera.analizar` y `modelo_metadatos.extraer_gguf` leen un
+preámbulo válido. No es un corte de ningún modelo ni procede de ningún archivo
+descargado: no hay pesos detrás ni procedencia externa que acreditar.
+
+Cómo se regenera (determinista, sin dependencias):
+    python3 - <<'PY'
+    import struct
+    def cadena(s):
+        b = s.encode("utf-8")
+        return struct.pack("<Q", len(b)) + b
+    partes = [b"GGUF", struct.pack("<I", 3), struct.pack("<Q", 1), struct.pack("<Q", 5)]
+    def entrada(clave, tipo, valor):
+        partes.append(cadena(clave) + struct.pack("<I", tipo))
+        partes.append(cadena(valor) if tipo == 8 else struct.pack("<I", valor))
+    entrada("general.architecture", 8, "demo")
+    entrada("general.name", 8, "sintetico-q8_0")
+    entrada("general.file_type", 4, 7)
+    entrada("tokenizer.ggml.model", 8, "llama")
+    entrada("demo.context_length", 4, 32768)
+    open("cabecera-sintetica.gguf.bin", "wb").write(b"".join(partes))
+    PY
+
+Qué fija: magia GGUF, versión 3, un tensor declarado, arquitectura «demo»,
+nombre «sintetico-q8_0», tipo de archivo 7 (Q8_0), modelo de tokenizador «llama»
+y contexto 32768. Lo usa `pruebas/test_modelo_metadatos.py`
+(`TestExtraerGguf.test_cabecera_sintetica`).

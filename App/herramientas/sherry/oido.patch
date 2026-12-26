@@ -1,0 +1,70 @@
+diff --git a/tools/mtmd/models/cohere-asr-v2.cpp b/tools/mtmd/models/cohere-asr-v2.cpp
+index c018813..46a9b8f 100644
+--- a/tools/mtmd/models/cohere-asr-v2.cpp
++++ b/tools/mtmd/models/cohere-asr-v2.cpp
+@@ -90,7 +90,20 @@ ggml_cgraph * mtmd_graph_cohere_asr_v2::build() {
+     cur = build_norm(cur, model.post_ln_w, nullptr, NORM_TYPE_RMS, eps, -1);
+     cb(cur, "encoder_out", -1);
+ 
+-    cur = build_mm(model.mm_fc_w, cur);
++    if (model.mm_fc_w) {
++        cur = build_mm(model.mm_fc_w, cur);
++    } else {
++        // SherryOmni: an odd last frame is paired with zeros
++        if (n_pos % 2) {
++            cur = ggml_pad(ctx0, cur, 0, 1, 0, 0);
++        }
++        cur = ggml_reshape_2d(ctx0, cur, 2 * n_embd, cur->ne[1] / 2);
++        cur = build_norm(cur, model.mm_norm_pre_w, nullptr, NORM_TYPE_RMS, 1e-6f, -1);
++        cur = ggml_mul(ctx0, ggml_silu(ctx0, build_mm(model.mm_0_w, cur)), build_mm(model.mm_1_w, cur));
++        cur = build_norm(cur, model.mm_norm_mid_w, nullptr, NORM_TYPE_RMS, 1e-6f, -1);
++        cur = build_mm(model.mm_2_w, cur);
++        cur = build_norm(cur, model.mm_post_norm_w, nullptr, NORM_TYPE_RMS, 1e-6f, -1);
++    }
+     cb(cur, "projected", -1);
+ 
+     ggml_build_forward_expand(gf, cur);
+diff --git a/tools/mtmd/mtmd-model.cpp b/tools/mtmd/mtmd-model.cpp
+index d770d24..ba98038 100644
+--- a/tools/mtmd/mtmd-model.cpp
++++ b/tools/mtmd/mtmd-model.cpp
+@@ -4495,7 +4495,16 @@ struct mtmd_model_loader {
+                         layer.ff_down_1_b = get_tensor(mtmd_format(TN_FFN_DOWN_1, prefix, il, "bias"));
+                     }
+ 
+-                    model.mm_fc_w = get_tensor(mtmd_format(TN_MM_AUDIO_FC, "weight"));
++                    model.mm_fc_w = get_tensor(mtmd_format(TN_MM_AUDIO_FC, "weight"), false);
++                    if (!model.mm_fc_w) {
++                        // SherryOmni: pairs of frames through a gated MLP instead of the linear bridge
++                        model.mm_norm_pre_w  = get_tensor(mtmd_format(TN_MM_NORM_PRE, "weight"));
++                        model.mm_0_w         = get_tensor(mtmd_format(TN_MM_AUDIO_MLP, 0, "weight")); // gate
++                        model.mm_1_w         = get_tensor(mtmd_format(TN_MM_AUDIO_MLP, 1, "weight")); // value
++                        model.mm_norm_mid_w  = get_tensor(mtmd_format(TN_MM_NORM_MID, "weight"));
++                        model.mm_2_w         = get_tensor(mtmd_format(TN_MM_AUDIO_MLP, 2, "weight"));
++                        model.mm_post_norm_w = get_tensor(mtmd_format(TN_MM_AUDIO_MLP_NORM, 0, "weight")); // output scale folded in
++                    }
+                 } break;
+             case PROJECTOR_TYPE_NEMOTRON_TRANSCRIBE:
+                 {
+@@ -5388,6 +5397,9 @@ int mtmd_model::n_output_tokens(const mtmd_image_f32 * img, bool is_video) const
+         case PROJECTOR_TYPE_COHERE_ASR_V2:
+             {
+                 n_patches = (img->nx() + (params.subsampling_factor - 1)) / params.subsampling_factor;
++                if (proj_type == PROJECTOR_TYPE_COHERE_ASR_V2 && !mm_fc_w) {
++                    n_patches = (n_patches + 1) / 2; // SherryOmni: one token per pair of frames
++                }
+             } break;
+         case PROJECTOR_TYPE_GEMMA4UA:
+             {
+@@ -5589,9 +5601,10 @@ int mtmd_model::n_mmproj_embd() const {
+             return mm_3_w->ne[1];
+         case PROJECTOR_TYPE_LLAMA4:
+             return mm_model_proj->ne[1];
++        case PROJECTOR_TYPE_COHERE_ASR_V2:
++            return mm_fc_w ? mm_fc_w->ne[1] : mm_2_w->ne[1];
+         case PROJECTOR_TYPE_QWEN2A:
+         case PROJECTOR_TYPE_NEMOTRON_TRANSCRIBE:
+-        case PROJECTOR_TYPE_COHERE_ASR_V2:
+             return mm_fc_w->ne[1];
+         case PROJECTOR_TYPE_QWEN3A:
+         case PROJECTOR_TYPE_FISH_RT_A:

@@ -1,0 +1,12 @@
+html {
+	background: var(--tv-bg);
+}
+body {
+	margin: 0;
+}
+.bt-panel {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	overflow: clip;
+}

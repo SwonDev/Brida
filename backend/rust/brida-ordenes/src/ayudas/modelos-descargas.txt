@@ -1,0 +1,9 @@
+Trabajador de la cola de descargas del gestor de modelos.
+
+Lo lanza `modelos-control descargar-modelo` (por el comando de acceso, que puede escribir en la raíz de datos) y procesa la
+cola de ~/.local/state/modelos-motores/descargas.json de uno en uno: descarga verificada a la raíz de datos y alta
+automática (chat: prueba sin publicar y override; imagen: catálogo de imagen y su servicio).
+
+Uso: modelos-descargas                 procesa la cola y termina
+     modelos-descargas --pendientes    reintenta las altas que quedaron pendientes de prueba
+     modelos-descargas --pendientes --concurrente <id>   y mide ese alta aunque otro modelo esté respondiendo

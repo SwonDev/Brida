@@ -1,0 +1,5 @@
+{"ts": "2026-11-30T10:19:03+00:00", "herramienta": "mcp__brida_estado", "nivel": "lectura", "argumentos": {}, "estado": "ejecutada", "detalle": null, "confirmado_por": null, "confirmacion_id": null}
+{"ts": "2026-11-30T10:19:41+00:00", "herramienta": "mcp__brida_ui_navegar", "nivel": "accion", "argumentos": {"objetivo": "motores"}, "estado": "pendiente", "detalle": "Abre la sección «Motores» en Brida.", "confirmado_por": null, "confirmacion_id": "abcdefghijklmnop1234"}
+{"ts": "2026-11-30T10:20:07+00:00", "herramienta": "mcp__brida_ui_navegar", "nivel": "accion", "argumentos": {"objetivo": "motores"}, "estado": "aprobada", "detalle": "Abre la sección «Motores» en Brida.", "confirmado_por": "app", "confirmacion_id": "abcdefghijklmnop1234"}
+{"ts": "2026-11-30T10:21:12+00:00", "herramienta": "mcp__brida_ui_navegar", "nivel": "accion", "argumentos": {"objetivo": "prohibido"}, "estado": "denegada", "detalle": "destino prohibido por la política de Brida", "confirmado_por": null, "confirmacion_id": null}
+{"ts": "2026-11-28T15:2

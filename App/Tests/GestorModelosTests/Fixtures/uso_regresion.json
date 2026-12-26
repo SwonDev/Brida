@@ -1,0 +1,100 @@
+{
+  "version_contrato": 1,
+  "error": null,
+  "dias": 7.0,
+  "filas": [
+    {
+      "periodo": "2026-11-24T08",
+      "modelo": "qwen3.5-0.8b",
+      "motor": "omlx",
+      "version": "0.8.3",
+      "peticiones": 2,
+      "prompt_tokens": 16,
+      "completion_tokens": 9,
+      "cached_tokens": 0,
+      "prompt_tokens_con_cache": 16,
+      "ttft_medio_s": 1.927,
+      "ttft_max_s": 3.793,
+      "prefill_medio_s": 1.927,
+      "prefill_tok_s": 4.153,
+      "decode_tok_s": 76.56,
+      "tasa_cache": 0.0,
+      "informa_cache": 0.5
+    },
+    {
+      "periodo": "2026-11-24T10",
+      "modelo": "inkling-2-mini",
+      "motor": "mtplx",
+      "version": "2.13.3",
+      "peticiones": 43,
+      "prompt_tokens": 5936999,
+      "completion_tokens": 18796,
+      "cached_tokens": 5544155,
+      "prompt_tokens_con_cache": 5936999,
+      "ttft_medio_s": 7.785,
+      "ttft_max_s": 57.293,
+      "prefill_medio_s": 6.001,
+      "prefill_tok_s": 1525.16,
+      "decode_tok_s": 56.596,
+      "tasa_cache": 0.934,
+      "informa_cache": 1.0
+    },
+    {
+      "periodo": "2026-11-24T11",
+      "modelo": "inkling-2-mini",
+      "motor": "mtplx",
+      "version": "2.13.4",
+      "peticiones": 43,
+      "prompt_tokens": 5936999,
+      "completion_tokens": 18796,
+      "cached_tokens": 3634044,
+      "prompt_tokens_con_cache": 5936999,
+      "ttft_medio_s": 7.785,
+      "ttft_max_s": 57.293,
+      "prefill_medio_s": 6.001,
+      "prefill_tok_s": 1525.16,
+      "decode_tok_s": 56.596,
+      "tasa_cache": 0.612,
+      "informa_cache": 1.0
+    }
+  ],
+  "cache": [
+    {
+      "modelo": "inkling-2-mini",
+      "motor": "mtplx",
+      "version": "2.13.3",
+      "peticiones": 43,
+      "informa_cache": true,
+      "tasa_cache": 0.934,
+      "desde": "2026-11-24",
+      "hasta": "2026-11-24",
+      "ttft_medio_s": 5.1,
+      "mas_lento": false
+    },
+    {
+      "modelo": "qwen3.5-0.8b",
+      "motor": "omlx",
+      "version": "0.8.3",
+      "peticiones": 2,
+      "informa_cache": true,
+      "tasa_cache": 0.0,
+      "desde": "2026-11-24",
+      "hasta": "2026-11-24"
+    },
+    {
+      "modelo": "inkling-2-mini",
+      "motor": "mtplx",
+      "version": "2.13.4",
+      "peticiones": 43,
+      "informa_cache": true,
+      "tasa_cache": 0.612,
+      "desde": "2026-11-24",
+      "hasta": "2026-11-24",
+      "ttft_medio_s": 8.4,
+      "mas_lento": true
+    }
+  ],
+  "regresiones": [
+    "inkling-2-mini / mtplx 2.13.4: tasa de caché 0.612 frente a 0.934 de 2.13.3"
+  ]
+}

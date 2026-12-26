@@ -1,0 +1,3331 @@
+{
+ "_nota": "Registro de motores del gestor v2. «actualizador»: lo instala y actualiza su script de siempre; este registro solo lo describe. «registro»: lo instala y actualiza motores.py desde su origen oficial con hash obligatorio. «conocido»: candidato documentado sin adaptador todavía (no se instala solo).",
+ "omlx": {
+  "nombre": "oMLX",
+  "tipo": "chat",
+  "formatos": [
+   "mlx",
+   "hf-safetensors"
+  ],
+  "gestion": "registro",
+  "clase": "runtime_dedicado",
+  "carpeta": "omlx-registro",
+  "binario": ".venv/bin/omlx",
+  "binario_legado": "~/AI/runtimes/omlx/actual/bin/omlx",
+  "licencia": "Apache-2.0",
+  "requiere": {
+   "herramientas_apple": true
+  },
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/omlx.lock",
+   "suministro": {
+     "version": "0.8.4",
+     "commit": "bc55984ab090682c2ea90876f5e64afe5cfd67a4"
+   },
+   "tipo": "github-release",
+   "repo": "jundot/omlx",
+   "asset": "^omlx-[0-9]+(\\.[0-9]+)+-cp312-cp312-macosx_15_0_universal2\\.whl$",
+   "verificacion": "digest",
+   "formato": "rueda",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "0.8.4"
+  },
+  "humo": "omlx",
+  "nota": "Servidor MLX con caché KV paginada en SSD. Se instala y actualiza por `motor instalar` desde la rueda cp312 de su release, con el sha256 publicado y el canal «última estable verificada» (`version_fijada` es la última verificada de fábrica; el actualizador instala por etapas la nueva estable con digest y solo si el humo pasa avanza la verificada, conservando la anterior; un pin deliberado se declara con `origen.congelada` y motivo); el árbol del registro vive en AI/runtimes/omlx-registro y convive con el que deja el actualizador antiguo en AI/runtimes/omlx mientras su script siga programado. El adaptador del gestor (adaptador_omlx.py) lo publica solo en 127.0.0.1 con base, modelos, temporales y caché SSD bajo la raíz configurable (AI/omlx/gestor), y la guardia del propio oMLX limita la memoria. El humo arranca el servidor sin modelo."
+ },
+ "mtplx": {
+  "nombre": "MTPLX",
+  "tipo": "chat",
+  "formatos": [
+   "mtplx"
+  ],
+  "gestion": "registro",
+  "carpeta": "mtplx",
+  "binario": ".venv/bin/mtplx",
+  "binario_legado": "~/.local/share/uv/tools/mtplx/bin/mtplx",
+  "licencia": "Apache-2.0",
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/mtplx.lock",
+   "suministro": {
+     "version": "3.1.0",
+     "commit": "e7d32597646a98a00f74c04d64ec6c46961f068a"
+   },
+   "tipo": "pypi",
+   "paquete": "mtplx",
+   "repo": "youssofal/MTPLX",
+   "python_binario": "3.13",
+   "adicionales": ["mlx-lm>=0.31,<0.32"],
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "3.1.0",
+   "verificacion": "`motor instalar` verifica el sha256 publicado por PyPI para la rueda exacta y compila dependencias con hashes en un lock; solo instala ruedas. No se declara una atestación PEP 740 sin verificarla."
+  },
+  "clase": "motor",
+  "humo": "mtplx",
+  "nota": "MTPLX 3 se instala y actualiza por `motor instalar` en un venv propio bajo la raíz de runtimes configurada; usa el uv declarado por Brida y conserva la ruta de uv-tools anterior como alternativa hasta que una versión propia pase el humo. No mueve ni borra packs, cachés ni sesiones. La API permanece en loopback. El paquete distribuye seis presets oficiales de Qwen4 35B-A3B; el drafter automático usa la caché Hugging Face confinada a la raíz de modelos.",
+  "modelos_conocidos": [
+   {"id":"qwen4-35b-a3b-bare-speed","nombre":"Qwen4 35B-A3B · Bare-Speed (BF16)","repo":"Youssofal/Qwen4-35B-A3B-MTPLX-Bare-Speed","formato":"mtplx","precision":"bf16","preset":"Bare-Speed","modalidad":"texto","descripcion":{"es":"Pack oficial de Qwen4 35B-A3B para MTPLX, preset Bare-Speed en BF16.","en":"Official Qwen4 35B-A3B pack for MTPLX, Bare-Speed preset in BF16."}},
+   {"id":"qwen4-35b-a3b-optimized-speed","nombre":"Qwen4 35B-A3B · Optimized-Speed (BF16)","repo":"Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Speed","formato":"mtplx","precision":"bf16","preset":"Optimized-Speed","modalidad":"texto","descripcion":{"es":"Pack oficial de Qwen4 35B-A3B para MTPLX, preset Optimized-Speed en BF16.","en":"Official Qwen4 35B-A3B pack for MTPLX, Optimized-Speed preset in BF16."}},
+   {"id":"qwen4-35b-a3b-optimized-quality","nombre":"Qwen4 35B-A3B · Optimized-Quality (BF16)","repo":"Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality","formato":"mtplx","precision":"bf16","preset":"Optimized-Quality","modalidad":"texto","descripcion":{"es":"Pack oficial de Qwen4 35B-A3B para MTPLX, preset Optimized-Quality en BF16.","en":"Official Qwen4 35B-A3B pack for MTPLX, Optimized-Quality preset in BF16."}},
+   {"id":"qwen4-35b-a3b-bare-speed-fp16","nombre":"Qwen4 35B-A3B · Bare-Speed (FP16)","repo":"Youssofal/Qwen4-35B-A3B-MTPLX-Bare-Speed-FP16","formato":"mtplx","precision":"fp16","preset":"Bare-Speed","modalidad":"texto","descripcion":{"es":"Pack oficial de Qwen4 35B-A3B para MTPLX, preset Bare-Speed en FP16.","en":"Official Qwen4 35B-A3B pack for MTPLX, Bare-Speed preset in FP16."}},
+   {"id":"qwen4-35b-a3b-optimized-speed-fp16","nombre":"Qwen4 35B-A3B · Optimized-Speed (FP16)","repo":"Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Speed-FP16","formato":"mtplx","precision":"fp16","preset":"Optimized-Speed","modalidad":"texto","descripcion":{"es":"Pack oficial de Qwen4 35B-A3B para MTPLX, preset Optimized-Speed en FP16.","en":"Official Qwen4 35B-A3B pack for MTPLX, Optimized-Speed preset in FP16."}},
+   {"id":"qwen4-35b-a3b-optimized-quality-fp16","nombre":"Qwen4 35B-A3B · Optimized-Quality (FP16)","repo":"Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality-FP16","formato":"mtplx","precision":"fp16","preset":"Optimized-Quality","modalidad":"texto","descripcion":{"es":"Pack oficial de Qwen4 35B-A3B para MTPLX, preset Optimized-Quality en FP16.","en":"Official Qwen4 35B-A3B pack for MTPLX, Optimized-Quality preset in FP16."}}
+  ],
+  "drafter": {"repo":"RadixArk/Qwen4-35B-A3B-Dflash2","almacenamiento":"raiz_modelos","cachés":["HF_HOME","HF_HUB_CACHE","HF_XET_CACHE","HF_ASSETS_CACHE","XDG_CACHE_HOME","TMPDIR"]},
+  "atribucion": {"texto":"Powered by MTPLX","url":"https://github.com/youssofal/mtplx"}
+ },
+ "mlx-serve": {
+  "nombre": "MLX-Serve",
+  "tipo": "chat",
+  "formatos": [
+   "mlx",
+   "gguf"
+  ],
+  "gestion": "actualizador",
+  "actualizador": "runtimes-locales",
+  "binario": "~/AI/runtimes/mlx-serve/actual/mlx-serve",
+  "licencia": "MIT",
+  "origen": {
+   "tipo": "github-release",
+   "repo": "ddalcu/mlx-serve",
+   "verificacion": "digest",
+   "mantenedor": "runtimes-locales"
+  },
+  "clase": "motor",
+  "mantenimiento": {
+   "estado": "verificado",
+   "fuente": {
+    "tipo": "github_release",
+    "ref": "ddalcu/mlx-serve"
+   },
+   "version": "ultima_estable",
+   "verificacion": {
+    "tipo": "digest_asset_publicado"
+   },
+   "rollback": {
+    "mecanismo": "enlaces actual/anterior conservados; si el arranque falla se restauran y la versión queda vetada",
+    "probado": true
+   },
+   "responsable": "runtimes-locales"
+  }
+ },
+ "llamacpp": {
+  "nombre": "llama.cpp",
+  "tipo": "chat",
+  "formatos": [
+   "gguf"
+  ],
+  "gestion": "actualizador",
+  "actualizador": "runtimes-locales",
+  "binario": "~/AI/runtimes/llamacpp/actual/llama-server",
+  "licencia": "MIT",
+  "origen": {
+   "tipo": "github-release",
+   "repo": "ggml-org/llama.cpp",
+   "verificacion": "digest",
+   "mantenedor": "runtimes-locales"
+  },
+  "clase": "motor",
+  "versionado": "compilaciones",
+  "mantenimiento": {
+   "estado": "verificado",
+   "fuente": {
+    "tipo": "github_release",
+    "ref": "ggml-org/llama.cpp"
+   },
+   "version": "ultima_estable",
+   "verificacion": {
+    "tipo": "digest_asset_publicado"
+   },
+   "rollback": {
+    "mecanismo": "enlaces actual/anterior conservados; si el arranque falla se restauran y la versión queda vetada",
+    "probado": true
+   },
+   "canal_estable_excepcional": {
+    "tipo": "compilacion_b_verificada",
+    "patron": "^b[0-9]{5,}$",
+    "verificacion": "digest_asset_publicado",
+    "prueba_humo": "metal"
+   },
+   "responsable": "runtimes-locales"
+  }
+ },
+ "qwegn": {
+  "nombre": "Qwegn",
+  "tipo": "chat",
+  "formatos": [
+   "qwegn"
+  ],
+  "gestion": "actualizador",
+  "actualizador": "qwegn-actualizar",
+  "binario": "~/AI/runtimes/qwegn/actual/qwg",
+  "licencia": "Apache-2.0",
+  "requiere": {
+   "herramientas_apple": true
+  },
+  "origen": {
+   "tipo": "github-tag",
+   "repo": "qwegnai/qwegn",
+   "verificacion": "compilado desde el commit del tag"
+  },
+  "clase": "motor",
+  "mantenimiento": {
+   "estado": "verificado",
+   "fuente": {
+    "tipo": "github_release",
+    "ref": "qwegnai/qwegn"
+   },
+   "version": "ultima_estable",
+   "verificacion": {
+    "tipo": "commit_exacto",
+    "referencia": "commit de la etiqueta publicada, según la API de GitHub; el código descargado tiene que estar en ese commit"
+   },
+   "rollback": {
+    "mecanismo": "la carpeta anterior se conserva; si la prueba falla se vuelve a ella y la versión queda vetada",
+    "probado": true
+   },
+   "responsable": "qwegn-actualizar"
+  }
+ },
+ "strata": {
+  "nombre": "Strata",
+  "tipo": "chat",
+  "formatos": [],
+  "gestion": "actualizador",
+  "actualizador": "strata-actualizar",
+  "binario": "~/.local/bin/strata",
+  "licencia": "MIT",
+  "nota": "Sirve perfiles generados con `strata launch`; no se usa para altas automáticas.",
+  "origen": {
+   "tipo": "feed-firmado",
+   "repo": "Niko1221/Strata",
+   "verificacion": "firma del feed oficial"
+  },
+  "clase": "motor",
+  "mantenimiento": {
+   "estado": "verificado",
+   "fuente": {
+    "tipo": "feed_firmado",
+    "ref": "Niko1221/Strata"
+   },
+   "version": "ultima_estable",
+   "verificacion": {
+    "tipo": "firma_ed25519",
+    "referencia": "feed firmado oficial de Strata (claves Ed25519 integradas en strata-actualizar)"
+   },
+   "rollback": {
+    "mecanismo": "«strata components rollback»; Brida comprueba que ha quedado la versión anterior y veta la que falló",
+    "probado": true
+   },
+   "responsable": "strata-actualizar"
+  }
+ },
+ "sd-cpp": {
+  "nombre": "stable-diffusion.cpp",
+  "tipo": "imagen",
+  "formatos": [
+   "imagen-archivo"
+  ],
+  "gestion": "registro",
+  "licencia": "MIT",
+  "binario": "sd-server",
+  "salud": "/v1/models",
+  "origen": {
+   "tipo": "github-release",
+   "repo": "leejet/stable-diffusion.cpp",
+   "asset": "^sd-master-[0-9a-f]{7,40}-bin-Darwin-macOS-[0-9.]+-arm64\\.zip$",
+   "verificacion": "digest",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "master-1221-9e2415c",
+   "ayuda": "--help",
+   "espera_ayuda": "Usage:"
+  },
+  "nota": "API compatible con OpenAI (/v1/images/generations) en un puerto propio; checkpoints y LoRA en safetensors o GGUF.",
+  "clase": "motor",
+  "versionado": "compilaciones"
+ },
+ "mlx-vlm": {
+  "nombre": "MLX-VLM",
+  "tipo": "vlm",
+  "modalidades": [
+   "multimodal"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "licencia": "MIT",
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/mlx-vlm.lock",
+   "suministro": {
+     "version": "0.8.5",
+     "commit": "17b6dd1de772062a1255798e1d6f811c54fae1bd"
+   },
+   "tipo": "pypi",
+   "paquete": "mlx-vlm",
+   "repo": "Neywa-Labs/mlx-vlm",
+   "sha256_rueda": "7c5220d0d69191fca2c1d26713307002fd1a5cf24d32e740a404ed2dc56010e8",
+   "ayuda": "--help",
+   "espera_ayuda": "usage:",
+   "verificacion": "sha256 de la rueda publicado en PyPI; dependencias en un lock con hashes, solo ruedas",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "0.8.5"
+  },
+  "nota": "Chat multimodal efímero (texto + imagen). El registro fija la versión 0.8.4 con el sha256 de su rueda y declara el modelo Qwen3.5-2B-MLX-4bit para «Describir imagen» sin red (sustituye a SmolVLM-256M-Instruct-4bit, 256 M; ahora 2 B, Apache-2.0). El runtime lo gestiona Brida en su raíz de runtimes (resuelta con rutas.py, sin ruta fija); el gestor no usa el servidor de mlx-vlm (rutas de clúster, distribución y rsync): su ejecutor propio carga el VLM con la API de Python desde la ruta local, con HF_HUB_OFFLINE y sin trust_remote_code, y solo sirve sus rutas en loopback con token. Los pesos los descarga y verifica Brida en la raíz de modelos de Brida (rutas.py); nunca se rellenan a mano. Versión 0.8.5: commit 17b6dd1de772062a1255798e1d6f811c54fae1bd y SHA de rueda 7c5220d0d69191fca2c1d26713307002fd1a5cf24d32e740a404ed2dc56010e8; incluye la corrección del PR #2941.",
+  "clase": "runtime_dedicado",
+  "entorno": {
+   "python": "3.12",
+   "framework": "mlx"
+  },
+  "binario": ".venv/bin/python",
+  "humo": "mlx-vlm",
+  "pesos": [
+   {
+    "repo": "mlx-community/Qwen3.5-2B-MLX-4bit",
+    "commit": "93760be4f1f69842a46bc13dbdc0f19e291392a3",
+    "papel": "descripcion",
+    "licencia": "apache-2.0",
+    "archivos": [
+     {
+      "ruta": "config.json",
+      "tam": 3113
+     },
+     {
+      "ruta": "model.safetensors",
+      "tam": 1722271785,
+      "sha256": "713fe7e5d3c3965f7106b0d0ee17615f7869c23c8d327996df8c1196fbcf07d5"
+     },
+     {
+      "ruta": "model.safetensors.index.json",
+      "tam": 81722
+     },
+     {
+      "ruta": "preprocessor_config.json",
+      "tam": 390
+     },
+     {
+      "ruta": "processor_config.json",
+      "tam": 1300
+     },
+     {
+      "ruta": "chat_template.jinja",
+      "tam": 7755
+     },
+     {
+      "ruta": "tokenizer.json",
+      "tam": 19989343
+     },
+     {
+      "ruta": "tokenizer_config.json",
+      "tam": 1139
+     },
+     {
+      "ruta": "video_preprocessor_config.json",
+      "tam": 385
+     },
+     {
+      "ruta": "vocab.json",
+      "tam": 6722759
+     }
+    ]
+   }
+  ],
+  "alias": [
+   "vlm"
+  ]
+ },
+ "vllm-mlx": {
+  "nombre": "vllm-mlx",
+  "tipo": "chat",
+  "formatos": [
+   "mlx"
+  ],
+  "gestion": "registro",
+  "licencia": "Apache-2.0",
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/vllm-mlx.lock",
+   "tipo": "pypi",
+   "paquete": "vllm-mlx",
+   "repo": "waybarrios/vllm-mlx",
+   "sha256_rueda": "dc22997ecebb91e0b27b475bdb200ff8505458b8c39bb2305a1636f6f3b9fdfa",
+   "attestacion_pep740": {
+    "repositorio": "https://github.com/waybarrios/vllm-mlx"
+   },
+   "verificacion": "la rueda ha de coincidir con la huella publicada en PyPI y con su atestación PEP 740; dependencias en un lock con hashes, solo ruedas",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "0.7.0"
+  },
+  "humo": "vllm-mlx",
+  "clase": "runtime_dedicado",
+  "entorno": {
+   "python": "3.12",
+   "framework": "mlx"
+  },
+  "binario": ".venv/bin/python",
+  "nota": "Sirve la API de OpenAI sobre MLX, con texto e imágenes. Brida la instala en su propio entorno, la arranca solo en 127.0.0.1, sin descargas y sin copiar las peticiones a su registro. Antes de activar una versión, la carga con un modelo mínimo creado en el momento y le pide una respuesta. Compite con los demás motores de texto y solo se elige si mide mejor."
+ },
+ "rapid-mlx": {
+  "nombre": "Rapid-MLX",
+  "tipo": "chat",
+  "formatos": [
+   "mlx"
+  ],
+  "gestion": "registro",
+  "licencia": "Apache-2.0",
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/rapid-mlx.lock",
+   "suministro": {
+     "version": "1.1.5",
+     "commit": "67404fcc50f0f38df7abd76770b73292fbd1bc25"
+   },
+   "tipo": "pypi",
+   "corregidos": [
+     "pillow>=13"
+    ],
+    "paquete": "rapid-mlx",
+   "repo": "raullenchai/Rapid-MLX",
+   "sha256_rueda": "f231647b1e54a849da39ea0ef4ccfa9613c077bbbbf7009d305189945a5a8715",
+   "attestacion_pep740": {
+    "repositorio": "https://github.com/raullenchai/Rapid-MLX"
+   },
+   "verificacion": "Nota del catálogo: la procedencia comprobada vive en los campos sha256_rueda y attestacion_pep740; el instalador exige que el artefacto descargado iguale el sha256 fijado y verifica la atestación PEP 740 con pypi-attestations (falla cerrado). Las dependencias van en un lock con hashes, solo ruedas",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "1.1.5"
+  },
+  "humo": "rapid-mlx",
+  "clase": "runtime_dedicado",
+  "entorno": {
+   "python": "3.12",
+   "framework": "mlx",
+   "aislado_en": "AI/runtimes/<id>/.cache"
+  },
+  "binario": ".venv/bin/python",
+  "nota": "Última versión estable de PyPI, con su huella y su atestación PEP 740 verificadas. La release de GitHub v1.1.5 es la que trae Qwen4-35B-A3B más rápido, `--loop` (PR #6046) y `--ssd-offload` (PR #6035). Licencia del código propio: Apache-2.0 (LICENSE del dist-info); la rueda incluye componentes de terceros con sus licencias (MIT, Apache-2.0, CC0-1.0, «Modified MIT» Moonshot/tokenizador Kimi y la licencia comunitaria de Tencent Hunyuan, solo vídeo): el gestor no usa esos módulos. El servidor se arranca como `python -m rapid_mlx` y no con el script `rapid-mlx`, porque su envoltorio reinstala el paquete (uv tool, brew, pip) si falla una importación y rompería el lock con hashes. El adaptador de mcode-servidor lo sirve solo en 127.0.0.1, con telemetría desactivada, caché en disco desactivada y sin descargas, todo bajo el almacenamiento de datos. La instancia tiene dos interruptores: «razonamiento profundo» sirve Qwen4 con `--loop 3` (adapter looped del bundle Looped-Qwen4-35B-A3B, misma recurrencia T=3 que el adapter que Rapid-MLX descarga por defecto; ~2× más lento, para código y mates difíciles, solo texto) y «descarga por SSD» añade `--ssd-offload` de forma explícita (nunca automática; en Macs de 32-47 GB Brida propone el comando exacto en vez de activarlo en silencio). `--loop` 4+ no está soportado y se rechaza. Inkling 2 Mini y Qwen4-35B-A3B se miden; el motor elegido solo cambia si mide mejor, con vuelta atrás.",
+  "humo_fixture": "rapid-chat"
+ },
+ "sushi": {
+  "nombre": "Sushi",
+  "tipo": "chat",
+  "formatos": [
+   "sushi-stq"
+  ],
+  "gestion": "registro",
+  "clase": "runtime_dedicado",
+  "carpeta": "sushi",
+  "binario": "sushi-macos-arm64/sushi",
+  "licencia": "MIT",
+  "origen": {
+   "tipo": "github-release",
+   "repo": "beamivalice/sushi",
+   "asset": "^sushi-bin-macos-arm64\\.tar\\.gz$",
+   "verificacion": "digest",
+   "formato": "tar",
+   "ayuda": "--help",
+   "espera_ayuda": "Usage: sushi",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "1.9.2"
+  },
+  "humo": "sushi",
+  "modelos_conocidos": [
+   {
+    "id": "looped-qwen4-35b-a3b",
+    "nombre": "Looped Qwen4 35B A3B · T=3",
+    "repo": "beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw",
+    "modalidad": "texto"
+   }
+  ],
+  "nota": "Servidor de inferencia Zig/Metal con submódulo MLX para packs Sushi/STQ de muy baja precisión; sirve Qwen4-35B-A3B-Sushi-STQ-4bpw con el adaptador recurrente T=3 de sliderforthewin (22,8 MB, --loop explícito). Canal DESCONGELADO: version_fijada 1.9.2 es la semilla de «última estable verificada» y el canal ofrece la mejor release estable con digest que no esté anotada como mala, nunca por debajo de la verificada; el adaptador no funciona con 1.8.1, que se conserva sin tocar en actual/ hasta que se instale la nueva. 1.9.2 sigue aceptando --ssd-budget-gb (figura obsoleto: se retira en 2.0, usar --memory-budget-gb), así que el humo y el lanzador no cambian. Se instala en AI/runtimes/sushi con cachés en el almacenamiento de datos. El servidor arranca solo en 127.0.0.1 con HOME=AI/sushi/home (así `.sushi` nunca queda en `~`), `--no-update-check` (ni aviso de release ni revisión de pack) y `--log-file off`; el pack se publica como enlace con el id del catálogo. Requiere macOS 26.2+ y M1+; el tarball trae sushibar (app de barra de menús), que el gestor no arranca. Issues abiertos del proyecto: #352 (memoria de la caché de prefijos) y #117 (regresión de decode)."
+ },
+ "uzu": {
+  "nombre": "uzu",
+  "tipo": "chat",
+  "formatos": [
+   "mirai"
+  ],
+  "gestion": "registro",
+  "clase": "runtime_dedicado",
+  "carpeta": "uzu",
+  "binario": "mirai-aarch64-apple-darwin",
+  "licencia": "MIT",
+  "requiere": {
+   "macos": "27.0",
+   "arquitectura": "arm64"
+  },
+  "origen": {
+   "tipo": "github-release",
+   "repo": "trymirai/uzu",
+   "asset": "^mirai-aarch64-apple-darwin\\.tar\\.gz$",
+   "verificacion": "digest",
+   "formato": "tar",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "0.7.11",
+   "sha256_fijado": {
+    "0.7.11": "077f658e76103667e187488038d978d955d9003331d66e2a5fe696334e0e28c2"
+   },
+   "equipo": "C39GZ239GY",
+   "ayuda": "--help",
+   "espera_ayuda": "server"
+  },
+  "humo": "uzu",
+  "plantillas": [
+   [
+    "LFM2\\.5-.*Instruct",
+    "lfm2.5-instruct"
+   ],
+   [
+    "LFM2\\.5-",
+    "lfm2.5-thinking"
+   ],
+   [
+    "Muse-Glimmer",
+    "muse-glimmer"
+   ],
+   [
+    "Qwen3\\.[56]",
+    "qwen3.5"
+   ],
+   [
+    "Qwen3\\.8",
+    "qwen3.8"
+   ],
+   [
+    "Qwen4",
+    "qwen4"
+   ]
+  ],
+  "modelos_conocidos": [
+   {
+    "id": "qwen4-35b-a3b-mirai",
+    "nombre": "Qwen4 35B A3B · Mirai M",
+    "repo": "trymirai/Qwen4-35B-A3B-M",
+    "modalidad": "texto"
+   }
+  ],
+  "nota": "CLI `mirai` de uzu (Rust/Metal, MIT) para los checkpoints de Mirai. Release fijada 0.7.11 con SHA-256 anotado y firma Developer ID de Mirai Tech comprobada antes de ejecutar el binario; la firma .sig y latest.json de la release solo cubren Mirai.app, no la CLI. Arranca en 127.0.0.1, con entorno cerrado, CFFIXED_USER_HOME en el volumen de datos y sin red saliente (si no, envía datos del equipo al catálogo de Mirai). Requiere macOS 27 y Apple Silicon. Sus checkpoints van ligados a la versión de la herramienta de conversión de cada release: una release nueva solo se activa si carga de verdad un modelo ya dado de alta."
+ },
+ "atomic": {
+  "nombre": "Atomic Engine",
+  "tipo": "chat",
+  "formatos": [
+   "gguf-inkling2-loop"
+  ],
+  "gestion": "registro",
+  "clase": "runtime_dedicado",
+  "carpeta": "atomic-registro",
+  "binario": "strata-poly",
+  "binario_legado": "~/AI/runtimes/atomic/actual/llama-server",
+  "conserva_compilacion": true,
+  "licencia": "MIT",
+  "experimental": true,
+  "origen": {
+   "tipo": "github-release",
+   "repo": "AtomicBot-ai/atomic-engine",
+   "prefijo_etiqueta": "atomic-",
+   "asset": "^atomic-engine-[0-9.]+-macos-arm64-metal\\.tar\\.gz$",
+   "verificacion": "digest",
+   "formato": "tar",
+   "equipo": "UT6WGPGTGR",
+   "ayuda": "--help",
+   "espera_ayuda": "--serve",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "0.1.66-r12",
+   "servidor": {
+    "carpeta": "servidor",
+    "componente": "engine-component.json",
+    "requisitos": "terminal/requirements.txt",
+    "excluye": [
+     "pillow"
+    ],
+    "conserva": [
+     "terminal",
+     "LICENSE"
+    ]
+   }
+  },
+  "humo": "atomic",
+  "nota": "Motor propio con Metal y servidor de la API de OpenAI del mismo commit que el programa. Solo texto: la versión para macOS se publica sin visión, así que Pillow no se instala. Reconoce los GGUF «inkling2_loop». Formato propio para que ningún alta de un GGUF lo elija: se asigna a mano por modelo hasta que haya medidas. Se instala en su carpeta; los modelos que apuntan a la compilación anterior (un llama-server) siguen con ella."
+ },
+ "ollama": {
+  "nombre": "Ollama",
+  "tipo": "chat",
+  "formatos": [
+   "ollama"
+  ],
+  "gestion": "registro",
+  "binario": "ollama",
+  "licencia": "MIT",
+  "origen": {
+   "tipo": "github-release",
+   "repo": "ollama/ollama",
+   "asset": "^ollama-darwin\\.tgz$",
+   "verificacion": "digest"
+  },
+  "humo": "ollama",
+  "humo_modelo": "qwen2.5:0.5b",
+  "humo_maximo_bytes": 900000000,
+  "nota": "Solo el binario CLI y el daemon ollama serve del tarball oficial ollama-darwin.tgz; nunca Ollama.app. Vive en el almacenamiento de datos como runtime dedicado: el adaptador del gestor publica únicamente en 127.0.0.1, con OLLAMA_MODELS bajo la raíz de datos configurable. Lo actualiza motores-registro-actualizar; su instalación previa se adopta sin descargar nada. El humo usa qwen2.5:0.5b en una carpeta temporal aislada de menos de 900 MB.",
+  "clase": "runtime_dedicado",
+  "humo_fixture": "ollama-chat"
+ },
+ "splash": {
+  "nombre": "Splash",
+  "tipo": "chat",
+  "formatos": [
+   "gguf-splash"
+  ],
+  "gestion": "actualizador",
+  "actualizador": "splash-actualizar",
+  "raiz": "{runtimes_dedicados}/splash",
+  "version_raiz": true,
+  "binario": "{runtimes_dedicados}/splash/actual/splash/python/bin/python3",
+  "licencia": "Apache-2.0",
+  "requiere": {
+   "macos": "26.0",
+   "arquitectura": "arm64"
+  },
+  "origen": {
+   "tipo": "github-release",
+   "repo": "incoai/splash",
+   "asset": "^splash-[0-9.]+-arm64-macos26\\.tar\\.gz$",
+   "verificacion": "digest"
+  },
+  "nota": "La última versión estable se instala y se usa sola: splash-actualizar mira las publicadas, comprueba su huella y conserva la anterior. Nada automático la retiene; si no contesta con un modelo de la persona, se vuelve a la anterior y se reintenta. Convive con la que esté en marcha, que se recarga cuando nadie la usa.",
+  "clase": "motor",
+  "mantenimiento": {
+   "estado": "verificado",
+   "fuente": {
+    "tipo": "github_release",
+    "ref": "incoai/splash"
+   },
+   "version": "ultima_estable",
+   "verificacion": {
+    "tipo": "digest_asset_publicado"
+   },
+   "rollback": {
+    "mecanismo": "versión anterior conservada; si la nueva no contesta, se vuelve a ella",
+    "probado": true
+   },
+   "responsable": "splash-actualizar"
+  }
+ },
+ "megakernel": {
+  "nombre": "megakernel-zoo",
+  "tipo": "chat",
+  "formatos": [
+   "inkling2-oficial-megakernel"
+  ],
+  "gestion": "actualizador",
+  "actualizador": "megakernel-actualizar",
+  "binario": "~/AI/runtimes/megakernel-zoo/actual/.venv/bin/python",
+  "raiz": "~/AI/runtimes/megakernel-zoo",
+  "licencia": "Apache-2.0",
+  "experimental": true,
+  "contexto_max": 32768,
+  "origen": {
+   "suministro": {
+     "version": "95e315c808a7d935c10ef924a8fc0d901bfc3b89",
+     "commit": "95e315c808a7d935c10ef924a8fc0d901bfc3b89"
+   },
+   "tipo": "github-commit",
+   "repo": "dangxingyu/megakernel-zoo",
+   "rama": "main",
+   "commit": "95e315c808a7d935c10ef924a8fc0d901bfc3b89",
+   "fijacion": {
+    "motivo": {
+     "es": "El proyecto no publica versiones ni etiquetas. Brida usa la última revisión de su rama principal que ha comprobado.",
+     "en": "The project publishes no versions or tags. Brida uses the latest revision of its main branch that it has checked.",
+     "zh": "该项目不发布版本或标签。Brida 使用其主分支中已验证的最新修订版。"
+    },
+    "desde": "2026-11-24",
+    "condicion": "Cuando el proyecto publique versiones estables, seguirá la última; hasta entonces se revisa su rama a mano.",
+    "responsable": "mantenimiento de motores"
+   }
+  },
+  "nota": "Motor de un solo autor (mkserve) con kernels Metal propios sobre MLX, para el checkpoint oficial de Inkling 2 Mini. EXPERIMENTAL y de CONTEXTO CORTO: 32 768 tokens como mucho y una sola secuencia. Probarlo con cautela. Solo arranca con nada cargado; si aparecen síntomas de watchdog/IOGPU se bloquea solo (.sintomas.json) y lo desbloquea únicamente el usuario. Formato propio para que ninguna alta automática lo elija.",
+  "clase": "runtime_dedicado",
+  "modelos_conocidos": [
+   {
+    "id": "inkling-2-mini",
+    "nombre": "Inkling 2 Mini (checkpoint oficial)",
+    "repo": "thinkingmachines/Inkling-2-Mini",
+    "modalidad": "texto",
+    "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+   }
+  ],
+  "mantenimiento": {
+   "estado": "fijado",
+   "fuente": {
+    "tipo": "otro",
+    "ref": "dangxingyu/megakernel-zoo"
+   },
+   "version": "95e315c808a7d935c10ef924a8fc0d901bfc3b89",
+   "verificacion": {
+    "tipo": "commit_exacto",
+    "referencia": "commit y árbol de git fijados en Brida, dependencias con hashes y sha256 del motor según el registro de mkserve"
+   },
+   "rollback": {
+    "mecanismo": "la versión nueva solo se activa si pasa la prueba; la que falla queda vetada y sigue la anterior",
+    "probado": true
+   },
+   "responsable": "megakernel-actualizar"
+  }
+ },
+ "comfyui": {
+  "nombre": "ComfyUI",
+  "tipo": "imagen",
+  "modalidades": [
+   "imagen",
+   "musica",
+   "audio",
+   "sfx",
+   "video",
+   "3d"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "binario": ".venv/bin/python",
+  "principal": "ComfyUI/main.py",
+  "humo": "comfyui",
+  "licencia": "GPL-3.0-only",
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/comfyui.lock",
+   "suministro": {
+     "version": "0.48.0",
+     "commit": "96489a738aa2b10cf8505d63348543d5d9e0595a"
+   },
+   "tipo": "github-tag",
+   "repo": "Comfy-Org/ComfyUI",
+   "carpeta": "ComfyUI",
+   "requisitos": "requirements.txt",
+   "ayuda": [
+    "ComfyUI/main.py",
+    "--help"
+   ],
+   "espera_ayuda": "--disable-partner-nodes",
+   "verificacion": "commit de la etiqueta estable (git rev-parse) y dependencias con --require-hashes, solo ruedas",
+   "version_fijada": "0.48.0",
+   "ultima_verificada": "0.48.0"
+  },
+  "nota": "Motor local para imagen, vídeo, música, audio (general, ambiente y transformación) y efectos de sonido con plantillas compatibles. Proceso gestionado solo en 127.0.0.1, sin app de escritorio, con --offline y sin nodos de pago ni personalizados; pesos en <datos>/AI/imagen y salidas en <datos>/AI/generaciones.",
+  "clase": "motor",
+  "migracion": {
+   "tarea": "runtimes-al-almacenamiento",
+   "a": "AI/runtimes de un disco de este Mac",
+   "motivo": "el disco interno se mantiene limpio; los runtimes nunca se instalan en red, así que con el almacén en red se quedan en ~/AI/runtimes"
+  }
+ },
+ "mflux": {
+  "nombre": "MFLUX",
+  "tipo": "imagen",
+  "modalidades": [
+   "imagen"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "binario": ".venv/bin/mflux-generate",
+  "humo": "mflux",
+  "licencia": "MIT",
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/mflux.lock",
+   "suministro": {
+     "version": "0.24.0",
+     "commit": "8a7fd0a486635f670ef90e02efe1c051ed3f133c"
+   },
+   "tipo": "pypi",
+   "paquete": "mflux",
+   "repo": "mflux-community/mflux",
+   "ayuda": "--help",
+   "espera_ayuda": "usage:",
+   "verificacion": "sha256 de la rueda publicado en PyPI y dependencias con --require-hashes, solo ruedas"
+  },
+  "nota": "Vía rápida MLX para la familia Flux (CLI con argumentos fijos); pesos desde la caché de HF en el almacenamiento de datos.",
+  "capacidades": {
+   "loras_nativas": {
+    "ordenes": [
+     "mflux-generate",
+     "mflux-generate-flux2",
+     "mflux-generate-controlnet"
+    ],
+    "opcion": "--lora",
+    "verificacion": "mflux-capabilities --format json (la propia herramienta del motor); el gestor lo guarda en mflux-capacidades.json"
+   },
+   "controlnet": {
+    "tipo": "canny",
+    "orden": "mflux-generate-controlnet",
+    "base": "dev",
+    "repo": "InstantX/FLUX.1-dev-Controlnet-Canny",
+    "revision": "e7cee4b2afa335bf8f913f2b044764b1a1b01881",
+    "nota": "Los pesos (unos 3,6 GB) no se descargan solos; la generación falla con este dato si no están en la caché de HF del almacenamiento de datos"
+   }
+  },
+  "opcionales": {
+   "qlip-mlx": {
+    "paquete": "qlip-mlx",
+    "version": "0.1.0",
+    "repo": "TheStageAI/qlip-mlx",
+    "commit": "142d28635aa65c57e6ee4168500f31033ee8a97a",
+    "licencia": "MIT",
+    "requisitos": "Apple M5 o posterior, macOS 26 o posterior (Metal 4) y Python 3.12 o posterior",
+    "mlx": ">=0.31,<0.32",
+    "nanobind": "2.12.0",
+    "instalacion": "git clone https://github.com/TheStageAI/qlip-mlx && git -C qlip-mlx checkout 142d28635aa65c57e6ee4168500f31033ee8a97a && pip install -e . (no está en PyPI)",
+    "nota": "Opt-in y apagado por defecto (mflux-qlip); su pyproject fija MLX <0.32 y el entorno de MFLUX 0.24.0 lleva MLX 0.32.4: hay que decidir cómo instalarlo antes de hacerlo"
+   }
+  },
+  "clase": "motor",
+  "migracion": {
+   "tarea": "runtimes-al-almacenamiento",
+   "a": "AI/runtimes",
+   "motivo": "el disco interno se mantiene limpio; por ahora se quedan en ~/AI/runtimes"
+  }
+ },
+ "fastvideo": {
+  "nombre": "FastVideo",
+  "tipo": "video",
+  "modalidades": [
+   "video"
+  ],
+  "formatos": [],
+  "gestion": "conocido",
+  "licencia": "Apache-2.0",
+  "origen": {
+   "tipo": "github-tag",
+   "repo": "hao-ai-lab/FastVideo"
+  },
+  "nota": "FastH3 en vídeo por MLX, servidor en loopback con /v1/videos. Sin instalar todavía.",
+  "clase": "motor"
+ },
+ "mlx-audio": {
+  "nombre": "MLX-Audio",
+  "tipo": "audio",
+  "modalidades": [
+   "musica",
+   "audio_voz"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "licencia": "MIT",
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/mlx-audio.lock",
+   "suministro": {
+     "version": "0.6.12",
+     "commit": "1e3eb780dc1f35913170c174988257a244d13246"
+   },
+   "tipo": "pypi",
+   "paquete": "mlx-audio",
+   "repo": "Neywa-Labs/mlx-audio",
+   "extras": [
+    "server",
+    "stt",
+    "tts"
+   ],
+   "adicionales": [
+    "misaki==0.9.4",
+    "espeakng-loader==0.2.4",
+    "phonemizer-fork==3.3.2"
+   ],
+   "ayuda": "--help",
+   "espera_ayuda": "usage:",
+   "verificacion": "sha256 de la rueda publicado en PyPI; extras y adicionales fijados en el mismo lock con hashes, solo ruedas"
+  },
+  "nota": "Motor compartido de voz y música (mlx-audio 0.6.12, repo Neywa-Labs/mlx-audio). TTS con Qwen3-TTS CustomVoice 1,7B, Kokoro 82M y Gradium Phonon; clonación con Qwen3-TTS Base 1,7B; STT con Cohere Transcribe 2 y, si ya está, Qwen3-ASR 1,7B (Voxtral Realtime y Whisper MLX como alternativas) y MiniMax Music 3. Phonon se ejecuta desde la snapshot local y no se redistribuye; sus pesos CC BY-NC 4.0 son solo para uso no comercial. Pesos MLX de mlx-community por `plan ejecutar`; el gestor ejecuta el motor sin red y solo en loopback. Desde la 0.6.12 trae también el puerto de Fish Realtime1-Mini: segunda opción de la conversación en vivo, solo en inglés y chino (`fish_conversacion`).",
+  "subtipos_voz": [
+   "tts",
+   "clonacion",
+   "stt"
+  ],
+  "modelos_recomendados": {
+   "tts": {
+    "defecto": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16",
+    "original": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "rapido": "mlx-community/Kokoro-82M-bf16",
+    "rapido_original": "hexgrad/Kokoro-82M",
+    "voces_es_rapido": [
+     "ef_dora",
+     "em_alex",
+     "em_santa"
+    ]
+   },
+   "clonacion": {
+    "defecto": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+    "original": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "referencia_min_s": 3
+   },
+   "stt": {
+    "defecto": "mlx-community/cohere-transcribe-2.0-8bit",
+    "original": "CohereLabs/cohere-transcribe-2.0",
+    "via": "por lotes con generar; en tiempo real por WebSocket local (/v1/realtime)",
+    "alternativa": "mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16"
+   },
+   "musica": {
+    "defecto": "mlx-community/MiniMax-Music3-mxfp8",
+    "original": "MiniMaxAI/MiniMax-Music3",
+    "calidad": "mlx-community/MiniMax-Music3-bf16",
+    "motivo": "mxfp8: el equilibrio de memoria y fidelidad de la letra que recomienda mlx-audio"
+   }
+  },
+  "modelos_conocidos": [
+   {
+    "id": "phonon-4.5m-en-9voices",
+    "nombre": "Phonon 4.5M · 9 voces",
+    "repo": "gradium/phonon-4.5m-en-9voices",
+    "modalidad": "audio_voz",
+    "motor_preferido": "mlx-audio",
+    "licencia": "CC BY-NC 4.0",
+    "descripcion": {
+     "es": "TTS local en inglés con nueve voces integradas para asistentes y lectura. Idiomas: inglés. Licencia CC BY-NC 4.0: solo uso no comercial; el usuario descarga desde Hugging Face y Brida no redistribuye los pesos.",
+     "en": "Lightweight local English text-to-speech with nine built-in voices for assistants and read-aloud. Languages: English. License CC BY-NC 4.0; non-commercial use only. You download it from Hugging Face; Brida doesn’t redistribute the weights.",
+     "zh": "本地英语文本转语音，内置九种声音，适用于助手播报和朗读。语言：英语。许可证：CC BY-NC 4.0，仅限非商业用途；由用户从 Hugging Face 下载，Brida 不再分发模型权重。"
+    },
+    "revision": "36894c6cb669fb9ee6cd6c733a019f0263dd7962"
+   },
+   {
+    "id": "phonon-13.3m-en",
+    "nombre": "Phonon 13.3M · inglés",
+    "repo": "gradium/phonon-13.3m-en",
+    "modalidad": "audio_voz",
+    "motor_preferido": "mlx-audio",
+    "licencia": "CC BY-NC 4.0",
+    "descripcion": {
+     "es": "TTS local ligero de 13,3 M en inglés, con voz predeterminada integrada. Idiomas: inglés. Licencia CC BY-NC 4.0: solo uso no comercial; el usuario descarga desde Hugging Face y Brida no redistribuye los pesos.",
+     "en": "Lightweight local 13.3M English text-to-speech with a bundled default voice. Languages: English. License CC BY-NC 4.0; non-commercial use only. You download it from Hugging Face; Brida doesn’t redistribute the weights.",
+     "zh": "本地轻量级 13.3M 英语文本转语音，内置默认声音。语言：英语。许可证：CC BY-NC 4.0，仅限非商业用途；由用户从 Hugging Face 下载，Brida 不再分发模型权重。"
+    },
+    "revision": "69ad221909af44d07c33103d381fa853b632d3d7"
+   },
+   {
+    "id": "phonon-40m-es",
+    "nombre": "Phonon 40M · español",
+    "repo": "gradium/phonon-40m-es",
+    "modalidad": "audio_voz",
+    "motor_preferido": "mlx-audio",
+    "licencia": "CC BY-NC 4.0",
+    "descripcion": {
+     "es": "TTS local en español para asistentes, aplicaciones y lectura. Idiomas: español. Licencia CC BY-NC 4.0: solo uso no comercial; el usuario descarga desde Hugging Face y Brida no redistribuye los pesos.",
+     "en": "Local Spanish text-to-speech for assistants, apps, and read-aloud. Languages: Spanish. License CC BY-NC 4.0; non-commercial use only. You download it from Hugging Face; Brida doesn’t redistribute the weights.",
+     "zh": "本地西班牙语文本转语音，适用于助手、应用和朗读。语言：西班牙语。许可证：CC BY-NC 4.0，仅限非商业用途；由用户从 Hugging Face 下载，Brida 不再分发模型权重。"
+    },
+    "revision": "10ebf088aa5f45982b1c418ecba239e6198efa40"
+   },
+   {
+    "id": "phonon-40m-multilingual",
+    "nombre": "Phonon 40M · multilingüe",
+    "repo": "gradium/phonon-40m-multilingual",
+    "modalidad": "audio_voz",
+    "motor_preferido": "mlx-audio",
+    "licencia": "CC BY-NC 4.0",
+    "descripcion": {
+     "es": "TTS local multilingüe para asistentes, aplicaciones y lectura. Idiomas: inglés, francés, alemán, español y portugués. Licencia CC BY-NC 4.0: solo uso no comercial; el usuario descarga desde Hugging Face y Brida no redistribuye los pesos.",
+     "en": "Local multilingual text-to-speech for assistants, apps, and read-aloud. Languages: English, French, German, Spanish, and Portuguese. License CC BY-NC 4.0; non-commercial use only. You download it from Hugging Face; Brida doesn’t redistribute the weights.",
+     "zh": "本地多语言文本转语音，适用于助手、应用和朗读。语言：英语、法语、德语、西班牙语和葡萄牙语。许可证：CC BY-NC 4.0，仅限非商业用途；由用户从 Hugging Face 下载，Brida 不再分发模型权重。"
+    },
+    "revision": "6cd789ef4d045ecaaf164e8c49483f90f7346c48"
+   },
+   {
+    "id": "realtime1-mini-thinker",
+    "nombre": "Fish Realtime1-Mini · Thinker",
+    "repo": "fishaudio/realtime1-mini-thinker",
+    "modalidad": "audio_voz",
+    "motor_preferido": "mlx-audio",
+    "licencia": "Fish Audio Community License 1.1",
+    "descripcion": {
+     "es": "Escucha y contesta en conversaciones habladas en vivo. Entiende inglés y chino, no español. Necesita unos 64 GB de memoria libre junto con sus otros dos modelos. Licencia de la comunidad de Fish Audio: gratuita para uso comercial con ingresos menores de 500.000 USD al año.",
+     "en": "Listens and replies in live spoken conversations. Understands English and Chinese, not Spanish. Needs about 64 GB of free memory together with its two companion models. Fish Audio Community License: free for commercial use below USD 500,000 in annual revenue.",
+     "zh": "用于实时语音对话的聆听与回答。支持英语和中文，不支持西班牙语。与另外两个配套模型一起需要约 64 GB 可用内存。采用 Fish Audio 社区许可证：年收入低于 50 万美元可免费商用。"
+    },
+    "revision": "ef956067ef3ec89fc59d9391719b5472854d8a59"
+   },
+   {
+    "id": "realtime1-mini-atd",
+    "nombre": "Fish Realtime1-Mini · ATD",
+    "repo": "fishaudio/realtime1-mini-atd",
+    "modalidad": "audio_voz",
+    "motor_preferido": "mlx-audio",
+    "licencia": "Fish Audio Community License 1.1",
+    "descripcion": {
+     "es": "Decide en vivo cuándo ha terminado de hablar cada uno. Parte de la conversación con Fish Realtime1-Mini. Licencia de la comunidad de Fish Audio.",
+     "en": "Decides live when each speaker has finished. Part of the Fish Realtime1-Mini conversation. Fish Audio Community License.",
+     "zh": "实时判断每位说话者何时说完，是 Fish Realtime1-Mini 对话的一部分。采用 Fish Audio 社区许可证。"
+    },
+    "revision": "3fd38d6f911f669452215168e4f97811acee70f7"
+   },
+   {
+    "id": "fish-audio-s2-pro",
+    "nombre": "Fish Audio S2 Pro",
+    "repo": "mlx-community/fish-audio-s2-pro-bf16",
+    "modalidad": "audio_voz",
+    "motor_preferido": "mlx-audio",
+    "licencia": "Fish Audio Research License",
+    "descripcion": {
+     "es": "Voz con la que habla Fish Realtime1-Mini; imita la grabación de referencia. Licencia de investigación de Fish Audio: sin uso comercial.",
+     "en": "The voice Fish Realtime1-Mini speaks with; it follows the reference recording. Fish Audio Research License: no commercial use.",
+     "zh": "Fish Realtime1-Mini 的发声模型，模仿参考录音。采用 Fish Audio 研究许可证：不得用于商业用途。"
+    },
+    "revision": "eccd57bf5c1ebc13cb2f993df867f4e49931a36a"
+   },
+   {
+    "id": "sherryomni-voz",
+    "nombre": "SherryOmni 1.0 (voz)",
+    "repo": "valendra/sherryomni-1.0",
+    "revision": "80c5e4e53d184d7efbc189d5569d27d502a37d23",
+    "modalidad": "audio_voz",
+    "motor_preferido": "mlx-audio",
+    "licencia": "MIT, Apache-2.0",
+    "descripcion": {
+     "es": "La voz con que el Asistente habla contigo: seis voces propias y español de España cuidado. Empieza a hablar mientras el Asistente aún escribe.",
+     "en": "The voice the Assistant talks to you with: six voices of its own and carefully tuned Spanish from Spain. It starts speaking while the Assistant is still writing.",
+     "zh": "助手与你交谈所用的语音：六种自带语音，并精心调校了西班牙本土西班牙语。助手还没写完就会开始说话。"
+    }
+   }
+  ],
+  "clase": "motor",
+  "binario": ".venv/bin/mlx_audio.tts.generate",
+  "humo": "mlx-audio",
+  "migracion": {
+   "tarea": "runtimes-al-almacenamiento",
+   "a": "AI/runtimes",
+   "motivo": "el disco interno se mantiene limpio; por ahora se quedan en ~/AI/runtimes"
+  },
+  "pesos": [
+   {
+    "repo": "gradium/phonon-4.5m-en-9voices",
+    "commit": "36894c6cb669fb9ee6cd6c733a019f0263dd7962",
+    "papel": "tts",
+    "licencia": "CC BY-NC 4.0",
+    "gated": "auto",
+    "archivos": [
+     {
+      "ruta": "config.json",
+      "bytes": 2723,
+      "git_oid": "e12e5174dd19900fbbf22446e57fd6cfad7724e8"
+     },
+     {
+      "ruta": "model.safetensors",
+      "bytes": 21889832,
+      "sha256": "699c4037436f7ae4546217b695a572721a5e16abb4c45e5a8b5969e55af286ec"
+     },
+     {
+      "ruta": "tokenizer.json",
+      "bytes": 277967,
+      "git_oid": "70d39980cb2154bd364dbed8424b1343923a03e2"
+     },
+     {
+      "ruta": "tokenizer.model",
+      "bytes": 65045,
+      "sha256": "82e4572006d64d483317074c22c368e87779640b6f3a9dcd07b7caae32b030ce"
+     }
+    ],
+    "catalogo_modelo": true
+   },
+   {
+    "repo": "gradium/phonon-13.3m-en",
+    "commit": "69ad221909af44d07c33103d381fa853b632d3d7",
+    "papel": "tts",
+    "licencia": "CC BY-NC 4.0",
+    "gated": "auto",
+    "archivos": [
+     {
+      "ruta": "config.json",
+      "bytes": 4342,
+      "git_oid": "d0c48f0aa2af1b483a26f0f00528fd0b2e51c2ea"
+     },
+     {
+      "ruta": "default-voice.safetensors",
+      "bytes": 256136,
+      "sha256": "6b3da6e2d796a20c51af892c482bd6509fb88267a221aff83c870843dee2a123"
+     },
+     {
+      "ruta": "model.safetensors",
+      "bytes": 39332286,
+      "sha256": "2535753d906087b53e3aa73557785140c3809affc1bbc51795b7990332b0472e"
+     },
+     {
+      "ruta": "tokenizer.5.0.0.json",
+      "bytes": 300467,
+      "git_oid": "2e2a9011c3e6e9c00d1b1b79d63d1544b7e1f3b4"
+     },
+     {
+      "ruta": "tokenizer.json",
+      "bytes": 275519,
+      "git_oid": "d7b767c0524c9d18622e04e5c860917e74d3dbaf"
+     },
+     {
+      "ruta": "tokenizer.model",
+      "bytes": 65045,
+      "sha256": "82e4572006d64d483317074c22c368e87779640b6f3a9dcd07b7caae32b030ce"
+     }
+    ],
+    "catalogo_modelo": true
+   },
+   {
+    "repo": "gradium/phonon-40m-es",
+    "commit": "10ebf088aa5f45982b1c418ecba239e6198efa40",
+    "papel": "tts",
+    "licencia": "CC BY-NC 4.0",
+    "gated": "auto",
+    "archivos": [
+     {
+      "ruta": "config.json",
+      "bytes": 4634,
+      "git_oid": "eb971fe8e5150119e927209dcbba5a7124f58a68"
+     },
+     {
+      "ruta": "default-voice.safetensors",
+      "bytes": 256136,
+      "sha256": "be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2"
+     },
+     {
+      "ruta": "model.safetensors",
+      "bytes": 121713400,
+      "sha256": "fab5eaeda2a738dfaa8559bfca045cf4bd92fbbb98b30f85315a4d08f04a5d30"
+     },
+     {
+      "ruta": "tokenizer.5.0.0.json",
+      "bytes": 296147,
+      "git_oid": "cc895e17a192da4e004797a5ddfa396d45f108f2"
+     },
+     {
+      "ruta": "tokenizer.json",
+      "bytes": 278837,
+      "git_oid": "731a051ef2b816bf148443f6f18056fecbdafad7"
+     },
+     {
+      "ruta": "tokenizer.model",
+      "bytes": 66115,
+      "sha256": "f9c63d69a1c56d54f173a8bed519cd5578816efdfe2fcd002b2fe59b625b1c01"
+     }
+    ],
+    "catalogo_modelo": true
+   },
+   {
+    "repo": "gradium/phonon-40m-multilingual",
+    "commit": "6cd789ef4d045ecaaf164e8c49483f90f7346c48",
+    "papel": "tts",
+    "licencia": "CC BY-NC 4.0",
+    "gated": "auto",
+    "archivos": [
+     {
+      "ruta": "config.json",
+      "bytes": 4674,
+      "git_oid": "5ddd955511e851a1f8c744ac23b69eb6000565d5"
+     },
+     {
+      "ruta": "default-voice.safetensors",
+      "bytes": 256136,
+      "sha256": "dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a"
+     },
+     {
+      "ruta": "model.safetensors",
+      "bytes": 121713400,
+      "sha256": "54337d793c7e6ee231a4b24164fe23621cac06a726ddb55d57776ac0f8133210"
+     },
+     {
+      "ruta": "tokenizer.5.0.0.json",
+      "bytes": 296928,
+      "git_oid": "7a2cc3e19442cb01dee088877402e2ea84f7e3bb"
+     },
+     {
+      "ruta": "tokenizer.json",
+      "bytes": 277749,
+      "git_oid": "e2d7bebf27916234f26883ad8e55c5219d0ae148"
+     },
+     {
+      "ruta": "tokenizer.model",
+      "bytes": 65303,
+      "sha256": "6ff32b815a8325c2989b1b140794cb18ec4ffabda8fc80df955fa336cd58b162"
+     }
+    ],
+    "catalogo_modelo": true
+   },
+   {
+    "repo": "fishaudio/realtime1-mini-thinker",
+    "commit": "ef956067ef3ec89fc59d9391719b5472854d8a59",
+    "papel": "fish-thinker",
+    "licencia": "Fish Audio Community License 1.1",
+    "licencia_url": "https://huggingface.co/fishaudio/realtime1-mini-thinker/blob/main/LICENSE",
+    "uso_comercial": "con_limite",
+    "archivos": [
+     {
+      "ruta": "chat_template.jinja",
+      "bytes": 7756,
+      "git_oid": "a585dec894e63da457d9440ec6aa7caa16d20860"
+     },
+     {
+      "ruta": "config.json",
+      "bytes": 5041,
+      "git_oid": "5ded60c9178279c80707faf00cfeda109884888e"
+     },
+     {
+      "ruta": "model-00001-of-00015.safetensors",
+      "bytes": 4472675824,
+      "sha256": "1b6eb643fcf073f71d898265132aa71eadb8eef9cbc9d0d26d6f7e9ca4eb5429"
+     },
+     {
+      "ruta": "model-00002-of-00015.safetensors",
+      "bytes": 5043302808,
+      "sha256": "1931d240cd9aca3c96bf143d52e4db580299429b91451dfdd5c4439d05799450"
+     },
+     {
+      "ruta": "model-00003-of-00015.safetensors",
+      "bytes": 5043302808,
+      "sha256": "66c8727f28098a1654c54370f9d2329b018af8dd9ce43a18c253a3c084b7603b"
+     },
+     {
+      "ruta": "model-00004-of-00015.safetensors",
+      "bytes": 5043302760,
+      "sha256": "88804646610e3d77e0b0d721abfd8dd2d839a7898e19173072d1bea5c39971d4"
+     },
+     {
+      "ruta": "model-00005-of-00015.safetensors",
+      "bytes": 5056213224,
+      "sha256": "21c383b2595d1043653dbddba0e50cb65c986a442fb961323cc7f41fef1729fb"
+     },
+     {
+      "ruta": "model-00006-of-00015.safetensors",
+      "bytes": 5043302864,
+      "sha256": "11426b439254dfd2bb3854fb57331cbabee198566921cb1b5d4cfc4dc2bd0e6e"
+     },
+     {
+      "ruta": "model-00007-of-00015.safetensors",
+      "bytes": 5043302864,
+      "sha256": "9cfe17400470ff23dc71a27dc00ffc7db4f9f85aa526aea9eafdfcb1d1dac93b"
+     },
+     {
+      "ruta": "model-00008-of-00015.safetensors",
+      "bytes": 5043302864,
+      "sha256": "d4745fe4b0b33ba8717b301382f8f3d65f78b67e64ac99d5d19616dda7ac81a9"
+     },
+     {
+      "ruta": "model-00009-of-00015.safetensors",
+      "bytes": 5056213224,
+      "sha256": "9eb28b6443c0b45224e22361fdae85c79975b531a7cc472105478a7e56cedbfb"
+     },
+     {
+      "ruta": "model-00010-of-00015.safetensors",
+      "bytes": 5043302864,
+      "sha256": "affda7fcc92bc9dc1bc51fc9b3a0af7ca197ae5f99c178fca17c29be7346065b"
+     },
+     {
+      "ruta": "model-00011-of-00015.safetensors",
+      "bytes": 5043302864,
+      "sha256": "98ad8eeefbdf8c00cade694039aa200786a4dbc340bb21ca38c79f34015b90d3"
+     },
+     {
+      "ruta": "model-00012-of-00015.safetensors",
+      "bytes": 5043302864,
+      "sha256": "5877425cbe563659a5b879867f176015e9fa96d270afd41bb26ba43f8d0b5b54"
+     },
+     {
+      "ruta": "model-00013-of-00015.safetensors",
+      "bytes": 5056213224,
+      "sha256": "39a5d169143363fafd5cd324753d5d1d17482ba58b00ccc6c3df7d71aad31a9d"
+     },
+     {
+      "ruta": "model-00014-of-00015.safetensors",
+      "bytes": 4978784440,
+      "sha256": "71cd79fe8b6302fbb478507539893c1a1042ffdb6ec3cf7cbcef792a893356ae"
+     },
+     {
+      "ruta": "model-00015-of-00015.safetensors",
+      "bytes": 2329287520,
+      "sha256": "f1d5226ebec22e64b430810b3a12bf4a3872ae4b9715a6d1e9f7a3c92634ec28"
+     },
+     {
+      "ruta": "model.safetensors.index.json",
+      "bytes": 184088,
+      "git_oid": "97df03572cbf9f70de605f95262e8b0f1c2836c0"
+     },
+     {
+      "ruta": "tokenizer.json",
+      "bytes": 20787031,
+      "sha256": "56859ab30e3663e812839d283275075d27470571cf2f8692d6a5687f4dd43c58"
+     },
+     {
+      "ruta": "tokenizer_config.json",
+      "bytes": 103090,
+      "git_oid": "a35023f669cfddee9659ad72856ab7f7f70d1e4f"
+     }
+    ],
+    "catalogo_modelo": true
+   },
+   {
+    "repo": "fishaudio/realtime1-mini-atd",
+    "commit": "3fd38d6f911f669452215168e4f97811acee70f7",
+    "papel": "fish-atd",
+    "licencia": "Fish Audio Community License 1.1",
+    "licencia_url": "https://huggingface.co/fishaudio/realtime1-mini-atd/blob/main/LICENSE",
+    "uso_comercial": "con_limite",
+    "archivos": [
+     {
+      "ruta": "config.json",
+      "bytes": 5300,
+      "git_oid": "a2eee612b4d4ce855ab4e007d85edf692d2fb81d"
+     },
+     {
+      "ruta": "mel_calibration.json",
+      "bytes": 230,
+      "git_oid": "cc172e5fd8687ecfc418b15a5608d98d11c77638"
+     },
+     {
+      "ruta": "model-00001-of-00002.safetensors",
+      "bytes": 5355439768,
+      "sha256": "df1789e5ce032198cb610253147c4fb11b588cb4847e2dc99f7eb8dab81282cb"
+     },
+     {
+      "ruta": "model-00002-of-00002.safetensors",
+      "bytes": 4373662288,
+      "sha256": "b154c0d7de87c9cba3b47443f1999dd137e5722abfe7260a1ded81fc7051305e"
+     },
+     {
+      "ruta": "model.safetensors.index.json",
+      "bytes": 87514,
+      "git_oid": "3f0d40b69165e58997682f97f34c665e10b9c9cb"
+     },
+     {
+      "ruta": "tokenizer.json",
+      "bytes": 20863054,
+      "sha256": "a4a05e95d9a9b1ade6d108dc001bf7fd191eea4421cbcdbd8c33bb9bce5fc125"
+     },
+     {
+      "ruta": "tokenizer_config.json",
+      "bytes": 171443,
+      "git_oid": "20b769f56d5d9fb630a67650eb948d1c56f2a9ba"
+     }
+    ],
+    "catalogo_modelo": true
+   },
+   {
+    "repo": "mlx-community/fish-audio-s2-pro-bf16",
+    "commit": "eccd57bf5c1ebc13cb2f993df867f4e49931a36a",
+    "papel": "fish-voz",
+    "licencia": "Fish Audio Research License",
+    "licencia_url": "https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md",
+    "uso_comercial": "no",
+    "archivos": [
+     {
+      "ruta": "chat_template.jinja",
+      "bytes": 4116,
+      "git_oid": "699ff8df401fe4788525e9c1f9b86a99eadd6230"
+     },
+     {
+      "ruta": "codec.safetensors",
+      "bytes": 1870921167,
+      "sha256": "c2096e27a1bb69a05151ccb502649a88744712270d9b029a68a3c9305f2b1edf"
+     },
+     {
+      "ruta": "config.json",
+      "bytes": 1863,
+      "git_oid": "5214fbf56c44b20d00b1d5654d68b3b1f9ec9ea5"
+     },
+     {
+      "ruta": "model-00001-of-00002.safetensors",
+      "bytes": 4986872984,
+      "sha256": "c4218e8ac93be83b35eee30b4f94cb2e9b5ecff40f3e21611438d2f4f8804aad"
+     },
+     {
+      "ruta": "model-00002-of-00002.safetensors",
+      "bytes": 4136876104,
+      "sha256": "76738d23465deaac431433232c0762908cc99a6eddc3d49f67307d92680827be"
+     },
+     {
+      "ruta": "model.safetensors.index.json",
+      "bytes": 32686,
+      "git_oid": "4a355d7d68ae0885db2c3ed3e2d9846420eef9a1"
+     },
+     {
+      "ruta": "special_tokens_map.json",
+      "bytes": 101864,
+      "git_oid": "7989e2cfbbfec23cfe75e17cb5494c2354a1769e"
+     },
+     {
+      "ruta": "tokenizer.json",
+      "bytes": 12217872,
+      "sha256": "f24e08099d45a8adf3f52f5f0b03276e433bb9d689bb15fcbcc48ce58744588b"
+     },
+     {
+      "ruta": "tokenizer_config.json",
+      "bytes": 860832,
+      "git_oid": "47a7c4ee0e88f50904020eec33f723cec6933c61"
+     }
+    ],
+    "catalogo_modelo": true
+   },
+   {
+    "repo": "valendra/sherryomni-1.0",
+    "commit": "80c5e4e53d184d7efbc189d5569d27d502a37d23",
+    "papel": "sherry-voz",
+    "licencia": "MIT, Apache-2.0",
+    "licencia_url": "https://huggingface.co/valendra/sherryomni-1.0/blob/main/LICENSE",
+    "uso_comercial": "libre",
+    "archivos": [
+     {
+      "ruta": "LICENSE",
+      "bytes": 1304,
+      "git_oid": "ed6986b3b7c7359abc3db114f0b351aa77b4412c"
+     },
+     {
+      "ruta": "config.json",
+      "bytes": 9562,
+      "git_oid": "d74b0d593fb9e98a9d217a2c090875e14d356876"
+     },
+     {
+      "ruta": "speech.safetensors",
+      "bytes": 7705158570,
+      "sha256": "0f02777ee611bed286d1fafdf76f9429ad0f7926c1971293aa6c7c5a901b6d73"
+     },
+     {
+      "ruta": "speech_tokenizer/merges.txt",
+      "bytes": 1671839,
+      "git_oid": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+     },
+     {
+      "ruta": "speech_tokenizer/tokenizer_config.json",
+      "bytes": 7344,
+      "git_oid": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7"
+     },
+     {
+      "ruta": "speech_tokenizer/vocab.json",
+      "bytes": 2776833,
+      "git_oid": "4783fe10ac3adce15ac8f358ef5462739852c569"
+     }
+    ],
+    "catalogo_modelo": true
+   },
+   {
+    "repo": "mlx-community/cohere-transcribe-2.0-8bit",
+    "commit": "062c60e1cbad7fdb2591235b569fb8ba6b709f8b",
+    "papel": "dictado",
+    "licencia": "Apache-2.0",
+    "licencia_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "uso_comercial": "libre",
+    "archivos": [
+     {
+      "ruta": "alignment_tokenizer/tokenizer.json",
+      "bytes": 1639617,
+      "git_oid": "6945f556ff731cf5188098aaefa083aac70f6ad3"
+     },
+     {
+      "ruta": "alignment_tokenizer/tokenizer_config.json",
+      "bytes": 269,
+      "git_oid": "01ee1ee7e4ef6e812a7b5cc8e14b72a440db3a8e"
+     },
+     {
+      "ruta": "chat_template.jinja",
+      "bytes": 1921,
+      "git_oid": "b0fb6e41154d035db76b0950b88a1be13495c64a"
+     },
+     {
+      "ruta": "config.json",
+      "bytes": 2424,
+      "git_oid": "79bfc322d674a10ee8c61f777ee9ac73db5cf7e0"
+     },
+     {
+      "ruta": "generation_config.json",
+      "bytes": 250,
+      "git_oid": "42c2b9b1b90418714b53765425d19b6ebef69ede"
+     },
+     {
+      "ruta": "model.safetensors",
+      "bytes": 2567665059,
+      "sha256": "e9b0b6e871d69f3a79567a335775d1db33cf88c5cfec6f90f2f0f2bdb43f8571"
+     },
+     {
+      "ruta": "model.safetensors.index.json",
+      "bytes": 238569,
+      "git_oid": "fa16d0672431307a11b4eff954f06b259321a152"
+     },
+     {
+      "ruta": "processor_config.json",
+      "bytes": 1187,
+      "git_oid": "4a1748576c0244f653a3ca291a5f387b19f66460"
+     },
+     {
+      "ruta": "special_tokens_map.json",
+      "bytes": 4086,
+      "git_oid": "33344ee8224d3570e8cb99f7325e278a89139929"
+     },
+     {
+      "ruta": "tokenizer.json",
+      "bytes": 1816684,
+      "git_oid": "16371a71ddd4380f565fff11ee3faed9a746fc43"
+     },
+     {
+      "ruta": "tokenizer_config.json",
+      "bytes": 4238,
+      "git_oid": "fe9d73ee297dc8a7f1e8eb8b41d5c123ddfcc838"
+     }
+    ],
+    "catalogo_modelo": true
+   }
+  ]
+ },
+ "acestep": {
+  "nombre": "ACE-Step",
+  "tipo": "audio",
+  "modalidades": [
+   "musica"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "licencia": "MIT",
+  "origen": {
+   "suministro": {
+     "version": "1.5.0",
+     "commit": "dce621408bee8c31b4fcf4811682eb9359e1bc94"
+   },
+   "tipo": "github-tag",
+   "repo": "ace-step/ACE-Step-1.5",
+   "carpeta": "ACE-Step-1.5",
+   "lock": "uv.lock",
+   "ayuda": [
+    "ACE-Step-1.5/cli.py",
+    "--help"
+   ],
+   "espera_ayuda": "usage:",
+   "verificacion": "commit de la etiqueta estable y lock de uv del repo (uv export --frozen), instalado con --require-hashes y solo ruedas"
+  },
+  "nota": "ACE-Step 1.5 se sirve por ComfyUI (nativo; Comfy-Org/ACE-Step-1.5, checkpoint turbo todo en uno) y este runtime dedicado queda como alternativa del Autopiloto. Se instala con `motor instalar` desde su etiqueta estable (soporte oficial de macOS arm64 con MLX): el lock del propio repo, con hashes, y la prueba de humo verifican torch/MPS, MLX y el código de ACE-Step sin descargar pesos. Los pesos (~10 GB) se bajan a su carpeta del almacenamiento de datos la primera vez que se use.",
+  "clase": "runtime_dedicado",
+  "modelos_conocidos": [
+   {
+    "id": "ace-step-1.5",
+    "nombre": "ACE-Step 1.5",
+    "repo": "Comfy-Org/ACE-Step-1.5",
+    "modalidad": "musica",
+    "motor_preferido": "comfyui"
+   }
+  ],
+  "alias": [
+   "ace-step"
+  ],
+  "entorno": {
+   "python": "3.12",
+   "framework": "pytorch-mps",
+   "aislado_en": "AI/runtimes/<id>/.cache"
+  },
+  "binario": ".venv/bin/python",
+  "humo": "acestep"
+ },
+ "acemusic": {
+  "nombre": "ACE Music",
+  "tipo": "audio",
+  "modalidades": [
+   "musica"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "licencia": "Apache-2.0",
+  "origen": {
+   "tipo": "github-tag",
+   "repo": "ACE-Music/ACE-Music-V1-Flash",
+   "carpeta": "ACE-Music-V1-Flash",
+   "lock": "uv.lock",
+   "extras": [
+    "mlx"
+   ],
+   "commit_fijado": {
+    "0.1.2": "d51f48d9be1702b4ce6c01e91276eb4918281b09",
+     "0.2.0": "6a0c54cd3d9cb151e62017e076d1668f530188eb",
+     "0.2.1": "5ea44b700136fdbc12cf75cfc3f2048c5efa942f"
+   },
+   "ayuda": "--help",
+   "espera_ayuda": "Usage: acemusic",
+   "binario_release": {
+    "asset": "acemusic-darwin-arm64.tar.gz",
+    "binario": "acemusic",
+    "sha256_fijado": {
+     "0.1.2": "821e170a869251355893ea8e16714a94ddb7a6b1cabb2538b4546a5d846d3888",
+      "0.2.0": "2754dfe7742f8fc3430161af8da742075704c2ba46305d3914d1a8855b1557c2",
+      "0.2.1": "672964445cb6cfb70681ab8f46cd965c3088bc921ede88d08121639ba7597251"
+    }
+   },
+   "verificacion": "commit de la etiqueta estable (git rev-parse) y lock de uv del repo (uv export --frozen), instalado con --require-hashes y solo ruedas; el programa nativo acemusic de la release de la etiqueta, verificado contra su sha256 publicado y el fijado en el registro"
+  },
+  "nota": "ACE Music v1 Flash es el modelo principal de música. El programa es el nativo acemusic de la release (servicio HTTP en loopback) con el entorno Python del uv.lock del repo (MLX en Apple Silicon; la rama MLX carga lm/ BF16 y cuantiza a 4 bits al cargar — --bits 4 por defecto, skills/acemusic/references/service.md). Las variantes lm-int4/lm-fp8/lm-int8/lm-mxfp8 son checkpoints compressed-tensors solo para vLLM en NVIDIA. Los pesos (~12,7 GB: lm/ con su loop/, drafter/, dit/, decoder/ y config.json) se bajan por la lista cerrada de esta entrada a la caché de HF; la licencia de los pesos exige aceptación explícita antes de la primera descarga.",
+  "clase": "runtime_dedicado",
+  "requiere": {
+   "arquitectura": "arm64"
+  },
+  "modelos_conocidos": [
+   {
+    "id": "ace-music-v1-flash",
+    "nombre": "ACE Music v1 Flash",
+    "repo": "ACE-Music/ACE-Music-V1-Flash",
+    "modalidad": "musica",
+    "motor_preferido": "acemusic",
+    "descripcion": {
+     "es": "Genera canciones completas a partir de una descripción y una letra opcional.",
+     "en": "Generates complete songs from a description and optional lyrics.",
+     "zh": "根据描述和可选歌词生成完整歌曲。"
+    }
+   }
+  ],
+  "alias": [
+   "ace-music"
+  ],
+  "entorno": {
+   "python": "3.12",
+   "framework": "mlx",
+   "aislado_en": "AI/runtimes/<id>/.cache"
+  },
+  "binario": "acemusic",
+  "humo": "acemusic",
+  "pesos": [
+   {
+    "repo": "ACE-Music/ACE-Music-V1-Flash",
+    "commit": "c01db1a4d8a63356c1cc624fe7a170b2cb98176d",
+    "papel": "musica",
+    "requiere_aceptacion_local": {
+     "nombre": "ACE Music v1 Flash Community License Agreement",
+     "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE",
+     "politica": {
+      "nombre": "Política de uso aceptable (Anexo A de la licencia)",
+      "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE",
+      "resumen": {
+       "es": "No se permite suplantar a artistas reales, crear contenido dañino ni entrenar otros modelos de IA con las obras o sus resultados.",
+       "en": "Do not impersonate real artists, create harmful content, or train other AI models with the Works or their Outputs.",
+       "zh": "不得冒充真实艺人、制作有害内容，也不得使用作品或其输出训练其他人工智能模型。"
+      }
+     },
+     "resumen": {
+      "es": "Licencia comunitaria de ACE Music v1 Flash (TimeDomain, Inc.): permite el uso local y comercial; al superar 500 000 USD de ingresos anuales hay que avisar por escrito y pedir una licencia aparte. Ofrecer la generación de música como servicio a terceros requiere licencia aparte (no cuando el propósito principal del producto es otro). Exige atribución con enlace a acemusic.ai y cumplir la política de uso aceptable del Anexo A: sin suplantación de artistas reales, sin contenido dañino y sin entrenar otros modelos de IA con las obras o sus resultados. Las canciones generadas son tuyas.",
+      "en": "ACE Music v1 Flash Community License (TimeDomain, Inc.): local and commercial use is allowed; once annual revenue exceeds USD 500,000 you must notify in writing and request a separate license. Offering music generation as a service to others needs a separate license (unless the product’s main purpose is something else). It requires attribution linked to acemusic.ai and compliance with the Acceptable Use Policy in Exhibit A: no impersonation of real artists, no harmful content, and no training other AI models with the Works or their Outputs. The songs you generate are yours.",
+      "zh": "ACE Music v1 Flash 社区许可证（TimeDomain, Inc.）：允许本地和商业使用；年收入超过 50 万美元时须书面通知并申请单独许可。向第三方提供音乐生成服务需要单独许可（除非产品的主要用途是其他用途）。要求署名并链接 acemusic.ai，并遵守附件 A 的可接受使用政策：不得冒充真实艺人、不得制作有害内容、不得用作品或其输出训练其他 AI 模型。你生成的歌曲归你所有。"
+     }
+    },
+    "archivos": [
+     {
+      "ruta": "config.json",
+      "bytes": 912,
+      "git_oid": "080f0dcb0d425d9f684c0a64f17580e57b98c758"
+     },
+     {
+      "ruta": "decoder/config.json",
+      "bytes": 144,
+      "git_oid": "b3663dca2e9ad1a70c56600c5ed70e7507fe1fb7"
+     },
+     {
+      "ruta": "decoder/weights.safetensors",
+      "bytes": 724341928,
+      "sha256": "e36eb8810b8eb80ab82de01996c911a3633eeb4b7ddb0c54c7ca469219790d77"
+     },
+     {
+      "ruta": "dit/config.json",
+      "bytes": 2580,
+      "git_oid": "4c90aef41a8641daaf941dd71bc6654818bd0d93"
+     },
+     {
+      "ruta": "dit/tokenizer/merges.txt",
+      "bytes": 3353259,
+      "git_oid": "a494e019ca1502219fd0128658b979e5f05ae8e8"
+     },
+     {
+      "ruta": "dit/tokenizer/tokenizer.json",
+      "bytes": 12807982,
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+     },
+     {
+      "ruta": "dit/tokenizer/tokenizer_config.json",
+      "bytes": 16709,
+      "git_oid": "fae3ce993e07c092ad024dde45e592379fde91bb"
+     },
+     {
+      "ruta": "dit/tokenizer/vocab.json",
+      "bytes": 6722759,
+      "git_oid": "0aa0ce0658d60ac4a5d609f4eadb0e8e43514176"
+     },
+     {
+      "ruta": "dit/weights.safetensors",
+      "bytes": 5875962576,
+      "sha256": "338b34787ac0dd4b35310de62f6025bd0a1fd4a33e89daf0aa602cc2f1252db9"
+     },
+     {
+      "ruta": "drafter/config.json",
+      "bytes": 1433,
+      "git_oid": "c9eba0c5d4a2430cc8f1b3f53a4b82423e6f6122"
+     },
+     {
+      "ruta": "drafter/model.safetensors",
+      "bytes": 3112621250,
+      "sha256": "7e7eb20cabb49896bba6128b68b96dc05a51d9af68e14969dcb048421e135ed9"
+     },
+     {
+      "ruta": "lm/chat_template.jinja",
+      "bytes": 7755,
+      "git_oid": "0ef09f214eaa6d9bca297988afc1454b5827b2c7"
+     },
+     {
+      "ruta": "lm/config.json",
+      "bytes": 2671,
+      "git_oid": "4c53a47c4a3270b951241d7ad3791b70264e06bd"
+     },
+     {
+      "ruta": "lm/loop/config.json",
+      "bytes": 105,
+      "git_oid": "d10d3adcb9294f326674211774561e873c45e861"
+     },
+     {
+      "ruta": "lm/loop/weights.safetensors",
+      "bytes": 8397032,
+      "sha256": "c89242cc2f040dc5c845f7c200cc2eb699a5158362968727b1d09ee0beb42c75"
+     },
+     {
+      "ruta": "lm/model.safetensors",
+      "bytes": 3896914424,
+      "sha256": "f0349b60748138c2fb4cfade8c14ef9bfb6cb42336664b50470fef64fd213f88"
+     },
+     {
+      "ruta": "lm/preprocessor_config.json",
+      "bytes": 390,
+      "git_oid": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+     },
+     {
+      "ruta": "lm/processor_config.json",
+      "bytes": 1192,
+      "git_oid": "4498e844510b82e4f7ae9cf8490b3058c34e96df"
+     },
+     {
+      "ruta": "lm/tokenizer.json",
+      "bytes": 26084173,
+      "sha256": "180dc437638af067d84fa6fc44cc14a0073785b6451684dd2a0c25115b4814e9"
+     },
+     {
+      "ruta": "lm/tokenizer_config.json",
+      "bytes": 1167,
+      "git_oid": "7e83666efc127b1b3af6a980a0d775562238ebe7"
+     }
+    ]
+   }
+  ]
+ },
+ "yue": {
+  "nombre": "YuE",
+  "tipo": "audio",
+  "modalidades": [
+   "musica"
+  ],
+  "formatos": [],
+  "gestion": "conocido",
+  "experimental": true,
+  "licencia": "Apache-2.0",
+  "origen": {
+   "tipo": "github-tag",
+   "repo": "multimodal-art-projection/YuE"
+  },
+  "nota": "YuE2 se sirve por ComfyUI (nativo en 0.46; Comfy-Org/YuE2 int8 por defecto, bf16 opcional, sheetsage2 para covers). Este runtime dedicado (código oficial, etiqueta yue2-music-v1.2.0) queda como alternativa que el Autopiloto puede instalar cuando se fije su lock.",
+  "clase": "runtime_dedicado",
+  "modelos_conocidos": [
+   {
+    "id": "yue2-3b",
+    "nombre": "YuE2 3B",
+    "repo": "Comfy-Org/YuE2",
+    "modalidad": "musica",
+    "motor_preferido": "comfyui"
+   }
+  ],
+  "alias": [
+   "yue2"
+  ],
+  "entorno": {
+   "python": "3.12",
+   "framework": "pytorch-mps",
+   "aislado_en": "AI/runtimes/<id>/.cache"
+  },
+  "manifiesto": {
+   "estado": "sin_version_fijada",
+   "motivo": "Falta fijar versión (etiqueta o commit), lock y prueba de humo antes de instalarlo"
+  }
+ },
+ "magenta-rt": {
+  "nombre": "Magenta RealTime",
+  "tipo": "audio",
+  "modalidades": [
+   "musica"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "licencia": "Apache-2.0",
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/magenta-rt.lock",
+   "tipo": "pypi",
+   "paquete": "magenta-rt",
+   "sha256_rueda": "b3e880945ef710adb1d35f18de990527c7f455180baa41e6de14621ca0ab9803",
+   "repo": "magenta/magenta-realtime",
+   "extras": [
+    "mlx"
+   ],
+   "ayuda": "--help",
+   "espera_ayuda": "Usage:",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "3.0.0",
+   "verificacion": "sha256 de la rueda magenta_rt-3.0.0-py3-none-any.whl publicado en PyPI; dependencias del extra mlx resueltas con corte de fecha, solo ruedas; pesos de su lista cerrada con sha256"
+  },
+  "nota": "Magenta RealTime 3 (google/magenta-realtime v3.0.0, Apache-2.0) genera un acompañamiento para una pista de entrada (audio-audio), guiado por un estilo en texto y un papel (bajo, batería, otros). Pesos CC-BY-4.0 sin acceso restringido en google/magenta-realtime-3 (revisión mrt3-3.0.0). Se instala desde su rueda oficial de PyPI con el extra mlx. Sus pesos se bajan por la lista cerrada `pesos` (resources/ + models/mrt3_base/, sin checkpoints/, que la ruta MLX exportada no necesita: paths.py lo usa solo para los safetensors completos de Linen). El paquete usa ~/Documents/Magenta por defecto: Brida lo redirige con MAGENTA_HOME a la raíz de datos y nada se escribe ahí. El tiempo real en este Mac se mide, no se deduce del nombre del chip. El extra mlx fija mlx==0.32.1 según upstream (verificado; PyPI publica 0.32.5). Se mantiene 0.32.1 mientras el pin del extra mlx de upstream siga igual; se actualiza al valor que upstream declare cuando lo cambie.",
+  "clase": "runtime_dedicado",
+  "entorno": {
+   "python": "3.12",
+   "framework": "mlx",
+   "aislado_en": "AI/runtimes/<id>/.cache"
+  },
+  "binario": ".venv/bin/mrt",
+  "humo": "magenta-rt",
+  "pesos": [
+   {
+    "repo": "google/magenta-realtime-3",
+    "commit": "5a1a3f5e5471197d4dfc206329322bc85b164653",
+    "papel": "magenta_rt_a2a",
+    "licencia": "cc-by-4.0",
+    "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+    "uso_comercial": "libre",
+    "atribucion": "Magenta RealTime 3 (Google): pesos CC-BY-4.0, sin acceso restringido. Atribución en la ficha del motor.",
+    "archivos": [
+     {
+      "ruta": "resources/musiccoca/audio_preprocessor.tflite",
+      "bytes": 8729640,
+      "sha256": "656ca4c358451c2b85932e66efcfd2ba62492f4435953d775bfc1d3c08329a30"
+     },
+     {
+      "ruta": "resources/musiccoca/mapper.tflite",
+      "bytes": 86166664,
+      "sha256": "2f9743cc8f121a588b69c7f4d79a2a4111ce81864cbde8830054cd5e97f3d717"
+     },
+     {
+      "ruta": "resources/musiccoca/music_encoder.tflite",
+      "bytes": 370935584,
+      "sha256": "0d4501af799834e383d904c34ee826c61eb53c69682bf15a981a46c1bb32793a"
+     },
+     {
+      "ruta": "resources/musiccoca/pretrained_vector_quantizer.tflite",
+      "bytes": 72422108,
+      "sha256": "7a8a19e2119ad405818eae84a331a970f1a582b3389d4bfd27814f75b455a444"
+     },
+     {
+      "ruta": "resources/musiccoca/spm.model",
+      "bytes": 517448,
+      "sha256": "ff325a99b61ba5726cf6437cde6eefbb633dbaa363a684f7a97ed99b55202cca"
+     },
+     {
+      "ruta": "resources/musiccoca/text_encoder.tflite",
+      "bytes": 418674324,
+      "sha256": "e1222e3418cbe8cc2623939571bae8e9ab6f0d511404b0d83da69f4e6e11b272"
+     },
+     {
+      "ruta": "resources/spectrostream/decoder.safetensors",
+      "bytes": 209853216,
+      "sha256": "0ac6f100a24945fb434783fde6acd7902ceaa8bca492ca317edfc75dd51c42dd"
+     },
+     {
+      "ruta": "resources/spectrostream/encoder.safetensors",
+      "bytes": 37013392,
+      "sha256": "f20c197ddcbb9cd43e1a97f9bee0d07d211f79966cd3862d9830a32885090f72"
+     },
+     {
+      "ruta": "resources/spectrostream/quantizer.safetensors",
+      "bytes": 67108984,
+      "sha256": "0ba89dcb85344bb14f4f34b8f597c0d6adaa560002d4fd88879a2944c98a20f0"
+     },
+     {
+      "ruta": "resources/spectrostream/spectrostream_encoder.mlxfn",
+      "bytes": 104319887,
+      "sha256": "ed495afd8c1b40df8ff8479e7d72becbe67d1a9b7e4725acbef5b0409271d8ba"
+     },
+     {
+      "ruta": "resources/spectrostream/spectrostream_encoder_step.mlxfn",
+      "bytes": 104484907,
+      "sha256": "a44a3feed1f727072180be7124382163738fbf66973aedc50fea94e7502f4961"
+     },
+     {
+      "ruta": "resources/spectrostream/spectrostream_encoder_step_state.safetensors",
+      "bytes": 1650941,
+      "sha256": "7bfe9ad28fe12e1b227f868712e8bdfa84ebab27b25d710f326018e0723b7997"
+     },
+     {
+      "ruta": "models/mrt3_base/mrt3_base.mlxfn",
+      "bytes": 2686966539,
+      "sha256": "a03e8611f1ac79c47970868c54566ed11bc0dfac205003028e3b390c8016edb1"
+     },
+     {
+      "ruta": "models/mrt3_base/mrt3_base_state.safetensors",
+      "bytes": 23084305,
+      "sha256": "52fb8edcf2005bc1b559d6f6e8332f1240ee1097ba80cb807aa8245b6aaebb1c"
+     }
+    ]
+   }
+  ]
+ },
+ "idol-sdk": {
+  "nombre": "Idol",
+  "tipo": "3d",
+  "modalidades": [
+   "3d"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "licencia": "Apache-2.0",
+  "origen": {
+   "tipo": "github-commit",
+   "repo": "speridlabs/idol-sdk",
+   "commit": "8db700349a5570aac390e4780fa32e3eed6b587a",
+   "arbol": "fe300251d16895e2c692bdaedbbfe9b4a20b9987",
+   "carpeta": "idol-sdk",
+   "espera_ayuda": "usage:",
+   "requisitos_lista": [
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+    "transformers==5.27.0",
+    "diffusers==0.43.0",
+    "accelerate>=1.0",
+    "huggingface-hub>=0.34",
+    "safetensors>=0.4",
+    "tensordict>=0.8",
+    "numpy>=1.26",
+    "pillow>=10.0",
+    "plyfile>=1.0",
+    "tqdm>=4.66"
+   ],
+   "verificacion": "commit fijado (git rev-parse); dependencias en un lock con hashes por arquitectura guardado en el árbol (gestor_modelos/locks/idol-sdk-macos-arm64.lock: torch 2.15.0, torchvision 0.29.2, transformers 5.27.0, diffusers 0.43.0 y sus transitivas; 56 paquetes, 0 avisos OSV) que `motor instalar` instala tal cual con --require-hashes; pesos safetensors de su lista cerrada con sha256; MPS verificado con la instantánea local y el modo offline",
+   "lock_referencia": "gestor_modelos/locks/idol-sdk-macos-arm64.lock",
+   "sufijo_version": "t2.15",
+   "canal": "fijada",
+   "fijacion": {
+    "motivo": {
+     "es": "El proyecto no publica versiones ni etiquetas. Brida usa la última revisión comprobada con esta versión de PyTorch.",
+     "en": "The project publishes no versions or tags. Brida uses the latest revision it has checked with this version of PyTorch.",
+     "zh": "该项目不发布版本或标签。Brida 使用已在此 PyTorch 版本上验证的最新修订版。"
+    },
+    "desde": "2026-12-22",
+    "condicion": "Cuando el proyecto publique versiones estables, seguirá la última; hasta entonces se revisa su rama a mano.",
+    "responsable": "mantenimiento de motores"
+   }
+  },
+  "nota": "Imagen → Gaussian Splat (.ply) con IDOL en MPS (modo eager). Código del commit 8db70034 (sin etiquetas). Pesos safetensors de su lista cerrada: speridlabs/idol, DINOv3 ViT-H+/16 (repo restringido de Meta) y el VAE de FLUX.2 del repo libre FLUX.2-klein-4B (mismo autocodificador que FLUX.2-dev). Torch subido de 2.8.0 a 2.15.0 (2.8.0 tenía CVE-2026-24747 y CVE-2025-55551; 2.15.0 no tiene avisos OSV) con torchvision 0.29.2, transformers 5.27.0 y diffusers 0.43.0. La identidad de versión es compuesta (c-8db7003+t2.15): el mismo código con otras dependencias es otra versión, así que el veto CVE de la 2.8.0 no la alcanza y una instalación vieja migra sola por la vía normal de `motor instalar`. Lock con hashes en gestor_modelos/locks/idol-sdk-macos-arm64.lock, que `motor instalar` instala con --require-hashes. IDOL infiere en MPS desde la instantánea local y el modo offline (8 pasos, 32.768 gaussianos: 12,7 s de generación y 9,35 GB de pico, frente a 93,0 s y 32,47 GB con 2.8.0).",
+  "clase": "runtime_dedicado",
+  "modelos_conocidos": [
+   {
+    "id": "idol",
+    "nombre": "IDOL",
+    "repo": "speridlabs/idol",
+    "modalidad": "3d"
+   },
+   {
+    "id": "idol-turbo",
+    "nombre": "IDOL Turbo",
+    "repo": "speridlabs/idol-turbo",
+    "modalidad": "3d"
+   }
+  ],
+  "alias": [
+   "idol"
+  ],
+  "entorno": {
+   "python": "3.12",
+   "framework": "pytorch-mps",
+   "aislado_en": "AI/runtimes/<id>/.cache"
+  },
+  "binario": ".venv/bin/python",
+  "principal": "idol-sdk/idol/pipeline.py",
+  "humo": "idol-sdk",
+  "pesos": [
+   {
+    "repo": "speridlabs/idol",
+    "commit": "2731c2291fc65a797c5cb627a5e5526fc1490902",
+    "papel": "idol",
+    "archivos": [
+     {
+      "ruta": "config.json",
+      "sha256": "ddd89dcc6dcf4a5ac8d951b8c59afa1eceafe377615c5912c59f4e1f5ae35b32",
+      "bytes": 1335
+     },
+     {
+      "ruta": "denoiser.safetensors",
+      "sha256": "ded2cacf671bf3978ebc62729087abdbd318ef4752e6805b4c9fc8ffa51fe716",
+      "bytes": 1482258308
+     },
+     {
+      "ruta": "decoder.safetensors",
+      "sha256": "9da4d7676bfcadb1c3fdfbff796e6257dadf82d26ec05be7717c79b2b13a1c4e",
+      "bytes": 203171696
+     },
+     {
+      "ruta": "decoder_gs.safetensors",
+      "sha256": "3087eb8ee5763206a53e4078acf2a1bf382dab5147d407ec13a2cf39c04cc544",
+      "bytes": 949083036
+     },
+     {
+      "ruta": "birefnet.safetensors",
+      "sha256": "44bbc97b041f879975d0d6d538b8e66a25eb04d1f49aab40697544cdd97eaa8e",
+      "bytes": 444466856
+     }
+    ],
+    "licencia": "apache-2.0",
+    "licencia_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "uso_comercial": "libre"
+   },
+   {
+    "repo": "facebook/dinov3-vith16plus-pretrain-lvd1689m",
+    "commit": "c807c9eeea853df70aec4069e6f56b28ddc82acc",
+    "papel": "dinov3",
+    "archivos": [
+     {
+      "ruta": "config.json",
+      "git_oid": "136174e19cf92f5af441d1b42b4534a81e831b97",
+      "bytes": 744
+     },
+     {
+      "ruta": "preprocessor_config.json",
+      "git_oid": "0126173c1ab7b75bbd9102e37de8a56ffe0a012b",
+      "bytes": 585
+     },
+     {
+      "ruta": "model.safetensors",
+      "sha256": "3e1d4d18b9bfa9f28fad8e9de6a783f1313532d3460efa4cd0b12521d81d1a4d",
+      "bytes": 3362432800
+     }
+    ],
+    "licencia": "dinov3-license",
+    "licencia_url": "https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m/blob/main/LICENSE.md",
+    "uso_comercial": "con_limite",
+    "requiere_aceptacion": {
+     "url": "https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m",
+     "licencia": "dinov3-license",
+     "gated": "manual",
+     "resumen": "DINOv3 exige aceptar la licencia de Meta con la cuenta de Hugging Face antes de descargar sus pesos."
+    }
+   },
+   {
+    "repo": "black-forest-labs/FLUX.2-klein-4B",
+    "commit": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+    "papel": "flux2_vae",
+    "archivos": [
+     {
+      "ruta": "vae/config.json",
+      "sha256": "0d6dfb69ae95a5e2ac9836284bbb63d8b38ce67b25ba2dff380752b2a10ab948",
+      "bytes": 821
+     },
+     {
+      "ruta": "vae/diffusion_pytorch_model.safetensors",
+      "sha256": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04",
+      "bytes": 168120878
+     }
+    ],
+    "licencia": "apache-2.0",
+    "licencia_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "uso_comercial": "libre"
+   }
+  ]
+ },
+ "trellis-silicon": {
+  "nombre": "TRELLIS-Silicon",
+  "tipo": "3d",
+  "modalidades": [
+   "3d"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "licencia": "MIT",
+  "requiere": {
+   "herramientas_apple": true,
+   "arquitectura": "arm64"
+  },
+  "origen": {
+   "tipo": "github-commit",
+   "repo": "sanchez-kim/trellis-silicon",
+   "commit": "eaae74ab54e355653c4ab8cc10c27e7461857564",
+   "carpeta": "trellis-silicon",
+   "espera_ayuda": "usage:",
+   "setup": "setup.sh",
+   "deps_metal": [
+    {
+     "repo": "pedronaugusto/mtlbvh",
+     "dir": "mtlbvh",
+     "commit": "fe6660bdb7de5a12ea00bd96df2e21bdcbdd40b1",
+     "fijado_por_script": true
+    },
+    {
+     "repo": "pedronaugusto/mtldiffrast",
+     "dir": "mtldiffrast",
+     "commit": "db3186be168a495f43ea095f7311a18a4de0a74c",
+     "fijado_por_script": false
+    },
+    {
+     "repo": "pedronaugusto/mtlmesh",
+     "dir": "mtlmesh",
+     "commit": "5e6749356ba39b15489c99487f55840d49923da7",
+     "fijado_por_script": true
+    },
+    {
+     "repo": "pedronaugusto/mtlgemm",
+     "dir": "mtlgemm",
+     "commit": "c2e5d3fa15152bc4aef65773cab1ded5a1855d38",
+     "fijado_por_script": false
+    },
+    {
+     "repo": "pedronaugusto/trellis2-apple",
+     "dir": "trellis2-apple",
+     "commit": "6055b868734af6e12769d229d90580e775fae9f0",
+     "fijado_por_script": true
+    }
+   ],
+   "trellis2_commit": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+   "utils3d_commit": "9a4eb15e4021b67b12c460c7057d642626897ec8",
+   "sufijo_version": "t2.12",
+   "canal": "fijada",
+   "fijacion": {
+    "motivo": {
+     "es": "El proyecto no publica versiones estables y el resultado depende de cinco extensiones de Metal que se compilan en revisiones concretas. Brida usa la última revisión comprobada.",
+     "en": "The project publishes no stable versions, and the result depends on five Metal extensions built at exact revisions. Brida uses the latest revision it has checked.",
+     "zh": "该项目不发布稳定版本，且结果依赖于按特定修订版编译的五个 Metal 扩展。Brida 使用已验证的最新修订版。"
+    },
+    "desde": "2026-12-22",
+    "condicion": "Cuando el proyecto publique versiones estables, seguirá la última; hasta entonces se revisa su rama a mano.",
+    "responsable": "mantenimiento de motores"
+   },
+   "verificacion": "commit fijado (git rev-parse) y las cinco dependencias Metal fijadas por SHA (mtlbvh fe6660b, mtldiffrast db3186b, mtlmesh 5e67493, mtlgemm c2e5d3f, trellis2-apple 6055b86) más TRELLIS.2 75fbf018 y utils3d 9a4eb15e, verificadas antes y después del setup.sh del port; MetalToolchain descargado con xcodebuild -downloadComponent y comprobado con xcrun -f metal (sin él no se instala: la ruta fallback no conserva el remesh y el cierre de agujeros); entorno propio del port con su requirements.lock (torch 2.12.1) y STRICT_METAL=1; pesos safetensors de la lista cerrada con sha256 (DINOv3 restringido, con el sha256 que da el oid de su puntero LFS en el commit fijado); MPS verificado con la instantánea local y el modo offline"
+  },
+  "clase": "runtime_dedicado",
+  "modelos_conocidos": [
+   {
+    "id": "trellis2-4b",
+    "nombre": "TRELLIS.2-4B",
+    "repo": "microsoft/TRELLIS.2-4B",
+    "modalidad": "3d",
+    "revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+    "licencia": "MIT"
+   }
+  ],
+  "entorno": {
+   "python": "3.11",
+   "framework": "pytorch-mps",
+   "aislado_en": "AI/runtimes/<id>/.cache"
+  },
+  "binario": "trellis-silicon/.venv/bin/python",
+  "principal": "trellis-silicon/src/trellis_silicon/cli.py",
+  "humo": "trellis-silicon",
+  "pesos": [
+   {
+    "repo": "microsoft/TRELLIS.2-4B",
+    "commit": "af44b45f2e35a493886929c6d786e563ec68364d",
+    "papel": "trellis2",
+    "licencia": "MIT",
+    "licencia_url": "https://opensource.org/license/mit",
+    "uso_comercial": "libre",
+    "archivos": [
+     {
+      "ruta": "ckpts/shape_dec_next_dc_f16c32_fp16.json",
+      "sha256": "5f1b856dffce79466fb18f5f0eefc08f08c673b24b3c05b20359c0b6d318a209",
+      "bytes": 678
+     },
+     {
+      "ruta": "ckpts/shape_dec_next_dc_f16c32_fp16.safetensors",
+      "sha256": "e3b718d3e43e4f8780e9a24ac6fff231811a67e3b058e336e10fe654c911d581",
+      "bytes": 948490494
+     },
+     {
+      "ruta": "ckpts/shape_enc_next_dc_f16c32_fp16.json",
+      "sha256": "5a960a5c419d70f8d4a7a6b6e52ae689cd948c88bd7ed92346adfbf82cd12007",
+      "bytes": 653
+     },
+     {
+      "ruta": "ckpts/shape_enc_next_dc_f16c32_fp16.safetensors",
+      "sha256": "f37c5ff5b983b68e9946060000f09bc131f3e84318a2c8b7430a81e4b4636c41",
+      "bytes": 708797208
+     },
+     {
+      "ruta": "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.json",
+      "sha256": "7ebd6d367393f52fee9e92c2b3d727a9026a338549c6a6fa84c7ea122140ffdd",
+      "bytes": 458
+     },
+     {
+      "ruta": "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors",
+      "sha256": "07cd0596f634c5adc1890023d16023afc5eed02fb84b22bb23aff5bf0030fbbd",
+      "bytes": 2584574424
+     },
+     {
+      "ruta": "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.json",
+      "sha256": "ddbd7a1d34ce9a8e7af2f6ef9ae686d9ab49f69e62dacb98d8409b511cdbd5e2",
+      "bytes": 458
+     },
+     {
+      "ruta": "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.safetensors",
+      "sha256": "ec5e0917ef9b7e25ad51dffc7d19687a42019871f94239f2fa7f86264c55b70f",
+      "bytes": 2584574424
+     },
+     {
+      "ruta": "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16.json",
+      "sha256": "31f4fdad9974930e5e9324ac9dfb6ef7de6b30cea51854ba515ef827a8d353b2",
+      "bytes": 458
+     },
+     {
+      "ruta": "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16.safetensors",
+      "sha256": "580401269059a339b8318ab9ced459a13ba63391721c83a6c383198c29e77686",
+      "bytes": 2584672728
+     },
+     {
+      "ruta": "ckpts/slat_flow_imgshape2tex_dit_1_3B_512_bf16.json",
+      "sha256": "3093796257a62f838d2e5578ac4580ca3b7d88d10b87d348065d3fdfcc4c2077",
+      "bytes": 458
+     },
+     {
+      "ruta": "ckpts/slat_flow_imgshape2tex_dit_1_3B_512_bf16.safetensors",
+      "sha256": "8371aa1c5d13be79dcd5ddfd2cf3835e902e204dc34427169a1c702828e1a94d",
+      "bytes": 2584672728
+     },
+     {
+      "ruta": "ckpts/ss_flow_img_dit_1_3B_64_bf16.json",
+      "sha256": "6cdfb636854f60ffcadd8c49244169cd449f34c5ccdb55b5ff7c04678f9c399e",
+      "bytes": 467
+     },
+     {
+      "ruta": "ckpts/ss_flow_img_dit_1_3B_64_bf16.safetensors",
+      "sha256": "ca01377c485bec418076d38ee80166d32dc776d744f2553b835cba1e97a7abf6",
+      "bytes": 2584426920
+     },
+     {
+      "ruta": "ckpts/tex_dec_next_dc_f16c32_fp16.json",
+      "sha256": "22074e4ab5b28e2b72d33a3fe61bf416134b89e12d0fc5c729f37da75da0c4d1",
+      "bytes": 705
+     },
+     {
+      "ruta": "ckpts/tex_dec_next_dc_f16c32_fp16.safetensors",
+      "sha256": "97ea69addea2ecd9312910f5f548234665eef51c088386180b7cd5b258645e3c",
+      "bytes": 948458812
+     },
+     {
+      "ruta": "ckpts/tex_enc_next_dc_f16c32_fp16.json",
+      "sha256": "22d78e219c9df19b00f7f97db5889bafdf18ee57fedf853cd888e5afbfa0ad6c",
+      "bytes": 676
+     },
+     {
+      "ruta": "ckpts/tex_enc_next_dc_f16c32_fp16.safetensors",
+      "sha256": "dd109f75f84b90fa411554ed6b0e4a87f430841163156fc0ebda2ebdc4752493",
+      "bytes": 708797208
+     },
+     {
+      "ruta": "pipeline.json",
+      "sha256": "222c359ab1ed9bc6735a640a34f95d47f8681b9bc4aaa101bfb80274676253c6",
+      "bytes": 4186
+     },
+     {
+      "ruta": "texturing_pipeline.json",
+      "sha256": "64009974a391fe9c948b2943fd2846dc4526bc569c1d56dafb8f9e5c181fcac3",
+      "bytes": 2965
+     }
+    ]
+   },
+   {
+    "repo": "microsoft/TRELLIS-image-large",
+    "commit": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
+    "papel": "ss_dec",
+    "licencia": "MIT",
+    "licencia_url": "https://opensource.org/license/mit",
+    "uso_comercial": "libre",
+    "archivos": [
+     {
+      "ruta": "ckpts/ss_dec_conv3d_16l8_fp16.json",
+      "sha256": "646781293f1cda74720de85d1cef50a957fb4aebd9a4bd014e454e32f2330ac5",
+      "bytes": 245
+     },
+     {
+      "ruta": "ckpts/ss_dec_conv3d_16l8_fp16.safetensors",
+      "sha256": "1c76d4a40519aa2d711cc263a8404105231ac26db31d946bed48b84fee79009a",
+      "bytes": 147591972
+     }
+    ]
+   },
+   {
+    "repo": "ZhengPeng7/BiRefNet",
+    "commit": "e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4",
+    "papel": "remover",
+    "licencia": "MIT",
+    "licencia_url": "https://opensource.org/license/mit",
+    "uso_comercial": "libre",
+    "archivos": [
+     {
+      "ruta": "BiRefNet_config.py",
+      "sha256": "e7b8c2a74f6cea6a59553d517f71d47f2c1d90e670a13416af17c25fe2f3dc52",
+      "bytes": 298
+     },
+     {
+      "ruta": "birefnet.py",
+      "sha256": "208771ae626f653d64128fbf2d6ac9f8e645c5cc5e286258a73ec3322bbfe5ef",
+      "bytes": 91896
+     },
+     {
+      "ruta": "config.json",
+      "sha256": "c97ea21569daf66b205491a4635147dd3bc42c7c168b89d7d75b53f67ef548ae",
+      "bytes": 405
+     },
+     {
+      "ruta": "model.safetensors",
+      "sha256": "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154",
+      "bytes": 444473596
+     }
+    ]
+   },
+   {
+    "repo": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "commit": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+    "papel": "condicionador",
+    "licencia": "dinov3-license",
+    "licencia_url": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m/blob/main/LICENSE.md",
+    "uso_comercial": "con_limite",
+    "gated": true,
+    "requiere_aceptacion": {
+     "url": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
+     "licencia": "dinov3-license",
+     "gated": "manual",
+     "resumen": "DINOv3 exige aceptar la licencia de Meta con la cuenta de Hugging Face antes de descargar sus pesos."
+    },
+    "archivos": [
+     {
+      "ruta": "config.json",
+      "git_oid": "ab2a8b183fd4fd5213e9898a7f499c7c857b1a86",
+      "bytes": 745
+     },
+     {
+      "ruta": "model.safetensors",
+      "sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179",
+      "bytes": 1212559808
+     },
+     {
+      "ruta": "preprocessor_config.json",
+      "git_oid": "0126173c1ab7b75bbd9102e37de8a56ffe0a012b",
+      "bytes": 585
+     }
+    ]
+   }
+  ]
+ },
+ "sculta": {
+  "nombre": "Sculta",
+  "tipo": "3d",
+  "modalidades": [
+   "3d"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "clase": "runtime_dedicado",
+  "carpeta": "sculta",
+  "binario": "sculta",
+  "licencia": "GPL-3.0-or-later",
+  "requiere": {
+   "arquitectura": "arm64"
+  },
+  "origen": {
+   "tipo": "github-release",
+   "repo": "wrong-nebula/sculta",
+   "asset": "^sculta-macos-aarch64\\.tar\\.gz$",
+   "verificacion": "digest",
+   "formato": "tar",
+   "ayuda": "--help",
+   "espera_ayuda": "sculta eval",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "0.5.1"
+  },
+  "humo": "sculta",
+  "nota": "Compila los objetos 3D que un modelo de texto construye por piezas. Es un programa aparte: Brida lo descarga de su publicación oficial y habla con él por su línea de órdenes, sin enlazar ni copiar su código. Corre en el recinto, sin red, sin lanzar otros programas y solo en la carpeta de cada trabajo. No carga pesos ni usa la GPU."
+ },
+ "whisper-cpp": {
+  "nombre": "whisper.cpp",
+  "tipo": "audio",
+  "modalidades": [
+   "audio_voz"
+  ],
+  "subtipos_voz": [
+   "stt"
+  ],
+  "formatos": [],
+  "gestion": "conocido",
+  "licencia": "MIT",
+  "origen": {
+   "tipo": "github-release",
+   "repo": "ggml-org/whisper.cpp"
+  },
+  "nota": "STT opcional (whisper-cli / whisper-server en loopback). La release oficial 1.9.6 no trae binario para macOS (solo xcframework): hay que compilarlo desde su etiqueta con Metal. `motor instalar` no compila C++, así que queda PENDIENTE DEL AUTOPILOTO; STT por lotes con Voxtral (o Whisper MLX) por mlx-audio.",
+  "clase": "motor",
+  "pendiente": {
+   "de": "Autopiloto",
+   "motivo": "compilación desde la etiqueta oficial (cmake, Metal, -j 2)",
+   "etiqueta": "v1.9.6"
+  },
+  "manifiesto": {
+   "estado": "pendiente_compilable",
+   "motivo": "compilar desde la etiqueta v1.9.6 con Metal (cmake, -j 2); `motor instalar` aún no compila C++"
+  }
+ },
+ "parakeet-mlx": {
+  "nombre": "Parakeet MLX",
+  "tipo": "audio",
+  "modalidades": [
+   "audio_voz"
+  ],
+  "subtipos_voz": [
+   "stt"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "licencia": "Apache-2.0 (código); pesos CC-BY-4.0",
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/parakeet-mlx.lock",
+   "tipo": "pypi",
+   "paquete": "parakeet-mlx",
+   "repo": "senstella/parakeet-mlx",
+   "sha256_rueda": "8055de83bb75097d3286ce68168356db9abe72431bd8c0b719bc5661ec5b2f0c",
+   "requiere": [
+    "ffmpeg"
+   ],
+   "ayuda": "--help",
+   "espera_ayuda": "Usage:",
+   "verificacion": "sha256 de la rueda publicado en PyPI; dependencias en un lock con hashes, solo ruedas; pesos de su lista cerrada con sha256 y revisión",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "0.8.0"
+  },
+  "pesos": [
+   {
+    "repo": "mlx-community/parakeet-tdt-0.6b-v3",
+    "commit": "ed2b7e8c15f9aaa0b5772e2efb986255eaef7e15",
+    "papel": "parakeet",
+    "licencia": "CC-BY-4.0",
+    "atribucion": "Parakeet TDT 0.6B v3 (NVIDIA) convertido a MLX por mlx-community; CC-BY-4.0. Atribución en NOTICE y en la ficha del modelo.",
+    "archivos": [
+     {
+      "ruta": "model.safetensors",
+      "bytes": 2508288736,
+      "sha256": "05e01c7f396c298cf7d23f61da7b504adeab698f0aaeafd9c82d198625464592"
+     },
+     {
+      "ruta": "config.json"
+     }
+    ]
+   }
+  ],
+  "entorno": {
+   "python": "3.12",
+   "framework": "mlx",
+   "PARAKEET_CACHE_DIR": "<raiz de datos>/huggingface/hub",
+   "HF_HUB_OFFLINE": "1",
+   "aislado_en": "<runtimes>/<id>/.cache"
+  },
+  "clase": "motor",
+  "binario": ".venv/bin/parakeet-mlx",
+  "humo": "parakeet-mlx",
+  "nota": "STT por lotes con parakeet-mlx 0.8.0 sobre MLX (Apple Silicon), modelo mlx-community/parakeet-tdt-0.6b-v3 en revisión fija. El adaptador carga la instantánea local con from_pretrained(ruta) y HF_HUB_OFFLINE=1; PARAKEET_CACHE_DIR se fuerza dentro de la raíz de datos de Brida. Devuelve texto y segmentos con marcas de tiempo; no hace diarización. La comparación con Whisper (MLX) sobre el corpus fijo se publica en la ficha solo si se ha medido. Pesos CC-BY-4.0: atribución en NOTICE."
+ },
+ "haru-mlx": {
+  "nombre": "Haru",
+  "tipo": "audio",
+  "modalidades": [
+   "audio_voz"
+  ],
+  "subtipos_voz": [
+   "tiempo_real"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "licencia": "Apache-2.0",
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/haru-mlx.lock",
+   "suministro": {
+     "version": "0.2.0",
+     "commit": "69442f20726c72d72c43e8ed09328dfe2aec1772"
+   },
+   "tipo": "github-tag",
+   "repo": "higurashi-ai/Haru",
+   "prefijo_etiqueta": "haru-speech-mlx-",
+   "carpeta": "haru",
+   "espera_ayuda": "usage:",
+   "requisitos_lista": [
+    "mlx>=0.32",
+    "tokenizers>=0.21,<1",
+    "huggingface-hub>=0.26",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "soundfile>=0.13",
+    "websockets>=14"
+   ],
+   "verificacion": "commit de la última etiqueta estable de haru_mlx (git rev-parse); dependencias en un lock con hashes, solo ruedas; pesos safetensors de su lista cerrada",
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "0.2.0"
+  },
+  "modelos_recomendados": {
+   "tiempo_real": {
+    "defecto": "higurashi-ai/Haru-4B"
+   }
+  },
+  "nota": "Conversación full-duplex en tiempo real con Haru-4B por su paquete oficial haru_mlx, runtime dedicado en el almacenamiento de datos. Servicio `haru-servicio` en loopback con guardia de token; la voz de Haru es una referencia que da el usuario, con consentimiento. mlx-audio 0.6.8 trae también un puerto (sts/haru): alternativa, no se usa.",
+  "clase": "runtime_dedicado",
+  "modelos_conocidos": [
+   {
+    "id": "haru-4b",
+    "nombre": "Haru-4B",
+    "repo": "higurashi-ai/Haru-4B",
+    "modalidad": "audio_voz"
+   }
+  ],
+  "alias": [
+   "haru"
+  ],
+  "entorno": {
+   "python": "3.12",
+   "framework": "mlx",
+   "aislado_en": "AI/runtimes/<id>/.cache"
+  },
+  "binario": ".venv/bin/python",
+  "principal": "haru/haru_mlx/haru_mlx/session.py",
+  "humo": "haru-mlx",
+  "pesos": [
+   {
+    "repo": "higurashi-ai/Haru-4B",
+    "commit": "8d6e83bcd3701a76fc27a764965665da1df7da78",
+    "papel": "haru",
+    "archivos": [
+     {
+      "ruta": "config.json",
+      "sha256": "ff29b2dab25780d33fe1ea8efc3d1364d31e7bef95b0b08514b935305ba2f427",
+      "bytes": 2735
+     },
+     {
+      "ruta": "tokenizer_config.json",
+      "sha256": "7df4f800f74978c0ede927b5938f137ec112f872059adf76ddb9918f3281668a",
+      "bytes": 496
+     },
+     {
+      "ruta": "tokenizer.json",
+      "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+      "bytes": 19989325
+     },
+     {
+      "ruta": "model.safetensors",
+      "sha256": "ad2c3534ef6bd88525e22e5da3ac4fb739368406bf3b1c852cbafbade647c0fa",
+      "bytes": 10540113510
+     }
+    ],
+    "licencia": "apache-2.0"
+   }
+  ]
+ },
+ "seed-vc": {
+  "nombre": "Seed-VC",
+  "tipo": "audio",
+  "modalidades": [
+   "audio_voz"
+  ],
+  "subtipos_voz": [
+   "conversion"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "licencia": "GPL-3.0",
+  "origen": {
+   "tipo": "github-commit",
+   "repo": "Plachtaa/seed-vc",
+   "commit": "51383efd921027683c89e5348211d93ff12ac2a8",
+   "arbol": "97621855b9eced658a624675b86ecd5fbd9d8073",
+   "carpeta": "seed-vc",
+   "ayuda": [
+    "seed-vc/inference.py",
+    "--help"
+   ],
+   "espera_ayuda": "--diffusion-steps",
+   "requisitos_lista": [
+    "torch==2.8.0",
+    "torchaudio==2.8.0",
+    "librosa==0.10.2",
+    "huggingface-hub>=0.28.1",
+    "munch==4.0.0",
+    "einops==0.8.0",
+    "descript-audio-codec==1.0.0",
+    "transformers==4.46.3",
+    "scipy==1.13.1",
+    "numpy==1.26.4",
+    "soundfile==0.12.1",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "matplotlib>=3.8",
+    "onnxruntime>=1.20"
+   ],
+   "sdist_permitidos": [
+    {
+     "paquete": "argbind",
+     "version": "0.3.9",
+     "sha256": "1b159c04af56858a91d59c7a47bc9ea39d96adfce1d7fcfa38050d7ac9815745",
+     "motivo": "dependencia de descript-audio-codec; solo publica sdist (Python puro)"
+    },
+    {
+     "paquete": "randomname",
+     "version": "0.2.1",
+     "sha256": "b79b98302ba4479164b0a4f87995b7bebbd1d91012aeda483341e3e58ace520e",
+     "motivo": "dependencia de descript-audiotools; solo publica sdist (Python puro)"
+    }
+   ],
+   "verificacion": "commit fijado (git rev-parse); dependencias en un lock con hashes, solo ruedas salvo los sdist permitidos con hash; pesos pickle de su lista cerrada con sha256 y carga weights_only forzada",
+   "canal": "fijada",
+   "fijacion": {
+    "motivo": {
+     "es": "El proyecto está archivado y no publicará más versiones. Esta es su última revisión.",
+     "en": "The project is archived and will publish no more versions. This is its last revision.",
+     "zh": "该项目已归档，不会再发布新版本。这是它的最后一个修订版。"
+    },
+    "desde": "2026-11-21",
+    "condicion": "Cuando otro proyecto mantenga Seed-VC y su versión pase la prueba de conversión de voz.",
+    "responsable": "mantenimiento de motores"
+   }
+  },
+  "nota": "Conversión de voz por defecto (Seed-VC v1, variante de habla con whisper-small y BigVGAN 22 kHz). El repositorio está archivado (aviso oficial, archived: true) y no tiene etiquetas y se instala desde el commit 51383efd. Pesos pickle solo de su lista cerrada (sha256 LFS) y cargados con torch 2.8 y TORCH_FORCE_WEIGHTS_ONLY_LOAD=1: un pickle con objetos arbitrarios falla cerrado. VETADO para instalaciones, actualizaciones y ejecución nuevas.",
+  "clase": "runtime_dedicado",
+  "binario": ".venv/bin/python",
+  "principal": "seed-vc/inference.py",
+  "humo": "seed-vc",
+  "pesos": [
+   {
+    "repo": "Plachta/Seed-VC",
+    "commit": "257283f9f41585055e8f858fba4fd044e5caed6e",
+    "papel": "dit",
+    "archivos": [
+     {
+      "ruta": "DiT_seed_v2_uvit_whisper_small_wavenet_bigvgan_pruned.pth",
+      "sha256": "8ec8841b20bb46df9f7e8e570a6946a4b87b940133c7f0e778487ff33841f720",
+      "bytes": 440312082
+     }
+    ],
+    "licencia": "gpl-3.0"
+   },
+   {
+    "repo": "funasr/campplus",
+    "commit": "e4b6ede7ce16997aff4ae69fbca1f0175e2afede",
+    "papel": "campplus",
+    "archivos": [
+     {
+      "ruta": "campplus_cn_common.bin",
+      "sha256": "3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8",
+      "bytes": 28036335
+     }
+    ],
+    "licencia": "apache-2.0"
+   },
+   {
+    "repo": "nvidia/bigvgan_v2_22khz_80band_256x",
+    "commit": "633ff708ed5b74903e86ff1298cf4a98e921c513",
+    "papel": "bigvgan",
+    "archivos": [
+     {
+      "ruta": "bigvgan_generator.pt",
+      "sha256": "e95ba25972d3de0628d99cd156e9315a9c018899bf739988959ebe3544080ced",
+      "bytes": 449228171
+     },
+     {
+      "ruta": "config.json",
+      "sha256": "88a1f47acf747db0b21e97a389d838566147f7a5464583ff5c8d819d870f03ee",
+      "bytes": 1405
+     }
+    ],
+    "licencia": "mit"
+   },
+   {
+    "repo": "openai/whisper-small",
+    "commit": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "papel": "whisper",
+    "archivos": [
+     {
+      "ruta": "model.safetensors",
+      "sha256": "1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b",
+      "bytes": 966995080
+     },
+     {
+      "ruta": "config.json",
+      "bytes": 1967,
+      "sha256": "e6a2b489da1b5aed65a8eb8d1e7466fa867ad5643a8bc138ba708bd56b2875c4"
+     },
+     {
+      "ruta": "generation_config.json",
+      "bytes": 3868,
+      "sha256": "71565b8ef50d0bf7a1193ed4bbed195b94e70c18894d81bba2f1233dcec3ab53"
+     },
+     {
+      "ruta": "preprocessor_config.json",
+      "bytes": 184990,
+      "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+     },
+     {
+      "ruta": "tokenizer.json",
+      "bytes": 2480466,
+      "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+     },
+     {
+      "ruta": "tokenizer_config.json",
+      "bytes": 282683,
+      "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+     },
+     {
+      "ruta": "vocab.json",
+      "bytes": 835550,
+      "sha256": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9"
+     },
+     {
+      "ruta": "merges.txt",
+      "bytes": 493869,
+      "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+     },
+     {
+      "ruta": "normalizer.json",
+      "bytes": 52666,
+      "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+     },
+     {
+      "ruta": "added_tokens.json",
+      "bytes": 34604,
+      "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1"
+     },
+     {
+      "ruta": "special_tokens_map.json",
+      "bytes": 2194,
+      "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+     }
+    ],
+    "licencia": "apache-2.0"
+   }
+  ],
+  "entorno": {
+   "python": "3.12",
+   "framework": "pytorch-mps",
+   "aislado_en": "AI/runtimes/<id>/.cache"
+  },
+  "bloqueo": {
+   "issue": "CVE-2026-24747",
+   "motivo": "Suspendido por seguridad: fija torch==2.8.0, con CVE-2026-24747 (carga de checkpoints con ejecución de código) y CVE-2025-55551, y transformers==4.46.3, con CVE-2024-11392, CVE-2024-11394 y CVE-2025-6638. Esos pines son los de este registro (origen.requisitos_lista), no los de los forks; la causa real es que Seed-VC 4.46.3 no está probado con transformers 5.x ni con torch 2.15 y que el upstream no se mantiene (archivado; último commit).",
+   "cves": [
+    "CVE-2026-24747",
+    "CVE-2025-55551",
+    "CVE-2024-11392",
+    "CVE-2024-11394",
+    "CVE-2025-6638"
+   ],
+   "referencia": [
+    "https://github.com/pytorch/pytorch/security/advisories/GHSA-63cw-57p8-fm3p",
+    "https://github.com/advisories/GHSA-qxrp-vhvm-j765",
+    "https://github.com/advisories/GHSA-hxxf-235m-72v3",
+    "https://github.com/advisories/GHSA-59p9-h35m-wg4g",
+    "https://github.com/Plachtaa/seed-vc"
+   ],
+   "hasta": "que Seed-VC se instale sin avisos OSV: torch>=2.15.0 (2.10.0 y 2.14.0 conservan avisos) y transformers>=5.27.0 (la línea 4.x arrastra decenas), con lock verificado y humo en MPS"
+  }
+ },
+ "rvc": {
+  "nombre": "RVC",
+  "tipo": "audio",
+  "modalidades": [
+   "audio_voz"
+  ],
+  "subtipos_voz": [
+   "conversion"
+  ],
+  "formatos": [],
+  "gestion": "conocido",
+  "licencia": "MIT",
+  "origen": {
+   "tipo": "github-tag",
+   "repo": "RVC-Project/Retrieval-based-Voice-Conversion-WebUI"
+  },
+  "nota": "Alternativa de conversión DESCARTADA: fairseq solo publica sdist con extensiones en C, fuera de la política de `motor instalar`.",
+  "clase": "runtime_dedicado",
+  "descartado": {
+   "motivo": "fairseq solo publica sdist con extensiones en C, fuera de la política de `motor instalar`; RVC no se instala automáticamente y Seed-VC y F5-TTS no cubren su función con licencia y mantenimiento aceptables.",
+   "desde": "2026-11-25",
+   "responsable": "mantenimiento de motores"
+  }
+ },
+ "egemma": {
+  "nombre": "EmbeddingGemma",
+  "tipo": "embeddings",
+  "modalidades": [
+   "embeddings"
+  ],
+  "subtipos": [
+   "embedding"
+  ],
+  "formatos": [],
+  "gestion": "servicio",
+  "binario": "~/.embeddinggemma/.venv/bin/egemma",
+  "servicio": {
+   "url": "http://127.0.0.1:8737",
+   "salud": "/health",
+   "api": "/v1/embeddings",
+   "mcp": "embeddinggemma"
+  },
+  "modelo": {
+   "id": "embeddinggemma-2",
+   "repo": "google/embeddinggemma-2",
+   "pesos": "mlx-community/embeddinggemma-2-bf16",
+   "dimension": 768,
+   "dimensiones_reducidas": [
+    128,
+    256,
+    512
+   ],
+   "contexto": 8192,
+   "nombre": "EmbeddingGemma 2",
+   "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+   "revision_pesos": "1a4ffddb7905d3f63486748deabe091a01fb6201",
+   "cuantizacion": "bf16"
+  },
+  "licencia": "Apache-2.0",
+  "origen": {
+   "tipo": "servicio-existente"
+  },
+  "nota": "Servicio de embeddings ya instalado (texto, imagen, audio y vídeo), en loopback; el gestor lo usa y lo prueba, nunca lo instala, duplica ni reinicia. Pesos en la caché de HF del almacenamiento de datos.",
+  "clase": "runtime_dedicado",
+  "version_desde": {
+   "dist_info": "~/.embeddinggemma/.venv/lib/python3*/site-packages",
+   "paquete": "egemma"
+  },
+  "alias": [
+   "embeddinggemma"
+  ],
+  "licencia_fuente": "https://huggingface.co/google/embeddinggemma-2/blob/f9972ac22e696a105c482202646979e33e4b5a1e/README.md"
+ },
+ "mlx-vlm-embed": {
+  "nombre": "MLX-VLM Embed",
+  "tipo": "embeddings",
+  "modalidades": [
+   "embeddings"
+  ],
+  "subtipos": [
+   "embedding"
+  ],
+  "formatos": [],
+  "gestion": "servicio",
+  "binario": "{runtimes_dedicados}/mlx-vlm/actual/.venv/bin/python",
+  "servicio": {
+   "url": "http://127.0.0.1:8829",
+   "salud": "/health",
+   "api": "/v1/embeddings",
+   "embed": "/embed"
+  },
+  "modelo": {
+   "id": "mistral-multimodal-embed-1b",
+   "repo": "mistralai/Mistral-Multimodal-Embed-1B",
+   "revision_oficial": "bfdaf7bd6fd65a1c3c5cbb3cecf884ce153751ff",
+   "pesos": "nativ-community/Mistral-Multimodal-Embed-1B-4bit",
+   "revision_4bit": "c7cbea8bbb872f6482fe8c5822e0f6568107db47",
+   "sha256_4bit": "dc17b18314c48fe15aa1700004e0de68d0a34f04ec802ead78d31568d6a6c1d2",
+   "pesos_bf16": "nativ-community/Mistral-Multimodal-Embed-1B-bf16",
+   "revision_bf16": "625384b8f5ea38fa937235ec1c544a48dfec9566",
+   "sha256_bf16": "bcaf394c300bc47bbdc3d6397db749c744c85a4fcbb4d9f12091023e73387553",
+   "dimension": 1024,
+   "nombre": "Mistral Multimodal Embed",
+   "parametros_b": 1.24,
+   "modalidades_entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "fotograma"
+   ]
+  },
+  "licencia": "apache-2.0",
+  "licencia_verificada": {
+   "licencia": "apache-2.0",
+   "revision": "bfdaf7bd6fd65a1c3c5cbb3cecf884ce153751ff",
+   "sha256_license": "56c6305bcec42b766e93e39d38cdce24f61588719afee085d86c0fa741c20a61",
+   "fuente": "LICENSE del repositorio oficial mistralai/Mistral-Multimodal-Embed-1B",
+   "fecha": "2026-12-13"
+  },
+  "origen": {
+   "tipo": "servicio-gestionado",
+   "motor_base": "mlx-vlm",
+   "version_minima": "0.8.5",
+   "pr": 2859,
+   "merge_commit": "c745aa70655fdac34307a6b7471787bd5038a376",
+   "wheel_sha256": "7c5220d0d69191fca2c1d26713307002fd1a5cf24d32e740a404ed2dc56010e8"
+  },
+  "nota": "Mistral Multimodal Embed (1,24B, Apache 2.0) servido vía mcode-servidor con adaptador loopback sobre mlx-vlm (PR #2859). Pesos BF16 y 4 bits en el almacenamiento de datos; elige cuantización según la memoria disponible respetando el suelo de 16 GB. Con mlx-vlm 0.8.5: versión mínima y SHA de rueda fijados a PyPI.",
+  "clase": "runtime_dedicado",
+  "alias": [
+   "mistral-embed",
+   "mistral-multimodal-embed"
+  ]
+ },
+ "laya-mlx": {
+  "nombre": "Laya",
+  "tipo": "decision",
+  "modalidades": [
+   "decision"
+  ],
+  "subtipos": [
+   "clasificador",
+   "router"
+  ],
+  "formatos": [],
+  "gestion": "servicio",
+  "binario": "~/AI/runtimes/laya/.venv/bin/python",
+  "principal": "~/AI/runtimes/laya/laya_local.py",
+  "bloqueo_lock": "~/AI/runtimes/laya/model-lock.json",
+  "servicio": {
+   "mcp": "laya",
+   "socket": "~/.local/state/laya/laya.sock",
+   "arranque": "bajo demanda; se apaga a los 90 s sin uso",
+   "salud": "socket activo"
+  },
+  "modelo": {
+   "id": "laya-multilingual",
+   "repo": "convaiinnovations/laya-multilingual",
+   "ruta": "~/AI/models/laya-multilingual",
+   "nombre": "Laya multilingual",
+   "revision": "d271d5625fc09acfb6e28398584275fdbec9134f"
+  },
+  "licencia": "Apache-2.0",
+  "origen": {
+   "tipo": "servicio-existente"
+  },
+  "nota": "Decisión tipada (choice/noul/score) con MLX/Metal; las sugerencias nunca ejecutan acciones. El gestor solo consulta su estado y lo prueba con fixtures.",
+  "piezas": {
+   "de": "Laya",
+   "repos": [
+    "Qwen/Qwen3.5-0.8B",
+    "nandakishorm/vega-U"
+   ]
+  },
+  "clase": "runtime_dedicado",
+  "version_desde": {
+   "lock": "~/AI/runtimes/laya/model-lock.json",
+   "clave": "runtime"
+  },
+  "modelos_conocidos": [
+   {
+    "id": "laya-multilingual",
+    "nombre": "Laya multilingual",
+    "repo": "convaiinnovations/laya-multilingual",
+    "modalidad": "decision"
+   }
+  ]
+ },
+ "magnitude": {
+  "nombre": "Magnitude",
+  "tipo": "chat",
+  "modalidades": [
+   "texto",
+   "codigo"
+  ],
+  "formatos": [],
+  "gestion": "servicio",
+  "experimental": true,
+  "licencia": "Apache-2.0",
+  "origen": {
+   "tipo": "github-release",
+   "repo": "magnitudedev/magnitude",
+   "prefijo_etiqueta": "@magnitudedev/cli@",
+   "version_verificada": "0.3.20",
+   "asset": "magnitude-cli-only-darwin-arm64.tar.gz",
+   "sha256": "178a41a05503952a62abd2a07109c70017ec9fc588a02ecf090fc667b8e285d8",
+   "firma": "Developer ID, equipo 8YCG6CT28C"
+  },
+  "servicio": {
+   "url": "http://127.0.0.1:10100",
+   "salud": "/health",
+   "api": "/inference/v1"
+  },
+  "estado_b21": "experimental, instalado y aislado en la raíz única de runtimes de Brida; no predeterminado",
+  "nota": "runtime GGUF con reparto GPU/RAM/SSD para MoE grandes. Instalado en la raíz única de runtimes de Brida (sha256 y firma Developer ID 8YCG6CT28C verificados por magnitude-actualizar) y SIEMPRE lanzado por la orden magnitude-aislado de Brida (HOME y cachés aislados en la raíz de runtimes, sin autoactualización, solo 127.0.0.1:10100). Nunca predeterminado ni con formatos para altas automáticas; sin embeddings ni logprobs. Bloqueado: _install-cli, connections, hf y update.",
+  "binario": "{ordenes}/magnitude-aislado",
+  "principal": "{runtimes_dedicados}/magnitude/cli/actual/magnitude",
+  "aislamiento": {
+   "fecha": "2026-11-25",
+   "metodo": "HOME/XDG/TMPDIR en el almacenamiento de datos; lsof cada 0,5 s sobre sus procesos y comparación antes/después de /tmp y de las carpetas temporal y de caché del usuario; ~ sin rastros",
+   "resultado": "aislado (serve en :10100 con Metal; sin escrituras fuera; sin ~/.magnitude)",
+   "salvedad": "sin modelo cargado: la caché de sombreadores Metal la gestiona macOS en la carpeta de caché del usuario, como con cualquier motor Metal",
+   "sandbox_exec": "no sirve: dentro de un sandbox macOS no deja lanzar /bin/ps (setuid) y serve muere"
+  },
+  "clase": "motor",
+  "version_desde": {
+   "enlace": "{runtimes_dedicados}/magnitude/cli/actual"
+  },
+  "actualizacion_t82": {
+   "fecha": "2026-11-25",
+   "de": "0.3.2",
+   "a": "0.3.3",
+   "anterior": "~/AI/runtimes/magnitude/cli/0.3.2",
+   "verificacion": "sha256 del digest de GitHub y de magnitude-release.json; tar plano; Developer ID 8YCG6CT28C en magnitude, magnitude-command, magnitude-service y desktop-host.node; prueba de humo aislada (version, serve hasta /health Ready, status, models list, parada)",
+   "nota": "serve descarga solo su motor de inferencia (icn-base, 100,7 MB) a home/.magnitude/releases/artifacts/<version>, con la ruta por su sha256 (igual que el digest de GitHub) y firmado por el mismo Developer ID; todo dentro del almacenamiento de datos"
+  },
+  "pesos": [
+   {
+    "repo": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "commit": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+    "papel": "qwen3.8-flash-next:gguf:q2",
+    "licencia_origen": "Qwen/Qwen3.8-Flash-Next",
+    "licencia_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE",
+    "uso_comercial": "con_limite",
+    "archivos": [
+     {
+      "ruta": "Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf",
+      "sha256": "69820c02ec7d0b45ef2ebb19d6620299db749fe2aded7f39f93c6b88b199b720",
+      "bytes": 37623740192
+     },
+     {
+      "ruta": "Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf",
+      "sha256": "316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113",
+      "bytes": 28800138432
+     }
+    ],
+    "licencia": "qwen-community-1.0"
+   }
+  ],
+  "actualizacion_a37_u6": {
+   "fecha": "2026-12-08",
+   "de": "0.3.3",
+   "a": "0.3.19",
+   "sha256": "e7e9892fdc3bda3150cc05e39f5024843901474b604939201d57c270d4451ebc",
+   "verificacion": "descarga de magnitude-cli-only-darwin-arm64.tar.gz verificada por sha256; Developer ID 8YCG6CT28C en magnitude, magnitude-command, magnitude-service y desktop-host.node; `magnitude --version` 0.3.19; `serve` en HOME/XDG/TMPDIR aislados bajo $BRIDA_BUILDS/scratch hasta /health Ready (version 0.3.19, Metal); sin tocar el estado del usuario",
+   "nota": "la versión sube al revisar el registro de motores"
+  }
+ },
+ "llamacpp-prism": {
+  "nombre": "llama.cpp (PrismML)",
+  "tipo": "chat",
+  "formatos": [
+   "gguf-prism"
+  ],
+  "gestion": "registro",
+  "clase": "runtime_dedicado",
+  "binario": "llama-prism-b12178-03ec600/llama-server",
+  "licencia": "MIT",
+  "humo": "llamacpp-prism",
+  "origen": {
+   "tipo": "github-release",
+   "repo": "PrismML-Eng/llama.cpp",
+   "asset": "^llama-prism-b12178-03ec600-bin-macos-arm64\\.tar\\.gz$",
+   "verificacion": "digest",
+   "version_fijada": "prism-b12178-03ec600",
+   "congelada": {
+    "motivo": {
+     "es": "Ternary Bonsai es el único modelo que lo usa y está calibrado con esta compilación. La prueba automática no puede comprobar otra sin cargar ese modelo.",
+     "en": "Ternary Bonsai is the only model that uses it and it is calibrated for this build. The automatic test can’t check another build without loading that model.",
+     "zh": "只有 Ternary Bonsai 使用它，且该模型针对此构建版本进行了校准。自动测试在不加载该模型的情况下无法验证其他版本。"
+    },
+    "desde": "2026-12-04",
+    "condicion": "humo que cargue Ternary Bonsai 27B con su LoRA a escala 1 y genere con el tipo ternario",
+    "responsable": "mantenimiento de motores"
+   },
+   "ayuda": "--help",
+   "espera_ayuda": "--lora-scaled",
+   "canal": "congelada",
+   "ultima_verificada": "prism-b12178-03ec600"
+  },
+  "pesos": [
+   {
+    "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "commit": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+    "papel": "ternary-bonsai",
+    "archivos": [
+     {
+      "ruta": "Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+      "sha256": "929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe",
+      "bytes": 5993834848
+     }
+    ],
+    "licencia": "apache-2.0"
+   }
+  ],
+  "nota": "Ternary Bonsai. Fork de llama.cpp de PrismML que carga los tipos ternarios PTQ1_0/PQ2_0 de Ternary Bonsai 2.5. Versión FIJADA por el patrón del asset (release estable prism-b12178-03ec600, sha256 del digest de GitHub) en AI/runtimes/llamacpp-prism. Formato propio «gguf-prism»: ninguna alta automática lo elige; solo Ternary Bonsai lo usa, con su LoRA de ablación (Continuum-AI-Corp) a escala 1.",
+  "humo_fixture": "prism-bonsai"
+ },
+ "llamacpp-sherry": {
+  "nombre": "llama.cpp (SherryOmni)",
+  "tipo": "audio",
+  "modalidades": [
+   "audio_voz"
+  ],
+  "subtipos_voz": [
+   "tiempo_real"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "clase": "runtime_dedicado",
+  "versionado": "compilaciones",
+  "binario": "llama-b13712/llama-server",
+  "licencia": "MIT",
+  "humo": "llamacpp-sherry",
+  "origen": {
+   "tipo": "github-release",
+   "repo": "ggml-org/llama.cpp",
+   "asset": "^llama-b13712-bin-macos-arm64\\.tar\\.gz$",
+   "verificacion": "digest",
+   "version_fijada": "b13712",
+   "sha256": "cafd1a6f5144847ca7189efe24558b932ac1e88e84f6e38be1b4b53d7500e5d8",
+   "congelada": {
+    "motivo": {
+     "es": "SherryOmni oye con una biblioteca propia, compilada para esta versión exacta de llama.cpp. Con otra podría no arrancar.",
+     "en": "SherryOmni hears through its own library, built for this exact llama.cpp version. It might not start with another one.",
+     "zh": "SherryOmni 通过专用库来听声音，该库针对这一特定版本的 llama.cpp 编译。换用其他版本可能无法启动。"
+    },
+    "desde": "2026-12-26",
+    "condicion": "llama.cpp admite el proyector de SherryOmni, o la biblioteca se vuelve a compilar con la versión nueva y oye igual",
+    "responsable": "mantenimiento de motores"
+   },
+   "ayuda": "--help",
+   "espera_ayuda": "--spec-type",
+   "canal": "congelada",
+   "ultima_verificada": "b13712"
+  },
+  "biblioteca": {
+   "version": "b13712",
+   "commit": "0376b39f91ade6d482b3a863771cb18114c6fa9e",
+   "sha256_fuente": "01c4cdd27b6e9cf22181d2061666beadd95e23ff023f9161a825cc0fc65ac342"
+  },
+  "pesos": [
+   {
+    "repo": "valendra/sherryomni-1.0",
+    "commit": "80c5e4e53d184d7efbc189d5569d27d502a37d23",
+    "papel": "sherry-oido",
+    "acompana_a": "sherry-voz",
+    "licencia": "MIT, Apache-2.0",
+    "licencia_url": "https://huggingface.co/valendra/sherryomni-1.0/blob/main/LICENSE",
+    "uso_comercial": "libre",
+    "archivos": [
+     {
+      "ruta": "acoustic.safetensors",
+      "bytes": 3991642480,
+      "sha256": "b201edc01070cb5ef481e43b941a101e9f296ac6ffa1ff99604dcfe51aeaba3b"
+     },
+     {
+      "ruta": "chat_template.jinja",
+      "bytes": 5895,
+      "git_oid": "76a410b25d6aa15ce20862a1c5e2bdfa26b39ab6"
+     },
+     {
+      "ruta": "config.json",
+      "bytes": 9562,
+      "git_oid": "d74b0d593fb9e98a9d217a2c090875e14d356876"
+     },
+     {
+      "ruta": "processor_config.json",
+      "bytes": 384,
+      "git_oid": "636d7c65dfe0ad28d102b84dff65c1b3f21152c4"
+     }
+    ],
+    "catalogo_modelo": true
+   },
+   {
+    "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "commit": "5b8788d17dd22efd7ba0b78c05ac2d02ce35a121",
+    "papel": "sherry-qwen4",
+    "licencia": "Apache-2.0",
+    "licencia_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "uso_comercial": "libre",
+    "archivos": [
+     {
+      "ruta": "Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00001-of-00002.gguf",
+      "bytes": 20924383520,
+      "sha256": "1176f80cdc04a581ce8490405217ee98112fd96fec488d02d8bd6d4f4390f374"
+     },
+     {
+      "ruta": "ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+      "bytes": 40960917696,
+      "sha256": "7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49"
+     }
+    ],
+    "catalogo_modelo": true
+   }
+  ],
+  "nota": "Conversación hablada con SherryOmni 1.0 entera: oye el audio y contesta sin pasar por un dictado. Es el llama.cpp oficial, sin modificar, con la libmtmd que lleva Brida (App/herramientas/sherry), el Qwen4 de ISTA y el ajuste y el oído que `sherry_piezas` saca de los pesos oficiales. Lo arranca el servicio de conversación (`haru_servicio`); nunca sirve chat."
+ },
+ "nanoattention": {
+  "nombre": "nanoattention",
+  "tipo": "chat",
+  "formatos": [
+   "inkling2-oficial-nano"
+  ],
+  "gestion": "actualizador",
+  "actualizador": "nanoattention-actualizar",
+  "raiz": "{runtimes_dedicados}/nanoattention",
+  "version_raiz": true,
+  "binario": "{runtimes_dedicados}/nanoattention/actual/zig-out/bin/nano",
+  "licencia": "MIT (código propio); partes adaptadas Apache-2.0 y MIT. D-cut (AngelSpec) sigue en el código (src/mega/dflash2.zig) sin aparecer en los avisos de terceros ni en licenses/ de v0.3.75: licencia sin aclarar, no redistribuir. Pesos de Inkling 2 Mini: Apache-2.0 según la ficha del checkpoint local.",
+  "experimental": true,
+  "contexto_max": 32768,
+  "requiere": {
+   "herramientas_apple": true
+  },
+  "origen": {
+   "tipo": "github-tag",
+   "repo": "justrach/nanoattention",
+   "etiqueta": "v0.3.75",
+   "objeto_etiqueta": "9c54a162fc95bd062d30fd60ff0f880ed728a9fa",
+   "commit": "3177694056381261e505c0d22058c545f5eae271",
+   "fijacion": {
+    "motivo": {
+     "es": "Brida añade a esta versión los núcleos de Metal que necesita Qwen 3.5, y su resultado está comprobado solo con ella. Otra versión tendría que repetir esa comprobación.",
+     "en": "Brida adds to this version the Metal kernels that Qwen 3.5 needs, and its output has been checked only with it. Another version would have to repeat that check.",
+     "zh": "Brida 为此版本添加了 Qwen 3.5 所需的 Metal 内核，且仅在此版本上验证过输出。其他版本需要重新验证。"
+    },
+    "desde": "2026-12-08",
+    "condicion": "Cuando la versión nueva pase la prueba de paridad con el parche de Qwen 3.5 aplicado.",
+    "responsable": "mantenimiento de motores"
+   }
+  },
+  "nota": "NanoAttention usa la revisión fijada v0.3.75 (commit 31776940), compilada con Zig 0.17.0 y Lean 4.35.0. nanoattention-actualizar instala el binario y Transformers 5.27.0 en el runtime versionado bajo RUNTIMES_DEDICADOS, en disco local; verifica el cierre de dependencias con SHA-256 y conserva una versión anterior para deshacer. nanoattention-toolchain prepara Zig y Lean en RUNTIMES_DEDICADOS y nanoattention-actualizar --instalar lo invoca él mismo si falta Zig o Lean, sin pasos manuales; los pesos permanecen en la raíz de datos configurada, en solo lectura. Para Qwen3.5, el instalador aplica y registra en ORIGEN el parche local qwen35-m1-metal-v1, que añade qwen4.metal y m1_opt.metal a lfm_source. El lanzador solo habilita el motor cuando existe una marca íntegra de paridad para el commit y el binario activos: al menos tres prompts a temperatura cero, tokens idénticos y diferencias de logits y ocultos inferiores a 1e-3. Sin una marca válida el motor permanece bloqueado; el canal de la app sigue fijado a v0.3.75-31776940.",
+  "clase": "motor",
+  "modelos_conocidos": [
+   {
+    "id": "inkling-2-mini",
+    "nombre": "Inkling 2 Mini",
+    "repo": "thinkingmachines/Inkling-2-Mini",
+    "modalidad": "texto",
+    "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+   },
+   {
+    "id": "inkling-2-mini-dflash2",
+    "nombre": "Inkling 2 Mini DFlash2 (drafter)",
+    "repo": "incoai/Inkling-2-Mini-DFlash2",
+    "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+    "modalidad": "texto",
+    "papel": "drafter",
+    "licencia": "apache-2.0",
+    "archivos": [
+     {
+      "ruta": "model.safetensors",
+      "sha256": "217980ab00d116693fa5946df7bbfd967caf5fac1f529afd541fbd470ddb54ee",
+      "bytes": 989975616
+     },
+     {
+      "ruta": "config.json",
+      "sha256": "d094e435eb939e01fca6297f637c5af35e3da4b552f8e1ab0a181cd278a1cefa",
+      "bytes": 1311
+     },
+     {
+      "ruta": "sglang_inkling_dflash2.py",
+      "sha256": "14223ae2f3aa1d661da67cf0143ec33070d952a6e28a119e6cec64fcc0bebe50",
+      "bytes": 8772
+     }
+    ]
+   }
+  ],
+  "mantenimiento": {
+   "estado": "fijado",
+   "fuente": {
+    "tipo": "otro",
+    "ref": "justrach/nanoattention"
+   },
+   "version": "v0.3.75",
+   "verificacion": {
+    "tipo": "commit_exacto",
+    "referencia": "etiqueta anotada y commit fijados en Brida; la etiqueta tiene que resolver a ese commit"
+   },
+   "rollback": {
+    "mecanismo": "la versión anterior se conserva; si la nueva no pasa la prueba con un modelo se vuelve a ella y no se repite",
+    "probado": true
+   },
+   "responsable": "nanoattention-actualizar"
+  }
+ },
+ "transformers": {
+  "nombre": "Transformers",
+  "tipo": "general",
+  "modalidades": [],
+  "formatos": [],
+  "gestion": "registro",
+  "licencia": "Apache-2.0",
+  "origen": {
+   "conjunto": "gestor_modelos/locks/conjuntos/transformers.lock",
+   "tipo": "pypi",
+   "paquete": "transformers",
+   "repo": "huggingface/transformers",
+   "adicionales": [
+    "torch>=2.16",
+    "torchvision>=0.29",
+    "safetensors>=0.7",
+    "numpy>=2.3",
+    "pillow>=12.3",
+    "sentencepiece>=0.2.1",
+    "protobuf>=6.33",
+    "scipy>=1.16",
+    "soundfile>=0.13",
+    "timm>=1.0",
+    "accelerate>=1.12"
+   ],
+   "canal": "ultima-estable-verificada",
+   "ultima_verificada": "5.27.1",
+   "verificacion": "sha256 de la rueda publicado en PyPI y dependencias en un lock con hashes, solo ruedas"
+  },
+  "nota": "Ejecuta los modelos que no tienen un motor propio en Brida. Cada ejecución es un proceso aislado, sin red y sin acceso a la carpeta personal (aislamiento.py); el código que traiga un modelo solo se ejecuta si la persona lo autoriza.",
+  "clase": "runtime_dedicado",
+  "entorno": {
+   "python": "3.12",
+   "framework": "pytorch-mps"
+  },
+  "binario": ".venv/bin/python",
+  "humo": "transformers"
+ },
+ "llama-blood": {
+  "nombre": "llama.blood",
+  "tipo": "chat",
+  "modalidades": [
+   "texto"
+  ],
+  "formatos": [],
+  "gestion": "registro",
+  "clase": "runtime_dedicado",
+  "binario": "blood_cpp",
+  "licencia": "MIT",
+  "experimental": true,
+  "requiere": {
+   "macos": "15.0",
+   "arquitectura": "arm64",
+   "herramientas_apple": true
+  },
+  "sin_servidor": {
+   "motivo": {
+    "es": "Se puede instalar, pero todavía no sirve para conversar: no tiene servidor y solo abre Llama 3.2 de 1B y 3B. Brida mira cada versión nueva y avisará cuando sirva para tus modelos.",
+    "en": "You can install it, but it can’t chat yet: it has no server and only opens Llama 3.2 1B and 3B. Brida checks each new version and will tell you when it works with your models.",
+    "zh": "可以安装，但还不能用于对话：它没有服务器，而且只能打开 Llama 3.2 的 1B 和 3B。Brida 会检查每个新版本，等它能用于你的模型时会通知你。"
+   }
+  },
+  "origen": {
+   "tipo": "github-commit",
+   "repo": "Heman10x-NGU/llama.blood",
+   "etiqueta": "v0.1.0",
+   "commit": "1c1bb466807239ca7fb8699cfc79a92ddbfe9e65",
+   "arbol": "e3023a5b38817bfc2792be05ec5c58861c95eb44",
+   "canal": "fijada",
+   "fijacion": {
+    "motivo": {
+     "es": "Cada versión se compila con su propia versión de Blood, un lenguaje que aún cambia sin mantener la compatibilidad. Brida solo ha comprobado esta.",
+     "en": "Each version is built with its own version of Blood, a language that still changes without keeping compatibility. Brida has only checked this one.",
+     "zh": "每个版本都要用各自对应的 Blood 版本编译，而这门语言仍在变化，且不保证兼容。Brida 只验证过这个版本。"
+    },
+    "desde": "2026-12-25",
+    "condicion": "Cuando una versión nueva traiga servidor y abra un modelo de la persona.",
+    "responsable": "mantenimiento de motores"
+   },
+   "compilacion": {
+    "cadena": {
+     "nombre": "Blood",
+     "repo": "anomalyco/blood",
+     "version": "0.0.22",
+     "archivo": "blood-{version}-macos-arm64.tar.gz",
+     "sha256": "c25990eff1787df0a1be04a66173f5f46c32d0c9c90766ec3b28a70d6f17d5c4",
+     "bytes": 128252662,
+     "programa": "blood",
+     "declarada_en": {
+      "archivo": "workspace.blood",
+      "patron": "toolchain: \"([0-9.]+)\""
+     }
+    },
+    "dependencias": [
+     "pkg",
+     "fetch"
+    ],
+    "orden": [
+     "build",
+     "bcpp.main",
+     "--release",
+     "-o",
+     "blood_cpp"
+    ],
+    "conserva": [
+     "LICENSE",
+     "THIRD_PARTY.md"
+    ],
+    "fuentes": "src"
+   }
+  },
+  "humo": "llama-blood",
+  "nota": "Varios agentes que comparten un texto inicial leen su memoria una sola vez por paso, hasta 16 a la vez. Se usa desde la terminal, sin temperatura: siempre elige la palabra más probable. Se compila en este Mac con Blood 0.0.22, que se borra al acabar, y no puede usar la red. No se instala solo."
+ }
+}

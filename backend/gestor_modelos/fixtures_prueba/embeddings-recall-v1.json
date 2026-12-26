@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "prueba_id": "embeddings-recall-v1",
+ "descripcion": "Corpus fijo local para recall@10 y nDCG@10 en las cuatro modalidades de embeddings de Brida (texto/código, imagen, audio y vídeo). Sintético y determinista: los ítems de medio se generan en la prueba (PNG sólido, WAV senoidal y secuencias de fotogramas); sin red y sin datos personales. Cada consulta trae sus juicios de relevancia graduados (1-3).",
+ "colecciones": {
+  "texto_codigo": {
+   "items": [
+    {"id": "tc-01", "texto": "El gato duerme en el sofá del salón."},
+    {"id": "tc-02", "texto": "Un gato está durmiendo sobre el sillón de la sala."},
+    {"id": "tc-03", "texto": "El servidor devuelve un error 500 al iniciar sesión."},
+    {"id": "tc-04", "texto": "Fallo interno del servidor cuando el usuario intenta entrar."},
+    {"id": "tc-05", "texto": "def suma(a, b): return a + b"},
+    {"id": "tc-06", "texto": "Función que devuelve la suma de dos números enteros."},
+    {"id": "tc-07", "texto": "La bolsa de valores cayó un tres por ciento esta mañana."},
+    {"id": "tc-08", "texto": "Receta tradicional de paella valenciana con arroz y azafrán."},
+    {"id": "tc-09", "texto": "Los girasoles siguen la luz del sol durante el día."},
+    {"id": "tc-10", "texto": "Cómo se cambia una rueda pinchada del coche."},
+    {"id": "tc-11", "texto": "Pasos para sustituir un neumático desinflado del coche."},
+    {"id": "tc-12", "texto": "python3 gestor_modelos/suite_pruebas.py --archivos b21_decision_embeddings"},
+    {"id": "tc-13", "texto": "Ejecutar la suite de pruebas del backend indicando los archivos concretos."},
+    {"id": "tc-14", "texto": "The train to Madrid leaves at nine."},
+    {"id": "tc-15", "texto": "The Madrid-bound train departs at 9 o'clock."},
+    {"id": "tc-16", "texto": "Photosynthesis converts light into chemical energy."},
+    {"id": "tc-17", "texto": "El precio del petróleo subió veinte dólares el barril."},
+    {"id": "tc-18", "texto": "La memoria del equipo alcanza los sesenta y cuatro gigabytes."},
+    {"id": "tc-19", "texto": "function suma(a, b) { return a + b; }"},
+    {"id": "tc-20", "texto": "Cómo reinstalar el sistema operativo desde cero."}
+   ],
+   "consultas": [
+    {"id": "q-tc-01", "texto": "gato durmiendo en el sofá del salón", "relevantes": [{"id": "tc-01", "rel": 3}, {"id": "tc-02", "rel": 3}]},
+    {"id": "q-tc-02", "texto": "error 500 del servidor al iniciar sesión", "relevantes": [{"id": "tc-03", "rel": 3}, {"id": "tc-04", "rel": 3}]},
+    {"id": "q-tc-03", "texto": "función para sumar dos números en python", "relevantes": [{"id": "tc-05", "rel": 3}, {"id": "tc-06", "rel": 2}, {"id": "tc-19", "rel": 2}]},
+    {"id": "q-tc-04", "texto": "cómo sustituir una rueda pinchada del coche", "relevantes": [{"id": "tc-10", "rel": 3}, {"id": "tc-11", "rel": 3}]},
+    {"id": "q-tc-05", "texto": "comando para ejecutar la suite de pruebas del backend", "relevantes": [{"id": "tc-12", "rel": 3}, {"id": "tc-13", "rel": 2}]},
+    {"id": "q-tc-06", "texto": "hora de salida del tren a Madrid", "relevantes": [{"id": "tc-14", "rel": 3}, {"id": "tc-15", "rel": 3}]}
+   ]
+  },
+  "imagen": {
+   "items": [
+    {"id": "im-01", "rgb": [220, 30, 30], "lado": 32},
+    {"id": "im-02", "rgb": [25, 60, 220], "lado": 32},
+    {"id": "im-03", "rgb": [30, 190, 50], "lado": 32},
+    {"id": "im-04", "rgb": [240, 200, 30], "lado": 32},
+    {"id": "im-05", "rgb": [240, 120, 30], "lado": 32},
+    {"id": "im-06", "rgb": [140, 40, 180], "lado": 32},
+    {"id": "im-07", "rgb": [10, 10, 10], "lado": 32},
+    {"id": "im-08", "rgb": [245, 245, 245], "lado": 32},
+    {"id": "im-09", "rgb": [128, 128, 128], "lado": 32},
+    {"id": "im-10", "rgb": [240, 120, 160], "lado": 32},
+    {"id": "im-11", "rgb": [120, 80, 40], "lado": 32},
+    {"id": "im-12", "rgb": [30, 180, 200], "lado": 32},
+    {"id": "im-13", "rgb": [120, 10, 10], "lado": 32},
+    {"id": "im-14", "rgb": [10, 20, 90], "lado": 32}
+   ],
+   "consultas": [
+    {"id": "q-im-01", "texto": "imagen completamente roja", "relevantes": [{"id": "im-01", "rel": 3}, {"id": "im-13", "rel": 1}]},
+    {"id": "q-im-02", "texto": "imagen completamente azul", "relevantes": [{"id": "im-02", "rel": 3}, {"id": "im-14", "rel": 1}]},
+    {"id": "q-im-03", "texto": "imagen completamente verde", "relevantes": [{"id": "im-03", "rel": 3}]},
+    {"id": "q-im-04", "texto": "imagen de color amarillo intenso", "relevantes": [{"id": "im-04", "rel": 3}]},
+    {"id": "q-im-05", "texto": "imagen completamente negra", "relevantes": [{"id": "im-07", "rel": 3}]},
+    {"id": "q-im-06", "texto": "imagen completamente blanca", "relevantes": [{"id": "im-08", "rel": 3}]}
+   ]
+  },
+  "audio": {
+   "items": [
+    {"id": "au-01", "frecuencia_hz": 110, "duracion_s": 1.0},
+    {"id": "au-02", "frecuencia_hz": 220, "duracion_s": 1.0},
+    {"id": "au-03", "frecuencia_hz": 440, "duracion_s": 1.0},
+    {"id": "au-04", "frecuencia_hz": 880, "duracion_s": 1.0},
+    {"id": "au-05", "frecuencia_hz": 60, "duracion_s": 1.0},
+    {"id": "au-06", "frecuencia_hz": 1200, "duracion_s": 1.0},
+    {"id": "au-07", "frecuencia_hz": 300, "duracion_s": 1.0},
+    {"id": "au-08", "frecuencia_hz": 600, "duracion_s": 1.0},
+    {"id": "au-09", "frecuencia_hz": 150, "duracion_s": 1.0},
+    {"id": "au-10", "frecuencia_hz": 2000, "duracion_s": 1.0},
+    {"id": "au-11", "frecuencia_hz": 90, "duracion_s": 1.0},
+    {"id": "au-12", "frecuencia_hz": 500, "duracion_s": 1.0}
+   ],
+   "consultas": [
+    {"id": "q-au-01", "texto": "grabación de un tono muy grave y sostenido", "relevantes": [{"id": "au-05", "rel": 3}, {"id": "au-11", "rel": 2}, {"id": "au-01", "rel": 1}]},
+    {"id": "q-au-02", "texto": "grabación de un tono muy agudo", "relevantes": [{"id": "au-06", "rel": 3}, {"id": "au-10", "rel": 2}, {"id": "au-04", "rel": 1}]},
+    {"id": "q-au-03", "texto": "grabación de un tono de frecuencia media", "relevantes": [{"id": "au-08", "rel": 2}, {"id": "au-12", "rel": 2}, {"id": "au-07", "rel": 1}]},
+    {"id": "q-au-04", "texto": "grabación de un tono intermedio entre grave y agudo", "relevantes": [{"id": "au-09", "rel": 2}, {"id": "au-02", "rel": 1}, {"id": "au-03", "rel": 1}]},
+    {"id": "q-au-05", "texto": "grabación de un tono bajo continuo", "relevantes": [{"id": "au-05", "rel": 2}, {"id": "au-11", "rel": 2}, {"id": "au-01", "rel": 1}]}
+   ]
+  },
+  "video": {
+   "items": [
+    {"id": "vi-01", "fotogramas_rgb": [[220, 30, 30], [220, 30, 30], [220, 30, 30], [220, 30, 30]], "lado": 32},
+    {"id": "vi-02", "fotogramas_rgb": [[25, 60, 220], [25, 60, 220], [25, 60, 220], [25, 60, 220]], "lado": 32},
+    {"id": "vi-03", "fotogramas_rgb": [[30, 190, 50], [30, 190, 50], [30, 190, 50], [30, 190, 50]], "lado": 32},
+    {"id": "vi-04", "fotogramas_rgb": [[220, 30, 30], [225, 40, 35], [30, 50, 210], [25, 60, 220]], "lado": 32},
+    {"id": "vi-05", "fotogramas_rgb": [[240, 200, 30], [242, 170, 30], [241, 145, 30], [240, 120, 30]], "lado": 32},
+    {"id": "vi-06", "fotogramas_rgb": [[10, 10, 10], [80, 80, 80], [170, 170, 170], [245, 245, 245]], "lado": 32},
+    {"id": "vi-07", "fotogramas_rgb": [[30, 180, 200], [30, 180, 200], [30, 180, 200], [30, 180, 200]], "lado": 32},
+    {"id": "vi-08", "fotogramas_rgb": [[140, 40, 180], [170, 70, 175], [210, 95, 170], [240, 120, 160]], "lado": 32},
+    {"id": "vi-09", "fotogramas_rgb": [[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], "lado": 32},
+    {"id": "vi-10", "fotogramas_rgb": [[220, 30, 30], [160, 100, 40], [90, 150, 45], [30, 190, 50]], "lado": 32},
+    {"id": "vi-11", "fotogramas_rgb": [[245, 245, 245], [245, 245, 245], [245, 245, 245], [245, 245, 245]], "lado": 32},
+    {"id": "vi-12", "fotogramas_rgb": [[240, 120, 30], [240, 120, 30], [240, 120, 30], [240, 120, 30]], "lado": 32}
+   ],
+   "consultas": [
+    {"id": "q-vi-01", "texto": "vídeo de color rojo", "relevantes": [{"id": "vi-01", "rel": 3}, {"id": "vi-04", "rel": 1}, {"id": "vi-10", "rel": 1}]},
+    {"id": "q-vi-02", "texto": "vídeo de color azul", "relevantes": [{"id": "vi-02", "rel": 3}]},
+    {"id": "q-vi-03", "texto": "vídeo que cambia de rojo a azul", "relevantes": [{"id": "vi-04", "rel": 3}]},
+    {"id": "q-vi-04", "texto": "vídeo de color verde", "relevantes": [{"id": "vi-03", "rel": 3}, {"id": "vi-10", "rel": 1}]},
+    {"id": "q-vi-05", "texto": "vídeo completamente blanco", "relevantes": [{"id": "vi-11", "rel": 3}, {"id": "vi-06", "rel": 1}]}
+   ]
+  }
+ }
+}

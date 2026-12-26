@@ -1,0 +1,16 @@
+{
+  "version_contrato": 1,
+  "estado": "preparado",
+  "job_id": null,
+  "de": "b9100",
+  "a": "b9000",
+  "efectos": [
+    "Volver llamacpp de b9100 a b9000"
+  ],
+  "confirmacion": {
+    "requerida": true,
+    "huella": "sha256:abababababababababababababababababababababababababababababababab",
+    "confirmado": false
+  },
+  "error": null
+}

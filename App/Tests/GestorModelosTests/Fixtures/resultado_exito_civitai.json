@@ -1,0 +1,72 @@
+{
+  "version_contrato": 1,
+  "job_id": "ca9642ef",
+  "tipo": "identificar",
+  "estado": "completado",
+  "paso": "identificado",
+  "progreso": {
+    "hechos": 272,
+    "total": 272,
+    "unidad": "bytes"
+  },
+  "aplazado": null,
+  "vista_previa": null,
+  "salidas": [],
+  "resultado": {
+    "sha256": "e9fda93bb0a57d9383746f7d8173174254551d7ba6db5e138a6bfd24420ac670",
+    "sha256_por_archivo": {
+      "civitai-q.gguf": "e9fda93bb0a57d9383746f7d8173174254551d7ba6db5e138a6bfd24420ac670"
+    },
+    "bytes": 272,
+    "clase": "archivo",
+    "descripcion": {
+      "formato": "gguf",
+      "arquitectura": "qwen3",
+      "familia": "qwen3",
+      "cuantizacion": "Q4_K_M",
+      "nombre": null,
+      "tamano": null,
+      "contexto": 32768,
+      "pistas_repo": [
+        "org/repo-GGUF"
+      ]
+    },
+    "referencia": {
+      "proveedor": "civitai",
+      "modelo_id": "1234",
+      "version_id": "19123456",
+      "archivo_id": "555",
+      "archivo": "q.gguf",
+      "nombre": "Qwen-GGUF-Q4",
+      "tipo": "Checkpoints",
+      "base": "Qwen3-8B"
+    },
+    "coincidencia": "exacta",
+    "plan": {
+      "destino": "/Volumes/DiscoTrabajo/AI/pruebas-gestor/locales/e9fda93bb0a5/civitai-q.gguf",
+      "acciones": [
+        "enlazar",
+        "mover"
+      ],
+      "destino_existe": false,
+      "efectos": [
+        "enlazar: /Volumes/DiscoTrabajo/AI/pruebas-gestor/b22-fixture/civitai-q.gguf → /Volumes/DiscoTrabajo/AI/pruebas-gestor/locales/e9fda93bb0a5/civitai-q.gguf",
+        "mover: /Volumes/DiscoTrabajo/AI/pruebas-gestor/b22-fixture/civitai-q.gguf → /Volumes/DiscoTrabajo/AI/pruebas-gestor/locales/e9fda93bb0a5/civitai-q.gguf"
+      ],
+      "siguiente": {
+        "planificar": {
+          "origen": "civitai",
+          "version": "19123456"
+        }
+      },
+      "huella": "sha256:80071a9ee7ba6e2ed531a61039d7b33542b06a9de97c289d8789a5384a5b402f",
+      "requiere_confirmacion": true,
+      "huellas_por_accion": {
+        "enlazar": "sha256:accion-enlazar-0000",
+        "mover": "sha256:accion-mover-0001"
+      }
+    }
+  },
+  "cancelable": false,
+  "error": null
+}

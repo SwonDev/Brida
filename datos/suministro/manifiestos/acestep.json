@@ -1,0 +1,26 @@
+{
+  "schema": "brida.suministro/v1",
+  "id": "acestep",
+  "resolver": {
+    "tipo": "github-tag",
+    "repo": "ace-step/ACE-Step-1.5",
+    "tag": "v0.1.8",
+    "commit": "dce621408bee8c31b4fcf4811682eb9359e1bc94",
+    "version": "1.5.0"
+  },
+  "artefacto": {
+    "url": "https://codeload.github.com/ace-step/ACE-Step-1.5/tar.gz/dce621408bee8c31b4fcf4811682eb9359e1bc94",
+    "sha256_asset": "66624bfbc375d06367d4bb62b0c3f55f07ad300228d774a2e2bd296b1bd1be7d",
+    "bytes": 8420297,
+    "formato": "source.tar.gz",
+    "nombre": "acestep-0.1.8.tar.gz"
+  },
+  "lock": {
+    "ruta": "datos/suministro/locks/acestep.txt",
+    "sha256": "2e5c6a0a632fd09059f6e0fd7973f58f2aa36ccf6bd38d204a2fe82299604b97"
+  },
+  "sbom": {
+    "ruta": "datos/suministro/sbom/acestep.cdx.json"
+  },
+  "licencia": "MIT"
+}

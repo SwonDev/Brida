@@ -1,0 +1,221 @@
+{
+  "version_contrato": 1,
+  "ejecuciones": [
+    {
+      "job_id": "7f1f5176",
+      "fecha": "2026-12-04 12:26:23",
+      "estado": "completado",
+      "modelo": "ternary-bonsai-2.5-27b",
+      "motor": "llamacpp-prism",
+      "version": null,
+      "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+      "cuantizacion": null,
+      "contexto": 262144,
+      "perfil": "rapido",
+      "longitudes_prompt": [
+        1024,
+        8192,
+        32768,
+        131072
+      ],
+      "profundidades_generacion": [
+        0,
+        131072,
+        245760
+      ],
+      "cache": "mixta",
+      "estado_termico": {
+        "inicio": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        },
+        "fin": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        }
+      },
+      "duracion_s": 1463.2,
+      "medidas_pedidas": [
+        "ttft",
+        "prefill",
+        "decode",
+        "memoria"
+      ],
+      "medidas_registradas": [
+        "benchmark",
+        "prefill",
+        "decode-profundidad",
+        "memoria"
+      ],
+      "resultado": {
+        "ttft_s": null,
+        "prefill_tok_s": 279.6,
+        "prefill_por_longitud": {
+          "1024": 589.2,
+          "8192": 559.9,
+          "32768": 473.7,
+          "131072": 279.6
+        },
+        "decode_tok_s": 31.61,
+        "memoria_gib": 16.6,
+        "carga_s": 2.0
+      },
+      "aplazado": null,
+      "error": null
+    },
+    {
+      "job_id": "153d69de",
+      "fecha": "2026-12-04 12:00:25",
+      "estado": "fallido",
+      "modelo": "ternary-bonsai-2.5-27b",
+      "motor": "llamacpp-prism",
+      "version": null,
+      "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+      "cuantizacion": null,
+      "contexto": 262144,
+      "perfil": "rapido",
+      "longitudes_prompt": [
+        1024,
+        8192,
+        32768,
+        131072
+      ],
+      "profundidades_generacion": [
+        0,
+        131072,
+        245760
+      ],
+      "cache": "mixta",
+      "estado_termico": {
+        "inicio": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        },
+        "fin": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        }
+      },
+      "duracion_s": 6.2,
+      "medidas_pedidas": [
+        "ttft",
+        "prefill",
+        "decode",
+        "memoria"
+      ],
+      "medidas_registradas": [],
+      "resultado": {
+        "ttft_s": null,
+        "prefill_tok_s": null,
+        "prefill_por_longitud": {},
+        "decode_tok_s": null,
+        "memoria_gib": null,
+        "carga_s": null
+      },
+      "aplazado": null,
+      "error": {
+        "codigo": "ejecucion",
+        "mensaje": "HTTPError"
+      }
+    },
+    {
+      "job_id": "e1cd9c38",
+      "fecha": "2026-12-01 14:50:32",
+      "estado": "completado",
+      "modelo": "qwen2.5-0.5b-instruct-4bit",
+      "motor": "mlx-serve",
+      "version": null,
+      "revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+      "cuantizacion": "4bit g64",
+      "contexto": 32768,
+      "perfil": "completo",
+      "longitudes_prompt": null,
+      "profundidades_generacion": null,
+      "cache": "mixta",
+      "estado_termico": {
+        "inicio": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        },
+        "fin": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        }
+      },
+      "duracion_s": 8.5,
+      "medidas_pedidas": [
+        "ttft",
+        "prefill",
+        "decode",
+        "memoria"
+      ],
+      "medidas_registradas": [
+        "benchmark",
+        "prefill",
+        "memoria"
+      ],
+      "resultado": {
+        "ttft_s": 0.01,
+        "prefill_tok_s": 39371.4,
+        "prefill_por_longitud": {
+          "1024": 30725.0,
+          "8192": 39371.4
+        },
+        "decode_tok_s": 517.95,
+        "memoria_gib": 1.4,
+        "carga_s": 2.0
+      },
+      "aplazado": null,
+      "error": null
+    },
+    {
+      "job_id": "711f869a",
+      "fecha": "2026-12-01 14:48:42",
+      "estado": "fallido",
+      "modelo": "qwen2.5-0.5b-instruct-4bit",
+      "motor": "mlx-serve",
+      "version": null,
+      "revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+      "cuantizacion": "4bit g64",
+      "contexto": 32768,
+      "perfil": "completo",
+      "longitudes_prompt": null,
+      "profundidades_generacion": null,
+      "cache": "mixta",
+      "estado_termico": {
+        "inicio": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        },
+        "fin": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        }
+      },
+      "duracion_s": 4.0,
+      "medidas_pedidas": [
+        "ttft",
+        "prefill",
+        "decode",
+        "memoria"
+      ],
+      "medidas_registradas": [],
+      "resultado": {
+        "ttft_s": null,
+        "prefill_tok_s": null,
+        "prefill_por_longitud": {},
+        "decode_tok_s": null,
+        "memoria_gib": null,
+        "carga_s": null
+      },
+      "aplazado": null,
+      "error": {
+        "codigo": "ejecucion",
+        "mensaje": "TypeError"
+      }
+    }
+  ],
+  "total": 4,
+  "nota_cache": "cache «mixta»: el prefill mide en frío (nonce nuevo), en caliente y en incremental; el detalle por fila está en la entrada «prefill» de medidas",
+  "error": null
+}

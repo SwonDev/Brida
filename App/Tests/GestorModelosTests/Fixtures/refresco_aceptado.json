@@ -1,0 +1,28 @@
+{
+  "version_contrato": 1,
+  "job_id": "ref-7c1e",
+  "tipo": "refrescar_recomendaciones",
+  "estado": "aceptado",
+  "progreso": {
+    "hechos": 0,
+    "total": 55,
+    "unidad": "peticiones"
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "huggingface"
+    ],
+    "peticiones_estimadas": 55,
+    "coste_conocido": "≈55 peticiones a la API pública de Hugging Face; sin coste de API, cupo anónimo 500/5 min"
+  },
+  "lee_llavero": false,
+  "propagacion": {
+    "automatizacion": null,
+    "estado": "no_aplica",
+    "destinos": [],
+    "iniciada_por_app": false
+  },
+  "cancelable": true,
+  "error": null
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "brida.suministro/v1",
+  "id": "mflux",
+  "resolver": {
+    "tipo": "pypi",
+    "repo": "mflux-community/mflux",
+    "tag": "v.0.24.0",
+    "commit": "8a7fd0a486635f670ef90e02efe1c051ed3f133c",
+    "version": "0.24.0"
+  },
+  "artefacto": {
+    "url": "https://files.pythonhosted.org/packages/91/5e/f8d84990ca4d800409605d58728176def19d1c8506fe931dd7ee33fb6566/mflux-0.24.0-py3-none-any.whl",
+    "sha256_asset": "682368f04a1b2b0871144a8d57b7f7866e84dd0fd2bc3a765d1d57918e21237e",
+    "bytes": 1735010,
+    "formato": "wheel",
+    "nombre": "mflux-0.24.0-py3-none-any.whl"
+  },
+  "lock": {
+    "ruta": "datos/suministro/locks/mflux.txt",
+    "sha256": "240ccb3488593455ca2a1d7b1a3a23e50a545b4efb13c588bba171bb160f465e"
+  },
+  "sbom": {
+    "ruta": "datos/suministro/sbom/mflux.cdx.json"
+  },
+  "licencia": "MIT",
+  "raiz": {
+    "paquete": "mflux",
+    "version": "0.24.0",
+    "en_lock": true
+  }
+}

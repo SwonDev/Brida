@@ -1,0 +1,6 @@
+{
+  "inkling-2-mini": {"mtplx": {"puntos": [
+    {"contexto": 131072, "huella_gib": 40.0, "pico_gib": 2.0},
+    {"contexto": 262144, "huella_gib": 64.0, "pico_gib": 4.0}
+  ]}}
+}

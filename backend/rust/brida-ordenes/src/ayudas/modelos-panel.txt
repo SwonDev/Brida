@@ -1,0 +1,9 @@
+Avisa al panel de la barra de que el estado del gestor cambió.
+
+Uso: modelos-panel [origen]
+
+El panel nativo (BridaBarra) vigila la carpeta del estado (`rutas.ESTADO`) por eventos del sistema de
+archivos y hace una pasada cada 15 s como red. Esta orden publica la marca «refresco-panel» con
+reemplazo atómico; se llama al terminar lo que no deja por sí mismo un archivo de estado vigilado
+(sincronizar el catálogo, buscar recomendaciones, actualizar los motores) para que el panel relea
+el estado en cuanto acaba.

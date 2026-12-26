@@ -1,0 +1,808 @@
+{
+ "BasicGuider": {
+  "input": {
+   "required": {
+    "conditioning": [
+     "CONDITIONING",
+     {}
+    ],
+    "model": [
+     "MODEL",
+     {}
+    ]
+   }
+  }
+ },
+ "CLIPLoader": {
+  "input": {
+   "optional": {
+    "device": [
+     [
+      "default",
+      "cpu"
+     ],
+     {
+      "advanced": true
+     }
+    ]
+   },
+   "required": {
+    "clip_name": [
+     [
+      "c.safetensors"
+     ]
+    ],
+    "type": [
+     [
+      "stable_diffusion",
+      "stable_cascade",
+      "sd3",
+      "stable_audio",
+      "mochi",
+      "ltxv",
+      "pixart",
+      "cosmos",
+      "lumina2",
+      "wan",
+      "hidream",
+      "chroma",
+      "ace",
+      "omnigen2",
+      "qwen_image",
+      "hunyuan_image",
+      "flux2",
+      "ovis",
+      "longcat_image",
+      "cogvideox",
+      "lens",
+      "pixeldit",
+      "ideogram4",
+      "boogu",
+      "krea2",
+      "joyimage",
+      "mage",
+      "minimax",
+      "yue2",
+      "flux3",
+      "moss_image",
+      "fibo2",
+      "pan2"
+     ]
+    ]
+   }
+  }
+ },
+ "CLIPTextEncode": {
+  "input": {
+   "required": {
+    "clip": [
+     "CLIP",
+     {
+      "tooltip": "The CLIP model used for encoding the text."
+     }
+    ],
+    "text": [
+     "STRING",
+     {
+      "dynamicPrompts": true,
+      "multiline": true,
+      "tooltip": "The text to be encoded."
+     }
+    ]
+   }
+  }
+ },
+ "ComfySwitchNode": {
+  "input": {
+   "optional": {
+    "on_false": [
+     "COMFY_MATCHTYPE_V3",
+     {
+      "lazy": true,
+      "template": {
+       "allowed_types": "*",
+       "template_id": "switch"
+      }
+     }
+    ],
+    "on_true": [
+     "COMFY_MATCHTYPE_V3",
+     {
+      "lazy": true,
+      "template": {
+       "allowed_types": "*",
+       "template_id": "switch"
+      }
+     }
+    ]
+   },
+   "required": {
+    "switch": [
+     "BOOLEAN",
+     {}
+    ]
+   }
+  }
+ },
+ "EmptyFlux2LatentImage": {
+  "input": {
+   "required": {
+    "batch_size": [
+     "INT",
+     {
+      "default": 1,
+      "max": 4096,
+      "min": 1
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "default": 1024,
+      "max": 16384,
+      "min": 16,
+      "step": 16
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "default": 1024,
+      "max": 16384,
+      "min": 16,
+      "step": 16
+     }
+    ]
+   }
+  }
+ },
+ "GetImageSize": {
+  "input": {
+   "hidden": {
+    "unique_id": [
+     "UNIQUE_ID"
+    ]
+   },
+   "required": {
+    "image": [
+     "IMAGE",
+     {}
+    ]
+   }
+  }
+ },
+ "Ideogram46MagicPrompt": {
+  "input": {
+   "optional": {
+    "height": [
+     "INT",
+     {
+      "forceInput": true,
+      "max": 16384,
+      "min": 16,
+      "step": 16
+     }
+    ],
+    "images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "image": [
+          "IMAGE",
+          {}
+         ]
+        }
+       },
+       "min": 0,
+       "names": [
+        "image1",
+        "image2",
+        "image3",
+        "image4",
+        "image5",
+        "image6",
+        "image7",
+        "image8",
+        "image9",
+        "image10",
+        "image11",
+        "image12",
+        "image13",
+        "image14",
+        "image15",
+        "image16",
+        "image17",
+        "image18",
+        "image19",
+        "image20",
+        "image21",
+        "image22",
+        "image23",
+        "image24",
+        "image25",
+        "image26",
+        "image27",
+        "image28",
+        "image29",
+        "image30",
+        "image31",
+        "image32",
+        "image33",
+        "image34",
+        "image35",
+        "image36",
+        "image37",
+        "image38",
+        "image39",
+        "image40",
+        "image41",
+        "image42",
+        "image43",
+        "image44",
+        "image45",
+        "image46",
+        "image47",
+        "image48",
+        "image49",
+        "image50"
+       ]
+      },
+      "tooltip": "Reference images, the first is the image being edited. Same order as the ReferenceLatent chain."
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "forceInput": true,
+      "max": 16384,
+      "min": 16,
+      "step": 16,
+      "tooltip": "Output size, only its aspect ratio is used and only without reference images. Without width and height the magic prompt picks the framing itself, so changing the output size doesn't rerun it."
+     }
+    ]
+   },
+   "required": {
+    "clip": [
+     "CLIP",
+     {
+      "tooltip": "Qwen3-VL-8B with the magic prompt LoRA applied. Encode the caption with the text encoder without the LoRA."
+     }
+    ],
+    "max_length": [
+     "INT",
+     {
+      "advanced": true,
+      "default": 2048,
+      "max": 32768,
+      "min": 1
+     }
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "default": "",
+      "dynamicPrompts": true,
+      "multiline": true
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "control_after_generate": true,
+      "default": 0,
+      "max": 18446744073709551615,
+      "min": 0
+     }
+    ],
+    "temperature": [
+     "FLOAT",
+     {
+      "advanced": true,
+      "default": 0.7,
+      "max": 2.0,
+      "min": 0.0,
+      "step": 0.01,
+      "tooltip": "0 is greedy decoding. The defaults are the LoRA's sampling settings."
+     }
+    ],
+    "top_k": [
+     "INT",
+     {
+      "advanced": true,
+      "default": 20,
+      "max": 1000,
+      "min": 0
+     }
+    ],
+    "top_p": [
+     "FLOAT",
+     {
+      "advanced": true,
+      "default": 0.8,
+      "max": 1.0,
+      "min": 0.0,
+      "step": 0.01
+     }
+    ]
+   }
+  }
+ },
+ "Ideogram46Snapback": {
+  "input": {
+   "optional": {
+    "mask": [
+     "MASK",
+     {
+      "tooltip": "Areas that always keep the edited pixels."
+     }
+    ]
+   },
+   "required": {
+    "blur": [
+     "FLOAT",
+     {
+      "advanced": true,
+      "default": 8.0,
+      "max": 64.0,
+      "min": 0.0,
+      "step": 0.5,
+      "tooltip": "Gaussian sigma of the difference before the threshold."
+     }
+    ],
+    "change_threshold": [
+     "FLOAT",
+     {
+      "advanced": true,
+      "default": 15.0,
+      "max": 255.0,
+      "min": 0.0,
+      "step": 0.5,
+      "tooltip": "Mean RGB difference (0-255), after blurring, from which a pixel counts as changed."
+     }
+    ],
+    "feather": [
+     "FLOAT",
+     {
+      "advanced": true,
+      "default": 60.0,
+      "max": 512.0,
+      "min": 0.0,
+      "step": 1.0,
+      "tooltip": "Width in pixels of the blend from the changed areas to the reference."
+     }
+    ],
+    "image": [
+     "IMAGE",
+     {
+      "tooltip": "The decoded edit."
+     }
+    ],
+    "reference": [
+     "IMAGE",
+     {
+      "tooltip": "The image being edited (the first reference)."
+     }
+    ],
+    "shade_match": [
+     "BOOLEAN",
+     {
+      "advanced": true,
+      "default": true,
+      "tooltip": "Shift the edit's colors to match the reference just outside the changed areas."
+     }
+    ]
+   }
+  }
+ },
+ "Ideogram4Scheduler": {
+  "input": {
+   "optional": {
+    "alpha": [
+     "FLOAT",
+     {
+      "default": 0.5,
+      "max": 2.0,
+      "min": 0.0,
+      "step": 0.05,
+      "tooltip": "Resolution shift of the schedule mean: mu + alpha * log(pixels / 512^2). 0.5 for Ideogram 4, 0.25 for Ideogram 4.6."
+     }
+    ]
+   },
+   "required": {
+    "height": [
+     "INT",
+     {
+      "default": 1024,
+      "max": 8192,
+      "min": 256,
+      "step": 16
+     }
+    ],
+    "mu": [
+     "FLOAT",
+     {
+      "default": 0.0,
+      "max": 10.0,
+      "min": -10.0,
+      "step": 0.05,
+      "tooltip": "0.0 for Ideogram 4, 1.25 for Ideogram 4.6."
+     }
+    ],
+    "std": [
+     "FLOAT",
+     {
+      "default": 1.75,
+      "max": 5.0,
+      "min": 0.1,
+      "step": 0.05,
+      "tooltip": "1.75 for Ideogram 4, 2.25 for Ideogram 4.6."
+     }
+    ],
+    "steps": [
+     "INT",
+     {
+      "default": 20,
+      "max": 200,
+      "min": 1,
+      "tooltip": "20 for Ideogram 4, 12 for Ideogram 4.6."
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "default": 1024,
+      "max": 8192,
+      "min": 256,
+      "step": 16
+     }
+    ]
+   }
+  }
+ },
+ "ImageScaleToTotalPixels": {
+  "input": {
+   "required": {
+    "image": [
+     "IMAGE",
+     {}
+    ],
+    "megapixels": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "max": 16.0,
+      "min": 0.01,
+      "step": 0.01
+     }
+    ],
+    "resolution_steps": [
+     "INT",
+     {
+      "advanced": true,
+      "default": 1,
+      "max": 256,
+      "min": 1
+     }
+    ],
+    "upscale_method": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "nearest-exact",
+       "bilinear",
+       "area",
+       "bicubic",
+       "lanczos"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "KSamplerSelect": {
+  "input": {
+   "required": {
+    "sampler_name": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "euler",
+       "euler_cfg_pp",
+       "euler_ancestral",
+       "euler_ancestral_cfg_pp",
+       "heun",
+       "heunpp2",
+       "exp_heun_2_x0",
+       "exp_heun_2_x0_sde",
+       "dpm_2",
+       "dpm_2_ancestral",
+       "lms",
+       "ab3",
+       "dpm_fast",
+       "dpm_adaptive",
+       "dpmpp_2s_ancestral",
+       "dpmpp_2s_ancestral_cfg_pp",
+       "dpmpp_sde",
+       "dpmpp_sde_gpu",
+       "dpmpp_2m",
+       "dpmpp_2m_cfg_pp",
+       "dpmpp_2m_sde",
+       "dpmpp_2m_sde_gpu",
+       "dpmpp_2m_sde_heun",
+       "dpmpp_2m_sde_heun_gpu",
+       "dpmpp_3m_sde",
+       "dpmpp_3m_sde_gpu",
+       "ddpm",
+       "lcm",
+       "ipndm",
+       "ipndm_v",
+       "deis",
+       "cfgpp_ud10_ab",
+       "res_multistep",
+       "res_multistep_cfg_pp",
+       "res_multistep_ancestral",
+       "res_multistep_ancestral_cfg_pp",
+       "gradient_estimation",
+       "gradient_estimation_cfg_pp",
+       "er_sde",
+       "seeds_2",
+       "seeds_3",
+       "sa_solver",
+       "sa_solver_pece",
+       "ddim",
+       "uni_pc",
+       "uni_pc_bh2"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "LoadImage": {
+  "input": {
+   "required": {
+    "image": [
+     [
+      "e.png"
+     ],
+     {
+      "image_upload": true
+     }
+    ]
+   }
+  }
+ },
+ "LoraLoader": {
+  "input": {
+   "required": {
+    "clip": [
+     "CLIP",
+     {
+      "tooltip": "The CLIP model the LoRA will be applied to."
+     }
+    ],
+    "lora_name": [
+     [
+      "r.safetensors"
+     ],
+     {
+      "tooltip": "The name of the LoRA."
+     }
+    ],
+    "model": [
+     "MODEL",
+     {
+      "tooltip": "The diffusion model the LoRA will be applied to."
+     }
+    ],
+    "strength_clip": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "max": 100.0,
+      "min": -100.0,
+      "step": 0.01,
+      "tooltip": "How strongly to modify the CLIP model. This value can be negative."
+     }
+    ],
+    "strength_model": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "max": 100.0,
+      "min": -100.0,
+      "step": 0.01,
+      "tooltip": "How strongly to modify the diffusion model. This value can be negative."
+     }
+    ]
+   }
+  }
+ },
+ "RandomNoise": {
+  "input": {
+   "required": {
+    "noise_seed": [
+     "INT",
+     {
+      "control_after_generate": true,
+      "default": 0,
+      "max": 18446744073709551615,
+      "min": 0
+     }
+    ]
+   }
+  }
+ },
+ "ReferenceMultiLatent": {
+  "input": {
+   "optional": {
+    "images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "optional": {
+         "image": [
+          "IMAGE",
+          {}
+         ]
+        },
+        "required": {}
+       },
+       "max": 100,
+       "min": 1,
+       "prefix": "image"
+      }
+     }
+    ],
+    "negative": [
+     "CONDITIONING",
+     {}
+    ],
+    "vae": [
+     "VAE",
+     {
+      "tooltip": "Reference images are ignored when no VAE is connected."
+     }
+    ]
+   },
+   "required": {
+    "positive": [
+     "CONDITIONING",
+     {}
+    ],
+    "resolution": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "options": [
+       {
+        "inputs": {
+         "required": {}
+        },
+        "key": "keep resolution"
+       },
+       {
+        "inputs": {
+         "required": {
+          "megapixels": [
+           "FLOAT",
+           {
+            "default": 1.0,
+            "max": 16.0,
+            "min": 0.01,
+            "step": 0.01,
+            "tooltip": "Target size of each reference image, preserving aspect ratio. 1.0 is about 1024 x 1024 pixels."
+           }
+          ]
+         }
+        },
+        "key": "resize"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "SamplerCustomAdvanced": {
+  "input": {
+   "required": {
+    "guider": [
+     "GUIDER",
+     {}
+    ],
+    "latent_image": [
+     "LATENT",
+     {}
+    ],
+    "noise": [
+     "NOISE",
+     {}
+    ],
+    "sampler": [
+     "SAMPLER",
+     {}
+    ],
+    "sigmas": [
+     "SIGMAS",
+     {}
+    ]
+   }
+  }
+ },
+ "SaveImage": {
+  "input": {
+   "required": {
+    "filename_prefix": [
+     "STRING",
+     {
+      "default": "ComfyUI",
+      "tooltip": "The prefix for the file to save. This may include formatting information such as %date:yyyy-MM-dd% or %Empty Latent Image.width% to include values from nodes."
+     }
+    ],
+    "images": [
+     "IMAGE",
+     {
+      "tooltip": "The images to save."
+     }
+    ]
+   }
+  }
+ },
+ "UNETLoader": {
+  "input": {
+   "required": {
+    "unet_name": [
+     [
+      "m.safetensors"
+     ]
+    ],
+    "weight_dtype": [
+     [
+      "default",
+      "fp8_e4m3fn",
+      "fp8_e4m3fn_fast",
+      "fp8_e5m2"
+     ],
+     {
+      "advanced": true
+     }
+    ]
+   }
+  }
+ },
+ "VAEDecode": {
+  "input": {
+   "required": {
+    "samples": [
+     "LATENT",
+     {
+      "tooltip": "The latent to be decoded."
+     }
+    ],
+    "vae": [
+     "VAE",
+     {
+      "tooltip": "The VAE model used for decoding the latent."
+     }
+    ]
+   }
+  }
+ },
+ "VAELoader": {
+  "input": {
+   "required": {
+    "vae_name": [
+     [
+      "v.safetensors",
+      "pixel_space"
+     ]
+    ]
+   }
+  }
+ }
+}

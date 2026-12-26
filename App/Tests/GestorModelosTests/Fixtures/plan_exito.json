@@ -1,0 +1,101 @@
+{
+  "version_contrato": 1,
+  "plan_id": "plan-4d21",
+  "expira_en": "2026-11-24T10:10:00+00:00",
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "hf"
+    ],
+    "peticiones_estimadas": null,
+    "coste_conocido": null
+  },
+  "lee_llavero": true,
+  "estado": "listo",
+  "entrada": {
+    "origen": "hf",
+    "valor": "unsloth/Qwen3.8-27B-GGUF"
+  },
+  "referencia": {
+    "hf": {
+      "repo": "unsloth/Qwen3.8-27B-GGUF",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "civitai": {
+      "modelo_id": null,
+      "version_id": null,
+      "air": null
+    }
+  },
+  "clasificacion": "gguf",
+  "archivos": [
+    {
+      "id": null,
+      "nombre": "qwen3.8-27b-Q4_K_M.gguf",
+      "ruta": "/Volumes/DiscoTrabajo/AI/models/qwen3.8-27b-Q4_K_M.gguf",
+      "formato": "gguf",
+      "cuantizacion": "Q4_K_M",
+      "bytes": 16056478688,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "pickle_scan": null,
+      "virus_scan": null,
+      "principal": true
+    }
+  ],
+  "licencia_hf": {
+    "id": "apache-2.0",
+    "fuente": "cardData.license"
+  },
+  "permisos_civitai": {
+    "allow_no_credit": null,
+    "allow_commercial_use": [],
+    "allow_derivatives": null,
+    "allow_different_license": null
+  },
+  "acceso": {
+    "gated": false,
+    "availability": null,
+    "require_auth": null,
+    "early_access_ends_at": null
+  },
+  "destino": {
+    "ruta": "/Volumes/DiscoTrabajo/AI/models",
+    "volumen_montado": true,
+    "bytes_necesarios": 16056478688,
+    "bytes_disponibles": 900000000000
+  },
+  "motor": {
+    "id": "llamacpp",
+    "version": null,
+    "instalado": null
+  },
+  "compatibilidad": {
+    "cabe_ahora": true,
+    "motivo": "cabe con la memoria declarada",
+    "memoria_gib": 27.0,
+    "contexto": 32768,
+    "tok_s": 42.5,
+    "kv_kib": 524288,
+    "kv_fuente": "config.json"
+  },
+  "pasos": [
+    {
+      "id": "descargar",
+      "requiere_confirmacion": true
+    },
+    {
+      "id": "verificar",
+      "requiere_confirmacion": true
+    },
+    {
+      "id": "probar",
+      "requiere_confirmacion": true
+    },
+    {
+      "id": "alta",
+      "requiere_confirmacion": true
+    }
+  ],
+  "requiere_confirmacion": true,
+  "error": null
+}

@@ -1,0 +1,29 @@
+# Política de cargo-deny del workspace de Rust:
+# licencias permitidas y avisos de seguridad. Con `cargo deny check` se comprueban
+# licencias, prohibiciones, avisos (RustSec) y fuentes de dependencias.
+
+[advisories]
+# Sin ignoraciones: cualquier aviso conocido bloquea la puerta.
+ignore = []
+
+[licenses]
+# Licencias compatibles con el producto (Apache-2.0 en la raíz del repo).
+allow = [
+    "Apache-2.0",
+    "MIT",
+    "Unicode-3.0",
+    # Permisiva y compatible con Apache-2.0: la usa `foldhash`, que `serde_json` exige con
+    # `preserve_order` (el orden de claves de los dict de Python).
+    "Zlib",
+]
+confidence-threshold = 0.8
+
+[bans]
+# Varias versiones del mismo crate: aviso; deps con comodín o sin versión: prohibidas.
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+# Solo el registro oficial de crates.io.
+unknown-registry = "deny"
+unknown-git = "deny"

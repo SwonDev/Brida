@@ -1,0 +1,19 @@
+name: Feature request · Propuesta · 功能建议
+description: Something you would like to do with Brida. · Algo que te gustaría poder hacer con Brida. · 你希望 Brida 能做到的事。
+labels: [enhancement]
+body:
+  - type: textarea
+    id: necesidad
+    attributes:
+      label: What you want to achieve · Qué quieres conseguir · 你想实现什么
+      description: Describe the situation, not just the solution. · Cuenta la situación, no solo la solución. · 请描述场景，而不仅是方案。
+    validations:
+      required: true
+  - type: textarea
+    id: ahora
+    attributes:
+      label: How you do it today · Cómo lo resuelves hoy · 你目前如何解决
+  - type: textarea
+    id: idea
+    attributes:
+      label: How you would like it to work · Cómo te gustaría que funcionase · 你希望它如何工作

@@ -1,0 +1,33 @@
+{
+ "archivos": [
+  {
+   "bytes": 1183,
+   "ruta": "ORIGEN.txt",
+   "sha256": "fa5124d67ef215c9b3e4d5454ff8bc8cb1adbc27c14e9f07df4d02e9e8c2175b"
+  },
+  {
+   "bytes": 2722,
+   "ruta": "config.json",
+   "sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2"
+  },
+  {
+   "bytes": 48544,
+   "ruta": "headers/Inkling-2-Mini-IQ4_NL.gguf",
+   "sha256": "f5b84e1c9e4655501d6149abd74ee40f2a990c5bda78b5a592b5fc1f6707b145"
+  }
+ ],
+ "archivos_extra": {
+  "config": "config.json"
+ },
+ "id": "splash-735",
+ "modelo": "Inkling-2-Mini-IQ4_NL.gguf",
+ "prompt": "Responde solo: ok",
+ "revision": "0bdc580634ceac4c4d921f452777bf44228de9af",
+ "ruta_modelo": "headers",
+ "salida": {
+  "min_bytes": 1,
+  "tipo": "texto"
+ },
+ "tipo": "texto",
+ "version": 1
+}

@@ -1,0 +1,13 @@
+{
+  "id": "hf:ACE-Music/ACE-Music-V1-Flash@c01db1a4d8a63356c1cc624fe7a170b2cb98176d",
+  "carpeta": "huggingface",
+  "motor": "acemusic",
+  "nombre": "ACE Music v1 Flash",
+  "familia": "ace_music_flash",
+  "licencia": "ACE Music v1 Flash Community License Agreement",
+  "licencia_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE",
+  "palabras": [],
+  "plantillas": ["ace-music-flash-txt2music@v1"],
+  "componente_de": [],
+  "verificado": true
+}

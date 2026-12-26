@@ -1,0 +1,328 @@
+omp.btn	Approve	Aprobar	批准
+omp.btn	Approve Once	Aprobar esta vez	仅批准一次
+omp.btn	Approve File	Aprobar el archivo	批准文件
+omp.btn	Deny	Denegar	拒绝
+omp.btn	Cancel	Cancelar	取消
+omp.btn	Save	Guardar	保存
+omp.btn	Follow live	Seguir en directo	实时跟随
+omp.btn	Approve this call	Aprobar esta orden	批准此次调用
+omp.btn	Deny this call	Denegar esta orden	拒绝此次调用
+omp.btn	Close	Cerrar	关闭
+omp.btn	Show what the command writes now	Ver lo que escribe la orden ahora	显示命令当前的输出
+omp.approval	Enter denies and sends your message	Intro deniega y envía tu mensaje	按回车键将拒绝并发送你的消息
+omp.btn	Show all	Ver todo	显示全部
+omp.btn	Show less	Ver menos	收起
+omp.approval	Summarize	Resumir	摘要
+omp.working	Working…	Trabajando…	正在处理…
+omp.think	Thinking…	Pensando…	正在思考…
+omp.working	Stop	Detener	停止
+omp.composer.stop	Stop	Detener	停止
+omp.composer.send	Send	Enviar	发送
+omp.composer.send	Stop	Detener	停止
+omp.composer.send	Finish dictation before sending	Termina el dictado antes de enviar	请先结束听写再发送
+omp.composer.skip	Skip & send	Saltar y enviar	跳过并发送
+omp.composer.model	Switch model	Cambiar de modelo	切换模型
+omp.composer.model	Thinking effort: {}	Esfuerzo al pensar: {}	思考强度：{}
+omp.composer.mode	Not sent to the model	No se envía al modelo	不会发送给模型
+omp.composer.rate	Generation rate	Velocidad de generación	生成速度
+omp.composer.context	Context usage unknown	Uso del contexto desconocido	上下文用量未知
+omp.composer.context	Context {}% used	{} % del contexto usado	上下文已用 {}%
+omp.composer.context	{} of {} tokens	{} de {} tokens	{} / {} 个词元
+omp.composer.context	Auto-compact at {}%	Se compacta solo al {} %	达到 {}% 时自动压缩
+omp.composer.context	Compaction summary starts at {}%	El resumen empieza al {} %	达到 {}% 时开始生成摘要
+omp.run.state	Running	En marcha	运行中
+omp.run.state	Done	Hecho	完成
+omp.run.state	Failed	Ha fallado	失败
+omp.run.state	Cancelled	Cancelada	已取消
+omp.run.state	Interrupted	Interrumpida	已中断
+omp.run.state	Queued	En cola	排队中
+omp.run.state	pending	pendiente	等待中
+omp.run.state	running	en marcha	运行中
+omp.run.state	active	en curso	进行中
+omp.run.state	done	hecho	完成
+omp.run.state	failed	ha fallado	失败
+omp.run.state	canceled	cancelado	已取消
+omp.run.state	waiting for approval	espera tu permiso	等待你批准
+omp.run.state	error	error	错误
+omp.run.state	aborted	cancelado	已取消
+omp.run.state	dropped	descartado	已放弃
+omp.run.state	blocked	bloqueado	受阻
+omp.run.state	idle	en reposo	空闲
+omp.run.state	parked	en pausa	已暂停
+omp.user.tool	Edit & resend	Editar y reenviar	编辑并重新发送
+omp.user.tool	Copy message	Copiar el mensaje	复制消息
+omp.user.tool	Edit & resend: rewind to before this message and put it in the composer	Editar y reenviar: vuelve a antes de este mensaje y lo pone para escribir	编辑并重新发送：回到此消息之前，并将其放入输入框
+omp.turn.copy	Copy answer	Copiar la respuesta	复制回答
+omp.assistant	Interrupted by user	Interrumpido por ti	已由你中断
+omp.queue	Edit	Editar	编辑
+omp.btn	Show every detail of this call	Ver esta orden entera	显示此次调用的全部内容
+omp.btn	Summarize this call	Resumir esta orden	收起此次调用的内容
+omp.btn	Submit	Enviar	提交
+omp.btn	Submit the answers	Enviar las respuestas	提交回答
+omp.btn	Cancel without answering	Cancelar sin contestar	不回答并取消
+omp.btn	Note	Nota	备注
+omp.btn	Add a note to the highlighted answer	Añadir una nota a la respuesta señalada	为选中的回答添加备注
+omp.btn	Retry	Reintentar	重试
+omp.btn	Retry the failed turn	Reintentar lo que ha fallado	重试失败的这一轮
+omp.btn	Copy error	Copiar el error	复制错误
+omp.btn	Copy the error message	Copiar el mensaje de error	复制错误信息
+omp.btn	Switch model	Cambiar de modelo	切换模型
+omp.btn	Pick another model for this session	Elegir otro modelo para esta sesión	为此会话选择其他模型
+omp.btn	Approve the plan	Aprobar el plan	批准计划
+omp.btn	Refine	Afinar	完善
+omp.approval.choice	Approve {} for this session	Aprobar «{}» en esta sesión	在本次会话中批准“{}”
+omp.approval.choice	Approve File	Aprobar el archivo	批准文件
+omp.approval.choice	Approve Directory: {}	Aprobar la carpeta: {}	批准文件夹：{}
+omp.approval.choice	Always Approve File	Aprobar siempre el archivo	始终批准此文件
+omp.approval.choice	Always Approve Directory: {}	Aprobar siempre la carpeta: {}	始终批准此文件夹：{}
+omp.approval.choice	Always Approve	Aprobar siempre	始终批准
+omp.approval.choice	Remember across sessions	Recordar en las próximas sesiones	在以后的会话中记住
+omp.approval.title	write	Escribir	写入
+omp.approval.title	edit	Editar	编辑
+omp.approval.title	read	Leer	读取
+omp.approval.title	bash	Ejecutar	运行命令
+omp.approval.title	eval	Ejecutar código	运行代码
+omp.approval.title	glob	Buscar archivos	查找文件
+omp.approval.title	grep	Buscar texto	搜索文本
+omp.approval.title	find	Buscar	搜索
+omp.approval.title	ask	Preguntar	提问
+omp.approval.title	todo	Tareas	待办
+omp.approval.title	wait	Esperar	等待
+omp.approval.title	task	Encargar a un agente	委派给智能体
+omp.approval.title	web_search	Buscar en la web	网页搜索
+omp.approval.title	ast_grep	Buscar en el código	搜索代码
+omp.approval.title	ast_edit	Editar el código	编辑代码
+omp.approval.title	lsp	Analizar el código	分析代码
+omp.approval.title	debug	Depurar	调试
+omp.approval.title	browser	Navegador	浏览器
+omp.approval.title	computer	Usar el Mac	操作电脑
+omp.approval.title	generate_image	Crear una imagen	生成图片
+omp.approval.notes	# Reason: {}	# Motivo: {}	# 原因：{}
+omp.approval.notes	# Origin: MCP server tool	# Origen: herramienta de un servidor MCP	# 来源：MCP 服务器工具
+omp.approval.notes	# Origin: {}	# Origen: {}	# 来源：{}
+:permiso	Path:	Ruta:	路径：
+:permiso	File:	Archivo:	文件：
+:permiso	Content:	Contenido:	内容：
+:permiso	Command:	Orden:	命令：
+:permiso	Code:	Código:	代码：
+:permiso	Arguments:	Argumentos:	参数：
+:permiso	Language:	Lenguaje:	语言：
+:permiso	Reason:	Motivo:	原因：
+:permiso	Origin:	Origen:	来源：
+:permiso	Action:	Acción:	操作：
+:permiso	Pattern:	Patrón:	模式：
+:permiso	Replacement:	Cambio:	替换为：
+:permiso	Program:	Programa:	程序：
+:permiso	Name:	Nombre:	名称：
+:permiso	Move:	Mover:	移动：
+:permiso	Model:	Modelo:	模型：
+:permiso	Agent:	Agente:	智能体：
+:permiso	 {} · Content: {}	 {} · Contenido: {}	 {} · 内容：{}
+:permiso	 {} · Code: {}	 {} · Código: {}	 {} · 代码：{}
+omp.tool.write	Write	Escribir	写入
+omp.tool.edit	Edit	Editar	编辑
+omp.tool.read	Read	Leer	读取
+omp.tool.bash	Bash	Ejecutar	运行命令
+omp.tool.eval	Eval	Ejecutar código	运行代码
+omp.tool.glob	Glob	Buscar archivos	查找文件
+omp.tool.grep	Grep	Buscar texto	搜索文本
+omp.tool.ask	Ask	Preguntar	提问
+omp.tool.todo	Todo	Tareas	待办
+omp.tool.wait	Wait	Esperar	等待
+omp.tool.task	Task	Encargar a un agente	委派给智能体
+omp.tool.write	Edit	Editar	编辑
+omp.tool.write	Message	Mensaje	消息
+omp.tool.write	Config	Ajustes	设置
+omp.tool.edit	Create	Crear	新建
+omp.tool.edit	Delete	Borrar	删除
+omp.tool.edit	Move	Mover	移动
+omp.tool.edit	Write	Escribir	写入
+omp.tool.bash	Bash · {}	Ejecutar · {}	运行命令 · {}
+omp.tool.web_search	Web search	Buscar en la web	网页搜索
+omp.target.todo	init	lista nueva	新建清单
+omp.target.todo	view	ver la lista	查看清单
+omp.target.todo	done {}	hecho: {}	完成：{}
+omp.target.todo	start {}	empezar: {}	开始：{}
+omp.target.todo	drop {}	descartar: {}	放弃：{}
+omp.target.todo	rm {}	quitar: {}	移除：{}
+omp.target.todo	append {}	añadir: {}	添加：{}
+omp.meta	1 line	1 línea	1 行
+omp.meta	{} lines	{} líneas	{} 行
+omp.meta	1 file	1 archivo	1 个文件
+omp.meta	{} files	{} archivos	{} 个文件
+omp.meta	1 folder	1 carpeta	1 个文件夹
+omp.meta	{} folders	{} carpetas	{} 个文件夹
+omp.meta	1 match	1 resultado	1 处匹配
+omp.meta	{} matches	{} resultados	{} 处匹配
+omp.meta	1 cell	1 bloque	1 个代码块
+omp.meta	{} cells	{} bloques	{} 个代码块
+omp.meta	1 source	1 fuente	1 个来源
+omp.meta	{} sources	{} fuentes	{} 个来源
+omp.meta	1 agent	1 agente	1 个智能体
+omp.meta	{} agents	{} agentes	{} 个智能体
+omp.meta	1 diagnostic	1 aviso del código	1 条诊断
+omp.meta	{} diagnostics	{} avisos del código	{} 条诊断
+omp.meta	1 conflict	1 conflicto	1 处冲突
+omp.meta	{} conflicts	{} conflictos	{} 处冲突
+omp.meta	in {}	en {}	位于 {}
+omp.meta	limit {}	límite: {}	上限 {}
+omp.meta	skipped missing: {}	no encontrado: {}	未找到：{}
+omp.meta	— Path '{}' not found	— No existe «{}»	— 找不到“{}”
+omp.meta	truncated	recortado	已截断
+omp.meta	timed out	se acabó el tiempo	已超时
+omp.meta	executable	ejecutable	可执行
+omp.meta	pending	pendiente	等待中
+omp.meta	background	en segundo plano	后台
+omp.meta	interrupted	interrumpido	已中断
+omp.meta	cancelled	cancelado	已取消
+omp.meta	failed	ha fallado	失败
+omp.meta	isolated	aislado	隔离
+omp.meta	warning	aviso	警告
+omp.tool.files	No files found	No hay archivos que coincidan	未找到文件
+omp.tool.files	No matches found	No hay resultados	未找到匹配项
+omp.tool.error	Path '{}' not found	No existe «{}»	找不到“{}”
+omp.run.state	In background	En segundo plano	后台运行
+omp.run.state	Timed out	Se acabó el tiempo	已超时
+omp.run.state	exit {}	código {}	退出码 {}
+omp.run.facts	Job {}	Trabajo {}	任务 {}
+omp.run.facts	Service {}	Servicio {}	服务 {}
+omp.run.facts	Artifact {}	Resultado {}	产物 {}
+omp.run.facts	running	en marcha	运行中
+omp.run.facts	ready	listo	就绪
+omp.run.facts	not ready	aún no está listo	未就绪
+omp.run.facts	ready timed out	no llegó a estar listo	等待就绪超时
+omp.run.facts	disabled	desactivado	已停用
+omp.run.facts	exited	terminado	已退出
+omp.fleet.receipt	failed	ha fallado	失败
+omp.fleet.receipt	finished	ha terminado	已完成
+omp.fleet.receipt	done	hecho	完成
+omp.fleet.receipt	cancelled	cancelado	已取消
+omp.turn.usage	This turn: {} tokens ({} in	En este turno: {} tokens ({} leídos	本轮：{} 个词元（读取 {}
+omp.turn.usage	This turn: {}	En este turno: {}	本轮：{}
+omp.turn.usage	{} tokens ({} in	{} tokens ({} leídos	{} 个词元（读取 {}
+omp.turn.usage	{} out)	{} escritos)	生成 {}）
+omp.turn.usage	first token {}	primera palabra: {}	首个词元 {}
+omp.turn.usage	request {}	petición: {}	请求 {}
+:text	Stop	Detener	停止
+:text	{} tok this turn	{} tokens en este turno	本轮 {} 个词元
+:text	{} this turn	{} en este turno	本轮 {}
+:text	Edit	Editar	编辑
+:text	Re-run	Repetir	重新运行
+:text	Show	Ver	显示
+:placeholder	What are we cooking?	¿Qué hacemos?	我们要做什么？
+:spans.muted	Thinking…	Pensando…	正在思考…
+:spans.muted	Thought	Pensado	已思考
+:spans.muted	Thought for {}m {}s	Ha pensado {} min {} s	思考了 {} 分 {} 秒
+:spans.muted	Thought for {}m{}s	Ha pensado {} min {} s	思考了 {} 分 {} 秒
+:spans.muted	Thought for {}s	Ha pensado {} s	思考了 {} 秒
+:spans.muted	Thought for {}m	Ha pensado {} min	思考了 {} 分钟
+:spans.muted	Shared context	Contexto compartido	共享上下文
+:spans.muted	Branch summarized	Rama resumida	分支已摘要
+:spans	Connecting to MCP servers: {}…	Conectando con los servidores MCP: {}…	正在连接 MCP 服务器：{}…
+:spans	Connected to MCP server: {}.	Conectado con el servidor MCP {}.	已连接 MCP 服务器：{}。
+:spans	Connected to MCP servers: {}.	Conectado con los servidores MCP: {}.	已连接 MCP 服务器：{}。
+:spans	Connected: {}. Failed: {}. Still connecting: {}…	Conectados: {}. Han fallado: {}. Conectando: {}…	已连接：{}。失败：{}。仍在连接：{}…
+:spans	Connected: {}. Still connecting: {}…	Conectados: {}. Conectando: {}…	已连接：{}。仍在连接：{}…
+:spans	Failed: {}. Still connecting: {}…	Han fallado: {}. Conectando: {}…	失败：{}。仍在连接：{}…
+:spans	MCP server failed to connect: {}	No se ha podido conectar con el servidor MCP: {}	无法连接 MCP 服务器：{}
+:spans	MCP servers failed to connect: {}	No se ha podido conectar con los servidores MCP: {}	无法连接 MCP 服务器：{}
+:spans	MCP finished with failures. Connected: {}. Failed: {}	Servidores MCP con fallos. Conectados: {}. Han fallado: {}	部分 MCP 服务器连接失败。已连接：{}。失败：{}
+:spans	MCP {} connected without credentials: {}	El servidor MCP {} se ha conectado sin credenciales: {}	MCP 服务器 {} 已在没有凭据的情况下连接：{}
+:spans	MCP connections cancelled.	Se han cancelado las conexiones MCP.	已取消 MCP 连接。
+:spans	Writing {} bytes to {}...	Escribiendo {} bytes en {}…	正在写入 {} 字节：{}…
+:spans	Waiting for your answer…	Esperando tu respuesta…	正在等待你的回答…
+:spans	Supervised process completed	Ha acabado un programa en segundo plano	后台程序已完成
+:spans	Supervised process failed	Ha fallado un programa en segundo plano	后台程序失败
+:spans	Background job completed	Ha acabado un trabajo en segundo plano	后台任务已完成
+:spans	Background job failed	Ha fallado un trabajo en segundo plano	后台任务失败
+:spans	Background job cancelled	Se ha cancelado un trabajo en segundo plano	后台任务已取消
+:spans	Background job output	Salida de un trabajo en segundo plano	后台任务的输出
+:spans	Supervised process output	Salida de un programa en segundo plano	后台程序的输出
+:spans	No changes were made	No se ha cambiado nada	未作任何更改
+:spans	No sources returned	Sin fuentes	没有返回来源
+:spans	No answer text returned	Sin respuesta	没有返回答案
+:spans	No todos	Sin tareas	没有待办
+:spans	Request failed	La petición ha fallado	请求失败
+:spans	Diff preview omitted: change exceeds the preview limit.	El cambio es demasiado grande para enseñarlo aquí.	更改过大，无法在此预览。
+:spans	Output truncated	Salida recortada	输出已截断
+:spans	Nothing to copy	No hay nada que copiar	没有可复制的内容
+:spans	Copied to clipboard	Copiado	已复制
+:spans	Failed to copy to clipboard	No se ha podido copiar	无法复制
+:spans	Clipboard is empty	El portapapeles está vacío	剪贴板为空
+:spans	Nothing to retry	No hay nada que reintentar	没有可重试的内容
+:spans	No queued messages to restore	No hay mensajes en cola que recuperar	没有可恢复的排队消息
+:spans	Restored last queued message to editor	Se ha recuperado el último mensaje en cola	已恢复最近一条排队消息
+:spans	Current model does not support thinking	Este modelo no piensa antes de contestar	当前模型不支持思考
+:spans	Press {} again to exit	Pulsa {} otra vez para salir	再按一次 {} 退出
+:spans	Retry failed after {} attempts: {}	Ha fallado tras {} intentos: {}	重试 {} 次后仍失败：{}
+:spans	Thinking blocks: hidden	Lo que piensa: oculto	思考内容：已隐藏
+:spans	Thinking blocks: visible	Lo que piensa: a la vista	思考内容：已显示
+:spans	Tool activity: {}	Actividad de las herramientas: {}	工具活动：{}
+:sin-salida	(no output)	(sin salida)	（无输出）
+omp.ask	Other…	Otra…	其他…
+omp.ask	ask	pregunta	提问
+omp.ask	question	pregunta	问题
+omp.ask	Answer this question	Contestar a esta pregunta	回答此问题
+omp.ask	Show every option	Ver todas las opciones	显示所有选项
+omp.working	Compacting context…	Resumiendo la conversación…	正在压缩上下文…
+omp.working	Retrying · attempt {} of {}	Reintentando · intento {} de {}	正在重试 · 第 {} 次，共 {} 次
+omp.working	Cancel	Cancelar	取消
+omp.request	waiting for a response {}	esperando respuesta: {}	正在等待响应 {}
+omp.request	waiting for the first event {}	esperando el principio de la respuesta: {}	正在等待首个事件 {}
+omp.request	receiving	recibiendo	正在接收
+omp.request	no data {}	sin datos: {}	无数据 {}
+omp.request	attempt {}	intento {}	第 {} 次尝试
+omp.request	aborting to retry…	cortando para reintentar…	正在中止并重试…
+omp.queue	Steering	Para ahora	立即处理
+omp.queue	After yield	Para después	稍后处理
+omp.menu	Copy message	Copiar el mensaje	复制消息
+omp.menu	Edit & resend	Editar y reenviar	编辑并重新发送
+omp.menu	To composer	Vuelve al cuadro de escribir	放入输入框
+omp.menu	Copy reply	Copiar la respuesta	复制回答
+omp.menu	Show job details	Ver el trabajo	显示任务详情
+omp.menu	Cancel job	Cancelar el trabajo	取消任务
+omp.menu	Show console	Ver la consola	显示控制台
+omp.menu	Force kill	Forzar que acabe	强制结束
+omp.menu	Open its chat	Abrir su conversación	打开其对话
+omp.menu	Show its output	Ver su salida	显示其输出
+omp.menu	Hide its output	Ocultar su salida	隐藏其输出
+omp.composer	Attach	Adjuntar	添加附件
+omp.welcome.new	New	Nuevo	新
+omp.welcome.version	 next launch	 al abrirlo de nuevo	 下次启动时生效
+omp.welcome.version	 update failed	 no se ha podido actualizar	 更新失败
+omp.welcome.version	 updating…	 actualizando…	 正在更新…
+omp.welcome.tip	Please use nerdfont 😭.	Con una letra Nerd Font se ven todos los iconos.	使用 Nerd Font 字体可以显示全部图标。
+omp.welcome.tip	Tired of typing "keep going"? Just send a '.'	¿Cansado de escribir «sigue»? Basta con mandar un «.»	懒得输入“继续”？发送一个“.”就行
+omp.welcome.tip	Type `#` anywhere in your prompt for quick actions — copy the line or the whole prompt, undo, jump the cursor	Escribe `#` en cualquier parte del mensaje para copiar la línea o el mensaje, deshacer o mover el cursor	在消息中的任意位置输入 `#`，可复制当前行或整条消息、撤销或移动光标
+omp.welcome.tip	Type `/` at the start of your prompt to browse every command	Empieza el mensaje con `/` para ver todas las órdenes	在消息开头输入 `/` 可浏览所有命令
+omp.welcome.tip	Start your prompt with `!` to run it as bash — `!!` runs it without adding the output to context	Empieza con `!` para ejecutarlo en la consola; con `!!`, el modelo no lee la salida	以 `!` 开头可在终端中运行；用 `!!` 则不把输出交给模型
+omp.welcome.tip	Start your prompt with `$ ` to run Python — `$$ ` runs it without adding the output to context	Empieza con `$ ` para ejecutar Python; con `$$ `, el modelo no lee la salida	以 `$ ` 开头可运行 Python；用 `$$ ` 则不把输出交给模型
+omp.welcome.tip	You can /btw to ask a side question	Con /btw haces una pregunta aparte	用 /btw 可以顺便问一个问题
+omp.welcome.tip	Use /tan to fork the current conversation into a background agent	Con /tan sigues esta conversación con otro agente en segundo plano	用 /tan 可将当前对话分支给后台智能体
+omp.welcome.tip	With default keybindings, {} deletes the character under the cursor instead of quitting your draft — see /hotkeys for your exit key	{} borra la letra del cursor, no sale. En /hotkeys está la tecla para salir	{} 会删除光标处的字符，而不会退出；退出键见 /hotkeys
+omp.welcome.tip	Find out which model you emotionally abuse the most with `omp stats`	Mira con `omp stats` qué modelo usas más	用 `omp stats` 看看你最常用哪个模型
+omp.welcome.tip	Try task isolation to create CoW worktrees	Las tareas pueden trabajar aisladas, en una copia de la carpeta	任务可以在文件夹副本中隔离运行
+omp.welcome.tip	Need a cheap nested model call? Use `completion(x...)`. Have a big batch of tasks? Ask clanker to use it!	Para muchas tareas pequeñas, pídele que use `completion(x...)`	有大量小任务时，可让它使用 `completion(x...)`
+omp.welcome.tip	Spaghetti code? Try complaining with /omfg	¿Hace algo que no te gusta? Quéjate con /omfg y lo tendrá en cuenta	对它的做法不满意？用 /omfg 告诉它
+omp.welcome.tip	Did you know? Each kitty/tmux/cmux/zellij/wezterm split keeps its own session — `omp -c` resumes the right one	Cada panel del terminal guarda su sesión: `omp -c` vuelve a la suya	每个终端分屏都有自己的会话：`omp -c` 会恢复对应的那个
+omp.welcome.tip	Drop the word `ultrathink` in your message for harder multi-step reasoning — watch it glow rainbow as you type	Escribe `ultrathink` en el mensaje para que lo piense más a fondo	在消息中写上 `ultrathink`，它会更深入地思考
+omp.welcome.tip	Agent overthinking? Say `chillax` — on models with per-message effort, thinking drops to the lowest level, even mid-turn — watch it glow as you type	¿Le da demasiadas vueltas? Escribe `chillax` y pensará lo mínimo	想得太多？写上 `chillax`，它会尽量少思考
+omp.welcome.tip	Say `orchestrate` in your message to drive a multi-phase task with parallel subagents — watch it glow as you type	Escribe `orchestrate` para repartir una tarea larga entre varios agentes	写上 `orchestrate`，可将多阶段任务分给多个智能体
+omp.welcome.tip	Say `workflowz` in your message to drive the task with parallel subagents in eval — watch it glow as you type	Escribe `workflowz` para que reparta la tarea entre agentes desde código	写上 `workflowz`，可通过代码把任务分给多个智能体
+omp.welcome.tip	Bulk data to classify or triage? Say `jevify` in your message — the eval kernel's `judge()` processes the batch and you read only what it flags — watch it glow as you type	¿Muchos datos que clasificar? Escribe `jevify` y lee solo lo que señale	有大量数据要分类？写上 `jevify`，只看它标出的内容
+omp.welcome.tip	Log in to several accounts of the same provider — `/login` again — and omp load-balances across them automatically	Con `/login` puedes entrar en varias cuentas del mismo proveedor, y omp reparte el trabajo	用 `/login` 登录同一提供商的多个账户，omp 会自动分配负载
+omp.welcome.tip	Run `omp auth-broker serve` once and every machine pulls live tokens over the wire — refresh keys never leave the host; `omp auth-gateway` fronts it as a drop-in proxy any OpenAI-compatible client can hit	Con `omp auth-broker serve`, tus otros equipos usan las cuentas de este sin copiar las claves	运行 `omp auth-broker serve` 后，其他电脑可使用本机账户而无需复制密钥
+omp.welcome.tip	Press {} (or /switch) to switch provider, and {} to cycle role models smol -> slow -> etc	{} (o /switch) cambia de proveedor, y {} pasa de un modelo a otro	按 {}（或 /switch）切换提供商，按 {} 切换模型
+omp.welcome.tip	Press {} to search your prompt history and reuse a past message	{} busca en tus mensajes de antes para volver a usarlos	按 {} 搜索以前的消息并重新使用
+omp.welcome.tip	`/force read` pins the next turn to one specific tool when the model keeps reaching for the wrong one	`/force read` obliga a usar una herramienta concreta en el próximo turno	`/force read` 可指定下一轮使用的工具
+omp.welcome.tip	`/copy code` grabs the last code block to your clipboard — `/copy cmd` grabs the last shell/python command	`/copy code` copia el último código; `/copy cmd`, la última orden	`/copy code` 复制最后一段代码；`/copy cmd` 复制最后一条命令
+omp.welcome.tip	`/shake` rips heavy tool results out of context to reclaim tokens without a full /compact — `/shake images` drops just images	`/shake` quita del contexto los resultados pesados; `/shake images`, solo las imágenes	`/shake` 从上下文中移除较大的结果；`/shake images` 只移除图片
+omp.welcome.tip	Pair up live: `/collab` shares your session through an end-to-end encrypted relay link — a teammate runs `/join <link>` to watch tool calls stream and prompt the agent from their own omp	`/collab` comparte la sesión con un enlace cifrado; la otra persona entra con `/join <link>`	`/collab` 通过加密链接共享会话；对方用 `/join <link>` 加入
+omp.welcome.tip	Press {} to drill into a running or finished agent and inspect its tool calls and transcript	{} abre un agente para ver lo que hace	按 {} 查看某个智能体的操作和记录
+omp.welcome.tip	Hit a Codex rate limit? `/usage reset` spends a saved reset credit to immediately restore your quota	¿Sin cupo en Codex? `/usage reset` gasta un crédito guardado para recuperarlo	Codex 额度用完？`/usage reset` 可用已保存的次数恢复
+omp.welcome.tip	No native tool_calling? Inference provider botches parsing them? `PI_DIALECT=glm|kimi|anthropic…` rolls it locally for them!	Si un modelo no sabe usar herramientas, `PI_DIALECT=glm|kimi|anthropic…` lo arregla desde aquí	模型不会调用工具时，可用 `PI_DIALECT=glm|kimi|anthropic…` 在本地处理
+omp.welcome.tip	Turn on `/advisor` to attach a second model that reviews every turn and quietly injects advice	Con `/advisor`, un segundo modelo revisa cada turno y aconseja	开启 `/advisor` 后，另一个模型会检查每一轮并给出建议
+omp.welcome.tip	Try starting your prompt with a ->, and writing a list (1. Do X, 2. Do Y)	Prueba a empezar con -> y una lista (1. Haz esto, 2. Haz lo otro)	试试以 -> 开头并写一个列表（1. 做这个，2. 做那个）
+omp.welcome.tip	Press {} to cycle through reasoning effort levels	{} cambia cuánto piensa antes de contestar	按 {} 切换思考强度
+omp.welcome.tip	omp can reconfigure and extend itself — ask any questions you have!	omp puede cambiar su propia configuración: pregúntale lo que quieras	omp 可以修改自己的设置，有问题尽管问它
+omp.welcome.tip	Lint/type errors piling up? `omp cleanse` (or /cleanse right here) hunts project diagnostics and fixes them with parallel subagents — {} cancels	Con /cleanse busca los errores del proyecto y los corrige; {} lo cancela	用 /cleanse 查找并修复项目中的错误；{} 取消

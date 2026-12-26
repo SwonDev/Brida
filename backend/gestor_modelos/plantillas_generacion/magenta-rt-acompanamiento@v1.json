@@ -1,0 +1,64 @@
+{
+ "id": "magenta-rt-acompanamiento",
+ "version": 1,
+ "motor": "magenta-rt",
+ "tipo": "musica",
+ "modo": "acompanamiento",
+ "familias": [],
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": false,
+ "requiere_prompt": true,
+ "carpeta_modelo": null,
+ "entradas_requeridas": [
+  "audio"
+ ],
+ "modelo_oficial": {
+  "nombre": "Magenta RealTime 3"
+ },
+ "parametros": {
+  "papel": {
+   "tipo": "lista",
+   "valores": [
+    "bass",
+    "drums",
+    "other",
+    "bass+drums",
+    "bass+other",
+    "drums+other",
+    "bass+drums+other"
+   ]
+  },
+  "temperatura": {
+   "tipo": "real",
+   "min": 0.0,
+   "max": 2.0,
+   "defecto": 1.0
+  },
+  "top_k": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 100,
+   "defecto": 30
+  },
+  "cfg_estilo": {
+   "tipo": "real",
+   "min": -1.0,
+   "max": 4.0,
+   "defecto": 1.4
+  },
+  "cfg_audio": {
+   "tipo": "real",
+   "min": 0.0,
+   "max": 2.0,
+   "defecto": 0.6
+  },
+  "cfg_papel": {
+   "tipo": "real",
+   "min": -1.0,
+   "max": 4.0,
+   "defecto": 3.6
+  }
+ },
+ "descripcion": "Magenta RealTime 3: genera el acompañamiento de una pista de entrada (audio-audio), guiado por el estilo (prompt) y el papel objetivo (bajo, batería, otros)."
+}

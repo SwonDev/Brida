@@ -1,0 +1,216 @@
+{
+ "id": "qwen-image21-txt2img",
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "familias": [
+  "qwen_image21"
+ ],
+ "descripcion": "Qwen-Image 2.1 (solo difusión, base o turbo): texto a imagen, como el flujo oficial image_qwen_image_2_1_t2i de ComfyUI (sin el mejorador de prompts opcional).",
+ "admite_negativo": true,
+ "carpeta_modelo": "diffusion_models",
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": true,
+ "lora_clase": "LoraLoaderModelOnly",
+ "nodo_checkpoint": "1",
+ "entradas_requeridas": [],
+ "componentes": {
+  "codificador": {
+   "carpeta": "text_encoders",
+   "oficiales": [
+    "qwen3vl_8b_int8_convrot.safetensors"
+   ],
+   "te_modelo": "QWEN3VL_8B"
+  },
+  "vae": {
+   "carpeta": "vae",
+   "oficiales": [
+    "qwen_image_2.1_vae_bf16.safetensors"
+   ],
+   "firma_forma": "3759bef9d73ab3181d5986ed"
+  }
+ },
+ "modelo_oficial": {
+  "nombre": "Qwen-Image 2.1",
+  "licencia": {
+   "nombre": "Qwen Research License",
+   "url": "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE",
+   "uso_comercial": "no",
+   "acceso": false
+  }
+ },
+ "medida": {
+  "modelo": "qwen_image_2.1_int8_convrot.safetensors",
+  "chip": "Apple M5 Max",
+  "nucleos_gpu": 40,
+  "carga_s": 16.81,
+  "generacion_s": 79.35,
+  "pasos": 25,
+  "ancho": 1024,
+  "alto": 1024,
+  "guia": 1.0
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 60,
+   "defecto": 25
+  },
+  "guia": {
+   "tipo": "real",
+   "min": 1.0,
+   "max": 10.0,
+   "defecto": 1.0
+  },
+  "sampler": {
+   "tipo": "lista",
+   "valores": [
+    "euler",
+    "res_multistep",
+    "dpmpp_2m",
+    "uni_pc"
+   ],
+   "defecto": "euler"
+  },
+  "scheduler": {
+   "tipo": "lista",
+   "valores": [
+    "simple",
+    "beta",
+    "normal",
+    "sgm_uniform"
+   ],
+   "defecto": "simple"
+  },
+  "seed": {
+   "tipo": "semilla"
+  },
+  "lote": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 4,
+   "defecto": 1
+  }
+ },
+ "grafo": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "$modelo",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "QwenImage21Cache",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "device": "auto",
+    "dtype": "default"
+   }
+  },
+  "3": {
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "$codificador",
+    "type": "qwen_image",
+    "device": "default"
+   }
+  },
+  "4": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$vae"
+   }
+  },
+  "5": {
+   "class_type": "TextEncodeQwenImage21",
+   "inputs": {
+    "clip": [
+     "3",
+     0
+    ],
+    "prompt": "$prompt",
+    "negative_prompt": "$negativo",
+    "resolution": 1024
+   }
+  },
+  "6": {
+   "class_type": "EmptyLatentImage",
+   "inputs": {
+    "width": "$ancho",
+    "height": "$alto",
+    "batch_size": "$lote"
+   }
+  },
+  "7": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "2",
+     0
+    ],
+    "positive": [
+     "5",
+     0
+    ],
+    "negative": [
+     "5",
+     1
+    ],
+    "latent_image": [
+     "6",
+     0
+    ],
+    "seed": "$seed",
+    "steps": "$pasos",
+    "cfg": "$guia",
+    "sampler_name": "$sampler",
+    "scheduler": "$scheduler",
+    "denoise": 1.0
+   }
+  },
+  "8": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "7",
+     0
+    ],
+    "vae": [
+     "4",
+     0
+    ]
+   }
+  },
+  "9": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "8",
+     0
+    ],
+    "filename_prefix": "$prefijo"
+   }
+  }
+ }
+}

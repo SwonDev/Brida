@@ -1,0 +1,54 @@
+{
+    "version_contrato": 1,
+    "estado": "pendiente",
+    "error": null,
+    "capacidades": [
+        {
+            "id": "imagen",
+            "candidato": "imagen-flux2-klein-4b",
+            "modelo": "FLUX.2 Klein 4B",
+            "estado": "por_instalar",
+            "memoria_minima_gib": null,
+            "opciones": [
+                {
+                    "id": "capaz",
+                    "modelo": "Krea 2 Turbo",
+                    "bytes": 18988960710,
+                    "elegida": false
+                },
+                {
+                    "id": "ligera",
+                    "modelo": "FLUX.2 Klein 4B",
+                    "bytes": 4619699951,
+                    "elegida": true
+                }
+            ]
+        }
+    ],
+    "motores": [],
+    "modelos": [
+        {
+            "id": "imagen-flux2-klein-4b",
+            "nombre": "FLUX.2 Klein 4B",
+            "motor": "mflux",
+            "repo": "Runpod/FLUX.2-klein-4B-mflux-4bit",
+            "revision": "7ee1b3aa8178a1240050490072196a57da2bf2a9",
+            "bytes": 4619699951,
+            "falta_bytes": 4619699951,
+            "reutilizado_bytes": 0,
+            "licencia": {
+                "nombre": "Apache 2.0",
+                "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+            }
+        }
+    ],
+    "licencias": [],
+    "descarga_bytes": 4619699951,
+    "ocupa_bytes": 4619699951,
+    "biblioteca_por_crear": null,
+    "disponible_bytes": 390347100160,
+    "faltan_bytes": 0,
+    "cabe": true,
+    "motivo": null,
+    "huella": "sha256:aa89aef5c9f7b28bb9299819d164f331"
+}

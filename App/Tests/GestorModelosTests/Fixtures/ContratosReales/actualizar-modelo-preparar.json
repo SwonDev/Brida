@@ -1,0 +1,51 @@
+{
+  "version_contrato": 1,
+  "estado": "preparado",
+  "error": null,
+  "plan": {
+    "modelo_id": "civitai:112902:354657",
+    "origen": "civitai",
+    "de": {
+      "version_id": 354657
+    },
+    "a": {
+      "version_id": 355868
+    },
+    "archivos": [
+      {
+        "nombre": "DreamShaperXL_Turbo-Lightning-SFW.safetensors",
+        "bytes": 6776582275,
+        "sha256": "832e7bb2302c3cd67c818ca4fe9dcbedf696d3070dab5463127263ec4db9899f",
+        "reutilizado": false
+      }
+    ],
+    "bytes_a_descargar": 6776582275,
+    "destino": "/Volumes/DiscoTrabajo/AI/imagen/checkpoints/SDXL Lightning",
+    "cabe_ahora": null,
+    "motivo_memoria": "recurso sin motor"
+  },
+  "conserva": null,
+  "anterior": {
+    "version_id": 354657,
+    "ruta": "/Volumes/DiscoTrabajo/AI/imagen/checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors"
+  },
+  "efectos": [
+    "descarga a DiscoTrabajo de los archivos que cambian (los iguales se reutilizan de la caché)",
+    "prueba con el mismo motor y el mismo contexto; si falla, se mantiene la revisión anterior",
+    "si pasa: la entrada del catálogo se sustituye con el mismo id (puede activar la sincronización existente)",
+    "la revisión anterior se queda en disco hasta que se borre con su propia confirmación"
+  ],
+  "propagacion": {
+    "automatizacion": "ai.gestor-modelos-app.modelos-autodetectar → modelos-sincronizar",
+    "estado": "desconocido",
+    "destinos": [
+      "harnesses locales"
+    ],
+    "iniciada_por_app": false
+  },
+  "confirmacion": {
+    "requerida": true,
+    "huella": "ee4dd78a92c05844918056efc8145be89bd02ac3abdab491631313578234799f",
+    "confirmado": false
+  }
+}

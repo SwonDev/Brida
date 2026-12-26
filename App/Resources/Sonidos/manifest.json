@@ -1,0 +1,65 @@
+{
+ "theme": "digital",
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "descarga-terminada",
+   "file": "descarga-terminada.wav",
+   "files": [
+    "descarga-terminada.wav"
+   ],
+   "sound": "next/step",
+   "dur_s": 0.2,
+   "lufs_max": -17.1,
+   "loop": false,
+   "ok": true,
+   "pitch": "B5"
+  },
+  {
+   "name": "error",
+   "file": "error.wav",
+   "files": [
+    "error.wav"
+   ],
+   "sound": "back/step",
+   "dur_s": 0.2,
+   "lufs_max": -17.7,
+   "loop": false,
+   "ok": true,
+   "pitch": "B5"
+  },
+  {
+   "name": "benchmark-terminado",
+   "file": "benchmark-terminado.wav",
+   "files": [
+    "benchmark-terminado.wav"
+   ],
+   "sound": "blip/soft",
+   "dur_s": 0.071,
+   "lufs_max": -20.4,
+   "loop": false,
+   "ok": true,
+   "pitch": "B5"
+  },
+  {
+   "name": "copiado",
+   "file": "copiado.wav",
+   "files": [
+    "copiado.wav"
+   ],
+   "sound": "tick/soft",
+   "dur_s": 0.042,
+   "lufs_max": -20.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 4,
+    "recording": "recording 1 of 4"
+   }
+  }
+ ]
+}

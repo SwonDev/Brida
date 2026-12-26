@@ -1,0 +1,16 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Lanzador de la API local unificada."""
+from __future__ import annotations
+
+import os
+import sys
+
+sys.dont_write_bytecode = True   # un .pyc dentro de Brida.app invalida su firma
+
+# El paquete que viaja con esta orden, también cuando se la llama por un enlace.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+
+from gestor_modelos.unificada import main
+
+if __name__ == "__main__":
+    sys.exit(main())

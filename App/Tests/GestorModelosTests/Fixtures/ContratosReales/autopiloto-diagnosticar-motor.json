@@ -1,0 +1,43 @@
+{
+  "version_contrato": 1,
+  "estado": "correcto",
+  "capturado": "2026-12-04T16:46:55Z",
+  "objetivo": {
+    "tipo": "motor",
+    "id": "llamacpp"
+  },
+  "causa": null,
+  "evidencias": [
+    {
+      "fuente": "volumen",
+      "esperado": "DiscoTrabajo montado",
+      "observado": "montado",
+      "fecha": null
+    },
+    {
+      "fuente": "registro",
+      "esperado": "actualizador",
+      "observado": "mantenido_fuera",
+      "fecha": null
+    },
+    {
+      "fuente": "binario",
+      "esperado": "presente",
+      "observado": "/Users/usuario-prueba/AI/runtimes/llamacpp/actual/llama-server",
+      "fecha": null
+    },
+    {
+      "fuente": "version",
+      "esperado": "la instalada por el registro",
+      "observado": "b12728",
+      "fecha": null
+    }
+  ],
+  "afectados": [
+    "llamacpp"
+  ],
+  "reparable": false,
+  "requiere_red": false,
+  "error": null,
+  "integridad": null
+}

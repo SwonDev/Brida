@@ -1,0 +1,14 @@
+{
+  "version_contrato": 1,
+  "estado": "parado",
+  "url_tiempo_real": null,
+  "cabecera_token": "X-Gestor-Token",
+  "token": null,
+  "modelo": null,
+  "pid": null,
+  "reposo_s": 600,
+  "muestreo_hz": 24000,
+  "muestras_por_trama": 3200,
+  "aplazado": null,
+  "error": null
+}

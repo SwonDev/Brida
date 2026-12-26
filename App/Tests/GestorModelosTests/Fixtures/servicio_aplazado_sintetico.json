@@ -1,0 +1,14 @@
+{
+  "version_contrato": 1,
+  "estado": "aplazado",
+  "url_tiempo_real": null,
+  "cabecera_token": "X-Gestor-Token",
+  "token": null,
+  "modelo": null,
+  "pid": null,
+  "reposo_s": 600,
+  "aplazado": {
+    "motivo": "esperando memoria o motor libre"
+  },
+  "error": null
+}

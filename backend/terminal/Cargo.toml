@@ -1,0 +1,88 @@
+# El terminal de Brida: el motor (Tern dentro de una vista), el proceso de cada sesión y lo que se dicen.
+#
+# Es un espacio de trabajo aparte de `backend/rust` porque Tern exige un Rust nightly fijado. No se compila aquí: `compilar.sh`
+# monta una copia con el código de Tern en `tern/`, ya comprobado y con los parches de `parches/`.
+
+[workspace]
+members = ["humo", "motor", "protocolo", "sesion"]
+exclude = ["tern"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+accesskit_consumer = "0.39.3"
+accesskit_macos = "0.27.3"
+brida-terminal-protocolo = { path = "protocolo" }
+core-foundation = "0.10"
+libc = "0.2"
+objc2 = "0.6.5"
+security-framework = "3"
+security-framework-sys = "2"
+serde_json = "1"
+stencil-effects = { path = "tern/lib/effects" }
+stencil-i18n = { path = "tern/lib/i18n" }
+stencil-kit = { path = "tern/lib/kit" }
+stencil-markdown-view = { path = "tern/lib/markdown-view" }
+stencil-math = { path = "tern/lib/math" }
+stencil-term = { path = "tern/lib/term" }
+stencil-termview = { path = "tern/lib/termview" }
+stencil-theme-geist = { path = "tern/lib/theme-geist" }
+stencil-os = { path = "tern/lib/os" }
+stencil-thread = { path = "tern/lib/thread" }
+stencil-ui = { path = "tern/lib/ui" }
+stencil-window = { path = "tern/lib/window" }
+tern-surface = { path = "tern/app/tern-surface" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "warn"
+unwrap_used = "warn"
+
+# Las bibliotecas que Tern lleva modificadas; sin ellas su código no compila igual.
+[patch.crates-io]
+merman-render = { path = "tern/vendor/merman-render" }
+mio = { path = "tern/vendor/mio" }
+syntect = { path = "tern/vendor/syntect" }
+tracing-core = { path = "tern/vendor/tracing-core" }
+
+# El pánico se desenrolla a propósito: la frontera C lo captura y cae el panel, no Brida.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+
+# Lo que se usa de vez en cuando (diagramas, fórmulas, imágenes, sombreadores al arrancar) se compila para ocupar menos.
+[profile.release.package.brotli-decompressor]
+opt-level = "s"
+[profile.release.package.image-webp]
+opt-level = "s"
+[profile.release.package.jxl-frame]
+opt-level = "s"
+[profile.release.package.jxl-modular]
+opt-level = "s"
+[profile.release.package.jxl-render]
+opt-level = "s"
+[profile.release.package.merman-core]
+opt-level = "s"
+[profile.release.package.merman-render]
+opt-level = "s"
+[profile.release.package.naga]
+opt-level = "s"
+[profile.release.package.stencil-diagram]
+opt-level = "s"
+[profile.release.package.stencil-diagram-view]
+opt-level = "s"
+[profile.release.package.stencil-tex]
+opt-level = "s"
+[profile.release.package.stencil-tikz]
+opt-level = "s"

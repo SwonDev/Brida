@@ -1,0 +1,21 @@
+[package]
+name = "brida-agentes"
+description = "Copias de trabajo por tarea: crearlas, guardarlas, compararlas y llevar el resultado a la carpeta de la persona"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+brida-nucleo = { path = "../brida-nucleo", version = "0.1.0" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+libc = { workspace = true }
+jiff = { workspace = true }
+unicode-normalization = { workspace = true }
+regex = { workspace = true }
+
+[lints]
+workspace = true

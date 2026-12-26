@@ -1,0 +1,13 @@
+{
+  "version_contrato": 1,
+  "estado": "parado",
+  "url_tiempo_real": null,
+  "url_http": null,
+  "cabecera_token": "X-Gestor-Token",
+  "token": null,
+  "modelo": null,
+  "pid": null,
+  "reposo_s": 600,
+  "aplazado": null,
+  "error": null
+}

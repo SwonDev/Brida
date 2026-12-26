@@ -1,0 +1,102 @@
+{
+  "version_contrato": 1,
+  "plan_id": "plan-audio-0001",
+  "expira_en": "2026-11-24T10:10:00+00:00",
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "hf"
+    ],
+    "peticiones_estimadas": 3,
+    "coste_conocido": null
+  },
+  "lee_llavero": false,
+  "estado": "listo",
+  "entrada": {
+    "origen": "hf",
+    "valor": "mlx-community/whisper-large-v3-turbo"
+  },
+  "referencia": {
+    "hf": {
+      "repo": "mlx-community/whisper-large-v3-turbo",
+      "revision": "a4aaeec0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "civitai": {
+      "modelo_id": null,
+      "version_id": null,
+      "air": null
+    }
+  },
+  "clasificacion": "safetensors",
+  "archivos": [
+    {
+      "id": null,
+      "nombre": "weights.safetensors",
+      "ruta": "/Volumes/DiscoTrabajo/AI/huggingface/hub/models--mlx-community--whisper-large-v3-turbo/weights.safetensors",
+      "formato": "safetensors",
+      "cuantizacion": null,
+      "bytes": 1610612736,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pickle_scan": null,
+      "virus_scan": null,
+      "principal": true
+    }
+  ],
+  "licencia_hf": {
+    "id": "apache-2.0",
+    "fuente": "cardData.license"
+  },
+  "permisos_civitai": {
+    "allow_no_credit": null,
+    "allow_commercial_use": [],
+    "allow_derivatives": null,
+    "allow_different_license": null
+  },
+  "acceso": {
+    "gated": false,
+    "availability": null,
+    "require_auth": null,
+    "early_access_ends_at": null
+  },
+  "destino": {
+    "ruta": "/Volumes/DiscoTrabajo/AI/huggingface/hub/models--mlx-community--whisper-large-v3-turbo",
+    "volumen_montado": true,
+    "bytes_necesarios": 1610612736,
+    "bytes_disponibles": 900000000000
+  },
+  "motor": {
+    "id": null,
+    "version": null,
+    "instalado": null
+  },
+  "compatibilidad": {
+    "cabe_ahora": null,
+    "motivo": null,
+    "memoria_gib": null,
+    "contexto": null,
+    "tok_s": null,
+    "kv_kib": null,
+    "kv_fuente": null
+  },
+  "pasos": [
+    {
+      "id": "descargar",
+      "requiere_confirmacion": true
+    },
+    {
+      "id": "instalar_motor",
+      "requiere_confirmacion": true
+    },
+    {
+      "id": "verificar",
+      "requiere_confirmacion": true
+    },
+    {
+      "id": "alta",
+      "requiere_confirmacion": true
+    }
+  ],
+  "requiere_confirmacion": true,
+  "huella": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "error": null
+}

@@ -1,0 +1,72 @@
+{
+  "version_contrato": 1,
+  "plan_id": null,
+  "expira_en": null,
+  "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": null,
+    "coste_conocido": null
+  },
+  "lee_llavero": false,
+  "estado": "error",
+  "entrada": {
+    "origen": "desconocido",
+    "valor": null
+  },
+  "referencia": {
+    "hf": {
+      "repo": null,
+      "revision": null
+    },
+    "civitai": {
+      "modelo_id": null,
+      "version_id": null,
+      "air": null
+    }
+  },
+  "clasificacion": null,
+  "archivos": [],
+  "licencia_hf": {
+    "id": null,
+    "fuente": null
+  },
+  "permisos_civitai": {
+    "allow_no_credit": null,
+    "allow_commercial_use": [],
+    "allow_derivatives": null,
+    "allow_different_license": null
+  },
+  "acceso": {
+    "gated": null,
+    "availability": null,
+    "require_auth": null,
+    "early_access_ends_at": null
+  },
+  "destino": {
+    "ruta": null,
+    "volumen_montado": null,
+    "bytes_necesarios": null,
+    "bytes_disponibles": null
+  },
+  "motor": {
+    "id": null,
+    "version": null,
+    "instalado": null
+  },
+  "compatibilidad": {
+    "cabe_ahora": null,
+    "motivo": null,
+    "memoria_gib": null,
+    "contexto": null,
+    "tok_s": null,
+    "kv_kib": null,
+    "kv_fuente": null
+  },
+  "pasos": [],
+  "requiere_confirmacion": true,
+  "error": {
+    "codigo": "entrada",
+    "mensaje": "origen no permitido; use hf o civitai"
+  }
+}

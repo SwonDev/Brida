@@ -1,0 +1,50 @@
+name: Bug report · Algo no funciona · 报告问题
+description: Brida fails or does not do what it says. · Brida falla o no hace lo que dice. · Brida 出错或行为与说明不符。
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English, Spanish or Chinese. Remove keys, e-mail addresses and paths with your name first.
+        Escribe en español, inglés o chino. Quita claves, correos y rutas con tu nombre antes de enviar.
+        可用中文、英语或西班牙语填写。提交前请删除密钥、邮箱和含有你姓名的路径。
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: What happens and what you expected · Qué pasa y qué esperabas · 发生了什么，预期是什么
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Steps to reproduce · Pasos para repetirlo · 重现步骤
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Brida version · Versión de Brida · Brida 版本
+      description: Brida menu › About Brida · Menú Brida › Acerca de Brida · Brida 菜单 › 关于 Brida
+    validations:
+      required: true
+  - type: input
+    id: equipo
+    attributes:
+      label: macOS, chip and memory · macOS, chip y memoria · macOS、芯片与内存
+      placeholder: macOS 27.0, M4 Pro, 48 GB
+    validations:
+      required: true
+  - type: input
+    id: modelo
+    attributes:
+      label: Model and engine, if any · Modelo y motor, si interviene uno · 涉及的模型和引擎（如有）
+  - type: textarea
+    id: diagnostico
+    attributes:
+      label: Diagnostics · Diagnóstico · 诊断信息
+      description: Paste what “Copy diagnostics” copies, if shown. · Pega lo que copia el botón «Copiar diagnóstico», si aparece. · 如有“复制诊断”按钮，请粘贴其内容。
+      render: text

@@ -1,0 +1,41 @@
+{
+ "comfyui": [
+  "v0.47.0"
+ ],
+ "idol-sdk": [
+  {
+   "version": "c-8db7003",
+   "motivo": "IDOL-SDK fija torch==2.8.0, afectado por CVE-2026-24747 (código con checkpoint malicioso; weights_only no mitiga) y CVE-2025-55551 (DoS en torch.linalg.lu). El veto es de la identidad con torch 2.8.0: la versión reparada es c-8db7003+t2.15 (torch 2.15.0, sin avisos OSV) y esta entrada no la alcanza. Una identidad desnuda o con los mismos pines sigue bloqueada.",
+   "fecha": "2026-12-08T00:00:00Z",
+   "backend": "cadena-suministro",
+   "causa": "cve",
+   "cve": [
+    "CVE-2026-24747",
+    "CVE-2025-55551"
+   ],
+   "paquetes": {
+    "torch": "2.8.0"
+   }
+  }
+ ],
+ "seed-vc": [
+  {
+   "version": "c-51383ef",
+   "motivo": "Seed-VC fija torch==2.8.0 (CVE-2026-24747, CVE-2025-55551) y transformers==4.46.3 (CVE-2024-11392, CVE-2024-11394, CVE-2025-6638); upstream archivado el 2025-11-21 (último commit 2025-04-20). Suspendido hasta un fork mantenido y torch>=2.15.0/transformers>=5.27.0 con lock reproducible.",
+   "fecha": "2026-12-08T00:00:00Z",
+   "backend": "cadena-suministro",
+   "causa": "cve",
+   "cve": [
+    "CVE-2026-24747",
+    "CVE-2025-55551",
+    "CVE-2024-11392",
+    "CVE-2024-11394",
+    "CVE-2025-6638"
+   ],
+   "paquetes": {
+    "torch": "2.8.0",
+    "transformers": "4.46.3"
+   }
+  }
+ ]
+}

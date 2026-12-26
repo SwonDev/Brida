@@ -1,0 +1,25 @@
+{
+  "version_contrato": 1,
+  "estado": "sin_plantilla",
+  "modelo": "diffusion_models/flux2-klein.safetensors",
+  "clase": "FLUX.2 Klein 4B",
+  "modo": "diffusion_model",
+  "flujo": null,
+  "exacto": false,
+  "necesarios": [],
+  "faltan": [],
+  "planes": [],
+  "bytes": 0,
+  "grupo_id": null,
+  "plantillas": [],
+  "efectos": [],
+  "confirmacion": null,
+  "trabajos": [],
+  "red": {
+    "usa": false,
+    "proveedores": []
+  },
+  "lee_llavero": false,
+  "error": null,
+  "motivo": "ninguna plantilla del gestor genera todavía con esta clase de modelo: no se descarga nada que no se pueda usar"
+}

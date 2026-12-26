@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "prueba_id": "embedding-multimodal-v1",
+  "modelo": "mistral-multimodal-embed-1b",
+  "dimension": 1024,
+  "casos_texto": [
+    {
+      "id": "paisaje",
+      "ancla": "montaña nevada al amanecer sobre un lago tranquilo",
+      "positivo": "picos cubiertos de nieve reflejados en agua calma al alba",
+      "negativo": "circuito integrado de silicio sobre placa verde"
+    },
+    {
+      "id": "retrato",
+      "ancla": "retrato en blanco y negro de una mujer con sombrero",
+      "positivo": "fotografía monocroma de rostro femenino con tocado",
+      "negativo": "cohete despegando hacia el espacio en noche despejada"
+    },
+    {
+      "id": "arquitectura",
+      "ancla": "catedral gótica con vidrieras iluminadas por el sol",
+      "positivo": "templo medieval con arcos apuntados y rosetón de colores",
+      "negativo": "plato de sopa caliente con verduras sobre mesa de madera"
+    }
+  ],
+  "casos_imagen": [
+    {
+      "id": "rojo-solido",
+      "etiqueta": "cuadrado rojo intenso",
+      "consulta": "imagen completamente roja",
+      "rgb": [220, 30, 30]
+    },
+    {
+      "id": "azul-marino",
+      "etiqueta": "superficie azul profundo",
+      "consulta": "imagen completamente azul",
+      "rgb": [25, 60, 220]
+    },
+    {
+      "id": "verde-bosque",
+      "etiqueta": "fondo verde brillante",
+      "consulta": "imagen completamente verde",
+      "rgb": [30, 190, 50]
+    }
+  ],
+  "casos_clip": [
+    {
+      "id": "clip-rojo",
+      "consulta": "vídeo de color rojo cambiando suavemente",
+      "rgb_inicio": [210, 25, 25],
+      "rgb_fin": [240, 60, 40],
+      "fotogramas": 4
+    },
+    {
+      "id": "clip-azul",
+      "consulta": "vídeo azul océano en movimiento",
+      "rgb_inicio": [20, 50, 210],
+      "rgb_fin": [40, 110, 240],
+      "fotogramas": 4
+    }
+  ]
+}

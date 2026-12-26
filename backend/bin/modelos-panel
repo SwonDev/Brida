@@ -1,0 +1,41 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Avisa al panel de la barra de que el estado del gestor cambió.
+
+Uso: modelos-panel [origen]
+
+El panel nativo (BridaBarra) vigila la carpeta del estado (`rutas.ESTADO`) por eventos del sistema de
+archivos y hace una pasada cada 15 s como red. Esta orden publica la marca «refresco-panel» con
+reemplazo atómico; se llama al terminar lo que no deja por sí mismo un archivo de estado vigilado
+(sincronizar el catálogo, buscar recomendaciones, actualizar los motores) para que el panel relea
+el estado en cuanto acaba.
+"""
+import os
+import sys
+
+sys.dont_write_bytecode = True
+
+def _biblioteca() -> str:
+    """El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+    `GESTOR_LIB` manda: borradores y pruebas aíslan el paquete con ella."""
+    propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.environ.get("GESTOR_LIB"):
+        return os.environ["GESTOR_LIB"]
+    return propia if os.path.isdir(os.path.join(propia, "gestor_modelos")) else os.path.expanduser("~/.local/lib")
+
+
+LIB = _biblioteca()
+sys.path.insert(0, LIB)
+
+from gestor_modelos import panel  # noqa: E402
+from gestor_modelos.argumentos import revisar  # noqa: E402
+
+if __name__ == "__main__":
+    _r = revisar("modelos-panel", sys.argv[1:], __doc__, set())
+    if _r is not None:
+        raise SystemExit(_r)
+    if len(sys.argv) > 2:
+        print("uso: modelos-panel [origen]", file=sys.stderr)
+        raise SystemExit(2)
+    if panel.avisar(sys.argv[1] if len(sys.argv) > 1 else "") is None:
+        print("no se pudo avisar al panel; se actualizará en la próxima pasada", file=sys.stderr)
+        raise SystemExit(1)

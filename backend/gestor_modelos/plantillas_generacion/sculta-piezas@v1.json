@@ -1,0 +1,39 @@
+{
+ "id": "sculta-piezas",
+ "version": 1,
+ "motor": "sculta",
+ "tipo": "3d",
+ "modo": "piezas",
+ "ejecutor": "piezas",
+ "familias": [],
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": false,
+ "requiere_prompt": true,
+ "carpeta_modelo": null,
+ "entradas_requeridas": [],
+ "entradas_opcionales": [
+  "imagen",
+  "imagen_2",
+  "imagen_3",
+  "imagen_4",
+  "imagen_5"
+ ],
+ "descripcion": "Un modelo de texto construye el objeto por piezas y Brida lo revisa contra lo pedido, con imágenes o sin ellas.",
+ "descripcion_en": "A text model builds the object from pieces, and Brida checks it against the request, with or without images.",
+ "descripcion_zh": "文本模型用部件构建对象，Brida 对照要求进行检查，可带图像也可不带。",
+ "parametros": {
+  "vueltas": {
+   "tipo": "entero",
+   "min": 0,
+   "max": 12,
+   "defecto": 5
+  },
+  "minutos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 60,
+   "defecto": 8
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "version_contrato": 1,
+  "estado": "aceptado",
+  "tipo": "calibrar_memoria",
+  "job_id": "5d2f9c1e",
+  "modelo": "qwen2.5-0.5b-instruct",
+  "motor": "llamacpp",
+  "contextos": [
+    8192,
+    16384
+  ],
+  "efectos": [],
+  "confirmacion": {
+    "requerida": true,
+    "huella": "sha256:abababababababababababababababababababababababababababababababab",
+    "confirmado": true
+  },
+  "red": {
+    "usa": false
+  },
+  "lee_llavero": false,
+  "error": null
+}

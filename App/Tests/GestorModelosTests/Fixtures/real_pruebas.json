@@ -1,0 +1,235 @@
+[
+ {
+  "fecha": "2026-11-25 14:26:39",
+  "motor": "omlx",
+  "modelo": "inkling-2-mini",
+  "estado": "fallo",
+  "detalle": "no generó: HTTP Error 507: Insufficient Storage"
+ },
+ {
+  "fecha": "2026-11-25 14:27:18",
+  "motor": "omlx",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 2 s y generó 48 tokens a 2 tok/s",
+  "tok_s": 2.0,
+  "binario": null
+ },
+ {
+  "fecha": "2026-11-25 14:28:23",
+  "motor": "qwegn",
+  "modelo": "sensenova-loop-9b",
+  "estado": "ok",
+  "detalle": "sensenova-loop-9b: cargó en 34 s y generó 48 tokens a 49 tok/s",
+  "tok_s": 48.6,
+  "binario": "/Users/usuario-prueba/AI/runtimes/qwegn/0.34.1/qwg"
+ },
+ {
+  "fecha": "2026-11-25 14:28:35",
+  "motor": "qwegn",
+  "modelo": "sensenova-loop-9b",
+  "estado": "ok",
+  "detalle": "sensenova-loop-9b: cargó en 6 s y generó 48 tokens a 50 tok/s",
+  "tok_s": 49.9,
+  "binario": "/Users/usuario-prueba/AI/runtimes/qwegn-0.28.2-src/qwg"
+ },
+ {
+  "fecha": "2026-11-25 14:32:59",
+  "motor": "strata",
+  "modelo": "qwen3.8-flash-next",
+  "estado": "ok",
+  "detalle": "qwen3.8-flash-next: cargó en 14 s y generó 48 tokens a 58 tok/s",
+  "tok_s": 58.2,
+  "binario": null
+ },
+ {
+  "fecha": "2026-11-25 14:34:59",
+  "motor": "mtplx",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 39 s y generó 48 tokens a 55 tok/s",
+  "tok_s": 54.8,
+  "binario": null
+ },
+ {
+  "fecha": "2026-11-25 14:35:47",
+  "motor": "mlx-serve",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 14 s y generó 48 tokens a 74 tok/s",
+  "tok_s": 73.9,
+  "binario": "/Users/usuario-prueba/AI/runtimes/mlx-serve/actual/mlx-serve"
+ },
+ {
+  "fecha": "2026-11-25 14:50:51",
+  "motor": "mtplx",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 35 s y generó 48 tokens a 55 tok/s",
+  "tok_s": 54.8,
+  "binario": null
+ },
+ {
+  "fecha": "2026-11-25 14:52:07",
+  "motor": "mtplx",
+  "modelo": "inkling-2-mini",
+  "estado": "aplazada",
+  "detalle": "un programa pidió un modelo durante la prueba"
+ },
+ {
+  "fecha": "2026-11-25 14:59:43",
+  "motor": "mtplx",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 15 s y generó 48 tokens a 55 tok/s",
+  "tok_s": 55.1,
+  "binario": null
+ },
+ {
+  "fecha": "2026-11-25 15:00:16",
+  "motor": "mtplx",
+  "modelo": "inkling-2-mini",
+  "estado": "aplazada",
+  "detalle": "un programa pidió un modelo durante la prueba"
+ },
+ {
+  "fecha": "2026-11-25 17:14:56",
+  "motor": "omlx",
+  "modelo": "inkling-2-mini-afinado",
+  "estado": "ok",
+  "detalle": "inkling-2-mini-afinado: cargó en 22 s y generó 64 tokens a 41 tok/s",
+  "tok_s": 40.6,
+  "binario": null
+ },
+ {
+  "fecha": "2026-11-25 17:18:07",
+  "motor": "mlx-serve",
+  "modelo": "inkling-2-mini-afinado",
+  "estado": "fallo",
+  "detalle": "el servidor salió con 1: fetensors: not named by model.safetensors.index.json\nLoading model-00003-of-00004.safetensors...\nLoading model-00002-of-00004.safetensors...\nLoaded 1090 weights from 4 file(s)\n[plugin] inkling2: load failed: Inkling2PackLayoutUnknown\n[scheduler] model load failed: PluginLoadFailed\nerror: LoadFailed"
+ },
+ {
+  "fecha": "2026-11-25 17:18:43",
+  "motor": "mtplx",
+  "modelo": "inkling-2-mini-afinado",
+  "estado": "fallo",
+  "detalle": "el servidor salió con 3: : needs-contract\nreason: Inkling 2 Mini markers recognized and a native backend exists, but no loadable trunk weights were found and no verified mtplx_runtime.json contract is present.\nmtp: exists=true, tensors=54, gate=true\ntry: add --unsafe-force-unverified --yes to run without support guarantees"
+ },
+ {
+  "fecha": "2026-11-26 10:30:23",
+  "motor": "omlx",
+  "modelo": "qwen3.5-0.8b",
+  "estado": "ok",
+  "detalle": "qwen3.5-0.8b: cargó en 4 s y generó 256 tokens a 91 tok/s",
+  "tok_s": 90.9,
+  "binario": "/Users/usuario-prueba/AI/runtimes/omlx/.venv/bin/omlx"
+ },
+ {
+  "fecha": "2026-11-26 10:32:51",
+  "motor": "mtplx",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 14 s y generó 256 tokens a 70 tok/s",
+  "tok_s": 69.9,
+  "binario": "/Users/usuario-prueba/.local/share/uv/tools/mtplx/bin/mtplx"
+ },
+ {
+  "fecha": "2026-11-26 10:43:47",
+  "motor": "mtplx",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 76 s y generó 48 tokens a 29 tok/s",
+  "tok_s": 29.2,
+  "binario": null
+ },
+ {
+  "fecha": "2026-11-27 11:21:00",
+  "motor": "atomic",
+  "modelo": "inkling-2-mini",
+  "estado": "fallo",
+  "detalle": "no generó: Remote end closed connection without response"
+ },
+ {
+  "fecha": "2026-11-27 11:23:53",
+  "motor": "qwegn",
+  "modelo": "sensenova-loop-9b",
+  "estado": "ok",
+  "detalle": "sensenova-loop-9b: cargó en 73 s y generó 48 tokens a 40 tok/s",
+  "tok_s": 39.8,
+  "binario": "/Users/usuario-prueba/AI/runtimes/qwegn/0.36.0/qwg"
+ },
+ {
+  "fecha": "2026-11-27 11:26:48",
+  "motor": "atomic",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 15 s y generó 256 tokens a 51 tok/s",
+  "tok_s": 50.7,
+  "binario": "/Users/usuario-prueba/AI/runtimes/atomic/rama-e110381/llama-server"
+ },
+ {
+  "fecha": "2026-11-27 11:27:17",
+  "motor": "atomic",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 7 s y generó 256 tokens a 51 tok/s",
+  "tok_s": 51.3,
+  "binario": "/Users/usuario-prueba/AI/runtimes/atomic/e1-e110381/llama-server"
+ },
+ {
+  "fecha": "2026-11-27 11:27:26",
+  "motor": "atomic",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 3 s y generó 256 tokens a 51 tok/s",
+  "tok_s": 50.6,
+  "binario": "/Users/usuario-prueba/AI/runtimes/atomic/rama-e110381/llama-server"
+ },
+ {
+  "fecha": "2026-11-27 11:27:45",
+  "motor": "atomic",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 7 s y generó 48 tokens a 52 tok/s",
+  "tok_s": 51.6,
+  "binario": null
+ },
+ {
+  "fecha": "2026-11-27 13:42:26",
+  "tipo": "humo",
+  "motor": "ollama",
+  "modelo": "inkling-2-mini",
+  "estado": "aplazada",
+  "detalle": "no cabe sin apagar otro modelo"
+ },
+ {
+  "fecha": "2026-11-30 10:04:52",
+  "tipo": "humo",
+  "motor": "ollama",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 48 s y generó 256 tokens a 7 tok/s",
+  "tok_s": 6.8,
+  "binario": "/Users/usuario-prueba/AI/runtimes/ollama/v0.40.18/ollama"
+ },
+ {
+  "fecha": "2026-11-30 13:12:23",
+  "tipo": "humo",
+  "motor": "megakernel",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 42 s y generó 256 tokens a 100 tok/s",
+  "tok_s": 100.3,
+  "binario": "/Users/usuario-prueba/AI/runtimes/megakernel-zoo/c-95e315c/.venv/bin/python"
+ },
+ {
+  "fecha": "2026-11-30 14:51:32",
+  "tipo": "humo",
+  "motor": "mtplx",
+  "modelo": "inkling-2-mini",
+  "estado": "ok",
+  "detalle": "inkling-2-mini: cargó en 35 s y generó 48 tokens a 31 tok/s",
+  "tok_s": 31.5,
+  "binario": null
+ }
+]

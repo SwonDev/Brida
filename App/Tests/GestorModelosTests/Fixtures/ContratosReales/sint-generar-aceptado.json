@@ -1,0 +1,31 @@
+{
+  "version_contrato": 1,
+  "job_id": "5d2f9c1e",
+  "tipo": "generar",
+  "estado": "aceptado",
+  "paso": "en cola",
+  "cancelable": true,
+  "progreso": {
+    "hechos": null,
+    "total": null,
+    "unidad": "pasos"
+  },
+  "vista_previa": null,
+  "salidas": [],
+  "aplazado": null,
+  "receta": null,
+  "carpeta": null,
+  "metricas": null,
+  "efimero": false,
+  "guardada": null,
+  "efimera_huella": null,
+  "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": "local: sin red ni coste de API"
+  },
+  "lee_llavero": false,
+  "error": null,
+  "componentes": null
+}

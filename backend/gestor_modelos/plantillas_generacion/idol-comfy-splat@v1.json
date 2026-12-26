@@ -1,0 +1,234 @@
+{
+ "id": "idol-comfy-splat",
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "3d",
+ "modo": "img2splat",
+ "carpeta_modelo": "diffusion_models",
+ "requiere_modelo": true,
+ "requiere_prompt": false,
+ "admite_loras": false,
+ "admite_negativo": false,
+ "nodo_checkpoint": "1",
+ "entradas_requeridas": [
+  "imagen"
+ ],
+ "familias": [
+  "idol"
+ ],
+ "descripcion": "IDOL por ComfyUI: una imagen de un objeto → Gaussian Splat 3D (.ply), con el fondo quitado por BiRefNet, como el flujo oficial 3d_idol_image_to_gaussian_splat.",
+ "flujo_oficial": "3d_idol_image_to_gaussian_splat",
+ "componentes": {
+  "vision": {
+   "carpeta": "clip_vision",
+   "oficiales": [
+    "dino_v3_vit_h_bf16.safetensors"
+   ]
+  },
+  "decodificador": {
+   "carpeta": "vae",
+   "oficiales": [
+    "idol_decoder_fp16.safetensors"
+   ]
+  },
+  "vae": {
+   "carpeta": "vae",
+   "oficiales": [
+    "flux2-vae.safetensors"
+   ],
+   "firma_forma": "20dc95ac878d4adcdc439d9a"
+  },
+  "fondo": {
+   "carpeta": "background_removal",
+   "oficiales": [
+    "birefnet.safetensors"
+   ]
+  }
+ },
+ "modelo_oficial": {
+  "nombre": "Idol",
+  "archivo": "idol_fp16.safetensors",
+  "carpeta": "diffusion_models",
+  "repo": "Comfy-Org/Idol",
+  "ruta": "diffusion_models/idol_fp16.safetensors",
+  "revision": "e907d8dca6c465735eaf4ce9b3a3c2c6401d5705",
+  "bytes": 741106994,
+  "licencia": {
+   "nombre": "Apache 2.0 · DINOv3 License",
+   "url": "https://github.com/facebookresearch/dinov3/blob/6876159a11b4df116f30f667f8c9888617df0751/LICENSE.md",
+   "uso_comercial": "con_limite",
+   "acceso": false
+  }
+ },
+ "parametros": {
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 100,
+   "defecto": 20
+  },
+  "guia": {
+   "tipo": "real",
+   "min": 1.0,
+   "max": 10.0,
+   "defecto": 3.0
+  },
+  "gaussianos": {
+   "tipo": "entero",
+   "min": 32768,
+   "max": 1048576,
+   "multiplo": 32,
+   "defecto": 262144
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ },
+ "grafo": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "$modelo",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "CLIPVisionLoader",
+   "inputs": {
+    "clip_name": "$vision"
+   }
+  },
+  "3": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$vae"
+   }
+  },
+  "4": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$decodificador"
+   }
+  },
+  "5": {
+   "class_type": "LoadBackgroundRemovalModel",
+   "inputs": {
+    "bg_removal_name": "$fondo"
+   }
+  },
+  "6": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "$imagen"
+   }
+  },
+  "7": {
+   "class_type": "RemoveBackground",
+   "inputs": {
+    "bg_removal_model": [
+     "5",
+     0
+    ],
+    "image": [
+     "6",
+     0
+    ],
+    "resolution": 1024
+   }
+  },
+  "8": {
+   "class_type": "TripoSplatPreprocessImage",
+   "inputs": {
+    "image": [
+     "6",
+     0
+    ],
+    "mask": [
+     "7",
+     0
+    ],
+    "erode_radius": 1,
+    "size": 1024
+   }
+  },
+  "9": {
+   "class_type": "TripoSplatConditioning",
+   "inputs": {
+    "clip_vision": [
+     "2",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ],
+    "image": [
+     "8",
+     0
+    ]
+   }
+  },
+  "10": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "seed": "$seed",
+    "steps": "$pasos",
+    "cfg": "$guia",
+    "sampler_name": "dpmpp_2m",
+    "scheduler": "simple",
+    "positive": [
+     "9",
+     0
+    ],
+    "negative": [
+     "9",
+     1
+    ],
+    "latent_image": [
+     "9",
+     2
+    ],
+    "denoise": 1.0
+   }
+  },
+  "11": {
+   "class_type": "VAEDecodeTripoSplat",
+   "inputs": {
+    "samples": [
+     "10",
+     0
+    ],
+    "vae": [
+     "4",
+     0
+    ],
+    "num_gaussians": "$gaussianos",
+    "seed": "$seed"
+   }
+  },
+  "12": {
+   "class_type": "SplatToFile3D",
+   "inputs": {
+    "splat": [
+     "11",
+     0
+    ],
+    "format": "ply"
+   }
+  },
+  "13": {
+   "class_type": "SaveGLB",
+   "inputs": {
+    "mesh": [
+     "12",
+     0
+    ],
+    "filename_prefix": "$prefijo"
+   }
+  }
+ }
+}

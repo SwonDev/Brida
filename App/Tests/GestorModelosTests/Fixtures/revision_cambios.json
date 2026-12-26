@@ -1,0 +1,772 @@
+{
+ "version_contrato": 1,
+ "estado": "ok",
+ "error": null,
+ "archivos": [
+  {
+   "ruta": ".envrc",
+   "antes": null,
+   "tipo": "nuevo",
+   "clase": "texto",
+   "mas": 1,
+   "menos": 0,
+   "avisos": [
+    {
+     "codigo": "entorno",
+     "linea": null
+    }
+   ],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "use node"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": ".gitattributes",
+   "antes": null,
+   "tipo": "nuevo",
+   "clase": "texto",
+   "mas": 1,
+   "menos": 0,
+   "avisos": [
+    {
+     "codigo": "ajustes_de_git",
+     "linea": null
+    }
+   ],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "*.png binary"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": ".github/workflows/publicar.yml",
+   "antes": null,
+   "tipo": "nuevo",
+   "clase": "texto",
+   "mas": 2,
+   "menos": 0,
+   "avisos": [
+    {
+     "codigo": "integracion",
+     "linea": null
+    }
+   ],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "on: push"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 2,
+       "texto": "jobs: {}"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": ".husky/pre-commit",
+   "antes": null,
+   "tipo": "nuevo",
+   "clase": "texto",
+   "mas": 1,
+   "menos": 0,
+   "avisos": [
+    {
+     "codigo": "ganchos",
+     "linea": null
+    }
+   ],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "pnpm test"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": ".vscode/tasks.json",
+   "antes": null,
+   "tipo": "nuevo",
+   "clase": "texto",
+   "mas": 4,
+   "menos": 0,
+   "avisos": [
+    {
+     "codigo": "editor",
+     "linea": null
+    }
+   ],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "{"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 2,
+       "texto": "  \"version\": \"2.0.0\","
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 3,
+       "texto": "  \"tasks\": []"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 4,
+       "texto": "}"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": "AGENTS.md",
+   "antes": null,
+   "tipo": "nuevo",
+   "clase": "texto",
+   "mas": 1,
+   "menos": 0,
+   "avisos": [
+    {
+     "codigo": "agentes",
+     "linea": null
+    }
+   ],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "Responde en español."
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": "abrir.sh",
+   "antes": null,
+   "tipo": "nuevo",
+   "clase": "texto",
+   "mas": 2,
+   "menos": 0,
+   "avisos": [
+    {
+     "codigo": "ejecutable",
+     "linea": null
+    }
+   ],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "#!/bin/sh"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 2,
+       "texto": "pnpm dev"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": "enlace",
+   "antes": null,
+   "tipo": "nuevo",
+   "clase": "enlace",
+   "mas": 1,
+   "menos": 0,
+   "avisos": [
+    {
+     "codigo": "enlace_fuera",
+     "linea": null
+    }
+   ],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "../../fuera",
+       "sin_salto": true
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": "package.json",
+   "antes": null,
+   "tipo": "cambiado",
+   "clase": "texto",
+   "mas": 2,
+   "menos": 1,
+   "avisos": [
+    {
+     "codigo": "al_instalar",
+     "linea": 6
+    }
+   ],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "igual",
+       "antes": 2,
+       "despues": 2,
+       "texto": "  \"name\": \"tienda\","
+      },
+      {
+       "tipo": "igual",
+       "antes": 3,
+       "despues": 3,
+       "texto": "  \"scripts\": {"
+      },
+      {
+       "tipo": "igual",
+       "antes": 4,
+       "despues": 4,
+       "texto": "    \"dev\": \"vite\","
+      },
+      {
+       "tipo": "menos",
+       "antes": 5,
+       "despues": null,
+       "texto": "    \"test\": \"vitest\""
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 5,
+       "texto": "    \"test\": \"vitest\","
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 6,
+       "texto": "    \"postinstall\": \"node preparar.js\""
+      },
+      {
+       "tipo": "igual",
+       "antes": 6,
+       "despues": 7,
+       "texto": "  }"
+      },
+      {
+       "tipo": "igual",
+       "antes": 7,
+       "despues": 8,
+       "texto": "}"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": "preparar.js",
+   "antes": null,
+   "tipo": "nuevo",
+   "clase": "texto",
+   "mas": 4,
+   "menos": 0,
+   "avisos": [
+    {
+     "codigo": "clave",
+     "linea": 1
+    },
+    {
+     "codigo": "invisibles",
+     "linea": 2
+    }
+   ],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "const clave = \"clave-de-ejemplo\";"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 2,
+       "texto": "if (acceso !== \"admin‮ ⁦// solo pruebas⁩ ⁦\") {"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 3,
+       "texto": "\tabrir(clave);"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 4,
+       "texto": "}"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": "publico/fuente.woff2",
+   "antes": null,
+   "tipo": "cambiado",
+   "clase": "binario",
+   "mas": 0,
+   "menos": 0,
+   "avisos": []
+  },
+  {
+   "ruta": "publico/logo.png",
+   "antes": null,
+   "tipo": "cambiado",
+   "clase": "binario",
+   "mas": 0,
+   "menos": 0,
+   "avisos": []
+  },
+  {
+   "ruta": "src/paginas/antigua.tsx",
+   "antes": null,
+   "tipo": "borrado",
+   "clase": "texto",
+   "mas": 0,
+   "menos": 1,
+   "avisos": [],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "menos",
+       "antes": 1,
+       "despues": null,
+       "texto": "export const Antigua = () => <p>Página antigua</p>;"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": "src/paginas/cesta.tsx",
+   "antes": "src/paginas/carrito.tsx",
+   "tipo": "renombrado",
+   "clase": "texto",
+   "mas": 0,
+   "menos": 0,
+   "avisos": [],
+   "trozos": [],
+   "recortado": false
+  },
+  {
+   "ruta": "src/paginas/portada.tsx",
+   "antes": null,
+   "tipo": "cambiado",
+   "clase": "texto",
+   "mas": 4,
+   "menos": 4,
+   "avisos": [],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "menos",
+       "antes": 1,
+       "despues": null,
+       "texto": "import { textos } from \"../textos/idioma\";"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "import { textos, type Idioma } from \"../textos/idioma\";"
+      },
+      {
+       "tipo": "igual",
+       "antes": 2,
+       "despues": 2,
+       "texto": ""
+      },
+      {
+       "tipo": "menos",
+       "antes": 3,
+       "despues": null,
+       "texto": "export function Portada() {"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 3,
+       "texto": "export function Portada({ idioma }: { idioma: Idioma }) {"
+      },
+      {
+       "tipo": "igual",
+       "antes": 4,
+       "despues": 4,
+       "texto": "  return ("
+      },
+      {
+       "tipo": "igual",
+       "antes": 5,
+       "despues": 5,
+       "texto": "    <main className=\"portada\">"
+      },
+      {
+       "tipo": "menos",
+       "antes": 6,
+       "despues": null,
+       "texto": "      <h1>Bienvenida a la tienda</h1>"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 6,
+       "texto": "      <h1>{textos(idioma).titulo}</h1>"
+      },
+      {
+       "tipo": "igual",
+       "antes": 7,
+       "despues": 7,
+       "texto": "      <p>Hecho a mano, sin prisa.</p>"
+      },
+      {
+       "tipo": "menos",
+       "antes": 8,
+       "despues": null,
+       "texto": "      <a href=\"/tienda\">Ver la tienda</a>"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 8,
+       "texto": "      <a href=\"/tienda\">{textos(idioma).ver}</a>"
+      },
+      {
+       "tipo": "igual",
+       "antes": 9,
+       "despues": 9,
+       "texto": "    </main>"
+      },
+      {
+       "tipo": "igual",
+       "antes": 10,
+       "despues": 10,
+       "texto": "  );"
+      },
+      {
+       "tipo": "igual",
+       "antes": 11,
+       "despues": 11,
+       "texto": "}"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": "src/textos/en.json",
+   "antes": null,
+   "tipo": "nuevo",
+   "clase": "texto",
+   "mas": 5,
+   "menos": 0,
+   "avisos": [],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "{"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 2,
+       "texto": "  \"titulo\": \"Welcome to the shop\","
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 3,
+       "texto": "  \"ver\": \"Go to the shop\","
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 4,
+       "texto": "  \"vaciar\": \"Empty cart\""
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 5,
+       "texto": "}"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  },
+  {
+   "ruta": "src/textos/idioma.ts",
+   "antes": null,
+   "tipo": "cambiado",
+   "clase": "texto",
+   "mas": 9,
+   "menos": 3,
+   "avisos": [],
+   "trozos": [
+    {
+     "dentro_de": "",
+     "lineas": [
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 1,
+       "texto": "import en from \"./en.json\";"
+      },
+      {
+       "tipo": "igual",
+       "antes": 1,
+       "despues": 2,
+       "texto": "import es from \"./es.json\";"
+      },
+      {
+       "tipo": "igual",
+       "antes": 2,
+       "despues": 3,
+       "texto": ""
+      },
+      {
+       "tipo": "igual",
+       "antes": 3,
+       "despues": 4,
+       "texto": "export type Idioma = \"es\" | \"en\" | \"zh\";"
+      },
+      {
+       "tipo": "igual",
+       "antes": 4,
+       "despues": 5,
+       "texto": ""
+      },
+      {
+       "tipo": "menos",
+       "antes": 5,
+       "despues": null,
+       "texto": "const catalogo = { es };"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 6,
+       "texto": "const catalogo = { en, es };"
+      },
+      {
+       "tipo": "igual",
+       "antes": 6,
+       "despues": 7,
+       "texto": ""
+      },
+      {
+       "tipo": "igual",
+       "antes": 7,
+       "despues": 8,
+       "texto": "/** Los textos de la web en un idioma. */"
+      },
+      {
+       "tipo": "igual",
+       "antes": 8,
+       "despues": 9,
+       "texto": "function preparar(texto: string): string {"
+      }
+     ]
+    },
+    {
+     "dentro_de": "function preparar(texto: string): string {",
+     "lineas": [
+      {
+       "tipo": "igual",
+       "antes": 10,
+       "despues": 11,
+       "texto": "}"
+      },
+      {
+       "tipo": "igual",
+       "antes": 11,
+       "despues": 12,
+       "texto": ""
+      },
+      {
+       "tipo": "igual",
+       "antes": 12,
+       "despues": 13,
+       "texto": "export function textos(idioma: Idioma) {"
+      },
+      {
+       "tipo": "menos",
+       "antes": 13,
+       "despues": null,
+       "texto": "  return es;"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 14,
+       "texto": "  const elegido = catalogo[idioma];"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 15,
+       "texto": "  if (!elegido) return catalogo.en;"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 16,
+       "texto": "  return elegido;"
+      },
+      {
+       "tipo": "igual",
+       "antes": 14,
+       "despues": 17,
+       "texto": "}"
+      },
+      {
+       "tipo": "igual",
+       "antes": 15,
+       "despues": 18,
+       "texto": ""
+      },
+      {
+       "tipo": "igual",
+       "antes": 16,
+       "despues": 19,
+       "texto": "export function precio(valor: number, idioma: Idioma) {"
+      },
+      {
+       "tipo": "menos",
+       "antes": 17,
+       "despues": null,
+       "texto": "  return valor.toFixed(2) + \" €\";"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 20,
+       "texto": "  return new Intl.NumberFormat(idioma, {"
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 21,
+       "texto": "    style: \"currency\","
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 22,
+       "texto": "    currency: \"EUR\","
+      },
+      {
+       "tipo": "mas",
+       "antes": null,
+       "despues": 23,
+       "texto": "  }).format(valor);"
+      },
+      {
+       "tipo": "igual",
+       "antes": 18,
+       "despues": 24,
+       "texto": "}"
+      }
+     ]
+    }
+   ],
+   "recortado": false
+  }
+ ],
+ "mas": 37,
+ "menos": 9,
+ "sin_mirar": false,
+ "carpeta": "/tmp/tienda",
+ "con_git": true,
+ "repositorios_dentro": []
+}

@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-13",
+  "modelos": [
+    {
+      "id": "qwen3.8-flash-next",
+      "nombre": "Qwen3.8 Flash Next",
+      "familia": "qwen3.8-flash-next",
+      "estado": "supported",
+      "licencia": "qwen-community-1.0",
+      "licencia_origen": "Qwen/Qwen3.8-Flash-Next",
+      "sustituto": null,
+      "motor": "magnitude",
+      "repositorio": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "commit": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+      "cuantizaciones": [
+        {
+          "formato": "Q2_0",
+          "estado": "supported",
+          "bytes": 66423878624,
+          "archivos": [
+            "Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf",
+            "Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf"
+          ],
+          "modelo_magnitude": "qwen3.8-flash-next:gguf:q2"
+        },
+        {
+          "formato": "IQ3_S",
+          "estado": "supported",
+          "archivos": [
+            "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+            "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00002-of-00002.gguf"
+          ],
+          "modelo_magnitude": "qwen3.8-flash-next:gguf:iq3_s",
+          "bytes": 83617662656
+        }
+      ],
+      "aceleradores": [
+        {
+          "tipo": "MTP",
+          "motor": "strata",
+          "estado": "declarado",
+          "medido": false,
+          "nota": "Configurado en Strata; no hay medida propia de su velocidad en esta ficha."
+        },
+        {
+          "tipo": "MTP",
+          "motor": "magnitude",
+          "estado": "omitido",
+          "medido": false,
+          "nota": "El borrador de Magnitude no está instalado; el modelo sirve sin él."
+        }
+      ]
+    },
+    {
+      "id": "hy4-flash",
+      "nombre": "Hy4 Flash",
+      "familia": "hy4-flash",
+      "estado": "supported",
+      "licencia": "tencent-hy-license",
+      "licencia_origen": "Jundot/Hy4-flash-oQ4h-mtp",
+      "sustituto": null,
+      "motor": "omlx",
+      "repositorio": "Jundot/Hy4-flash-oQ4h-mtp",
+      "commit": "6255edf3c073313496b68b5b4405bc3837ec391a",
+      "cuantizaciones": [
+        {
+          "formato": "oQ4h-mtp",
+          "estado": "supported",
+          "archivos": [
+            "model-00001-of-00020.safetensors",
+            "model-00002-of-00020.safetensors",
+            "model-00003-of-00020.safetensors",
+            "model-00004-of-00020.safetensors",
+            "model-00005-of-00020.safetensors",
+            "model-00006-of-00020.safetensors",
+            "model-00007-of-00020.safetensors",
+            "model-00008-of-00020.safetensors",
+            "model-00009-of-00020.safetensors",
+            "model-00010-of-00020.safetensors",
+            "model-00011-of-00020.safetensors",
+            "model-00012-of-00020.safetensors",
+            "model-00013-of-00020.safetensors",
+            "model-00014-of-00020.safetensors",
+            "model-00015-of-00020.safetensors",
+            "model-00016-of-00020.safetensors",
+            "model-00017-of-00020.safetensors",
+            "model-00018-of-00020.safetensors",
+            "model-00019-of-00020.safetensors",
+            "model-00020-of-00020.safetensors"
+          ],
+          "modelo_magnitude": null,
+          "bytes": 132438260849
+        }
+      ],
+      "aceleradores": [
+        {
+          "tipo": "MTP",
+          "motor": "omlx",
+          "estado": "activo",
+          "medido": false,
+          "nota": "La variante oQ4h-mtp declara MTP; no hay una medición aislada de su ganancia."
+        }
+      ]
+    }
+  ]
+}

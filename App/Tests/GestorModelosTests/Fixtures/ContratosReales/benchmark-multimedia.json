@@ -1,0 +1,2593 @@
+{
+  "version_contrato": 1,
+  "capturado": "2026-12-04 16:44:38",
+  "unidades": {
+    "segundos_por_imagen": {
+      "unidad": "s",
+      "mejor": "menor"
+    },
+    "imagenes_por_s": {
+      "unidad": "imágenes/s",
+      "mejor": "mayor"
+    },
+    "segundos_por_paso": {
+      "unidad": "s/paso",
+      "mejor": "menor"
+    },
+    "carga_s": {
+      "unidad": "s",
+      "mejor": "menor"
+    },
+    "total_s": {
+      "unidad": "s",
+      "mejor": "menor"
+    },
+    "generacion_s": {
+      "unidad": "s",
+      "mejor": "menor"
+    },
+    "fotogramas_por_s": {
+      "unidad": "fotogramas/s",
+      "mejor": "mayor"
+    },
+    "segundos_por_segundo_de_video": {
+      "unidad": "s/s",
+      "mejor": "menor"
+    },
+    "rtf": {
+      "unidad": "s de cálculo por s de audio",
+      "mejor": "menor"
+    },
+    "veces_tiempo_real": {
+      "unidad": "×",
+      "mejor": "mayor"
+    },
+    "latencia_s": {
+      "unidad": "s",
+      "mejor": "menor"
+    },
+    "duracion_audio_s": {
+      "unidad": "s",
+      "mejor": null
+    },
+    "memoria_pico_gib": {
+      "unidad": "GiB",
+      "mejor": "menor"
+    },
+    "artefacto_bytes": {
+      "unidad": "bytes",
+      "mejor": null
+    },
+    "gaussianos": {
+      "unidad": "gaussianos",
+      "mejor": null
+    },
+    "elementos_por_s": {
+      "unidad": "elementos/s",
+      "mejor": "mayor"
+    },
+    "tokens_por_s": {
+      "unidad": "tokens/s",
+      "mejor": "mayor"
+    },
+    "latencia_p50_ms": {
+      "unidad": "ms",
+      "mejor": "menor"
+    },
+    "latencia_p95_ms": {
+      "unidad": "ms",
+      "mejor": "menor"
+    },
+    "acierto": {
+      "unidad": "fracción",
+      "mejor": "mayor"
+    }
+  },
+  "metricas_por_modalidad": {
+    "imagen": [
+      "segundos_por_imagen",
+      "imagenes_por_s",
+      "segundos_por_paso",
+      "carga_s",
+      "total_s"
+    ],
+    "video": [
+      "segundos_por_segundo_de_video",
+      "fotogramas_por_s",
+      "segundos_por_paso",
+      "carga_s",
+      "total_s",
+      "memoria_pico_gib"
+    ],
+    "musica": [
+      "rtf",
+      "veces_tiempo_real",
+      "duracion_audio_s",
+      "latencia_s",
+      "total_s",
+      "memoria_pico_gib"
+    ],
+    "audio_voz": [
+      "rtf",
+      "veces_tiempo_real",
+      "duracion_audio_s",
+      "latencia_s",
+      "total_s",
+      "memoria_pico_gib"
+    ],
+    "3d": [
+      "generacion_s",
+      "carga_s",
+      "total_s",
+      "artefacto_bytes",
+      "gaussianos",
+      "memoria_pico_gib"
+    ],
+    "embeddings": [
+      "elementos_por_s",
+      "tokens_por_s",
+      "latencia_p50_ms",
+      "latencia_p95_ms",
+      "acierto"
+    ],
+    "decision": [
+      "latencia_p50_ms",
+      "latencia_p95_ms",
+      "acierto"
+    ]
+  },
+  "principal": {
+    "imagen": "segundos_por_imagen",
+    "video": "segundos_por_segundo_de_video",
+    "musica": "rtf",
+    "audio_voz": "rtf",
+    "3d": "generacion_s",
+    "embeddings": "elementos_por_s",
+    "decision": "latencia_p50_ms"
+  },
+  "medidas": [
+    {
+      "id": "prueba:1266505c",
+      "fecha": "2026-12-02 11:15:33",
+      "modalidad": "decision",
+      "origen": "prueba_modelo",
+      "job_id": "1266505c",
+      "condiciones": {
+        "modalidad": "decision",
+        "modo": "benchmark",
+        "motor": "laya-mlx",
+        "modelo": "laya-multilingual",
+        "fixture": 1,
+        "casos": 9,
+        "lote": null,
+        "cuantizacion": null
+      },
+      "cache": {
+        "modelo_en_memoria": null,
+        "carga_s": null
+      },
+      "estado_termico": null,
+      "metricas": {
+        "latencia_p50_ms": 38.56,
+        "latencia_p95_ms": 44.62,
+        "acierto": 0.5556
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:4619df0935320339d1c20fdd6da69929"
+    },
+    {
+      "id": "prueba:b6d69e51",
+      "fecha": "2026-12-02 11:08:27",
+      "modalidad": "embeddings",
+      "origen": "prueba_modelo",
+      "job_id": "b6d69e51",
+      "condiciones": {
+        "modalidad": "embeddings",
+        "modo": "benchmark",
+        "motor": "embeddinggemma",
+        "modelo": "embeddinggemma-2",
+        "fixture": 1,
+        "casos": 6,
+        "lote": 18,
+        "cuantizacion": null
+      },
+      "cache": {
+        "modelo_en_memoria": null,
+        "carga_s": null
+      },
+      "estado_termico": null,
+      "metricas": {
+        "elementos_por_s": 98.2,
+        "tokens_por_s": 1064.3,
+        "latencia_p50_ms": 185.05,
+        "latencia_p95_ms": 189.64,
+        "acierto": 1.0
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:a78076f4ce53ae5212ff5ec05634b265"
+    },
+    {
+      "id": "generacion:bd09f9f4",
+      "fecha": "1796400893.414475",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "bd09f9f4",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "flux3-klein-txt2img",
+        "modelo": "diffusion_models/huggingface/flux3-image-klein-base-int8-convrot.safetensors",
+        "revision": "8949ecfc1bf3871b08be02cf43ec7276a4914e1a86eade6b5eb8f4204426bc92",
+        "familia": "flux3",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_4b_int8_convrot.safetensors",
+          "vae/huggingface/flux2-vae.safetensors"
+        ],
+        "loras": [],
+        "cuantizacion": "int8",
+        "resolucion": "1024x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 50,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 10.96
+      },
+      "estado_termico": {
+        "inicio": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        },
+        "fin": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        }
+      },
+      "metricas": {
+        "segundos_por_imagen": 249.02,
+        "imagenes_por_s": 0.004,
+        "segundos_por_paso": 4.761,
+        "carga_s": 10.96,
+        "total_s": 258.43
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:6788261297405add6a7508604e50e080"
+    },
+    {
+      "id": "generacion:330583c2",
+      "fecha": "1796396496.813024",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "330583c2",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "zimage-txt2img",
+        "modelo": "diffusion_models/huggingface/z_image_turbo_bf16.safetensors",
+        "revision": "2407613050b809ffdff18a4ac99af83ea6b95443ecebdf80e064a79c825574a6",
+        "familia": "zimage",
+        "componentes": [
+          "text_encoders/huggingface/qwen_3_4b.safetensors",
+          "vae/huggingface/ae.safetensors"
+        ],
+        "loras": [],
+        "cuantizacion": "bf16",
+        "resolucion": "1024x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 8,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 28.86
+      },
+      "estado_termico": {
+        "inicio": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        },
+        "fin": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        }
+      },
+      "metricas": {
+        "segundos_por_imagen": 42.37,
+        "imagenes_por_s": 0.0236,
+        "segundos_por_paso": 1.689,
+        "carga_s": 28.86,
+        "total_s": 49.58
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:e57f79d50e800f8b545c3b5b62e98840"
+    },
+    {
+      "id": "generacion:6bcd11a8",
+      "fecha": "1796392926.020488",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "6bcd11a8",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "krea2-txt2img",
+        "modelo": "diffusion_models/huggingface/krea2_turbo_int8_convrot.safetensors",
+        "revision": "8e4eeda70dd5037ab1ba2bef6b417f9f901e26093117cf397f741fc1fdaaf3f1",
+        "familia": "krea2",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_4b_fp8_scaled.safetensors",
+          "vae/huggingface/qwen_image_vae.safetensors"
+        ],
+        "loras": [],
+        "cuantizacion": "int8_convrot",
+        "resolucion": "1024x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 8,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 10.33
+      },
+      "estado_termico": {
+        "inicio": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        },
+        "fin": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        }
+      },
+      "metricas": {
+        "segundos_por_imagen": 49.62,
+        "imagenes_por_s": 0.0202,
+        "segundos_por_paso": 4.911,
+        "carga_s": 10.33,
+        "total_s": 55.76
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:48c73513cf850064f73b46c84f91768e"
+    },
+    {
+      "id": "generacion:e6f8ec04",
+      "fecha": "1796391079.9513311",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "e6f8ec04",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "qwen-image21-txt2img",
+        "modelo": "diffusion_models/huggingface/qwen_image_2.1_int8_convrot.safetensors",
+        "revision": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+        "familia": "qwen_image21",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_8b_int8_convrot.safetensors",
+          "vae/huggingface/qwen_image_2.1_vae_bf16.safetensors"
+        ],
+        "loras": [
+          [
+            "loras/huggingface/p_q_image_2.1_8_steps_v0.1_comfyui_bf16.safetensors",
+            null
+          ]
+        ],
+        "cuantizacion": "int8_convrot",
+        "resolucion": "1024x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 8,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 26.87
+      },
+      "estado_termico": {
+        "inicio": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        },
+        "fin": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        }
+      },
+      "metricas": {
+        "segundos_por_imagen": 50.49,
+        "imagenes_por_s": 0.0198,
+        "segundos_por_paso": 2.953,
+        "carga_s": 26.87,
+        "total_s": 56.66
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:52ce3a4c03ca765f98fbea094e31793d"
+    },
+    {
+      "id": "generacion:65609fb5",
+      "fecha": "1796389660.8169541",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "65609fb5",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "qwen-image21-txt2img",
+        "modelo": "diffusion_models/huggingface/qwen_image_2.1_int8_convrot.safetensors",
+        "revision": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+        "familia": "qwen_image21",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_8b_int8_convrot.safetensors",
+          "vae/huggingface/qwen_image_2.1_vae_bf16.safetensors"
+        ],
+        "loras": [],
+        "cuantizacion": "int8_convrot",
+        "resolucion": "1024x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 25,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 16.81
+      },
+      "estado_termico": {
+        "inicio": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        },
+        "fin": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        }
+      },
+      "metricas": {
+        "segundos_por_imagen": 96.15,
+        "imagenes_por_s": 0.0104,
+        "segundos_por_paso": 3.174,
+        "carga_s": 16.81,
+        "total_s": 102.3
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:9adf5517ab7933ab1c9607132a13fc40"
+    },
+    {
+      "id": "generacion:e23466bf",
+      "fecha": "1796384267.787004",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "e23466bf",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "sdxl-txt2img",
+        "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+        "revision": "fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64",
+        "familia": "sdxl",
+        "componentes": [],
+        "loras": [
+          [
+            "loras/SDXL 1.0/DetailedEyes_V3.safetensors",
+            null
+          ]
+        ],
+        "cuantizacion": null,
+        "resolucion": "832x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 6,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 17.92
+      },
+      "estado_termico": {
+        "inicio": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        },
+        "fin": {
+          "nivel": "nominal",
+          "limite_cpu_pct": null
+        }
+      },
+      "metricas": {
+        "segundos_por_imagen": 25.26,
+        "imagenes_por_s": 0.0396,
+        "segundos_por_paso": 1.225,
+        "carga_s": 17.92,
+        "total_s": 31.47
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:78dc95f4eb697f5b337c05a6224b630b"
+    },
+    {
+      "id": "generacion:ac3c42ad",
+      "fecha": "1796231177.397463",
+      "modalidad": "audio_voz",
+      "origen": "generacion",
+      "job_id": "ac3c42ad",
+      "condiciones": {
+        "modalidad": "audio_voz",
+        "modo": "tts",
+        "motor": "mlx-audio",
+        "motor_version": "0.6.8",
+        "plantilla": "kokoro-tts",
+        "modelo": "hf:mlx-community/Kokoro-82M-bf16@a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+        "revision": "a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+        "familia": "kokoro",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "bf16",
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 0.45
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": 1.3835,
+        "veces_tiempo_real": 0.7228,
+        "duracion_audio_s": 3.52,
+        "latencia_s": 0.53,
+        "total_s": 5.39,
+        "memoria_pico_gib": 1.32
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:b17551776509330330d04b291b786cc3"
+    },
+    {
+      "id": "generacion:e9bfb053",
+      "fecha": "1796231168.345958",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "e9bfb053",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "mflux",
+        "motor_version": "0.24.0",
+        "plantilla": "mflux-flux2",
+        "modelo": "hf:mflux-community/flux2-klein-4b-mflux-q4@794cd159538149ad9830848508c31f0ea7088e58",
+        "revision": "794cd159538149ad9830848508c31f0ea7088e58",
+        "familia": "flux2",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "q4",
+        "resolucion": "512x512",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 4,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 4.01
+      },
+      "estado_termico": null,
+      "metricas": {
+        "segundos_por_imagen": 12.05,
+        "imagenes_por_s": 0.083,
+        "segundos_por_paso": 2.01,
+        "carga_s": 4.01,
+        "total_s": 12.06
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:d7aa59130c785c237b6b581d071fe029"
+    },
+    {
+      "id": "generacion:3dbba994",
+      "fecha": "1796231151.328941",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "3dbba994",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "sdxl-txt2img",
+        "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+        "revision": "fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64",
+        "familia": "sdxl",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": "512x512",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 4,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 13.35
+      },
+      "estado_termico": null,
+      "metricas": {
+        "segundos_por_imagen": 14.07,
+        "imagenes_por_s": 0.0711,
+        "segundos_por_paso": 0.18,
+        "carga_s": 13.35,
+        "total_s": 20.22
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:93b501f5cd3e80967654b6a1bc3957c8"
+    },
+    {
+      "id": "generacion:d43a981f",
+      "fecha": "1796223289.635259",
+      "modalidad": "3d",
+      "origen": "generacion",
+      "job_id": "d43a981f",
+      "condiciones": {
+        "modalidad": "3d",
+        "modo": "img2splat",
+        "motor": "idol-sdk",
+        "motor_version": "c-8db7003",
+        "plantilla": "idol-splat",
+        "modelo": null,
+        "revision": null,
+        "familia": null,
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 10,
+        "lote": null,
+        "gaussianos": 65536
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 8.23
+      },
+      "estado_termico": null,
+      "metricas": {
+        "generacion_s": 86.97,
+        "carga_s": 8.23,
+        "total_s": 102.4,
+        "artefacto_bytes": 4456863.0,
+        "gaussianos": 65536.0,
+        "memoria_pico_gib": 39.21
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:b76858291e812be6d7d42be24e54b990"
+    },
+    {
+      "id": "generacion:1adb4bdd",
+      "fecha": "1796223181.1692102",
+      "modalidad": "audio_voz",
+      "origen": "generacion",
+      "job_id": "1adb4bdd",
+      "condiciones": {
+        "modalidad": "audio_voz",
+        "modo": "conversion",
+        "motor": "seed-vc",
+        "motor_version": "c-51383ef",
+        "plantilla": "seedvc-conversion",
+        "modelo": null,
+        "revision": null,
+        "familia": null,
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 25,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 1.5
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": 8.1252,
+        "veces_tiempo_real": 0.1231,
+        "duracion_audio_s": 5.43,
+        "latencia_s": 3.6,
+        "total_s": 56.41,
+        "memoria_pico_gib": null
+      },
+      "sin_dato": [
+        "memoria_pico_gib"
+      ],
+      "clave_comparacion": "sha256:67345e78c644a7cd97fe0a8718aa1e34"
+    },
+    {
+      "id": "generacion:b03c531a",
+      "fecha": "1796223120.253269",
+      "modalidad": "audio_voz",
+      "origen": "generacion",
+      "job_id": "b03c531a",
+      "condiciones": {
+        "modalidad": "audio_voz",
+        "modo": "stt",
+        "motor": "mlx-audio",
+        "motor_version": "0.6.8",
+        "plantilla": "voxtral-stt",
+        "modelo": "hf:mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16@9977a0f5c0fce8472083af92957497118adc412b",
+        "revision": "9977a0f5c0fce8472083af92957497118adc412b",
+        "familia": "voxtral_realtime",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "fp16",
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 9.79
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": 1.5055,
+        "veces_tiempo_real": 0.6642,
+        "duracion_audio_s": 5.44,
+        "latencia_s": 9.93,
+        "total_s": 18.13,
+        "memoria_pico_gib": 10.8
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:12c1edd42ae88d7b69a0c202a3eaa069"
+    },
+    {
+      "id": "generacion:d2207713",
+      "fecha": "1796222832.948153",
+      "modalidad": "musica",
+      "origen": "generacion",
+      "job_id": "d2207713",
+      "condiciones": {
+        "modalidad": "musica",
+        "modo": "txt2music",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "ace-step15-txt2music",
+        "modelo": "checkpoints/huggingface/ace_step_1.5_turbo_aio.safetensors",
+        "revision": "67b0f43aa5c51c840bd0228e6a935d8ff416ec87e5df2fc0637da17a561252bc",
+        "familia": "ace_step15",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": null,
+        "duracion_s": 30.0,
+        "fotogramas": null,
+        "pasos": 8,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": null
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": null,
+        "veces_tiempo_real": null,
+        "duracion_audio_s": 30.0,
+        "latencia_s": null,
+        "total_s": 29.2,
+        "memoria_pico_gib": null
+      },
+      "sin_dato": [
+        "latencia_s",
+        "memoria_pico_gib",
+        "rtf",
+        "veces_tiempo_real"
+      ],
+      "clave_comparacion": "sha256:bfe66cfdb67a1ebc34db6c7761e94c77"
+    },
+    {
+      "id": "generacion:81bb39cc",
+      "fecha": "1796222797.806005",
+      "modalidad": "musica",
+      "origen": "generacion",
+      "job_id": "81bb39cc",
+      "condiciones": {
+        "modalidad": "musica",
+        "modo": "txt2music",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "yue2-txt2music",
+        "modelo": "checkpoints/huggingface/yue2_3b_int8_convrot.safetensors",
+        "revision": "96fe199377309001ed8cd26a944baeee8cc31a20ba7c36d1d3c0a7e1f4149db6",
+        "familia": "yue2",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "int8_convrot",
+        "resolucion": null,
+        "duracion_s": 30.0,
+        "fotogramas": null,
+        "pasos": 32,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": null
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": null,
+        "veces_tiempo_real": null,
+        "duracion_audio_s": 30.0,
+        "latencia_s": null,
+        "total_s": 167.01,
+        "memoria_pico_gib": null
+      },
+      "sin_dato": [
+        "latencia_s",
+        "memoria_pico_gib",
+        "rtf",
+        "veces_tiempo_real"
+      ],
+      "clave_comparacion": "sha256:522c00e109443b5aea5620aa5cb3e481"
+    },
+    {
+      "id": "generacion:7f8fe967",
+      "fecha": "1796222593.422279",
+      "modalidad": "musica",
+      "origen": "generacion",
+      "job_id": "7f8fe967",
+      "condiciones": {
+        "modalidad": "musica",
+        "modo": "txt2music",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "ace-step15-txt2music",
+        "modelo": "checkpoints/huggingface/ace_step_1.5_turbo_aio.safetensors",
+        "revision": "67b0f43aa5c51c840bd0228e6a935d8ff416ec87e5df2fc0637da17a561252bc",
+        "familia": "ace_step15",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": null,
+        "duracion_s": 30.0,
+        "fotogramas": null,
+        "pasos": 8,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": null
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": null,
+        "veces_tiempo_real": null,
+        "duracion_audio_s": 30.0,
+        "latencia_s": null,
+        "total_s": 41.9,
+        "memoria_pico_gib": null
+      },
+      "sin_dato": [
+        "latencia_s",
+        "memoria_pico_gib",
+        "rtf",
+        "veces_tiempo_real"
+      ],
+      "clave_comparacion": "sha256:bfe66cfdb67a1ebc34db6c7761e94c77"
+    },
+    {
+      "id": "generacion:c92d95b5",
+      "fecha": "1796222544.283444",
+      "modalidad": "musica",
+      "origen": "generacion",
+      "job_id": "c92d95b5",
+      "condiciones": {
+        "modalidad": "musica",
+        "modo": "cover",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "yue2-cover",
+        "modelo": "checkpoints/huggingface/yue2_3b_int8_convrot.safetensors",
+        "revision": "96fe199377309001ed8cd26a944baeee8cc31a20ba7c36d1d3c0a7e1f4149db6",
+        "familia": "yue2",
+        "componentes": [
+          "audio_encoders/huggingface/sheetsage2_bf16.safetensors"
+        ],
+        "loras": [],
+        "cuantizacion": "int8_convrot",
+        "resolucion": null,
+        "duracion_s": 20.0,
+        "fotogramas": null,
+        "pasos": 32,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": null
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": null,
+        "veces_tiempo_real": null,
+        "duracion_audio_s": 20.0,
+        "latencia_s": null,
+        "total_s": 773.64,
+        "memoria_pico_gib": null
+      },
+      "sin_dato": [
+        "latencia_s",
+        "memoria_pico_gib",
+        "rtf",
+        "veces_tiempo_real"
+      ],
+      "clave_comparacion": "sha256:89ab6dcf8531a082217c5bf95655e298"
+    },
+    {
+      "id": "generacion:766eff56",
+      "fecha": "1796221762.830148",
+      "modalidad": "musica",
+      "origen": "generacion",
+      "job_id": "766eff56",
+      "condiciones": {
+        "modalidad": "musica",
+        "modo": "txt2music",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "yue2-txt2music",
+        "modelo": "checkpoints/huggingface/yue2_3b_int8_convrot.safetensors",
+        "revision": "96fe199377309001ed8cd26a944baeee8cc31a20ba7c36d1d3c0a7e1f4149db6",
+        "familia": "yue2",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "int8_convrot",
+        "resolucion": null,
+        "duracion_s": 30.0,
+        "fotogramas": null,
+        "pasos": 32,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": null
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": null,
+        "veces_tiempo_real": null,
+        "duracion_audio_s": 30.0,
+        "latencia_s": null,
+        "total_s": 1266.56,
+        "memoria_pico_gib": null
+      },
+      "sin_dato": [
+        "latencia_s",
+        "memoria_pico_gib",
+        "rtf",
+        "veces_tiempo_real"
+      ],
+      "clave_comparacion": "sha256:522c00e109443b5aea5620aa5cb3e481"
+    },
+    {
+      "id": "generacion:03bc4460",
+      "fecha": "1796216742.632628",
+      "modalidad": "musica",
+      "origen": "generacion",
+      "job_id": "03bc4460",
+      "condiciones": {
+        "modalidad": "musica",
+        "modo": "txt2music",
+        "motor": "mlx-audio",
+        "motor_version": "0.6.8",
+        "plantilla": "minimax-music3",
+        "modelo": "hf:mlx-community/MiniMax-Music3-mxfp8@d00a12c3c7f80eb66379dd02dd0f30ed0ce2d96e",
+        "revision": "d00a12c3c7f80eb66379dd02dd0f30ed0ce2d96e",
+        "familia": "minimax_music3",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "mxfp8",
+        "resolucion": null,
+        "duracion_s": 30.0,
+        "fotogramas": null,
+        "pasos": 30,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 14.54
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": 2.081,
+        "veces_tiempo_real": 0.4805,
+        "duracion_audio_s": 20.13,
+        "latencia_s": 14.62,
+        "total_s": 56.51,
+        "memoria_pico_gib": 16.17
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:8de7c67012651528f5e9918a2b3ec3ae"
+    },
+    {
+      "id": "generacion:01f0cc49",
+      "fecha": "1796216681.014715",
+      "modalidad": "audio_voz",
+      "origen": "generacion",
+      "job_id": "01f0cc49",
+      "condiciones": {
+        "modalidad": "audio_voz",
+        "modo": "clonacion",
+        "motor": "mlx-audio",
+        "motor_version": "0.6.8",
+        "plantilla": "qwen3tts-clonacion",
+        "modelo": "hf:mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16@a6eb4f68e4b056f1215157bb696209bc82a6db48",
+        "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+        "familia": "qwen3_tts_base",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "bf16",
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 6.01
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": 0.4608,
+        "veces_tiempo_real": 2.17,
+        "duracion_audio_s": 5.36,
+        "latencia_s": 6.15,
+        "total_s": 8.62,
+        "memoria_pico_gib": 8.26
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:63dccf207cc69cf4befba7804f9a5298"
+    },
+    {
+      "id": "generacion:a093e7c6",
+      "fecha": "1796216668.4148328",
+      "modalidad": "audio_voz",
+      "origen": "generacion",
+      "job_id": "a093e7c6",
+      "condiciones": {
+        "modalidad": "audio_voz",
+        "modo": "tts",
+        "motor": "mlx-audio",
+        "motor_version": "0.6.8",
+        "plantilla": "kokoro-tts",
+        "modelo": "hf:mlx-community/Kokoro-82M-bf16@a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+        "revision": "a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+        "familia": "kokoro",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "bf16",
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 0.47
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": 1.3163,
+        "veces_tiempo_real": 0.7597,
+        "duracion_audio_s": 3.92,
+        "latencia_s": 0.56,
+        "total_s": 5.72,
+        "memoria_pico_gib": 1.42
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:b17551776509330330d04b291b786cc3"
+    },
+    {
+      "id": "generacion:ea1c0baa",
+      "fecha": "1796216658.2447171",
+      "modalidad": "audio_voz",
+      "origen": "generacion",
+      "job_id": "ea1c0baa",
+      "condiciones": {
+        "modalidad": "audio_voz",
+        "modo": "tts",
+        "motor": "mlx-audio",
+        "motor_version": "0.6.8",
+        "plantilla": "qwen3tts-tts",
+        "modelo": "hf:mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16@52f4770fd9726457eae3d3b6aa92047a25a10776",
+        "revision": "52f4770fd9726457eae3d3b6aa92047a25a10776",
+        "familia": "qwen3_tts_custom",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "bf16",
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 22.13
+      },
+      "estado_termico": null,
+      "metricas": {
+        "rtf": 1.1287,
+        "veces_tiempo_real": 0.886,
+        "duracion_audio_s": 5.44,
+        "latencia_s": 22.3,
+        "total_s": 28.45,
+        "memoria_pico_gib": 6.07
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:9c18ef16fca8906d8ec9c66d819e6b9a"
+    },
+    {
+      "id": "generacion:45fac83e",
+      "fecha": "1796216622.432096",
+      "modalidad": "video",
+      "origen": "generacion",
+      "job_id": "45fac83e",
+      "condiciones": {
+        "modalidad": "video",
+        "modo": "img2vid",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "h3-i2v",
+        "modelo": "diffusion_models/huggingface/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "revision": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a",
+        "familia": "h3",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+          "vae/huggingface/minimax_h3_audio_vae_fp32.safetensors",
+          "vae/huggingface/minimax_h3_video_vae_fp16.safetensors"
+        ],
+        "loras": [
+          [
+            "loras/huggingface/H3_Motion_BoosterV2.safetensors",
+            null
+          ],
+          [
+            "loras/huggingface/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            null
+          ]
+        ],
+        "cuantizacion": "int8_convrot",
+        "resolucion": "640x640",
+        "duracion_s": 5.17,
+        "fotogramas": 124,
+        "pasos": 8,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 145.33
+      },
+      "estado_termico": null,
+      "metricas": {
+        "segundos_por_segundo_de_video": 80.93,
+        "fotogramas_por_s": 0.454,
+        "segundos_por_paso": 34.138,
+        "carga_s": 145.33,
+        "total_s": 422.57,
+        "memoria_pico_gib": null
+      },
+      "sin_dato": [
+        "memoria_pico_gib"
+      ],
+      "clave_comparacion": "sha256:8ce0b5c1b33b99c5972891f72d7c0a52"
+    },
+    {
+      "id": "generacion:8ca0573e",
+      "fecha": "1796216191.7138171",
+      "modalidad": "video",
+      "origen": "generacion",
+      "job_id": "8ca0573e",
+      "condiciones": {
+        "modalidad": "video",
+        "modo": "txt2vid",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "h3-t2v",
+        "modelo": "diffusion_models/huggingface/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "revision": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a",
+        "familia": "h3",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+          "vae/huggingface/minimax_h3_audio_vae_fp32.safetensors",
+          "vae/huggingface/minimax_h3_video_vae_fp16.safetensors"
+        ],
+        "loras": [
+          [
+            "loras/huggingface/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            null
+          ]
+        ],
+        "cuantizacion": "int8_convrot",
+        "resolucion": "832x480",
+        "duracion_s": 5.17,
+        "fotogramas": 124,
+        "pasos": 8,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 134.54
+      },
+      "estado_termico": null,
+      "metricas": {
+        "segundos_por_segundo_de_video": 76.01,
+        "fotogramas_por_s": 0.4798,
+        "segundos_por_paso": 32.305,
+        "carga_s": 134.54,
+        "total_s": 396.11,
+        "memoria_pico_gib": null
+      },
+      "sin_dato": [
+        "memoria_pico_gib"
+      ],
+      "clave_comparacion": "sha256:49b37ef0b8dcac7caf1fab470238081e"
+    },
+    {
+      "id": "generacion:4daf6812",
+      "fecha": "1796210125.687945",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "4daf6812",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "upscale",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "upscale-simple",
+        "modelo": null,
+        "revision": null,
+        "familia": null,
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": "1536x1536",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": null
+      },
+      "estado_termico": null,
+      "metricas": {
+        "segundos_por_imagen": 0.19,
+        "imagenes_por_s": 5.2632,
+        "segundos_por_paso": null,
+        "carga_s": null,
+        "total_s": 3.35
+      },
+      "sin_dato": [
+        "carga_s",
+        "segundos_por_paso"
+      ],
+      "clave_comparacion": "sha256:fa7ff11389ec02c19ec7c0b9b0eb1672"
+    },
+    {
+      "id": "generacion:ee8c3faf",
+      "fecha": "1796210116.631812",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "ee8c3faf",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "upscale",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "upscale-modelo",
+        "modelo": "upscale_models/Upscaler/RealESRGAN_x4plus_anime_6B.safetensors",
+        "revision": "727b0c83e618a9d1b905e7ec32367d7c3e7554bb6506d84ecd85f8d82b5c14dc",
+        "familia": "upscaler",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": "1536x1536",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 0.86
+      },
+      "estado_termico": null,
+      "metricas": {
+        "segundos_por_imagen": 1.57,
+        "imagenes_por_s": 0.6369,
+        "segundos_por_paso": null,
+        "carga_s": 0.86,
+        "total_s": 4.72
+      },
+      "sin_dato": [
+        "segundos_por_paso"
+      ],
+      "clave_comparacion": "sha256:2184f780c54b43483053a15ab4d0ce24"
+    },
+    {
+      "id": "generacion:1887eb11",
+      "fecha": "1796210106.2710772",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "1887eb11",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "inpaint",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "sdxl-inpaint",
+        "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+        "revision": "fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64",
+        "familia": "sdxl",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": "832x832",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 6,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 2.21
+      },
+      "estado_termico": null,
+      "metricas": {
+        "segundos_por_imagen": 5.91,
+        "imagenes_por_s": 0.1692,
+        "segundos_por_paso": 0.617,
+        "carga_s": 2.21,
+        "total_s": 9.03
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:b1578bd0784b83f86b2d1389b7403a28"
+    },
+    {
+      "id": "generacion:60e78809",
+      "fecha": "1796210092.056561",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "60e78809",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "img2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "sdxl-img2img",
+        "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+        "revision": "fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64",
+        "familia": "sdxl",
+        "componentes": [],
+        "loras": [
+          [
+            "loras/SDXL 1.0/add-detail-xl.safetensors",
+            null
+          ]
+        ],
+        "cuantizacion": null,
+        "resolucion": "832x832",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 6,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 19.64
+      },
+      "estado_termico": null,
+      "metricas": {
+        "segundos_por_imagen": 23.57,
+        "imagenes_por_s": 0.0424,
+        "segundos_por_paso": 0.653,
+        "carga_s": 19.64,
+        "total_s": 28.72
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:29b04cac8f138ae6c4de34c9891c3876"
+    },
+    {
+      "id": "generacion:24fb2415",
+      "fecha": "1796136459.947885",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "24fb2415",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "sdxl-txt2img",
+        "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+        "revision": "fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64",
+        "familia": "sdxl",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": "832x832",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 6,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 14.78
+      },
+      "estado_termico": null,
+      "metricas": {
+        "segundos_por_imagen": 19.68,
+        "imagenes_por_s": 0.0508,
+        "segundos_por_paso": 0.817,
+        "carga_s": 14.78,
+        "total_s": 22.83
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:c4096c7f0aad7d521766fb51a8ea73fc"
+    },
+    {
+      "id": "generacion:2140e3b8",
+      "fecha": "1796136223.5344472",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "2140e3b8",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "mflux",
+        "motor_version": "0.24.0",
+        "plantilla": "mflux-flux2",
+        "modelo": "hf:mflux-community/flux2-klein-4b-mflux-q4@794cd159538149ad9830848508c31f0ea7088e58",
+        "revision": "794cd159538149ad9830848508c31f0ea7088e58",
+        "familia": "flux2",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "q4",
+        "resolucion": "768x768",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 4,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 2.01
+      },
+      "estado_termico": null,
+      "metricas": {
+        "segundos_por_imagen": 9.06,
+        "imagenes_por_s": 0.1104,
+        "segundos_por_paso": 1.762,
+        "carga_s": 2.01,
+        "total_s": 9.06
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:fcb3beb079d487cdabe204144a0ccd10"
+    },
+    {
+      "id": "generacion:3db6209c",
+      "fecha": "1796136139.3446999",
+      "modalidad": "imagen",
+      "origen": "generacion",
+      "job_id": "3db6209c",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "mflux",
+        "motor_version": "0.24.0",
+        "plantilla": "mflux-flux2",
+        "modelo": "hf:mflux-community/flux2-klein-4b-mflux-q4@794cd159538149ad9830848508c31f0ea7088e58",
+        "revision": "794cd159538149ad9830848508c31f0ea7088e58",
+        "familia": "flux2",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "q4",
+        "resolucion": "768x768",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 4,
+        "lote": null,
+        "gaussianos": null
+      },
+      "cache": {
+        "modelo_en_memoria": false,
+        "carga_s": 4.02
+      },
+      "estado_termico": null,
+      "metricas": {
+        "segundos_por_imagen": 16.11,
+        "imagenes_por_s": 0.0621,
+        "segundos_por_paso": 3.022,
+        "carga_s": 4.02,
+        "total_s": 16.12
+      },
+      "sin_dato": [],
+      "clave_comparacion": "sha256:fcb3beb079d487cdabe204144a0ccd10"
+    }
+  ],
+  "series": [
+    {
+      "clave_comparacion": "sha256:4619df0935320339d1c20fdd6da69929",
+      "modalidad": "decision",
+      "condiciones": {
+        "modalidad": "decision",
+        "modo": "benchmark",
+        "motor": "laya-mlx",
+        "modelo": "laya-multilingual",
+        "fixture": 1,
+        "casos": 9,
+        "lote": null,
+        "cuantizacion": null
+      },
+      "metrica": "latencia_p50_ms",
+      "unidad": "ms",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 38.56,
+      "minimo": 38.56,
+      "maximo": 38.56,
+      "ultima": "2026-12-02 11:15:33",
+      "medidas": [
+        "prueba:1266505c"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:a78076f4ce53ae5212ff5ec05634b265",
+      "modalidad": "embeddings",
+      "condiciones": {
+        "modalidad": "embeddings",
+        "modo": "benchmark",
+        "motor": "embeddinggemma",
+        "modelo": "embeddinggemma-2",
+        "fixture": 1,
+        "casos": 6,
+        "lote": 18,
+        "cuantizacion": null
+      },
+      "metrica": "elementos_por_s",
+      "unidad": "elementos/s",
+      "mejor": "mayor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 98.2,
+      "minimo": 98.2,
+      "maximo": 98.2,
+      "ultima": "2026-12-02 11:08:27",
+      "medidas": [
+        "prueba:b6d69e51"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:6788261297405add6a7508604e50e080",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "flux3-klein-txt2img",
+        "modelo": "diffusion_models/huggingface/flux3-image-klein-base-int8-convrot.safetensors",
+        "revision": "8949ecfc1bf3871b08be02cf43ec7276a4914e1a86eade6b5eb8f4204426bc92",
+        "familia": "flux3",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_4b_int8_convrot.safetensors",
+          "vae/huggingface/flux2-vae.safetensors"
+        ],
+        "loras": [],
+        "cuantizacion": "int8",
+        "resolucion": "1024x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 50,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 249.02,
+      "minimo": 249.02,
+      "maximo": 249.02,
+      "ultima": "1796400893.414475",
+      "medidas": [
+        "generacion:bd09f9f4"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:e57f79d50e800f8b545c3b5b62e98840",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "zimage-txt2img",
+        "modelo": "diffusion_models/huggingface/z_image_turbo_bf16.safetensors",
+        "revision": "2407613050b809ffdff18a4ac99af83ea6b95443ecebdf80e064a79c825574a6",
+        "familia": "zimage",
+        "componentes": [
+          "text_encoders/huggingface/qwen_3_4b.safetensors",
+          "vae/huggingface/ae.safetensors"
+        ],
+        "loras": [],
+        "cuantizacion": "bf16",
+        "resolucion": "1024x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 8,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 42.37,
+      "minimo": 42.37,
+      "maximo": 42.37,
+      "ultima": "1796396496.813024",
+      "medidas": [
+        "generacion:330583c2"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:48c73513cf850064f73b46c84f91768e",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "krea2-txt2img",
+        "modelo": "diffusion_models/huggingface/krea2_turbo_int8_convrot.safetensors",
+        "revision": "8e4eeda70dd5037ab1ba2bef6b417f9f901e26093117cf397f741fc1fdaaf3f1",
+        "familia": "krea2",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_4b_fp8_scaled.safetensors",
+          "vae/huggingface/qwen_image_vae.safetensors"
+        ],
+        "loras": [],
+        "cuantizacion": "int8_convrot",
+        "resolucion": "1024x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 8,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 49.62,
+      "minimo": 49.62,
+      "maximo": 49.62,
+      "ultima": "1796392926.020488",
+      "medidas": [
+        "generacion:6bcd11a8"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:52ce3a4c03ca765f98fbea094e31793d",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "qwen-image21-txt2img",
+        "modelo": "diffusion_models/huggingface/qwen_image_2.1_int8_convrot.safetensors",
+        "revision": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+        "familia": "qwen_image21",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_8b_int8_convrot.safetensors",
+          "vae/huggingface/qwen_image_2.1_vae_bf16.safetensors"
+        ],
+        "loras": [
+          [
+            "loras/huggingface/p_q_image_2.1_8_steps_v0.1_comfyui_bf16.safetensors",
+            null
+          ]
+        ],
+        "cuantizacion": "int8_convrot",
+        "resolucion": "1024x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 8,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 50.49,
+      "minimo": 50.49,
+      "maximo": 50.49,
+      "ultima": "1796391079.9513311",
+      "medidas": [
+        "generacion:e6f8ec04"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:9adf5517ab7933ab1c9607132a13fc40",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "qwen-image21-txt2img",
+        "modelo": "diffusion_models/huggingface/qwen_image_2.1_int8_convrot.safetensors",
+        "revision": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+        "familia": "qwen_image21",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_8b_int8_convrot.safetensors",
+          "vae/huggingface/qwen_image_2.1_vae_bf16.safetensors"
+        ],
+        "loras": [],
+        "cuantizacion": "int8_convrot",
+        "resolucion": "1024x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 25,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 96.15,
+      "minimo": 96.15,
+      "maximo": 96.15,
+      "ultima": "1796389660.8169541",
+      "medidas": [
+        "generacion:65609fb5"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:78dc95f4eb697f5b337c05a6224b630b",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "sdxl-txt2img",
+        "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+        "revision": "fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64",
+        "familia": "sdxl",
+        "componentes": [],
+        "loras": [
+          [
+            "loras/SDXL 1.0/DetailedEyes_V3.safetensors",
+            null
+          ]
+        ],
+        "cuantizacion": null,
+        "resolucion": "832x1024",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 6,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 25.26,
+      "minimo": 25.26,
+      "maximo": 25.26,
+      "ultima": "1796384267.787004",
+      "medidas": [
+        "generacion:e23466bf"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:b17551776509330330d04b291b786cc3",
+      "modalidad": "audio_voz",
+      "condiciones": {
+        "modalidad": "audio_voz",
+        "modo": "tts",
+        "motor": "mlx-audio",
+        "motor_version": "0.6.8",
+        "plantilla": "kokoro-tts",
+        "modelo": "hf:mlx-community/Kokoro-82M-bf16@a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+        "revision": "a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+        "familia": "kokoro",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "bf16",
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "rtf",
+      "unidad": "s de cálculo por s de audio",
+      "mejor": "menor",
+      "n": 2,
+      "n_con_dato": 2,
+      "mediana": 1.3499,
+      "minimo": 1.3163,
+      "maximo": 1.3835,
+      "ultima": "1796231177.397463",
+      "medidas": [
+        "generacion:ac3c42ad",
+        "generacion:a093e7c6"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:d7aa59130c785c237b6b581d071fe029",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "mflux",
+        "motor_version": "0.24.0",
+        "plantilla": "mflux-flux2",
+        "modelo": "hf:mflux-community/flux2-klein-4b-mflux-q4@794cd159538149ad9830848508c31f0ea7088e58",
+        "revision": "794cd159538149ad9830848508c31f0ea7088e58",
+        "familia": "flux2",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "q4",
+        "resolucion": "512x512",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 4,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 12.05,
+      "minimo": 12.05,
+      "maximo": 12.05,
+      "ultima": "1796231168.345958",
+      "medidas": [
+        "generacion:e9bfb053"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:93b501f5cd3e80967654b6a1bc3957c8",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "sdxl-txt2img",
+        "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+        "revision": "fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64",
+        "familia": "sdxl",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": "512x512",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 4,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 14.07,
+      "minimo": 14.07,
+      "maximo": 14.07,
+      "ultima": "1796231151.328941",
+      "medidas": [
+        "generacion:3dbba994"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:b76858291e812be6d7d42be24e54b990",
+      "modalidad": "3d",
+      "condiciones": {
+        "modalidad": "3d",
+        "modo": "img2splat",
+        "motor": "idol-sdk",
+        "motor_version": "c-8db7003",
+        "plantilla": "idol-splat",
+        "modelo": null,
+        "revision": null,
+        "familia": null,
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 10,
+        "lote": null,
+        "gaussianos": 65536
+      },
+      "metrica": "generacion_s",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 86.97,
+      "minimo": 86.97,
+      "maximo": 86.97,
+      "ultima": "1796223289.635259",
+      "medidas": [
+        "generacion:d43a981f"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:67345e78c644a7cd97fe0a8718aa1e34",
+      "modalidad": "audio_voz",
+      "condiciones": {
+        "modalidad": "audio_voz",
+        "modo": "conversion",
+        "motor": "seed-vc",
+        "motor_version": "c-51383ef",
+        "plantilla": "seedvc-conversion",
+        "modelo": null,
+        "revision": null,
+        "familia": null,
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 25,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "rtf",
+      "unidad": "s de cálculo por s de audio",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 8.1252,
+      "minimo": 8.1252,
+      "maximo": 8.1252,
+      "ultima": "1796223181.1692102",
+      "medidas": [
+        "generacion:1adb4bdd"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:12c1edd42ae88d7b69a0c202a3eaa069",
+      "modalidad": "audio_voz",
+      "condiciones": {
+        "modalidad": "audio_voz",
+        "modo": "stt",
+        "motor": "mlx-audio",
+        "motor_version": "0.6.8",
+        "plantilla": "voxtral-stt",
+        "modelo": "hf:mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16@9977a0f5c0fce8472083af92957497118adc412b",
+        "revision": "9977a0f5c0fce8472083af92957497118adc412b",
+        "familia": "voxtral_realtime",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "fp16",
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "rtf",
+      "unidad": "s de cálculo por s de audio",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 1.5055,
+      "minimo": 1.5055,
+      "maximo": 1.5055,
+      "ultima": "1796223120.253269",
+      "medidas": [
+        "generacion:b03c531a"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:bfe66cfdb67a1ebc34db6c7761e94c77",
+      "modalidad": "musica",
+      "condiciones": {
+        "modalidad": "musica",
+        "modo": "txt2music",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "ace-step15-txt2music",
+        "modelo": "checkpoints/huggingface/ace_step_1.5_turbo_aio.safetensors",
+        "revision": "67b0f43aa5c51c840bd0228e6a935d8ff416ec87e5df2fc0637da17a561252bc",
+        "familia": "ace_step15",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": null,
+        "duracion_s": 30.0,
+        "fotogramas": null,
+        "pasos": 8,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "rtf",
+      "unidad": "s de cálculo por s de audio",
+      "mejor": "menor",
+      "n": 2,
+      "n_con_dato": 0,
+      "mediana": null,
+      "minimo": null,
+      "maximo": null,
+      "ultima": "1796222832.948153",
+      "medidas": [
+        "generacion:d2207713",
+        "generacion:7f8fe967"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:522c00e109443b5aea5620aa5cb3e481",
+      "modalidad": "musica",
+      "condiciones": {
+        "modalidad": "musica",
+        "modo": "txt2music",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "yue2-txt2music",
+        "modelo": "checkpoints/huggingface/yue2_3b_int8_convrot.safetensors",
+        "revision": "96fe199377309001ed8cd26a944baeee8cc31a20ba7c36d1d3c0a7e1f4149db6",
+        "familia": "yue2",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "int8_convrot",
+        "resolucion": null,
+        "duracion_s": 30.0,
+        "fotogramas": null,
+        "pasos": 32,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "rtf",
+      "unidad": "s de cálculo por s de audio",
+      "mejor": "menor",
+      "n": 2,
+      "n_con_dato": 0,
+      "mediana": null,
+      "minimo": null,
+      "maximo": null,
+      "ultima": "1796222797.806005",
+      "medidas": [
+        "generacion:81bb39cc",
+        "generacion:766eff56"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:89ab6dcf8531a082217c5bf95655e298",
+      "modalidad": "musica",
+      "condiciones": {
+        "modalidad": "musica",
+        "modo": "cover",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "yue2-cover",
+        "modelo": "checkpoints/huggingface/yue2_3b_int8_convrot.safetensors",
+        "revision": "96fe199377309001ed8cd26a944baeee8cc31a20ba7c36d1d3c0a7e1f4149db6",
+        "familia": "yue2",
+        "componentes": [
+          "audio_encoders/huggingface/sheetsage2_bf16.safetensors"
+        ],
+        "loras": [],
+        "cuantizacion": "int8_convrot",
+        "resolucion": null,
+        "duracion_s": 20.0,
+        "fotogramas": null,
+        "pasos": 32,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "rtf",
+      "unidad": "s de cálculo por s de audio",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 0,
+      "mediana": null,
+      "minimo": null,
+      "maximo": null,
+      "ultima": "1796222544.283444",
+      "medidas": [
+        "generacion:c92d95b5"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:8de7c67012651528f5e9918a2b3ec3ae",
+      "modalidad": "musica",
+      "condiciones": {
+        "modalidad": "musica",
+        "modo": "txt2music",
+        "motor": "mlx-audio",
+        "motor_version": "0.6.8",
+        "plantilla": "minimax-music3",
+        "modelo": "hf:mlx-community/MiniMax-Music3-mxfp8@d00a12c3c7f80eb66379dd02dd0f30ed0ce2d96e",
+        "revision": "d00a12c3c7f80eb66379dd02dd0f30ed0ce2d96e",
+        "familia": "minimax_music3",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "mxfp8",
+        "resolucion": null,
+        "duracion_s": 30.0,
+        "fotogramas": null,
+        "pasos": 30,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "rtf",
+      "unidad": "s de cálculo por s de audio",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 2.081,
+      "minimo": 2.081,
+      "maximo": 2.081,
+      "ultima": "1796216742.632628",
+      "medidas": [
+        "generacion:03bc4460"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:63dccf207cc69cf4befba7804f9a5298",
+      "modalidad": "audio_voz",
+      "condiciones": {
+        "modalidad": "audio_voz",
+        "modo": "clonacion",
+        "motor": "mlx-audio",
+        "motor_version": "0.6.8",
+        "plantilla": "qwen3tts-clonacion",
+        "modelo": "hf:mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16@a6eb4f68e4b056f1215157bb696209bc82a6db48",
+        "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+        "familia": "qwen3_tts_base",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "bf16",
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "rtf",
+      "unidad": "s de cálculo por s de audio",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 0.4608,
+      "minimo": 0.4608,
+      "maximo": 0.4608,
+      "ultima": "1796216681.014715",
+      "medidas": [
+        "generacion:01f0cc49"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:9c18ef16fca8906d8ec9c66d819e6b9a",
+      "modalidad": "audio_voz",
+      "condiciones": {
+        "modalidad": "audio_voz",
+        "modo": "tts",
+        "motor": "mlx-audio",
+        "motor_version": "0.6.8",
+        "plantilla": "qwen3tts-tts",
+        "modelo": "hf:mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16@52f4770fd9726457eae3d3b6aa92047a25a10776",
+        "revision": "52f4770fd9726457eae3d3b6aa92047a25a10776",
+        "familia": "qwen3_tts_custom",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "bf16",
+        "resolucion": null,
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "rtf",
+      "unidad": "s de cálculo por s de audio",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 1.1287,
+      "minimo": 1.1287,
+      "maximo": 1.1287,
+      "ultima": "1796216658.2447171",
+      "medidas": [
+        "generacion:ea1c0baa"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:8ce0b5c1b33b99c5972891f72d7c0a52",
+      "modalidad": "video",
+      "condiciones": {
+        "modalidad": "video",
+        "modo": "img2vid",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "h3-i2v",
+        "modelo": "diffusion_models/huggingface/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "revision": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a",
+        "familia": "h3",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+          "vae/huggingface/minimax_h3_audio_vae_fp32.safetensors",
+          "vae/huggingface/minimax_h3_video_vae_fp16.safetensors"
+        ],
+        "loras": [
+          [
+            "loras/huggingface/H3_Motion_BoosterV2.safetensors",
+            null
+          ],
+          [
+            "loras/huggingface/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            null
+          ]
+        ],
+        "cuantizacion": "int8_convrot",
+        "resolucion": "640x640",
+        "duracion_s": 5.17,
+        "fotogramas": 124,
+        "pasos": 8,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_segundo_de_video",
+      "unidad": "s/s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 80.93,
+      "minimo": 80.93,
+      "maximo": 80.93,
+      "ultima": "1796216622.432096",
+      "medidas": [
+        "generacion:45fac83e"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:49b37ef0b8dcac7caf1fab470238081e",
+      "modalidad": "video",
+      "condiciones": {
+        "modalidad": "video",
+        "modo": "txt2vid",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "h3-t2v",
+        "modelo": "diffusion_models/huggingface/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "revision": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a",
+        "familia": "h3",
+        "componentes": [
+          "text_encoders/huggingface/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+          "vae/huggingface/minimax_h3_audio_vae_fp32.safetensors",
+          "vae/huggingface/minimax_h3_video_vae_fp16.safetensors"
+        ],
+        "loras": [
+          [
+            "loras/huggingface/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            null
+          ]
+        ],
+        "cuantizacion": "int8_convrot",
+        "resolucion": "832x480",
+        "duracion_s": 5.17,
+        "fotogramas": 124,
+        "pasos": 8,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_segundo_de_video",
+      "unidad": "s/s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 76.01,
+      "minimo": 76.01,
+      "maximo": 76.01,
+      "ultima": "1796216191.7138171",
+      "medidas": [
+        "generacion:8ca0573e"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:fa7ff11389ec02c19ec7c0b9b0eb1672",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "upscale",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "upscale-simple",
+        "modelo": null,
+        "revision": null,
+        "familia": null,
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": "1536x1536",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 0.19,
+      "minimo": 0.19,
+      "maximo": 0.19,
+      "ultima": "1796210125.687945",
+      "medidas": [
+        "generacion:4daf6812"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:2184f780c54b43483053a15ab4d0ce24",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "upscale",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "upscale-modelo",
+        "modelo": "upscale_models/Upscaler/RealESRGAN_x4plus_anime_6B.safetensors",
+        "revision": "727b0c83e618a9d1b905e7ec32367d7c3e7554bb6506d84ecd85f8d82b5c14dc",
+        "familia": "upscaler",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": "1536x1536",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": null,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 1.57,
+      "minimo": 1.57,
+      "maximo": 1.57,
+      "ultima": "1796210116.631812",
+      "medidas": [
+        "generacion:ee8c3faf"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:b1578bd0784b83f86b2d1389b7403a28",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "inpaint",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "sdxl-inpaint",
+        "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+        "revision": "fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64",
+        "familia": "sdxl",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": "832x832",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 6,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 5.91,
+      "minimo": 5.91,
+      "maximo": 5.91,
+      "ultima": "1796210106.2710772",
+      "medidas": [
+        "generacion:1887eb11"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:29b04cac8f138ae6c4de34c9891c3876",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "img2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "sdxl-img2img",
+        "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+        "revision": "fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64",
+        "familia": "sdxl",
+        "componentes": [],
+        "loras": [
+          [
+            "loras/SDXL 1.0/add-detail-xl.safetensors",
+            null
+          ]
+        ],
+        "cuantizacion": null,
+        "resolucion": "832x832",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 6,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 23.57,
+      "minimo": 23.57,
+      "maximo": 23.57,
+      "ultima": "1796210092.056561",
+      "medidas": [
+        "generacion:60e78809"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:c4096c7f0aad7d521766fb51a8ea73fc",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "comfyui",
+        "motor_version": "v0.46.0",
+        "plantilla": "sdxl-txt2img",
+        "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+        "revision": "fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64",
+        "familia": "sdxl",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": null,
+        "resolucion": "832x832",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 6,
+        "lote": 1,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 1,
+      "n_con_dato": 1,
+      "mediana": 19.68,
+      "minimo": 19.68,
+      "maximo": 19.68,
+      "ultima": "1796136459.947885",
+      "medidas": [
+        "generacion:24fb2415"
+      ]
+    },
+    {
+      "clave_comparacion": "sha256:fcb3beb079d487cdabe204144a0ccd10",
+      "modalidad": "imagen",
+      "condiciones": {
+        "modalidad": "imagen",
+        "modo": "txt2img",
+        "motor": "mflux",
+        "motor_version": "0.24.0",
+        "plantilla": "mflux-flux2",
+        "modelo": "hf:mflux-community/flux2-klein-4b-mflux-q4@794cd159538149ad9830848508c31f0ea7088e58",
+        "revision": "794cd159538149ad9830848508c31f0ea7088e58",
+        "familia": "flux2",
+        "componentes": [],
+        "loras": [],
+        "cuantizacion": "q4",
+        "resolucion": "768x768",
+        "duracion_s": null,
+        "fotogramas": null,
+        "pasos": 4,
+        "lote": null,
+        "gaussianos": null
+      },
+      "metrica": "segundos_por_imagen",
+      "unidad": "s",
+      "mejor": "menor",
+      "n": 2,
+      "n_con_dato": 2,
+      "mediana": 12.585,
+      "minimo": 9.06,
+      "maximo": 16.11,
+      "ultima": "1796136223.5344472",
+      "medidas": [
+        "generacion:2140e3b8",
+        "generacion:3db6209c"
+      ]
+    }
+  ],
+  "truncado": false,
+  "error": null
+}

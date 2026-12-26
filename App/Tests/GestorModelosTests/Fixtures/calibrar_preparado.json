@@ -1,0 +1,18 @@
+{
+  "version_contrato": 1,
+  "estado": "preparado",
+  "tipo": "calibrar_memoria",
+  "job_id": null,
+  "modelo": "sense-demo-9b",
+  "motor": "llamacpp",
+  "contextos": [8192, 32768, 131072],
+  "efectos": [
+    "carga sense-demo-9b temporalmente una vez por contexto; hasta ~18,4 GiB",
+    "nunca desplaza ni corta a nadie: si un contexto no cabe, se omite",
+    "mide la huella tras cargar y su pico al generar 256 tokens"
+  ],
+  "confirmacion": {"requerida": true, "huella": "sha256:calibracion-demo", "confirmado": false},
+  "red": {"usa": false},
+  "lee_llavero": false,
+  "error": null
+}

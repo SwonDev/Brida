@@ -1,0 +1,13 @@
+{
+ "textos": [
+  "(?P<nombre>[A-Za-z0-9_.-]+) (?P<version>[A-Za-z0-9_.-]+) \\((?:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+|nodejs\\.org)\\), asset oficial [A-Za-z0-9_.+-]+ sha256 [0-9a-f]{64} \\(digest de la API de GitHub\\), verificado e instalado el [0-9]{4}-[0-9]{2}-[0-9]{2}\\.",
+  "(?P<nombre>[A-Za-z0-9_.-]+) (?P<version>[A-Za-z0-9_.-]+), copiado por Brida de [^\\n]+ el [0-9]{4}-[0-9]{2}-[0-9]{2}\\.",
+  "(?P<nombre>[A-Za-z0-9_.-]+) (?P<version>[A-Za-z0-9_.-]+), verificada e instalada según el registro de runtimes-locales",
+  "Qwegn (?P<version>[A-Za-z0-9_.-]+) compilado desde el código fuente \\(commit [0-9a-f]{40}\\) el [0-9]{4}-[0-9]{2}-[0-9]{2} con [^\\n]+\\.",
+  "Splash (?P<version>[A-Za-z0-9_.-]+) \\(incoai/splash\\), asset [A-Za-z0-9_.-]+ sha256 [0-9a-f]{64} \\(digest de la API de GitHub\\)\\. Descargado el [0-9]{4}-[0-9]{2}-[0-9]{2}(?:; sin ejecutar hasta confirmar #735)?\\.",
+  "megakernel-zoo EXPERIMENTAL: dangxingyu/megakernel-zoo, commit (?P<corto>[0-9a-f]{7})[0-9a-f]{33} \\(sin release ni firma\\), instalado el [0-9]{4}-[0-9]{2}-[0-9]{2}\\. Entorno con megakernel-requisitos\\.txt \\(hashes, solo wheels\\)\\. Motor [A-Za-z0-9_./-]+ verificado contra el sha256 del registro de mkserve\\.",
+  "repo: justrach/nanoattention \\(público, MIT\\)\\netiqueta: (?P<etiqueta>[A-Za-z0-9_.-]+) \\(objeto de etiqueta [0-9a-f]{40}, peel a commit\\)\\ncommit: (?P<corto>[0-9a-f]{8})[0-9a-f]{32}\\nzig: [^\\n]+\\nlean: [^\\n]+\\ncompilación: zig build (?:nano )?-Doptimize=ReleaseSafe, en [^\\n]+ de Brida[^\\n]*\\n(?:parche-local: qwen35-m1-metal-v1 [^\\n]+\\n)?binario_sha256: [0-9a-f]{64}(?:\\ntransformers: [0-9.]+ \\(requirements sha256 [0-9a-f]{64}\\))?",
+  "Magnitude (?P<version>[A-Za-z0-9_.-]+), [a-z]+://[^\\s]+\\nsha256 [0-9a-f]{64}\\nfirma Developer ID [A-Z0-9]{10} notarizada y humo superado el [0-9]{4}-[0-9]{2}-[0-9]{2}",
+  "Ollama (?P<version>[A-Za-z0-9_.-]+) \\(ollama/ollama\\), asset oficial [A-Za-z0-9_.-]+ sha256 [0-9a-f]{64} \\(digest de la API de GitHub\\)\\. Notarizado, Developer ID [A-Z0-9]{10}\\."
+ ]
+}

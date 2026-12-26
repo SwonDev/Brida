@@ -1,0 +1,12 @@
+{
+  "version_contrato": 1,
+  "estado": "error",
+  "peticion": null,
+  "repeticiones": null,
+  "efectos": [],
+  "confirmacion": null,
+  "error": {
+    "codigo": "modelo",
+    "mensaje": "ese modelo no está instalado o no tiene una plantilla de medida para esa modalidad"
+  }
+}

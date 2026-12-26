@@ -1,0 +1,139 @@
+{
+  "version_contrato": 1,
+  "plan_id": "rRLWMlBa0cf7M8KNSwHOg6nniPB0V59Y",
+  "expira_en": "2026-11-25T17:03:28+00:00",
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "hf"
+    ],
+    "peticiones_estimadas": null,
+    "coste_conocido": null
+  },
+  "lee_llavero": true,
+  "estado": "listo",
+  "entrada": {
+    "origen": "hf",
+    "valor": "bartowski/SmolLM2-135M-Instruct-GGUF"
+  },
+  "referencia": {
+    "hf": {
+      "repo": "bartowski/SmolLM2-135M-Instruct-GGUF",
+      "revision": "09816acd5d99df7be770d85ea30822623dab342c",
+      "archivo": null,
+      "para_motor": null
+    },
+    "civitai": {
+      "modelo_id": null,
+      "version_id": null,
+      "air": null
+    }
+  },
+  "clasificacion": {
+    "formato": "gguf",
+    "vision": false,
+    "tipo": "chat",
+    "motivo": "contiene archivos .gguf"
+  },
+  "archivos": [
+    {
+      "id": null,
+      "nombre": "README.md",
+      "ruta": "README.md",
+      "formato": null,
+      "cuantizacion": null,
+      "bytes": 10039,
+      "sha256": null,
+      "pickle_scan": null,
+      "virus_scan": null,
+      "principal": null
+    },
+    {
+      "id": null,
+      "nombre": "SmolLM2-135M-Instruct-Q8_0.gguf",
+      "ruta": "SmolLM2-135M-Instruct-Q8_0.gguf",
+      "formato": null,
+      "cuantizacion": null,
+      "bytes": 144811360,
+      "sha256": "5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83",
+      "pickle_scan": null,
+      "virus_scan": null,
+      "principal": null
+    }
+  ],
+  "licencia_hf": {
+    "id": "apache-2.0",
+    "fuente": "cardData.license"
+  },
+  "permisos_civitai": {
+    "allow_no_credit": null,
+    "allow_commercial_use": [],
+    "allow_derivatives": null,
+    "allow_different_license": null
+  },
+  "acceso": {
+    "gated": false,
+    "availability": null,
+    "require_auth": null,
+    "early_access_ends_at": null
+  },
+  "destino": {
+    "ruta": "/volumen-simulado/AI/huggingface/hub",
+    "volumen_montado": true,
+    "bytes_necesarios": 144821399,
+    "bytes_disponibles": null
+  },
+  "motor": {
+    "id": "llamacpp",
+    "version": "b12728",
+    "instalado": true,
+    "modalidad": "texto",
+    "instalable": null,
+    "motivo": "se prueba con cada motor instalado que lo sirve y se queda el más rápido (llamacpp, mlx-serve)",
+    "candidatos": [
+      "llamacpp",
+      "mlx-serve"
+    ]
+  },
+  "sidecar": null,
+  "compatibilidad": {
+    "cabe_ahora": true,
+    "motivo": "cabe con 32768 tokens: 2.6 GiB + wired base 4.3 ≤ techo 104.0 GiB (sin config.json: velocidad calculada suponiendo un modelo denso)",
+    "memoria_gib": 2.64,
+    "contexto": 32768,
+    "tok_s": 2331.8,
+    "kv_kib": 32,
+    "kv_fuente": "cota conservadora de 32 KiB/token (GGUF sin cabecera leída; la guardia real lo mide al dar de alta)"
+  },
+  "pasos": [
+    {
+      "id": "descargar",
+      "requiere_confirmacion": true,
+      "motivo": "archivos declarados del proveedor"
+    },
+    {
+      "id": "verificar",
+      "requiere_confirmacion": true,
+      "motivo": "sha256 por archivo"
+    },
+    {
+      "id": "probar",
+      "requiere_confirmacion": true,
+      "motivo": "prueba real antes del alta"
+    },
+    {
+      "id": "alta",
+      "requiere_confirmacion": true,
+      "motivo": "registro local del modelo"
+    }
+  ],
+  "requiere_confirmacion": true,
+  "error": null,
+  "pasos_omitidos": [
+    {
+      "id": "instalar_motor",
+      "motivo": "el estado del motor aún no se conoce; se comprobará al descargar"
+    }
+  ],
+  "huella": "bda0a852237682915a0fb044ca33982cd1aec1a3f756bb48cb33326ddfa8c228"
+}

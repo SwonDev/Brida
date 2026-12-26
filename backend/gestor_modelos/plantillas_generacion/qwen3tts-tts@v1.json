@@ -1,0 +1,56 @@
+{
+ "id": "qwen3tts-tts",
+ "version": 1,
+ "motor": "mlx-audio",
+ "tipo": "audio_voz",
+ "ejecutor": "voz",
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": true,
+ "carpeta_modelo": null,
+ "modo": "tts",
+ "familias": [
+  "qwen3_tts_custom"
+ ],
+ "requiere_prompt": true,
+ "admite_instrucciones": true,
+ "entradas_requeridas": [],
+ "descripcion": "Qwen3-TTS CustomVoice 1,7B: texto a voz con hablantes predefinidos e instrucciones de estilo.",
+ "modelo_oficial": {
+  "nombre": "Qwen3-TTS 1.7B",
+  "archivo": "Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit"
+ },
+ "parametros": {
+  "voz": {
+   "tipo": "del_modelo",
+   "lista": "voces",
+   "preferidos": [
+    "serena",
+    "ryan"
+   ]
+  },
+  "idioma": {
+   "tipo": "del_modelo",
+   "lista": "idiomas",
+   "preferidos": [
+    "spanish",
+    "auto"
+   ]
+  },
+  "velocidad": {
+   "tipo": "real",
+   "min": 0.5,
+   "max": 2.0,
+   "defecto": 1.0
+  },
+  "temperatura": {
+   "tipo": "real",
+   "min": 0.1,
+   "max": 1.5,
+   "defecto": 0.9
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ }
+}

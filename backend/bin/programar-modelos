@@ -1,0 +1,199 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Los modelos locales del perfil «programar» de Hermes, servidos por SU gestor. Idempotente.
+
+Cada harness tiene su gestor de modelos (mcode-servidor --instancia X); el de programar es
+la instancia «programar» (LaunchAgent ai.gestor-modelos-app.programar-modelos). Este script deja
+la config del perfil apuntando a él:
+
+  · el proveedor propio «local-llamacpp» → el puerto de su gestor, con los modelos del catálogo común
+    (~/.minimax/modelos-locales.json) y la ventana de cada uno; sin `extra_body`, porque el
+    gestor ya arranca cada modelo con SU muestreo (el del Qwen es el mismo que había aquí,
+    pero enviado por petición se aplicaba también a los demás);
+  · `model.*` solo si el modelo en uso es el local: se mueve el puerto y la ventana, nunca
+    el modelo elegido. Con DeepSeek u otro proveedor no se toca nada.
+
+La dirección se pone aunque Hermes esté abierto: si su gestor se ha mudado, la de antes es de otro programa. Lo demás espera a
+que se cierre (sale con 75). Si no se puede poner y el modelo en uso es el local, o si el gestor se ha mudado y no se puede leer
+la config, sale con 74 y `programar` no abre.
+
+Lee y escribe con `hermes config get --json` / `set` / `unset` por el lanzador oficial (~/.local/bin/hermes),
+así no depende de dónde tenga Hermes su venv (una actualización oficial puede moverlo), y solo toca
+lo que difiere.
+Uso: programar-modelos [--ver]
+"""
+
+from __future__ import annotations
+
+import json
+import argparse
+import os
+import subprocess
+import sys
+from urllib.parse import urlparse
+
+
+H = os.path.expanduser("~")
+PERFIL = os.environ.get("PROGRAMAR_PERFIL", f"{H}/.hermes/profiles/programar")   # otro, para pruebas
+CONFIG = f"{PERFIL}/config.yaml"
+CATALOGO = f"{H}/.minimax/modelos-locales.json"
+HERMES = [f"{H}/.local/bin/hermes"]
+PROVEEDOR = "local-llamacpp"
+PUERTOS_LOCALES_ANTIGUOS = {8770}   # el servidor propio que usaba el perfil antes de Brida
+VER = False
+SIN_DIRECCION, APLAZADA = 74, 75
+
+_dir_bin = os.path.dirname(os.path.realpath(__file__))
+for _c in (os.environ.get("GESTOR_LIB"), os.path.dirname(_dir_bin), os.path.join(os.path.dirname(_dir_bin), "lib"), f"{H}/.local/lib"):
+    if _c and os.path.isdir(os.path.join(_c, "gestor_modelos")):
+        if _c not in sys.path:
+            sys.path.insert(0, _c)
+        break
+from gestor_modelos import puertos_gestores  # noqa: E402
+
+BASE_URL = puertos_gestores.url("programar")
+
+
+def ventana(spec: dict) -> int:
+    return int(spec.get("ventana_harness") or spec.get("contexto") or 32768)
+
+
+def cambios(cfg: dict, catalogo: dict) -> list[tuple[str, str, object]]:
+    """[(accion, clave, valor)] con accion «set» o «unset»."""
+    out: list[tuple[str, str, object]] = []
+    modelos = {mid: {"context_length": ventana(spec)} for mid, spec in sorted(catalogo.items())}
+
+    proveedores = cfg.get("custom_providers") or []
+    idx = next((i for i, p in enumerate(proveedores)
+                if isinstance(p, dict) and p.get("name") == PROVEEDOR), None)
+    if idx is None:
+        idx = len(proveedores)
+        out.append(("set", f"custom_providers.{idx}",
+                    {"name": PROVEEDOR, "base_url": BASE_URL, "api_key": "local",
+                     "discover_models": False, "models": modelos}))
+    else:
+        p = proveedores[idx]
+        if p.get("base_url") != BASE_URL:
+            out.append(("set", f"custom_providers.{idx}.base_url", BASE_URL))
+        if p.get("models") != modelos:
+            out.append(("set", f"custom_providers.{idx}.models", modelos))
+        if "extra_body" in p:
+            out.append(("unset", f"custom_providers.{idx}.extra_body", None))
+        por_defecto = p.get("model")
+        if por_defecto in catalogo and p.get("context_length") != ventana(catalogo[por_defecto]):
+            out.append(("set", f"custom_providers.{idx}.context_length", ventana(catalogo[por_defecto])))
+
+    m = cfg.get("model") or {}
+    url = urlparse(str(m.get("base_url") or ""))
+    es_local = m.get("provider") == "custom" and url.hostname in ("127.0.0.1", "localhost")
+    if es_local and url.port in PUERTOS_LOCALES_ANTIGUOS | puertos_gestores.suyos("programar"):
+        if m.get("base_url") != BASE_URL:
+            out.append(("set", "model.base_url", BASE_URL))
+        elegido = m.get("default")
+        if elegido in catalogo and m.get("context_length") != ventana(catalogo[elegido]):
+            out.append(("set", "model.context_length", ventana(catalogo[elegido])))
+    return out
+
+
+def leer(clave: str, entorno: dict):
+    r = subprocess.run(HERMES + ["config", "get", "--json", clave], env=entorno, capture_output=True,
+                       text=True, timeout=120)
+    if r.returncode != 0:
+        raise RuntimeError(f"`hermes config get {clave}` falla: {(r.stderr or r.stdout).strip()[-200:]}")
+    return json.loads(r.stdout.strip() or "null")
+
+
+def escribir(accion: str, clave: str, valor, entorno: dict) -> bool:
+    orden = HERMES + ["config", accion, clave]
+    if accion == "set":
+        orden.append(valor if isinstance(valor, str) else json.dumps(valor))
+    try:
+        r = subprocess.run(orden, env=entorno, capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f"programar-modelos: falló `config {accion} {clave}`: {error}", file=sys.stderr)
+        return False
+    if r.returncode != 0:
+        print(f"programar-modelos: falló `config {accion} {clave}`: "
+              f"{(r.stderr or r.stdout).strip()[-300:]}", file=sys.stderr)
+    return r.returncode == 0
+
+
+def main() -> int:
+    entorno = {**os.environ, "HERMES_HOME": PERFIL}
+    try:
+        cfg = {clave: leer(clave, entorno) for clave in ("model", "custom_providers")}
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as e:
+        print(f"programar-modelos: no pude leer la config o el catálogo: {e}", file=sys.stderr)
+        mudado = puertos_gestores.puerto("programar") != puertos_gestores.FABRICA["programar"][0]
+        return SIN_DIRECCION if mudado and not VER else 1
+    # La dirección va antes de mirar el catálogo: no depende de él.
+    direcciones = [] if VER else [p for p in cambios(cfg, {}) if p[1].endswith(".base_url")]
+    fallidas = [clave for accion, clave, valor in direcciones if not escribir(accion, clave, valor, entorno)]
+    if "model.base_url" in fallidas:
+        return SIN_DIRECCION
+    try:
+        with open(CATALOGO, encoding="utf-8") as archivo:
+            catalogo = json.load(archivo)
+        catalogo = catalogo.get("modelos", catalogo)
+    except (OSError, ValueError) as e:
+        print(f"programar-modelos: no pude leer la config o el catálogo: {e}", file=sys.stderr)
+        return 1
+    pendientes = cambios(cfg, catalogo)
+    if VER:
+        for accion, clave, valor in pendientes:
+            print(accion, clave, "" if valor is None else json.dumps(valor, ensure_ascii=False))
+        return 0
+    resto = [p for p in pendientes if p not in direcciones]
+    if resto:
+        try:
+            from harness_mantenimiento import en_uso
+        except ImportError:
+            try:
+                from gestor_modelos.util import en_uso
+            except ImportError as exc:
+                print(
+                    f"programar-modelos: no puedo cargar la guarda de uso de Hermes ({exc}); "
+                    "actualización aplazada por seguridad",
+                    file=sys.stderr,
+                )
+                return APLAZADA
+        try:
+            hermes_activo = bool(en_uso('hermes'))
+        except Exception as exc:
+            print(
+                f"programar-modelos: error al comprobar si Hermes está en uso ({exc}); "
+                "actualización aplazada por seguridad",
+                file=sys.stderr,
+            )
+            return APLAZADA
+        if hermes_activo:
+            print('programar-modelos: Hermes en uso; actualización aplazada', file=sys.stderr)
+            return APLAZADA
+    fallos = len(fallidas)
+    for accion, clave, valor in resto:
+        try:
+            hermes_activo = bool(en_uso('hermes'))
+        except Exception as exc:
+            print(
+                f"programar-modelos: error al comprobar si Hermes está en uso ({exc}); "
+                "actualización interrumpida por seguridad",
+                file=sys.stderr,
+            )
+            return APLAZADA
+        if hermes_activo:
+            print('programar-modelos: Hermes empezó a usarse; actualización interrumpida', file=sys.stderr)
+            return APLAZADA
+        fallos += not escribir(accion, clave, valor, entorno)
+    if pendientes and not fallos:
+        print(f"programar-modelos: {len(pendientes)} ajuste(s) en {CONFIG.replace(H, '~')}")
+    return 1 if fallos else 0
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Revisa o actualiza la configuración de modelos locales de Programar.",
+                                     allow_abbrev=False)
+    parser.add_argument('--ver', action='store_true', help='Mostrar ajustes pendientes sin modificar la configuración')
+    if sys.argv[1:] == ["help"]:
+        parser.print_help()
+        raise SystemExit(0)
+    VER = parser.parse_args().ver
+    raise SystemExit(main())

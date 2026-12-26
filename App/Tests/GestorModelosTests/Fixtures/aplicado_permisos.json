@@ -1,0 +1,65 @@
+{
+  "version_contrato": 1,
+  "estado": "aplicado",
+  "plan_id": "NSW8gKim3gPTRixqQER4jourFjWZP-BX",
+  "aplicacion_id": "23d0532e13e64d4e978998639823cb0a",
+  "diagnostico": {
+    "aviso": {
+      "accion": "arreglar:permisos:4eda1f037c4f6780",
+      "origen": "asistente",
+      "severidad": "aviso",
+      "texto": "Permisos del estado: la carpeta de estado"
+    },
+    "causa_probable": "el estado del gestor tiene permisos de grupo u otros: debería ser 0700 en carpetas y 0600 en archivos",
+    "codigo": "permisos",
+    "datos": {
+      "modo_actual": 493,
+      "modo_actual_texto": "0o755",
+      "modo_esperado": 448,
+      "resumen": "la carpeta de estado",
+      "ruta": "/Volumes/DiscoTrabajo/DATOS_ANTIGUOS/Brida/tmp/pruebas-gestor/fixtures-asis01b-real/estado",
+      "tipo": "carpeta"
+    },
+    "huella": "sha256:8d89d74306de8e7fcb59dba3be2a3b8ac54c5c69642ad2017ff334e87229539f",
+    "id": "permisos:4eda1f037c4f6780",
+    "objetivo": {
+      "modo_actual": 493,
+      "modo_esperado": 448,
+      "ruta": "/Volumes/DiscoTrabajo/DATOS_ANTIGUOS/Brida/tmp/pruebas-gestor/fixtures-asis01b-real/estado",
+      "tipo": "permisos"
+    },
+    "severidad": "aviso",
+    "titulo": "Permisos del estado"
+  },
+  "pasos": [
+    {
+      "accion": "permisos.corregir",
+      "ok": true,
+      "detalle": "permisos 0o700",
+      "datos": {},
+      "efecto_parcial": false
+    }
+  ],
+  "verificacion": {
+    "ok": true,
+    "detalle": "permisos 0o700; se esperaban 0o700"
+  },
+  "deshacer": {
+    "disponible": true,
+    "huella": "sha256:2e3f27d0beb9be9db3bb5505136f94d3730edb67b24181b988cc39918d5c40b5",
+    "pasos": [
+      {
+        "orden": 1,
+        "accion": "permisos.restaurar",
+        "resumen": "Devolver los permisos anteriores (0o755)",
+        "datos": {
+          "ruta": "/Volumes/DiscoTrabajo/DATOS_ANTIGUOS/Brida/tmp/pruebas-gestor/fixtures-asis01b-real/estado",
+          "modo_actual": 493,
+          "modo_esperado": 448
+        }
+      }
+    ]
+  },
+  "aviso": null,
+  "error": null
+}

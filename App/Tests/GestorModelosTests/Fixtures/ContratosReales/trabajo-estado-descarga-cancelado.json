@@ -1,0 +1,52 @@
+{
+  "version_contrato": 1,
+  "plan_id": "1nbl_sbhsn8D4yVnUN1CWmKIMFh_6t20",
+  "job_id": "16dd9910",
+  "estado": "cancelado",
+  "paso": "cancelada (lo descargado se reaprovecha si la repites)",
+  "archivos": [
+    {
+      "nombre": "split_files/diffusion_models/z_image_turbo_bf16.safetensors",
+      "bytes_total": 12309866400,
+      "bytes_hechos": 12309866400,
+      "sha256_esperado": "2407613050b809ffdff18a4ac99af83ea6b95443ecebdf80e064a79c825574a6",
+      "sha256_verificado": true,
+      "reanudable": true,
+      "trozo_bytes": 67108864,
+      "transferencia": "rangos"
+    }
+  ],
+  "efectos": [
+    "Descargar hf"
+  ],
+  "propagacion": {
+    "automatizacion": "ai.gestor-modelos-app.modelos-autodetectar → modelos-sincronizar",
+    "estado": "desconocido",
+    "destinos": [
+      "harnesses locales"
+    ],
+    "iniciada_por_app": false
+  },
+  "cancelable": false,
+  "rollback": {
+    "disponible": false,
+    "estado": null
+  },
+  "red": {
+    "coste_conocido": null,
+    "peticiones_estimadas": null,
+    "proveedores": [
+      "hf"
+    ],
+    "usa": true
+  },
+  "lee_llavero": true,
+  "aplazado": null,
+  "requiere_confirmacion": true,
+  "confirmacion": {
+    "requerida": true,
+    "huella": null,
+    "confirmado": false
+  },
+  "error": null
+}

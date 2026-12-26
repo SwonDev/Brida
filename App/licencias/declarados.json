@@ -1,0 +1,925 @@
+{
+  "admitidas": {
+    "0BSD": "Permisiva.",
+    "Apache-2.0": "Permisiva; la misma de Brida.",
+    "BSD-2-Clause": "Permisiva.",
+    "BSD-3-Clause": "Permisiva.",
+    "BSL-1.0": "Permisiva.",
+    "CDLA-Permissive-2.0": "Permisiva, para datos.",
+    "CC0-1.0": "Dominio público.",
+    "FTL": "Permisiva con atribución; el texto viaja con Pillow.",
+    "IJG": "Permisiva con atribución; el texto viaja con Pillow.",
+    "ISC": "Permisiva.",
+    "MIT": "Permisiva.",
+    "MIT-0": "Permisiva.",
+    "MIT-CMU": "Permisiva.",
+    "MPL-2.0": "Copyleft por archivo: se distribuye sin cambios y su código es público.",
+    "OFL-1.1": "Fuentes: se incluyen sin venderlas por separado y con su licencia.",
+    "PSF-2.0": "Permisiva.",
+    "Unicode-3.0": "Permisiva.",
+    "Unlicense": "Dominio público.",
+    "X11": "Permisiva.",
+    "Zlib": "Permisiva.",
+    "blessing": "Dominio público (SQLite).",
+    "bzip2-1.0.6": "Permisiva.",
+    "libtiff": "Permisiva.",
+    "LicenseRef-marca-de-terceros": "Marca ajena usada solo para identificar a su producto; no se licencia ni se modifica.",
+    "CC-BY-4.0": "Iconos: se citan sus autores, la licencia y los cambios hechos.",
+    "LPPL-1.3c": "Fuente matemática sin modificar, con su licencia."
+  },
+  "excepciones_spdx": [
+    "LLVM-exception"
+  ],
+  "propios": [
+    "App/Sources/GestorModelos/Resources/Iconos/brida-*.svg",
+    "App/Sources/GestorModelos/Resources/Sonidos/*.aiff",
+    "App/Sources/GestorModelos/Resources/Capturas*/*",
+    "App/Sources/GestorModelos/Resources/idol_muestra.*",
+    "App/Sources/GestorModelos/Resources/malla_muestra.glb",
+    "App/Sources/GestorModelos/Resources/voz_muestra.wav",
+    "App/Resources/Sonidos/*.aiff",
+    "backend/gestor_modelos/RELEASE_VERSION",
+    "backend/gestor_modelos/fixtures_comparacion/*.png",
+    "marca/barra/**",
+    "marca/icono-final/**",
+    "marca/iconos/**",
+    "marca/logo/**",
+    "App/mcp/brida_mcp/herramientas_omp.js"
+  ],
+  "crates_propios": [
+    "brida-puerta",
+    "brida",
+    "brida-nucleo",
+    "brida-ordenes",
+    "brida-agentes",
+    "brida-prueba",
+    "brida-recinto",
+    "brida-suministro"
+  ],
+  "paquete": {
+    "ejecutables": [
+      "Contents/MacOS/Brida",
+      "Contents/Helpers/brida",
+      "Contents/Helpers/gestor-operador",
+      "Contents/PlugIns/BridaWidget.appex/Contents/MacOS/BridaWidget",
+      "Contents/PlugIns/BridaCompartir.appex/Contents/MacOS/BridaCompartir",
+      "Contents/Library/LoginItems/BridaBarra.app/Contents/MacOS/BridaBarra",
+      "Contents/Resources/herramientas/Acceso almacenamiento.app/Contents/MacOS/acceso-almacenamiento",
+      "Contents/Helpers/brida-terminal-sesion"
+    ],
+    "propios": [
+      "Contents/PkgInfo",
+      "Contents/Library/LoginItems/BridaBarra.app/Contents/PkgInfo",
+      "**/_CodeSignature/*",
+      "**/*.lproj/Localizable.strings",
+      "**/*.lproj/IdiomasZona*.strings",
+      "**/*.lproj/Utilidad*.strings",
+      "**/*.lproj/Estilos.strings",
+      "**/*.lproj/InfoPlist.strings",
+      "**/*.lproj/AppShortcuts.strings",
+      "**/*.lproj/Intents.strings",
+      "**/*.lproj/Revision.strings",
+      "**/*.lproj/ServicesMenu.strings",
+      "**/*.lproj/TareasTrabajar.strings",
+      "**/Metadata.appintents/*",
+      "Contents/Resources/Brida.help/Contents/Resources/*.lproj/*.html",
+      "Contents/Resources/Brida.help/Contents/Resources/*.lproj/search.helpindex",
+      "Contents/Resources/Assets.car",
+      "Contents/Resources/IconosColeccion/*",
+      "Contents/Resources/default.metallib",
+      "Contents/Resources/GestorModelos_GestorModelos.bundle/Contents/Resources/Assets.car",
+      "Contents/Resources/GestorModelos_GestorModelos.bundle/Contents/Resources/default.metallib",
+      "Contents/Resources/gestor-operador.manifest.json",
+      "Contents/Resources/manifiesto-brida.json",
+      "Contents/Resources/Novedades/*.md",
+      "Contents/Resources/LICENCIAS-DE-TERCEROS.txt",
+      "Contents/Resources/sbom.cdx.json",
+      "Contents/Resources/backend/rust/herramientas/original"
+    ],
+    "site_packages": [
+      "sitecustomize.py"
+    ]
+  },
+  "frases_revisadas": {
+    "Derivados de Música": "Valores calculados de una sección de la app.",
+    "Derivados de Vídeo": "Valores calculados de una sección de la app.",
+    "derivado de FocusState": "Un valor calculado del foco de SwiftUI.",
+    "derivado del `FocusState`": "Un valor calculado del foco de SwiftUI.",
+    "adapta el estado de Recomendados": "Una vista de Brida que lee el estado de otra.",
+    "archivo copiado en Finder": "El portapapeles del usuario.",
+    "Traducción de eventos del WebSocket": "Conversión de mensajes en tiempo de ejecución.",
+    "traducido como en `mcode-servidor`": "Conversión de una petición; mcode-servidor es de Brida.",
+    "traducido en InfoPlist.loctable": "Cómo traduce macOS el nombre de una app; no es código ajeno.",
+    "derivado de MiniMax H3": "Un modelo del usuario, no código.",
+    "derivado de `MiniMax` H3": "Un modelo del usuario, no código.",
+    "el port de TRELLIS.2": "Un motor que el usuario instala aparte; Brida solo conoce su consumo.",
+    "tomados como idea de Magnitude": "La idea de ofrecer un catálogo; no hay código de Magnitude.",
+    "Paquetes copiados en `App/Vendor`": "Describe la carpeta de paquetes incluidos, que se declaran uno a uno."
+  },
+  "ruedas": {
+    "h11": {
+      "licencia": "MIT"
+    },
+    "huggingface-hub": {
+      "licencia": "Apache-2.0"
+    },
+    "pypdfium2": {
+      "licencia": "BSD-3-Clause AND Apache-2.0",
+      "omitir_textos": [
+        "BUILD_LICENSES/android/",
+        "BUILD_LICENSES/cibw_musl/",
+        "BUILD_LICENSES/pbin_musl/"
+      ]
+    },
+    "pillow": {
+      "ausentes": {
+        "libimagequant": "Pillow la nombra en su inventario, pero sus ruedas se compilan sin ella.",
+        "FriBiDi": "Pillow la busca en el sistema al usarla; su rueda no la contiene."
+      }
+    },
+    "pyyaml": {
+      "licencia": "MIT"
+    },
+    "tqdm": {
+      "licencia": "MPL-2.0 AND MIT"
+    },
+    "hf-xet": {
+      "avisos": {
+        "dispatch2": "App/licencias/avisos/objc2.txt",
+        "objc2": "App/licencias/avisos/objc2.txt",
+        "objc2-core-foundation": "App/licencias/avisos/objc2.txt",
+        "objc2-encode": "App/licencias/avisos/objc2.txt",
+        "objc2-foundation": "App/licencias/avisos/objc2.txt",
+        "objc2-io-kit": "App/licencias/avisos/objc2.txt",
+        "objc2-open-directory": "App/licencias/avisos/objc2.txt",
+        "objc2-system-configuration": "App/licencias/avisos/objc2.txt"
+      }
+    }
+  },
+  "componentes": [
+    {
+      "nombre": "uv",
+      "tipo": "programa",
+      "version_de": "backend/gestor_modelos/base_dependencias.json",
+      "licencia": "MIT OR Apache-2.0",
+      "origen": "https://github.com/astral-sh/uv",
+      "textos": [
+        "App/herramientas/licencias/uv-LICENSE-MIT.txt",
+        "App/herramientas/licencias/uv-LICENSE-APACHE.txt"
+      ],
+      "binarios": [
+        "Contents/Resources/herramientas/uv",
+        "Contents/Resources/herramientas/uvx"
+      ],
+      "en_paquete": [
+        "Contents/Resources/herramientas/licencias/*"
+      ],
+      "rueda": {
+        "url": "https://files.pythonhosted.org/packages/4f/b6/53273f03693939d28b735d44d37dadd578187efefab8f91e1b3fdfb5dbfe/uv-0.14.0-py3-none-macosx_11_0_arm64.whl",
+        "sha256": "facb765f1064d5831935155ff350e181a691aeb57671edac3df03e4fc19c43ee"
+      },
+      "avisos": {
+        "archive-trait": "App/licencias/avisos/astral-codec.txt",
+        "asn1-rs-impl": "App/licencias/avisos/asn1-rs.txt",
+        "astral-mail-headers": "App/licencias/avisos/astral-mail-headers.txt",
+        "axoupdater": "App/licencias/avisos/axoupdater.txt",
+        "block2": "App/licencias/avisos/objc2.txt",
+        "difflib": "App/licencias/avisos/difflib.txt",
+        "dispatch2": "App/licencias/avisos/objc2.txt",
+        "objc2": "App/licencias/avisos/objc2.txt",
+        "objc2-encode": "App/licencias/avisos/objc2.txt",
+        "priority-queue": "App/licencias/avisos/priority-queue.txt",
+        "seahash": "App/licencias/avisos/seahash.txt",
+        "tar-codec": "App/licencias/avisos/astral-codec.txt",
+        "tar-framing": "App/licencias/avisos/astral-codec.txt"
+      }
+    },
+    {
+      "nombre": "llama.cpp (libmtmd)",
+      "tipo": "biblioteca",
+      "version": "b13712",
+      "licencia": "MIT",
+      "origen": "https://github.com/ggml-org/llama.cpp",
+      "textos": [
+        "App/herramientas/licencias/llama.cpp-LICENSE.txt"
+      ],
+      "binarios": [
+        "Contents/Resources/herramientas/sherry/libmtmd.1.dylib"
+      ]
+    },
+    {
+      "nombre": "Wuffs",
+      "tipo": "biblioteca",
+      "dentro_de": "llama.cpp (libmtmd)",
+      "licencia": "MIT OR Apache-2.0",
+      "origen": "https://github.com/google/wuffs",
+      "textos": [
+        "App/herramientas/licencias/wuffs-LICENSE.txt"
+      ]
+    },
+    {
+      "nombre": "xxHash",
+      "tipo": "biblioteca",
+      "dentro_de": "llama.cpp (libmtmd)",
+      "licencia": "BSD-2-Clause",
+      "origen": "https://github.com/Cyan4973/xxHash",
+      "textos": [
+        "App/herramientas/licencias/xxhash-LICENSE.txt"
+      ]
+    },
+    {
+      "nombre": "rotate-bits",
+      "tipo": "biblioteca",
+      "dentro_de": "llama.cpp (libmtmd)",
+      "licencia": "MIT",
+      "origen": "https://github.com/jb55/rotate-bits.h",
+      "textos": [
+        "App/herramientas/licencias/rotate-bits-LICENSE.txt"
+      ]
+    },
+    {
+      "nombre": "miniaudio",
+      "tipo": "biblioteca",
+      "dentro_de": "llama.cpp (libmtmd)",
+      "licencia": "MIT-0",
+      "origen": "https://github.com/mackron/miniaudio",
+      "textos": [
+        "App/herramientas/licencias/miniaudio-LICENSE.txt"
+      ]
+    },
+    {
+      "nombre": "CPython",
+      "tipo": "interprete",
+      "version_de": "App/python/interprete.json",
+      "licencia": "PSF-2.0",
+      "origen": "https://github.com/astral-sh/python-build-standalone",
+      "textos": [
+        "App/python/licencias/LICENSE.cpython.txt"
+      ]
+    },
+    {
+      "nombre": "bzip2",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "bzip2-1.0.6",
+      "origen": "https://sourceware.org/bzip2/",
+      "textos": [
+        "App/python/licencias/LICENSE.bzip2.txt"
+      ]
+    },
+    {
+      "nombre": "Expat",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "MIT",
+      "origen": "https://github.com/libexpat/libexpat",
+      "textos": [
+        "App/python/licencias/LICENSE.expat.txt"
+      ]
+    },
+    {
+      "nombre": "libedit",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "BSD-3-Clause",
+      "origen": "https://thrysoee.dk/editline/",
+      "textos": [
+        "App/python/licencias/LICENSE.libedit.txt"
+      ]
+    },
+    {
+      "nombre": "libffi",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "MIT",
+      "origen": "https://github.com/libffi/libffi",
+      "textos": [
+        "App/python/licencias/LICENSE.libffi.txt"
+      ]
+    },
+    {
+      "nombre": "liblzma (XZ Utils)",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "0BSD",
+      "origen": "https://github.com/tukaani-project/xz",
+      "textos": [
+        "App/python/licencias/LICENSE.liblzma.txt"
+      ]
+    },
+    {
+      "nombre": "libuuid",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "BSD-3-Clause",
+      "origen": "https://sourceforge.net/projects/libuuid/",
+      "textos": [
+        "App/python/licencias/LICENSE.libuuid.txt"
+      ]
+    },
+    {
+      "nombre": "mpdecimal",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "BSD-2-Clause",
+      "origen": "https://www.bytereef.org/mpdecimal/",
+      "textos": [
+        "App/python/licencias/LICENSE.mpdecimal.txt"
+      ]
+    },
+    {
+      "nombre": "ncurses",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "X11",
+      "origen": "https://invisible-island.net/ncurses/",
+      "textos": [
+        "App/python/licencias/LICENSE.ncurses.txt"
+      ]
+    },
+    {
+      "nombre": "OpenSSL 3",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "Apache-2.0",
+      "origen": "https://github.com/openssl/openssl",
+      "textos": [
+        "App/python/licencias/LICENSE.openssl-3.txt"
+      ]
+    },
+    {
+      "nombre": "SQLite",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "blessing",
+      "origen": "https://sqlite.org",
+      "textos": [
+        "App/python/licencias/LICENSE.sqlite.txt"
+      ]
+    },
+    {
+      "nombre": "zlib",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "Zlib",
+      "origen": "https://github.com/madler/zlib",
+      "textos": [
+        "App/python/licencias/LICENSE.zlib.txt"
+      ]
+    },
+    {
+      "nombre": "zlib-ng",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "Zlib",
+      "origen": "https://github.com/zlib-ng/zlib-ng",
+      "textos": [
+        "App/python/licencias/LICENSE.zlib-ng.txt"
+      ]
+    },
+    {
+      "nombre": "Zstandard",
+      "tipo": "biblioteca",
+      "dentro_de": "CPython",
+      "licencia": "BSD-3-Clause",
+      "origen": "https://github.com/facebook/zstd",
+      "textos": [
+        "App/python/licencias/LICENSE.zstd.txt"
+      ]
+    },
+    {
+      "nombre": "GLTFKit2",
+      "tipo": "swift",
+      "version": "0.5.15",
+      "licencia": "MIT",
+      "origen": "https://github.com/warrenm/GLTFKit2",
+      "textos": [
+        "App/licencias/avisos/GLTFKit2.txt"
+      ],
+      "binarios": [
+        "Contents/Frameworks/GLTFKit2.framework/Versions/A/GLTFKit2"
+      ],
+      "en_paquete": [
+        "Contents/Frameworks/GLTFKit2.framework/**"
+      ]
+    },
+    {
+      "nombre": "cgltf",
+      "tipo": "biblioteca",
+      "dentro_de": "GLTFKit2",
+      "licencia": "MIT",
+      "origen": "https://github.com/jkuhlmann/cgltf",
+      "textos": [
+        "App/licencias/avisos/cgltf.txt"
+      ]
+    },
+    {
+      "nombre": "KTX-Software (libktx)",
+      "tipo": "biblioteca",
+      "dentro_de": "GLTFKit2",
+      "version": "4.2.1",
+      "licencia": "Apache-2.0",
+      "origen": "https://github.com/KhronosGroup/KTX-Software",
+      "textos": [
+        "App/licencias/avisos/KTX-Software.txt",
+        "LICENSE"
+      ]
+    },
+    {
+      "nombre": "Basis Universal",
+      "tipo": "biblioteca",
+      "dentro_de": "GLTFKit2",
+      "licencia": "Apache-2.0",
+      "origen": "https://github.com/BinomialLLC/basis_universal",
+      "textos": [
+        "App/licencias/avisos/Basis-Universal.txt",
+        "LICENSE"
+      ]
+    },
+    {
+      "nombre": "Zstandard",
+      "tipo": "biblioteca",
+      "dentro_de": "GLTFKit2",
+      "version": "1.5.5",
+      "licencia": "BSD-3-Clause",
+      "origen": "https://github.com/facebook/zstd",
+      "textos": [
+        "App/python/licencias/LICENSE.zstd.txt"
+      ]
+    },
+    {
+      "nombre": "RifeMetal",
+      "tipo": "swift",
+      "version": "0.1.8",
+      "carpeta": "Vendor/RifeMetal",
+      "licencia": "Apache-2.0",
+      "origen": "https://github.com/cinemore/rife-metal",
+      "textos": [
+        "App/Vendor/RifeMetal/LICENSE"
+      ],
+      "cubre": [
+        "App/Vendor/RifeMetal/LICENSE"
+      ],
+      "en_paquete": [
+        "Contents/Resources/RifeMetal_*.bundle/**"
+      ]
+    },
+    {
+      "nombre": "Practical-RIFE",
+      "tipo": "modelo",
+      "version": "4.25",
+      "licencia": "MIT",
+      "origen": "https://github.com/hzwer/Practical-RIFE",
+      "textos": [
+        "App/Sources/GestorModelosCore/Resources/Atribuciones-RifeMetal.txt"
+      ],
+      "cubre": [
+        "App/Vendor/RifeMetal/Sources/RifeMetal/Resources/*.rmw"
+      ]
+    },
+    {
+      "nombre": "Biblioteca estándar de Rust",
+      "tipo": "biblioteca",
+      "dentro_de": "Brida",
+      "licencia": "MIT OR Apache-2.0",
+      "origen": "https://github.com/rust-lang/rust",
+      "textos": [
+        "App/licencias/avisos/Rust.txt"
+      ]
+    },
+    {
+      "nombre": "llmfit",
+      "tipo": "biblioteca",
+      "dentro_de": "Brida",
+      "version": "495ef55",
+      "licencia": "MIT",
+      "origen": "https://github.com/AlexsJones/llmfit",
+      "textos": [
+        "App/licencias/avisos/llmfit.txt"
+      ],
+      "adapta": [
+        "backend/gestor_modelos/ajuste.py",
+        "backend/gestor_modelos/hardware.py",
+        "backend/rust/brida-nucleo/src/hardware.rs",
+        "backend/rust/brida-nucleo/src/ajuste/mod.rs"
+      ]
+    },
+    {
+      "nombre": "atomic-chat-core",
+      "tipo": "biblioteca",
+      "dentro_de": "Brida",
+      "licencia": "MIT",
+      "origen": "https://github.com/AtomicBot-ai/atomic-chat-core",
+      "textos": [
+        "App/licencias/avisos/atomic-chat-core.txt"
+      ],
+      "adapta": [
+        "backend/gestor_modelos/motores.py",
+        "backend/gestor_modelos/motores_instalacion.py"
+      ]
+    },
+    {
+      "nombre": "BeautifulRust",
+      "tipo": "biblioteca",
+      "dentro_de": "Brida",
+      "licencia": "MIT",
+      "origen": "https://github.com/morganlinton/BeautifulRust",
+      "textos": [
+        "App/licencias/avisos/BeautifulRust.txt"
+      ],
+      "adapta": [
+        "backend/rust/clippy.toml",
+        "backend/rust/Cargo.toml"
+      ]
+    },
+    {
+      "nombre": "Inkling-2-Mini (cabecera de prueba, sin pesos)",
+      "tipo": "modelo",
+      "licencia": "Apache-2.0",
+      "origen": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "textos": [
+        "LICENSE"
+      ],
+      "cubre": [
+        "backend/gestor_modelos/fixtures_prueba/splash-735/headers/*.gguf"
+      ]
+    },
+    {
+      "nombre": "Departure Mono",
+      "tipo": "fuente",
+      "version": "1.500",
+      "licencia": "OFL-1.1",
+      "origen": "https://departuremono.com",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/DepartureMono-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/DepartureMono-Regular.otf"
+      ]
+    },
+    {
+      "nombre": "Inter",
+      "tipo": "fuente",
+      "version": "4.1",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/rsms/inter",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/Inter-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/Inter-Regular.ttf"
+      ]
+    },
+    {
+      "nombre": "OpenTUI Mono",
+      "tipo": "fuente",
+      "version": "1.000",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/anomalyco/opentui",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/OpenTUIMono-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/OpenTUIMono-Regular.ttf"
+      ]
+    },
+    {
+      "nombre": "Hanken Grotesk",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/marcologous/hanken-grotesk",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaHanken-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaHanken-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Instrument Sans",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/Instrument/instrument-sans",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaInstrument-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaInstrument-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Newsreader",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/productiontype/Newsreader",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaNewsreader-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaNewsreader-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Archivo",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/Omnibus-Type/Archivo",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaArchivo-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaArchivo-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Red Hat Mono",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/RedHatOfficial/RedHatFont",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaRedHatMono-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaRedHatMono-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Schibsted Grotesk",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/schibsted/schibsted-grotesk",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaSchibsted-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaSchibsted-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Shantell Sans",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/arrowtype/shantell-sans",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaShantell-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaShantell-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Atkinson Hyperlegible Next",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/googlefonts/atkinson-hyperlegible-next",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaAtkinson-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaAtkinson-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Figtree",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/erikdkennedy/figtree",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaFigtree-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaFigtree-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Rubik",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/googlefonts/rubik",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaRubik-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaRubik-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Host Grotesk",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/Element-Type/HostGrotesk",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaHost-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaHost-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Literata",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/googlefonts/literata",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaLiterata-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaLiterata-*.ttf"
+      ]
+    },
+    {
+      "nombre": "Gloock",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/duartp/gloock",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaGloock-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaGloock-*.ttf"
+      ]
+    },
+    {
+      "nombre": "VT323",
+      "tipo": "fuente",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/google/fonts/tree/main/ofl/vt323",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaVT323-OFL.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Fuentes/BridaVT323-*.ttf"
+      ]
+    },
+    {
+      "nombre": "pixelarticons",
+      "tipo": "iconos",
+      "version": "2.4.2",
+      "licencia": "MIT",
+      "origen": "https://github.com/halfmage/pixelarticons",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Iconos/pixelarticons-LICENSE.txt"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Iconos/px-*.svg"
+      ]
+    },
+    {
+      "nombre": "lobe-icons",
+      "tipo": "iconos",
+      "licencia": "MIT",
+      "origen": "https://github.com/lobehub/lobe-icons",
+      "textos": [
+        "App/licencias/avisos/lobe-icons.txt"
+      ]
+    },
+    {
+      "nombre": "Marcas de modelos y motores",
+      "tipo": "marcas",
+      "licencia": "LicenseRef-marca-de-terceros",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/Logos/LICENCIAS.md"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/Logos/*.png"
+      ],
+      "nombrados_en": "App/Sources/GestorModelos/Resources/Logos/LICENCIAS.md"
+    },
+    {
+      "nombre": "Marcas de harnesses",
+      "tipo": "marcas",
+      "licencia": "LicenseRef-marca-de-terceros",
+      "textos": [
+        "App/Sources/GestorModelos/Resources/HarnessLogos/LICENCIAS-HARNESS.md"
+      ],
+      "cubre": [
+        "App/Sources/GestorModelos/Resources/HarnessLogos/*.png"
+      ],
+      "nombrados_en": "App/Sources/GestorModelos/Resources/HarnessLogos/LICENCIAS-HARNESS.md"
+    },
+    {
+      "nombre": "Tern",
+      "tipo": "programa",
+      "bloqueo": "backend/terminal",
+      "licencia": "MIT",
+      "origen": "https://github.com/stencil-hq/tern",
+      "textos": [
+        "App/licencias/avisos/tern/LICENSE.txt"
+      ],
+      "binarios": [
+        "Contents/Frameworks/libbrida_terminal.dylib"
+      ],
+      "avisos": {
+        "https://github.com/AccessKit/accesskit": "App/licencias/avisos/accesskit.txt",
+        "https://github.com/dropbox/rust-alloc-no-stdlib": "App/licencias/avisos/alloc-stdlib.txt",
+        "https://github.com/LukasKalbertodt/atomig": "App/licencias/avisos/atomig.txt",
+        "https://github.com/madsmtm/objc2": "App/licencias/avisos/objc2.txt",
+        "https://github.com/mlua-rs/mlua": "App/licencias/avisos/mlua.txt",
+        "https://github.com/Nugine/simd": "App/licencias/avisos/simd.txt",
+        "https://github.com/servo/stylo": "App/licencias/avisos/mpl-2.0.txt"
+      }
+    },
+    {
+      "nombre": "Código adaptado en Tern (Chromium, Taffy, ProseMirror, KTX y otros)",
+      "tipo": "biblioteca",
+      "dentro_de": "Tern",
+      "licencia": "BSD-3-Clause AND MIT AND Apache-2.0",
+      "origen": "https://github.com/stencil-hq/tern",
+      "textos": [
+        "App/licencias/avisos/tern/codigo-adaptado.txt",
+        "LICENSE"
+      ]
+    },
+    {
+      "nombre": "Gramáticas de two-face",
+      "tipo": "biblioteca",
+      "dentro_de": "Tern",
+      "licencia": "MIT AND Apache-2.0",
+      "origen": "https://codeberg.org/CosmicHarper/two-face",
+      "textos": [
+        "App/licencias/avisos/tern/gramaticas-two-face.txt"
+      ]
+    },
+    {
+      "nombre": "Gramáticas añadidas por Tern",
+      "tipo": "biblioteca",
+      "dentro_de": "Tern",
+      "licencia": "MIT AND Apache-2.0 AND Unlicense",
+      "origen": "https://github.com/stencil-hq/tern/tree/main/lib/highlight/src/syntaxes",
+      "textos": [
+        "App/licencias/avisos/tern/gramaticas-propias.txt"
+      ]
+    },
+    {
+      "nombre": "Symbols Nerd Font",
+      "tipo": "fuente",
+      "dentro_de": "Tern",
+      "licencia": "MIT AND CC-BY-4.0 AND OFL-1.1 AND Apache-2.0 AND Unlicense",
+      "origen": "https://github.com/ryanoasis/nerd-fonts",
+      "textos": [
+        "App/licencias/avisos/tern/simbolos-nerd-fonts.txt"
+      ]
+    },
+    {
+      "nombre": "Geist",
+      "tipo": "fuente",
+      "dentro_de": "Tern",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/vercel/geist-font",
+      "textos": [
+        "App/licencias/avisos/tern/Geist-OFL.txt"
+      ]
+    },
+    {
+      "nombre": "Ioskeley Mono",
+      "tipo": "fuente",
+      "dentro_de": "Tern",
+      "licencia": "OFL-1.1",
+      "origen": "https://github.com/ahatem/IoskeleyMono",
+      "textos": [
+        "App/licencias/avisos/tern/IoskeleyMono-OFL.txt"
+      ]
+    },
+    {
+      "nombre": "Excalifont",
+      "tipo": "fuente",
+      "dentro_de": "Tern",
+      "licencia": "OFL-1.1",
+      "origen": "https://plus.excalidraw.com/excalifont",
+      "textos": [
+        "App/licencias/avisos/tern/Excalifont-OFL.txt"
+      ]
+    },
+    {
+      "nombre": "Latin Modern Math",
+      "tipo": "fuente",
+      "dentro_de": "Tern",
+      "version": "1.959",
+      "licencia": "LPPL-1.3c",
+      "origen": "https://www.gust.org.pl/projects/e-foundry/lm-math",
+      "textos": [
+        "App/licencias/avisos/tern/GUST-FONT-LICENSE.txt"
+      ]
+    },
+    {
+      "nombre": "Lucide",
+      "tipo": "iconos",
+      "dentro_de": "Tern",
+      "licencia": "ISC",
+      "origen": "https://lucide.dev",
+      "textos": [
+        "App/licencias/avisos/tern/iconos.txt"
+      ]
+    },
+    {
+      "nombre": "Logotipos de proveedores",
+      "tipo": "marcas",
+      "dentro_de": "Tern",
+      "licencia": "MIT AND LicenseRef-marca-de-terceros",
+      "origen": "https://github.com/lobehub/lobe-icons",
+      "textos": [
+        "App/licencias/avisos/tern/iconos-de-proveedores.txt"
+      ]
+    }
+  ]
+}

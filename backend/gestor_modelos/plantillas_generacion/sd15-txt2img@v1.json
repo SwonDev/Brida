@@ -1,0 +1,173 @@
+{
+ "id": "sd15-txt2img",
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "familias": [
+  "sd15"
+ ],
+ "descripcion": "SD 1.5 (checkpoint de un solo archivo): texto a imagen.",
+ "admite_negativo": true,
+ "carpeta_modelo": "checkpoints",
+ "modelo_oficial": {
+  "nombre": "Stable Diffusion 1.5"
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 1536,
+   "multiplo": 8,
+   "defecto": 512
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 1536,
+   "multiplo": 8,
+   "defecto": 512
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 100,
+   "defecto": 25
+  },
+  "cfg": {
+   "tipo": "real",
+   "min": 0.0,
+   "max": 30.0,
+   "defecto": 7.0
+  },
+  "sampler": {
+   "tipo": "lista",
+   "valores": [
+    "euler",
+    "euler_ancestral",
+    "heun",
+    "dpm_2",
+    "dpmpp_2m",
+    "dpmpp_2m_sde",
+    "dpmpp_sde",
+    "dpmpp_3m_sde",
+    "lcm",
+    "ddim",
+    "uni_pc"
+   ],
+   "defecto": "dpmpp_2m"
+  },
+  "scheduler": {
+   "tipo": "lista",
+   "valores": [
+    "normal",
+    "karras",
+    "exponential",
+    "sgm_uniform",
+    "simple",
+    "beta"
+   ],
+   "defecto": "karras"
+  },
+  "seed": {
+   "tipo": "semilla"
+  },
+  "lote": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 4,
+   "defecto": 1
+  }
+ },
+ "grafo": {
+  "1": {
+   "class_type": "CheckpointLoaderSimple",
+   "inputs": {
+    "ckpt_name": "$modelo"
+   }
+  },
+  "2": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "$prompt",
+    "clip": [
+     "1",
+     1
+    ]
+   }
+  },
+  "3": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "$negativo",
+    "clip": [
+     "1",
+     1
+    ]
+   }
+  },
+  "4": {
+   "class_type": "EmptyLatentImage",
+   "inputs": {
+    "width": "$ancho",
+    "height": "$alto",
+    "batch_size": "$lote"
+   }
+  },
+  "5": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "positive": [
+     "2",
+     0
+    ],
+    "negative": [
+     "3",
+     0
+    ],
+    "latent_image": [
+     "4",
+     0
+    ],
+    "seed": "$seed",
+    "steps": "$pasos",
+    "cfg": "$cfg",
+    "sampler_name": "$sampler",
+    "scheduler": "$scheduler",
+    "denoise": 1.0
+   }
+  },
+  "6": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "5",
+     0
+    ],
+    "vae": [
+     "1",
+     2
+    ]
+   }
+  },
+  "7": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "6",
+     0
+    ],
+    "filename_prefix": "$prefijo"
+   }
+  }
+ },
+ "entradas_requeridas": [],
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": true,
+ "nodo_checkpoint": "1"
+}

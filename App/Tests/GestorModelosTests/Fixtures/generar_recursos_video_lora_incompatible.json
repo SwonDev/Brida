@@ -1,0 +1,45 @@
+{
+  "version_contrato": 1,
+  "recursos": [
+    {
+      "id": "diffusion_models/huggingface/h3-test.safetensors",
+      "carpeta": "diffusion_models",
+      "motor": "comfyui",
+      "nombre": "MiniMax H3 de prueba",
+      "archivo": "h3-test.safetensors",
+      "bytes": 2048,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "familia": "h3",
+      "cuantizacion": "int8",
+      "plantillas": ["h3-t2v@v1"],
+      "verificado": true
+    },
+    {
+      "id": "loras/huggingface/h3-otra-base.safetensors",
+      "carpeta": "loras",
+      "motor": "comfyui",
+      "nombre": "LoRA H3 probada con otra base",
+      "archivo": "h3-otra-base.safetensors",
+      "bytes": 512,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "familia": "h3",
+      "plantillas": ["h3-t2v@v1"],
+      "verificado": true,
+      "compatible_con": [
+        {"modelo": "otro/checkpoint", "familia": "h3", "motivo": "Probada únicamente con otra base"}
+      ]
+    }
+  ],
+  "plantillas": [
+    {
+      "id": "h3-t2v",
+      "version": 1,
+      "motor": "comfyui",
+      "tipo": "video",
+      "modo": "txt2vid",
+      "familias": ["h3"],
+      "admite_loras": true
+    }
+  ],
+  "motores": {"comfyui": {"instalado": true}}
+}

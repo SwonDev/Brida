@@ -1,0 +1,26 @@
+{
+  "version_contrato": 1,
+  "capturado": "2026-11-27T10:28:02+0000",
+  "modelos": [
+    {
+      "id": "qwen2.5-0.5b-instruct-4bit",
+      "job_id": "c41f9580",
+      "accion": "reiniciar",
+      "estado": "completado",
+      "paso": "completado",
+      "progreso": {
+        "hechos": 3,
+        "total": 3,
+        "unidad": "pasos"
+      },
+      "contexto": 32768,
+      "mensaje": "completado",
+      "actualizado": 1795774857.3738618
+    }
+  ],
+  "red": {
+    "usa": false
+  },
+  "lee_llavero": false,
+  "error": null
+}

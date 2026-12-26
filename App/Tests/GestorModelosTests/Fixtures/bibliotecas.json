@@ -1,0 +1,14 @@
+[
+  {"ruta": "/Users/persona/Brida/AI", "rechazo": null, "rechazo_protegido": "disco_interno_protegido"},
+  {"ruta": "/Users/persona/Modelos", "rechazo": null, "rechazo_protegido": "disco_interno_protegido"},
+  {"ruta": "/Volumes/Externo/AI", "rechazo": null, "rechazo_protegido": null},
+  {"ruta": "/Volumes/Externo/Mis modelos/IA", "rechazo": null, "rechazo_protegido": null},
+  {"ruta": "/Volumes/Externo", "rechazo": "ruta_invalida", "rechazo_protegido": "ruta_invalida"},
+  {"ruta": "/Volumes/Externo/", "rechazo": "ruta_invalida", "rechazo_protegido": "ruta_invalida"},
+  {"ruta": "/", "rechazo": "ruta_invalida", "rechazo_protegido": "ruta_invalida"},
+  {"ruta": "/AI", "rechazo": "ruta_invalida", "rechazo_protegido": "ruta_invalida"},
+  {"ruta": "/Volumes", "rechazo": "ruta_invalida", "rechazo_protegido": "ruta_invalida"},
+  {"ruta": "", "rechazo": "ruta_invalida", "rechazo_protegido": "ruta_invalida"},
+  {"ruta": "Brida/AI", "rechazo": "ruta_invalida", "rechazo_protegido": "ruta_invalida"},
+  {"ruta": "/Users/persona/../otra/AI", "rechazo": "ruta_invalida", "rechazo_protegido": "ruta_invalida"}
+]
