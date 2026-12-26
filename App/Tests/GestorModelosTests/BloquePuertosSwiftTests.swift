@@ -64,7 +64,7 @@ nonisolated struct BloquePuertosSwiftTests {
     }
 
     private static func interpretePython() -> String? {
-        for candidato in ["/usr/bin/python3", "/opt/homebrew/bin/python3.12"] {
+        for candidato in ["/usr/bin/python3", PythonDePruebas.ruta] {
             if FileManager.default.fileExists(atPath: candidato) { return candidato }
         }
         return nil

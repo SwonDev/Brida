@@ -23,6 +23,7 @@ import os
 import pwd
 import re
 import unittest
+from pathlib import Path
 
 from gestor_modelos import modelo_metadatos
 
@@ -38,7 +39,9 @@ _TIPO_A_CLASE = {"String": str, "Bool": bool, "Double": (int, float), "Int": (in
 
 
 def _ruta_contrato_swift() -> str:
-    root = os.environ.get("GESTOR_APP_ROOT") or os.path.join(pwd.getpwuid(os.getuid()).pw_dir, "AI", "gestor-modelos-app")
+    propia = Path(__file__).resolve().parents[3]
+    root = os.environ.get("GESTOR_APP_ROOT") or (
+        propia if (propia / "App/Sources").is_dir() else os.path.join(pwd.getpwuid(os.getuid()).pw_dir, "AI", "gestor-modelos-app"))
     root = os.path.expanduser(root)
     ruta = os.path.join(root, "App", "Sources", "GestorModelosCore", "Contratos", "Retencion.swift")
     if not os.path.isfile(ruta):

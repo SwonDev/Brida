@@ -6,7 +6,7 @@ import os
 import re
 import time
 
-from . import idioma, motores, procesos, rutas, util
+from . import cantidades, idioma, motores, procesos, rutas, util
 from .generar_reglas import ESPERA_MAX_S, MOTORES, SIN_PESOS, Cancelado
 
 class _Trabajo:
@@ -329,6 +329,27 @@ def memoria_suficiente(necesita_bytes: int) -> tuple[bool, str]:
     if libre < necesita:
         return False, memoria.mensaje_falta_memoria(estado, necesita)
     return True, ""
+
+
+def memoria_para_hablar(necesita_bytes: int) -> tuple[bool, str]:
+    """Como `memoria_suficiente`, para una conversación de viva voz: ocupa poco, dura minutos y se apaga sola. De lo que podrían
+    crecer los chats se le guarda la mitad; con toda la reserva, dos modelos de contexto largo la impedían con 38 GB libres."""
+    cabe, motivo = memoria_suficiente(necesita_bytes)
+    if cabe or procesos.presion_memoria() not in (None, 1):
+        return cabe, motivo
+    from . import memoria
+    estado = memoria.disponible_para_generar()
+    libre = estado.get("libre_gib")
+    if libre is None or estado.get("prefill_largo"):
+        return False, motivo
+    libre += float(estado.get("reserva_chats_gib") or 0) / 2
+    necesita = necesita_bytes / 1024 ** 3
+    if libre >= necesita:
+        return True, ""
+    mayor = max(estado.get("chats") or [], key=lambda c: c.get("ocupa_gib") or 0, default=None)
+    clave = "voz_sin_memoria_apaga" if mayor else "voz_sin_memoria"
+    return False, idioma.texto(clave, hace_falta=cantidades.memoria(necesita), queda=cantidades.memoria(max(libre, 0)),
+                               nombre=(mayor or {}).get("nombre") or (mayor or {}).get("id") or "")
 
 
 def _que_apagar(estado: dict, bytes_modelo: int) -> list[str]:

@@ -116,6 +116,7 @@ final class VozAsistente {
     private let avisoDeTardanza: Duration
     private let dormir: (Duration) async throws -> Void
     private let nombreMicrofono: () -> String?
+    private let hayMicrofono: () -> Bool
     private let indicador: any IndicadorMicrofono
     /// La persona ha terminado la conversación, desde donde sea.
     @ObservationIgnored var alTerminar: () -> Void = {}
@@ -172,6 +173,7 @@ final class VozAsistente {
          ahora: @escaping () -> ContinuousClock.Instant = { .now }, avisoDeTardanza: Duration = .seconds(3),
          dormir: @escaping (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
          nombreMicrofono: @escaping () -> String? = { AVCaptureDevice.default(for: .audio)?.localizedName },
+         hayMicrofono: @escaping () -> Bool = { MicrofonoDelMac.hay },
          indicador: any IndicadorMicrofono = IndicadorMicrofonoBarra()) {
         self.chat = chat
         self.cliente = cliente
@@ -185,6 +187,7 @@ final class VozAsistente {
         self.avisoDeTardanza = avisoDeTardanza
         self.dormir = dormir
         self.nombreMicrofono = nombreMicrofono
+        self.hayMicrofono = hayMicrofono
         self.indicador = indicador
         let inicio = ahora()
         (abiertaDesde, ultimaTrama, callaDesde) = (inicio, inicio, inicio)
@@ -205,6 +208,7 @@ final class VozAsistente {
         // Se puede cerrar mientras carga, y hasta empezar otra: solo la última llega a abrir el micrófono, y solo ella para el servicio.
         func sigue() -> Bool { conversacion == esta && fase == .preparando }
         guard sigue() else { return }
+        guard hayMicrofono() else { return fallar(MicrofonoDelMac.aviso) }
         guard await pedirPermiso() else {
             if sigue() { fallar(TextosZona02d.t("voz.tiempo-real.microfono-denegado-activalo-en-ajustes-del")) }
             return
@@ -415,7 +419,7 @@ final class VozAsistente {
             } catch { continue }
         }
         rehaciendo = nil
-        fallar(TextosZona02a.t("voz.asistente.audio.fallo"))
+        fallar(hayMicrofono() ? TextosZona02a.t("voz.asistente.audio.fallo") : MicrofonoDelMac.aviso)
         await soltar()
     }
 

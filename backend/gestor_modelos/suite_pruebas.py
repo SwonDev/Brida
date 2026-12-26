@@ -87,6 +87,8 @@ def validar_raiz_temporal(ruta: str | os.PathLike, tabla_montajes=None) -> str:
 os.environ.setdefault("BRIDA_HARDWARE_GPU", "40,metal4")
 # Los programas que haya abiertos en este Mac no cuentan: cada prueba dice cuáles mira.
 os.environ.setdefault("BRIDA_PROGRAMAS_PRUEBA", "")
+# La memoria del Mac de las pruebas: la leen el gancho y el `sysctl` de `equipo_fijo`.
+os.environ.setdefault("GESTOR_PRUEBA_RAM", str(128 * 1024**3))
 _BRIDA_TMP_EXPLICITA = bool(os.environ.get("BRIDA_TMP"))
 if not _BRIDA_TMP_EXPLICITA:
     os.environ["BRIDA_TMP"] = ruta_brida_tmp(os.environ, LIB.parent)
@@ -221,6 +223,18 @@ MODULOS_CON_BIBLIOTECA = frozenset({
 })
 
 
+def equipo_fijo(hook_dir: str) -> str:
+    """Carpeta con el `sysctl` que da la memoria fijada a lo que la pregunta por el PATH; lo demás lo contesta el de macOS."""
+    carpeta = os.path.join(hook_dir, "bin")
+    orden = os.path.join(carpeta, "sysctl")
+    if not os.path.exists(orden):
+        os.makedirs(carpeta, exist_ok=True)
+        with open(orden, "w", encoding="utf-8") as f:
+            f.write('#!/bin/sh\n[ "$*" != "-n hw.memsize" ] || { echo "$GESTOR_PRUEBA_RAM"; exit; }\nexec /usr/sbin/sysctl "$@"\n')
+        os.chmod(orden, 0o755)
+    return carpeta
+
+
 def ejecutar_archivo(modulo: str, sandbox: str, base_env: dict, hook_dir: str, registro: str, carpeta: str):
     env = entorno_base(base_env)
     env["BRIDA_TMP"] = sandbox
@@ -228,6 +242,11 @@ def ejecutar_archivo(modulo: str, sandbox: str, base_env: dict, hook_dir: str, r
     gestor_prueba = os.path.join(sandbox, "pruebas-gestor", "s")   # corto: hay rutas de socket con límite
     env["GESTOR_PRUEBA"] = gestor_prueba
     env["BRIDA_PRESION_PRUEBA"] = "1"
+    # Las pruebas comparan los textos en español, esté como esté este Mac; la que mira otro idioma lo pide ella.
+    for variable in ("LC_ALL", "LC_MESSAGES", "BRIDA_IDIOMA_ORDEN", "BRIDA_IDIOMA_PERSONA"):
+        env.pop(variable, None)
+    env["LANG"] = "es_ES.UTF-8"
+    env["PATH"] = equipo_fijo(hook_dir) + os.pathsep + env.get("PATH", "/usr/bin:/bin:/usr/sbin:/sbin")
     env["PYTHONPATH"] = str(LIB)
     # TODA la suite usa una raíz dentro del sandbox: ninguna prueba abre el volumen real, ni siquiera para
     # leerlo. La guardia del hook falla el archivo si se abre algo bajo /Volumes.

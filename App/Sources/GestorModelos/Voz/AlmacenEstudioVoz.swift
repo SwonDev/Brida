@@ -108,6 +108,7 @@ final class AlmacenEstudioVoz {
     var grabando = false
     /// macOS está preguntando por el micrófono: un segundo clic no abre otra grabación.
     private(set) var pidiendoMicrofono = false
+    @ObservationIgnored var hayMicrofono: @MainActor () -> Bool = { MicrofonoDelMac.hay }
     @ObservationIgnored var pedirMicrofono: @MainActor () async -> Bool = {
         await withCheckedContinuation { continuation in
             AVCaptureDevice.requestAccess(for: .audio) { continuation.resume(returning: $0) }
@@ -629,6 +630,10 @@ final class AlmacenEstudioVoz {
         guard !grabando, !pidiendoMicrofono else { return }
         pidiendoMicrofono = true
         defer { pidiendoMicrofono = false }
+        guard hayMicrofono() else {
+            avisoMic = MicrofonoDelMac.aviso
+            return
+        }
         let concedido = await pedirMicrofono()
         guard concedido else {
             permisoMicDenegado = true

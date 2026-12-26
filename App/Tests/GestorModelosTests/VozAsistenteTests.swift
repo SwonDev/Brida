@@ -180,6 +180,7 @@ import Testing
     nonisolated final class Servicio: Sendable {
         private let anotadas = Mutex<[(orden: OrdenBackend, cancelada: Bool)]>([])
         func anotar(_ orden: OrdenBackend) { anotadas.withLock { $0.append((orden, Task.isCancelled)) } }
+        var ordenes: [OrdenBackend] { anotadas.withLock { $0.map(\.orden) } }
         var paradas: [Bool] { anotadas.withLock { $0.filter { $0.orden == .haruServicioParar }.map { !$0.cancelada } } }
         var acabaParado: Bool { anotadas.withLock { $0.last?.orden == .haruServicioParar } }
     }
@@ -190,7 +191,7 @@ import Testing
     func voz() -> VozAsistente {
         let ajustes = DefaultsDePrueba.nuevo()
         return VozAsistente(chat: chat, canal: canal, salida: salida, ajustes: ajustes, pedirPermiso: { false },
-                            ahora: { [mundo] in mundo.ahora }, avisoDeTardanza: .milliseconds(60), indicador: indicador)
+                            ahora: { [mundo] in mundo.ahora }, avisoDeTardanza: .milliseconds(60), hayMicrofono: { true }, indicador: indicador)
     }
 
     static func permiso(_ id: String = "a", porLoLeido: Bool = false, porLoOido: Bool = false, nivel: String = "accion",
@@ -474,8 +475,15 @@ import Testing
         #expect(voz.fase == .error && voz.aviso?.isEmpty == false && !chat.enVozAlta)
     }
 
+    @Test func enUnMacSinMicrofonoNoSeCargaLaVoz() async throws {
+        let voz = vozConServicio(hayMicrofono: false)
+        await voz.empezar(nombres: [])
+        #expect(voz.fase == .error && voz.aviso == TextosZona02d.t("voz.sin-microfono"))
+        #expect(servicio.ordenes.isEmpty, "cargar 10 GB para no poder oír a nadie")
+    }
+
     /// La voz con un servicio y un micrófono de mentira.
-    func vozConServicio(sherry: Bool = false) -> VozAsistente {
+    func vozConServicio(sherry: Bool = false, hayMicrofono: Bool = true) -> VozAsistente {
         let modelo = sherry ? #","modelo_asistente":{"url":"http://127.0.0.1:9/k/v1","id":"sherryomni","contexto":32768}"# : ""
         let activo = Data((#"{"version_contrato":1,"estado":"activo","url_tiempo_real":"ws://127.0.0.1:9/v1","token":"t","#
             + #""cabecera_token":"X-Gestor-Token""# + modelo + "}").utf8)
@@ -487,7 +495,7 @@ import Testing
             mundo.dejaDeVerse = $0
             return mundo
         }, ahora: { [mundo] in mundo.ahora }, dormir: { [mundo] in try await mundo.dormir($0) },
-        nombreMicrofono: { "Micrófono de prueba" }, indicador: indicador)
+        nombreMicrofono: { "Micrófono de prueba" }, hayMicrofono: { hayMicrofono }, indicador: indicador)
     }
 
     /// Una conversación ya escuchando.

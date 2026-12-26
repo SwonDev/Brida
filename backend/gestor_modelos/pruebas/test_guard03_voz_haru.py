@@ -10,6 +10,7 @@ dobles de `_cargar`/`_liberar`/`_activo`/`_elegidos`/binario/pesos y cerrojos re
 """
 from __future__ import annotations
 
+import contextlib
 import fcntl
 import io
 import json
@@ -663,11 +664,12 @@ class TestHijoReal(unittest.TestCase):
         with open(trigger, "w"):
             pass
         plazo = time.monotonic() + 10
-        while not os.path.isfile(marker):
+        evidencia = None
+        while evidencia is None:                 # el archivo existe un momento antes de tener dentro lo que escribe el hijo
             self.assertLess(time.monotonic(), plazo, "el hijo no escribió la evidencia de herencia del fd")
             time.sleep(0.05)
-        with open(marker) as f:
-            evidencia = json.load(f)
+            with contextlib.suppress(OSError, ValueError), open(marker) as f:
+                evidencia = json.load(f)
         self.assertEqual(evidencia.get("herencia"), "tomado",
                          "mientras el hijo hereda el fd, el cerrojo debe estar tomado")
         self.assertEqual(evidencia.get("liberacion"), "libre",

@@ -89,7 +89,7 @@ nonisolated struct AlmacenamientoContratoRaizTests {
                                     + revisados.joined(separator: " ; ")
                                     + ". Solución: exporta BRIDA_BACKEND_ROOT, GESTOR_APP_ROOT o BRIDA_BORRADOR_ROOT, "
                                     + "o corre las pruebas desde el repo o un borrador (árbol con backend/gestor_modelos)"))
-        let python = URL(fileURLWithPath: "/opt/homebrew/bin/python3.12")
+        let python = URL(fileURLWithPath: PythonDePruebas.ruta)
         try #require(FileManager.default.isExecutableFile(atPath: python.path), "falta el intérprete del backend")
         let casos = Self.casos
         let codigo = """

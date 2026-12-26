@@ -90,7 +90,7 @@ struct BandaVozAsistente: View {
                 Text(voz.titulo).font(Estilo.encabezado).foregroundStyle(voz.fase == .error ? Estilo.estadoError : Estilo.texto)
                     .contentTransition(.opacity)
                 Text(verbatim: detalle).font(Estilo.descripcion).foregroundStyle(Estilo.textoSecundario)
-                    .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(voz.fase == .error ? 5 : 2).fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if !voz.activa {

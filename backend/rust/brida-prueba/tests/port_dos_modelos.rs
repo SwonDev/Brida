@@ -126,7 +126,12 @@ fn responder(mut conexion: TcpStream, modelo: &str, medida: &Medida) {
     } else {
         let en_curso = medida.ahora.fetch_add(1, Ordering::SeqCst) + 1;
         medida.maximo.fetch_max(en_curso, Ordering::SeqCst);
-        thread::sleep(Duration::from_millis(1_200));
+        // Espera al otro chat, que en un Mac lento tarda en llegar; si no llega, es que no conviven.
+        let fin = Instant::now() + Duration::from_secs(3);
+        while medida.maximo.load(Ordering::SeqCst) < 2 && Instant::now() < fin {
+            thread::sleep(Duration::from_millis(5));
+        }
+        thread::sleep(Duration::from_millis(50));
         medida.ahora.fetch_sub(1, Ordering::SeqCst);
         json!({"modelo": modelo_pedido}).to_string().into_bytes()
     };
@@ -329,7 +334,7 @@ enum TipoChat {
 fn pedir_chat(puerto: u16, modelo: &str, tipo: TipoChat) -> Vec<u8> {
     let mut conexion = TcpStream::connect(("127.0.0.1", puerto)).expect("conexión HTTP local");
     conexion
-        .set_read_timeout(Some(Duration::from_secs(6)))
+        .set_read_timeout(Some(Duration::from_secs(20)))
         .expect("timeout HTTP local");
     let cuerpo = json!({
         "model": modelo,

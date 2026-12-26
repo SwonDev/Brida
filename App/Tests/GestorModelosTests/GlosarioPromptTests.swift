@@ -689,7 +689,7 @@ struct GlosarioPromptTests {
         try codigoServidor.write(to: scriptServidor, atomically: true, encoding: .utf8)
 
         let servidor = Process()
-        servidor.executableURL = URL(fileURLWithPath: "/opt/homebrew/bin/python3.12")
+        servidor.executableURL = URL(fileURLWithPath: PythonDePruebas.ruta)
         servidor.arguments = [scriptServidor.path, archivoPuerto.path, archivoRegistro.path]
         servidor.environment = [
             "HOME": sandbox.path,

@@ -105,7 +105,7 @@ jobs:
   app:
     name: App en Swift
     runs-on: xcode-27
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -116,7 +116,11 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/brida/tmp" "$RUNNER_TEMP/brida/builds"
           export BRIDA_DATA_ROOT="$RUNNER_TEMP/brida" BRIDA_TMP="$RUNNER_TEMP/brida/tmp" BRIDA_BUILDS="$RUNNER_TEMP/brida/builds"
-          swift test --package-path App --only-use-versions-from-resolved-file
+          # Varias pruebas hablan con el servicio y usan este Python.
+          sh App/python/preparar.sh "$RUNNER_TEMP/python-brida"
+          export BRIDA_PYTHON_DESARROLLO="$RUNNER_TEMP/python-brida/bin/python3"
+          # De una en una: con los pocos núcleos del ejecutor, miles a la vez se esperan unas a otras y no acaban.
+          swift test --package-path App --only-use-versions-from-resolved-file --no-parallel
 
   terminal:
     name: Terminal

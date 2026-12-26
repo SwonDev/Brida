@@ -43,7 +43,7 @@ from .generar_familias import (  # noqa: F401
 from .generar_turno import (  # noqa: F401
     _Trabajo, _cerrojo_motor, SERVICIO_TURNO_ESPERA_S, cerrojo_de_servicio, soltar_cerrojo_servicio,
     motor_ocupado, en_uso, FAMILIAS_MEMORIA, SIN_MEDIR_COMFYUI, _familia_memoria, _geometria_de_la_receta,
-    _bytes_en_mps, necesidad_bytes, memoria_suficiente, _espera_cola, _turno,
+    _bytes_en_mps, necesidad_bytes, memoria_suficiente, memoria_para_hablar, _espera_cola, _turno,
 )
 from .generar_recursos import (  # noqa: F401
     CARPETAS_CACHE_VIDEO, _base_modelo, _es_repo_por_componentes, _revisiones_de_cache, _no_responde,

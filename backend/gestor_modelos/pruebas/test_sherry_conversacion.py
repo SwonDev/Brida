@@ -103,6 +103,20 @@ class TestArranque(ConServicio):
             sal, conf = self.iniciar(**cambios)
             self.assertEqual((sal["estado"], (sal["error"] or {}).get("codigo"), conf), ("parado", "entrada", {}), cambios)
 
+    def test_dos_chats_de_contexto_largo_no_impiden_hablar_y_si_falta_sitio_dice_cual_apagar(self):
+        gib = 1024 ** 3
+        estado = {"disponible_gib": 38.5, "bruto_gib": 38.5, "margen_gib": 8, "reserva_chats_gib": 20.7, "libre_gib": 9.8,
+                  "prefill_largo": None, "chats": [{"id": "a", "nombre": "Glimmer", "ocupa_gib": 20.9, "crecimiento_gib": 19.5},
+                                                   {"id": "b", "nombre": "Qwen4", "ocupa_gib": 36, "crecimiento_gib": 1.2}]}
+        with mock.patch("gestor_modelos.memoria.disponible_para_generar", lambda: estado), \
+                mock.patch("gestor_modelos.procesos.presion_memoria", return_value=1) as presion:
+            self.assertFalse(generar.memoria_suficiente(int(10.1 * gib))[0], "una imagen sigue guardando toda la reserva")
+            self.assertEqual(generar.memoria_para_hablar(int(10.1 * gib)), (True, ""))
+            cabe, motivo = generar.memoria_para_hablar(25 * gib)
+            self.assertEqual((cabe, "Apaga «Qwen4»" in motivo), (False, True), motivo)
+            presion.return_value = 2
+            self.assertFalse(generar.memoria_para_hablar(gib)[0], "con la memoria apurada no se arranca nada")
+
     def test_sin_memoria_o_sin_pesos_no_arranca(self):
         sal, conf = self.iniciar(memoria=lambda b: (False, "poca memoria"))
         self.assertEqual((sal["estado"], conf), ("aplazado", {}))

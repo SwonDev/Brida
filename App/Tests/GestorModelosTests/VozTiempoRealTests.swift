@@ -100,6 +100,13 @@ struct VozTiempoRealTests {
         #expect(OrdenBackend.esDenegada(["voz-servicio", "estado", "--json"]) == false)
     }
 
+    @Test("La app espera más que el servicio a que cargue un modelo, y si no llega lo dice")
+    func plazos() {
+        for orden in [OrdenBackend.vozServicioIniciar, .vozServicioIniciarTTS] { #expect(orden.tiempoMaximo ?? .zero > .seconds(180)) }
+        for orden in [OrdenBackend.haruServicioIniciar, .vlmServicioIniciar] { #expect(orden.tiempoMaximo ?? .zero > .seconds(300)) }
+        #expect(AlmacenVozTiempoReal.texto(RunnerError.tiempoAgotado) == TextosZona02d.t("voz.tarda-demasiado"))
+    }
+
     @Test("La respuesta real del CLI se decodice sin inventar campos")
     func estadosReales() throws {
         let voxtral = try estado("voz_servicio_estado_real")

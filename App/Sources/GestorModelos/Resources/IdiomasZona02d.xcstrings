@@ -53786,6 +53786,54 @@
         }
       }
     },
+    "voz.sin-microfono": {
+      "comment": "",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Mac has no microphone connected. Connect a headset, a camera or a microphone, and try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este Mac no tiene ningún micrófono conectado. Conecta unos auriculares, una cámara o un micrófono, y vuelve a intentarlo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台 Mac 没有连接麦克风。请连接耳机、摄像头或麦克风，然后重试。"
+          }
+        }
+      }
+    },
+    "voz.tarda-demasiado": {
+      "comment": "",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice took too long to load. Try again: it’s faster the second time."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La voz ha tardado demasiado en cargar. Vuelve a intentarlo: la segunda vez va más rápido."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音加载时间过长。请重试：第二次会更快。"
+          }
+        }
+      }
+    },
     "voz.tiempo-real.no-se-pudo-iniciar-el-servicio": {
       "comment": "",
       "extractionState": "manual",

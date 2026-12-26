@@ -223,6 +223,11 @@ final class AlmacenVozTiempoReal {
                 return
             }
         }
+        guard MicrofonoDelMac.hay else {
+            fase = .error
+            aviso = MicrofonoDelMac.aviso
+            return
+        }
         let concedido = await withCheckedContinuation { continuation in
             AVCaptureDevice.requestAccess(for: .audio) { concedido in
                 continuation.resume(returning: concedido)
@@ -915,6 +920,8 @@ final class AlmacenVozTiempoReal {
 
     static func texto(_ error: Error) -> String {
         if case let ErrorBackend.fallo(_, mensaje) = error { return mensaje }
+        if case RunnerError.tiempoAgotado = error { return TextosZona02d.t("voz.tarda-demasiado") }
+        if case ErrorVozTiempoReal.formatoEntrada = error { return MicrofonoDelMac.aviso }
         return TextosZona02d.t("voz.tiempo-real.no-se-pudo-iniciar-el-servicio")
     }
 }

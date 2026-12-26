@@ -1,4 +1,4 @@
-**0.1.1** fixes warnings about missing parts in models that are complete. If you already have Brida, it updates itself.
+**0.1.2** makes talking to the Assistant clearer: it says when your Mac has no microphone, and it fits with two large models running. If you already have Brida, it updates itself.
 
 Brida lets you find, install, run and create with AI models on your Mac, from one app.
 
@@ -17,10 +17,10 @@ Brida lets you find, install, run and create with AI models on your Mac, from on
 
 | File | What it is for |
 | --- | --- |
-| `Brida-0.1.1.dmg` | Installing Brida. Mac with Apple silicon, macOS 27 or later |
+| `Brida-0.1.2.dmg` | Installing Brida. Mac with Apple silicon, macOS 27 or later |
 | `SHA256SUMS` | Checking the download |
-| `Brida-0.1.1.zip` and `.sig` | Used by Brida to update itself. You don’t need them |
-| `Brida-0.1.1.cdx.json` | Inventory of components (CycloneDX) |
+| `Brida-0.1.2.zip` and `.sig` | Used by Brida to update itself. You don’t need them |
+| `Brida-0.1.2.cdx.json` | Inventory of components (CycloneDX) |
 
 **First launch.** This version is not notarized by Apple, so macOS blocks it once. That means Apple hasn’t checked it, not that it found a problem. Open Brida, click **Done** in the alert and go to **System Settings → Privacy & Security → Open Anyway**. [Step by step](https://github.com/SwonDev/Brida/blob/main/docs/INSTALL.md#first-launch).
 
@@ -36,7 +36,7 @@ Brida lets you find, install, run and create with AI models on your Mac, from on
 
 ## Español
 
-La **0.1.1** corrige avisos de que faltaba algo en modelos que están enteros. Si ya tienes Brida, se actualiza sola.
+La **0.1.2** deja más claro cómo hablar con el Asistente: dice si tu Mac no tiene micrófono y cabe con dos modelos grandes encendidos. Si ya tienes Brida, se actualiza sola.
 
 Brida sirve para encontrar, instalar, usar y crear con modelos de IA en tu Mac, desde una sola app.
 
@@ -49,7 +49,7 @@ Brida sirve para encontrar, instalar, usar y crear con modelos de IA en tu Mac, 
 - Hablar con el Asistente de viva voz. La primera vez, Brida descarga lo que hace falta, con Cohere Transcribe para entenderte.
 - Usar tus modelos desde otros programas, como Claude Code o Codex.
 
-**Descarga** `Brida-0.1.1.dmg` y `SHA256SUMS`. Hace falta un Mac con Apple Silicon y macOS 27 o posterior. Los demás archivos son para el actualizador y para quien quiera revisar los componentes.
+**Descarga** `Brida-0.1.2.dmg` y `SHA256SUMS`. Hace falta un Mac con Apple Silicon y macOS 27 o posterior. Los demás archivos son para el actualizador y para quien quiera revisar los componentes.
 
 **Primera apertura.** Esta versión no está notarizada por Apple, así que macOS la bloquea una vez. Quiere decir que Apple no la ha revisado, no que haya encontrado un problema. Abre Brida, pulsa **Aceptar** en el aviso y ve a **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente**. [Paso a paso](https://github.com/SwonDev/Brida/blob/main/docs/INSTALL.es.md#primera-apertura).
 
@@ -65,7 +65,7 @@ Brida sirve para encontrar, instalar, usar y crear con modelos de IA en tu Mac, 
 
 ## 简体中文
 
-**0.1.1** 修正了模型明明完整却提示缺少内容的问题。如果你已经安装了 Brida，它会自动更新。
+**0.1.2** 让与助手对话更清楚：Mac 没有麦克风时会说明，并且同时运行两个大模型时也能对话。如果你已经安装了 Brida，它会自动更新。
 
 Brida 让你在 Mac 上查找、安装、运行 AI 模型并用它们创作，一个应用全部搞定。
 
@@ -78,7 +78,7 @@ Brida 让你在 Mac 上查找、安装、运行 AI 模型并用它们创作，�
 - 直接用语音与助手对话。首次使用时，Brida 会下载所需内容，并由 Cohere Transcribe 听懂你说的话。
 - 在其他程序中使用你的模型，例如 Claude Code 或 Codex。
 
-**下载** `Brida-0.1.1.dmg` 和 `SHA256SUMS`。需要配备 Apple 芯片的 Mac 和 macOS 27 或更高版本。其他文件供自动更新使用，以及供想检查组件的人使用。
+**下载** `Brida-0.1.2.dmg` 和 `SHA256SUMS`。需要配备 Apple 芯片的 Mac 和 macOS 27 或更高版本。其他文件供自动更新使用，以及供想检查组件的人使用。
 
 **首次打开。** 这个版本未经 Apple 公证，因此 macOS 会阻止一次。这表示 Apple 没有检查过它，而不是发现了问题。打开 Brida，在提醒中点按**完成**，然后前往**系统设置 → 隐私与安全性 → 仍要打开**。[详细步骤](https://github.com/SwonDev/Brida/blob/main/docs/INSTALL.zh-Hans.md#首次打开)。
 

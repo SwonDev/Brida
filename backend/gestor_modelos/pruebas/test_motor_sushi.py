@@ -19,6 +19,7 @@ import os
 import re
 import shutil
 import stat
+import sys
 import tempfile
 import unittest
 import urllib.error
@@ -85,8 +86,7 @@ exit 0
 
 # Servidor simulado para la prueba de punta a punta del cableado: responde /health y /v1/models con el nombre de la
 # carpeta que recibe en --model, igual que Sushi con el id del catálogo. No carga pesos.
-SERVIDOR_FALSO = """#!/opt/homebrew/bin/python3.12
-import json, os, sys
+SERVIDOR_FALSO = f"#!{sys.executable}\n" + """import json, os, sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 args = sys.argv[1:]

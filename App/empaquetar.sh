@@ -1547,7 +1547,10 @@ for ejecutable in "$APP/Contents/MacOS/Brida" "$AYUDANTE/Contents/MacOS/BridaBar
                   "$APP/Contents/PlugIns/BridaCompartir.appex/Contents/MacOS/BridaCompartir"; do
     /usr/bin/xcrun strip -S "$ejecutable" || exit 1
 done
-if [ "$CONFIG" = release ] && CON_RUTA="$(LC_ALL=C /usr/bin/grep -rlF "$HOME/" "$APP")"; then
+# En los ejecutores de GitHub, la cuenta es la misma con la que se compilan allí muchas piezas ajenas: se busca la carpeta del proyecto.
+RUTA_PROPIA="$HOME/"
+[ "$HOME" != /Users/runner ] || RUTA_PROPIA="${ROOT%/*}/"
+if [ "$CONFIG" = release ] && CON_RUTA="$(LC_ALL=C /usr/bin/grep -rlF "$RUTA_PROPIA" "$APP")"; then
     echo "error: la app lleva rutas de este Mac en:" >&2
     printf '%s\n' "$CON_RUTA" | sed "s#^$APP/#  #" >&2
     exit 1

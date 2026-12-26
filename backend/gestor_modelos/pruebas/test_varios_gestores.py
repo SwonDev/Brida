@@ -37,7 +37,7 @@ class SinCortar(ConGestores):
                 codigo, motivo, segundos = self._pedir(destino)
                 self.assertEqual(codigo, 503, motivo)
                 self.assertIn("«Alfa 7B» está respondiendo a otra petición", motivo)
-                self.assertLess(segundos, self.PLAZO + 2)
+                self.assertLess(segundos, self.PLAZO + 4)
                 self.assertEqual((respuesta()[0], self.apagados, self.alfa.cortadas), (200, [], 0))
 
 

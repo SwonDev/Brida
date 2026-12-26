@@ -32,7 +32,8 @@ preparar_rust() {
     # Un gestor de paquetes deja rustup en su propia carpeta: entonces ya está en el PATH.
     export RUSTUP_TOOLCHAIN="$RUST_CANAL" PATH="$CARGO_HOME/bin:$PATH"
     command -v rustup >/dev/null || fallar "falta rustup: https://rustup.rs"
-    rustc -vV >/dev/null 2>&1 || rustup toolchain install "$RUST_CANAL" --profile minimal --component clippy,rustfmt >&2
+    # Se pregunta por clippy y no por rustc: preguntar por rustc ya lo instala, pero sin las piezas que piden las pruebas.
+    rustup component list --toolchain "$RUST_CANAL" --installed 2>/dev/null | grep '^clippy' >/dev/null || rustup toolchain install "$RUST_CANAL" --profile minimal --component clippy,rustfmt >&2
     [ "$(rustc -vV | sed -n 's/^commit-hash: //p')" = "$RUST_REVISION" ] || fallar "el Rust $RUST_CANAL no es el esperado"
 }
 

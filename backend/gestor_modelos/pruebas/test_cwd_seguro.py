@@ -397,7 +397,7 @@ class TestCwdSeguro(unittest.TestCase):
             dirs[:] = [d for d in dirs if d != "__pycache__"]
             for archivo in archivos:
                 ruta_archivo = Path(raiz, archivo)
-                if "pruebas" in ruta_archivo.parts:
+                if "pruebas" in ruta_archivo.parts or ruta_archivo.suffix == ".rs":   # lo de Rust lo miran sus pruebas
                     continue
                 relativo = str(ruta_archivo.relative_to(backend))
                 try:

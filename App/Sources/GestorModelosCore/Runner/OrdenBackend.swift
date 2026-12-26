@@ -860,6 +860,9 @@ extension OrdenBackend {
         case .generarComponentes: return .seconds(120)
         // Encender un modelo grande y esperar su turno puede llevar minutos; escribir, hasta 300 s más.
         case .textoEstudio: return .seconds(900)
+        // La primera vez, cargar el modelo lleva más de medio minuto. El servicio lo corta antes: a los 180 s la voz y a los 300 los demás.
+        case .vozServicioIniciar, .vozServicioIniciarTTS: return .seconds(210)
+        case .haruServicioIniciar, .vlmServicioIniciar: return .seconds(330)
         case .busquedaWeb: return .seconds(40)
         // El backend acota la descripción a su propio plazo (300 s por defecto); 600 s
         // dejan que llegue su error tipado «plazo» antes de que la app corte.

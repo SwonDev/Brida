@@ -260,8 +260,43 @@ def _cargar_sitecustomize_original():
         return
 
 
+def _fijar_equipo(ram: int):
+    """El Mac de las pruebas: esta memoria y sitio en el disco, tenga lo que tenga el que las pasa."""
+    import importlib.abc, importlib.machinery, shutil
+
+    class Procesos(importlib.abc.MetaPathFinder):
+        def find_spec(self, nombre, ruta=None, destino=None):
+            if nombre != "gestor_modelos.procesos":
+                return None
+            spec = importlib.machinery.PathFinder.find_spec(nombre, ruta)
+            if spec is None:
+                return None
+            cargar = spec.loader.exec_module
+
+            def exec_module(modulo):
+                cargar(modulo)
+                leer = modulo.sysctl_u64
+                modulo.sysctl_u64 = lambda clave: ram if clave == "hw.memsize" else leer(clave)
+                modulo._RAM = ram
+
+            spec.loader.exec_module = exec_module
+            return spec
+
+    sys.meta_path.insert(0, Procesos())
+    uso, holgura = shutil.disk_usage, 500 * 10**9
+
+    def disk_usage(ruta):
+        real = uso(ruta)
+        falta = max(0, holgura - real.free)
+        return type(real)(real.total + falta, real.used, real.free + falta)
+
+    shutil.disk_usage = disk_usage
+
+
 if os.environ.get("GESTOR_GUARDA_REGISTRO"):
     sys.addaudithook(_gancho)
+if os.environ.get("GESTOR_PRUEBA_RAM"):
+    _fijar_equipo(int(os.environ["GESTOR_PRUEBA_RAM"]))
 _cargar_sitecustomize_original()
 '''
 

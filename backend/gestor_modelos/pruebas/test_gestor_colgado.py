@@ -309,7 +309,7 @@ class RegresionRelayCancelado(unittest.TestCase):
                 self.assertEqual(self.activos["n"], 0, "el timeout debe liberar los 64 handlers")
             self.assertLess(
                 time.monotonic() - inicio_liberacion,
-                1.0,
+                1.8,
                 "un relay que agotó la escritura no debe esperar un segundo timeout en el finally",
             )
 

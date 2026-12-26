@@ -20,6 +20,7 @@ struct BotonesCrearVoz3DTests {
         let almacen = AlmacenEstudioVoz(raizGaleria: raiz)
         let respuesta = SeñalPrueba()
         var peticiones = 0
+        almacen.hayMicrofono = { true }
         almacen.pedirMicrofono = {
             peticiones += 1
             _ = await respuesta.esperar(techo: 60)

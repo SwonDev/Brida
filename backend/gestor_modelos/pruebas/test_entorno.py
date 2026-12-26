@@ -60,9 +60,12 @@ class TestLecturasDeLaInstalacion(unittest.TestCase):
 
     def test_ruta_cae_a_la_canonica(self):
         with tempfile.TemporaryDirectory(prefix="entorno-") as d:
-            with mock.patch.object(entorno, "H", d):
+            canonica = os.path.join(d, "canonica")
+            os.makedirs(os.path.join(canonica, ".local", "bin"))
+            open(os.path.join(canonica, ".local", "bin", "modelos-control"), "w").close()
+            with mock.patch.object(entorno, "H", os.path.join(d, "otra")), mock.patch.object(entorno, "H_CANONICO", canonica):
                 ruta = entorno.ruta(".local/bin/modelos-control")
-        self.assertEqual(ruta, os.path.join(entorno.H_CANONICO, ".local", "bin", "modelos-control"))
+        self.assertEqual(ruta, os.path.join(canonica, ".local", "bin", "modelos-control"))
 
     def test_ruta_avisa_si_no_esta_en_ninguna(self):
         with tempfile.TemporaryDirectory(prefix="entorno-") as d:

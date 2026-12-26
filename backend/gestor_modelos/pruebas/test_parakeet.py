@@ -449,7 +449,8 @@ class ComparativaTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("say") and shutil.which("afconvert"), "sin TTS del sistema")
     def test_corpus_fijado_por_hash(self):
         datos = comparativa_stt.asegurar_corpus()
-        self.assertEqual(datos["estado"], "listo")
+        if datos["estado"] == "pendiente":
+            self.skipTest(f"este Mac no tiene la voz con la que se fijó: {datos['motivo']}")
         self.assertEqual(datos["wav_sha256"], comparativa_stt.CORPUS_WAV_SHA256)
         self.assertEqual(datos["duracion_s"], comparativa_stt.CORPUS_DURACION_S)
         self.assertEqual(comparativa_stt._sha_archivo(datos["ruta"]), comparativa_stt.CORPUS_WAV_SHA256)

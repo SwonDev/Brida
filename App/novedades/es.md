@@ -1,6 +1,7 @@
-# 0.1.1
+# 0.1.2
 
-Primera corrección de la versión pública.
+Hablar con el Asistente, más claro.
 
-- Brida ya no avisa de que falta algo en modelos de voz, de imagen y en piezas sueltas que están enteros.
-- Los modelos que transcriben la voz, como Cohere Transcribe, aparecen con su tipo y ya no como desconocidos.
+- Si el Mac no tiene micrófono, como un Mac Studio o un Mac mini, **Hablar** lo dice enseguida, antes de cargar la voz.
+- Hablar con el Asistente cabe también con dos modelos grandes encendidos. Si no queda memoria, Brida dice cuál apagar.
+- La primera vez, Brida espera a que la voz termine de cargar en vez de cortarla a los 30 segundos.

@@ -202,9 +202,11 @@ def iniciar(datos, *, lanzar=None, memoria=None) -> dict:
         except sherry_conversacion.EnPreparacion as e:
             return _salida("aplazado", aplazado={"motivo": str(e), "preparando": e.parte})
         python, modelo = listo["python"], listo["modelo"]
-        ok, motivo = (memoria or generar.memoria_suficiente)(listo["memoria_bytes"])
+        # Sherry entera carga otro Qwen4 y se mide como cualquier creación; hablar con el modelo de siempre, no.
+        de_viva_voz = bool(de_sherry) and de_sherry["contesta"] == sherry_conversacion.ASISTENTE and not listo.get("modelo_asistente")
+        ok, motivo = (memoria or (generar.memoria_para_hablar if de_viva_voz else generar.memoria_suficiente))(listo["memoria_bytes"])
         if not ok:
-            return _salida("aplazado", aplazado={"motivo": f"{motivo}; no se desplazó a nadie"})
+            return _salida("aplazado", aplazado={"motivo": motivo if de_viva_voz else f"{motivo}; no se desplazó a nadie"})
         puerto = voz_servicio._puerto()
         if not puerto:
             return _salida("parado", error={"codigo": "puerto", "mensaje": "no hay puerto libre en 8740-8759"})

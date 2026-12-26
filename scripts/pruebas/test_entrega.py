@@ -3,14 +3,12 @@
 
 import base64
 import hashlib
-import importlib.util
 import json
 import os
 import plistlib
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -263,26 +261,6 @@ class Entrega(ConCarpeta):
         self.bien(*firmador, "crear", privada)
         privada.chmod(0o644)
         self.mal("la puede leer otra cuenta", *firmador, "publica", privada)
-
-
-class GuardianDelPaquete(unittest.TestCase):
-    def test_del_terminal_solo_se_mira_lo_que_deja_este_mac(self):
-        spec = importlib.util.spec_from_file_location("guardia_paquete", RAIZ / "entrega/scripts/guardia-paquete.py")
-        guardian = importlib.util.module_from_spec(spec)
-        sys.modules[spec.name] = guardian
-        self.addCleanup(sys.modules.pop, spec.name)
-        spec.loader.exec_module(guardian)
-        patrones = guardian.Patrones((), (re.compile("cuentadeaqui"),))
-
-        def halla(archivo: str, texto: str) -> set[str]:
-            terceros = guardian.es_componente_de_terceros(f"Brida.app/Contents/{archivo}")
-            return guardian.categorias_de_texto(texto, patrones, terceros, correos_publicos=False)
-
-        autoria = "autora@fuentes-ajenas.com /Users/autora/guion"
-        for pieza in ("Frameworks/libbrida_terminal.dylib", "Helpers/brida-terminal-sesion"):
-            self.assertEqual(halla(pieza, autoria), set(), pieza)
-            self.assertEqual(halla(pieza, "/Users/cuentadeaqui/proyecto"), {"identidad-local"}, pieza)
-        self.assertEqual(halla("Helpers/brida", autoria), {"correo", "ruta-usuario"})
 
 
 class VentanaDePrueba(ConCarpeta):

@@ -1207,6 +1207,14 @@
   "SherryOmni couldn’t be prepared. Try again.",
   "无法准备 SherryOmni。请重试。"
  ],
+ "No queda memoria para la voz: necesita {1} y hay {2}. Cierra otros programas y vuelve a intentarlo.": [
+  "There isn’t enough memory for voice: it needs {1} and {2} is free. Close other apps and try again.",
+  "语音所需内存不足：需要 {1}，剩余 {2}。请关闭其他程序后重试。"
+ ],
+ "No queda memoria para la voz: necesita {1} y hay {2}. Apaga «{3}» en Inicio y vuelve a intentarlo.": [
+  "There isn’t enough memory for voice: it needs {1} and {2} is free. Turn off “{3}” in Home and try again.",
+  "语音所需内存不足：需要 {1}，剩余 {2}。请在“首页”关闭“{3}”后重试。"
+ ],
  "SherryOmni entera necesita un Mac con al menos {1} GB de memoria.": [
   "The full SherryOmni needs a Mac with at least {1} GB of memory.",
   "完整的 SherryOmni 需要至少 {1} GB 内存的 Mac。"

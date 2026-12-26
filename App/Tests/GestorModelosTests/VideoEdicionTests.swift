@@ -558,7 +558,7 @@ struct VideoEdicionTests {
             .deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
         let variables = ProcessInfo.processInfo.environment
-        let python = variables["BASE01_PYTHON"] ?? "/opt/homebrew/bin/python3.12"
+        let python = variables["BASE01_PYTHON"] ?? PythonDePruebas.ruta
         let biblioteca = variables["GESTOR_LIB"]
             ?? raizApp.appendingPathComponent("backend", isDirectory: true).path
         guard FileManager.default.isExecutableFile(atPath: python),

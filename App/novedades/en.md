@@ -1,6 +1,7 @@
-# 0.1.1
+# 0.1.2
 
-First fix for the public version.
+Talking to the Assistant is clearer.
 
-- Brida no longer warns that something is missing from voice models, image models and separate parts that are complete.
-- Models that transcribe speech, such as Cohere Transcribe, now show their type instead of appearing as unknown.
+- If your Mac has no microphone, like a Mac Studio or a Mac mini, **Talk** says so right away, before loading the voice.
+- Talking to the Assistant now also fits with two large models running. If there isn’t enough memory, Brida tells you which one to turn off.
+- The first time, Brida waits for the voice to finish loading instead of stopping it after 30 seconds.
