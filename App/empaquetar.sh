@@ -598,16 +598,22 @@ case "$BRIDA_RUST_RUNTIME" in
     /*) ;;
     *) echo "error: BRIDA_RUST_RUNTIME debe ser una ruta absoluta al toolchain de ~/AI/runtimes/rust" >&2; exit 2 ;;
 esac
-RUSTUP_HOME="$BRIDA_RUST_RUNTIME/rustup"
-CARGO_HOME="$BRIDA_RUST_RUNTIME/cargo"
-# En un clon recién hecho no existe esa carpeta: sirve el Rust que instala rustup.
-if [ ! -d "$BRIDA_RUST_RUNTIME" ] && [ -x "$HOME/.cargo/bin/rustup" ]; then
-    BRIDA_RUST_RUNTIME="$HOME/.cargo"
-    RUSTUP_HOME="$HOME/.rustup"
-    CARGO_HOME="$HOME/.cargo"
+if [ -d "$BRIDA_RUST_RUNTIME" ]; then
+    RUSTUP_HOME="$BRIDA_RUST_RUNTIME/rustup"
+    CARGO_HOME="$BRIDA_RUST_RUNTIME/cargo"
+else
+    # En un clon recién hecho no existe esa carpeta: sirve el Rust que instala rustup.
+    RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
+    CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
+    BRIDA_RUST_RUNTIME="$CARGO_HOME"
 fi
 RUSTUP="$CARGO_HOME/bin/rustup"
 CARGO="$CARGO_HOME/bin/cargo"
+# Un gestor de paquetes deja rustup y cargo en su propia carpeta, no en la de cargo.
+if [ ! -x "$RUSTUP" ] || [ ! -x "$CARGO" ]; then
+    RUSTUP="$(command -v rustup || true)"
+    CARGO="$(command -v cargo || true)"
+fi
 if [ ! -x "$RUSTUP" ] || [ ! -x "$CARGO" ]; then
     echo "error: falta Rust. Instálalo desde https://rustup.rs o indica su carpeta en BRIDA_RUST_RUNTIME" >&2
     exit 1

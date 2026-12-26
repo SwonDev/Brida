@@ -163,6 +163,15 @@ class DiferenciasTests(unittest.TestCase):
             with self.subTest(nombre):
                 self.assertEqual(self.mienten(cambio), [esperada])
 
+    def test_unos_pesos_enteros_que_no_dicen_que_son_no_pasan_por_ausentes(self):
+        """Los de música, 3D o recortar van sueltos y sin ficha: darlos por ausentes pedía descargar otra vez algo que está bien."""
+        pieza = lambda estado, papel=testigo.PIEZA: {"papel": papel, "estado": estado, "carpeta": "/x"}  # noqa: E731
+        for conjuntos, dice in (([pieza("instalado")], "no_se_sabe"), ([pieza("instalado"), pieza("danado")], "danado"),
+                                ([pieza("a_medias")], "a_medias"), ([pieza("instalado", testigo.BORRADOR)], "no_instalado"),
+                                ([pieza("instalado", testigo.VISION), pieza("instalado")], "no_instalado"), ([], "no_instalado")):
+            with self.subTest(dice, cuantos=len(conjuntos)):
+                self.assertEqual(cd._resumen(conjuntos), dice)
+
     def test_lo_que_no_se_ha_podido_mirar_no_es_una_mentira(self):
         def disco_mudo(d, v):
             v["bibliotecas"] = [{"raiz": "/Volumes/X/hub", "estado": "no_contesta", "conjuntos": []}]

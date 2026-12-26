@@ -370,6 +370,9 @@ def main() -> None:
     resultados = {c["id"]: c["resultado"] for c in estado["capacidades"]}
     resultados["clonacion"] = clonar(resultados["tts"]["ruta"])
     resultados["embeddings"] = buscar_en_documentos()
+    from gestor_modelos import cuadre_deteccion
+    contraste = cuadre_deteccion.comprobar()
+    assert contraste["estado"] == "cuadra", contraste["diferencias"]   # con uno de cada tipo, Brida no avisa de nada falso
     resultados["chat"] = conversar(resultados["chat"]["modelo"])
     for capacidad in CAPACIDADES:
         r = resultados[capacidad]

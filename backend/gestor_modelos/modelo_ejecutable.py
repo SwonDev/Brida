@@ -609,7 +609,7 @@ def exigir(repo: str) -> Preparado:
 
 def _con_tipo(fila: dict, habituales: dict[str, list[tuple[str, bool]]], piezas: dict[str, dict]) -> dict:
     """La fila con su modalidad: la de su tarea, si se ejecuta aquí, o la que dice `modalidad_local`. Una pieza lleva la de su modelo."""
-    if fila["modalidad"] is not None:
+    if fila["modalidad"] not in (None, "audio"):   # «audio» a secas puede ser habla, y eso lo dice el modelo
         return fila
     from . import modalidad_local
     from .indice_instalados import _instantaneas_de
@@ -621,7 +621,7 @@ def _con_tipo(fila: dict, habituales: dict[str, list[tuple[str, bool]]], piezas:
                                               rol={"borrador": "draft", "vision": "mmproj"}.get(papel))
     except Exception:   # noqa: BLE001 — la ficha la escribe cualquiera: sin entenderla, se queda sin tipo
         tipo = None
-    return {**fila, "modalidad": tipo}
+    return {**fila, "modalidad": tipo or fila["modalidad"]}
 
 
 def listar() -> dict:

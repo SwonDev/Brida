@@ -2639,6 +2639,22 @@
   "One part is missing to use it: {1}",
   "缺少使用所需的组件：{1}"
  ],
+ "Lo usa {1}.": [
+  "Used by {1}.",
+  "用途：{1}。"
+ ],
+ "Sus archivos están completos; falta {1}.": [
+  "Its files are complete; still missing: {1}.",
+  "其文件已完整；还缺少 {1}。"
+ ],
+ "Le faltan archivos: se descarga solo lo que Brida usa de él.": [
+  "Some of its files are missing: only what Brida uses from it is downloaded.",
+  "缺少部分文件：只会下载 Brida 用到的部分。"
+ ],
+ "Para oírte sin pasar por el dictado y contestar por sí mismo necesita además {1} ({2}). Mientras tanto contesta tu modelo de siempre.": [
+  "To hear you without dictation and answer on its own, it also needs {1} ({2}). Until then, your usual model answers.",
+  "若要不经听写直接听懂你并自行回答，还需要 {1}（{2}）。在此之前，由你平时使用的模型回答。"
+ ],
  "Trae código propio. Revísalo y autorízalo para poder ejecutarlo": [
   "It brings its own code. Review and allow it before running it",
   "模型自带代码。请先检查并授权后再运行"
@@ -3267,6 +3283,58 @@
   "a Brida engine",
   "Brida 的引擎"
  ],
+ "Brida da por sobrante «{1}», pero algo lo está usando. No lo borres; sigue mirándolo.": [
+  "Brida lists “{1}” as leftover, but something is using it. Don’t delete it; it keeps checking.",
+  "Brida 将“{1}”视为多余内容，但它正在被使用。请勿删除；Brida 会继续检查。"
+ ],
+ "Brida no enseña bien cuánta memoria ocupará «{1}» al contestar. Sigue mirándolo.": [
+  "Brida isn’t showing correctly how much memory “{1}” will use when answering. It keeps checking.",
+  "Brida 未能正确显示“{1}”回答时将占用多少内存。它会继续检查。"
+ ],
+ "Se apagará {1}: en reposo ocupa {2}, pero al contestar puede llegar a {3}. Cuando se vuelva a usar tendrá que cargarse otra vez y releer la conversación desde el principio.": [
+  "{1} will be turned off: it uses {2} while idle, but can reach {3} when answering. Next time it’s used, it will have to load again and reread the conversation from the start.",
+  "将关闭 {1}：空闲时占用 {2}，但回答时可能达到 {3}。下次使用时，它需要重新加载并从头重新读取对话。"
+ ],
+ "el Asistente, para hablar contigo de viva voz": [
+  "the Assistant, to talk with you out loud",
+  "助手，用于与你语音交谈"
+ ],
+ "la conversación por voz": [
+  "voice conversation",
+  "语音对话"
+ ],
+ "la lectura en voz alta": [
+  "reading aloud",
+  "朗读"
+ ],
+ "el dictado": [
+  "dictation",
+  "听写"
+ ],
+ "la descripción de imágenes": [
+  "image description",
+  "图片描述"
+ ],
+ "la búsqueda por significado": [
+  "semantic search",
+  "语义搜索"
+ ],
+ "{1}, un motor de Brida": [
+  "{1}, a Brida engine",
+  "{1}（Brida 的引擎）"
+ ],
+ "Modelo con la arquitectura {1}, que Brida no reconoce": [
+  "Model with the {1} architecture, which Brida doesn’t recognize",
+  "架构为 {1} 的模型，Brida 无法识别"
+ ],
+ "Archivos de un modelo que no dice para qué sirve": [
+  "Files from a model that doesn’t say what it’s for",
+  "未说明用途的模型文件"
+ ],
+ "Carpeta que no ha creado Brida": [
+  "Folder Brida didn’t create",
+  "并非由 Brida 创建的文件夹"
+ ],
  "la tiene abierta un proceso": [
   "a process has it open",
   "有进程正在打开它"
@@ -3714,73 +3782,5 @@
  "multimodal": [
   "multimodal",
   "多模态"
- ],
- "Lo usa {1}.": [
-  "Used by {1}.",
-  "用途：{1}。"
- ],
- "Sus archivos están completos; falta {1}.": [
-  "Its files are complete; still missing: {1}.",
-  "其文件已完整；还缺少 {1}。"
- ],
- "Le faltan archivos: se descarga solo lo que Brida usa de él.": [
-  "Some of its files are missing: only what Brida uses from it is downloaded.",
-  "缺少部分文件：只会下载 Brida 用到的部分。"
- ],
- "Para oírte sin pasar por el dictado y contestar por sí mismo necesita además {1} ({2}). Mientras tanto contesta tu modelo de siempre.": [
-  "To hear you without dictation and answer on its own, it also needs {1} ({2}). Until then, your usual model answers.",
-  "若要不经听写直接听懂你并自行回答，还需要 {1}（{2}）。在此之前，由你平时使用的模型回答。"
- ],
- "Brida da por sobrante «{1}», pero algo lo está usando. No lo borres; sigue mirándolo.": [
-  "Brida lists “{1}” as leftover, but something is using it. Don’t delete it; it keeps checking.",
-  "Brida 将“{1}”视为多余内容，但它正在被使用。请勿删除；Brida 会继续检查。"
- ],
- "Brida no enseña bien cuánta memoria ocupará «{1}» al contestar. Sigue mirándolo.": [
-  "Brida isn’t showing correctly how much memory “{1}” will use when answering. It keeps checking.",
-  "Brida 未能正确显示“{1}”回答时将占用多少内存。它会继续检查。"
- ],
- "Se apagará {1}: en reposo ocupa {2}, pero al contestar puede llegar a {3}. Cuando se vuelva a usar tendrá que cargarse otra vez y releer la conversación desde el principio.": [
-  "{1} will be turned off: it uses {2} while idle, but can reach {3} when answering. Next time it’s used, it will have to load again and reread the conversation from the start.",
-  "将关闭 {1}：空闲时占用 {2}，但回答时可能达到 {3}。下次使用时，它需要重新加载并从头重新读取对话。"
- ],
- "el Asistente, para hablar contigo de viva voz": [
-  "the Assistant, to talk with you out loud",
-  "助手，用于与你语音交谈"
- ],
- "la conversación por voz": [
-  "voice conversation",
-  "语音对话"
- ],
- "la lectura en voz alta": [
-  "reading aloud",
-  "朗读"
- ],
- "el dictado": [
-  "dictation",
-  "听写"
- ],
- "la descripción de imágenes": [
-  "image description",
-  "图片描述"
- ],
- "la búsqueda por significado": [
-  "semantic search",
-  "语义搜索"
- ],
- "{1}, un motor de Brida": [
-  "{1}, a Brida engine",
-  "{1}（Brida 的引擎）"
- ],
- "Modelo con la arquitectura {1}, que Brida no reconoce": [
-  "Model with the {1} architecture, which Brida doesn’t recognize",
-  "架构为 {1} 的模型，Brida 无法识别"
- ],
- "Archivos de un modelo que no dice para qué sirve": [
-  "Files from a model that doesn’t say what it’s for",
-  "未说明用途的模型文件"
- ],
- "Carpeta que no ha creado Brida": [
-  "Folder Brida didn’t create",
-  "并非由 Brida 创建的文件夹"
  ]
 }

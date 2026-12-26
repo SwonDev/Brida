@@ -29,8 +29,9 @@ fuentes() { cd "$aqui" && LC_ALL=C find Cargo.toml Cargo.lock compilar.sh versio
 huella() { fuentes | while IFS= read -r f; do printf '%s ' "$f"; /usr/bin/shasum -a 256 < "$aqui/$f"; done | /usr/bin/shasum -a 256 | cut -c1-16; }
 
 preparar_rust() {
-    [ -x "$CARGO_HOME/bin/rustup" ] || fallar "falta rustup: https://rustup.rs"
+    # Un gestor de paquetes deja rustup en su propia carpeta: entonces ya está en el PATH.
     export RUSTUP_TOOLCHAIN="$RUST_CANAL" PATH="$CARGO_HOME/bin:$PATH"
+    command -v rustup >/dev/null || fallar "falta rustup: https://rustup.rs"
     rustc -vV >/dev/null 2>&1 || rustup toolchain install "$RUST_CANAL" --profile minimal --component clippy,rustfmt >&2
     [ "$(rustc -vV | sed -n 's/^commit-hash: //p')" = "$RUST_REVISION" ] || fallar "el Rust $RUST_CANAL no es el esperado"
 }
@@ -102,7 +103,7 @@ compilar() {
 case "${1:-}" in
     huella) huella ;;
     carpeta) printf '%s/terminal-%s\n' "$cache" "$(huella)" ;;
-    se-puede) integro "$cache/terminal-$(huella)" || "$CARGO_HOME/bin/rustup" toolchain list 2>/dev/null | grep "^$RUST_CANAL" >/dev/null ;;
+    se-puede) integro "$cache/terminal-$(huella)" || PATH="$CARGO_HOME/bin:$PATH" rustup toolchain list 2>/dev/null | grep "^$RUST_CANAL" >/dev/null ;;
     cargo) shift; montar; cargo "$@" ;;
     '') identidad=$(huella); compilar "$identidad"; printf '%s/terminal-%s\n' "$cache" "$identidad" ;;
     *) sed -n '2,13p' "$0" >&2; exit 2 ;;

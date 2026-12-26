@@ -55,7 +55,10 @@ def de_carpeta(carpeta: str) -> str | None:
     declarada = (hf_tareas.TAREAS_HF.get(tarea) or {}).get("modalidad") if tarea else None
     if "model_index.json" in nombres and declarada is None:
         return "imagen"
-    return declarada or _de_config(carpeta) or _de_gguf(carpeta, nombres)
+    propia = _de_config(carpeta)
+    if declarada == "audio" and propia == "audio_voz":
+        return propia   # la tarea dice que suena; la arquitectura, que es habla
+    return declarada or propia or _de_gguf(carpeta, nombres)
 
 
 def de_repositorio(repo: str, carpetas: list[str], *, suyos: list[str] = (), rol: str | None = None) -> str | None:

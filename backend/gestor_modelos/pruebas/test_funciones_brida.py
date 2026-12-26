@@ -166,6 +166,8 @@ class DeQueTipoTests(_ConDisco):
                  "que ve": (config(architectures=["XForConditionalGeneration"], vision_config={"a": 1}), "multimodal"),
                  "que habla": (config(architectures=["Qwen3TTSForConditionalGeneration"]), "audio_voz"),
                  "que oye": (config(architectures=["CohereAsrV2ForConditionalGeneration"]), "audio_voz"),
+                 "que oye, con su ficha": ({"README.md": "---\npipeline_tag: automatic-speech-recognition\n---\n",
+                                            **config(architectures=["CohereAsrV2ForConditionalGeneration"])}, "audio_voz"),
                  "la cabecera de un GGUF": ({"m.gguf": banco.gguf()}, "texto"), "un GGUF que solo busca": ({"m.gguf": banco.gguf("nomic-bert")}, "embeddings"),
                  "una canalización de difusión": ({"model_index.json": "{}"}, "imagen"),
                  "nada": ({"config.json": json.dumps({"model_type": "rarisimo"}), "m.safetensors": banco.safetensors()}, None)}

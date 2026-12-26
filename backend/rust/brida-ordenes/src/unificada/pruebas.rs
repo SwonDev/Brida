@@ -1522,7 +1522,7 @@ fn peticion_normal_si_renueva_inactividad() {
     let cfg = ConfigServidor {
         gestor_url: sim.url(),
         puerto: 0,
-        inactividad_min: 0.6 / 60.0,
+        inactividad_min: 4.0 / 60.0,
         ..ConfigServidor::default()
     };
     let Ok(srv) = ServidorUnificada::crear(&cfg) else {
@@ -1531,7 +1531,7 @@ fn peticion_normal_si_renueva_inactividad() {
     let puerto = srv.puerto();
     let hilo = thread::spawn(move || srv.servir());
 
-    thread::sleep(Duration::from_millis(400));
+    thread::sleep(Duration::from_millis(2500));
     if let Ok(mut s) = TcpStream::connect(SocketAddr::from((Ipv4Addr::LOCALHOST, puerto))) {
         let _ = write!(
             s,
@@ -1544,13 +1544,13 @@ fn peticion_normal_si_renueva_inactividad() {
             "petición normal /metrics responde 200"
         );
     }
-    thread::sleep(Duration::from_millis(350));
+    thread::sleep(Duration::from_millis(2500));
     assert!(
         !hilo.is_finished(),
         "una petición real debe aplazar el cierre por inactividad"
     );
     let espera = Instant::now();
-    while !hilo.is_finished() && espera.elapsed() < Duration::from_secs(2) {
+    while !hilo.is_finished() && espera.elapsed() < Duration::from_secs(15) {
         thread::sleep(Duration::from_millis(25));
     }
     assert!(

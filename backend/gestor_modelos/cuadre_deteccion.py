@@ -31,6 +31,7 @@ _DEL_MOMENTO = frozenset({"encendido", "memoria", "reposo_sin_decir", "memoria_a
 ENTRE_LECTURAS_S = 3.0
 # Tipos que no se confunden: un modelo que lee puede además ver, pero uno de voz, de búsqueda o de decisión no es de texto.
 _LEEN = frozenset({"texto", "multimodal", "codigo"})
+_SUENAN = frozenset({"audio", "audio_voz"})
 Diferencia = dict[str, object]
 
 
@@ -58,9 +59,19 @@ def _repos(visto: dict) -> dict[str, list[dict]]:
     return repos
 
 
+def _resumen(conjuntos: list[dict]) -> str:
+    """Muchos modelos de música, de 3D o para recortar van sueltos y sin ficha. El testigo ve sus pesos enteros, pero no que sean un
+    modelo: eso es no saberlo, no que falten."""
+    estado = testigo.resumir(conjuntos)
+    piezas = [c["estado"] for c in conjuntos if c["papel"] == testigo.PIEZA]
+    if estado != NO or len(piezas) < len(conjuntos) or not piezas:
+        return estado
+    return next((e for e in ("danado", "a_medias") if e in piezas), "no_se_sabe")
+
+
 def _estados(visto: dict) -> dict[str, str]:
     """El estado de cada repositorio. De uno que publica más de lo que se usa cuenta lo que abre quien lo usa."""
-    repos = {r: testigo.resumir(cs) for r, cs in _repos(visto).items()}
+    repos = {r: _resumen(cs) for r, cs in _repos(visto).items()}
     return {r: SI if e == "a_medias" and visto["listas"].get(r.lower()) == SI else e for r, e in repos.items()}
 
 
@@ -174,9 +185,9 @@ def _tipos(dicho: dict, visto: dict) -> Iterator[Diferencia]:
                   if repo in ficha}
         es = real(repo)
         for que, tipo in dichos.items():
-            if es and (tipo is None or tipo != es and not {tipo, es} <= _LEEN):
+            if es and (tipo is None or tipo != es and not any({tipo, es} <= iguales for iguales in (_LEEN, _SUENAN))):
                 yield _fila(que, repo, tipo, es)
-        if len(tipos := {t for t in dichos.values() if t}) == 2:
+        if len(tipos := {t for t in dichos.values() if t}) == 2 and not tipos <= _SUENAN:
             yield _fila("tipo_distinto", repo, *sorted(tipos))
         if repo in almacen and not almacen[repo].get("modalidad") and not almacen[repo].get("que_es") and not es:
             yield _fila("sin_explicar", repo, None, "sin_tipo")

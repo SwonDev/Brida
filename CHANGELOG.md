@@ -4,6 +4,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.1] - 2026-12-26
+
+First fix for the public version.
+
+### Fixed
+
+- Brida no longer warns that something is missing from voice models, image models and separate parts that are complete.
+- Models that transcribe speech, such as Cohere Transcribe, now show their type instead of appearing as unknown.
+- Brida can be built with Rust from a package manager, as well as from rustup.rs.
+
 ## [0.1.0] - 2026-12-26
 
 First public version.
