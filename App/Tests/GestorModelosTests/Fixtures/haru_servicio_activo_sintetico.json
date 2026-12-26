@@ -1,0 +1,15 @@
+{
+  "version_contrato": 1,
+  "estado": "activo",
+  "url_tiempo_real": "ws://127.0.0.1:8742/v1/duplex",
+  "url_http": "http://127.0.0.1:8741",
+  "cabecera_token": "X-Gestor-Token",
+  "token": "token-efimero-de-prueba",
+  "modelo": "higurashi-ai/Haru-4B",
+  "pid": 46909,
+  "reposo_s": 600,
+  "aplazado": null,
+  "error": null,
+  "muestreo_hz": 24000,
+  "muestras_por_trama": 3200
+}

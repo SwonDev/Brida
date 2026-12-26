@@ -1,0 +1,1081 @@
+{
+  "capturado": "2026-11-26T17:13:40+00:00",
+  "error": null,
+  "fuente": "estado_menu",
+  "modelos": [
+    {
+      "aceleradores": [
+        {
+          "estado": "activo",
+          "medido": false,
+          "motor": "omlx",
+          "nota": "La variante oQ4h-mtp declara MTP; no hay una medición aislada de su ganancia.",
+          "tipo": "MTP"
+        }
+      ],
+      "activo": false,
+      "contexto": 262144,
+      "id": "hy4-flash",
+      "motor": "omlx",
+      "motor_elegido": "omlx",
+      "motores": [
+        "llamacpp",
+        "omlx"
+      ],
+      "motores_bloqueados": {},
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Sin razonar"
+        ],
+        [
+          "low",
+          "Bajo"
+        ],
+        [
+          "high",
+          "Alto"
+        ]
+      ],
+      "nombre": "Hy4 Flash",
+      "opciones_contexto": [],
+      "ram_gib": null,
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "servidor_propio": true,
+      "tok_s": null,
+      "trabajando": false,
+      "usuarios": [],
+      "vision": true
+    },
+    {
+      "aceleradores": [],
+      "activo": true,
+      "contexto": 262144,
+      "id": "inkling-2-mini",
+      "motor": "mtplx",
+      "motor_elegido": "mtplx",
+      "motores": [
+        "atomic",
+        "llamacpp",
+        "megakernel",
+        "mlx-serve",
+        "mtplx",
+        "ollama",
+        "omlx",
+        "splash"
+      ],
+      "motores_bloqueados": {
+        "splash": "sin probar todavía"
+      },
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Esfuerzo 0 (piensa lo mínimo)"
+        ],
+        [
+          "minimal",
+          "Mínimo"
+        ],
+        [
+          "low",
+          "Bajo"
+        ],
+        [
+          "medium",
+          "Medio"
+        ],
+        [
+          "high",
+          "Alto"
+        ],
+        [
+          "xhigh",
+          "Máximo"
+        ]
+      ],
+      "nombre": "Inkling 2 Mini",
+      "opciones_contexto": [],
+      "ram_gib": 66.2,
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "servidor_propio": true,
+      "tok_s": 94.52,
+      "trabajando": true,
+      "usuarios": [
+        "OMP"
+      ],
+      "vision": true
+    },
+    {
+      "aceleradores": [],
+      "activo": false,
+      "contexto": 262144,
+      "id": "inkling-2-mini-afinado",
+      "motor": "omlx",
+      "motor_elegido": "omlx",
+      "motores": [
+        "omlx"
+      ],
+      "motores_bloqueados": {},
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Esfuerzo 0 (piensa lo mínimo)"
+        ],
+        [
+          "minimal",
+          "Mínimo"
+        ],
+        [
+          "low",
+          "Bajo"
+        ],
+        [
+          "medium",
+          "Medio"
+        ],
+        [
+          "high",
+          "Alto"
+        ],
+        [
+          "xhigh",
+          "Máximo"
+        ]
+      ],
+      "nombre": "Inkling 2 Mini Afinado",
+      "opciones_contexto": [
+        131072,
+        262144
+      ],
+      "ram_gib": null,
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "servidor_propio": true,
+      "tok_s": null,
+      "trabajando": false,
+      "usuarios": [],
+      "vision": true
+    },
+    {
+      "aceleradores": [],
+      "activo": false,
+      "contexto": 262144,
+      "id": "ternary-bonsai-2.5-27b",
+      "motor": "llamacpp",
+      "motor_elegido": "llamacpp-prism",
+      "motores": [
+        "llamacpp-prism"
+      ],
+      "motores_bloqueados": {},
+      "niveles_razonamiento": [
+        [
+          "low",
+          "Bajo"
+        ],
+        [
+          "medium",
+          "Medio"
+        ],
+        [
+          "xhigh",
+          "Máximo"
+        ]
+      ],
+      "nombre": "Ternary Bonsai 2.5 27B",
+      "opciones_contexto": [
+        131072,
+        262144
+      ],
+      "ram_gib": null,
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "servidor_propio": true,
+      "tok_s": 31.61,
+      "trabajando": false,
+      "usuarios": [],
+      "vision": false
+    },
+    {
+      "aceleradores": [],
+      "activo": false,
+      "contexto": 32768,
+      "id": "qwen2.5-0.5b-instruct",
+      "motor": "mlx-serve",
+      "motor_elegido": "mlx-serve",
+      "motores": [
+        "llamacpp",
+        "mlx-serve"
+      ],
+      "motores_bloqueados": {},
+      "niveles_razonamiento": [],
+      "nombre": "Qwen2.5 0.5B Instruct",
+      "opciones_contexto": [],
+      "ram_gib": null,
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "servidor_propio": true,
+      "tok_s": 248.1,
+      "trabajando": false,
+      "usuarios": [],
+      "vision": false
+    },
+    {
+      "aceleradores": [],
+      "activo": false,
+      "contexto": 32768,
+      "id": "qwen2.5-0.5b-instruct-4bit",
+      "motor": "omlx",
+      "motor_elegido": "omlx",
+      "motores": [
+        "mlx-serve",
+        "omlx"
+      ],
+      "motores_bloqueados": {},
+      "niveles_razonamiento": [],
+      "nombre": "Qwen2.5 0.5B Instruct 4bit",
+      "opciones_contexto": [],
+      "ram_gib": null,
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "servidor_propio": true,
+      "tok_s": 155.8,
+      "trabajando": false,
+      "usuarios": [],
+      "vision": false
+    },
+    {
+      "aceleradores": [],
+      "activo": false,
+      "contexto": 262144,
+      "id": "qwen3.5-0.8b",
+      "motor": "omlx",
+      "motor_elegido": "omlx",
+      "motores": [
+        "omlx"
+      ],
+      "motores_bloqueados": {},
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Sin razonar"
+        ],
+        [
+          "low",
+          "Activado"
+        ]
+      ],
+      "nombre": "Qwen3.5 0.8B",
+      "opciones_contexto": [
+        131072,
+        262144
+      ],
+      "ram_gib": null,
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "servidor_propio": true,
+      "tok_s": 90.9,
+      "trabajando": false,
+      "usuarios": [],
+      "vision": true
+    },
+    {
+      "aceleradores": [
+        {
+          "estado": "declarado",
+          "medido": false,
+          "motor": "strata",
+          "nota": "Configurado en Strata; no hay medida propia de su velocidad en esta ficha.",
+          "tipo": "MTP"
+        }
+      ],
+      "activo": false,
+      "contexto": 262144,
+      "id": "qwen3.8-flash-next",
+      "motor": "strata",
+      "motor_elegido": "strata",
+      "motores": [
+        "magnitude",
+        "strata"
+      ],
+      "motores_bloqueados": {},
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Sin razonar"
+        ],
+        [
+          "low",
+          "Activado"
+        ]
+      ],
+      "nombre": "Qwen3.8 Flash Next",
+      "opciones_contexto": [
+        131072,
+        262144
+      ],
+      "ram_gib": null,
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "servidor_propio": true,
+      "tok_s": null,
+      "trabajando": false,
+      "usuarios": [],
+      "vision": true
+    },
+    {
+      "aceleradores": [],
+      "activo": false,
+      "contexto": 524288,
+      "id": "sensenova-loop-9b",
+      "motor": "qwegn",
+      "motor_elegido": null,
+      "motores": [],
+      "motores_bloqueados": {},
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Sin razonar"
+        ],
+        [
+          "low",
+          "Activado"
+        ]
+      ],
+      "nombre": "SenseNova Loop 9B",
+      "opciones_contexto": [
+        131072,
+        262144,
+        524288
+      ],
+      "ram_gib": null,
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "servidor_propio": true,
+      "tok_s": null,
+      "trabajando": false,
+      "usuarios": [],
+      "vision": true
+    }
+  ],
+  "modelos_servicio": [
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+      "instalado": true,
+      "modalidad": "imagen",
+      "modalidades": [
+        "imagen"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "DreamShaper XL",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "checkpoints/huggingface/ace_step_1.5_turbo_aio.safetensors",
+      "instalado": true,
+      "modalidad": "musica",
+      "modalidades": [
+        "musica"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "ace_step_1.5_turbo_aio.safetensors",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "checkpoints/huggingface/yue2_3b_int8_convrot.safetensors",
+      "instalado": true,
+      "modalidad": "musica",
+      "modalidades": [
+        "musica"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "yue2_3b_int8_convrot.safetensors",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "diffusion_models/huggingface/flux1-krea-dev_fp8_scaled.safetensors",
+      "instalado": true,
+      "modalidad": "imagen",
+      "modalidades": [
+        "imagen"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "flux1-krea-dev_fp8_scaled.safetensors",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "diffusion_models/huggingface/flux3-image-klein-base-int8-convrot.safetensors",
+      "instalado": true,
+      "modalidad": "imagen",
+      "modalidades": [
+        "imagen"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "flux3-image-klein-base-int8-convrot.safetensors",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "diffusion_models/huggingface/krea2_turbo_int8_convrot.safetensors",
+      "instalado": true,
+      "modalidad": "imagen",
+      "modalidades": [
+        "imagen"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "krea2_turbo_int8_convrot.safetensors",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "diffusion_models/huggingface/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "instalado": true,
+      "modalidad": "video",
+      "modalidades": [
+        "video",
+        "imagen"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "diffusion_models/huggingface/qwen_image_2.1_int8_convrot.safetensors",
+      "instalado": true,
+      "modalidad": "imagen",
+      "modalidades": [
+        "imagen"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "qwen_image_2.1_int8_convrot.safetensors",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "diffusion_models/huggingface/wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors",
+      "instalado": true,
+      "modalidad": "video",
+      "modalidades": [
+        "video"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "diffusion_models/huggingface/wan2.2_ti2v_5B_fp16.safetensors",
+      "instalado": true,
+      "modalidad": "video",
+      "modalidades": [
+        "video"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "wan2.2_ti2v_5B_fp16.safetensors",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "diffusion_models/huggingface/z_image_turbo_bf16.safetensors",
+      "instalado": true,
+      "modalidad": "imagen",
+      "modalidades": [
+        "imagen"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "z_image_turbo_bf16.safetensors",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": true,
+      "dimension": 768,
+      "fuente": "servicio",
+      "id": "embeddinggemma-2",
+      "instalado": true,
+      "modalidad": "embeddings",
+      "modalidades": [
+        "embeddings"
+      ],
+      "motor": "egemma",
+      "motores": [
+        "egemma"
+      ],
+      "nombre": "EmbeddingGemma 2",
+      "pesos": "mlx-community/embeddinggemma-2-bf16",
+      "repo": "google/embeddinggemma-2",
+      "revision": "1a4ffddb7905d3f63486748deabe091a01fb6201",
+      "servicio": "http://127.0.0.1:8737",
+      "subtipo": "embedding"
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "motor",
+      "id": "haru-4b",
+      "instalado": true,
+      "modalidad": "audio_voz",
+      "modalidades": [
+        "audio_voz"
+      ],
+      "motor": "haru-mlx",
+      "motores": [
+        "haru-mlx"
+      ],
+      "nombre": "Haru-4B",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "hf:mflux-community/flux2-klein-4b-mflux-q4@794cd159538149ad9830848508c31f0ea7088e58",
+      "instalado": true,
+      "modalidad": "imagen",
+      "modalidades": [
+        "imagen"
+      ],
+      "motor": "mflux",
+      "motores": [
+        "mflux"
+      ],
+      "nombre": "mflux-community/flux2-klein-4b-mflux-q4",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "hf:mlx-community/Kokoro-82M-bf16@a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+      "instalado": true,
+      "modalidad": "audio_voz",
+      "modalidades": [
+        "audio_voz"
+      ],
+      "motor": "mlx-audio",
+      "motores": [
+        "mlx-audio"
+      ],
+      "nombre": "mlx-community/Kokoro-82M-bf16",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "hf:mlx-community/MiniMax-Music3-mxfp8@d00a12c3c7f80eb66379dd02dd0f30ed0ce2d96e",
+      "instalado": true,
+      "modalidad": "musica",
+      "modalidades": [
+        "musica"
+      ],
+      "motor": "mlx-audio",
+      "motores": [
+        "mlx-audio"
+      ],
+      "nombre": "mlx-community/MiniMax-Music3-mxfp8",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "hf:mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16@a6eb4f68e4b056f1215157bb696209bc82a6db48",
+      "instalado": true,
+      "modalidad": "audio_voz",
+      "modalidades": [
+        "audio_voz"
+      ],
+      "motor": "mlx-audio",
+      "motores": [
+        "mlx-audio"
+      ],
+      "nombre": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "hf:mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16@52f4770fd9726457eae3d3b6aa92047a25a10776",
+      "instalado": true,
+      "modalidad": "audio_voz",
+      "modalidades": [
+        "audio_voz"
+      ],
+      "motor": "mlx-audio",
+      "motores": [
+        "mlx-audio"
+      ],
+      "nombre": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "hf:mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16@9977a0f5c0fce8472083af92957497118adc412b",
+      "instalado": true,
+      "modalidad": "audio_voz",
+      "modalidades": [
+        "audio_voz"
+      ],
+      "motor": "mlx-audio",
+      "motores": [
+        "mlx-audio"
+      ],
+      "nombre": "mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "hf:mlx-community/whisper-large-v3-turbo@a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+      "instalado": true,
+      "modalidad": "audio_voz",
+      "modalidades": [
+        "audio_voz"
+      ],
+      "motor": "mlx-audio",
+      "motores": [
+        "mlx-audio"
+      ],
+      "nombre": "mlx-community/whisper-large-v3-turbo",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "hf:openai/whisper-small@973afd24965f72e36ca33b3055d56a652f456b4d",
+      "instalado": true,
+      "modalidad": "audio_voz",
+      "modalidades": [
+        "audio_voz"
+      ],
+      "motor": "mlx-audio",
+      "motores": [
+        "mlx-audio"
+      ],
+      "nombre": "openai/whisper-small",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "catalogo",
+      "id": "hy4-flash",
+      "instalado": true,
+      "modalidad": "texto",
+      "modalidades": [
+        "texto",
+        "multimodal"
+      ],
+      "motor": "omlx",
+      "motores": [
+        "llamacpp",
+        "omlx"
+      ],
+      "nombre": "hy4-flash",
+      "pesos": "/Volumes/DiscoTrabajo/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/snapshots/6255edf3c073313496b68b5b4405bc3837ec391a",
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "motor",
+      "id": "idol",
+      "instalado": true,
+      "modalidad": "3d",
+      "modalidades": [
+        "3d"
+      ],
+      "motor": "idol-sdk",
+      "motores": [
+        "idol-sdk"
+      ],
+      "nombre": "IDOL",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "catalogo",
+      "id": "inkling-2-mini",
+      "instalado": true,
+      "modalidad": "texto",
+      "modalidades": [
+        "texto",
+        "multimodal"
+      ],
+      "motor": "mtplx",
+      "motores": [
+        "atomic",
+        "llamacpp",
+        "megakernel",
+        "mlx-serve",
+        "mtplx",
+        "ollama",
+        "omlx",
+        "splash"
+      ],
+      "nombre": "inkling-2-mini",
+      "pesos": "/Volumes/DiscoTrabajo/AI/huggingface/hub/models--Youssofal--Inkling-2-Mini-MTPLX-Optimized-Quality/snapshots/1ee9bded6a180953aae72654fc88110184172d53",
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "catalogo",
+      "id": "inkling-2-mini-afinado",
+      "instalado": true,
+      "modalidad": "texto",
+      "modalidades": [
+        "texto",
+        "multimodal"
+      ],
+      "motor": "omlx",
+      "motores": [
+        "omlx"
+      ],
+      "nombre": "inkling-2-mini-afinado",
+      "pesos": "/Volumes/DiscoTrabajo/AI/huggingface/hub/models--taller-ejemplo--Inkling-2-Mini-Afinado-MLX-oQ8/snapshots/0cbebb37b245ac788505e0568d406dce7d255fde",
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "servicio",
+      "id": "laya-multilingual",
+      "instalado": true,
+      "modalidad": "decision",
+      "modalidades": [
+        "decision"
+      ],
+      "motor": "laya-mlx",
+      "motores": [
+        "laya-mlx"
+      ],
+      "nombre": "Laya multilingual",
+      "pesos": "/Volumes/DiscoTrabajo/AI/models/laya-multilingual",
+      "repo": "convaiinnovations/laya-multilingual",
+      "revision": "1720e3e3357cfe1e281542e223f8273b0890ca34",
+      "servicio": null,
+      "subtipo": "clasificador"
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "catalogo",
+      "id": "ternary-bonsai-2.5-27b",
+      "instalado": true,
+      "modalidad": "texto",
+      "modalidades": [
+        "texto"
+      ],
+      "motor": "llamacpp",
+      "motores": [
+        "llamacpp",
+        "llamacpp-prism"
+      ],
+      "nombre": "Ternary Bonsai 2.5 27B",
+      "pesos": "/Volumes/DiscoTrabajo/AI/huggingface/hub/models--prism-ml--Ternary-Bonsai-2.5-27B-GGUF/snapshots/28a7093cc25bc151cc2b284c5570f12ce343fdcf/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "catalogo",
+      "id": "qwen2.5-0.5b-instruct",
+      "instalado": true,
+      "modalidad": "texto",
+      "modalidades": [
+        "texto"
+      ],
+      "motor": "mlx-serve",
+      "motores": [
+        "llamacpp",
+        "mlx-serve"
+      ],
+      "nombre": "qwen2.5-0.5b-instruct",
+      "pesos": "/Volumes/DiscoTrabajo/AI/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct-GGUF/snapshots/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q8_0.gguf",
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "catalogo",
+      "id": "qwen2.5-0.5b-instruct-4bit",
+      "instalado": true,
+      "modalidad": "texto",
+      "modalidades": [
+        "texto"
+      ],
+      "motor": "omlx",
+      "motores": [
+        "mlx-serve",
+        "omlx"
+      ],
+      "nombre": "qwen2.5-0.5b-instruct-4bit",
+      "pesos": "/Volumes/DiscoTrabajo/AI/huggingface/hub/models--mlx-community--Qwen2.5-0.5B-Instruct-4bit/snapshots/a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "catalogo",
+      "id": "qwen3.5-0.8b",
+      "instalado": true,
+      "modalidad": "texto",
+      "modalidades": [
+        "texto",
+        "multimodal"
+      ],
+      "motor": "omlx",
+      "motores": [
+        "omlx"
+      ],
+      "nombre": "qwen3.5-0.8b",
+      "pesos": "/Volumes/DiscoTrabajo/AI/huggingface/hub/models--Qwen--Qwen3.5-0.8B/snapshots/2fc06364715b967f1860aea9cf38778875588b17",
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "catalogo",
+      "id": "qwen3.8-flash-next",
+      "instalado": true,
+      "modalidad": "texto",
+      "modalidades": [
+        "texto",
+        "multimodal"
+      ],
+      "motor": "strata",
+      "motores": [
+        "magnitude",
+        "strata"
+      ],
+      "nombre": "qwen3.8-flash-next",
+      "pesos": "/Volumes/DiscoTrabajo/AI/models/Qwen3.8-Flash-Next",
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "catalogo",
+      "id": "sensenova-loop-9b",
+      "instalado": true,
+      "modalidad": "texto",
+      "modalidades": [
+        "texto",
+        "multimodal"
+      ],
+      "motor": "qwegn",
+      "motores": [
+        "qwegn"
+      ],
+      "nombre": "sensenova-loop-9b",
+      "pesos": "/Users/usuario-prueba/AI/models/SenseNova-Loop-9B-hq4g32",
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    },
+    {
+      "activo": null,
+      "dimension": null,
+      "fuente": "inventario",
+      "id": "upscale_models/Upscaler/RealESRGAN_x4plus_anime_6B.safetensors",
+      "instalado": true,
+      "modalidad": "imagen",
+      "modalidades": [
+        "imagen"
+      ],
+      "motor": "comfyui",
+      "motores": [
+        "comfyui"
+      ],
+      "nombre": "RealESRGAN x4plus anime",
+      "pesos": null,
+      "repo": null,
+      "revision": null,
+      "servicio": null,
+      "subtipo": null
+    }
+  ],
+  "ram_total_gib": 128,
+  "sueltos": [],
+  "sueltos_capturado": "2026-11-26T17:12:48+00:00",
+  "version_contrato": 1,
+  "wired_gib": 71.4
+}

@@ -1,0 +1,63 @@
+{
+ "version_contrato": 1,
+ "flujo": "image_z_image_turbo",
+ "titulo": "Z-Image-Turbo: texto a imagen",
+ "descripcion": "Modelo fundacional eficiente de generación de imágenes con transformador de difusión de flujo único, compatible con inglés y chino.",
+ "seccion": "Imagen",
+ "medio": "image",
+ "usos": 9792,
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "motivo": null,
+ "importado": {
+  "id": "flujo-image-z-image-turbo-db1ab6",
+  "version": 1,
+  "al_dia": true
+ },
+ "uso": {
+  "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+  "negativo": null,
+  "letra": null,
+  "entradas": [],
+  "parametros": {
+   "seed": {
+    "tipo": "semilla"
+   },
+   "ancho": {
+    "tipo": "entero",
+    "min": 64,
+    "max": 4096,
+    "defecto": 1024,
+    "multiplo": 16
+   },
+   "alto": {
+    "tipo": "entero",
+    "min": 64,
+    "max": 4096,
+    "defecto": 1024,
+    "multiplo": 16
+   }
+  }
+ },
+ "piezas": [
+  {
+   "nombre": "qwen_3_4b.safetensors",
+   "carpeta": "text_encoders",
+   "repo": "Comfy-Org/z_image_turbo",
+   "instalada": false
+  },
+  {
+   "nombre": "ae.safetensors",
+   "carpeta": "vae",
+   "repo": "Comfy-Org/z_image_turbo",
+   "instalada": false
+  },
+  {
+   "nombre": "z_image_turbo_bf16.safetensors",
+   "carpeta": "diffusion_models",
+   "repo": "Comfy-Org/z_image_turbo",
+   "instalada": false
+  }
+ ],
+ "error": null
+}

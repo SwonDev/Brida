@@ -1,0 +1,43 @@
+{
+ "id": "whisper-stt",
+ "version": 1,
+ "motor": "mlx-audio",
+ "tipo": "audio_voz",
+ "ejecutor": "voz",
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": true,
+ "carpeta_modelo": null,
+ "modo": "stt",
+ "familias": [
+  "whisper"
+ ],
+ "requiere_prompt": false,
+ "entradas_requeridas": [
+  "audio"
+ ],
+ "descripcion": "Whisper (MLX): voz a texto por lotes; alternativa a Voxtral.",
+ "modelo_oficial": {
+  "nombre": "Whisper"
+ },
+ "parametros": {
+  "idioma": {
+   "tipo": "lista",
+   "valores": [
+    "auto",
+    "es",
+    "en",
+    "fr",
+    "de",
+    "it",
+    "pt",
+    "ca",
+    "eu",
+    "gl",
+    "ja",
+    "zh"
+   ],
+   "defecto": "auto"
+  }
+ }
+}

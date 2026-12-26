@@ -1,0 +1,113 @@
+{
+  "_id": "6b203b55031bb8571ade099a",
+  "id": "gradium/phonon-4.5m-en-9voices",
+  "private": false,
+  "pipeline_tag": "text-to-speech",
+  "tags": [
+    "safetensors",
+    "gguf",
+    "text-to-speech",
+    "tts",
+    "streaming",
+    "on-device",
+    "phonon",
+    "en",
+    "license:cc-by-nc-4.0",
+    "region:us"
+  ],
+  "downloads": 568,
+  "likes": 26,
+  "modelId": "gradium/phonon-4.5m-en-9voices",
+  "author": "gradium",
+  "sha": "36894c6cb669fb9ee6cd6c733a019f0263dd7962",
+  "lastModified": "2026-12-15T11:15:52.000Z",
+  "gated": "auto",
+  "disabled": false,
+  "model-index": null,
+  "config": {},
+  "cardData": {
+    "license": "cc-by-nc-4.0",
+    "language": [
+      "en"
+    ],
+    "pipeline_tag": "text-to-speech",
+    "tags": [
+      "text-to-speech",
+      "tts",
+      "streaming",
+      "on-device",
+      "phonon"
+    ]
+  },
+  "gguf": {
+    "total": 7169171,
+    "totalFileSize": 11505152
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "7b3792619d2fd1bc281d6c7f72f59e05abe544e1",
+      "size": 1569
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "fd5a8675c2dfe3d6466398e0563e5961114e87c9",
+      "size": 9809
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "e12e5174dd19900fbbf22446e57fd6cfad7724e8",
+      "size": 2723
+    },
+    {
+      "rfilename": "model.q8.gguf",
+      "blobId": "b0cc010a9c5ead58c187fc8b62dd6caa1381f82d",
+      "size": 11505152,
+      "lfs": {
+        "sha256": "655374cc3af17bd2f1e1e49960ae68900ed7dc146114ca2674ca84b1f6ee505c",
+        "size": 11505152,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "model.safetensors",
+      "blobId": "5d5454d4f8fc6b2ff5186b1250770368ba401b8c",
+      "size": 21889832,
+      "lfs": {
+        "sha256": "699c4037436f7ae4546217b695a572721a5e16abb4c45e5a8b5969e55af286ec",
+        "size": 21889832,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "70d39980cb2154bd364dbed8424b1343923a03e2",
+      "size": 277967
+    },
+    {
+      "rfilename": "tokenizer.model",
+      "blobId": "7c92e14fe6f48a8b8395249919677657efbeb2e0",
+      "size": 65045,
+      "lfs": {
+        "sha256": "82e4572006d64d483317074c22c368e87779640b6f3a9dcd07b7caae32b030ce",
+        "size": 65045,
+        "pointerSize": 130
+      }
+    }
+  ],
+  "spaces": [
+    "hf-audio/open_tts_leaderboard",
+    "andito/phonon-webgpu"
+  ],
+  "createdAt": "2026-12-14T18:54:13.000Z",
+  "safetensors": {
+    "parameters": {
+      "F32": 3759409,
+      "BF16": 3409762
+    },
+    "total": 7169171
+  },
+  "usedStorage": 33460029,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

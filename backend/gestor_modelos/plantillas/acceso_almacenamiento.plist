@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BridaInstalacion</key>
+	<string>firma</string>
+	<key>CFBundleExecutable</key>
+	<string>acceso-almacenamiento</string>
+	<key>CFBundleIdentifier</key>
+	<string>dev.swon.brida.acceso-almacenamiento</string>
+	<key>CFBundleName</key>
+	<string>Acceso almacenamiento</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.0</string>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>LSBackgroundOnly</key>
+	<true/>
+</dict>
+</plist>

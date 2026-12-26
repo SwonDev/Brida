@@ -1,0 +1,161 @@
+{
+  "descargas": [
+    {
+      "id": "b954513a",
+      "entrada": {
+        "origen": "hf",
+        "repo": "SulphurAI/Sulphur-3",
+        "revision": "main",
+        "archivo": "s3_raw_lora.safetensors"
+      },
+      "resumen": {
+        "que": "SulphurAI/Sulphur-3 (componente-comfyui)"
+      },
+      "estado": "completado",
+      "plan": {
+        "clasificacion": {
+          "formato": "componente-comfyui",
+          "carpeta_comfyui": "loras"
+        },
+        "archivos_info": [
+          {
+            "ruta": "s3_raw_lora.safetensors",
+            "sha256": "9ecc541adf8f09ca21dbea44d00ffa39d9376aee5b4bc8aa25aa60ba7eedb50f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ce4eb203",
+      "entrada": {
+        "origen": "hf",
+        "repo": "SulphurAI/Sulphur-3",
+        "revision": "main",
+        "archivo": "s3.safetensors"
+      },
+      "resumen": {
+        "que": "SulphurAI/Sulphur-3 (componente-comfyui)"
+      },
+      "estado": "completado",
+      "plan": {
+        "clasificacion": {
+          "formato": "componente-comfyui",
+          "carpeta_comfyui": "checkpoints"
+        },
+        "archivos_info": [
+          {
+            "ruta": "s3.safetensors",
+            "sha256": "410bfffc7dd999a56dbabad5c2801bd67bcdc81557abfff513155b332d8c0a64"
+          }
+        ]
+      }
+    }
+  ],
+  "generaciones": [
+    {
+      "job_id": "616a4c12",
+      "tipo": "video",
+      "modo": "txt2vid",
+      "motor_id": "comfyui",
+      "estado": "completado",
+      "modelo": {
+        "id": "diffusion_models/huggingface/minimax_h3_fl2va_pruned_int4_convrot.safetensors",
+        "sha256": "a009bdee6cf6b9ebc64d673e3a236b6bacf86383a922b3d50ba77f714f47be5e",
+        "familia": "h3",
+        "base": null,
+        "revision": null,
+        "bytes": 11337536776
+      },
+      "loras": [
+        {
+          "id": "loras/huggingface/s3_raw_lora.safetensors",
+          "nombre": "s3_raw_lora.safetensors",
+          "sha256": "9ecc541adf8f09ca21dbea44d00ffa39d9376aee5b4bc8aa25aa60ba7eedb50f",
+          "peso_modelo": 1.0,
+          "peso_clip": 1.0
+        }
+      ],
+      "receta": {
+        "version_contrato": 1,
+        "tipo": "video",
+        "modo": "txt2vid",
+        "motor_id": "comfyui",
+        "modelo": {
+          "id": "diffusion_models/huggingface/minimax_h3_fl2va_pruned_int4_convrot.safetensors",
+          "sha256": "a009bdee6cf6b9ebc64d673e3a236b6bacf86383a922b3d50ba77f714f47be5e",
+          "revision": null,
+          "familia": "h3",
+          "base": null,
+          "bytes": 11337536776
+        },
+        "loras": [
+          {
+            "id": "loras/huggingface/s3_raw_lora.safetensors",
+            "sha256": "9ecc541adf8f09ca21dbea44d00ffa39d9376aee5b4bc8aa25aa60ba7eedb50f",
+            "nombre": "s3_raw_lora.safetensors",
+            "bytes": 4771092296,
+            "peso_modelo": 1.0,
+            "peso_clip": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "9eb60d69",
+      "tipo": "video",
+      "modo": "txt2vid",
+      "motor_id": "comfyui",
+      "estado": "completado",
+      "modelo": {
+        "id": "diffusion_models/huggingface/minimax_h3_fl2va_pruned_int4_convrot.safetensors",
+        "sha256": "a009bdee6cf6b9ebc64d673e3a236b6bacf86383a922b3d50ba77f714f47be5e",
+        "familia": "h3",
+        "base": null,
+        "revision": null,
+        "bytes": 11337536776
+      },
+      "loras": [
+        {
+          "id": "loras/huggingface/s3_raw_lora.safetensors",
+          "nombre": "s3_raw_lora.safetensors",
+          "sha256": "9ecc541adf8f09ca21dbea44d00ffa39d9376aee5b4bc8aa25aa60ba7eedb50f",
+          "peso_modelo": 1.0,
+          "peso_clip": 1.0
+        }
+      ],
+      "receta": {
+        "version_contrato": 1,
+        "tipo": "video",
+        "modo": "txt2vid",
+        "motor_id": "comfyui",
+        "modelo": {
+          "id": "diffusion_models/huggingface/minimax_h3_fl2va_pruned_int4_convrot.safetensors",
+          "sha256": "a009bdee6cf6b9ebc64d673e3a236b6bacf86383a922b3d50ba77f714f47be5e",
+          "revision": null,
+          "familia": "h3",
+          "base": null,
+          "bytes": 11337536776
+        },
+        "loras": [
+          {
+            "id": "loras/huggingface/s3_raw_lora.safetensors",
+            "sha256": "9ecc541adf8f09ca21dbea44d00ffa39d9376aee5b4bc8aa25aa60ba7eedb50f",
+            "nombre": "s3_raw_lora.safetensors",
+            "bytes": 4771092296,
+            "peso_modelo": 1.0,
+            "peso_clip": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "actualizaciones": [
+    {
+      "id": "modelo:checkpoints/huggingface/s3.safetensors",
+      "categoria": "modelo",
+      "nombre": "Sulphur-3",
+      "canal": "estable",
+      "estado": "al_dia"
+    }
+  ]
+}

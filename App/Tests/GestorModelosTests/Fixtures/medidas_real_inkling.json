@@ -1,0 +1,55 @@
+{
+  "inkling-2-mini": {
+    "mtplx": {
+      "benchmark": {
+        "fecha": "2026-11-27 13:28:39",
+        "modelo": "inkling-2-mini",
+        "motor": "mtplx",
+        "version_motor": "2.13.3",
+        "contexto": 262144,
+        "estado": "ok",
+        "tipo": "benchmark",
+        "pasadas": 3,
+        "tok_s_mediana": 94.52,
+        "ttft_visible_mediana_s": 15.04,
+        "total_mediana_s": 20.42,
+        "completion_tokens_mediana": 1922,
+        "calidad": "3/3 listas correctas"
+      },
+      "uso-real": {
+        "tipo": "uso-real",
+        "peticiones": 116,
+        "prompt_tokens_p50": 136459,
+        "prompt_tokens_p90": 152026,
+        "completion_tokens_p50": 109,
+        "ttft_p50_s": 6.354,
+        "ttft_p90_s": 12.149,
+        "prefill_p50_s": 4.106,
+        "prefill_p90_s": 9.677,
+        "decode_tok_s_p50": 72.48,
+        "fraccion_cache_p50": 0.955860781437525,
+        "fuente_prefill": [
+          "motor"
+        ]
+      },
+      "uso-real-derivado": {
+        "fecha": "2026-11-27 12:04:09",
+        "modelo": "inkling-2-mini",
+        "motor": "mtplx",
+        "tipo": "uso-real-derivado",
+        "estado": "ok",
+        "peticiones": 1716,
+        "fuente": "eventos mtplx_openai_generation del registro del servicio (derivado, sin caché explícita)",
+        "prompt_tokens_p50": 131868,
+        "prompt_tokens_p90": 181850,
+        "completion_tokens_p50": 184,
+        "completion_tokens_p90": 1384,
+        "decode_tok_s_p50": 60.2,
+        "prefill_p50_s": 3.79,
+        "prefill_p90_s": 52.38,
+        "fraccion_largos_con_cache_aparente": 0.63,
+        "prefill_sin_cache_tok_s_p50": 4977
+      }
+    }
+  }
+}

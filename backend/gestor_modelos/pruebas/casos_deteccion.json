@@ -1,0 +1,1790 @@
+[
+ {
+  "nombre": "un GGUF en la caché con enlaces",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M.gguf": {
+    "enlace": "../../blobs/00000300cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000300cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAQAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbBUAAAAAAAAAdG9rZW5pemVyLmdnbWwudG9rZW5zCQAAAAgAAAAoAAAAAAAAAAIAAAAAAAAAdDACAAAAAAAAAHQxAgAAAAAAAAB0MgIAAAAAAAAAdDMCAAAAAAAAAHQ0AgAAAAAAAAB0NQIAAAAAAAAAdDYCAAAAAAAAAHQ3AgAAAAAAAAB0OAIAAAAAAAAAdDkDAAAAAAAAAHQxMAMAAAAAAAAAdDExAwAAAAAAAAB0MTIDAAAAAAAAAHQxMwMAAAAAAAAAdDE0AwAAAAAAAAB0MTUDAAAAAAAAAHQxNgMAAAAAAAAAdDE3AwAAAAAAAAB0MTgDAAAAAAAAAHQxOQMAAAAAAAAAdDIwAwAAAAAAAAB0MjEDAAAAAAAAAHQyMgMAAAAAAAAAdDIzAwAAAAAAAAB0MjQDAAAAAAAAAHQyNQMAAAAAAAAAdDI2AwAAAAAAAAB0MjcDAAAAAAAAAHQyOAMAAAAAAAAAdDI5AwAAAAAAAAB0MzADAAAAAAAAAHQzMQMAAAAAAAAAdDMyAwAAAAAAAAB0MzMDAAAAAAAAAHQzNAMAAAAAAAAAdDM1AwAAAAAAAAB0MzYDAAAAAAAAAHQzNwMAAAAAAAAAdDM4AwAAAAAAAAB0MzkHAAAAAAAAAGJsay4wLncBAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAGJsay4xLncBAAAACAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "el mismo GGUF en el almacén común de la caché",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M.gguf": {
+    "enlace": "../../blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "enlace": "../../blobs/00/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/blobs/00/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "un GGUF en tres trozos",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M-00001-of-00003.gguf": {
+    "enlace": "../../blobs/00000180cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000180cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAYAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAgAAAAAAAAAc3BsaXQubm8EAAAAAAAAAAsAAAAAAAAAc3BsaXQuY291bnQEAAAAAwAAABMAAAAAAAAAc3BsaXQudGVuc29ycy5jb3VudAQAAAAGAAAABwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M-00002-of-00003.gguf": {
+    "enlace": "../../blobs/01000100cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/01000100cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAACAAAAAAAAABzcGxpdC5ubwQAAAABAAAACwAAAAAAAABzcGxpdC5jb3VudAQAAAADAAAAEwAAAAAAAABzcGxpdC50ZW5zb3JzLmNvdW50BAAAAAYAAAAHAAAAAAAAAGJsay4wLncBAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAGJsay4xLncBAAAACAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   },
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M-00003-of-00003.gguf": {
+    "enlace": "../../blobs/02000100cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/02000100cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAACAAAAAAAAABzcGxpdC5ubwQAAAACAAAACwAAAAAAAABzcGxpdC5jb3VudAQAAAADAAAAEwAAAAAAAABzcGxpdC50ZW5zb3JzLmNvdW50BAAAAAYAAAAHAAAAAAAAAGJsay4wLncBAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAGJsay4xLncBAAAACAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M-00001-of-00003.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "un GGUF válido sin tensores",
+  "disco": {
+   "modelos/sin-capas.gguf": {
+    "b64": "R0dVRgMAAAAAAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/sin-capas.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "un GGUF en una subcarpeta con su cuantización",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Q4_K_M/uno.gguf": {
+    "enlace": "../../../blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   }
+  ]
+ },
+ {
+  "nombre": "safetensors con su índice",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model.safetensors.index.json": {
+    "enlace": "../../blobs/0100006ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0100006ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJ3ZWlnaHRfbWFwIjogeyJjYXBhLjAiOiAibW9kZWwtMDAwMDEtb2YtMDAwMDIuc2FmZXRlbnNvcnMiLCAiY2FwYS4xIjogIm1vZGVsLTAwMDAyLW9mLTAwMDAyLnNhZmV0ZW5zb3JzIn19"
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model-00001-of-00002.safetensors": {
+    "enlace": "../../blobs/02000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/02000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model-00002-of-00002.safetensors": {
+    "enlace": "../../blobs/03000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/03000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "un modelo de imagen con sus componentes",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model_index.json": {
+    "enlace": "../../blobs/00000055cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/00000055cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJfY2xhc3NfbmFtZSI6ICJQaXBlIiwgInRyYW5zZm9ybWVyIjogWyJkaWZmdXNlcnMiLCAiVCJdLCAidmFlIjogWyJkaWZmdXNlcnMiLCAiViJdfQ=="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/transformer/config.json": {
+    "enlace": "../../../blobs/01000008cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/01000008cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhIjogMX0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/transformer/diffusion_pytorch_model.safetensors": {
+    "enlace": "../../../blobs/02000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/02000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/vae/config.json": {
+    "enlace": "../../../blobs/03000008cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/03000008cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhIjogMX0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/vae/diffusion_pytorch_model.safetensors": {
+    "enlace": "../../../blobs/04000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/04000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "un modelo de varias piezas con nombre propio",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/00000018cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/00000018cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJtb2RlbF90eXBlIjogInByb3BpbyJ9"
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/motor.safetensors": {
+    "enlace": "../../blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/puerto.safetensors": {
+    "enlace": "../../blobs/02000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/02000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "pesos de PyTorch con su configuración",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pytorch_model.bin": {
+    "enlace": "../../blobs/01000044cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/01000044cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "UEsDBHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "una carpeta de la persona, con espacios, tildes y emoji",
+  "disco": {
+   "Mis modelos/Año 2026 · «el bueno» 🦙/modelo ñandú-Q8_0.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "Mis modelos/Año 2026 · «el bueno» 🦙",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "un archivo enlazado a otra carpeta",
+  "disco": {
+   "otro disco/uno.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "modelos/uno.gguf": {
+    "enlace": "../otro disco/uno.gguf"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/uno.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "los trozos que comparten todas las versiones, publicados aparte",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_S-00001-of-00002.gguf": {
+    "enlace": "../../blobs/00000180cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000180cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAYAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAgAAAAAAAAAc3BsaXQubm8EAAAAAAAAAAsAAAAAAAAAc3BsaXQuY291bnQEAAAAAgAAABMAAAAAAAAAc3BsaXQudGVuc29ycy5jb3VudAQAAAAGAAAABwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "hub/models--autor--Uno-GGUF/snapshots/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/comun/Uno-memoria.gguf": {
+    "enlace": "../../../blobs/00000100dddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000100dddddddddddddddddddddddddddddddddddddddddddddddddddddddd": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAACAAAAAAAAABzcGxpdC5ubwQAAAABAAAACwAAAAAAAABzcGxpdC5jb3VudAQAAAACAAAAEwAAAAAAAABzcGxpdC50ZW5zb3JzLmNvdW50BAAAAAYAAAAHAAAAAAAAAGJsay4wLncBAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAGJsay4xLncBAAAACAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "hub/models--autor--Uno-GGUF/snapshots/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "un tensor más nuevo que Brida, con el tamaño que publica su repositorio",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno.gguf": {
+    "enlace": "../../blobs/00000112cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000112cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAgAAAAAAAAAGMAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAgAAAAAAAAAGMAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   },
+   "hub/models--autor--Uno-GGUF/trees/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json": {
+    "b64": "eyJmb3JtYXRfdmVyc2lvbiI6IDEsICJmaWxlcyI6IHsiVW5vLmdndWYiOiB7InNpemUiOiAyNzR9fX0="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   }
+  ]
+ },
+ {
+  "nombre": "a trozos y falta uno",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M-00001-of-00003.gguf": {
+    "enlace": "../../blobs/00000180cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000180cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAYAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAgAAAAAAAAAc3BsaXQubm8EAAAAAAAAAAsAAAAAAAAAc3BsaXQuY291bnQEAAAAAwAAABMAAAAAAAAAc3BsaXQudGVuc29ycy5jb3VudAQAAAAGAAAABwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M-00003-of-00003.gguf": {
+    "enlace": "../../blobs/01000100cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/01000100cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAACAAAAAAAAABzcGxpdC5ubwQAAAACAAAACwAAAAAAAABzcGxpdC5jb3VudAQAAAADAAAAEwAAAAAAAABzcGxpdC50ZW5zb3JzLmNvdW50BAAAAAYAAAAHAAAAAAAAAGJsay4wLncBAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAGJsay4xLncBAAAACAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "a_medias",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M-00001-of-00003.gguf",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "trozos con nombres distintos que dicen ser de modelos distintos",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Alfa-Q4_K_S-00001-of-00002.gguf": {
+    "enlace": "../../blobs/000001a0cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/000001a0cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAcAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAwAAAAAAAAAZ2VuZXJhbC5uYW1lCAAAAAQAAAAAAAAAQWxmYQgAAAAAAAAAc3BsaXQubm8EAAAAAAAAAAsAAAAAAAAAc3BsaXQuY291bnQEAAAAAgAAABMAAAAAAAAAc3BsaXQudGVuc29ycy5jb3VudAQAAAAGAAAABwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+   },
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Beta-Q4_K_S-00002-of-00002.gguf": {
+    "enlace": "../../blobs/010001a0cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/010001a0cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAcAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAHF3ZW4zFAAAAAAAAABxd2VuMy5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAwAAAAAAAAAZ2VuZXJhbC5uYW1lCAAAAAQAAAAAAAAAQmV0YQgAAAAAAAAAc3BsaXQubm8EAAAAAQAAAAsAAAAAAAAAc3BsaXQuY291bnQEAAAAAgAAABMAAAAAAAAAc3BsaXQudGVuc29ycy5jb3VudAQAAAAGAAAABwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "a_medias",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Alfa-Q4_K_S-00001-of-00002.gguf",
+    "estado": "a_medias"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Beta-Q4_K_S-00002-of-00002.gguf",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "trozos de safetensors sin índice y falta uno",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model-00001-of-00002.safetensors": {
+    "enlace": "../../blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "a_medias",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "el índice nombra un archivo que no está",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model.safetensors.index.json": {
+    "enlace": "../../blobs/0100006ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0100006ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJ3ZWlnaHRfbWFwIjogeyJjYXBhLjAiOiAibW9kZWwtMDAwMDEtb2YtMDAwMDIuc2FmZXRlbnNvcnMiLCAiY2FwYS4xIjogIm1vZGVsLTAwMDAyLW9mLTAwMDAyLnNhZmV0ZW5zb3JzIn19"
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model-00002-of-00002.safetensors": {
+    "enlace": "../../blobs/02000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/02000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "a_medias",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "un enlace a un blob que ya no está",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M.gguf": {
+    "enlace": "../../blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "a_medias",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M.gguf",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "una descarga cortada antes del primer archivo de pesos",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/tokenizer.json": {
+    "enlace": "../../blobs/01000002cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/01000002cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "e30="
+   },
+   "hub/models--autor--Dos/blobs/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.incomplete": {
+    "b64": "R0dVRg=="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "a_medias",
+    "papel": null
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "solo las piezas de un modelo que publica más",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/voz.safetensors": {
+    "enlace": "../../blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/acustica.safetensors": {
+    "enlace": "../../blobs/02000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/02000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   },
+   "hub/models--autor--Dos/trees/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json": {
+    "b64": "eyJmb3JtYXRfdmVyc2lvbiI6IDEsICJmaWxlcyI6IHsibW9kZWwtMDAwMDEtb2YtMDAwMDIuc2FmZXRlbnNvcnMiOiB7InNpemUiOiA5fSwgIm1vZGVsLTAwMDAyLW9mLTAwMDAyLnNhZmV0ZW5zb3JzIjogeyJzaXplIjogOX0sICJ2b3ouc2FmZXRlbnNvcnMiOiB7InNpemUiOiA4NH19fQ=="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "a_medias",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "a un modelo de imagen le falta un componente",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model_index.json": {
+    "enlace": "../../blobs/00000055cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/00000055cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJfY2xhc3NfbmFtZSI6ICJQaXBlIiwgInRyYW5zZm9ybWVyIjogWyJkaWZmdXNlcnMiLCAiVCJdLCAidmFlIjogWyJkaWZmdXNlcnMiLCAiViJdfQ=="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/transformer/config.json": {
+    "enlace": "../../../blobs/01000008cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/01000008cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhIjogMX0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/vae/config.json": {
+    "enlace": "../../../blobs/02000008cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/02000008cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhIjogMX0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/vae/diffusion_pytorch_model.safetensors": {
+    "enlace": "../../../blobs/03000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/03000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "a_medias",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "el resguardo que deja git sin bajar los pesos",
+  "disco": {
+   "modelos/dos/config.json": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "modelos/dos/model.safetensors": {
+    "b64": "dmVyc2lvbiBodHRwczovL2dpdC1sZnMuZ2l0aHViLmNvbS9zcGVjL3YxCm9pZCBzaGEyNTY6MApzaXplIDkK"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/dos",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "un modelo a medias que trae dentro otro entero",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model.safetensors.index.json": {
+    "enlace": "../../blobs/0100003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0100003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJ3ZWlnaHRfbWFwIjogeyJjYXBhLjAiOiAibW9kZWwtMDAwMDEtb2YtMDAwMDEuc2FmZXRlbnNvcnMifX0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/codificador/config.json": {
+    "enlace": "../../../blobs/0200003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0200003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/codificador/model.safetensors": {
+    "enlace": "../../../blobs/03000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/03000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "a_medias",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "un GGUF que acaba antes de tiempo",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno.gguf": {
+    "enlace": "../../blobs/00000118cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000118cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "danado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno.gguf",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "un GGUF cortado en la cabecera",
+  "disco": {
+   "modelos/uno.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAQAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFs"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/uno.gguf",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "un GGUF que no lo es",
+  "disco": {
+   "modelos/uno.gguf": {
+    "b64": "PGh0bWw+NDA0PC9odG1sPjxodG1sPjQwNDwvaHRtbD48aHRtbD40MDQ8L2h0bWw+PGh0bWw+NDA0PC9odG1sPjxodG1sPjQwNDwvaHRtbD48aHRtbD40MDQ8L2h0bWw+PGh0bWw+NDA0PC9odG1sPjxodG1sPjQwNDwvaHRtbD4="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/uno.gguf",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "un archivo vacío",
+  "disco": {
+   "modelos/uno.gguf": {
+    "b64": ""
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/uno.gguf",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "safetensors que acaba antes de tiempo",
+  "disco": {
+   "modelos/dos/config.json": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "modelos/dos/model.safetensors": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAA="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/dos",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "safetensors con la cabecera estropeada",
+  "disco": {
+   "modelos/dos/config.json": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "modelos/dos/model.safetensors": {
+    "b64": "//////////////////////////////////////////////////////////////////////////////////////////////////////////8="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/dos",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "un trozo dañado estropea el modelo",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M-00001-of-00003.gguf": {
+    "enlace": "../../blobs/00000180cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000180cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAYAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAgAAAAAAAAAc3BsaXQubm8EAAAAAAAAAAsAAAAAAAAAc3BsaXQuY291bnQEAAAAAwAAABMAAAAAAAAAc3BsaXQudGVuc29ycy5jb3VudAQAAAAGAAAABwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M-00002-of-00003.gguf": {
+    "enlace": "../../blobs/01000100cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/01000100cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAACAAAAAAAAABzcGxpdC5ubwQAAAABAAAACwAAAAAAAABzcGxpdC5jb3VudAQAAAADAAAAEwAAAAAAAABzcGxpdC50ZW5zb3JzLmNvdW50BAAAAAYAAAAHAAAAAAAAAGJsay4wLncBAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAGJsay4xLncBAAAACAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   },
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M-00003-of-00003.gguf": {
+    "enlace": "../../blobs/02000004cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/02000004cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRg=="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "danado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno-Q4_K_M-00001-of-00003.gguf",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "un archivo con otro tamaño que el publicado",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model.safetensors": {
+    "enlace": "../../blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   },
+   "hub/models--autor--Dos/trees/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json": {
+    "b64": "eyJmb3JtYXRfdmVyc2lvbiI6IDEsICJmaWxlcyI6IHsibW9kZWwuc2FmZXRlbnNvcnMiOiB7InNpemUiOiA0MDk2fX19"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "danado",
+    "papel": "modelo"
+   }
+  ]
+ },
+ {
+  "nombre": "dos versiones a la vez, una a medias",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model-00001-of-00002.safetensors": {
+    "enlace": "../../blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   },
+   "hub/models--autor--Dos/snapshots/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/config.json": {
+    "enlace": "../../blobs/0000003edddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   },
+   "hub/models--autor--Dos/blobs/0000003edddddddddddddddddddddddddddddddddddddddddddddddddddddddd": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/model.safetensors": {
+    "enlace": "../../blobs/01000054dddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   },
+   "hub/models--autor--Dos/blobs/01000054dddddddddddddddddddddddddddddddddddddddddddddddddddddddd": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "hub/models--autor--Dos/snapshots/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "a_medias"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "el mismo modelo en dos bibliotecas, una dañada",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno.gguf": {
+    "enlace": "../../blobs/00000118cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000118cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   },
+   "otra/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Uno.gguf": {
+    "enlace": "../../blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "otra/models--autor--Uno-GGUF/blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "otra/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   }
+  ]
+ },
+ {
+  "nombre": "solo el proyector de visión",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/mmproj-Uno-F16.gguf": {
+    "enlace": "../../blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAEAAAAAAAAAGNsaXATAAAAAAAAAGNsaXAuY29udGV4dF9sZW5ndGgEAAAAABAAAAwAAAAAAAAAZ2VuZXJhbC50eXBlCAAAAAYAAAAAAAAAbW1wcm9qBwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "no_instalado",
+    "papel": "vision"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "no_instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "solo un proyector sin mmproj en el nombre",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/vision.gguf": {
+    "enlace": "../../blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAEAAAAAAAAAGNsaXATAAAAAAAAAGNsaXAuY29udGV4dF9sZW5ndGgEAAAAABAAAAwAAAAAAAAAZ2VuZXJhbC50eXBlCAAAAAYAAAAAAAAAbW1wcm9qBwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "no_instalado",
+    "papel": "vision"
+   }
+  ]
+ },
+ {
+  "nombre": "una matriz de importancia con arquitectura de modelo",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/matriz-Uno.gguf": {
+    "enlace": "../../blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABwAAAAAAAABpbWF0cml4BwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "no_instalado",
+    "papel": "pieza"
+   },
+   {
+    "modelo": "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "no_instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "solo una LoRA en GGUF, con la arquitectura de su modelo",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/sin-censura.gguf": {
+    "enlace": "../../blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABwAAAAAAAABhZGFwdGVyBwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "no_instalado",
+    "papel": "adaptador"
+   }
+  ]
+ },
+ {
+  "nombre": "solo una LoRA en safetensors",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/adapter_config.json": {
+    "enlace": "../../blobs/00000008cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/00000008cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJyIjogOH0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/adapter_model.safetensors": {
+    "enlace": "../../blobs/0100005bcccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0100005bcccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "SwAAAAAAAAB7IngubG9yYV9BLndlaWdodCI6IHsiZHR5cGUiOiAiRjMyIiwgInNoYXBlIjogWzJdLCAiZGF0YV9vZmZzZXRzIjogWzAsIDhdfX0AAAAAAAAAAA=="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "no_instalado",
+    "papel": "adaptador"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "no_instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "solo una LoRA suelta, sin su configuración",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/estilo.safetensors": {
+    "enlace": "../../blobs/010000aacccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/010000aacccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "kgAAAAAAAAB7IngubG9yYV9kb3duLndlaWdodCI6IHsiZHR5cGUiOiAiRjMyIiwgInNoYXBlIjogWzJdLCAiZGF0YV9vZmZzZXRzIjogWzAsIDhdfSwgInguYWxwaGEiOiB7ImR0eXBlIjogIkYzMiIsICJzaGFwZSI6IFsyXSwgImRhdGFfb2Zmc2V0cyI6IFs4LCAxNl19fQAAAAAAAAAAAAAAAAAAAAA="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "no_instalado",
+    "papel": "adaptador"
+   }
+  ]
+ },
+ {
+  "nombre": "solo el borrador, en GGUF",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/dflash-Uno-Q4_K.gguf": {
+    "enlace": "../../blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAGAAAAAAAAAGRmbGFzaBUAAAAAAAAAZGZsYXNoLmNvbnRleHRfbGVuZ3RoBAAAAAAQAAAMAAAAAAAAAGdlbmVyYWwudHlwZQgAAAAFAAAAAAAAAG1vZGVsBwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "no_instalado",
+    "papel": "borrador"
+   }
+  ]
+ },
+ {
+  "nombre": "solo el borrador, en safetensors",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/00000043cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/00000043cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYURGbGFzaERyYWZ0TW9kZWwiXSwgIm1vZGVsX3R5cGUiOiAibGxhbWEifQ=="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model.safetensors": {
+    "enlace": "../../blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "no_instalado",
+    "papel": "borrador"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "no_instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "solo el tokenizador",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/tokenizer.json": {
+    "enlace": "../../blobs/01000002cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/01000002cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "e30="
+   },
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/tokenizer.model": {
+    "enlace": "../../blobs/02000001cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Dos/blobs/02000001cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eA=="
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "no_instalado",
+    "papel": null
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "no_instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "solo el vocabulario, en GGUF",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/ggml-vocab-uno.gguf": {
+    "enlace": "../../blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAAAAAAAAAAAAAQAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbBUAAAAAAAAAdG9rZW5pemVyLmdnbWwudG9rZW5zCQAAAAgAAAAIAAAAAAAAAAIAAAAAAAAAdDACAAAAAAAAAHQxAgAAAAAAAAB0MgIAAAAAAAAAdDMCAAAAAAAAAHQ0AgAAAAAAAAB0NQIAAAAAAAAAdDYCAAAAAAAAAHQ3AAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "no_instalado",
+    "papel": "pieza"
+   }
+  ]
+ },
+ {
+  "nombre": "una carpeta vacía",
+  "disco": {
+   "modelos/vacia": {
+    "carpeta": true
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/vacia",
+    "estado": "no_instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "una ruta que no existe",
+  "disco": {
+   "modelos": {
+    "carpeta": true
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/nada.gguf",
+    "estado": "no_instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "un modelo que se llama como un borrador y no lo es",
+  "disco": {
+   "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Draft-Writer-7B-Q4_K_M.gguf": {
+    "enlace": "../../blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "hub/models--autor--Uno-GGUF/blobs/00000120cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Uno-GGUF/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   }
+  ]
+ },
+ {
+  "nombre": "un tensor más nuevo que Brida",
+  "disco": {
+   "modelos/uno.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAgAAAAAAAAAGMAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAgAAAAAAAAAGMAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/uno.gguf",
+    "estado": "no_se_sabe"
+   }
+  ]
+ },
+ {
+  "nombre": "una carpeta sin permiso",
+  "disco": {
+   "modelos/cerrada": {
+    "carpeta": true,
+    "modo": "000"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/cerrada",
+    "estado": "no_se_sabe"
+   }
+  ]
+ },
+ {
+  "nombre": "un archivo sin permiso",
+  "disco": {
+   "modelos/dos/config.json": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "modelos/dos/model.safetensors": {
+    "b64": "",
+    "modo": "000"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/dos",
+    "estado": "no_se_sabe"
+   }
+  ]
+ },
+ {
+  "nombre": "una copia que no se deja leer y otra entera",
+  "disco": {
+   "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+    "carpeta": true,
+    "modo": "000"
+   },
+   "otra/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/config.json": {
+    "enlace": "../../blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "otra/models--autor--Dos/blobs/0000003ecccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "otra/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/model.safetensors": {
+    "enlace": "../../blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "otra/models--autor--Dos/blobs/01000054cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "repositorio": [
+     "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "otra/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "estado": "instalado",
+    "papel": "modelo"
+   },
+   {
+    "modelo": "hub/models--autor--Dos/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "estado": "no_se_sabe"
+   }
+  ]
+ },
+ {
+  "nombre": "enlaces que dan vueltas",
+  "disco": {
+   "modelos/a.gguf": {
+    "enlace": "b.gguf"
+   },
+   "modelos/b.gguf": {
+    "enlace": "a.gguf"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/a.gguf",
+    "estado": "no_se_sabe"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: extensión GGUF en mayúsculas",
+  "disco": {
+   "modelos/MODELO.GGUF": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/MODELO.GGUF",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: ruta Unicode compuesta",
+  "disco": {
+   "Mis modelos/Año/Modelo.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "Mis modelos/Año/Modelo.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: ruta Unicode descompuesta",
+  "disco": {
+   "Mis modelos/Año/Modelo.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "Mis modelos/Año/Modelo.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: ruta con signos y espacios",
+  "disco": {
+   "Modelos [privados] + local/uno #1.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "Modelos [privados] + local/uno #1.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: ruta con emoji",
+  "disco": {
+   "Modelos/🦙-uno.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "Modelos/🦙-uno.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: ocho carpetas antes del peso",
+  "disco": {
+   "a/b/c/d/e/f/g/h/uno.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "a/b/c/d/e/f/g/h/uno.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: archivo de pesos de solo lectura",
+  "disco": {
+   "solo-lectura/uno.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "modo": "0444"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "solo-lectura/uno.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: biblioteca de solo lectura",
+  "disco": {
+   "solo-lectura": {
+    "carpeta": true,
+    "modo": "0555"
+   },
+   "solo-lectura/uno.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "solo-lectura/uno.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: enlace relativo directo al peso",
+  "disco": {
+   "modelos/uno.gguf": {
+    "enlace": "../real/uno.gguf"
+   },
+   "real/uno.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/uno.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: cadena de dos enlaces al peso",
+  "disco": {
+   "modelos/final.gguf": {
+    "enlace": "medio.gguf"
+   },
+   "modelos/medio.gguf": {
+    "enlace": "../real.gguf"
+   },
+   "real.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/final.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: enlace a peso que ya no existe",
+  "disco": {
+   "modelos/ausente.gguf": {
+    "enlace": "../no-existe.gguf"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelos/ausente.gguf",
+    "estado": "a_medias"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: dos enlaces al mismo archivo",
+  "disco": {
+   "real.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "alias.gguf": {
+    "enlace": "real.gguf"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "alias.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: tipo GGUF distinto del nombre",
+  "disco": {
+   "Q8_0.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAQAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbBEAAAAAAAAAZ2VuZXJhbC5maWxlX3R5cGUEAAAADAAAAAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "Q8_0.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: cabecera GGUF de versión uno",
+  "disco": {
+   "v1.gguf": {
+    "b64": "R0dVRgEAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "v1.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: cabecera GGUF de versión dos",
+  "disco": {
+   "v2.gguf": {
+    "b64": "R0dVRgIAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "v2.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: versión GGUF anterior a la especificación",
+  "disco": {
+   "v0.gguf": {
+    "b64": "R0dVRgAAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "v0.gguf",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: versión GGUF futura desconocida",
+  "disco": {
+   "v4.gguf": {
+    "b64": "R0dVRgQAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "v4.gguf",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: tipo de tensor que Brida aún no conoce",
+  "disco": {
+   "nuevo.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAgAAAAAAAAAGMAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAgAAAAAAAAAGMAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "nuevo.gguf",
+    "estado": "no_se_sabe"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: GGUF sin etiqueta de tipo de modelo",
+  "disco": {
+   "sin-tipo.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAIAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAABwAAAAAAAABibGsuMC53AQAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAABibGsuMS53AQAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "sin-tipo.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: GGUF sin vocabulario serializado",
+  "disco": {
+   "sin-vocabulario.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "sin-vocabulario.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: GGUF con vocabulario corto",
+  "disco": {
+   "vocab.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAQAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbBUAAAAAAAAAdG9rZW5pemVyLmdnbWwudG9rZW5zCQAAAAgAAACAAAAAAAAAAAIAAAAAAAAAdDACAAAAAAAAAHQxAgAAAAAAAAB0MgIAAAAAAAAAdDMCAAAAAAAAAHQ0AgAAAAAAAAB0NQIAAAAAAAAAdDYCAAAAAAAAAHQ3AgAAAAAAAAB0OAIAAAAAAAAAdDkDAAAAAAAAAHQxMAMAAAAAAAAAdDExAwAAAAAAAAB0MTIDAAAAAAAAAHQxMwMAAAAAAAAAdDE0AwAAAAAAAAB0MTUDAAAAAAAAAHQxNgMAAAAAAAAAdDE3AwAAAAAAAAB0MTgDAAAAAAAAAHQxOQMAAAAAAAAAdDIwAwAAAAAAAAB0MjEDAAAAAAAAAHQyMgMAAAAAAAAAdDIzAwAAAAAAAAB0MjQDAAAAAAAAAHQyNQMAAAAAAAAAdDI2AwAAAAAAAAB0MjcDAAAAAAAAAHQyOAMAAAAAAAAAdDI5AwAAAAAAAAB0MzADAAAAAAAAAHQzMQMAAAAAAAAAdDMyAwAAAAAAAAB0MzMDAAAAAAAAAHQzNAMAAAAAAAAAdDM1AwAAAAAAAAB0MzYDAAAAAAAAAHQzNwMAAAAAAAAAdDM4AwAAAAAAAAB0MzkDAAAAAAAAAHQ0MAMAAAAAAAAAdDQxAwAAAAAAAAB0NDIDAAAAAAAAAHQ0MwMAAAAAAAAAdDQ0AwAAAAAAAAB0NDUDAAAAAAAAAHQ0NgMAAAAAAAAAdDQ3AwAAAAAAAAB0NDgDAAAAAAAAAHQ0OQMAAAAAAAAAdDUwAwAAAAAAAAB0NTEDAAAAAAAAAHQ1MgMAAAAAAAAAdDUzAwAAAAAAAAB0NTQDAAAAAAAAAHQ1NQMAAAAAAAAAdDU2AwAAAAAAAAB0NTcDAAAAAAAAAHQ1OAMAAAAAAAAAdDU5AwAAAAAAAAB0NjADAAAAAAAAAHQ2MQMAAAAAAAAAdDYyAwAAAAAAAAB0NjMDAAAAAAAAAHQ2NAMAAAAAAAAAdDY1AwAAAAAAAAB0NjYDAAAAAAAAAHQ2NwMAAAAAAAAAdDY4AwAAAAAAAAB0NjkDAAAAAAAAAHQ3MAMAAAAAAAAAdDcxAwAAAAAAAAB0NzIDAAAAAAAAAHQ3MwMAAAAAAAAAdDc0AwAAAAAAAAB0NzUDAAAAAAAAAHQ3NgMAAAAAAAAAdDc3AwAAAAAAAAB0NzgDAAAAAAAAAHQ3OQMAAAAAAAAAdDgwAwAAAAAAAAB0ODEDAAAAAAAAAHQ4MgMAAAAAAAAAdDgzAwAAAAAAAAB0ODQDAAAAAAAAAHQ4NQMAAAAAAAAAdDg2AwAAAAAAAAB0ODcDAAAAAAAAAHQ4OAMAAAAAAAAAdDg5AwAAAAAAAAB0OTADAAAAAAAAAHQ5MQMAAAAAAAAAdDkyAwAAAAAAAAB0OTMDAAAAAAAAAHQ5NAMAAAAAAAAAdDk1AwAAAAAAAAB0OTYDAAAAAAAAAHQ5NwMAAAAAAAAAdDk4AwAAAAAAAAB0OTkEAAAAAAAAAHQxMDAEAAAAAAAAAHQxMDEEAAAAAAAAAHQxMDIEAAAAAAAAAHQxMDMEAAAAAAAAAHQxMDQEAAAAAAAAAHQxMDUEAAAAAAAAAHQxMDYEAAAAAAAAAHQxMDcEAAAAAAAAAHQxMDgEAAAAAAAAAHQxMDkEAAAAAAAAAHQxMTAEAAAAAAAAAHQxMTEEAAAAAAAAAHQxMTIEAAAAAAAAAHQxMTMEAAAAAAAAAHQxMTQEAAAAAAAAAHQxMTUEAAAAAAAAAHQxMTYEAAAAAAAAAHQxMTcEAAAAAAAAAHQxMTgEAAAAAAAAAHQxMTkEAAAAAAAAAHQxMjAEAAAAAAAAAHQxMjEEAAAAAAAAAHQxMjIEAAAAAAAAAHQxMjMEAAAAAAAAAHQxMjQEAAAAAAAAAHQxMjUEAAAAAAAAAHQxMjYEAAAAAAAAAHQxMjcHAAAAAAAAAGJsay4wLncBAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAGJsay4xLncBAAAACAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "vocab.gguf",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: cabecera GGUF con magic de otro formato",
+  "disco": {
+   "no-gguf.gguf": {
+    "b64": "Tk9QRQMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "no-gguf.gguf",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: cabecera GGUF cortada tras magic",
+  "disco": {
+   "cortado.gguf": {
+    "b64": "R0dVRg=="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "cortado.gguf",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: cabecera GGUF cortada en sus metadatos",
+  "disco": {
+   "metadatos.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVj"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "metadatos.gguf",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: datos GGUF cortados en el último byte",
+  "disco": {
+   "ultimo-byte.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "ultimo-byte.gguf",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: safetensors con varios nombres Unicode",
+  "disco": {
+   "modelo/config.json": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "modelo/model.safetensors": {
+    "b64": "mQAAAAAAAAB7Ilx1MDBmMS53ZWlnaHQiOiB7ImR0eXBlIjogIkYzMiIsICJzaGFwZSI6IFsyXSwgImRhdGFfb2Zmc2V0cyI6IFswLCA4XX0sICJcdWQ4M2VcdWRkOTkud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbOCwgMTZdfX0AAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelo",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: safetensors con extensión en mayúsculas",
+  "disco": {
+   "modelo/config.json": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "modelo/model.SAFETENSORS": {
+    "b64": "RAAAAAAAAAB7ImEud2VpZ2h0IjogeyJkdHlwZSI6ICJGMzIiLCAic2hhcGUiOiBbMl0sICJkYXRhX29mZnNldHMiOiBbMCwgOF19fQAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelo",
+    "estado": "instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: safetensors con JSON imposible",
+  "disco": {
+   "modelo/config.json": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "modelo/model.safetensors": {
+    "b64": "e30="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelo",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: safetensors sin ningún tensor",
+  "disco": {
+   "modelo/config.json": {
+    "b64": "eyJhcmNoaXRlY3R1cmVzIjogWyJMbGFtYUZvckNhdXNhbExNIl0sICJtb2RlbF90eXBlIjogImxsYW1hIn0="
+   },
+   "modelo/model.safetensors": {
+    "b64": "AgAAAAAAAAB7fQ=="
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelo",
+    "estado": "danado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: archivo de sufijo GGUF que no es peso",
+  "disco": {
+   "modelo.gguf.tmp": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "modelo.gguf",
+    "estado": "no_instalado"
+   }
+  ]
+ },
+ {
+  "nombre": "Mac adicional: dos modelos enteros con el mismo nombre visible",
+  "disco": {
+   "uno/Modelo.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "dos/Modelo.gguf": {
+    "b64": "R0dVRgMAAAACAAAAAAAAAAMAAAAAAAAAFAAAAAAAAABnZW5lcmFsLmFyY2hpdGVjdHVyZQgAAAAFAAAAAAAAAGxsYW1hFAAAAAAAAABsbGFtYS5jb250ZXh0X2xlbmd0aAQAAAAAEAAADAAAAAAAAABnZW5lcmFsLnR5cGUIAAAABQAAAAAAAABtb2RlbAcAAAAAAAAAYmxrLjAudwEAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAYmxrLjEudwEAAAAIAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  "preguntas": [
+   {
+    "modelo": "uno/Modelo.gguf",
+    "estado": "instalado"
+   }
+  ]
+ }
+]

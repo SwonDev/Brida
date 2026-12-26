@@ -1,0 +1,16 @@
+{
+  "version_contrato": 1,
+  "job_id": "gen-92",
+  "tipo": "generar",
+  "estado": "completado",
+  "progreso": { "hechos": 0, "total": 20, "unidad": "pasos" },
+  "vista_previa": null,
+  "salidas": [
+    { "ruta": "DiscoTrabajo/AI/generaciones/imagen/2026-11-24/gen-92/salida.png",
+      "mime": "image/png", "bytes": 1048576,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }
+  ],
+  "aplazado": { "motivo": "esperando memoria o motor libre" },
+  "cancelable": false,
+  "error": { "codigo": "contenido", "mensaje": "menor marcado en una LoRA" }
+}

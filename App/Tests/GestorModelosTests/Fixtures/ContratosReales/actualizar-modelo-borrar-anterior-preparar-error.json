@@ -1,0 +1,8 @@
+{
+  "version_contrato": 1,
+  "estado": "error",
+  "error": {
+    "codigo": "sin_anterior",
+    "mensaje": "no hay una actualización completada de este modelo con la anterior en disco"
+  }
+}

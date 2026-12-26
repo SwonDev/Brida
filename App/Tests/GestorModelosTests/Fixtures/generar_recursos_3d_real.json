@@ -1,0 +1,156 @@
+{
+ "version_contrato": 1,
+ "recursos": [],
+ "plantillas": [
+  {
+   "id": "idol-splat",
+   "version": 1,
+   "motor": "idol-sdk",
+   "nombre": null,
+   "tipo": "3d",
+   "modo": "img2splat",
+   "familias": [],
+   "descripcion": "IDOL: una imagen de un objeto → Gaussian Splat 3D (.ply estándar 3DGS); quita el fondo y encuadra.",
+   "descripcion_en": null,
+   "descripcion_zh": null,
+   "modelo_recomendado": null,
+   "admite_negativo": false,
+   "parametros": {
+    "modo_entrada": {
+     "tipo": "lista",
+     "valores": [
+      "synthetic",
+      "real"
+     ],
+     "defecto": "synthetic"
+    },
+    "pasos": {
+     "tipo": "entero",
+     "min": 1,
+     "max": 100,
+     "defecto": 50
+    },
+    "gaussianos": {
+     "tipo": "entero",
+     "min": 32768,
+     "max": 1048576,
+     "multiplo": 32,
+     "defecto": 262144
+    },
+    "cfg": {
+     "tipo": "real",
+     "min": 0.0,
+     "max": 10.0,
+     "defecto": 3.0
+    },
+    "seed": {
+     "tipo": "semilla"
+    }
+   },
+   "sha256": "957ccd76cf50a17957fa77695cbed101df53248a343534e8fbe904652c63c326",
+   "admite_loras": false,
+   "requiere_modelo": false,
+   "requiere_prompt": false,
+   "carpeta_modelo": null,
+   "loras_obligatorias": [],
+   "loras_recomendadas": [],
+   "entradas_requeridas": [
+    "imagen"
+   ],
+   "requiere_texto_referencia": false,
+   "admite_instrucciones": false,
+   "requiere_letra": false,
+   "admite_letra": false,
+   "requiere_consentimiento": false,
+   "consentimientos": [],
+   "componentes": {},
+   "lora_clase": null,
+   "restricciones": [],
+   "lora_modelos": null,
+   "fps": null,
+   "flujo_oficial": null,
+   "controlnet": null,
+   "modelo_fijo": null,
+   "modelo_oficial": null
+  },
+  {
+   "id": "trellis-malla",
+   "version": 1,
+   "motor": "trellis-silicon",
+   "nombre": null,
+   "tipo": "3d",
+   "modo": "img2mesh",
+   "familias": [],
+   "descripcion": "TRELLIS.2-4B: una imagen de un objeto → malla GLB texturizada (PBR) en MPS/Metal; remesh y cierre de agujeros con el stack Metal fijado.",
+   "descripcion_en": null,
+   "descripcion_zh": null,
+   "modelo_recomendado": null,
+   "admite_negativo": false,
+   "parametros": {
+    "pipeline": {
+     "tipo": "lista",
+     "valores": [
+      "512",
+      "1024"
+     ],
+     "defecto": "512"
+    },
+    "pasos": {
+     "tipo": "entero",
+     "min": 1,
+     "max": 50,
+     "defecto": 12
+    },
+    "seed": {
+     "tipo": "semilla"
+    }
+   },
+   "sha256": "a2a40391c6c793ae31dcc0a5acb4f4fdfee633088f50ba9a295bf6c45a642e27",
+   "admite_loras": false,
+   "requiere_modelo": false,
+   "requiere_prompt": false,
+   "carpeta_modelo": null,
+   "loras_obligatorias": [],
+   "loras_recomendadas": [],
+   "entradas_requeridas": [
+    "imagen"
+   ],
+   "requiere_texto_referencia": false,
+   "admite_instrucciones": false,
+   "requiere_letra": false,
+   "admite_letra": false,
+   "requiere_consentimiento": false,
+   "consentimientos": [],
+   "componentes": {},
+   "lora_clase": null,
+   "restricciones": [],
+   "lora_modelos": null,
+   "fps": null,
+   "flujo_oficial": null,
+   "controlnet": null,
+   "modelo_fijo": {
+    "id": "microsoft/TRELLIS.2-4B",
+    "revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+    "licencia": "MIT"
+   },
+   "modelo_oficial": null
+  }
+ ],
+ "motores": {
+  "idol-sdk": {
+   "instalado": false,
+   "version": null,
+   "aplica_lora": false
+  },
+  "trellis-silicon": {
+   "instalado": false,
+   "version": null,
+   "aplica_lora": false
+  }
+ },
+ "limites": {
+  "entrada_bytes_max": 33554432,
+  "entradas_raiz": "[..]/generaciones"
+ },
+ "error": null
+}

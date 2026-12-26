@@ -1,0 +1,560 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Genera ~/.omp/agent/models.yml a partir del catálogo de modelos locales.
+
+La fuente de verdad es la misma que usa MiniMax Code: `~/.minimax/modelos-locales.json`
+(lo escribe `mcode-catalogo` escaneando ~/AI/models). Así un modelo que descargues
+aparece en los dos harnesses sin tocar nada, con la MISMA ventana de contexto —
+que es la que de verdad sirve el gestor, no la teórica del modelo: si omp creyera
+tener 262.144 con un Bonsai servido a 65.536, no compactaría a tiempo.
+
+Todos los modelos locales van por el gestor PROPIO de omp (`mcode-servidor --instancia
+omp`, 127.0.0.1:8792; cada harness tiene el suyo), que los arranca bajo demanda, los
+descarga al cerrar y nunca deja dos cargados a la vez en el Mac. El proveedor sigue
+llamándose `local-mcode` para no romper el modelo por defecto ni las sesiones guardadas.
+
+DeepSeek NO se declara: es un proveedor integrado de omp que toma
+DEEPSEEK_API_KEY del entorno.
+
+En un OMP que la persona ya usaba solo se añade ese proveedor a los suyos: ni sus otros
+proveedores ni sus ajustes cambian.
+
+Uso:  omp-modelos [--ver]
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+
+H = os.path.expanduser("~")
+def _brida_lib() -> str:
+    import importlib.util as _iu
+    _dir_bin = os.path.dirname(os.path.realpath(__file__))
+    for _cand in (os.environ.get("GESTOR_LIB"), os.path.dirname(_dir_bin),
+                  os.path.join(os.path.dirname(_dir_bin), "lib")):
+        if _cand and os.path.isdir(os.path.join(_cand, "gestor_modelos")):
+            if _cand not in sys.path:
+                sys.path.insert(0, _cand)
+            return _cand
+    _spec = _iu.find_spec("gestor_modelos")
+    if _spec and _spec.submodule_search_locations:
+        return os.path.dirname(os.path.abspath(next(iter(_spec.submodule_search_locations))))
+    _legado = os.path.expanduser("~/.local/lib")
+    if os.path.isdir(os.path.join(_legado, "gestor_modelos")) and _legado not in sys.path:
+        sys.path.insert(0, _legado)
+    return _legado
+
+_BRIDA_LIB = _brida_lib()
+from gestor_modelos import modelo_omision, puertos_gestores, rutas  # noqa: E402
+from gestor_modelos.argumentos import revisar  # noqa: E402
+
+CATALOGO = f"{H}/.minimax/modelos-locales.json"
+SALIDA = f"{H}/.omp/agent/models.yml"
+# Proveedores propios escritos a mano: se añaden tal cual bajo `providers:` (cada
+# bloque con dos espacios de sangría). Este fichero no se toca nunca.
+EXTRA = f"{H}/.omp/agent/models-extra.yml"
+# Así empieza el `models.yml` que genera Brida. Sin esta línea, el archivo es de la persona.
+FIRMA = "# Proveedores de modelos de omp — GENERADO por "
+# El programa, no la orden que pueda haber delante: esa se actualiza y prepara la sesión al arrancar.
+PROGRAMAS = (f"{H}/.bun/bin/omp", f"{H}/Library/Application Support/Tern/omp/bin/omp", f"{H}/.local/bin/omp")
+
+
+def programa() -> str | None:
+    """El OMP de este Mac: el de bun, el que mantiene Tern o el de su instalador."""
+    return next((p for p in PROGRAMAS if rutas.permiso_ruta(p, os.X_OK, archivo=True) == rutas.SI), None)
+
+
+# Esfuerzos de razonamiento que admite cada modelo, cuando no son los estándar. El
+# Bonsai 2 hereda la plantilla de Qwen3.8 de PrismML: la plantilla Jinja LANZA una
+# excepción con cualquier esfuerzo que no sea low/medium/xhigh (omp reintentaba 10 veces
+# con un 500). Su ficha oficial (revisada): «The model uses `xhigh` reasoning effort by
+# default; use `medium` for shorter responses and a balance of speed and accuracy. `low`
+# reasoning effort is not supported and when selected the model will behave close to
+# `xhigh`.» Así que solo medium y xhigh, y arranca en el de fábrica.
+ESFUERZOS = {
+    "bonsai2-27b": {"efforts": ["medium", "xhigh"], "defaultLevel": "xhigh"},
+}
+# Dialecto de razonamiento. El Bonsai 2 es un Qwen3.8 cuantizado y su plantilla es la
+# de Qwen 3.8: `chat_template_kwargs.enable_thinking` (probado: el campo de arriba NO
+# lo respeta este llama-server) enciende o apaga el razonamiento POR PETICIÓN y
+# `reasoning_effort` (low/medium/xhigh) regula cuánto piensa. Sin declararlo, omp no
+# sabía apagarlo: el título de cada sesión (una tarea que pide «sin razonar») gastaba
+# 1.024 tokens pensando —44 s ocupando el único slot— y no devolvía título. Con esto
+# los turnos normales siguen razonando al nivel elegido y lo auxiliar no.
+COMPAT = {
+    "bonsai2-27b": {"thinkingFormat": "qwen-chat-template", "qwenTemplateReasoningEffort": True},
+    # MiMo V2.6 9B (Qwen3.5): su ficha pide `chat_template_kwargs.enable_thinking`.
+    "mimo-v2.6-9b": {"thinkingFormat": "qwen-chat-template"},
+    "lfm3-1.7b": {"thinkingFormat": "qwen-chat-template"},
+    "lfm3-vl-2b": {"thinkingFormat": "qwen-chat-template"},
+    "sensenova-loop-9b": {"thinkingFormat": "qwen-chat-template"},
+    # Ornith 1.5 y Qwen3.6: razonan por defecto y su plantilla solo entiende
+    # `enable_thinking`, que llama-server solo lee dentro de `chat_template_kwargs`. Sin
+    # esto, apagar el razonamiento (o pedir el título «sin razonar») no llegaba al modelo.
+    "ornith-1.5-9b": {"thinkingFormat": "qwen-chat-template"},
+    "qwen3.8-flash-next": {"thinkingFormat": "qwen-chat-template"},
+}
+
+NOMBRES = {
+    "bonsai2-27b": "Bonsai 2 27B (local, 131k, visión)",
+    "qwen3.6-35b-a3b-uncensored": "Qwen3.6 35B A3B sin censura (local, visión)",
+    "ornith-1.5-9b": "Ornith 1.5 9B (local, visión)",
+    "lfm2.5-8b-a1b": "LFM2.5 8B A1B (local)",
+    "mimo-v2.6-9b": "MiMo V2.6 9B (local, visión)",
+    "sensenova-loop-9b": "SenseNova Loop 9B 8 bits (local, 512K, solo texto)",
+    "inkling-2-mini": "Inkling 2 Mini (local, visión, contexto largo)",
+    "qwen4-35b-a3b": "Qwen4 35B A3B (local, visión, 256K)",
+    "qwen4-35b-a3b-uncensored": "Qwen4 35B A3B sin censura (local, visión, 256K)",
+    "qwen3.8-flash-next": "Qwen3.8 Flash Next (local, visión, contexto largo)",
+    "hy4-flash": "Hy4 Flash 220B (local, visión)",
+}
+
+
+def yaml_modelo(ident: str, spec: dict) -> list[str]:
+    lineas = [
+        f"      - id: {ident}",
+        f"        name: {spec.get('nombre') or NOMBRES.get(ident, ident + ' (local)')}",  # nombre completo del catálogo
+        "        reasoning: true",
+    ]
+    if ident in ESFUERZOS:
+        e = ESFUERZOS[ident]
+        lineas += [
+            "        thinking:",
+            "          mode: effort",
+            f"          efforts: [{', '.join(e['efforts'])}]",
+            f"          defaultLevel: {e['defaultLevel']}",
+        ]
+    if ident in COMPAT:
+        lineas.append("        compat:")
+        for k, v in COMPAT[ident].items():
+            lineas.append(f"          {k}: {str(v).lower() if isinstance(v, bool) else v}")
+    lineas += [
+        f"        input: [{'text, image' if spec.get('vision') else 'text'}]",
+        # La ventana de trabajo de los harness (`ventana_harness` del catálogo, como mucho
+        # 131.072): el servidor sigue sirviendo el contexto completo del modelo.
+        f"        contextWindow: {ventana(spec)}",
+        # Salida por respuesta = el contexto entero, que es lo que hace el propio omp
+        # con los modelos de llama.cpp que descubre solo. Con 8.192 (y luego 32.768) un
+        # modelo que razona y escribe un fichero grande en una sola llamada se quedaba
+        # sin tokens y omp descartaba la herramienta (visto con MiMo). No cuesta
+        # memoria (la KV ya está reservada para el contexto completo), no adelanta la
+        # compactación (omp reserva el 15 % del contexto aparte) y llama-server corta
+        # solo al llenarse el contexto.
+        f"        maxTokens: {ventana(spec)}",
+        # Coste cero explícito: sin él omp empareja el id con su catálogo y le pone el
+        # precio de la API de ese modelo (el Qwen3.6 salía a $0.15/0.95 por millón).
+        "        cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}",
+    ]
+    return lineas
+
+
+RETIRADOS_DEEPSEEK = {
+    "deepseek-v4-flash": "DeepSeek V4 Flash — RETIRADO (usa deepseek-flash)",
+    "deepseek-v4-flash-vision-exp": "DeepSeek V4 Flash Vision — RETIRADO (usa deepseek-flash)",
+}
+
+
+def ventana(spec: dict) -> int:
+    return int(spec.get("ventana_harness") or spec.get("contexto", 32768))
+
+
+def asegurar_compactacion(catalogo: dict) -> None:
+    """Que omp compacte los modelos locales en el punto común de los tres harness.
+
+    omp no admite umbral por modelo: compacta en `ventana - max(15 % de la ventana,
+    compaction.reserveTokens)`. Con la reserva a `ventana_harness - compactar_en`
+    (131.072 - 98.304 = 32.768) los locales compactan en 98.304 (LFM, 128k, en 95.232) y
+    DeepSeek, con su 15 % de 1M (150.000) por encima, no cambia. Se reescribe solo el
+    valor, dentro del bloque `compaction:` (o se crea); lo demás de config.yml, intacto.
+    """
+    reservas = [ventana(v) - int(v.get("compactar_en", 98304)) for v in catalogo.values()
+                if not v.get("ambiguo")]
+    if not reservas:
+        return
+    reserva = max(reservas)
+    ruta = os.path.expanduser("~/.omp/agent/config.yml")
+    try:
+        lineas = open(ruta, encoding="utf-8").read().splitlines()
+    except FileNotFoundError:
+        return
+    if "compaction:" in lineas:
+        ini = lineas.index("compaction:")
+        fin = ini + 1
+        while fin < len(lineas) and (lineas[fin].startswith("  ") or not lineas[fin].strip()):
+            fin += 1
+        k = next((i for i in range(ini + 1, fin) if lineas[i].startswith("  reserveTokens:")), None)
+        if k is not None:
+            if lineas[k].split(":", 1)[1].strip() == str(reserva):
+                return
+            lineas[k] = f"  reserveTokens: {reserva}"
+        else:
+            lineas.insert(ini + 1, f"  reserveTokens: {reserva}")
+    else:
+        lineas += ["compaction:", f"  reserveTokens: {reserva}"]
+    modo = os.stat(ruta).st_mode & 0o777
+    tmp = ruta + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lineas) + "\n")
+    os.chmod(tmp, modo)
+    os.replace(tmp, ruta)
+    print(f"omp-modelos: compactación de los modelos locales → reserva {reserva}", file=sys.stderr)
+
+
+# Cómo mantiene omp el contexto con los modelos locales (comprobado en el código de omp
+# 18.3.0 y de llama.cpp; vale igual para DeepSeek):
+#  · asyncEnabled false. La compactación especulativa lanza el resumen EN PARALELO con el
+#    turno y con una copia del contexto entero (~86k). La caché KV del gestor es una sola
+#    para todas las ranuras (131.072): los dos no caben, el gestor pone el resumen en cola
+#    (PresupuestoKV) y especular ya no adelanta nada; solo retrasa el turno siguiente por
+#    un resumen que omp puede acabar tirando.
+#  · methodOrder sin snapcompact. Snapcompact archiva el historial en imágenes de texto de
+#    8 px para que el modelo las lea; está medido con Claude, Gemini, GPT, Kimi y GLM, y a
+#    un proveedor que no conoce (el local, DeepSeek) omp le da 5 imágenes por petición:
+#    todo el historial en 5 fotos, que además son las primeras que se descartan al pegar
+#    una captura. Queda el orden de fábrica sin él: remote (se salta si el modelo no lo
+#    tiene), handoff, shake y soft. Con llama.cpp el handoff reaprovecha la caché: su
+#    `tool_choice: none` no quita las herramientas del prompt (issue #12129 es de DS4).
+# Se fijan con `omp config set` (su propio formato) y solo si el texto no coincide.
+METODOS_COMPACTACION = ["remote", "handoff", "shake", "soft"]
+
+
+def asegurar_metodo_compactacion() -> None:
+    import subprocess
+
+    ruta = os.path.expanduser("~/.omp/agent/config.yml")
+    omp = programa()
+    try:
+        texto = open(ruta, encoding="utf-8").read()
+    except FileNotFoundError:
+        return
+    if omp is None:
+        return
+    m = re.search(r"^compaction:\n((?:(?:  .*)?\n?)*)", texto, re.M)
+    bloque = m.group(1) if m else ""
+    lista = re.search(r"^  methodOrder:\n((?:    - .*\n?)+)", bloque, re.M)
+    actuales = re.findall(r"^    - (\S+)", lista.group(1), re.M) if lista else None
+    cambios = []
+    if not re.search(r"^  asyncEnabled: false$", bloque, re.M):
+        cambios.append(("compaction.asyncEnabled", "false"))
+    if actuales != METODOS_COMPACTACION:
+        cambios.append(("compaction.methodOrder", json.dumps(METODOS_COMPACTACION)))
+    for clave, valor in cambios:
+        r = subprocess.run([omp, "config", "set", clave, valor], capture_output=True, text=True, timeout=60,
+                           cwd=os.path.dirname(ruta))
+        estado = "→ " + valor if r.returncode == 0 else f"falló: {(r.stderr or r.stdout).strip()[:200]}"
+        print(f"omp-modelos: {clave} {estado}", file=sys.stderr)
+
+
+def _papeles_en_bloque(lineas: list[str]) -> bool:
+    """Si `modelRoles` no está o tiene la forma con la que lo escribe omp. Con otra (entre llaves, con comillas o con otra
+    sangría), añadir una línea repetiría la clave o rompería el archivo."""
+    suyas = [i for i, l in enumerate(lineas) if re.match(r"[\"']?modelRoles[\"']?\s*:", l)]
+    if not suyas:
+        return True
+    if len(suyas) > 1 or lineas[suyas[0]] != "modelRoles:":
+        return False
+    hijas = []
+    for linea in lineas[suyas[0] + 1:]:
+        if linea.strip() and not linea.startswith(" "):
+            break
+        if linea.strip() and not linea.lstrip().startswith("#"):
+            hijas.append(linea)
+    return not hijas or (re.match(r"  \S", hijas[0]) is not None
+                         and not any(re.match(r"  [\"']default[\"']", l) for l in hijas))
+
+
+def asegurar_por_defecto(catalogo: dict) -> None:
+    """Pone el modelo por omisión si `modelRoles.default` falta o apunta a un modelo local que ya no existe.
+
+    Lo que la persona elige con /model (omp lo guarda ahí) se respeta, y sin modelos instalados no se escribe nada.
+    """
+    elegido = modelo_omision.elegir(catalogo)
+    if elegido is None:
+        return
+    por_defecto = f"local-mcode/{elegido}"
+    ruta = os.path.expanduser("~/.omp/agent/config.yml")
+    try:
+        lineas = open(ruta, encoding="utf-8").read().splitlines()
+    except FileNotFoundError:
+        return
+    if not _papeles_en_bloque(lineas):
+        return
+    try:
+        ini = lineas.index("modelRoles:")
+    except ValueError:
+        lineas[0:0] = ["modelRoles:"]
+        ini = 0
+    fin = ini + 1
+    while fin < len(lineas) and (lineas[fin].startswith("  ") or not lineas[fin].strip()):
+        fin += 1
+    actual = next((k for k in range(ini + 1, fin) if lineas[k].startswith("  default:")), None)
+    if actual is not None:
+        valor = lineas[actual].split(":", 1)[1].strip().strip("\"'")
+        if not valor.startswith("local-mcode/"):
+            return
+        ident = valor.split("/", 1)[1].split(":", 1)[0]
+        if ident in catalogo:
+            return
+        lineas[actual] = f"  default: {por_defecto}"
+    else:
+        lineas.insert(ini + 1, f"  default: {por_defecto}")
+    modo = os.stat(ruta).st_mode & 0o777
+    tmp = ruta + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lineas) + "\n")
+    os.chmod(tmp, modo)
+    os.replace(tmp, ruta)
+    print(f"omp-modelos: modelo por defecto repuesto → {por_defecto}", file=sys.stderr)
+
+
+BUSCADOR = "web/exa"
+# `web/public` reparte la consulta entre varios buscadores, y DuckDuckGo es uno.
+BUSCADORES_RETIRADOS = ("web/duckduckgo", "web/public")
+
+
+def _trozos(valor) -> list[str]:
+    """Los modelos de un papel o de un relevo: omp los admite en lista o en un texto separado por comas."""
+    if isinstance(valor, str):
+        valor = valor.split(",")
+    return [t.strip() for t in valor if isinstance(t, str) and t.strip()] if isinstance(valor, list) else []
+
+
+def _retirado(buscador: str) -> bool:
+    return buscador.split(":", 1)[0] in BUSCADORES_RETIRADOS
+
+
+def con_buscador(papeles: dict, relevos: dict) -> tuple[dict, dict]:
+    """`modelRoles` y `retry.fallbackChains` de omp sin DuckDuckGo, tampoco de relevo; el orden de lo demás no cambia.
+
+    Sin otro buscador elegido se usa Exa, que no pide clave, y sola: si no hay lista de relevo, omp pone la suya, que
+    lleva DuckDuckGo. `web/public` se queda solo si es lo primero que eligió la persona.
+    """
+    elegidos = _trozos(papeles.get("web"))
+    web = [b for i, b in enumerate(elegidos) if not _retirado(b) or (i == 0 and b.startswith("web/public"))] or [BUSCADOR]
+    if web != elegidos:
+        papeles = {**papeles, "web": ",".join(web)}
+    nuevos = {}
+    for clave, lista in relevos.items():
+        quedan = [b for b in _trozos(lista) if not _retirado(b)]
+        nuevos[clave] = quedan if quedan != _trozos(lista) else lista
+    previos, de_web = _trozos(relevos.get("web")), _trozos(nuevos.get("web"))
+    if not isinstance(relevos.get("web"), list) or de_web != previos:
+        # omp solo atiende a una lista. Quien eligió otro buscador y se queda sin relevo tiene Exa.
+        nuevos["web"] = de_web or ([] if web[0].split(":", 1)[0] == BUSCADOR else [BUSCADOR])
+    return papeles, nuevos
+
+
+def asegurar_buscador() -> None:
+    """Que omp busque en internet con Exa salvo que la persona eligiera otro, y nunca con DuckDuckGo.
+
+    Lo lee y lo escribe el propio omp: entiende todas las formas de su `config.yml`, conserva los comentarios y traslada los
+    ajustes antiguos (`providers.webSearch…`). Arrancarlo tarda casi un segundo, así que solo se mira si el archivo cambió.
+    """
+    import hashlib
+    import subprocess
+
+    agente = os.path.expanduser("~/.omp/agent")
+    omp = programa()
+    if omp is None:
+        return
+    marca = f"{agente}/brida-buscador.sha256"
+
+    def huella() -> str:
+        try:
+            with open(f"{agente}/config.yml", "rb") as fh:
+                return hashlib.sha256(fh.read()).hexdigest()
+        except FileNotFoundError:
+            return ""
+
+    try:
+        with open(marca, encoding="utf-8") as fh:
+            if fh.read().strip() == huella() != "":
+                return
+    except (OSError, ValueError):
+        pass
+
+    def pide(*argumentos: str) -> tuple[bool, str]:
+        """Si omp ha hecho lo pedido, y lo que ha dicho. Desde su carpeta: en la de un proyecto, al leer mezclaría los
+        ajustes del proyecto, y al escribir pasarían a los de todos."""
+        try:
+            r = subprocess.run([omp, "config", *argumentos], capture_output=True, text=True, timeout=20, cwd=agente)
+        except (OSError, subprocess.SubprocessError):
+            return False, "omp no responde"
+        return r.returncode == 0, r.stdout if r.returncode == 0 else (r.stderr or r.stdout).strip()[:200]
+
+    claves = ("modelRoles", "retry.fallbackChains")
+    leidos = []
+    for clave in claves:
+        bien, dicho = pide("get", clave, "--json")
+        try:
+            valor = json.loads(dicho)["value"] if bien else None
+        except (ValueError, KeyError, TypeError):
+            valor = None
+        if not isinstance(valor, dict):
+            print("omp-modelos: omp no dice qué buscador usa; lo dejo como está", file=sys.stderr)
+            return
+        leidos.append(valor)
+    for clave, antes, despues in zip(claves, leidos, con_buscador(*leidos)):
+        if antes == despues:
+            continue
+        bien, dicho = pide("set", clave, json.dumps(despues, ensure_ascii=False))
+        if not bien:
+            print(f"omp-modelos: buscador web: {clave} falló: {dicho}", file=sys.stderr)
+            return
+        print(f"omp-modelos: buscador web: {clave} al día", file=sys.stderr)
+    with open(marca, "w", encoding="utf-8") as fh:
+        fh.write(huella() + "\n")
+
+
+def archivo_de_modelos() -> str:
+    """El que lee omp: `models.yml` y, si no está, `models.yaml`."""
+    otro = SALIDA.removesuffix(".yml") + ".yaml"
+    return otro if os.path.exists(otro) and not os.path.exists(SALIDA) else SALIDA
+
+
+def de_la_persona(modelos: str) -> bool:
+    """¿Este OMP ya lo usaba la persona? Lo dice su archivo de modelos y, si aún no hay, que tenga algo sin haberlo estrenado
+    Brida: el suyo también se puede abrir antes de tener ningún modelo."""
+    try:
+        with open(modelos, encoding="utf-8") as fh:
+            return not fh.readline().startswith(FIRMA)
+    except FileNotFoundError:
+        pass
+    agente = os.path.dirname(SALIDA)
+    if os.path.exists(f"{agente}/{puertos_gestores.MARCA_ESTRENO_OMP}"):
+        return False
+    return any(os.path.exists(f"{agente}/{nombre}") for nombre in ("agent.db", "models.json", "config.yml"))
+
+
+def con_los_de_brida(texto: str, bloque: list[str]) -> str | None:
+    """El archivo de la persona con el proveedor de Brida añadido o al día, y lo demás igual. None si está escrito de una forma
+    en la que no se puede añadir una línea sin arriesgarse a romperlo."""
+    lineas = texto.splitlines()
+    raiz = [i for i, l in enumerate(lineas) if l.strip() and l[0] not in " #"]
+    if raiz and lineas[raiz[0]].rstrip() == "---":
+        del raiz[0]
+    if not all(re.match(r"""["']?[\w.-]+["']?:(\s|$)""", lineas[i]) for i in raiz):
+        return None
+    suyas = [i for i in raiz if re.match(r"""["']?providers["']?:""", lineas[i])]
+    if not suyas:
+        return "\n".join([*lineas, "providers:", *bloque]) + "\n"
+    ini = suyas[0]
+    if len(suyas) > 1 or not re.fullmatch(r"""["']?providers["']?:\s*(#.*)?""", lineas[ini]):
+        return None
+    fin = next((i for i in raiz if i > ini), len(lineas))
+    dentro = [i for i in range(ini + 1, fin) if lineas[i].strip() and not lineas[i].lstrip().startswith("#")]
+    margen = re.match(r"\s*", lineas[dentro[0]]).group() if dentro else "  "
+    if margen.strip(" "):
+        return None
+    nuevas = [margen + l[2:] for l in bloque]
+    previo = next((i for i in dentro if re.match(margen + r"""["']?local-mcode["']?\s*:""", lineas[i])), None)
+    if previo is None:
+        return "\n".join([*lineas[:ini + 1], *nuevas, *lineas[ini + 1:]]) + "\n"
+    # Acaba en su última línea con contenido: lo que haya entre dos proveedores es de quien lo escribió.
+    ultima = previo
+    for i in range(previo + 1, fin):
+        if lineas[i].strip() and len(lineas[i]) - len(lineas[i].lstrip(" ")) <= len(margen):
+            break
+        if lineas[i].strip():
+            ultima = i
+    return "\n".join([*lineas[:previo], *nuevas, *lineas[ultima + 1:]]) + "\n"
+
+
+def bloque_de_brida(catalogo: dict) -> list[str]:
+    bloque = [
+        "  local-mcode:",
+        f"    baseUrl: {puertos_gestores.url('omp')}",
+        "    api: openai-completions",
+        "    auth: none",
+        "    models:",
+    ]
+    for ident in sorted(catalogo):
+        if not catalogo[ident].get("ambiguo"):
+            bloque += yaml_modelo(ident, catalogo[ident])
+    return bloque
+
+
+def generar() -> str:
+    catalogo = json.load(open(CATALOGO, encoding="utf-8"))
+    puerto = puertos_gestores.puerto("omp")
+    partes = [
+        f"{FIRMA}omp-modelos a partir de",
+        "# ~/.minimax/modelos-locales.json (el catálogo compartido con MiniMax Code).",
+        "# No editar a mano: se regenera en cada arranque de omp.",
+        "#",
+        f"# Los modelos locales van por el gestor propio de omp (127.0.0.1:{puerto}): los arranca bajo",
+        "# demanda, sirve uno a la vez y los descarga al cerrar omp. DeepSeek es un",
+        "# proveedor integrado (DEEPSEEK_API_KEY): aquí solo se marcan sus nombres retirados.",
+        "",
+        "providers:",
+        *bloque_de_brida(catalogo),
+    ]
+    # DeepSeek retiró `deepseek-v4-flash` y `deepseek-v4-flash-vision-exp` (hoy los sirve
+    # con V4.1 Flash solo por compatibilidad temporal). omp los sigue listando y no admite
+    # ocultar un modelo, así que se rebautizan en el selector para no elegirlos por error.
+    partes += ["", "  deepseek:", "    modelOverrides:"]
+    for ident, nombre in RETIRADOS_DEEPSEEK.items():
+        partes += [f"      {ident}:", f'        name: "{nombre}"']
+    if os.path.isfile(EXTRA):
+        extra = [l for l in open(EXTRA, encoding="utf-8").read().splitlines()
+                 if l.strip() and not l.lstrip().startswith("#") or l.startswith("  ")]
+        if extra:
+            partes += ["", "  # ── Proveedores propios (models-extra.yml) ──"] + extra
+    return "\n".join(partes) + "\n"
+
+
+def main() -> int:
+    r = revisar("omp-modelos", sys.argv[1:], __doc__, {"--ver"})
+    if r is not None:
+        return r
+    if "--ver" in sys.argv:
+        try:
+            print(generar())
+        except Exception as e:
+            print(f"omp-modelos: no pude leer el catálogo ({e})", file=sys.stderr)
+        return 0
+    salida = archivo_de_modelos()
+    suyo = de_la_persona(salida)
+    try:
+        catalogo = json.load(open(CATALOGO, encoding="utf-8"))
+        if not suyo:
+            asegurar_por_defecto(catalogo)
+            asegurar_compactacion(catalogo)
+            asegurar_metodo_compactacion()
+            asegurar_buscador()   # el último: los demás también cambian el archivo cuya huella apunta
+    except Exception as e:
+        print(f"omp-modelos: no pude revisar el modelo por defecto ({e})", file=sys.stderr)
+    try:
+        texto = generar()
+    except Exception as e:
+        print(f"omp-modelos: no pude leer el catálogo ({e}); dejo models.yml como está", file=sys.stderr)
+        return 0
+    if not os.path.isdir(os.path.dirname(SALIDA)):
+        return 0   # en este Mac no hay omp
+    try:
+        actual = open(salida, encoding="utf-8").read()
+    except FileNotFoundError:
+        actual = ""
+    if suyo:
+        # `models.json` es de un omp antiguo, que lo convierte al abrirse si no encuentra otro.
+        antiguo = not actual and os.path.exists(f"{os.path.dirname(SALIDA)}/models.json")
+        texto = None if antiguo else con_los_de_brida(actual, bloque_de_brida(catalogo))
+        if texto is None:
+            print("omp-modelos: tus modelos de omp están escritos de otra forma; los dejo como están", file=sys.stderr)
+            return puertos_gestores.MODELOS_A_MANO
+    if actual == texto:
+        return 0
+    destino = os.path.realpath(salida)
+    tmp = destino + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        if actual:
+            os.chmod(tmp, os.stat(destino).st_mode & 0o777)   # puede llevar claves de la persona
+        fh.write(texto)
+    os.replace(tmp, destino)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

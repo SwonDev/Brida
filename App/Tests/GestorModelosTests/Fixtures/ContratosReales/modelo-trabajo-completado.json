@@ -1,0 +1,46 @@
+{
+  "version_contrato": 1,
+  "job_id": "c41f9580",
+  "tipo": "carga_modelo",
+  "estado": "completado",
+  "paso": "completado",
+  "progreso": {
+    "hechos": 3,
+    "total": 3,
+    "unidad": "pasos"
+  },
+  "red": {
+    "usa": false,
+    "proveedores": []
+  },
+  "lee_llavero": false,
+  "propagacion": {
+    "automatizacion": null,
+    "estado": "no_aplica",
+    "destinos": [],
+    "iniciada_por_app": true
+  },
+  "cancelable": false,
+  "accion": "reiniciar",
+  "modelo": "qwen2.5-0.5b-instruct-4bit",
+  "contexto": 32768,
+  "resultado": {
+    "estado": "aplicado",
+    "accion": "reiniciar",
+    "modelo": "qwen2.5-0.5b-instruct-4bit",
+    "contexto": 32768,
+    "contexto_max_ahora": 32768,
+    "cargado": true,
+    "efectos": [
+      "«qwen2.5-0.5b-instruct-4bit» no estaba cargado",
+      "«qwen2.5-0.5b-instruct-4bit» cargado y respondiendo en el puerto 8817"
+    ],
+    "liberado_gib": null,
+    "wired_gib": 5.6
+  },
+  "efectos": [
+    "«qwen2.5-0.5b-instruct-4bit» no estaba cargado",
+    "«qwen2.5-0.5b-instruct-4bit» cargado y respondiendo en el puerto 8817"
+  ],
+  "error": null
+}

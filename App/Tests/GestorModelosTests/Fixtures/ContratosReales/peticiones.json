@@ -1,0 +1,20 @@
+{
+  "version_contrato": 1,
+  "error": null,
+  "peticiones": [
+    {
+      "id": "20919f1f1083",
+      "modelo": "ternary-bonsai-2.5-27b",
+      "motor": "llamacpp",
+      "instancia": "omp",
+      "stream": true,
+      "inicio": 1795628667.3577878,
+      "fase": "generando",
+      "bytes_peticion": 303108,
+      "trozos": 258,
+      "ttft_s": 1.547,
+      "transcurrido_s": 11.3,
+      "prompt_tokens_estimados": 91851
+    }
+  ]
+}

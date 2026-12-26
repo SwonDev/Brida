@@ -1,0 +1,1819 @@
+{
+ "fecha": "2026-11-26 11:20",
+ "chip": "Apple M5 Max",
+ "ram_gib": 128.0,
+ "techo_gib": 104.0,
+ "calibracion": {
+  "atomic": 0.15,
+  "megakernel": 0.3711,
+  "mlx-serve": 0.1729,
+  "mtplx": 0.2586,
+  "ollama": 0.15,
+  "omlx": 0.15
+ },
+ "candidatos": [
+  {
+   "repo": "rapid-mlx/Ling-3.0-tiny-MLX-4bit",
+   "formato": "mlx",
+   "vision": false,
+   "motor": "mlx-serve",
+   "bytes": 4459781150,
+   "cuantizacion": null,
+   "gguf_cabecera": null,
+   "cuantizaciones_evaluadas": [],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 131072,
+   "memoria_gib": 9.2,
+   "tok_s": 144.0,
+   "tok_s_ref": 64.6,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": null,
+   "carga_s": 4.6,
+   "alternativa_menor": null,
+   "parametros": 7893392800,
+   "descargas": 488403,
+   "licencia": "mit",
+   "motivo": "cabe con 131072 tokens: 9.2 GiB + wired base 3.9 ≤ techo 96.0 GiB",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 6.7,
+    "margen_gib": 85.4,
+    "cabe": true
+   },
+   "evaluaciones": null,
+   "tendencia_hf": {
+    "trending_score": 0,
+    "likes": 10,
+    "modificado": "2026-10-13T17:16:49.000Z"
+   },
+   "puntuacion": 0.854
+  },
+  {
+   "repo": "OsaurusAI/Inkling-2-Mini-JANGH2",
+   "formato": "mlx",
+   "vision": true,
+   "motor": "mlx-serve",
+   "bytes": 10211703846,
+   "cuantizacion": null,
+   "gguf_cabecera": null,
+   "cuantizaciones_evaluadas": [],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 262144,
+   "memoria_gib": 59.5,
+   "tok_s": 93.0,
+   "tok_s_ref": 14.0,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": null,
+   "carga_s": 10.6,
+   "alternativa_menor": null,
+   "parametros": 4043141776,
+   "descargas": 1046,
+   "licencia": "apache-2.0",
+   "motivo": "cabe con 262144 tokens: 59.5 GiB + wired base 3.9 ≤ techo 96.0 GiB",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 17.5,
+    "margen_gib": 74.6,
+    "cabe": true
+   },
+   "evaluaciones": {
+    "repo": "thinkingmachines/Inkling-2-Mini",
+    "propio": false,
+    "resultados": [
+     {
+      "dataset": "datacurve/deep-swe",
+      "tarea": "deep_swe",
+      "valor": 48.2,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "DeepSWE v1.1, mini-swe-agent v2.4.6."
+     },
+     {
+      "dataset": "harborframework/terminal-bench",
+      "tarea": "terminalbench_4",
+      "valor": 5.6,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "Terminal-Bench v4.0, mini-swe-agent v2.4.6 harness"
+     },
+     {
+      "dataset": "harborframework/terminal-bench-2.1",
+      "tarea": "terminalbench_2_1",
+      "valor": 71.6,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "pi v0.83.0 harness"
+     },
+     {
+      "dataset": "ScaleAI/SWE-bench_Pro",
+      "tarea": "SWE_Bench_Pro_hard",
+      "valor": 77.9,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "SWE-Bench Pro v2 (Hard), mini-swe-agent v2.4.6."
+     },
+     {
+      "dataset": "SWE-bench/SWE-bench_Multilingual",
+      "tarea": "swe_bench_multilingual_%_resolved",
+      "valor": 73.7,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "Bash-only scaffold."
+     },
+     {
+      "dataset": "SWE-bench/SWE-bench_Verified",
+      "tarea": "swe_bench_%_resolved",
+      "valor": 79.2,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "Bash-only scaffold."
+     },
+     {
+      "dataset": "MMMU/MMMU_Pro",
+      "tarea": "mmmu_pro_standard_10_options",
+      "valor": 74.9,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": null
+     },
+     {
+      "dataset": "likaixin/ScreenSpot-Pro",
+      "tarea": "overall",
+      "valor": 76.5,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": null
+     },
+     {
+      "dataset": "likaixin/ScreenSpot-Pro",
+      "tarea": "overall",
+      "valor": 87.7,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "With Python tool."
+     }
+    ],
+    "verificados": 0
+   },
+   "tendencia_hf": {
+    "trending_score": 9,
+    "likes": 11,
+    "modificado": "2026-11-22T00:07:57.000Z"
+   },
+   "puntuacion": 0.8407
+  },
+  {
+   "repo": "ccore/CCORE-Web-Coder-4B",
+   "formato": "gguf",
+   "vision": true,
+   "motor": "llamacpp",
+   "bytes": 5177811415,
+   "cuantizacion": "Q8_0",
+   "gguf_cabecera": {
+    "estado": "verificada",
+    "version": 3,
+    "tensores": 426,
+    "arquitectura": "qwen35",
+    "nombre": "CCORE-Web-Coder-4B",
+    "contexto_maximo": 262144,
+    "tipo_archivo": 1,
+    "formato_aproximado": "F16",
+    "fuente": "range",
+    "sha256": "bac1fba04f147f68d250fc094a41fb31e2534d3254bf0096f80e0beb70840816"
+   },
+   "cuantizaciones_evaluadas": [
+    {
+     "cuantizacion": "Q8_0",
+     "bytes": 5154826048,
+     "partes": [
+      "ccore-web-coder-Q8_0.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 14.5,
+     "tok_s_ref": 54.2,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 5.4,
+     "seleccionada": true
+    },
+    {
+     "cuantizacion": "Q4_K_M",
+     "bytes": 3381227392,
+     "partes": [
+      "ccore-web-coder-Q4_K_M.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 12.8,
+     "tok_s_ref": 75.8,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 3.5,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "F16",
+     "bytes": 9096816512,
+     "partes": [
+      "ccore-web-coder-F16.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 18.4,
+     "tok_s_ref": 33.2,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 9.5,
+     "seleccionada": false
+    }
+   ],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 262144,
+   "memoria_gib": 14.6,
+   "tok_s": 65.0,
+   "tok_s_ref": 54.0,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": "objetivo",
+   "carga_s": 5.4,
+   "alternativa_menor": {
+    "cuantizacion": "Q4_K_M",
+    "bytes": 2708804160,
+    "tok_s_ref": 89.3,
+    "nivel": "objetivo",
+    "carga_s": 2.8
+   },
+   "parametros": 4539265536,
+   "descargas": 5796,
+   "licencia": "apache-2.0",
+   "motivo": "cabe con 262144 tokens: 14.6 GiB + wired base 3.9 ≤ techo 96.0 GiB",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 7.6,
+    "margen_gib": 84.5,
+    "cabe": true
+   },
+   "evaluaciones": null,
+   "tendencia_hf": {
+    "trending_score": 31,
+    "likes": 93,
+    "modificado": "2026-11-24T19:34:46.000Z"
+   },
+   "puntuacion": 0.7961
+  },
+  {
+   "repo": "Edge0/Edge0-8B-A1B-preview",
+   "formato": "mlx",
+   "vision": false,
+   "motor": "mlx-serve",
+   "bytes": 4576187583,
+   "cuantizacion": null,
+   "gguf_cabecera": null,
+   "cuantizaciones_evaluadas": [],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 131072,
+   "memoria_gib": 9.3,
+   "tok_s": 140.0,
+   "tok_s_ref": 63.8,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": null,
+   "carga_s": 4.8,
+   "alternativa_menor": null,
+   "parametros": 7923998112,
+   "descargas": 2936,
+   "licencia": "apache-2.0",
+   "motivo": "cabe con 131072 tokens: 9.3 GiB + wired base 3.9 ≤ techo 96.0 GiB",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 6.8,
+    "margen_gib": 85.3,
+    "cabe": true
+   },
+   "evaluaciones": null,
+   "tendencia_hf": {
+    "trending_score": 5,
+    "likes": 123,
+    "modificado": "2026-10-01T09:42:34.000Z"
+   },
+   "puntuacion": 0.7848
+  },
+  {
+   "repo": "sevren-ai/Embla1-4bit",
+   "formato": "mlx",
+   "vision": false,
+   "motor": "mlx-serve",
+   "bytes": 5624263491,
+   "cuantizacion": null,
+   "gguf_cabecera": null,
+   "cuantizaciones_evaluadas": [],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 262144,
+   "memoria_gib": 8.2,
+   "tok_s": 123.0,
+   "tok_s_ref": 102.9,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": null,
+   "carga_s": 5.9,
+   "alternativa_menor": null,
+   "parametros": 6967751584,
+   "descargas": 1813,
+   "licencia": "mit",
+   "motivo": "cabe con 262144 tokens: 8.2 GiB + wired base 3.9 ≤ techo 96.0 GiB",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 7.2,
+    "margen_gib": 84.9,
+    "cabe": true
+   },
+   "evaluaciones": null,
+   "tendencia_hf": {
+    "trending_score": 8,
+    "likes": 30,
+    "modificado": "2026-11-13T12:00:21.000Z"
+   },
+   "puntuacion": 0.7758
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+   "formato": "gguf",
+   "vision": true,
+   "motor": "llamacpp",
+   "bytes": 7172057057,
+   "cuantizacion": "Q4_K_M",
+   "gguf_cabecera": {
+    "estado": "sin_datos",
+    "motivo": "no se pudieron leer metadatos GGUF"
+   },
+   "cuantizaciones_evaluadas": [
+    {
+     "cuantizacion": "Q4_K_M",
+     "bytes": 7171998048,
+     "partes": [
+      "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf"
+     ],
+     "contexto": 65536,
+     "memoria_gib": 10.5,
+     "tok_s_ref": 41.0,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 7.5,
+     "seleccionada": true
+    }
+   ],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 65536,
+   "memoria_gib": 10.5,
+   "tok_s": 47.0,
+   "tok_s_ref": 41.0,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": "objetivo",
+   "carga_s": 7.5,
+   "alternativa_menor": null,
+   "parametros": null,
+   "descargas": 196058,
+   "licencia": "other",
+   "motivo": "cabe con 65536 tokens: 10.5 GiB + wired base 3.9 ≤ techo 96.0 GiB (sin config.json: velocidad calculada suponiendo un modelo denso)",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 9.5,
+    "margen_gib": 82.6,
+    "cabe": true
+   },
+   "evaluaciones": null,
+   "tendencia_hf": {
+    "trending_score": 48,
+    "likes": 1549,
+    "modificado": "2026-11-24T05:17:55.000Z"
+   },
+   "puntuacion": 0.7705
+  },
+  {
+   "repo": "OBLITERATUS/Qwen3.8-27B-OBLITERATED",
+   "formato": "gguf",
+   "vision": true,
+   "motor": "llamacpp",
+   "bytes": 30001252288,
+   "cuantizacion": "Q8_0",
+   "gguf_cabecera": {
+    "estado": "verificada",
+    "version": 3,
+    "tensores": 866,
+    "arquitectura": "qwen35",
+    "nombre": "Qwen3.8 27b S99 Merged Fixed",
+    "contexto_maximo": 262144,
+    "tipo_archivo": 30,
+    "formato_aproximado": null,
+    "fuente": "range",
+    "sha256": "f269deda48b0b703488bed23d7b3152f8003d7bfc14e6a327bd8757a5baac331"
+   },
+   "cuantizaciones_evaluadas": [
+    {
+     "cuantizacion": "Q8_0",
+     "bytes": 29978221760,
+     "partes": [
+      "Qwen3.8-27B-OBLITERATED-Q8_0.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 38.8,
+     "tok_s_ref": 10.9,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 31.2,
+     "seleccionada": true
+    },
+    {
+     "cuantizacion": "Q6_K",
+     "bytes": 23362137280,
+     "partes": [
+      "Qwen3.8-27B-OBLITERATED-Q6_K.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 32.4,
+     "tok_s_ref": 13.8,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 24.3,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "Q5_K_M",
+     "bytes": 20466838720,
+     "partes": [
+      "Qwen3.8-27B-OBLITERATED-Q5_K_M.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 29.5,
+     "tok_s_ref": 15.7,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 21.3,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "Q4_K_M",
+     "bytes": 17741851840,
+     "partes": [
+      "Qwen3.8-27B-OBLITERATED-Q4_K_M.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 26.9,
+     "tok_s_ref": 17.9,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 18.5,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "IQ4_XS",
+     "bytes": 16351587520,
+     "partes": [
+      "Qwen3.8-27B-OBLITERATED-IQ4_XS.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 25.5,
+     "tok_s_ref": 19.4,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 17.0,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "Q3_K_M",
+     "bytes": 14431874240,
+     "partes": [
+      "Qwen3.8-27B-OBLITERATED-Q3_K_M.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 23.6,
+     "tok_s_ref": 21.8,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 15.0,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "Q2_K",
+     "bytes": 11795729600,
+     "partes": [
+      "Qwen3.8-27B-OBLITERATED-Q2_K.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 21.0,
+     "tok_s_ref": 26.2,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 12.3,
+     "seleccionada": false
+    }
+   ],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 262144,
+   "memoria_gib": 38.8,
+   "tok_s": 11.0,
+   "tok_s_ref": 10.9,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": "objetivo",
+   "carga_s": 31.3,
+   "alternativa_menor": {
+    "cuantizacion": "Q2_K",
+    "bytes": 10864583712,
+    "tok_s_ref": 28.3,
+    "nivel": "objetivo",
+    "carga_s": 11.3
+   },
+   "parametros": 27781427952,
+   "descargas": 632256,
+   "licencia": "apache-2.0",
+   "motivo": "cabe con 262144 tokens: 38.8 GiB + wired base 3.9 ≤ techo 96.0 GiB",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 31.8,
+    "margen_gib": 60.3,
+    "cabe": true
+   },
+   "evaluaciones": {
+    "repo": "Qwen/Qwen3.8-27B",
+    "propio": false,
+    "resultados": [
+     {
+      "dataset": "harborframework/terminal-bench",
+      "tarea": "terminalbench_4",
+      "valor": 5.6,
+      "verificado": false,
+      "fecha": "2026-10-30T08:37:58.000Z",
+      "fuente_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+      "fuente_nombre": "Artificial Analysis Terminal-Bench 4.0 leaderboard",
+      "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+     },
+     {
+      "dataset": "harborframework/terminal-bench-science",
+      "tarea": "terminalbenchscience_0_1",
+      "valor": 0.5,
+      "verificado": false,
+      "fecha": "2026-10-30T08:37:58.000Z",
+      "fuente_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "fuente_nombre": "Artificial Analysis Terminal-Bench-Science leaderboard",
+      "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+     },
+     {
+      "dataset": "ScaleAI/SWE-bench_Pro",
+      "tarea": "SWE_Bench_Pro",
+      "valor": 61.7,
+      "verificado": false,
+      "fecha": "2026-08-14",
+      "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "fuente_nombre": "Qwen3.8-27B model card",
+      "notas": "Evaluated with the Claude Code harness, temp=1.0, top_p=0.95, 256K context; baseline models re-evaluated on the same refined task set."
+     },
+     {
+      "dataset": "datacurve/deep-swe",
+      "tarea": "deep_swe",
+      "valor": 42.2,
+      "verificado": false,
+      "fecha": "2026-08-14",
+      "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "fuente_nombre": "Qwen3.8-27B model card",
+      "notas": null
+     },
+     {
+      "dataset": "Idavidrein/gpqa",
+      "tarea": "diamond",
+      "valor": 89.2,
+      "verificado": false,
+      "fecha": "2026-08-14",
+      "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "fuente_nombre": "Qwen3.8-27B model card",
+      "notas": null
+     },
+     {
+      "dataset": "cais/hle",
+      "tarea": "hle",
+      "valor": 30.8,
+      "verificado": false,
+      "fecha": "2026-08-14",
+      "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "fuente_nombre": "Qwen3.8-27B model card",
+      "notas": "Judged by GPT-4o."
+     },
+     {
+      "dataset": "claw-eval/Claw-Eval",
+      "tarea": "multimodal",
+      "valor": 57.4,
+      "verificado": false,
+      "fecha": "2026-08-14",
+      "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "fuente_nombre": "Qwen3.8-27B model card",
+      "notas": "Reported as ClawEval-MM. Pass@3, the benchmark's own Pass³ methodology; card also reports a secondary 56.9 'Average' metric, not included here."
+     },
+     {
+      "dataset": "llamaindex/ParseBench-2",
+      "tarea": "overall",
+      "valor": 73.39,
+      "verificado": false,
+      "fecha": "2026-11-16",
+      "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "fuente_nombre": "ParseBench-2",
+      "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+     },
+     {
+      "dataset": "llamaindex/ParseBench-2",
+      "tarea": "text",
+      "valor": 81.53,
+      "verificado": false,
+      "fecha": "2026-11-16",
+      "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "fuente_nombre": "ParseBench-2",
+      "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+     },
+     {
+      "dataset": "llamaindex/ParseBench-2",
+      "tarea": "formatting",
+      "valor": 79.33,
+      "verificado": false,
+      "fecha": "2026-11-16",
+      "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "fuente_nombre": "ParseBench-2",
+      "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+     },
+     {
+      "dataset": "llamaindex/ParseBench-2",
+      "tarea": "tables",
+      "valor": 76.75,
+      "verificado": false,
+      "fecha": "2026-11-16",
+      "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "fuente_nombre": "ParseBench-2",
+      "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+     },
+     {
+      "dataset": "llamaindex/ParseBench-2",
+      "tarea": "charts",
+      "valor": 65.15,
+      "verificado": false,
+      "fecha": "2026-11-16",
+      "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "fuente_nombre": "ParseBench-2",
+      "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+     },
+     {
+      "dataset": "llamaindex/ParseBench-2",
+      "tarea": "layout",
+      "valor": 67.86,
+      "verificado": false,
+      "fecha": "2026-11-16",
+      "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "fuente_nombre": "ParseBench-2",
+      "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+     },
+     {
+      "dataset": "llamaindex/ParseBench-2",
+      "tarea": "forms",
+      "valor": 69.74,
+      "verificado": false,
+      "fecha": "2026-11-16",
+      "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+      "fuente_nombre": "ParseBench-2",
+      "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+     },
+     {
+      "dataset": "agents-last-exam/agents-last-exam",
+      "tarea": "overall-pass-rate",
+      "valor": 20.394736842105264,
+      "verificado": false,
+      "fecha": "2026-10-01T20:43:40.000Z",
+      "fuente_url": "https://agents-last-exam.org/leaderboard",
+      "fuente_nombre": "ALE official leaderboard",
+      "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+     },
+     {
+      "dataset": "agents-last-exam/agents-last-exam",
+      "tarea": "overall-score",
+      "valor": 42.8847508157024,
+      "verificado": false,
+      "fecha": "2026-10-01T20:43:40.000Z",
+      "fuente_url": "https://agents-last-exam.org/leaderboard",
+      "fuente_nombre": "ALE official leaderboard",
+      "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+     },
+     {
+      "dataset": "agents-last-exam/agents-last-exam",
+      "tarea": "ale-cli-pass-rate",
+      "valor": 19.047619047619047,
+      "verificado": false,
+      "fecha": "2026-10-01T20:43:40.000Z",
+      "fuente_url": "https://agents-last-exam.org/leaderboard",
+      "fuente_nombre": "ALE official leaderboard",
+      "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+     },
+     {
+      "dataset": "agents-last-exam/agents-last-exam",
+      "tarea": "ale-cli-score",
+      "valor": 43.54068132927283,
+      "verificado": false,
+      "fecha": "2026-10-01T20:43:40.000Z",
+      "fuente_url": "https://agents-last-exam.org/leaderboard",
+      "fuente_nombre": "ALE official leaderboard",
+      "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+     },
+     {
+      "dataset": "agents-last-exam/agents-last-exam",
+      "tarea": "near-term-pass-rate",
+      "valor": 31.343283582089555,
+      "verificado": false,
+      "fecha": "2026-10-01T20:43:40.000Z",
+      "fuente_url": "https://agents-last-exam.org/leaderboard",
+      "fuente_nombre": "ALE official leaderboard",
+      "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+     },
+     {
+      "dataset": "agents-last-exam/agents-last-exam",
+      "tarea": "near-term-score",
+      "valor": 60.02555857554045,
+      "verificado": false,
+      "fecha": "2026-10-01T20:43:40.000Z",
+      "fuente_url": "https://agents-last-exam.org/leaderboard",
+      "fuente_nombre": "ALE official leaderboard",
+      "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+     }
+    ],
+    "verificados": 0
+   },
+   "tendencia_hf": {
+    "trending_score": 15.399999999999999,
+    "likes": 1749,
+    "modificado": "2026-08-24T17:47:52.000Z"
+   },
+   "puntuacion": 0.7586
+  },
+  {
+   "repo": "prism-ml/Ternary-Bonsai-27B-mlx-2bit",
+   "formato": "mlx",
+   "vision": false,
+   "motor": "mlx-serve",
+   "bytes": 8521083849,
+   "cuantizacion": null,
+   "gguf_cabecera": null,
+   "cuantizaciones_evaluadas": [],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 262144,
+   "memoria_gib": 25.8,
+   "tok_s": 12.0,
+   "tok_s_ref": 10.0,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": null,
+   "carga_s": 8.9,
+   "alternativa_menor": null,
+   "parametros": 27356728560,
+   "descargas": 997051,
+   "licencia": "apache-2.0",
+   "motivo": "cabe con 262144 tokens: 25.8 GiB + wired base 3.9 ≤ techo 96.0 GiB",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 11.8,
+    "margen_gib": 80.3,
+    "cabe": true
+   },
+   "evaluaciones": {
+    "repo": "Qwen/Qwen3.6-27B",
+    "propio": false,
+    "resultados": [
+     {
+      "dataset": "benchflow/skillsbench",
+      "tarea": "skillsbench_v1_1",
+      "valor": 48.2,
+      "verificado": false,
+      "fecha": "2026-04-21",
+      "fuente_url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "fuente_nombre": "Qwen3.6-27B model card — Benchmark Results (Language > Coding Agent)",
+      "notas": "SkillsBench Avg5. Evaluated via OpenCode on 78 tasks (self-contained subset, excluding API-dependent tasks); avg of 5 runs. Mapped to the Hub's benchflow/skillsbench task skillsbench_v1_1."
+     },
+     {
+      "dataset": "harborframework/terminal-bench-2.0",
+      "tarea": "terminalbench_2",
+      "valor": 59.3,
+      "verificado": false,
+      "fecha": "2026-06-23T12:08:23.000Z",
+      "fuente_url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "fuente_nombre": "Model Card",
+      "notas": "Harbor/Terminus-2 harness; 3h timeout, 32 CPU/48 GB RAM; temp=1.0, top_p=0.95, top_k=20, max_tokens=80K, 256K ctx; avg of 5 runs."
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_arabic",
+      "valor": 16.4,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_arabic",
+      "valor": 19.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_bengali",
+      "valor": 17.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_bengali",
+      "valor": 19.6,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_cantonese",
+      "valor": 14.8,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_cantonese",
+      "valor": 21.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_czech",
+      "valor": 14.4,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_czech",
+      "valor": 16.0,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_dutch",
+      "valor": 15.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_dutch",
+      "valor": 16.4,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_english",
+      "valor": 31.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_english",
+      "valor": 35.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_farsi",
+      "valor": 17.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_farsi",
+      "valor": 19.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_french",
+      "valor": 16.0,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_french",
+      "valor": 16.4,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_german",
+      "valor": 18.0,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_german",
+      "valor": 19.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     }
+    ],
+    "verificados": 0
+   },
+   "tendencia_hf": {
+    "trending_score": 0,
+    "likes": 224,
+    "modificado": "2026-07-14T21:39:03.000Z"
+   },
+   "puntuacion": 0.667
+  },
+  {
+   "repo": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+   "formato": "gguf",
+   "vision": false,
+   "motor": "llamacpp",
+   "bytes": 5993846152,
+   "cuantizacion": null,
+   "gguf_cabecera": {
+    "estado": "verificada",
+    "version": 3,
+    "tensores": 851,
+    "arquitectura": "qwen35",
+    "nombre": "Ternary-Bonsai-2.5-27B",
+    "contexto_maximo": 262144,
+    "tipo_archivo": 143,
+    "formato_aproximado": null,
+    "fuente": "range",
+    "sha256": "f6b5f856c3981ff5ba1db1ce13cdf1ca85f2f701d26ce287e03983b659b681b4"
+   },
+   "cuantizaciones_evaluadas": [
+    {
+     "cuantizacion": null,
+     "bytes": 5993834848,
+     "partes": [
+      "Ternary-Bonsai-2.5-27B-Uncensored-PTQ1_0.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 15.4,
+     "tok_s_ref": 47.8,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 6.2,
+     "seleccionada": true
+    }
+   ],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 262144,
+   "memoria_gib": 15.4,
+   "tok_s": 56.0,
+   "tok_s_ref": 47.8,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": "objetivo",
+   "carga_s": 6.2,
+   "alternativa_menor": null,
+   "parametros": null,
+   "descargas": 4055,
+   "licencia": "apache-2.0",
+   "motivo": "cabe con 262144 tokens: 15.4 GiB + wired base 3.9 ≤ techo 96.0 GiB (sin config.json: velocidad calculada suponiendo un modelo denso)",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 8.4,
+    "margen_gib": 83.7,
+    "cabe": true
+   },
+   "evaluaciones": null,
+   "tendencia_hf": {
+    "trending_score": 51.8,
+    "likes": 95,
+    "modificado": "2026-11-24T22:27:07.000Z"
+   },
+   "puntuacion": 0.6404
+  },
+  {
+   "repo": "prism-ml/Bonsai-27B-mlx-1bit",
+   "formato": "mlx",
+   "vision": false,
+   "motor": "mlx-serve",
+   "bytes": 5159414271,
+   "cuantizacion": null,
+   "gguf_cabecera": null,
+   "cuantizaciones_evaluadas": [],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 262144,
+   "memoria_gib": 22.5,
+   "tok_s": 21.0,
+   "tok_s_ref": 14.6,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": null,
+   "carga_s": 5.4,
+   "alternativa_menor": null,
+   "parametros": 1724001520,
+   "descargas": 988958,
+   "licencia": "apache-2.0",
+   "motivo": "cabe con 262144 tokens: 22.5 GiB + wired base 3.9 ≤ techo 96.0 GiB",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 8.5,
+    "margen_gib": 83.6,
+    "cabe": true
+   },
+   "evaluaciones": {
+    "repo": "Qwen/Qwen3.6-27B",
+    "propio": false,
+    "resultados": [
+     {
+      "dataset": "benchflow/skillsbench",
+      "tarea": "skillsbench_v1_1",
+      "valor": 48.2,
+      "verificado": false,
+      "fecha": "2026-04-21",
+      "fuente_url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "fuente_nombre": "Qwen3.6-27B model card — Benchmark Results (Language > Coding Agent)",
+      "notas": "SkillsBench Avg5. Evaluated via OpenCode on 78 tasks (self-contained subset, excluding API-dependent tasks); avg of 5 runs. Mapped to the Hub's benchflow/skillsbench task skillsbench_v1_1."
+     },
+     {
+      "dataset": "harborframework/terminal-bench-2.0",
+      "tarea": "terminalbench_2",
+      "valor": 59.3,
+      "verificado": false,
+      "fecha": "2026-06-23T12:08:23.000Z",
+      "fuente_url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "fuente_nombre": "Model Card",
+      "notas": "Harbor/Terminus-2 harness; 3h timeout, 32 CPU/48 GB RAM; temp=1.0, top_p=0.95, top_k=20, max_tokens=80K, 256K ctx; avg of 5 runs."
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_arabic",
+      "valor": 16.4,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_arabic",
+      "valor": 19.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_bengali",
+      "valor": 17.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_bengali",
+      "valor": 19.6,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_cantonese",
+      "valor": 14.8,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_cantonese",
+      "valor": 21.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_czech",
+      "valor": 14.4,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_czech",
+      "valor": 16.0,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_dutch",
+      "valor": 15.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_dutch",
+      "valor": 16.4,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_english",
+      "valor": 31.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_english",
+      "valor": 35.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_farsi",
+      "valor": 17.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_farsi",
+      "valor": 19.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_french",
+      "valor": 16.0,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_french",
+      "valor": 16.4,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "em_german",
+      "valor": 18.0,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     },
+     {
+      "dataset": "facebook/multiloko",
+      "tarea": "contains_german",
+      "valor": 19.2,
+      "verificado": false,
+      "fecha": "2026-06-28",
+      "fuente_url": "https://huggingface.co/datasets/facebook/multiloko",
+      "fuente_nombre": "MultiLoKo",
+      "notas": "0-shot; dev split; non-thinking; temperature 0, min_p 0; max_tokens 128; Q8"
+     }
+    ],
+    "verificados": 0
+   },
+   "tendencia_hf": {
+    "trending_score": 0.5,
+    "likes": 298,
+    "modificado": "2026-07-14T21:39:12.000Z"
+   },
+   "puntuacion": 0.6376
+  },
+  {
+   "repo": "Aleph-Alpha/Kolibri-1.1-GGUF",
+   "formato": "gguf",
+   "vision": false,
+   "motor": "llamacpp",
+   "bytes": 21337028164,
+   "cuantizacion": "IQ2_XS",
+   "gguf_cabecera": {
+    "estado": "verificada",
+    "version": 3,
+    "tensores": 875,
+    "arquitectura": "kolibri1",
+    "nombre": "Kolibri 1.1",
+    "contexto_maximo": 262144,
+    "tipo_archivo": 7,
+    "formato_aproximado": "Q8_0",
+    "fuente": "range",
+    "sha256": "8717c70d21a2ebd38786363991e28670ea478d1d85c8280246616540671f86a9"
+   },
+   "cuantizaciones_evaluadas": [
+    {
+     "cuantizacion": "Q8_0",
+     "bytes": 79952302528,
+     "partes": [
+      "Kolibri-1.1-Q8_0.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 87.7,
+     "tok_s_ref": 4.2,
+     "nivel": "usable",
+     "cabe": true,
+     "carga_s": 83.3,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "Q6_K",
+     "bytes": 61772513728,
+     "partes": [
+      "Kolibri-1.1-Q6_K.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 69.9,
+     "tok_s_ref": 5.4,
+     "nivel": "usable",
+     "cabe": true,
+     "carga_s": 64.3,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "Q5_K_M",
+     "bytes": 53394217408,
+     "partes": [
+      "Kolibri-1.1-Q5_K_M.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 61.7,
+     "tok_s_ref": 6.2,
+     "nivel": "usable",
+     "cabe": true,
+     "carga_s": 55.6,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "Q4_K_M",
+     "bytes": 45508762048,
+     "partes": [
+      "Kolibri-1.1-Q4_K_M.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 54.0,
+     "tok_s_ref": 7.2,
+     "nivel": "usable",
+     "cabe": true,
+     "carga_s": 47.4,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "IQ4_XS",
+     "bytes": 40177787328,
+     "partes": [
+      "Kolibri-1.1-IQ4_XS.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 48.8,
+     "tok_s_ref": 8.2,
+     "nivel": "usable",
+     "cabe": true,
+     "carga_s": 41.9,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "Q3_K_M",
+     "bytes": 35975516608,
+     "partes": [
+      "Kolibri-1.1-Q3_K_M.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 44.7,
+     "tok_s_ref": 9.1,
+     "nivel": "usable",
+     "cabe": true,
+     "carga_s": 37.5,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "Q4_0",
+     "bytes": 42631619008,
+     "partes": [
+      "Kolibri-1.1-Q4_0.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 51.2,
+     "tok_s_ref": 7.7,
+     "nivel": "usable",
+     "cabe": true,
+     "carga_s": 44.4,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "IQ2_XS",
+     "bytes": 21336904128,
+     "partes": [
+      "Kolibri-1.1-IQ2_XS-GSQ-RCO-2.25bpw.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 30.4,
+     "tok_s_ref": 15.1,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 22.2,
+     "seleccionada": true
+    },
+    {
+     "cuantizacion": "IQ2_XXS",
+     "bytes": 18941665728,
+     "partes": [
+      "Kolibri-1.1-IQ2_XXS-GSQ-RCO-2.00bpw.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 28.0,
+     "tok_s_ref": 16.9,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 19.7,
+     "seleccionada": false
+    },
+    {
+     "cuantizacion": "IQ1_M",
+     "bytes": 16576614848,
+     "partes": [
+      "Kolibri-1.1-IQ1_M-GSQ-RCO-1.75bpw.gguf"
+     ],
+     "contexto": 262144,
+     "memoria_gib": 25.7,
+     "tok_s_ref": 19.1,
+     "nivel": "objetivo",
+     "cabe": true,
+     "carga_s": 17.3,
+     "seleccionada": false
+    }
+   ],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 262144,
+   "memoria_gib": 30.4,
+   "tok_s": 16.0,
+   "tok_s_ref": 15.1,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": "objetivo",
+   "carga_s": 22.2,
+   "alternativa_menor": {
+    "cuantizacion": "IQ1_M",
+    "bytes": 16576614848,
+    "tok_s_ref": 19.1,
+    "nivel": "objetivo",
+    "carga_s": 17.3
+   },
+   "parametros": null,
+   "descargas": 34469,
+   "licencia": "apache-2.0",
+   "motivo": "cabe con 262144 tokens: 30.4 GiB + wired base 3.9 ≤ techo 96.0 GiB (sin config.json: velocidad calculada suponiendo un modelo denso)",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 23.4,
+    "margen_gib": 68.7,
+    "cabe": true
+   },
+   "evaluaciones": {
+    "repo": "Aleph-Alpha/Kolibri-1.1",
+    "propio": false,
+    "resultados": [
+     {
+      "dataset": "Idavidrein/gpqa",
+      "tarea": "diamond",
+      "valor": 87.1,
+      "verificado": false,
+      "fecha": "2026-11-23T14:59:27.000Z",
+      "fuente_url": null,
+      "fuente_nombre": null,
+      "notas": null
+     },
+     {
+      "dataset": "MathArena/aime_2026",
+      "tarea": "MathArena/aime_2026",
+      "valor": 95.8,
+      "verificado": false,
+      "fecha": "2026-11-23T14:59:27.000Z",
+      "fuente_url": null,
+      "fuente_nombre": null,
+      "notas": null
+     },
+     {
+      "dataset": "harborframework/terminal-bench-2.1",
+      "tarea": "terminalbench_2_1",
+      "valor": 35.6,
+      "verificado": false,
+      "fecha": "2026-11-23T14:59:27.000Z",
+      "fuente_url": null,
+      "fuente_nombre": null,
+      "notas": null
+     },
+     {
+      "dataset": "SWE-bench/SWE-bench_Verified",
+      "tarea": "swe_bench_%_resolved",
+      "valor": 70.4,
+      "verificado": false,
+      "fecha": "2026-11-23T14:59:27.000Z",
+      "fuente_url": null,
+      "fuente_nombre": null,
+      "notas": null
+     },
+     {
+      "dataset": "allenai/IFBench_test",
+      "tarea": "prompt_level_loose",
+      "valor": 82.7,
+      "verificado": false,
+      "fecha": "2026-11-23T14:59:27.000Z",
+      "fuente_url": null,
+      "fuente_nombre": null,
+      "notas": null
+     }
+    ],
+    "verificados": 0
+   },
+   "tendencia_hf": {
+    "trending_score": 30,
+    "likes": 33,
+    "modificado": "2026-11-23T15:23:15.000Z"
+   },
+   "puntuacion": 0.5694
+  },
+  {
+   "repo": "mlx-community/Inkling-2-Mini-oQ4e-mtp",
+   "formato": "mlx",
+   "vision": true,
+   "motor": "mlx-serve",
+   "bytes": 16873809944,
+   "cuantizacion": null,
+   "gguf_cabecera": null,
+   "cuantizaciones_evaluadas": [],
+   "catalogo_magnitude_id": null,
+   "aceleradores": [],
+   "contexto": 262144,
+   "memoria_gib": 66.0,
+   "tok_s": 56.0,
+   "tok_s_ref": 12.7,
+   "profundidad_ref": 32768,
+   "nivel": "objetivo",
+   "politica_cuantizacion": null,
+   "carga_s": 17.6,
+   "alternativa_menor": null,
+   "parametros": 26388646400,
+   "descargas": 42893,
+   "licencia": "apache-2.0",
+   "motivo": "otra versión de un modelo que ya tienes · cabe con 262144 tokens: 66.0 GiB + wired base 3.9 ≤ techo 96.0 GiB",
+   "a_32k": {
+    "contexto": 32768,
+    "memoria_gib": 24.0,
+    "margen_gib": 68.1,
+    "cabe": true
+   },
+   "evaluaciones": {
+    "repo": "thinkingmachines/Inkling-2-Mini",
+    "propio": false,
+    "resultados": [
+     {
+      "dataset": "datacurve/deep-swe",
+      "tarea": "deep_swe",
+      "valor": 48.2,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "DeepSWE v1.1, mini-swe-agent v2.4.6."
+     },
+     {
+      "dataset": "harborframework/terminal-bench",
+      "tarea": "terminalbench_4",
+      "valor": 5.6,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "Terminal-Bench v4.0, mini-swe-agent v2.4.6 harness"
+     },
+     {
+      "dataset": "harborframework/terminal-bench-2.1",
+      "tarea": "terminalbench_2_1",
+      "valor": 71.6,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "pi v0.83.0 harness"
+     },
+     {
+      "dataset": "ScaleAI/SWE-bench_Pro",
+      "tarea": "SWE_Bench_Pro_hard",
+      "valor": 77.9,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "SWE-Bench Pro v2 (Hard), mini-swe-agent v2.4.6."
+     },
+     {
+      "dataset": "SWE-bench/SWE-bench_Multilingual",
+      "tarea": "swe_bench_multilingual_%_resolved",
+      "valor": 73.7,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "Bash-only scaffold."
+     },
+     {
+      "dataset": "SWE-bench/SWE-bench_Verified",
+      "tarea": "swe_bench_%_resolved",
+      "valor": 79.2,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "Bash-only scaffold."
+     },
+     {
+      "dataset": "MMMU/MMMU_Pro",
+      "tarea": "mmmu_pro_standard_10_options",
+      "valor": 74.9,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": null
+     },
+     {
+      "dataset": "likaixin/ScreenSpot-Pro",
+      "tarea": "overall",
+      "valor": 76.5,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": null
+     },
+     {
+      "dataset": "likaixin/ScreenSpot-Pro",
+      "tarea": "overall",
+      "valor": 87.7,
+      "verificado": false,
+      "fecha": "2026-11-23",
+      "fuente_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "fuente_nombre": "Inkling-2-Mini model card",
+      "notas": "With Python tool."
+     }
+    ],
+    "verificados": 0
+   },
+   "tendencia_hf": {
+    "trending_score": 64,
+    "likes": 93,
+    "modificado": "2026-11-21T00:49:23.000Z"
+   },
+   "puntuacion": 0.4168
+  }
+ ],
+ "catalogo_magnitude": [
+  {
+   "id": "qwen3.8-flash-next",
+   "nombre": "Qwen3.8 Flash Next",
+   "familia": "qwen3.8-flash-next",
+   "estado": "supported",
+   "sustituto": null,
+   "motor": "magnitude",
+   "repositorio": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+   "commit": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+   "cuantizaciones": [
+    {
+     "formato": "Q2_0",
+     "estado": "supported",
+     "bytes": 66423878624,
+     "archivos": [
+      "Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf",
+      "Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf"
+     ],
+     "modelo_magnitude": "qwen3.8-flash-next:gguf:q2"
+    },
+    {
+     "formato": "IQ3_S",
+     "estado": "supported",
+     "tamano_estimado_gb": 83.6,
+     "archivos": [
+      "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+      "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00002-of-00002.gguf"
+     ],
+     "modelo_magnitude": "qwen3.8-flash-next:gguf:iq3_s"
+    }
+   ],
+   "aceleradores": [
+    {
+     "tipo": "MTP",
+     "motor": "strata",
+     "estado": "declarado",
+     "medido": false,
+     "nota": "Configurado en Strata; no hay medida propia de su velocidad en esta ficha."
+    },
+    {
+     "tipo": "MTP",
+     "motor": "magnitude",
+     "estado": "omitido",
+     "medido": false,
+     "nota": "El borrador de Magnitude no está instalado; el modelo sirve sin él."
+    }
+   ]
+  },
+  {
+   "id": "hy4-flash",
+   "nombre": "Hy4 Flash",
+   "familia": "hy4-flash",
+   "estado": "supported",
+   "sustituto": null,
+   "motor": "omlx",
+   "repositorio": "Jundot/Hy4-flash-oQ4h-mtp",
+   "commit": "6255edf3c073313496b68b5b4405bc3837ec391a",
+   "cuantizaciones": [
+    {
+     "formato": "oQ4h-mtp",
+     "estado": "supported",
+     "tamano_estimado_gib": 87.0,
+     "archivos": [],
+     "modelo_magnitude": null
+    }
+   ],
+   "aceleradores": [
+    {
+     "tipo": "MTP",
+     "motor": "omlx",
+     "estado": "activo",
+     "medido": false,
+     "nota": "La variante oQ4h-mtp declara MTP; no hay una medición aislada de su ganancia."
+    }
+   ]
+  }
+ ],
+ "margen_memoria": {
+  "presion": 1,
+  "sistema_gib": 8.0,
+  "techo_seguro_gib": 96.0
+ },
+ "evaluados": 25,
+ "descartes": {
+  "shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-8.9GB": "el grueso de los pesos no es safetensors (p. ej., capas .npz o .npy empaquetadas)",
+  "shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB": "el grueso de los pesos no es safetensors (p. ej., capas .npz o .npy empaquetadas)",
+  "shinmegamiboson/Qwen3.8-27B-LookAtMyQuant-7.2GB": "el grueso de los pesos no es safetensors (p. ej., capas .npz o .npy empaquetadas)",
+  "Sadanie/Inkling-2-Mini-Memory-Sparse-MoE": "el grueso de los pesos no es safetensors (p. ej., capas .npz o .npy empaquetadas)",
+  "orcarouter/Qwen3.8-27B-Uncensored-MLX": "no cabe ni con 32768 tokens: 96.0 GiB + wired base 3.9 > techo 96.0 GiB"
+ },
+ "con_token": true,
+ "objetivo": {
+  "tok_s": 10.0,
+  "profundidad": 32768
+ },
+ "disco": {
+  "volumen": "DiscoTrabajo",
+  "lectura_gbs": 0.96,
+  "medido": "2026-11-25 10:45:43",
+  "metodo": "lectura secuencial de 2 GiB en bloques de 16 MiB con F_NOCACHE, de un tramo no residente (mincore)",
+  "bytes": 2147483648
+ }
+}

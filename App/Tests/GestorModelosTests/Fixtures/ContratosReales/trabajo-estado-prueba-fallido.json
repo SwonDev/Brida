@@ -1,0 +1,120 @@
+{
+  "version_contrato": 1,
+  "job_id": "c233797f",
+  "tipo": "probar_pendientes",
+  "estado": "fallido",
+  "progreso": {
+    "hechos": null,
+    "total": null,
+    "unidad": null
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "harnesses locales"
+    ],
+    "peticiones_estimadas": null,
+    "coste_conocido": null
+  },
+  "lee_llavero": false,
+  "propagacion": {
+    "automatizacion": "ai.gestor-modelos-app.modelos-autodetectar → modelos-sincronizar",
+    "estado": "desconocido",
+    "destinos": [
+      "harnesses locales"
+    ],
+    "iniciada_por_app": false
+  },
+  "cancelable": false,
+  "error": {
+    "codigo": "ejecucion",
+    "mensaje": "el trabajo no se pudo completar"
+  },
+  "confirmacion": {
+    "requerida": true,
+    "huella": "4f5f8dd19c9bfecab231443f7d42258e95e0ca1280455eb449cd368696cd2eaa",
+    "confirmado": true
+  },
+  "efectos": [
+    "prueba local de los modelos pendientes",
+    "escritura de overrides locales (puede activar la automatización existente)",
+    "propagación a harnesses locales sin señal verificable: desconocido"
+  ],
+  "pendientes": {
+    "qwen2.5-0.5b-instruct-4bit": {
+      "tipo": "chat",
+      "repo": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+      "sha": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+      "snapshot": "/Volumes/DiscoTrabajo/AI/huggingface/hub/models--mlx-community--Qwen2.5-0.5B-Instruct-4bit/snapshots/a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+      "formato": "mlx",
+      "archivos": {
+        "patrones": [
+          "*.safetensors",
+          "*.json",
+          "*.jinja",
+          "tokenizer.model",
+          "*/tokenizer.model",
+          "*.tiktoken",
+          "*.txt",
+          "README.md",
+          "MTPLX_PACK_MANIFEST.json",
+          "mtplx_runtime.json",
+          "model.qwp",
+          "assets/*"
+        ],
+        "archivos": [
+          "README.md",
+          "added_tokens.json",
+          "config.json",
+          "merges.txt",
+          "model.safetensors",
+          "model.safetensors.index.json",
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "vocab.json"
+        ],
+        "bytes": 289599545,
+        "gguf": null,
+        "mmproj": null,
+        "cuantizacion": null
+      },
+      "vision": false,
+      "origen": {
+        "fuente": "huggingface",
+        "repo": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "commit": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+        "licencia": "apache-2.0",
+        "fecha": "2026-11-24 17:06:53",
+        "archivos": [
+          "README.md",
+          "added_tokens.json",
+          "config.json",
+          "merges.txt",
+          "model.safetensors",
+          "model.safetensors.index.json",
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "vocab.json"
+        ]
+      },
+      "trabajo": "73308b8f",
+      "resultados": {
+        "mlx-serve": {
+          "estado": "aplazada",
+          "detalle": "hay modelos respondiendo: Inkling 2 Mini",
+          "tok_s": null
+        },
+        "omlx": {
+          "estado": "aplazada",
+          "detalle": "hay modelos respondiendo: Inkling 2 Mini",
+          "tok_s": null
+        }
+      },
+      "intentos": 1,
+      "desde": 1795540013.398357
+    }
+  },
+  "total_pendientes": 1
+}

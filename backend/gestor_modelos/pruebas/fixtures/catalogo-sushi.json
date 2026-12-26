@@ -1,0 +1,26 @@
+{
+ "looped-qwen4-35b-a3b": {
+  "nombre": "Looped Qwen4 35B A3B · T=3",
+  "motor": "sushi",
+  "tipo": "chat",
+  "modalidades": [
+   "texto",
+   "codigo",
+   "multimodal"
+  ],
+  "contexto": 262144,
+  "vision": true,
+  "origen": "propuesto",
+  "binario": "/Volumes/DiscoTrabajo/AI/runtimes/sushi/actual/sushi-macos-arm64/sushi",
+  "ruta": "/Volumes/DiscoTrabajo/AI/sushi/home/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw",
+  "pesos_gib": 18.4,
+  "kv_fuente": "README de Sushi v1.9.1 (tabla Memory: 18,4 GiB solo pesos para Qwen4-35B-A3B-Sushi-STQ-4bpw; no documenta KiB/token ni un óptimo de memoria para este pack)",
+  "extra_args": [
+   "--loop",
+   "/Volumes/DiscoTrabajo/AI/models/Looped-Qwen4-35B-A3B/sushi/default_t3",
+   "--loop-depth",
+   "3"
+  ],
+  "nota": "Pack beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw (descarga de 56,8 GB, KLD 0,0499 y 93,68 % de coincidencia top-1 según el README de Sushi; requiere 32 GB+). El adaptador recurrente T=3 de sliderforthewin/Looped-Qwen4-35B-A3B rev 7b08957d6bf36562a825e3c248285c37f6c361b6 se pasa de forma explícita con --loop (22,8 MB) y --loop-depth 3; Sushi 1.9.1 o superior. El pack trae su propio loop/ horneado, que NO se usa: manda el adaptador explícito. La memoria de pesos sale del README; kv_kib_por_token y memoria_optima_gib quedan pendientes hasta medirlos con el pack completo. El estado del servidor (HOME) vive en DiscoTrabajo/AI/sushi/home."
+ }
+}

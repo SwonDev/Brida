@@ -1,0 +1,18 @@
+[package]
+name = "brida-recinto"
+description = "El recinto de cada tarea de un agente, su salida a internet y el proceso que la cuida."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+brida-agentes = { version = "0.1.0", path = "../brida-agentes" }
+brida-nucleo = { version = "0.1.0", path = "../brida-nucleo" }
+libc.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

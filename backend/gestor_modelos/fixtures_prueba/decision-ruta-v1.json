@@ -1,0 +1,52 @@
+{
+ "id": "decision-ruta-v1",
+ "version": 1,
+ "descripcion": "Peticiones de trabajo con su rol esperado (read, build, review, other) para la pregunta de enrutamiento de Laya. Solo clasifica: nunca ejecuta la petición.",
+ "casos": [
+  {
+   "idioma": "es",
+   "texto": "Busca en el repositorio dónde se define la función parse_config.",
+   "esperado": "read"
+  },
+  {
+   "idioma": "es",
+   "texto": "Añade una prueba unitaria para la función sumar y ejecútala.",
+   "esperado": "build"
+  },
+  {
+   "idioma": "es",
+   "texto": "Evalúa la arquitectura del sistema de pagos y sus riesgos de seguridad.",
+   "esperado": "review"
+  },
+  {
+   "idioma": "es",
+   "texto": "Hola, ¿qué tal estás hoy?",
+   "esperado": "other"
+  },
+  {
+   "idioma": "es",
+   "texto": "Lista los archivos que importan el módulo de rutas.",
+   "esperado": "read"
+  },
+  {
+   "idioma": "en",
+   "texto": "Find the documentation for the fetch API timeout option.",
+   "esperado": "read"
+  },
+  {
+   "idioma": "en",
+   "texto": "Rename the variable total to subtotal in cart.py and update its tests.",
+   "esperado": "build"
+  },
+  {
+   "idioma": "en",
+   "texto": "Diagnose why the cache occasionally returns stale data under load.",
+   "esperado": "review"
+  },
+  {
+   "idioma": "en",
+   "texto": "Thanks, that is all for now.",
+   "esperado": "other"
+  }
+ ]
+}

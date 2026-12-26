@@ -1,0 +1,18 @@
+#!/bin/sh
+# Ejecuta Python con el único intérprete del control de Brida: el que viaja dentro de la app.
+#   python-control [opciones de Python] <orden> [argumentos…]
+# Lo usa la primera línea de cada orden de `bin`, que lo busca junto a su propio archivo real: da igual que la llame la
+# app, el MCP, otra orden o un enlace. Nunca escribe `.pyc`, porque invalidarían la firma de la app.
+# Las variables llevan prefijo: si se llamaran como una del entorno (`PYTHON`), la orden recibiría el valor cambiado.
+brida_backend=$(CDPATH= cd -P -- "${0%/*}" && pwd -P) || exit 127
+brida_python=${brida_backend%/*}/python/bin/python3
+if [ -x "$brida_python" ]; then
+    :
+elif [ -f "$brida_backend/python-desarrollo.sh" ]; then
+    # Solo está en el repositorio: al empaquetar se queda fuera y la app nunca usa el Python del sistema.
+    . "$brida_backend/python-desarrollo.sh"
+else
+    echo "Brida: falta el intérprete de Python incluido en la aplicación; vuelve a instalarla." >&2
+    exit 127
+fi
+exec "$brida_python" -B "$@"

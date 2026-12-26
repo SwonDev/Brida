@@ -1,0 +1,49 @@
+/* La acción principal, como en el resto de Brida: el acento con su tinta, y no una versión oscura con letra blanca. */
+.sf-button[data-variant='primary'],
+.sf-el.primary,
+.pk-btn.primary {
+	color: var(--b-sobre-acento);
+	background: var(--b-acento);
+}
+
+/* La secundaria lleva borde, no relleno. */
+.sf-button[data-role='omp.btn'][data-variant='default'] {
+	background: transparent;
+	box-shadow: inset 0 0 0 1px var(--l4);
+}
+.sf-button[data-role='omp.btn'][data-variant='default']:hover {
+	background: var(--fill-3);
+}
+
+/* «Pseudocódigo» no cabe en el hueco que Tern reserva para «Pseudo», y pisaba el tiempo de la orden. */
+.sf-shell:not([data-role='omp.approval.shell']) {
+	--sv-tools-w: 96px;
+}
+
+.sf-button,
+.pk-btn {
+	font-family: var(--b-rotulo);
+}
+
+/* Cada archivo de letra lleva un solo grosor: la negrita, que lleva significado, es otro. */
+strong,
+b {
+	font-family: var(--b-negrita);
+}
+
+/* Las tarjetas y el cuadro de escribir, que Tern redondea siempre igual. */
+.sf-region:not(.sf-compact) {
+	--bud-at: var(--b-tarjeta);
+}
+.sf-col[data-role='omp.editor'],
+.sf-col[data-role^='omp.editor.'],
+.sf-col[data-role='omp.dock.dialog'],
+.sf-col[data-role^='omp.overlay.'] {
+	border-radius: var(--b-tarjeta);
+}
+
+/* Lo encontrado va marcado por encima del texto: un velo que lo deja leer y un borde que se ve. */
+.sf-find-mark {
+	background: color-mix(in srgb, var(--warn) 16%, transparent);
+	box-shadow: 0 0 0 2px var(--warn);
+}

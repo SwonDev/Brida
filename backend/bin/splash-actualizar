@@ -1,0 +1,80 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Mantiene Splash (incoai/splash), motor de chat, en su última versión estable, solo y con vuelta atrás.
+
+Consulta las versiones publicadas en GitHub, descarga la última, comprueba su huella y la pone como activa; la anterior se
+conserva. Nada automático la retiene: solo una fijación de la persona, que lo haya desinstalado o que use una versión suya.
+Si la nueva no arranca o no contesta con un modelo de la persona, sigue la que funcionaba y se reintenta en la pasada
+siguiente. Los modelos en marcha no se tocan. La lógica y las pruebas viven en gestor_modelos/splash_automatico.py.
+
+Uso: splash-actualizar [--estado|--forzar]
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+def _brida_lib() -> str:
+    import importlib.util as _iu
+    _dir_bin = os.path.dirname(os.path.realpath(__file__))
+    for _cand in (os.environ.get("GESTOR_LIB"), os.path.dirname(_dir_bin),
+                  os.path.join(os.path.dirname(_dir_bin), "lib")):
+        if _cand and os.path.isdir(os.path.join(_cand, "gestor_modelos")):
+            if _cand not in sys.path:
+                sys.path.insert(0, _cand)
+            return _cand
+    _spec = _iu.find_spec("gestor_modelos")
+    if _spec and _spec.submodule_search_locations:
+        return os.path.dirname(os.path.abspath(next(iter(_spec.submodule_search_locations))))
+    _legado = os.path.expanduser("~/.local/lib")
+    if os.path.isdir(os.path.join(_legado, "gestor_modelos")) and _legado not in sys.path:
+        sys.path.insert(0, _legado)
+    return _legado
+
+_BRIDA_LIB = _brida_lib()
+from gestor_modelos.util import candado  # noqa: E402
+from gestor_modelos.motores_prueba import EX_TEMPFAIL, anotar_estado  # noqa: E402
+from gestor_modelos import splash_automatico as sa  # noqa: E402
+
+
+def estado() -> str:
+    return (f"splash instaladas={','.join(sa.instaladas()) or '—'} actual={sa.enlace('actual') or '—'} "
+            f"anterior={sa.enlace('anterior') or '—'}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if argv is not None:
+        from gestor_modelos.argumentos import revisar
+        _r = revisar("splash-actualizar", argv, __doc__, {"--estado", "--forzar"}, set())
+        if _r is not None:
+            return _r
+    if "--estado" in args:
+        print(estado())
+        return 0
+    from gestor_modelos import motores_desinstalados
+    if motivo := motores_desinstalados.frenado("splash", "Splash"):
+        print(motivo)
+        return 0
+    try:
+        resultado = sa.ciclo(forzar="--forzar" in args)
+    except Exception as error:
+        from gestor_modelos import cliente_github
+        if not cliente_github.es_pasajero(error):
+            raise
+        print(f"Splash: no se puede consultar GitHub ahora ({error})")
+        return EX_TEMPFAIL
+    ultima = next(iter(sa.estables(sa.leer(sa.GITHUB_CACHE, {}).get("releases") or [])), {})
+    anotar_estado("splash", instalada=sa.enlace("actual"), publicada=ultima.get("tag_name"), resultado=resultado)
+    print(resultado)
+    for ident in sa.recargar():
+        print(f"{ident}: recargado")
+    return 0
+
+
+if __name__ == "__main__":
+    from gestor_modelos.argumentos import revisar
+    _r = revisar("splash-actualizar", sys.argv[1:], __doc__, {"--estado", "--forzar"}, set())
+    if _r is not None:
+        raise SystemExit(_r)
+    with candado("splash-actualizar"):
+        raise SystemExit(main(sys.argv[1:]))

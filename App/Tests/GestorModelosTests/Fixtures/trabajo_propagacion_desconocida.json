@@ -1,0 +1,57 @@
+{
+  "version_contrato": 1,
+  "job_id": "1184586c",
+  "tipo": "probar_pendientes",
+  "estado": "completado",
+  "progreso": {
+    "hechos": null,
+    "total": null,
+    "unidad": null
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "harnesses locales"
+    ],
+    "peticiones_estimadas": null,
+    "coste_conocido": null
+  },
+  "lee_llavero": false,
+  "propagacion": {
+    "automatizacion": "ai.gestor-modelos-app.modelos-autodetectar → modelos-sincronizar",
+    "estado": "desconocido",
+    "destinos": [
+      "harnesses locales"
+    ],
+    "iniciada_por_app": false
+  },
+  "cancelable": false,
+  "error": null,
+  "confirmacion": {
+    "requerida": true,
+    "huella": "a39945010661533c612acc58682a8074d83cf53aee31529f55096315fe3c060a",
+    "confirmado": true
+  },
+  "efectos": [
+    "prueba local de los modelos pendientes",
+    "escritura de overrides locales (puede activar la automatización existente)",
+    "propagación a harnesses locales sin señal verificable: desconocido"
+  ],
+  "pendientes": {
+    "modelo-a": {
+      "repo": "org/a",
+      "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "snapshot": "s",
+      "formato": "mlx",
+      "archivos": {},
+      "vision": false,
+      "origen": {
+        "fuente": "huggingface"
+      }
+    }
+  },
+  "total_pendientes": 1,
+  "altas": {
+    "ok": 1
+  }
+}

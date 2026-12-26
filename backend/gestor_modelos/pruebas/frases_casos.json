@@ -1,0 +1,267 @@
+[
+ [
+  "el motor no arrancó",
+  "the engine didn’t start",
+  "引擎未启动"
+ ],
+ [
+  "El motor no arrancó.",
+  "The engine didn’t start.",
+  "引擎未启动。"
+ ],
+ [
+  "Llama 3: el motor no arrancó; hacen falta 12,5 GiB",
+  "Llama 3: the engine didn’t start; 12.5 GiB are needed",
+  "Llama 3：引擎未启动；需要 12.5 GiB"
+ ],
+ [
+  "omlx no responde. El modelo no está instalado",
+  "omlx isn’t responding. The model isn’t installed",
+  "omlx 没有响应。模型未安装"
+ ],
+ [
+  "mi título personal: hola",
+  "mi título personal: hola",
+  "mi título personal: hola"
+ ],
+ [
+  "quedan 3 GiB para generar",
+  "3 GiB are left to generate",
+  "剩余 3 GiB 可用于生成"
+ ],
+ [
+  "«mi modelo» ya estaba cargado y responde",
+  "“mi modelo” was already loaded and responds",
+  "“mi modelo”已加载且有响应"
+ ],
+ [
+  "ningún motor instalado sirve «gguf»; el motor no arrancó",
+  "no installed engine serves “gguf”; the engine didn’t start",
+  "已安装的引擎均不支持“gguf”；引擎未启动"
+ ],
+ [
+  "  el motor no arrancó\n",
+  "  the engine didn’t start\n",
+  "  引擎未启动\n"
+ ],
+ [
+  "no se pudo leer el archivo — mlx no responde",
+  "the file couldn’t be read — mlx isn’t responding",
+  "无法读取文件——mlx 没有响应"
+ ],
+ [
+  "Paso 2 de 5",
+  "Step 2 of 5",
+  "第 2 步，共 5 步"
+ ],
+ [
+  "No cabe: hacen falta 12,5 GiB. Ni apagando el resto de modelos cabría en este Mac.",
+  "It doesn’t fit: 12.5 GiB are needed. It wouldn’t fit on this Mac even with all the other models off.",
+  "放不下：需要 12.5 GiB。即使关闭所有其他模型，这台 Mac 也放不下。"
+ ],
+ [
+  "modelo «Qwen4 35B»",
+  "model “Qwen4 35B”",
+  "模型“Qwen4 35B”"
+ ],
+ [
+  "falta el prompt",
+  "the prompt is missing",
+  "缺少提示词"
+ ],
+ [
+  "el servidor salió con 1 (registro en /tmp/a. b.log)",
+  "the server exited with 1 (log in /tmp/a. b.log)",
+  "服务器以 1 退出（日志位于 /tmp/a. b.log）"
+ ],
+ [
+  "la orden necesita una vez {modelo}, {host}, {puerto} y {api_key}",
+  "the command needs {modelo}, {host}, {puerto} and {api_key} once each",
+  "命令中 {modelo}、{host}、{puerto} 和 {api_key} 各需出现一次"
+ ],
+ [
+  "Ha fallado algo que no está en el catálogo",
+  "Ha fallado algo que no está en el catálogo",
+  "Ha fallado algo que no está en el catálogo"
+ ],
+ [
+  "ya existe /datos/modelo",
+  "/datos/modelo already exists",
+  "/datos/modelo 已存在"
+ ],
+ [
+  "Error: conexión cortada",
+  "Error: conexión cortada",
+  "错误：conexión cortada"
+ ],
+ [
+  "sin firma\nsin salida",
+  "no signature\nno output",
+  "没有签名\n没有输出"
+ ],
+ [
+  "descarga cancelada; lo ya descargado queda para reanudar",
+  "download canceled; what’s already downloaded can be resumed",
+  "下载已取消；已下载的内容可以继续"
+ ],
+ [
+  "llamacpp b1234: el hash no coincide",
+  "llamacpp b1234: el hash no coincide",
+  "llamacpp b1234: el hash no coincide"
+ ],
+ [
+  "mflux: no se puede consultar su última versión (HTTP 500)",
+  "mflux: can’t check its latest version (HTTP 500)",
+  "mflux：无法查询其最新版本（HTTP 500）"
+ ],
+ [
+  "el disco del Mac está protegido, y no está montado",
+  "the Mac’s disk is protected, and it isn’t mounted",
+  "Mac 的磁盘受保护，未挂载"
+ ],
+ [
+  "generación con MFLUX",
+  "generation with MFLUX",
+  "使用 MFLUX 生成"
+ ],
+ [
+  "No se pudo restaurar la versión anterior: launchd no pudo arrancar el servicio",
+  "The previous version couldn’t be restored: launchd couldn’t start the service",
+  "无法恢复之前的版本：launchd 无法启动服务"
+ ],
+ [
+  "ya hay 90,1 GiB de memoria ocupados (al encender) y el límite seguro es 100: con «Qwen4» este Mac podría bloquearse",
+  "90.1 GiB of memory are already in use (when starting) and the safe limit is 100: with “Qwen4” this Mac could freeze",
+  "已占用 90.1 GiB 内存（启动时），安全上限为 100：再加载“Qwen4”可能导致这台 Mac 死机"
+ ],
+ [
+  "1,2,3",
+  "1,2,3",
+  "1,2,3"
+ ],
+ [
+  "",
+  "",
+  ""
+ ],
+ [
+  ".",
+  ".",
+  "."
+ ],
+ [
+  "«falta el prompt» ya estaba cargado y responde",
+  "“falta el prompt” was already loaded and responds",
+  "“falta el prompt”已加载且有响应"
+ ],
+ [
+  "memoria",
+  "memoria",
+  "memoria"
+ ],
+ [
+  "la carpeta que elegiste está vacío",
+  "la carpeta que elegiste está vacío",
+  "la carpeta que elegiste está vacío"
+ ],
+ [
+  "«qwen» necesita unos 20.0 GiB (medido) y ya hay 30.0 ocupados (ahora): llegaría a 50.0 GiB, por encima del límite seguro de 48.0. Cierra el navegador u otra aplicación que use mucha memoria y vuelve a intentarlo",
+  "“qwen” needs about 20.0 GiB (measured) and 30.0 are already in use (now): it’d reach 50.0 GiB, over the safe limit of 48.0. Quit the browser or another app that uses a lot of memory and try again",
+  "“qwen”约需 20.0 GiB（实测），已占用 30.0（当前）：将达到 50.0 GiB，超过安全上限 48.0。请退出浏览器或其他占用大量内存的应用后重试"
+ ],
+ [
+  "ningún motor de imagen instalado; el preferido es mlx y todavía no se puede instalar desde el gestor",
+  "no image engine is installed; the preferred choice is mlx and it can’t yet be installed through the manager",
+  "尚未安装图像引擎；首选引擎是mlx，暂时无法通过管理器安装"
+ ],
+ [
+  "cabe a 32K con 7,6 GiB (margen 82,4 GiB) · ~54 tok/s a 32K · tendencia en HF (0,60)",
+  "it fits at 32K with 7.6 GiB (margin 82.4 GiB) · ~54 tok/s at 32K · trending on HF (0.60)",
+  "32K 时放得下，占用 7.6 GiB（余量 82.4 GiB） · 32K 时约 54 tok/s · HF 上的热门（0.60）"
+ ],
+ [
+  "descarga 2 componentes (1,6 GiB) a la caché de HF de DiscoTrabajo, cada uno con su sha256 del Hub verificado",
+  "downloads 2 components (1.6 GiB) to the Hugging Face cache on DiscoTrabajo, each with its Hub sha256 verified",
+  "将 2 个组件（1.6 GiB）下载到 Hugging Face 缓存（DiscoTrabajo），并逐一验证其 Hub sha256"
+ ],
+ [
+  "El motor no arrancó · mencionado en X (0,84) · tendencia en HF (0,22)",
+  "The engine didn’t start · mentioned on X (0.84) · trending on HF (0.22)",
+  "引擎未启动 · 在 X 上被提及（0.84） · HF 上的热门（0.22）"
+ ],
+ [
+  "motor: en uso",
+  "motor: in use",
+  "motor：使用中"
+ ],
+ [
+  "motor: código de salida 1",
+  "motor: exit code 1",
+  "motor：退出代码 1"
+ ],
+ [
+  "la pasada falló (de camino)",
+  "the pass failed (de camino)",
+  "本次核对失败（de camino）"
+ ],
+ [
+  "faltan componentes: clip, vae",
+  "missing components: clip, vae",
+  "缺少组件：clip, vae"
+ ],
+ [
+  "comfyui, h3-txt2img, 3 salidas · aplazado: sin memoria o motor libre en 10 min; no se desplazó a nadie",
+  "comfyui, h3-txt2img, 3 outputs · postponed: no memory or free engine in 10 min; nobody was displaced",
+  "comfyui, h3-txt2img, 3 个输出 · 已推迟：10 分钟内没有可用内存或空闲引擎；未挤占任何任务"
+ ],
+ [
+  "aplazado: el registro de operador está dañado: recuperarlo",
+  "postponed: the operator registry is damaged: recover it",
+  "已推迟：操作员登记已损坏：请恢复"
+ ],
+ [
+  "1.5 MiB a la papelera de DiscoTrabajo; restauradas: 1",
+  "1.5 MiB to the Trash on DiscoTrabajo; restored: 1",
+  "1.5 MiB 移到废纸篓（DiscoTrabajo）；已恢复：1"
+ ],
+ [
+  "«Inkling» necesita unos 32,7 GB (medido) y ya hay 90 ocupados (ahora): llegaría a 122,7 GB, por encima del límite seguro de 104. Cierra el navegador u otra aplicación que use mucha memoria y vuelve a intentarlo",
+  "“Inkling” needs about 32.7 GB (measured) and 90 are already in use (now): it’d reach 122.7 GB, over the safe limit of 104. Quit the browser or another app that uses a lot of memory and try again",
+  "“Inkling”约需 32.7 GB（实测），已占用 90（当前）：将达到 122.7 GB，超过安全上限 104。请退出浏览器或其他占用大量内存的应用后重试"
+ ],
+ [
+  "El destino necesita 1,99 TB y solo quedan 512 MB libres; libera espacio o elige otro destino.",
+  "The destination needs 1.99 TB and only 512 MB are free; free up space or choose another destination.",
+  "目标位置需要 1.99 TB，仅剩 512 MB；请释放空间或选择其他位置。"
+ ],
+ [
+  "necesita 3,3 GB y quedan -63,7 bajo el techo",
+  "it needs 3.3 GB and -63.7 are left under the ceiling",
+  "需要 3.3 GB，上限内剩余 -63.7"
+ ],
+ [
+  "borrado del todo · 639,4 MB",
+  "permanently deleted · 639.4 MB",
+  "彻底删除 · 639.4 MB"
+ ],
+ [
+  "cabe a 32K con 25,2 GB (margen 67,6 GB) · ~166 tok/s · tendencia en HF (0,50)",
+  "it fits at 32K with 25.2 GB (margin 67.6 GB) · ~166 tok/s · trending on HF (0.50)",
+  "32K 时放得下，占用 25.2 GB（余量 67.6 GB） · ~166 tok/s · HF 上的热门（0.50）"
+ ],
+ [
+  "Limpieza: en curso",
+  "Cleanup: under way",
+  "清理：进行中"
+ ],
+ [
+  "No borra nada: el duende de la torre se lo pensó",
+  "No borra nada: el duende de la torre se lo pensó",
+  "No borra nada: el duende de la torre se lo pensó"
+ ],
+ [
+  "completado",
+  "completado",
+  "completado"
+ ]
+]

@@ -1,0 +1,25 @@
+{
+ "id": "cohere-stt",
+ "version": 1,
+ "motor": "mlx-audio",
+ "tipo": "audio_voz",
+ "ejecutor": "voz",
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": true,
+ "carpeta_modelo": null,
+ "modo": "stt",
+ "familias": [
+  "cohere_asr_v2"
+ ],
+ "requiere_prompt": false,
+ "entradas_requeridas": [
+  "audio"
+ ],
+ "descripcion": "Cohere Transcribe 2: voz a texto en 14 idiomas (idioma automático).",
+ "modelo_oficial": {
+  "nombre": "Cohere Transcribe 2",
+  "archivo": "cohere-transcribe-2.0-8bit"
+ },
+ "parametros": {}
+}

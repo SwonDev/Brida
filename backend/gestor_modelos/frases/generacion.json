@@ -1,0 +1,2926 @@
+{
+ "s de cálculo por s de audio": [
+  "s of computing per s of audio",
+  "秒计算时间/秒音频"
+ ],
+ "modalidad: una de {1}": [
+  "modalidad: one of {1}",
+  "modalidad：{1} 之一"
+ ],
+ "limite: de 1 a 2000": [
+  "limite: from 1 to 2000",
+  "limite：1 到 2000"
+ ],
+ "resolución {1}x{2}": [
+  "resolution {1}x{2}",
+  "分辨率 {1}x{2}"
+ ],
+ "las salidas quedan en generaciones como cualquier otra generación": [
+  "the outputs stay in generations like any other generation",
+  "输出与其他生成结果一样保存在生成记录中"
+ ],
+ "{1} generaciones con la pila estándar de MFLUX y {2} con qlip-mlx, alternadas (A, B, A, B…) y de una en una, con la misma semilla y los mismos parámetros": [
+  "{1} generations with MFLUX’s standard stack and {2} with qlip-mlx, alternating (A, B, A, B…) and one at a time, with the same seed and the same parameters",
+  "使用 MFLUX 标准组件生成 {1} 次，使用 qlip-mlx 生成 {2} 次，交替进行（A、B、A、B……）且逐个执行，种子和参数相同"
+ ],
+ "las salidas quedan en generaciones como cualquier otra generación; cada lado es una medida con su aceleración en las condiciones": [
+  "the outputs stay in generations like any other generation; each side is a measurement with its acceleration in the conditions",
+  "输出与其他生成结果一样保存在生成记录中；每一侧都是一次测量，条件中注明其加速方式"
+ ],
+ "{1} por generación; {2} es mejor": [
+  "{1} per generation; {2} is better",
+  "每次生成 {1}；{2} 更好"
+ ],
+ "benchmark-multimedia --json [--modalidad M] [--motor X] [--modelo Y] [--limite N]": [
+  "benchmark-multimedia --json [--modalidad M] [--motor X] [--modelo Y] [--limite N]",
+  "benchmark-multimedia --json [--modalidad M] [--motor X] [--modelo Y] [--limite N]"
+ ],
+ "limite: un entero": [
+  "limite: a whole number",
+  "limite：整数"
+ ],
+ "medida estándar de imagen, vídeo, audio_voz (TTS) o música; 3D e imágenes con entrada se miden con sus generaciones": [
+  "standard measurement of image, video, audio_voz (TTS) or music; 3D and images with an input are measured with their generations",
+  "图像、视频、audio_voz（TTS）或音乐的标准测量；3D 和带输入的图像通过其生成结果测量"
+ ],
+ "repeticiones: de 1 a 5": [
+  "repeticiones: from 1 to 5",
+  "repeticiones：1 到 5"
+ ],
+ "concurrencia: entero de 1 a 4": [
+  "concurrencia: a whole number from 1 to 4",
+  "concurrencia：1 到 4 的整数"
+ ],
+ "ese modelo no está instalado o no tiene una plantilla de medida para esa modalidad y motor": [
+  "that model isn’t installed or has no measuring template for that modality and engine",
+  "该模型未安装，或没有适用于该模态和引擎的测量模板"
+ ],
+ "pasos: la plantilla de ese modelo no los admite": [
+  "pasos: that model’s template doesn’t accept them",
+  "pasos：该模型的模板不接受此参数"
+ ],
+ "hace falta la confirmación con la huella": [
+  "the confirmation with the fingerprint is needed",
+  "需要带指纹的确认"
+ ],
+ "cancela la generación hija en curso (sus job_id en hijos)": [
+  "cancel the child generation in progress (its job_id in hijos)",
+  "请取消正在进行的子生成（其 job_id 在 hijos 中）"
+ ],
+ "la prueba A/B se mide de una en una: sin concurrencia": [
+  "the A/B test is measured one at a time: no concurrency",
+  "A/B 测试逐个测量：不支持并发"
+ ],
+ "la prueba A/B de qlip-mlx es de MFLUX": [
+  "the qlip-mlx A/B test is for MFLUX",
+  "qlip-mlx 的 A/B 测试仅适用于 MFLUX"
+ ],
+ "qlip-mlx no está disponible: {1}": [
+  "qlip-mlx isn’t available: {1}",
+  "qlip-mlx 不可用：{1}"
+ ],
+ "la medida estándar de ese modelo no es de MFLUX": [
+  "that model’s standard measurement isn’t for MFLUX",
+  "该模型的标准测量不使用 MFLUX"
+ ],
+ "ese trabajo no es una prueba A/B": [
+  "that job isn’t an A/B test",
+  "该任务不是 A/B 测试"
+ ],
+ "menos de tres medidas por lado: repite la prueba antes de decidir": [
+  "fewer than three measurements per side: repeat the test before deciding",
+  "每侧测量少于三次：请重复测试后再决定"
+ ],
+ "hace falta --job o --job-ab": [
+  "--job or --job-ab is needed",
+  "需要 --job 或 --job-ab"
+ ],
+ "motor: identificador no válido": [
+  "motor: invalid identifier",
+  "motor：标识符无效"
+ ],
+ "motor_version: texto de hasta 80 caracteres": [
+  "motor_version: text of up to 80 characters",
+  "motor_version：最多 80 个字符的文本"
+ ],
+ "la versión instalada es {1}": [
+  "the installed version is {1}",
+  "已安装的版本是 {1}"
+ ],
+ "pasos: entero de 1 a 200": [
+  "pasos: a whole number from 1 to 200",
+  "pasos：1 到 200 的整数"
+ ],
+ "resolucion: «ancho x alto», de 256 a 2048": [
+  "resolucion: “width x height”, from 256 to 2048",
+  "resolucion：“宽 x 高”，256 到 2048"
+ ],
+ "resolucion: la plantilla de ese modelo no la admite": [
+  "resolucion: that model’s template doesn’t accept it",
+  "resolucion：该模型的模板不接受此参数"
+ ],
+ "la generación de medida no se aceptó: {1}": [
+  "the measuring generation wasn’t accepted: {1}",
+  "测量生成未被接受：{1}"
+ ],
+ "la generación de medida {1} terminó {2}": [
+  "measuring generation {1} ended {2}",
+  "测量生成 {1} 结束：{2}"
+ ],
+ "la generación {1} no se aceptó: {2}": [
+  "generation {1} wasn’t accepted: {2}",
+  "生成 {1} 未被接受：{2}"
+ ],
+ "la generación {1} ({2}) terminó {3}: {4}": [
+  "generation {1} ({2}) ended {3}: {4}",
+  "生成 {1}（{2}）结束：{3}：{4}"
+ ],
+ "medida {1} de {2}": [
+  "measurement {1} of {2}",
+  "第 {1} 次测量，共 {2} 次"
+ ],
+ "una generación de medida superó el plazo": [
+  "a measuring generation went over the time limit",
+  "一次测量生成超过了时限"
+ ],
+ "la generación {1} superó el plazo": [
+  "generation {1} went over the time limit",
+  "生成 {1} 超过了时限"
+ ],
+ "opción desconocida en {1}": [
+  "unknown option in {1}",
+  "{1} 中有未知选项"
+ ],
+ "{1}: sobran valores de sus controles": [
+  "{1}: there are too many values for its controls",
+  "{1}：控件的值过多"
+ ],
+ "cables en círculo": [
+  "circular connections",
+  "连接形成循环"
+ ],
+ "subgrafo «{1}»: {2} valores para {3} controles": [
+  "subgraph “{1}”: {2} values for {3} controls",
+  "子图“{1}”：{3} 个控件对应 {2} 个值"
+ ],
+ "tipo no permitido: {1}": [
+  "type not allowed: {1}",
+  "不允许的类型：{1}"
+ ],
+ "falta el final del PNG": [
+  "the end of the PNG is missing",
+  "PNG 缺少结尾"
+ ],
+ "no se encontró la cabecera de la imagen": [
+  "the image’s header wasn’t found",
+  "未找到图像头"
+ ],
+ "JPEG sin fin de imagen": [
+  "JPEG with no end of image",
+  "JPEG 缺少图像结束标记"
+ ],
+ "ya hay un dataset en ese destino y no coincide": [
+  "there’s already a dataset in that destination and it doesn’t match",
+  "目标位置已有数据集且不一致"
+ ],
+ "se esperaba una cadena": [
+  "a string was expected",
+  "应为字符串"
+ ],
+ "hay caracteres de control no permitidos": [
+  "there are control characters that aren’t allowed",
+  "包含不允许的控制字符"
+ ],
+ "el contrato no admite números de coma flotante": [
+  "the contract doesn’t accept floating-point numbers",
+  "约定不接受浮点数"
+ ],
+ "no es un PNG válido": [
+  "it isn’t a valid PNG",
+  "不是有效的 PNG"
+ ],
+ "no es un JPEG válido": [
+  "it isn’t a valid JPEG",
+  "不是有效的 JPEG"
+ ],
+ "supera el máximo del perfil": [
+  "it’s over the profile’s maximum",
+  "超过该配置档的最大值"
+ ],
+ "los enlaces simbólicos no forman parte del paquete": [
+  "symbolic links aren’t part of the package",
+  "符号链接不属于数据包"
+ ],
+ "el campo parece contener {1}": [
+  "the field seems to contain {1}",
+  "该字段似乎包含 {1}"
+ ],
+ "se esperaba un objeto": [
+  "an object was expected",
+  "应为对象"
+ ],
+ "propiedad no permitida": [
+  "property not allowed",
+  "不允许的属性"
+ ],
+ "base de derechos ausente o no admitida": [
+  "missing or unsupported rights basis",
+  "权利依据缺失或不受支持"
+ ],
+ "solo se admiten nombres relativos al paquete": [
+  "only names relative to the package are accepted",
+  "仅接受相对于数据包的名称"
+ ],
+ "el documento de licencia tiene que estar en licenses/": [
+  "the license document has to be in licenses/",
+  "许可证文档必须位于 licenses/"
+ ],
+ "archivo oculto no permitido": [
+  "hidden file not allowed",
+  "不允许隐藏文件"
+ ],
+ "hash del documento ausente o mal formado": [
+  "the document’s hash is missing or malformed",
+  "文档的哈希缺失或格式错误"
+ ],
+ "solo las licencias LicenseRef llevan documento": [
+  "only LicenseRef licenses carry a document",
+  "只有 LicenseRef 许可证附带文档"
+ ],
+ "origen de la muestra no admitido": [
+  "unsupported sample origin",
+  "不支持的样本来源"
+ ],
+ "versión de esquema desconocida; no se migra sola": [
+  "unknown schema version; it isn’t migrated automatically",
+  "未知的架构版本；不会自动迁移"
+ ],
+ "identificador no válido (minúsculas y guion)": [
+  "invalid identifier (lowercase letters and hyphen)",
+  "标识符无效（小写字母和连字符）"
+ ],
+ "solo se admite «{1}» en el esquema v1": [
+  "only “{1}” is accepted in schema v1",
+  "架构 v1 仅接受“{1}”"
+ ],
+ "fecha de creación no válida": [
+  "invalid creation date",
+  "创建日期无效"
+ ],
+ "entrenador o versión fuera de la allowlist": [
+  "trainer or version not on the allowlist",
+  "训练器或版本不在允许列表中"
+ ],
+ "revisión o digest no válido": [
+  "invalid revision or digest",
+  "修订版或摘要无效"
+ ],
+ "formato de pesos no admitido": [
+  "unsupported weights format",
+  "不支持的权重格式"
+ ],
+ "el dataset no tiene muestras": [
+  "the dataset has no samples",
+  "数据集没有样本"
+ ],
+ "el digest no coincide con el contenido canónico": [
+  "the digest doesn’t match the canonical content",
+  "摘要与规范内容不符"
+ ],
+ "caption sin imagen o sin archivo": [
+  "caption with no image or no file",
+  "说明文字没有对应的图像或文件"
+ ],
+ "el caption está vacío": [
+  "the caption is empty",
+  "说明文字为空"
+ ],
+ "el paquete no tiene samples/": [
+  "the package has no samples/",
+  "数据包中没有 samples/"
+ ],
+ "los enlaces no forman parte del paquete": [
+  "links aren’t part of the package",
+  "链接不属于数据包"
+ ],
+ "el documento de licencia no está en el paquete": [
+  "the license document isn’t in the package",
+  "许可证文档不在数据包中"
+ ],
+ "se esperaba un mapa por identificador": [
+  "a map by identifier was expected",
+  "应为按标识符索引的映射"
+ ],
+ "el paquete no tiene imágenes": [
+  "the package has no images",
+  "数据包中没有图像"
+ ],
+ "hay imágenes sin caption o captions sin imagen": [
+  "there are images with no caption or captions with no image",
+  "存在没有说明文字的图像或没有图像的说明文字"
+ ],
+ "declara muestras que no están en el paquete": [
+  "it declares samples that aren’t in the package",
+  "声明了数据包中不存在的样本"
+ ],
+ "la carpeta del paquete no existe": [
+  "the package’s folder doesn’t exist",
+  "数据包文件夹不存在"
+ ],
+ "el paquete no tiene manifiesto": [
+  "the package has no manifest",
+  "数据包没有清单文件"
+ ],
+ "el manifiesto y los archivos no coinciden": [
+  "the manifest and the files don’t match",
+  "清单文件与文件不一致"
+ ],
+ "no hay un volumen asignado a los datasets; no hay destino de reserva": [
+  "no volume is assigned to datasets; there’s no fallback destination",
+  "没有为数据集指定卷；没有备用位置"
+ ],
+ "no está conectado": [
+  "it isn’t connected",
+  "未连接"
+ ],
+ "el almacenamiento de datasets no está disponible ({1}); no hay destino de reserva": [
+  "the datasets’ storage isn’t available ({1}); there’s no fallback destination",
+  "数据集的存储不可用（{1}）；没有备用位置"
+ ],
+ "no se sabe en qué disco está el almacenamiento de datasets": [
+  "it isn’t known which disk the datasets’ storage is on",
+  "无法确定数据集的存储位于哪个磁盘"
+ ],
+ "no se puede derivar la raíz de datasets del volumen": [
+  "the datasets root can’t be derived from the volume",
+  "无法根据卷确定数据集根目录"
+ ],
+ "la raíz de datasets caería en el disco del Mac, el HOME o un temporal; no hay destino": [
+  "the datasets root would land on the Mac’s disk, the HOME or a temporary folder; there’s no destination",
+  "数据集根目录会落在 Mac 磁盘、HOME 或临时文件夹中；没有目标位置"
+ ],
+ "la raíz de datasets no cuelga del volumen verificado": [
+  "the datasets root doesn’t hang from the verified volume",
+  "数据集根目录不在经验证的卷下"
+ ],
+ "digest no válido": [
+  "invalid digest",
+  "摘要无效"
+ ],
+ "el origen no declara procedencia ni trae manifiesto": [
+  "the source doesn’t declare its provenance or bring a manifest",
+  "来源未声明出处，也没有清单文件"
+ ],
+ "hay una importación sin terminar en ese destino; no se toca": [
+  "there’s an unfinished import in that destination; it isn’t touched",
+  "目标位置有未完成的导入；不改动"
+ ],
+ "el documento de licencia no coincide con su hash": [
+  "the license document doesn’t match its hash",
+  "许可证文档与其哈希不符"
+ ],
+ "la carpeta de origen no existe": [
+  "the source folder doesn’t exist",
+  "来源文件夹不存在"
+ ],
+ "no se puede preparar la clave local de reservas": [
+  "the local key for reservations can’t be prepared",
+  "无法准备用于预留的本地密钥"
+ ],
+ "la entrada supera el límite": [
+  "the input is over the limit",
+  "输入超过上限"
+ ],
+ "estructura de JPEG no válida": [
+  "invalid JPEG structure",
+  "JPEG 结构无效"
+ ],
+ "no se puede leer el archivo": [
+  "the file can’t be read",
+  "无法读取文件"
+ ],
+ "fuera de los límites del perfil": [
+  "outside the profile’s limits",
+  "超出该配置档的限制"
+ ],
+ "una licencia LicenseRef exige el documento que la define": [
+  "a LicenseRef license requires the document that defines it",
+  "LicenseRef 许可证需要附带定义它的文档"
+ ],
+ "perfil no compatible con esa versión": [
+  "profile not compatible with that version",
+  "配置档与该版本不兼容"
+ ],
+ "el caption no comparte el nombre base de la muestra": [
+  "the caption doesn’t share the sample’s base name",
+  "说明文字与样本的基本名称不同"
+ ],
+ "extensión no permitida": [
+  "extension not allowed",
+  "不允许的扩展名"
+ ],
+ "la imagen no comparte el nombre base de la muestra": [
+  "the image doesn’t share the sample’s base name",
+  "图像与样本的基本名称不同"
+ ],
+ "licencia de la muestra contradictoria con la del dataset": [
+  "the sample’s license contradicts the dataset’s",
+  "样本的许可证与数据集的许可证矛盾"
+ ],
+ "el caption no es UTF-8 válido": [
+  "the caption isn’t valid UTF-8",
+  "说明文字不是有效的 UTF-8"
+ ],
+ "JSON inválido en el manifiesto": [
+  "invalid JSON in the manifest",
+  "清单文件中的 JSON 无效"
+ ],
+ "JSON inválido en la procedencia": [
+  "invalid JSON in the provenance",
+  "出处中的 JSON 无效"
+ ],
+ "el hash cambió al copiar": [
+  "the hash changed while copying",
+  "复制时哈希发生变化"
+ ],
+ "el caption cambió al copiar": [
+  "the caption changed while copying",
+  "复制时说明文字发生变化"
+ ],
+ "no hay espacio suficiente en el almacenamiento de datos": [
+  "there isn’t enough space in the data storage",
+  "数据存储空间不足"
+ ],
+ "otro trabajo publicó ese destino mientras se copiaba": [
+  "another job published that destination while it was being copied",
+  "复制期间其他任务已写入该目标位置"
+ ],
+ "JSON inválido en la entrada": [
+  "invalid JSON in the input",
+  "输入中的 JSON 无效"
+ ],
+ "las claves del JSON tienen que ser cadenas": [
+  "the JSON’s keys have to be strings",
+  "JSON 的键必须是字符串"
+ ],
+ "cabecera de imagen truncada": [
+  "truncated image header",
+  "图像头被截断"
+ ],
+ "la muestra tiene que estar en samples/": [
+  "the sample has to be in samples/",
+  "样本必须位于 samples/"
+ ],
+ "archivo repetido en el paquete": [
+  "repeated file in the package",
+  "数据包中有重复文件"
+ ],
+ "el hash no coincide con los bytes saneados": [
+  "the hash doesn’t match the sanitized bytes",
+  "哈希与清理后的字节不符"
+ ],
+ "el hash no coincide con el caption del paquete": [
+  "the hash doesn’t match the package’s caption",
+  "哈希与数据包中的说明文字不符"
+ ],
+ "dos imágenes comparten el mismo nombre base": [
+  "two images share the same base name",
+  "两张图像的基本名称相同"
+ ],
+ "no se puede medir una imagen del origen": [
+  "an image in the source can’t be measured",
+  "无法测量来源中的某张图像"
+ ],
+ "el destino promovido no valida": [
+  "the promoted destination doesn’t validate",
+  "提升后的目标位置未通过验证"
+ ],
+ "no se pudo escribir en el almacenamiento de datos": [
+  "the data storage couldn’t be written to",
+  "无法写入数据存储"
+ ],
+ "se esperaba {\"origen\": \"<carpeta>\"}": [
+  "{\"origen\": \"<folder>\"} was expected",
+  "应为 {\"origen\": \"<文件夹>\"}"
+ ],
+ "el modelo no devolvió una descripción; prueba con otra imagen": [
+  "the model didn’t return a description; try another image",
+  "模型未返回描述；请换一张图像"
+ ],
+ "la imagen no tiene dimensiones válidas": [
+  "the image has no valid dimensions",
+  "图像没有有效的尺寸"
+ ],
+ "la imagen supera el tope de {1} px de lado": [
+  "the image is over the limit of {1} px per side",
+  "图像超过每边 {1} px 的上限"
+ ],
+ "la imagen supera el tope total de píxeles": [
+  "the image is over the total pixel limit",
+  "图像超过总像素上限"
+ ],
+ "el validador del motor no devolvió una respuesta válida": [
+  "the engine’s validator didn’t return a valid response",
+  "引擎的验证程序未返回有效响应"
+ ],
+ "la imagen no se puede leer": [
+  "the image can’t be read",
+  "无法读取图像"
+ ],
+ "no se pudo calcular la memoria disponible; no se describe sin veredicto": [
+  "the available memory couldn’t be calculated; nothing is described without a verdict",
+  "无法计算可用内存；没有判定结果时不描述"
+ ],
+ "el motor falló al describir la imagen": [
+  "the engine failed to describe the image",
+  "引擎描述图像失败"
+ ],
+ "mlx-vlm no está instalado; Brida puede instalarlo desde su registro": [
+  "mlx-vlm isn’t installed; Brida can install it from its registry",
+  "未安装 mlx-vlm；Brida 可从其登记中安装"
+ ],
+ "el registro no declara los pesos de descripción de mlx-vlm": [
+  "the registry doesn’t declare mlx-vlm’s description weights",
+  "登记未声明 mlx-vlm 的描述权重"
+ ],
+ "faltan los pesos de Qwen3.5-2B-MLX-4bit en la raíz de modelos de Brida; Brida debe descargarlos y verificarlos antes de describir": [
+  "the Qwen3.5-2B-MLX-4bit weights are missing from Brida’s models root; Brida has to download and verify them before describing",
+  "Brida 的模型根目录中缺少 Qwen3.5-2B-MLX-4bit 权重；Brida 需先下载并验证才能进行描述"
+ ],
+ "la orden necesita la ruta de una imagen guardada por Brida": [
+  "the command needs the path of an image saved by Brida",
+  "该命令需要由 Brida 保存的图像路径"
+ ],
+ "la imagen no está guardada por Brida o no se puede leer": [
+  "the image isn’t saved by Brida or can’t be read",
+  "图像不是由 Brida 保存的，或无法读取"
+ ],
+ "la imagen no se puede leer: solo PNG, JPEG o WebP de hasta {1}": [
+  "the image can’t be read: only PNG, JPEG or WebP of up to {1}",
+  "无法读取图像：仅支持不超过 {1} 的 PNG、JPEG 或 WebP"
+ ],
+ "la imagen no se pudo validar dentro del plazo; se terminó el proceso": [
+  "the image couldn’t be validated in time; the process was ended",
+  "未能及时验证图像；进程已结束"
+ ],
+ "no se pudo ejecutar el validador del motor: {1}": [
+  "the engine’s validator couldn’t be run: {1}",
+  "无法运行引擎的验证程序：{1}"
+ ],
+ "la descripción se canceló": [
+  "the description was canceled",
+  "描述已取消"
+ ],
+ "la descripción superó el plazo de {1} s; se terminó el proceso": [
+  "the description went over the limit of {1} s; the process was ended",
+  "描述超过 {1} 秒的时限；进程已结束"
+ ],
+ "entradas: {{1}} con el id de cada una": [
+  "entradas: {{1}} with the id of each one",
+  "entradas：{{1}}，包含各自的 id"
+ ],
+ "tipo y modo: uno de los que admite generar": [
+  "tipo and modo: one of those generar accepts",
+  "tipo 和 modo：generar 支持的其中一种"
+ ],
+ "{1} debe ser un texto": [
+  "{1} must be text",
+  "{1} 必须是文本"
+ ],
+ "{1} debe ser un número positivo": [
+  "{1} must be a positive number",
+  "{1} 必须是正数"
+ ],
+ "No se pudo preparar o iniciar el entrenamiento.": [
+  "The training couldn’t be prepared or started.",
+  "无法准备或启动训练。"
+ ],
+ "No se pudo preparar el runtime MFLUX.": [
+  "The MFLUX runtime couldn’t be prepared.",
+  "无法准备 MFLUX 运行时。"
+ ],
+ "No se pudo completar la descarga por un error de red o almacenamiento.": [
+  "The download couldn’t be completed because of a network or storage error.",
+  "由于网络或存储错误，下载未能完成。"
+ ],
+ "El entrenador terminó con un error. Consulta el registro técnico para más detalle.": [
+  "The trainer ended with an error. Check the technical log for more detail.",
+  "训练器因错误结束。详情请查看技术日志。"
+ ],
+ "No se pudo publicar el adaptador de entrenamiento.": [
+  "The training adapter couldn’t be published.",
+  "无法发布训练得到的适配器。"
+ ],
+ "El adaptador se publicó, pero no se pudo guardar la medición.": [
+  "The adapter was published, but the measurement couldn’t be saved.",
+  "适配器已发布，但无法保存测量结果。"
+ ],
+ "No se pudo comprobar el espacio disponible.": [
+  "The available space couldn’t be checked.",
+  "无法检查可用空间。"
+ ],
+ "sin dato en este Mac: la primera ejecución medirá el consumo y los tiempos": [
+  "no data on this Mac: the first run will measure the consumption and the times",
+  "这台 Mac 上没有数据：首次运行将测量资源消耗和用时"
+ ],
+ "identificador de trabajo inválido": [
+  "invalid job identifier",
+  "任务标识符无效"
+ ],
+ "faltan los datos del dataset": [
+  "the dataset’s data is missing",
+  "缺少数据集信息"
+ ],
+ "el dataset no es de esta receta: se esperaba mflux 0.24.0 con perfil krea-2-raw": [
+  "the dataset isn’t for this recipe: mflux 0.24.0 with the krea-2-raw profile was expected",
+  "数据集不适用于此配方：应为 mflux 0.24.0 和 krea-2-raw 配置档"
+ ],
+ "el dataset declara otra base ({1}); esta receta entrena {2}": [
+  "the dataset declares another base ({1}); this recipe trains {2}",
+  "数据集声明了其他基础模型（{1}）；此配方训练 {2}"
+ ],
+ "el paquete no tiene la carpeta de muestras": [
+  "the package doesn’t have the samples folder",
+  "数据包没有样本文件夹"
+ ],
+ "no se pudo verificar el proceso del worker": [
+  "the worker’s process couldn’t be verified",
+  "无法验证工作进程"
+ ],
+ "el registro del worker no coincide con su proceso": [
+  "the worker’s record doesn’t match its process",
+  "工作进程的记录与其进程不符"
+ ],
+ "el trabajo no existe": [
+  "the job doesn’t exist",
+  "任务不存在"
+ ],
+ "ese trabajo no es un entrenamiento": [
+  "that job isn’t a training",
+  "该任务不是训练"
+ ],
+ "El entrenamiento se interrumpió antes de terminar; puedes lanzarlo de nuevo.": [
+  "The training was interrupted before finishing; you can start it again.",
+  "训练在完成前中断；你可以重新启动。"
+ ],
+ "la carpeta del dataset no existe": [
+  "the dataset’s folder doesn’t exist",
+  "数据集文件夹不存在"
+ ],
+ "{1} debe ser un entero de {2} a {3}": [
+  "{1} must be a whole number from {2} to {3}",
+  "{1} 必须是 {2} 到 {3} 的整数"
+ ],
+ "faltan los datos del plan": [
+  "the plan’s data is missing",
+  "缺少计划数据"
+ ],
+ "receta no admitida: {1}": [
+  "unsupported recipe: {1}",
+  "不支持的配方：{1}"
+ ],
+ "falta el runtime MFLUX (se aprovisiona solo al lanzar)": [
+  "the MFLUX runtime is missing (it’s set up automatically when you start)",
+  "缺少 MFLUX 运行时（启动时会自动配置）"
+ ],
+ "ya se está iniciando otro entrenamiento; vuelve a intentarlo": [
+  "another training is already starting; try again",
+  "已有其他训练正在启动；请重试"
+ ],
+ "ya hay un entrenamiento en curso; pausa o cancélalo antes de lanzar otro": [
+  "a training is already in progress; pause or cancel it before starting another",
+  "已有训练正在进行；请先暂停或取消再启动新的训练"
+ ],
+ "faltan los datos del entrenamiento": [
+  "the training’s data is missing",
+  "缺少训练数据"
+ ],
+ "no se puede pausar un trabajo en estado {1}": [
+  "a job in status {1} can’t be paused",
+  "状态为 {1} 的任务无法暂停"
+ ],
+ "el trabajo ya está en estado {1}": [
+  "the job is already in status {1}",
+  "任务已处于状态 {1}"
+ ],
+ "indica la carpeta del dataset o un id y digest válidos": [
+  "give the dataset’s folder or a valid id and digest",
+  "请指定数据集文件夹，或有效的 id 和摘要"
+ ],
+ "el trabajo ya se está reanudando": [
+  "the job is already resuming",
+  "任务已在恢复中"
+ ],
+ "no se reanuda un trabajo en estado {1}": [
+  "a job in status {1} can’t be resumed",
+  "状态为 {1} 的任务无法恢复"
+ ],
+ "{1}: falta la entrada de imagen": [
+  "{1}: the image input is missing",
+  "{1}：缺少图像输入"
+ ],
+ "se esperaba el rol {1}": [
+  "role {1} was expected",
+  "应为角色 {1}"
+ ],
+ "{1}: falta la ruta de la imagen": [
+  "{1}: the image’s path is missing",
+  "{1}：缺少图像路径"
+ ],
+ "{1}: se esperaba una imagen y llegó {2}": [
+  "{1}: an image was expected and {2} arrived",
+  "{1}：应为图像，但收到 {2}"
+ ],
+ "la plantilla FLF2V debe declarar fps mayor que 0": [
+  "the FLF2V template must declare fps greater than 0",
+  "FLF2V 模板必须声明大于 0 的 fps"
+ ],
+ "fps fuera de rango: {1} (entre {2} y {3})": [
+  "fps out of range: {1} (between {2} and {3})",
+  "fps 超出范围：{1}（{2} 到 {3}）"
+ ],
+ "el grafo FLF2V no declara el nodo CreateVideo": [
+  "the FLF2V graph doesn’t declare the CreateVideo node",
+  "FLF2V 图未声明 CreateVideo 节点"
+ ],
+ "la plantilla FLF2V no declara el parámetro {1}": [
+  "the FLF2V template doesn’t declare parameter {1}",
+  "FLF2V 模板未声明参数 {1}"
+ ],
+ "{1}: un entero": [
+  "{1}: a whole number",
+  "{1}：整数"
+ ],
+ "{1}: entre {2} y {3}": [
+  "{1}: between {2} and {3}",
+  "{1}：{2} 到 {3}"
+ ],
+ "{1}: múltiplo de {2}": [
+  "{1}: a multiple of {2}",
+  "{1}：{2} 的倍数"
+ ],
+ "{1}: de la forma {2}k+{3}": [
+  "{1}: of the form {2}k+{3}",
+  "{1}：形如 {2}k+{3}"
+ ],
+ "parametros debe ser un objeto": [
+  "parametros must be an object",
+  "parametros 必须是对象"
+ ],
+ "fps lo fija la plantilla; no se admite en parametros": [
+  "fps is set by the template; it isn’t accepted in parametros",
+  "fps 由模板设定；parametros 中不接受"
+ ],
+ "el grafo FLF2V no usa un nodo de primer y último fotograma": [
+  "the FLF2V graph doesn’t use a first and last frame node",
+  "FLF2V 图未使用首尾帧节点"
+ ],
+ "el grafo FLF2V mezcla dos nodos de primer y último fotograma": [
+  "the FLF2V graph mixes two first and last frame nodes",
+  "FLF2V 图混用了两个首尾帧节点"
+ ],
+ "el nodo FLF2V no conecta {1} con $imagen": [
+  "the FLF2V node doesn’t connect {1} to $imagen",
+  "FLF2V 节点未将 {1} 连接到 $imagen"
+ ],
+ "el nodo FLF2V no conecta {1} con $imagen_final": [
+  "the FLF2V node doesn’t connect {1} to $imagen_final",
+  "FLF2V 节点未将 {1} 连接到 $imagen_final"
+ ],
+ "FLF2V necesita un modelo instalado": [
+  "FLF2V needs an installed model",
+  "FLF2V 需要已安装的模型"
+ ],
+ "el modelo es de {1}; la plantilla FLF2V es para {2}": [
+  "the model is {1}; the FLF2V template is for {2}",
+  "模型属于 {1}；FLF2V 模板适用于 {2}"
+ ],
+ "la familia {1} no soporta FLF2V": [
+  "the {1} family doesn’t support FLF2V",
+  "{1} 系列不支持 FLF2V"
+ ],
+ "entradas debe ser una lista": [
+  "entradas must be a list",
+  "entradas 必须是列表"
+ ],
+ "FLF2V necesita dos fotogramas; falta {1}": [
+  "FLF2V needs two frames; {1} is missing",
+  "FLF2V 需要两帧；缺少 {1}"
+ ],
+ "los dos fotogramas deben medir lo mismo: inicial {1}×{2}, final {3}×{4}": [
+  "both frames must be the same size: first {1}×{2}, last {3}×{4}",
+  "两帧的尺寸必须相同：首帧 {1}×{2}，尾帧 {3}×{4}"
+ ],
+ "{1}: no se pudieron leer las dimensiones de la imagen": [
+  "{1}: the image’s dimensions couldn’t be read",
+  "{1}：无法读取图像尺寸"
+ ],
+ "fps de CreateVideo ({1}) distinto del de la plantilla ({2})": [
+  "CreateVideo’s fps ({1}) differs from the template’s ({2})",
+  "CreateVideo 的 fps（{1}）与模板的（{2}）不同"
+ ],
+ "pasos y pasos_alto deben ser enteros": [
+  "pasos and pasos_alto must be whole numbers",
+  "pasos 和 pasos_alto 必须是整数"
+ ],
+ "pasos_alto tiene que ser menor que pasos": [
+  "pasos_alto has to be lower than pasos",
+  "pasos_alto 必须小于 pasos"
+ ],
+ "H3 FLF2V exige la variante fl2va (primer y último fotograma)": [
+  "H3 FLF2V requires the fl2va variant (first and last frame)",
+  "H3 FLF2V 需要 fl2va 变体（首尾帧）"
+ ],
+ "rol no válido para FLF2V: {1} (solo {2} y {3})": [
+  "invalid role for FLF2V: {1} (only {2} and {3})",
+  "FLF2V 的角色无效：{1}（仅限 {2} 和 {3}）"
+ ],
+ "el fotograma {1} está repetido": [
+  "frame {1} is repeated",
+  "帧 {1} 重复"
+ ],
+ "una familia desconocida": [
+  "an unknown family",
+  "未知系列"
+ ],
+ "mueve {1} ({2}) a la papelera {3}": [
+  "moves {1} ({2}) to the Trash {3}",
+  "将 {1}（{2}）移到废纸篓{3}"
+ ],
+ "se pueden restaurar con «generaciones restaurar» mientras no se vacíe la papelera": [
+  "they can be restored with “generaciones restaurar” until the Trash is emptied",
+  "在清空废纸篓之前，可用“generaciones restaurar”恢复"
+ ],
+ "el espacio no se libera hasta vaciar la papelera": [
+  "the space isn’t freed until the Trash is emptied",
+  "清空废纸篓后才会释放空间"
+ ],
+ "generación {1} {2} {3}": [
+  "generation {1} {2} {3}",
+  "生成 {1} {2} {3}"
+ ],
+ "ya no está en la papelera (¿se vació?)": [
+  "it’s no longer in the Trash (was it emptied?)",
+  "已不在废纸篓中（是否已清空？）"
+ ],
+ "no está en la papelera {1}": [
+  "it isn’t in the Trash {1}",
+  "不在废纸篓{1}中"
+ ],
+ "su carpeta original está ocupada": [
+  "its original folder is taken",
+  "其原文件夹已被占用"
+ ],
+ "ambito {1}, orden {2}, limite 1..{3}; textos e incluir_sin_salida booleanos": [
+  "ambito {1}, orden {2}, limite 1..{3}; textos and incluir_sin_salida booleans",
+  "ambito {1}，orden {2}，limite 1..{3}；textos 和 incluir_sin_salida 为布尔值"
+ ],
+ "textos: solo con un job_id (la ficha de una generación)": [
+  "textos: only with a job_id (a generation’s page)",
+  "textos：仅可与 job_id 一起使用（单个生成的详情）"
+ ],
+ "cursor no válido: usa el siguiente_cursor de la página anterior": [
+  "invalid cursor: use the previous page’s siguiente_cursor",
+  "cursor 无效：请使用上一页的 siguiente_cursor"
+ ],
+ "{1} como entrada: su receta conserva la huella, pero dejará de verse la miniatura de esa entrada": [
+  "{1} as input: its recipe keeps the fingerprint, but that input’s thumbnail will no longer be shown",
+  "{1} 作为输入：其配方保留指纹，但不再显示该输入的缩略图"
+ ],
+ "ya hay algo con ese nombre en la papelera": [
+  "there’s already something with that name in the Trash",
+  "废纸篓中已有同名项目"
+ ],
+ "filtros: tipo ⊆ {1}; modo, motor, modelo y lora como texto o lista; desde y hasta AAAA-MM-DD; benchmark booleano": [
+  "filtros: tipo ⊆ {1}; modo, motor, modelo and lora as text or a list; desde and hasta YYYY-MM-DD; benchmark boolean",
+  "filtros：tipo ⊆ {1}；modo、motor、modelo 和 lora 为文本或列表；desde 和 hasta 为 YYYY-MM-DD；benchmark 为布尔值"
+ ],
+ "no se pudo mover ninguna": [
+  "none could be moved",
+  "均无法移动"
+ ],
+ "devuelve {1} de la papelera {2} a su carpeta": [
+  "returns {1} from the Trash {2} to its folder",
+  "将 {1} 从废纸篓{2}放回原文件夹"
+ ],
+ "no se pudo restaurar ninguna": [
+  "none could be restored",
+  "均无法恢复"
+ ],
+ "no es una generación guardada": [
+  "it isn’t a saved generation",
+  "不是已保存的生成结果"
+ ],
+ "la generación sigue en curso": [
+  "the generation is still in progress",
+  "生成仍在进行"
+ ],
+ "la usa como entrada una generación en curso ({1})": [
+  "a generation in progress uses it as input ({1})",
+  "正在进行的生成将其用作输入（{1}）"
+ ],
+ "ninguna de esas generaciones se puede borrar": [
+  "none of those generations can be deleted",
+  "这些生成结果均无法删除"
+ ],
+ "{1} no tiene papelera disponible: no se borra nada de forma definitiva": [
+  "{1} has no Trash available: nothing is deleted permanently",
+  "{1} 没有可用的废纸篓：不会永久删除任何内容"
+ ],
+ "job_ids: de 1 a {1} job_id distintos": [
+  "job_ids: from 1 to {1} different job_id",
+  "job_ids：1 到 {1} 个不同的 job_id"
+ ],
+ "la papelera {1} no está disponible": [
+  "the Trash {1} isn’t available",
+  "废纸篓{1}不可用"
+ ],
+ "no hay nada borrado por generaciones que restaurar ahí": [
+  "there’s nothing deleted from generations to restore there",
+  "那里没有可恢复的已删除生成结果"
+ ],
+ "no queda nada que restaurar": [
+  "there’s nothing left to restore",
+  "没有可恢复的内容"
+ ],
+ "operacion_id no válido": [
+  "invalid operacion_id",
+  "operacion_id 无效"
+ ],
+ "hace falta operacion_id o job_ids": [
+  "operacion_id or job_ids is needed",
+  "需要 operacion_id 或 job_ids"
+ ],
+ "Generaciones a la papelera": [
+  "Generations to the Trash",
+  "将生成结果移到废纸篓"
+ ],
+ "generación guardada la usa": [
+  "saved generation uses it",
+  "个已保存的生成使用它"
+ ],
+ "generaciones guardadas las usan": [
+  "saved generations use them",
+  "个已保存的生成使用它们"
+ ],
+ "la carpeta cambió desde que se preparó": [
+  "the folder changed since it was prepared",
+  "准备之后文件夹发生了变化"
+ ],
+ "su ruta original no es de la galería": [
+  "its original path isn’t in the gallery",
+  "其原路径不属于画廊"
+ ],
+ "su carpeta de destino no es de la galería": [
+  "its destination folder isn’t in the gallery",
+  "其目标文件夹不属于画廊"
+ ],
+ "devuelve {1} de la papelera": [
+  "returns {1} from the Trash",
+  "将 {1} 从废纸篓放回"
+ ],
+ "portugués de Brasil": [
+  "Brazilian Portuguese",
+  "巴西葡萄牙语"
+ ],
+ "otra generación usa el motor": [
+  "another generation is using the engine",
+  "其他生成正在使用该引擎"
+ ],
+ "no hay un puerto libre para ComfyUI": [
+  "there’s no free port for ComfyUI",
+  "没有可供 ComfyUI 使用的空闲端口"
+ ],
+ "un recurso marcado como menor no se usa nunca": [
+  "a resource marked as a minor is never used",
+  "标为未成年人的资源绝不会使用"
+ ],
+ "la petición combina menores con contenido sexual": [
+  "the request combines minors with sexual content",
+  "请求将未成年人与色情内容结合"
+ ],
+ "un recurso de una persona real no se usa en contenido sexual": [
+  "a resource of a real person isn’t used in sexual content",
+  "真人资源不会用于色情内容"
+ ],
+ "generación con {1}": [
+  "generation with {1}",
+  "使用 {1} 生成"
+ ],
+ "ACE Music v1 Flash no cabe con {1} de RAM; ACE-Step 1.5 sí": [
+  "ACE Music v1 Flash doesn’t fit with {1} of RAM; ACE-Step 1.5 does",
+  "{1} 内存放不下 ACE Music v1 Flash；ACE-Step 1.5 可以"
+ ],
+ "sin causa del servicio": [
+  "no cause from the service",
+  "服务未提供原因"
+ ],
+ "generando la malla": [
+  "generating the mesh",
+  "正在生成网格"
+ ],
+ "no sé de qué modelo de MFLUX parte {1}; ninguno de {2}": [
+  "I don’t know which MFLUX model {1} comes from; none of {2}",
+  "无法确定 {1} 基于哪个 MFLUX 模型；不属于 {2}"
+ ],
+ "parámetros desconocidos: {1}": [
+  "unknown parameters: {1}",
+  "未知参数：{1}"
+ ],
+ "estimación con los componentes compatibles de mayor tamaño; se valida otra vez antes de generar": [
+  "estimate with the largest compatible components; it’s validated again before generating",
+  "按最大的兼容组件估算；生成前会再次验证"
+ ],
+ "{1}: texto de hasta {2} caracteres, sin caracteres de control": [
+  "{1}: text of up to {2} characters, with no control characters",
+  "{1}：最多 {2} 个字符的文本，不含控制字符"
+ ],
+ "esta plantilla necesita las entradas: {1}": [
+  "this template needs the inputs: {1}",
+  "此模板需要以下输入：{1}"
+ ],
+ "loras debe ser una lista": [
+  "loras must be a list",
+  "loras 必须是列表"
+ ],
+ "esta plantilla no aplica LoRA": [
+  "this template doesn’t apply LoRA",
+  "此模板不应用 LoRA"
+ ],
+ "entradas.{1}: no se puede leer el tamaño de la imagen": [
+  "entradas.{1}: the image’s size can’t be read",
+  "entradas.{1}：无法读取图像尺寸"
+ ],
+ "tipo «{1}» todavía no disponible (hoy: imagen)": [
+  "type “{1}” isn’t available yet (today: image)",
+  "类型“{1}”暂不可用（目前：图像）"
+ ],
+ "modo «{1}» todavía no disponible (hoy: {2})": [
+  "mode “{1}” isn’t available yet (today: {2})",
+  "模式“{1}”暂不可用（目前：{2}）"
+ ],
+ "esa plantilla o versión no existe en el servicio local": [
+  "that template or version doesn’t exist in the local service",
+  "本地服务中没有该模板或版本"
+ ],
+ "la plantilla no es de ese motor, tipo o modo": [
+  "the template isn’t for that engine, type or mode",
+  "模板不适用于该引擎、类型或模式"
+ ],
+ "origen: solo «operador» (generaciones de prueba del operador)": [
+  "origen: only “operador” (the operator’s test generations)",
+  "origen：仅限“operador”（操作员的测试生成）"
+ ],
+ "esta plantilla no usa prompt ni negativo": [
+  "this template doesn’t use a prompt or a negative prompt",
+  "此模板不使用提示词或负面提示词"
+ ],
+ "esta plantilla no usa negativo (Flux no tiene rama negativa)": [
+  "this template doesn’t use a negative prompt (Flux has no negative branch)",
+  "此模板不使用负面提示词（Flux 没有负面分支）"
+ ],
+ "«{1}» viene de Civitai sin su ficha: sin sus marcas no se pueden aplicar las exclusiones fijas. Vuelve a darlo de alta.": [
+  "“{1}” comes from Civitai without its page: without its flags the fixed exclusions can’t be applied. Register it again.",
+  "“{1}”来自 Civitai 但缺少详情信息：没有其标记就无法应用固定排除规则。请重新登记。"
+ ],
+ "esta plantilla no usa texto_referencia": [
+  "this template doesn’t use texto_referencia",
+  "此模板不使用 texto_referencia"
+ ],
+ "esta plantilla no usa instrucciones": [
+  "this template doesn’t use instrucciones",
+  "此模板不使用 instrucciones"
+ ],
+ "instrucciones: hasta {1} caracteres": [
+  "instrucciones: up to {1} characters",
+  "instrucciones：最多 {1} 个字符"
+ ],
+ "esta plantilla no usa letra": [
+  "this template doesn’t use lyrics",
+  "此模板不使用歌词"
+ ],
+ "la clonación reproduce la voz de una persona real: sin contenido sexual": [
+  "cloning reproduces a real person’s voice: no sexual content",
+  "克隆会再现真人的声音：不得包含色情内容"
+ ],
+ "contenido para adultos desactivado en esta petición": [
+  "adult content turned off in this request",
+  "此请求已关闭成人内容"
+ ],
+ "{1}: no se genera nada hasta que vuelva": [
+  "{1}: nothing is generated until it’s back",
+  "{1}：恢复之前不会生成任何内容"
+ ],
+ "la confirmación no vale para esta efímera (efimera_huella)": [
+  "the confirmation isn’t valid for this ephemeral generation (efimera_huella)",
+  "确认不适用于此临时生成（efimera_huella）"
+ ],
+ "la clave de operador solo guarda o descarta sus generaciones de prueba (origen «operador»); esta es del usuario": [
+  "the operator key only saves or discards its own test generations (origin “operador”); this one is the user’s",
+  "操作员密钥只能保存或丢弃自己的测试生成（来源“operador”）；此项属于用户"
+ ],
+ "servicio de voz (estado ilegible)": [
+  "voice service (unreadable state)",
+  "语音服务（状态不可读）"
+ ],
+ "migración de runtimes en curso": [
+  "runtime migration in progress",
+  "正在迁移运行时"
+ ],
+ "conversación con Haru": [
+  "conversation with Haru",
+  "与 Haru 的对话"
+ ],
+ "familia sin medida: todos los pesos residentes y el trabajo del mayor medido": [
+  "family with no measurement: all the weights resident and the work of the largest measured one",
+  "没有测量数据的系列：按全部权重驻留及已测最大工作量计算"
+ ],
+ "«{1}» está leyendo un prompt largo: se espera a que termine": [
+  "“{1}” is reading a long prompt: waiting for it to finish",
+  "“{1}”正在读取长提示词：等待其完成"
+ ],
+ "no se puede medir la memoria disponible; no se genera por seguridad": [
+  "can’t measure the available memory; nothing is generated, for safety",
+  "无法测量可用内存；为安全起见，不生成"
+ ],
+ "no se puede medir la memoria del sistema; no se genera por seguridad": [
+  "can’t measure the system’s memory; nothing is generated, for safety",
+  "无法测量系统内存；为安全起见，不生成"
+ ],
+ "la caché de mlx-audio debe estar dentro del almacenamiento de Brida": [
+  "mlx-audio’s cache must be inside Brida’s storage",
+  "mlx-audio 的缓存必须位于 Brida 的存储中"
+ ],
+ "la plantilla no declara su cargador de checkpoint": [
+  "the template doesn’t declare its checkpoint loader",
+  "模板未声明其检查点加载器"
+ ],
+ "otro proceso ocupa el puerto de ComfyUI; no se le envía el token": [
+  "another process is using ComfyUI’s port; the token isn’t sent to it",
+  "其他进程占用了 ComfyUI 的端口；不会向其发送令牌"
+ ],
+ "repo de MFLUX no válido": [
+  "invalid MFLUX repo",
+  "MFLUX 仓库无效"
+ ],
+ "la instantánea del modelo no está en la caché de HF {1}": [
+  "the model’s snapshot isn’t in the HF cache {1}",
+  "HF 缓存{1}中没有该模型的快照"
+ ],
+ "mlx-audio no está instalado": [
+  "mlx-audio isn’t installed",
+  "未安装 mlx-audio"
+ ],
+ "repo de mlx-audio no válido": [
+  "invalid mlx-audio repo",
+  "mlx-audio 仓库无效"
+ ],
+ "sin medida fiable de RAM; no se recomienda modelo de música": [
+  "no reliable RAM measurement; no music model is recommended",
+  "没有可靠的内存测量值；不推荐音乐模型"
+ ],
+ "ACE Music v1 Flash cabe en streamed ({1} medidos en un M5 Max)": [
+  "ACE Music v1 Flash fits in streamed mode ({1} measured on an M5 Max)",
+  "ACE Music v1 Flash 可在 streamed 模式下运行（在 M5 Max 上测得 {1}）"
+ ],
+ "ACE Music v1 Flash por etapas: el LM se descarga antes del audio (pico ~17 GB)": [
+  "ACE Music v1 Flash in stages: the LM is unloaded before the audio (peak ~17 GB)",
+  "ACE Music v1 Flash 分阶段运行：生成音频前先将 LM 移出内存（峰值约 17 GB）"
+ ],
+ "el servicio de ACE Music respondió {1}: {2}": [
+  "the ACE Music service answered {1}: {2}",
+  "ACE Music 服务响应 {1}：{2}"
+ ],
+ "acemusic no está instalado": [
+  "acemusic isn’t installed",
+  "未安装 acemusic"
+ ],
+ "acemusic no trae su entorno Python (.venv)": [
+  "acemusic doesn’t bring its Python environment (.venv)",
+  "acemusic 缺少其 Python 环境（.venv）"
+ ],
+ "el modelo de la receta no es ACE Music v1 Flash": [
+  "the recipe’s model isn’t ACE Music v1 Flash",
+  "配方的模型不是 ACE Music v1 Flash"
+ ],
+ "la revisión del modelo no es válida": [
+  "the model’s revision isn’t valid",
+  "模型的修订版无效"
+ ],
+ "faltan en la instantánea: {1}; descárgalos con para_motor acemusic": [
+  "missing from the snapshot: {1}; download them with para_motor acemusic",
+  "快照中缺少：{1}；请使用 para_motor acemusic 下载"
+ ],
+ "no hay un puerto libre para el servicio de ACE Music": [
+  "there’s no free port for the ACE Music service",
+  "没有可供 ACE Music 服务使用的空闲端口"
+ ],
+ "La generación de música superó el tiempo máximo de {1} s.": [
+  "The music generation went over the maximum time of {1} s.",
+  "音乐生成超过了 {1} 秒的最长时间。"
+ ],
+ "Seed-VC no está instalado": [
+  "Seed-VC isn’t installed",
+  "未安装 Seed-VC"
+ ],
+ "no se entiende lo que dice la fuente: sin transcribirla no se pueden comprobar las exclusiones fijas": [
+  "the source speech can’t be understood: without a transcript the fixed exclusions can’t be checked",
+  "无法听清来源音频的内容：没有转写就无法检查固定排除规则"
+ ],
+ "para convertir hace falta un modelo de STT instalado (Cohere Transcribe, Qwen3-ASR, Voxtral o Whisper): sin él no se pueden comprobar las exclusiones fijas": [
+  "converting needs an installed STT model (Cohere Transcribe, Qwen3-ASR, Voxtral or Whisper): without it the fixed exclusions can’t be checked",
+  "转换需要已安装的 STT 模型（Cohere Transcribe、Qwen3-ASR、Voxtral 或 Whisper）：没有它就无法检查固定排除规则"
+ ],
+ "convirtiendo la voz": [
+  "converting the voice",
+  "正在转换语音"
+ ],
+ "IDOL no está instalado": [
+  "IDOL isn’t installed",
+  "未安装 IDOL"
+ ],
+ "generando los gaussianos": [
+  "generating the Gaussians",
+  "正在生成高斯点"
+ ],
+ "TRELLIS-Silicon no está instalado": [
+  "TRELLIS-Silicon isn’t installed",
+  "未安装 TRELLIS-Silicon"
+ ],
+ "parakeet-mlx no está instalado": [
+  "parakeet-mlx isn’t installed",
+  "未安装 parakeet-mlx"
+ ],
+ "modelo de Parakeet no válido": [
+  "invalid Parakeet model",
+  "Parakeet 模型无效"
+ ],
+ "Magenta RealTime no está instalado": [
+  "Magenta RealTime isn’t installed",
+  "未安装 Magenta RealTime"
+ ],
+ "falta la pista de entrada que acompañar": [
+  "the input track to accompany is missing",
+  "缺少需要伴奏的输入音轨"
+ ],
+ "el flujo de dos modelos la admite en {1}; la familia de la LoRA sale de {2}": [
+  "the two-model flow accepts it in {1}; the LoRA’s family comes from {2}",
+  "双模型流程在 {1} 中接受它；LoRA 的系列取自 {2}"
+ ],
+ "misma familia ({1}): la de la LoRA sale de {2} y el modelo la declara": [
+  "same family ({1}): the LoRA’s comes from {2} and the model declares its own",
+  "同一系列（{1}）：LoRA 的取自 {2}，模型自行声明"
+ ],
+ "sin medición": [
+  "not measured",
+  "未测量"
+ ],
+ "entradas[].origen_job_id: identificador de generación no válido": [
+  "entradas[].origen_job_id: invalid generation identifier",
+  "entradas[].origen_job_id：生成标识符无效"
+ ],
+ "loras[].modelo: {1} (a qué modelo se aplica)": [
+  "loras[].modelo: {1} (which model it applies to)",
+  "loras[].modelo：{1}（应用于哪个模型）"
+ ],
+ "esa LoRA no está instalada: {1}": [
+  "that LoRA isn’t installed: {1}",
+  "该 LoRA 未安装：{1}"
+ ],
+ "la misma LoRA dos veces": [
+  "the same LoRA twice",
+  "同一 LoRA 重复"
+ ],
+ "la huella de la LoRA no coincide: {1}": [
+  "the LoRA’s fingerprint doesn’t match: {1}",
+  "LoRA 的指纹不符：{1}"
+ ],
+ "con cuantización {1}": [
+  "with {1} quantization",
+  "量化为 {1}"
+ ],
+ "con cuantización identificable": [
+  "with an identifiable quantization",
+  "量化可识别"
+ ],
+ "falta el experto de ruido bajo{1}; los dos expertos A14B deben coincidir": [
+  "the low-noise expert{1} is missing; the two A14B experts must match",
+  "缺少低噪声专家模型{1}；两个 A14B 专家模型必须匹配"
+ ],
+ "modelo_fijo de la plantilla: {id, revision, licencia} con commit de 40 hex": [
+  "the template’s modelo_fijo: {id, revision, licencia} with a 40-hex-digit commit",
+  "模板的 modelo_fijo：{id, revision, licencia}，提交为 40 位十六进制"
+ ],
+ "el modelo_fijo de la plantilla no está en la lista cerrada de pesos del motor": [
+  "the template’s modelo_fijo isn’t in the engine’s closed list of weights",
+  "模板的 modelo_fijo 不在引擎的封闭权重列表中"
+ ],
+ "modelo: {id, sha256} (o {id, revision} para MFLUX)": [
+  "modelo: {id, sha256} (or {id, revision} for MFLUX)",
+  "modelo：{id, sha256}（MFLUX 为 {id, revision}）"
+ ],
+ "ese modelo no está instalado para ese motor": [
+  "that model isn’t installed for that engine",
+  "该模型未为此引擎安装"
+ ],
+ "la plantilla es para {1}, no para {2}": [
+  "the template is for {1}, not for {2}",
+  "模板适用于 {1}，而非 {2}"
+ ],
+ "esta plantilla no usa modelo": [
+  "this template doesn’t use a model",
+  "此模板不使用模型"
+ ],
+ "clonar o convertir una voz exige consentimiento: «propia» (es tu voz) o «autorizada» (tienes permiso de su dueño)": [
+  "cloning or converting a voice requires consent: “propia” (it’s your voice) or “autorizada” (you have its owner’s permission)",
+  "克隆或转换语音需要同意：“propia”（是你自己的声音）或“autorizada”（已获声音所有者许可）"
+ ],
+ "esta plantilla no usa consentimiento": [
+  "this template doesn’t use consent",
+  "此模板不使用同意信息"
+ ],
+ "{1} tiene que ser menor que {2}": [
+  "{1} has to be lower than {2}",
+  "{1} 必须小于 {2}"
+ ],
+ "no es una generación efímera": [
+  "it isn’t an ephemeral generation",
+  "不是临时生成"
+ ],
+ "ya se guardó o se descartó": [
+  "it was already saved or discarded",
+  "已保存或已丢弃"
+ ],
+ "la generación aún no ha terminado": [
+  "the generation hasn’t finished yet",
+  "生成尚未完成"
+ ],
+ "su carpeta ya no está": [
+  "its folder is no longer there",
+  "其文件夹已不存在"
+ ],
+ "servicio de voz": [
+  "voice service",
+  "语音服务"
+ ],
+ "PNG dañado: no se publica": [
+  "damaged PNG: it isn’t published",
+  "PNG 已损坏：不发布"
+ ],
+ "la entrada «{1}» cambió desde la petición; no se usa": [
+  "input “{1}” changed since the request; it isn’t used",
+  "输入“{1}”自请求后已变化；不使用"
+ ],
+ "arrancando ComfyUI": [
+  "starting ComfyUI",
+  "正在启动 ComfyUI"
+ ],
+ "ComfyUI no guardó ninguna imagen": [
+  "ComfyUI didn’t save any image",
+  "ComfyUI 未保存任何图像"
+ ],
+ "orden de MFLUX no válida en la plantilla": [
+  "invalid MFLUX command in the template",
+  "模板中的 MFLUX 命令无效"
+ ],
+ "una LoRA cambió desde la petición; no se usa": [
+  "a LoRA changed since the request; it isn’t used",
+  "某个 LoRA 自请求后已变化；不使用"
+ ],
+ "generando con MFLUX": [
+  "generating with MFLUX",
+  "正在用 MFLUX 生成"
+ ],
+ "MFLUX salió con {1}: {2}": [
+  "MFLUX exited with {1}: {2}",
+  "MFLUX 以 {1} 退出：{2}"
+ ],
+ "cargando el modelo de voz": [
+  "loading the voice model",
+  "正在加载语音模型"
+ ],
+ "arrancando el servicio de ACE Music": [
+  "starting the ACE Music service",
+  "正在启动 ACE Music 服务"
+ ],
+ "componiendo la canción": [
+  "composing the song",
+  "正在创作歌曲"
+ ],
+ "otro proceso ocupa el puerto del servicio de ACE Music; no se le envía la canción": [
+  "another process is using the ACE Music service’s port; the song isn’t sent to it",
+  "其他进程占用了 ACE Music 服务的端口；不会向其发送歌曲"
+ ],
+ "el servicio de ACE Music no dio un id de canción válido": [
+  "the ACE Music service didn’t give a valid song id",
+  "ACE Music 服务未提供有效的歌曲 id"
+ ],
+ "el servicio de ACE Music no dio un FLAC válido": [
+  "the ACE Music service didn’t give a valid FLAC",
+  "ACE Music 服务未提供有效的 FLAC"
+ ],
+ "el servicio de ACE Music salió con {1}: {2}": [
+  "the ACE Music service exited with {1}: {2}",
+  "ACE Music 服务以 {1} 退出：{2}"
+ ],
+ "la canción falló en el servicio de ACE Music": [
+  "the song failed in the ACE Music service",
+  "歌曲在 ACE Music 服务中失败"
+ ],
+ "la canción se detuvo antes de terminar en el servicio de ACE Music": [
+  "the song stopped before finishing in the ACE Music service",
+  "歌曲在 ACE Music 服务中未完成即停止"
+ ],
+ "estado desconocido de la canción en ACE Music: {1}": [
+  "unknown song status in ACE Music: {1}",
+  "ACE Music 中的歌曲状态未知：{1}"
+ ],
+ "comprobando el contenido de la fuente": [
+  "checking the source’s content",
+  "正在检查源内容"
+ ],
+ "la conversión reproduce la voz de una persona real: la fuente no puede tener contenido sexual ni de menores": [
+  "the conversion reproduces a real person’s voice: the source can’t have sexual content or minors",
+  "转换会再现真人的声音：源内容不得包含色情内容或未成年人"
+ ],
+ "falta el audio que transcribir": [
+  "the audio to transcribe is missing",
+  "缺少要转写的音频"
+ ],
+ "cargando el modelo de Parakeet": [
+  "loading the Parakeet model",
+  "正在加载 Parakeet 模型"
+ ],
+ "faltan los pesos «{1}» de Magenta RealTime: descárgalos con para_motor magenta-rt": [
+  "Magenta RealTime’s “{1}” weights are missing: download them with para_motor magenta-rt",
+  "缺少 Magenta RealTime 的“{1}”权重：请使用 para_motor magenta-rt 下载"
+ ],
+ "la plantilla cambió desde que se congeló la receta": [
+  "the template changed since the recipe was frozen",
+  "配方冻结后模板发生了变化"
+ ],
+ "{1}@v{2}: falta el nodo {3}": [
+  "{1}@v{2}: node {3} is missing",
+  "{1}@v{2}：缺少节点 {3}"
+ ],
+ "{1}@v{2}: el nodo {3} ({4}) no rellena «{5}»": [
+  "{1}@v{2}: node {3} ({4}) doesn’t fill in “{5}”",
+  "{1}@v{2}：节点 {3}（{4}）未填写“{5}”"
+ ],
+ "{1}@v{2}: el nodo {3} ({4}) no tiene la entrada «{5}»": [
+  "{1}@v{2}: node {3} ({4}) doesn’t have the input “{5}”",
+  "{1}@v{2}：节点 {3}（{4}）没有输入“{5}”"
+ ],
+ "{1}: un entero entre 0 y 2^53": [
+  "{1}: a whole number between 0 and 2^53",
+  "{1}：0 到 2^53 之间的整数"
+ ],
+ "sin cálculo para esta modalidad": [
+  "no calculation for this modality",
+  "此模态没有计算方法"
+ ],
+ "no se pudieron leer los recursos ({1})": [
+  "the resources couldn’t be read ({1})",
+  "无法读取资源（{1}）"
+ ],
+ "{1}: WAV, FLAC o MP3 de hasta {2}": [
+  "{1}: WAV, FLAC or MP3 of up to {2}",
+  "{1}：不超过 {2} 的 WAV、FLAC 或 MP3"
+ ],
+ "{1}: solo WAV de hasta {2} (Magenta RealTime lee WAV)": [
+  "{1}: only WAV of up to {2} (Magenta RealTime reads WAV)",
+  "{1}：仅限不超过 {2} 的 WAV（Magenta RealTime 读取 WAV）"
+ ],
+ "{1}: PNG, JPEG o WebP de hasta {2}": [
+  "{1}: PNG, JPEG or WebP of up to {2}",
+  "{1}：不超过 {2} 的 PNG、JPEG 或 WebP"
+ ],
+ "{1}: número entre -2 y 2": [
+  "{1}: a number between -2 and 2",
+  "{1}：-2 到 2 之间的数字"
+ ],
+ "componentes.{1}: no está instalado o no es de esa clase": [
+  "componentes.{1}: it isn’t installed or isn’t of that class",
+  "componentes.{1}：未安装或不属于该类别"
+ ],
+ "componentes.{1}: la huella no coincide": [
+  "componentes.{1}: the fingerprint doesn’t match",
+  "componentes.{1}：指纹不符"
+ ],
+ "falta el componente {1} ({2}, {3}): «generar componentes» lo descarga": [
+  "component {1} is missing ({2}, {3}): “generar componentes” downloads it",
+  "缺少组件 {1}（{2}，{3}）：可用“generar componentes”下载"
+ ],
+ "la huella del modelo no coincide con la del archivo instalado": [
+  "the model’s fingerprint doesn’t match the installed file’s",
+  "模型的指纹与已安装文件的不符"
+ ],
+ "la revisión del modelo no coincide con la instalada": [
+  "the model’s revision doesn’t match the installed one",
+  "模型的修订版与已安装的不符"
+ ],
+ "la orden {1} de MFLUX no aplica LoRA": [
+  "MFLUX’s {1} command doesn’t apply LoRA",
+  "MFLUX 的 {1} 命令不应用 LoRA"
+ ],
+ "{1}: uno de {2}": [
+  "{1}: one of {2}",
+  "{1}：{2} 之一"
+ ],
+ "ya existe su carpeta definitiva": [
+  "its final folder already exists",
+  "其最终文件夹已存在"
+ ],
+ "hueco sin valor en la plantilla: {1}": [
+  "placeholder with no value in the template: {1}",
+  "模板中的占位符没有值：{1}"
+ ],
+ "ComfyUI dio una salida fuera de la carpeta del trabajo": [
+  "ComfyUI gave an output outside the job’s folder",
+  "ComfyUI 的输出位于任务文件夹之外"
+ ],
+ "el motor no terminó en {1} s; se canceló el trabajo": [
+  "the engine didn’t finish in {1} s; the job was canceled",
+  "引擎在 {1} 秒内未完成；任务已取消"
+ ],
+ "el ejecutor dio una salida fuera de la carpeta del trabajo": [
+  "the runner gave an output outside the job’s folder",
+  "执行程序的输出位于任务文件夹之外"
+ ],
+ "el ejecutor anunció una salida que no existe ({1})": [
+  "the runner announced an output that doesn’t exist ({1})",
+  "执行程序报告了不存在的输出（{1}）"
+ ],
+ "esa voz de Kokoro no está en el modelo instalado": [
+  "that Kokoro voice isn’t in the installed model",
+  "已安装的模型中没有该 Kokoro 语音"
+ ],
+ "el servicio de ACE Music no pudo cargar los modelos: {1}": [
+  "the ACE Music service couldn’t load the models: {1}",
+  "ACE Music 服务无法加载模型：{1}"
+ ],
+ "el servicio de ACE Music no respondió en {1} s": [
+  "the ACE Music service didn’t respond in {1} s",
+  "ACE Music 服务在 {1} 秒内没有响应"
+ ],
+ "falta {1}/{2}: descárgalo con para_motor {3}": [
+  "{1}/{2} is missing: download it with para_motor {3}",
+  "缺少 {1}/{2}：请使用 para_motor {3} 下载"
+ ],
+ "{1}/{2}: el peso no declara sha256 en la lista cerrada": [
+  "{1}/{2}: the weight doesn’t declare a sha256 in the closed list",
+  "{1}/{2}：该权重在封闭列表中未声明 sha256"
+ ],
+ "{1}/{2}: el sha256 no es el de la lista cerrada": [
+  "{1}/{2}: the sha256 isn’t the closed list’s",
+  "{1}/{2}：sha256 与封闭列表中的不符"
+ ],
+ "{1}/{2}: el contenido no es el del commit en la lista cerrada": [
+  "{1}/{2}: the content isn’t the one of the commit in the closed list",
+  "{1}/{2}：内容与封闭列表中提交的内容不符"
+ ],
+ "Seed-VC está suspendido por seguridad ({1}): {2}": [
+  "Seed-VC is suspended for security ({1}): {2}",
+  "Seed-VC 因安全原因暂停使用（{1}）：{2}"
+ ],
+ "{1} existe y no es un enlace de los pesos de Magenta RealTime": [
+  "{1} exists and isn’t a link to Magenta RealTime’s weights",
+  "{1} 已存在且不是指向 Magenta RealTime 权重的链接"
+ ],
+ "su base de Civitai": [
+  "its Civitai base",
+  "其 Civitai 基础模型"
+ ],
+ "su cabecera safetensors": [
+  "its safetensors header",
+  "其 safetensors 头"
+ ],
+ "el modelo {1} es de {2}": [
+  "model {1} is {2}",
+  "模型 {1} 属于 {2}"
+ ],
+ "el modelo de {1}": [
+  "{1}’s model",
+  "{1} 的模型"
+ ],
+ "ninguno en esta plantilla": [
+  "none in this template",
+  "此模板中没有"
+ ],
+ "hay varios {1} instalados: elige uno en componentes.{2}": [
+  "there are several {1} installed: choose one in componentes.{2}",
+  "已安装多个 {1}：请在 componentes.{2} 中选择一个"
+ ],
+ "el modelo de esta plantilla va en {1}": [
+  "this template’s model goes in {1}",
+  "此模板的模型应填在 {1} 中"
+ ],
+ "no arrancó ({1})": [
+  "it didn’t start ({1})",
+  "未启动（{1}）"
+ ],
+ "el proceso del trabajo no arrancó": [
+  "the job’s process didn’t start",
+  "任务进程未启动"
+ ],
+ "ComfyUI terminó sin resultado": [
+  "ComfyUI ended with no result",
+  "ComfyUI 结束但没有结果"
+ ],
+ "paso {1} de {2}": [
+  "step {1} of {2}",
+  "第 {1} 步，共 {2} 步"
+ ],
+ "el ejecutor salió con {1}: {2}": [
+  "the runner exited with {1}: {2}",
+  "执行程序以 {1} 退出：{2}"
+ ],
+ "{1} No se pudo cancelar la canción: {2}": [
+  "{1} The song couldn’t be canceled: {2}",
+  "{1} 无法取消歌曲：{2}"
+ ],
+ "cancelado; lo parcial se queda en su carpeta": [
+  "canceled; what’s partial stays in its folder",
+  "已取消；部分结果保留在其文件夹中"
+ ],
+ "{1}@v{2}: el nodo {3} ({4}) no admite «{5}» en «{6}»": [
+  "{1}@v{2}: node {3} ({4}) doesn’t accept “{5}” in “{6}”",
+  "{1}@v{2}：节点 {3}（{4}）的“{6}”不接受“{5}”"
+ ],
+ "{1}: número entre {2} y {3}": [
+  "{1}: a number between {2} and {3}",
+  "{1}：{2} 到 {3} 之间的数字"
+ ],
+ "consulta de metadatos de Hugging Face; nada se descarga sin confirmar": [
+  "Hugging Face metadata query; nothing is downloaded without confirming",
+  "查询 Hugging Face 元数据；未经确认不会下载任何内容"
+ ],
+ "sin memoria o motor libre en {1} min": [
+  "no memory or free engine in {1} min",
+  "{1} 分钟内没有可用内存或空闲引擎"
+ ],
+ "sin memoria o motor libre en {1} min; no se desplazó a nadie": [
+  "no memory or free engine in {1} min; nobody was displaced",
+  "{1} 分钟内没有可用内存或空闲引擎；未挤占任何任务"
+ ],
+ "de la forma {1}k+{2}": [
+  "of the form {1}k+{2}",
+  "形如 {1}k+{2}"
+ ],
+ "(el modelo no declara ninguno)": [
+  "(the model doesn’t declare any)",
+  "（模型未声明任何）"
+ ],
+ "trozo {1} de {2}": [
+  "chunk {1} of {2}",
+  "第 {1} 段，共 {2} 段"
+ ],
+ "múltiplo de {1}": [
+  "a multiple of {1}",
+  "{1} 的倍数"
+ ],
+ "segundos de audio": [
+  "seconds of audio",
+  "秒音频"
+ ],
+ "{1}: sale de la imagen, no se envía": [
+  "{1}: it comes from the image, it isn’t sent",
+  "{1}：取自图像，无需发送"
+ ],
+ "regla desconocida en la plantilla para {1}": [
+  "unknown rule in the template for {1}",
+  "模板中 {1} 的规则未知"
+ ],
+ "{1}: un nombre de hasta 40 letras, números, «_» o «-»": [
+  "{1}: a name of up to 40 letters, numbers, “_” or “-”",
+  "{1}：名称最多 40 个字母、数字、“_”或“-”"
+ ],
+ "el servicio dio un error": [
+  "the service gave an error",
+  "服务返回错误"
+ ],
+ "la voz de la conversación es la de la referencia: consentimiento «propia» o «autorizada»": [
+  "the conversation’s voice is the reference’s: consent “propia” or “autorizada”",
+  "对话使用参考音频的声音：需要同意“propia”或“autorizada”"
+ ],
+ "sistema: hasta {1} caracteres": [
+  "sistema: up to {1} characters",
+  "sistema：最多 {1} 个字符"
+ ],
+ "la conversación usa la voz de una persona real: sin contenido sexual": [
+  "the conversation uses a real person’s voice: no sexual content",
+  "对话使用真人的声音：不得包含色情内容"
+ ],
+ "referencia: una ruta (sin enlaces)": [
+  "referencia: a path (no links)",
+  "referencia：路径（不接受链接）"
+ ],
+ "referencia: WAV, FLAC o MP3 de hasta {2} bajo AI/generaciones {1}": [
+  "referencia: WAV, FLAC or MP3 of up to {2} under AI/generaciones {1}",
+  "referencia：AI/generaciones{1}下不超过 {2} 的 WAV、FLAC 或 MP3"
+ ],
+ "{1}; no se desplazó a nadie": [
+  "{1}; nobody was displaced",
+  "{1}；未挤占任何任务"
+ ],
+ "no hay puerto libre en 8740-8759": [
+  "there’s no free port in 8740-8759",
+  "8740-8759 中没有空闲端口"
+ ],
+ "otro proceso ocupó el puerto del servicio; no se le da el token": [
+  "another process took the service’s port; the token isn’t given to it",
+  "其他进程占用了服务的端口；不会向其提供令牌"
+ ],
+ "{1} no respondió a tiempo": [
+  "{1} didn’t respond in time",
+  "{1} 未及时响应"
+ ],
+ "se probará cuando la memoria esté libre": [
+  "it’ll be tested when memory is free",
+  "内存空闲时会进行测试"
+ ],
+ "«{1}» no está en el catálogo de imagen": [
+  "“{1}” isn’t in the image catalog",
+  "“{1}”不在图像目录中"
+ ],
+ "Catálogo de imagen del gestor v2 (nunca entra en el de chat).": [
+  "The manager’s image catalog v2 (it never goes into the chat one).",
+  "管理器的图像目录 v2（不会并入聊天目录）。"
+ ],
+ "«{1}» no da un nombre de modelo válido": [
+  "“{1}” doesn’t give a valid model name",
+  "“{1}”无法得到有效的模型名称"
+ ],
+ "descargado y pendiente de prueba ({1}): {2}": [
+  "downloaded and waiting to be tested ({1}): {2}",
+  "已下载，待测试（{1}）：{2}"
+ ],
+ "ningún motor del registro sirve este modelo de imagen": [
+  "no engine in the registry serves this image model",
+  "登记中没有引擎可运行此图像模型"
+ ],
+ "falta el motor {1}": [
+  "engine {1} is missing",
+  "缺少引擎 {1}"
+ ],
+ "se probará cuando se instale «{1}»": [
+  "it’ll be tested when “{1}” is installed",
+  "安装“{1}”后会进行测试"
+ ],
+ "el puerto {1} está en uso": [
+  "port {1} is in use",
+  "端口 {1} 已被占用"
+ ],
+ "se terminará cuando quede libre": [
+  "it’ll finish when it becomes free",
+  "空闲后将完成"
+ ],
+ "{1} encendido en :{2}": [
+  "{1} on at :{2}",
+  "{1} 已在 :{2} 开启"
+ ],
+ "no hay ningún motor instalado para este modelo: instalo {1}": [
+  "no engine is installed for this model: installing {1}",
+  "没有适用于此模型的已安装引擎：正在安装 {1}"
+ ],
+ "presión de memoria {1}: no se carga EmbeddingGemma 2": [
+  "{1} memory pressure: EmbeddingGemma 2 isn’t loaded",
+  "内存压力 {1}：不加载 EmbeddingGemma 2"
+ ],
+ "menos de {1} libres: no se carga EmbeddingGemma 2": [
+  "less than {1} free: EmbeddingGemma 2 isn’t loaded",
+  "可用内存不足 {1}：不加载 EmbeddingGemma 2"
+ ],
+ "la búsqueda por significado ({1}) no responde": [
+  "semantic search ({1}) isn’t responding",
+  "语义搜索（{1}）没有响应"
+ ],
+ "consulta: exactamente una de ruta, clave, job_id o texto": [
+  "query: exactly one of ruta, clave, job_id or texto",
+  "查询：ruta、clave、job_id 或 texto 中的恰好一个"
+ ],
+ "la imagen no existe o está fuera de las generaciones y la caché": [
+  "the image doesn’t exist or is outside the generations and the cache",
+  "图像不存在，或不在生成结果和缓存中"
+ ],
+ "texto de hasta {1} caracteres": [
+  "text of up to {1} characters",
+  "最多 {1} 个字符的文本"
+ ],
+ "clave: 64 hexadecimales (sha256 de la URL)": [
+  "clave: 64 hexadecimal digits (sha256 of the URL)",
+  "clave：64 位十六进制（URL 的 sha256）"
+ ],
+ "la búsqueda por significado no pudo hacer la consulta": [
+  "semantic search couldn’t handle the query",
+  "语义搜索无法处理该查询"
+ ],
+ "esa generación no tiene imágenes guardadas": [
+  "that generation has no saved images",
+  "该生成没有已保存的图像"
+ ],
+ "El archivo no es un flujo de ComfyUI.": [
+  "The file isn’t a ComfyUI workflow.",
+  "该文件不是 ComfyUI 工作流。"
+ ],
+ "El archivo no contiene nodos de ComfyUI.": [
+  "The file contains no ComfyUI nodes.",
+  "该文件不包含 ComfyUI 节点。"
+ ],
+ "{1}: no se guarda la plantilla.": [
+  "{1}: the template isn’t saved.",
+  "{1}：模板未保存。"
+ ],
+ "El nombre debe tener entre 1 y {1} caracteres.": [
+  "The name must have between 1 and {1} characters.",
+  "名称必须为 1 到 {1} 个字符。"
+ ],
+ "El workflow supera el límite de {1}.": [
+  "The workflow is over the {1} limit.",
+  "工作流超过 {1} 的上限。"
+ ],
+ "Contiene nodos fuera de la lista curada: {1}.": [
+  "It contains nodes outside the curated list: {1}.",
+  "包含精选列表之外的节点：{1}。"
+ ],
+ "versión de contrato no admitida": [
+  "unsupported contract version",
+  "不支持的约定版本"
+ ],
+ "operación no admitida": [
+  "unsupported operation",
+  "不支持的操作"
+ ],
+ "«mejorar» necesita una modalidad: imagen, video o musica": [
+  "“mejorar” needs a modality: imagen, video or musica",
+  "“mejorar”需要指定模态：imagen、video 或 musica"
+ ],
+ "modalidad no admitida": [
+  "unsupported modality",
+  "不支持的模态"
+ ],
+ "«protegidos» debe ser una lista de hasta {1} términos": [
+  "“protegidos” must be a list of up to {1} terms",
+  "“protegidos”必须是最多 {1} 个术语的列表"
+ ],
+ "la variante debe ser un entero de 0 a 9": [
+  "the variant must be a whole number from 0 to 9",
+  "变体必须是 0 到 9 的整数"
+ ],
+ "el modelo no devolvió el texto con sus marcadores intactos; el original no se ha tocado": [
+  "the model didn’t return the text with its markers intact; the original hasn’t been touched",
+  "模型返回的文本中标记不完整；原文未改动"
+ ],
+ "falta el texto": [
+  "the text is missing",
+  "缺少文本"
+ ],
+ "el texto supera los {1} caracteres": [
+  "the text is over {1} characters",
+  "文本超过 {1} 个字符"
+ ],
+ "el texto no puede contener «⟦» ni «⟧»": [
+  "the text can’t contain “⟦” or “⟧”",
+  "文本不能包含“⟦”或“⟧”"
+ ],
+ "«idioma» solo admite un código reconocido": [
+  "“idioma” only accepts a recognized code",
+  "“idioma”仅接受可识别的代码"
+ ],
+ "cada término protegido tiene de {1} a {2} caracteres": [
+  "each protected term has from {1} to {2} characters",
+  "每个受保护的术语为 {1} 到 {2} 个字符"
+ ],
+ "ya hay una mejora o traducción en curso; espera a que termine": [
+  "an improvement or translation is already in progress; wait for it to finish",
+  "已有改进或翻译正在进行；请等待其完成"
+ ],
+ "ya hay una preparación del modelo en curso": [
+  "the model is already being prepared",
+  "模型已在准备中"
+ ],
+ "el modelo está respondiendo al chat; reintenta cuando termine": [
+  "the model is answering the chat; try again when it finishes",
+  "模型正在回复聊天；请在完成后重试"
+ ],
+ "el modelo pequeño no respondió correctamente; reintenta": [
+  "the small model didn’t respond correctly; try again",
+  "小模型未正确响应；请重试"
+ ],
+ "no cabe: necesita {1} y hay {2} libres": [
+  "it doesn’t fit: it needs {1} and there are {2} free",
+  "放不下：需要 {1}，可用 {2}"
+ ],
+ "no hay ningún modelo instalado que sirva para esta operación": [
+  "no installed model works for this operation",
+  "没有已安装的模型适用于此操作"
+ ],
+ "la caché de Hugging Face del disco de modelos": [
+  "the Hugging Face cache on the models disk",
+  "模型磁盘上的 Hugging Face 缓存"
+ ],
+ "no hay una medida de memoria disponible": [
+  "there’s no available memory measurement",
+  "没有可用内存的测量值"
+ ],
+ "el catálogo no informa del tamaño del modelo": [
+  "the catalog doesn’t report the model’s size",
+  "目录未提供模型大小"
+ ],
+ "cabe: necesita {1} y hay {2} libres": [
+  "it fits: it needs {1} and there are {2} free",
+  "放得下：需要 {1}，可用 {2}"
+ ],
+ "el modelo está respondiendo al chat: {1}": [
+  "the model is answering the chat: {1}",
+  "模型正在回复聊天：{1}"
+ ],
+ "ningún modelo instalado cabe ahora ({1})": [
+  "no installed model fits right now ({1})",
+  "目前没有放得下的已安装模型（{1}）"
+ ],
+ "no hay ningún modelo capaz instalado y la RAM no alcanza para descargar uno": [
+  "no capable model is installed and there isn’t enough RAM to download one",
+  "没有已安装的合适模型，且内存不足以下载一个"
+ ],
+ "es el modelo elegido y ya está cargado y ocioso": [
+  "it’s the chosen model and it’s already loaded and idle",
+  "这是所选模型，已加载且空闲"
+ ],
+ "ya está cargado y ocioso: no cuesta memoria extra": [
+  "it’s already loaded and idle: it takes no extra memory",
+  "已加载且空闲：不占用额外内存"
+ ],
+ "la descarga solo va a la carpeta de modelos de Brida o a la caché elegida": [
+  "the download only goes to Brida’s models folder or to the chosen cache",
+  "下载仅存入 Brida 的模型文件夹或所选缓存"
+ ],
+ "el descargador devolvió una ruta fuera de la caché": [
+  "the downloader returned a path outside the cache",
+  "下载程序返回了缓存之外的路径"
+ ],
+ "no se pudo dar de alta; puede reintentarse": [
+  "it couldn’t be registered; you can try again",
+  "无法登记；可以重试"
+ ],
+ "Apple M5 o posterior, macOS 26 o posterior (Metal 4) y Python 3.12 o posterior": [
+  "Apple M5 or later, macOS 26 or later (Metal 4) and Python 3.12 or later",
+  "Apple M5 或更新芯片、macOS 26 或更高版本（Metal 4）以及 Python 3.12 或更高版本"
+ ],
+ "LoRA compatible con MFLUX": [
+  "MFLUX-compatible LoRA",
+  "与 MFLUX 兼容的 LoRA"
+ ],
+ "qlip-mlx fija MLX {1} y el entorno de MFLUX tiene MLX {2}: instálalo con el pin relajado (nanobind {3} es para MLX 0.31; el README admite 2.13.0 para 0.32) o en un entorno aparte": [
+  "qlip-mlx pins MLX {1} and MFLUX’s environment has MLX {2}: install it with a relaxed pin (nanobind {3} is for MLX 0.31; the README accepts 2.13.0 for 0.32) or in a separate environment",
+  "qlip-mlx 固定使用 MLX {1}，而 MFLUX 的环境为 MLX {2}：请放宽固定版本后安装（nanobind {3} 适用于 MLX 0.31；README 说明 0.32 可用 2.13.0），或安装到单独的环境中"
+ ],
+ "mflux-capabilities salió con {1}": [
+  "mflux-capabilities exited with {1}",
+  "mflux-capabilities 以 {1} 退出"
+ ],
+ "mflux-capabilities no declaró ninguna orden": [
+  "mflux-capabilities declared no command",
+  "mflux-capabilities 未声明任何命令"
+ ],
+ "orden de MFLUX no válida: {1}": [
+  "invalid MFLUX command: {1}",
+  "MFLUX 命令无效：{1}"
+ ],
+ "mflux-capabilities no está junto al binario de MFLUX": [
+  "mflux-capabilities isn’t next to the MFLUX binary",
+  "mflux-capabilities 不在 MFLUX 二进制文件旁"
+ ],
+ "esa orden no existe en el MFLUX instalado": [
+  "that command doesn’t exist in the installed MFLUX",
+  "已安装的 MFLUX 中没有该命令"
+ ],
+ "ninguna plantilla de MFLUX declara LoRA": [
+  "no MFLUX template declares LoRA",
+  "没有 MFLUX 模板声明 LoRA"
+ ],
+ "MFLUX solo aplica LoRA en archivos .safetensors": [
+  "MFLUX only applies LoRA from .safetensors files",
+  "MFLUX 仅应用 .safetensors 文件中的 LoRA"
+ ],
+ "no se pudo leer la cabecera del .safetensors": [
+  "the .safetensors header couldn’t be read",
+  "无法读取 .safetensors 头"
+ ],
+ "es una LoRA DoRA y MFLUX no la aplica": [
+  "it’s a DoRA LoRA and MFLUX doesn’t apply it",
+  "这是 DoRA 类型的 LoRA，MFLUX 不支持"
+ ],
+ "el archivo no contiene tensores de LoRA": [
+  "the file has no LoRA tensors",
+  "文件不包含 LoRA 张量"
+ ],
+ "faltan los pesos de ControlNet: {1} en la revisión {2} (unos 3,6 GB) en la caché de HF {3}": [
+  "the ControlNet weights are missing: {1} at revision {2} (about 3.6 GB) in the HF cache {3}",
+  "缺少 ControlNet 权重：HF 缓存{3}中修订版 {2} 的 {1}（约 3.6 GB）"
+ ],
+ "la plantilla de ControlNet necesita una imagen de entrada": [
+  "the ControlNet template needs an input image",
+  "ControlNet 模板需要输入图像"
+ ],
+ "la imagen de entrada cambió desde la petición; no se usa": [
+  "the input image changed since the request; it isn’t used",
+  "输入图像自请求后已变化；不使用"
+ ],
+ "la sonda de qlip-mlx no devolvió una respuesta válida": [
+  "the qlip-mlx probe didn’t return a valid response",
+  "qlip-mlx 探测未返回有效响应"
+ ],
+ "MFLUX no está instalado": [
+  "MFLUX isn’t installed",
+  "未安装 MFLUX"
+ ],
+ "orden de MFLUX no válida para qlip-mlx": [
+  "invalid MFLUX command for qlip-mlx",
+  "用于 qlip-mlx 的 MFLUX 命令无效"
+ ],
+ "el entorno de MFLUX no tiene Python para el lanzador de qlip-mlx": [
+  "MFLUX’s environment has no Python for the qlip-mlx launcher",
+  "MFLUX 的环境中没有可供 qlip-mlx 启动器使用的 Python"
+ ],
+ "no hay sitio para la sonda {1} ({2})": [
+  "there’s no room for the probe {1} ({2})",
+  "{1} 没有空间进行探测（{2}）"
+ ],
+ "mflux-capabilities no respondió en {1} s": [
+  "mflux-capabilities didn’t respond in {1} s",
+  "mflux-capabilities 在 {1} 秒内没有响应"
+ ],
+ "no se pudo ejecutar mflux-capabilities ({1})": [
+  "mflux-capabilities couldn’t be run ({1})",
+  "无法运行 mflux-capabilities（{1}）"
+ ],
+ "mflux-capabilities devolvió algo que no se entiende": [
+  "mflux-capabilities returned something that can’t be understood",
+  "mflux-capabilities 返回了无法解析的内容"
+ ],
+ "ninguna orden de MFLUX con LoRA honra --lora": [
+  "no MFLUX command with LoRA honors --lora",
+  "没有支持 LoRA 的 MFLUX 命令接受 --lora"
+ ],
+ "la orden {1} de MFLUX no honra {2}": [
+  "MFLUX’s {1} command doesn’t honor {2}",
+  "MFLUX 的 {1} 命令不接受 {2}"
+ ],
+ "no se pudo sondear qlip-mlx ({1})": [
+  "qlip-mlx couldn’t be probed ({1})",
+  "无法探测 qlip-mlx（{1}）"
+ ],
+ "sin comprobar": [
+  "not checked",
+  "未检查"
+ ],
+ "«{1}» debe ser un número": [
+  "“{1}” must be a number",
+  "“{1}”必须是数字"
+ ],
+ "«{1}» debe estar entre {2} y {3}": [
+  "“{1}” must be between {2} and {3}",
+  "“{1}”必须在 {2} 到 {3} 之间"
+ ],
+ "acción no admitida: estado, encender o generar": [
+  "unsupported action: estado, encender or generar",
+  "不支持的操作：estado、encender 或 generar"
+ ],
+ "la entrada tiene campos desconocidos": [
+  "the input has unknown fields",
+  "输入包含未知字段"
+ ],
+ "falta el modelo local": [
+  "the local model is missing",
+  "缺少本地模型"
+ ],
+ "falta el prompt": [
+  "the prompt is missing",
+  "缺少提示词"
+ ],
+ "el prompt supera los {1} caracteres": [
+  "the prompt is over {1} characters",
+  "提示词超过 {1} 个字符"
+ ],
+ "«parametros» debe ser un objeto": [
+  "“parametros” must be an object",
+  "“parametros”必须是对象"
+ ],
+ "«parametros» tiene claves desconocidas": [
+  "“parametros” has unknown keys",
+  "“parametros”包含未知键"
+ ],
+ "«max_tokens» debe ser un entero de 1 a 4096": [
+  "“max_tokens” must be a whole number from 1 to 4096",
+  "“max_tokens”必须是 1 到 4096 的整数"
+ ],
+ "la petición no cumple las reglas de contenido del Estudio": [
+  "the request doesn’t meet the Studio’s content rules",
+  "请求不符合工作室的内容规则"
+ ],
+ "el motor local no respondió correctamente; reintenta": [
+  "the local engine didn’t respond correctly; try again",
+  "本地引擎未正确响应；请重试"
+ ],
+ "el modelo no devolvió texto; prueba con otro prompt u otros parámetros": [
+  "the model returned no text; try another prompt or other parameters",
+  "模型未返回文本；请尝试其他提示词或参数"
+ ],
+ "«sistema» debe ser texto": [
+  "“sistema” must be text",
+  "“sistema”必须是文本"
+ ],
+ "el texto de sistema supera los {1} caracteres": [
+  "the system text is over {1} characters",
+  "系统文本超过 {1} 个字符"
+ ],
+ "no se pudo comprobar el contenido de la petición": [
+  "the request’s content couldn’t be checked",
+  "无法检查请求的内容"
+ ],
+ "Cancelar la descarga «{1}» (local; no escribe overrides)": [
+  "Cancel the download of “{1}” (local; it doesn’t write overrides)",
+  "取消下载“{1}”（本地；不写入覆盖设置）"
+ ],
+ "Cargar «{1}» (local; no escribe overrides)": [
+  "Load “{1}” (local; it doesn’t write overrides)",
+  "加载“{1}”（本地；不写入覆盖设置）"
+ ],
+ "Descargar «{1}» (local; no escribe overrides)": [
+  "Unload “{1}” (local; it doesn’t write overrides)",
+  "将“{1}”移出内存（本地；不写入覆盖设置）"
+ ],
+ "Liberar la memoria de todos los modelos (local; no escribe overrides)": [
+  "Free the memory of all models (local; it doesn’t write overrides)",
+  "释放所有模型的内存（本地；不写入覆盖设置）"
+ ],
+ "acción desconocida: {1} (válidas: {2})": [
+  "unknown action: {1} (valid: {2})",
+  "未知操作：{1}（有效：{2}）"
+ ],
+ "ejecutable modelos-control no encontrado: {1}": [
+  "modelos-control executable not found: {1}",
+  "未找到可执行文件 modelos-control：{1}"
+ ],
+ "ya existe un trabajo con ese identificador ({1})": [
+  "a job with that identifier already exists ({1})",
+  "已存在使用该标识符的任务（{1}）"
+ ],
+ "falta el identificador del modelo (ident)": [
+  "the model’s identifier is missing (ident)",
+  "缺少模型标识符（ident）"
+ ],
+ "falta el identificador de la descarga (id)": [
+  "the download’s identifier is missing (id)",
+  "缺少下载标识符（id）"
+ ],
+ "Descarga cancelada «{1}»": [
+  "Download of “{1}” canceled",
+  "已取消下载“{1}”"
+ ],
+ "la acción falló ({1})": [
+  "the action failed ({1})",
+  "操作失败（{1}）"
+ ],
+ "la acción devolvió fallo": [
+  "the action returned a failure",
+  "操作返回失败"
+ ],
+ "no disponible": [
+  "not available",
+  "不可用"
+ ],
+ "licencia del paquete ausente o sin verificar": [
+  "the package’s license is missing or unverified",
+  "软件包的许可证缺失或未经验证"
+ ],
+ "la licencia del paquete debe ser una etiqueta SPDX, no una frase": [
+  "the package’s license must be an SPDX tag, not a sentence",
+  "软件包的许可证必须是 SPDX 标签，而非句子"
+ ],
+ "la URL de la licencia no es la canónica de {1}": [
+  "the license’s URL isn’t {1}’s canonical one",
+  "许可证的 URL 不是 {1} 的规范 URL"
+ ],
+ "falta la URL de la fuente de la licencia": [
+  "the URL of the license’s source is missing",
+  "缺少许可证来源的 URL"
+ ],
+ "revisión ausente o mutable": [
+  "missing or mutable revision",
+  "修订版缺失或可变"
+ ],
+ "falta la fuente de la licencia del paquete": [
+  "the source of the package’s license is missing",
+  "缺少软件包许可证的来源"
+ ],
+ "falta la atribución del paquete": [
+  "the package’s attribution is missing",
+  "缺少软件包的署名信息"
+ ],
+ "faltan los recursos de segmentación de Stanza (ruta, URL https, bytes y SHA-256)": [
+  "Stanza’s segmentation resources are missing (path, https URL, bytes and SHA-256)",
+  "缺少 Stanza 的分句资源（路径、https URL、字节数和 SHA-256）"
+ ],
+ "un pivote debe declarar al menos dos segmentos": [
+  "a pivot must declare at least two segments",
+  "中转翻译必须声明至少两个分段"
+ ],
+ "la cadena termina en «{1}» y no en «{2}»": [
+  "the chain ends in “{1}” and not in “{2}”",
+  "链条以“{1}”结束，而非“{2}”"
+ ],
+ "no hay paquete de traducción «{1}» en el catálogo": [
+  "there’s no translation package “{1}” in the catalog",
+  "目录中没有翻译包“{1}”"
+ ],
+ "«{1}» no está disponible: {2}": [
+  "“{1}” isn’t available: {2}",
+  "“{1}”不可用：{2}"
+ ],
+ "un pivote se instala por sus segmentos, no como paquete único": [
+  "a pivot is installed by its segments, not as a single package",
+  "中转翻译按分段安装，而非作为单个包"
+ ],
+ "la descarga debe ser https": [
+  "the download must be https",
+  "下载必须使用 https"
+ ],
+ "el tamaño o la huella no coinciden tras la descarga": [
+  "the size or the fingerprint doesn’t match after the download",
+  "下载后大小或指纹不符"
+ ],
+ "el par del paquete no coincide con la fila del catálogo: {1}→{2} frente a {3}→{4}": [
+  "the package’s pair doesn’t match the catalog’s row: {1}→{2} versus {3}→{4}",
+  "包的语言对与目录不符：{1}→{2}，目录为 {3}→{4}"
+ ],
+ "el humo no tradujo la frase (texto vacío o la propia entrada); el paquete no sirve": [
+  "the smoke test didn’t translate the sentence (empty text or the input itself); the package doesn’t work",
+  "冒烟测试未能翻译句子（文本为空或与输入相同）；该包不可用"
+ ],
+ "«{1}» no se confina al staging de traducción": [
+  "“{1}” isn’t confined to the translation staging folder",
+  "“{1}”未限定在翻译暂存文件夹内"
+ ],
+ "el texto debe tener entre 1 y {1} caracteres": [
+  "the text must have between 1 and {1} characters",
+  "文本必须为 1 到 {1} 个字符"
+ ],
+ "no hay ruta de traducción {1}→{2}": [
+  "there’s no translation route {1}→{2}",
+  "没有 {1}→{2} 的翻译路径"
+ ],
+ "{1}→{2} no está disponible": [
+  "{1}→{2} isn’t available",
+  "{1}→{2} 不可用"
+ ],
+ "la traducción usa pivote por inglés; confirma dos segmentos": [
+  "the translation pivots through English; confirm two segments",
+  "翻译需经英语中转；请确认两个分段"
+ ],
+ "{1} no es un JSON válido: {2}": [
+  "{1} isn’t valid JSON: {2}",
+  "{1} 不是有效的 JSON：{2}"
+ ],
+ "el segmento {1} no es directo": [
+  "segment {1} isn’t direct",
+  "分段 {1} 不是直接翻译"
+ ],
+ "el segmento {1} no continúa desde «{2}»": [
+  "segment {1} doesn’t continue from “{2}”",
+  "分段 {1} 未从“{2}”继续"
+ ],
+ "segmento no disponible: {1} ({2})": [
+  "segment not available: {1} ({2})",
+  "分段不可用：{1}（{2}）"
+ ],
+ "la descarga no se completó: {1}": [
+  "the download wasn’t completed: {1}",
+  "下载未完成：{1}"
+ ],
+ "«{1}» ya tiene otra orden en curso; espera a que termine": [
+  "“{1}” already has another command in progress; wait for it to finish",
+  "“{1}”已有其他命令正在执行；请等待其完成"
+ ],
+ "el paquete no trae un metadata.json en su raíz": [
+  "the package has no metadata.json at its root",
+  "包的根目录中没有 metadata.json"
+ ],
+ "no se pudo escribir el paquete en disco: {1}": [
+  "the package couldn’t be written to disk: {1}",
+  "无法将包写入磁盘：{1}"
+ ],
+ "el paquete no se pudo extraer o su metadata.json no es válido: {1}": [
+  "the package couldn’t be extracted or its metadata.json isn’t valid: {1}",
+  "无法解压该包，或其 metadata.json 无效：{1}"
+ ],
+ "el humo de traducción no se pudo ejecutar: {1}": [
+  "the translation smoke test couldn’t be run: {1}",
+  "无法运行翻译冒烟测试：{1}"
+ ],
+ "no se pudo conmutar el paquete; sigue activo el anterior: {1}": [
+  "the package couldn’t be switched; the previous one is still active: {1}",
+  "无法切换包；仍使用之前的包：{1}"
+ ],
+ "no se pudo guardar el estado; se restauró el paquete anterior: {1}": [
+  "the state couldn’t be saved; the previous package was restored: {1}",
+  "无法保存状态；已恢复之前的包：{1}"
+ ],
+ "el runtime no pudo traducir: {1}": [
+  "the runtime couldn’t translate: {1}",
+  "运行时无法翻译：{1}"
+ ],
+ "error de almacenamiento: {1}": [
+  "storage error: {1}",
+  "存储错误：{1}"
+ ],
+ "paquete no disponible": [
+  "package not available",
+  "包不可用"
+ ],
+ "«{1}» no se instaló: {2}": [
+  "“{1}” wasn’t installed: {2}",
+  "未安装“{1}”：{2}"
+ ],
+ "Argos Translate no está instalado: falta el entorno dedicado en {1} (o BRIDA_ARGOS_PYTHON); instálalo con «argos-entorno instalar»": [
+  "Argos Translate isn’t installed: the dedicated environment is missing at {1} (or BRIDA_ARGOS_PYTHON); install it with “argos-entorno instalar”",
+  "未安装 Argos Translate：{1}（或 BRIDA_ARGOS_PYTHON）中缺少专用环境；请用“argos-entorno instalar”安装"
+ ],
+ "el adaptador necesita la carpeta de paquetes de Brida": [
+  "the adapter needs Brida’s packages folder",
+  "适配器需要 Brida 的包文件夹"
+ ],
+ "Argos terminó sin resultado (código {1}): {2}": [
+  "Argos ended with no result (code {1}): {2}",
+  "Argos 结束但没有结果（代码 {1}）：{2}"
+ ],
+ "Argos no se ejecutó (límite {1} s): {2}": [
+  "Argos didn’t run (limit {1} s): {2}",
+  "Argos 未运行（时限 {1} 秒）：{2}"
+ ],
+ "Argos no pudo traducir": [
+  "Argos couldn’t translate",
+  "Argos 无法翻译"
+ ],
+ "el de más calidad que cabe junto a Inkling": [
+  "the highest quality one that fits alongside Inkling",
+  "能与 Inkling 同时容纳的最高质量模型"
+ ],
+ "rápido y ligero; describe peor": [
+  "fast and light; it describes worse",
+  "快速轻量；描述质量较低"
+ ],
+ "no se pudo medir la memoria": [
+  "the memory couldn’t be measured",
+  "无法测量内存"
+ ],
+ "hacen falta {1} y quedan {2} tras reservar {3} para Inkling 2 Mini": [
+  "{1} are needed and {2} are left after reserving {3} for Inkling 2 Mini",
+  "需要 {1}，为 Inkling 2 Mini 预留 {3} 后剩余 {2}"
+ ],
+ "modelo: uno de {1}": [
+  "modelo: one of {1}",
+  "modelo：{1} 之一"
+ ],
+ "hay una generación en curso: {1}": [
+  "a generation is in progress: {1}",
+  "有生成正在进行：{1}"
+ ],
+ "el servicio ya tiene cargado {1}: páralo para cambiar de modelo": [
+  "the service already has {1} loaded: stop it to change models",
+  "服务已加载 {1}：请先停止再更换模型"
+ ],
+ "el servicio no respondió ({1})": [
+  "the service didn’t respond ({1})",
+  "服务没有响应（{1}）"
+ ],
+ "hay una migración de runtimes en curso": [
+  "a runtime migration is in progress",
+  "正在迁移运行时"
+ ],
+ "mlx-vlm no está instalado": [
+  "mlx-vlm isn’t installed",
+  "未安装 mlx-vlm"
+ ],
+ "los pesos de {1} no están {2}": [
+  "{1}’s weights aren’t {2}",
+  "{1} 的权重不在 {2}"
+ ],
+ "el modelo salió con {1}": [
+  "the model exited with {1}",
+  "模型以 {1} 退出"
+ ],
+ "el proceso de la medida terminó sin registrar su resultado": [
+  "the measuring process ended without recording its result",
+  "测量进程结束但未记录结果"
+ ],
+ "receta del ejecutor no válida": [
+  "invalid runner recipe",
+  "执行程序的配方无效"
+ ],
+ "{1} en el ejecutor de voz": [
+  "{1} in the voice runner",
+  "{1}（语音执行程序）"
+ ],
+ "el modelo no generó audio": [
+  "the model generated no audio",
+  "模型未生成音频"
+ ],
+ "la referencia dura {1} s; hacen falta al menos {2}": [
+  "the reference lasts {1} s; at least {2} are needed",
+  "参考音频时长 {1} 秒；至少需要 {2} 秒"
+ ],
+ "«mlx-audio» está en uso por una carga, una generación o un servicio de voz; espere a que termine y reintente": [
+  "“mlx-audio” is in use by a load, a generation or a voice service; wait for it to finish and try again",
+  "“mlx-audio”正被加载、生成或语音服务使用；请等待其完成后重试"
+ ],
+ "se está moviendo mlx-audio {1}; inténtalo cuando termine": [
+  "mlx-audio is being moved {1}; try again when it finishes",
+  "正在将 mlx-audio 移动{1}；请在完成后重试"
+ ],
+ "el servicio de voz salió con {1}": [
+  "the voice service exited with {1}",
+  "语音服务以 {1} 退出"
+ ],
+ "ACE Music v1 Flash: canción entera desde una descripción, con letra opcional (secciones [verse], [chorus]…) o instrumental, 48 kHz estéreo, hasta 600 s.": [
+  "ACE Music v1 Flash: a full song from a description, with optional lyrics ([verse], [chorus]… sections) or instrumental, 48 kHz stereo, up to 600 s.",
+  "ACE Music v1 Flash：根据描述生成整首歌曲，可带歌词（[verse]、[chorus]… 段落）或纯音乐，48 kHz 立体声，最长 600 秒。"
+ ],
+ "ACE-Step 1.5 turbo (ComfyUI, plantilla oficial): canción con etiquetas, letra, tempo, compás, idioma y tonalidad.": [
+  "ACE-Step 1.5 turbo (ComfyUI, official template): a song with tags, lyrics, tempo, time signature, language and key.",
+  "ACE-Step 1.5 turbo（ComfyUI 官方模板）：可设定标签、歌词、速度、拍号、语言和调性的歌曲。"
+ ],
+ "Flux.1 en un checkpoint completo: imagen a imagen; denoise decide cuánto cambia (1 = todo).": [
+  "Flux.1 in a full checkpoint: image to image; denoise sets how much changes (1 = everything).",
+  "完整检查点版 Flux.1：图生图；denoise 决定变化程度（1 = 全部）。"
+ ],
+ "Flux.1 en un checkpoint completo: repinta lo blanco de la máscara (canal rojo) y deja intacto el resto.": [
+  "Flux.1 in a full checkpoint: repaints the white part of the mask (red channel) and leaves the rest untouched.",
+  "完整检查点版 Flux.1：重绘蒙版的白色部分（红色通道），其余保持不变。"
+ ],
+ "Flux.1 dev o schnell en un checkpoint completo de un solo archivo (con CLIP y VAE): texto a imagen.": [
+  "Flux.1 dev or schnell in a full single-file checkpoint (with CLIP and VAE): text to image.",
+  "单文件完整检查点版 Flux.1 dev 或 schnell（含 CLIP 和 VAE）：文生图。"
+ ],
+ "Flux.1 de solo difusión (dev o Krea dev): texto a imagen con CLIP-L, T5-XXL y el VAE de Flux, como el flujo oficial flux1_krea_dev de ComfyUI.": [
+  "Diffusion-only Flux.1 (dev or Krea dev): text to image with CLIP-L, T5-XXL and the Flux VAE, like ComfyUI’s official flux1_krea_dev workflow.",
+  "仅扩散模型的 Flux.1（dev 或 Krea dev）：使用 CLIP-L、T5-XXL 和 Flux 的 VAE 文生图，与 ComfyUI 官方工作流 flux1_krea_dev 相同。"
+ ],
+ "FLUX 3 Image Klein (base o destilado): texto a imagen con Qwen3-VL 4B y el VAE de Flux.2, como el flujo oficial image_flux3_klein_t2i de ComfyUI (sin el mejorador de prompts opcional). El destilado usa 16 pasos y guía 1.": [
+  "FLUX 3 Image Klein (base or distilled): text to image with Qwen3-VL 4B and the Flux.2 VAE, like ComfyUI’s official image_flux3_klein_t2i workflow (without the optional prompt enhancer). The distilled version uses 16 steps and guidance 1.",
+  "FLUX 3 Image Klein（基础版或蒸馏版）：使用 Qwen3-VL 4B 和 Flux.2 的 VAE 文生图，与 ComfyUI 官方工作流 image_flux3_klein_t2i 相同（不含可选的提示词增强器）。蒸馏版使用 16 步、引导值 1。"
+ ],
+ "MiniMax H3 (variante fl2va): primer y último fotograma a vídeo con audio estéreo (24 fps).": [
+  "MiniMax H3 (fl2va variant): first and last frame to video with stereo audio (24 fps).",
+  "MiniMax H3（fl2va 变体）：首尾帧生成带立体声音频的视频（24 fps）。"
+ ],
+ "LoRA Sulphur-3 obligatoria para las plantillas MiniMax H3.": [
+  "The Sulphur-3 LoRA is required by the MiniMax H3 templates.",
+  "MiniMax H3 模板必须使用 Sulphur-3 LoRA。"
+ ],
+ "Acelera el flujo MiniMax H3 con una configuración de 8 pasos.": [
+  "Speeds up the MiniMax H3 workflow with an 8-step setup.",
+  "以 8 步配置加速 MiniMax H3 工作流。"
+ ],
+ "MiniMax H3: imagen (primer fotograma) a vídeo con audio.": [
+  "MiniMax H3: image (first frame) to video with audio.",
+  "MiniMax H3：由图像（首帧）生成带音频的视频。"
+ ],
+ "MiniMax H3: texto a vídeo con audio estéreo (24 fps).": [
+  "MiniMax H3: text to video with stereo audio (24 fps).",
+  "MiniMax H3：文本生成带立体声音频的视频（24 fps）。"
+ ],
+ "MiniMax H3 (el modelo de vídeo fl2va) en modo imagen: un fotograma, como el flujo oficial image_minimax_h3_t2i de ComfyUI (sin la LoRA turbo, que el flujo deja apagada).": [
+  "MiniMax H3 (the fl2va video model) in image mode: one frame, like ComfyUI’s official image_minimax_h3_t2i workflow (without the turbo LoRA, which the workflow leaves off).",
+  "图像模式的 MiniMax H3（fl2va 视频模型）：生成一帧，与 ComfyUI 官方工作流 image_minimax_h3_t2i 相同（不含该工作流默认关闭的 turbo LoRA）。"
+ ],
+ "Ideogram 4.6: cambia una imagen con una instrucción escrita y deja igual lo que no se pide tocar, como el flujo oficial image_ideogram_4_6_image_edit de ComfyUI. El resultado conserva el tamaño, así que se puede seguir editando en varias vueltas.": [
+  "Ideogram 4.6: changes an image from a written instruction and leaves the rest as it was, like ComfyUI’s official image_ideogram_4_6_image_edit workflow. The result keeps its size, so you can keep editing in several rounds.",
+  "Ideogram 4.6：按文字指令修改图像，未要求改动的部分保持不变，与 ComfyUI 官方工作流 image_ideogram_4_6_image_edit 相同。结果保持原尺寸，因此可以多轮继续编辑。"
+ ],
+ "Ideogram 4.6: texto a imagen con rótulos y maquetación, como el flujo oficial image_ideogram_4_6_text_to_image de ComfyUI. Antes de dibujar, su redactor convierte la petición en la descripción estructurada que lee el modelo; si se apaga, la petición tiene que venir ya escrita así.": [
+  "Ideogram 4.6: text to image with lettering and layout, like ComfyUI’s official image_ideogram_4_6_text_to_image workflow. Before drawing, its writer turns the request into the structured description the model reads; with it off, the request must already be written that way.",
+  "Ideogram 4.6：支持文字和版式的文生图，与 ComfyUI 官方工作流 image_ideogram_4_6_text_to_image 相同。绘制前，其撰写器会把请求转换为模型读取的结构化描述；若关闭撰写器，请求本身就必须按该格式书写。"
+ ],
+ "IDOL: una imagen de un objeto → Gaussian Splat 3D (.ply estándar 3DGS); quita el fondo y encuadra.": [
+  "IDOL: one image of an object → 3D Gaussian Splat (standard 3DGS .ply); removes the background and frames it.",
+  "IDOL：一张物体图像 → 3D 高斯泼溅（标准 3DGS .ply）；自动去除背景并取景。"
+ ],
+ "Kokoro 82M: texto a voz rápido (español, francés, italiano, portugués e hindi por espeak).": [
+  "Kokoro 82M: fast text to speech (Spanish, French, Italian, Portuguese and Hindi through espeak).",
+  "Kokoro 82M：快速文本转语音（西班牙语、法语、意大利语、葡萄牙语和印地语通过 espeak）。"
+ ],
+ "Krea 2 (Turbo por defecto: 8 pasos): texto a imagen con Qwen3-VL 4B y el VAE de Qwen-Image, como el flujo oficial image_krea2_turbo_t2i_int8 de ComfyUI (sin el mejorador de prompts ni la LoRA de estilo opcionales).": [
+  "Krea 2 (Turbo by default: 8 steps): text to image with Qwen3-VL 4B and the Qwen-Image VAE, like ComfyUI’s official image_krea2_turbo_t2i_int8 workflow (without the optional prompt enhancer and style LoRA).",
+  "Krea 2（默认 Turbo：8 步）：使用 Qwen3-VL 4B 和 Qwen-Image 的 VAE 文生图，与 ComfyUI 官方工作流 image_krea2_turbo_t2i_int8 相同（不含可选的提示词增强器和风格 LoRA）。"
+ ],
+ "Magenta RealTime 3: genera el acompañamiento de una pista de entrada (audio-audio), guiado por el estilo (prompt) y el papel objetivo (bajo, batería, otros).": [
+  "Magenta RealTime 3: generates the accompaniment for an input track (audio to audio), guided by the style (prompt) and the target role (bass, drums, others).",
+  "Magenta RealTime 3：为输入音轨生成伴奏（音频到音频），由风格（提示词）和目标声部（贝斯、鼓、其他）引导。"
+ ],
+ "ControlNet Canny de FLUX.1-dev con MFLUX (MLX): la imagen de entrada es la referencia de bordes. Necesita los pesos de InstantX/FLUX.1-dev-Controlnet-Canny en la caché de HF del almacenamiento de datos.": [
+  "FLUX.1-dev Canny ControlNet with MFLUX (MLX): the input image is the edge reference. It needs the InstantX/FLUX.1-dev-Controlnet-Canny weights in the HF cache of the data storage.",
+  "使用 MFLUX（MLX）的 FLUX.1-dev Canny ControlNet：输入图像作为边缘参考。需要数据存储的 HF 缓存中有 InstantX/FLUX.1-dev-Controlnet-Canny 权重。"
+ ],
+ "FLUX.2 Klein con MFLUX (MLX), destilado: guía fija en 1,0. Sin negativo.": [
+  "FLUX.2 Klein with MFLUX (MLX), distilled: guidance fixed at 1.0. No negative prompt.",
+  "使用 MFLUX（MLX）的 FLUX.2 Klein 蒸馏版：引导值固定为 1.0。不支持负面提示词。"
+ ],
+ "Familia Flux con MFLUX (MLX): un repo de la caché de Hugging Face del almacenamiento de datos. Sin negativo.": [
+  "Flux family with MFLUX (MLX): a repo from the Hugging Face cache of the data storage. No negative prompt.",
+  "使用 MFLUX（MLX）的 Flux 系列：取自数据存储的 Hugging Face 缓存中的仓库。不支持负面提示词。"
+ ],
+ "Ming-Image 0.2 Design (inclusionAI, 6B): texto a imagen para diseño —pantallas de interfaz, infografías y pósteres con mucho texto— con salida RGBA de canal alfa real, como el flujo oficial image_ming_image_01_design_t2i de ComfyUI (sin el mejorador de prompts opcional de Qwen3.8-27B). Destaca en maquetación larga y estructurada, en respetar el texto citado entre comillas y en fondos y elementos transparentes para componer.": [
+  "Ming-Image 0.2 Design (inclusionAI, 6B): text to image for design (interface screens, infographics and text-heavy posters) with RGBA output and a real alpha channel, like ComfyUI’s official image_ming_image_01_design_t2i workflow (without the optional Qwen3.8-27B prompt enhancer). It excels at long, structured layouts, at respecting quoted text, and at transparent backgrounds and elements for compositing.",
+  "Ming-Image 0.2 Design（inclusionAI，6B）：面向设计的文生图（界面、信息图和文字较多的海报），输出带真实 alpha 通道的 RGBA，与 ComfyUI 官方工作流 image_ming_image_01_design_t2i 相同（不含可选的 Qwen3.8-27B 提示词增强器）。擅长长而有结构的版式、忠实呈现引号内的文字，以及用于合成的透明背景和元素。"
+ ],
+ "MiniMax Music 3: canción con letra (secciones [verse], [chorus]… o «[instrumental]»), 44,1 kHz estéreo, hasta 360 s.": [
+  "MiniMax Music 3: a song with lyrics ([verse], [chorus]… sections or “[instrumental]”), 44.1 kHz stereo, up to 360 s.",
+  "MiniMax Music 3：带歌词的歌曲（[verse]、[chorus]… 段落或“[instrumental]”），44.1 kHz 立体声，最长 360 秒。"
+ ],
+ "Parakeet TDT 0.6B v3 (MLX, Apple Silicon): voz a texto por lotes, con marcas de tiempo. Alternativa local a Whisper (MLX); no hace diarización.": [
+  "Parakeet TDT 0.6B v3 (MLX, Apple Silicon): batch speech to text, with timestamps. A local alternative to Whisper (MLX); it doesn’t separate speakers.",
+  "Parakeet TDT 0.6B v3（MLX，Apple Silicon）：批量语音转文本，带时间戳。Whisper（MLX）的本地替代方案；不区分说话人。"
+ ],
+ "Phonon 40M: síntesis local de voz; el modelo elegido determina los idiomas. No admite cambio de velocidad en mlx-audio.": [
+  "Phonon 40M: local speech synthesis; the chosen model sets the languages. mlx-audio doesn’t support changing its speed.",
+  "Phonon 40M：本地语音合成；支持的语言取决于所选模型。mlx-audio 不支持调整其语速。"
+ ],
+ "Síntesis local de voz; el modelo elegido determina los idiomas. No admite cambio de velocidad en mlx-audio.": [
+  "Local speech synthesis; the chosen model sets the languages. mlx-audio doesn’t support changing its speed.",
+  "本地语音合成；支持的语言取决于所选模型。mlx-audio 不支持调整其语速。"
+ ],
+ "Qwen-Image 2.1 (solo difusión, base o turbo): texto a imagen, como el flujo oficial image_qwen_image_2_1_t2i de ComfyUI (sin el mejorador de prompts opcional).": [
+  "Qwen-Image 2.1 (diffusion only, base or turbo): text to image, like ComfyUI’s official image_qwen_image_2_1_t2i workflow (without the optional prompt enhancer).",
+  "Qwen-Image 2.1（仅扩散模型，基础版或 turbo）：文生图，与 ComfyUI 官方工作流 image_qwen_image_2_1_t2i 相同（不含可选的提示词增强器）。"
+ ],
+ "Cohere Transcribe 2: voz a texto en 14 idiomas (idioma automático).": [
+  "Cohere Transcribe 2: speech to text in 14 languages (automatic language).",
+  "Cohere Transcribe 2：支持 14 种语言的语音转文本（自动识别语言）。"
+ ],
+ "Qwen3-ASR 1,7B: voz a texto con el menor error medido en español (idioma automático).": [
+  "Qwen3-ASR 1.7B: speech to text with the lowest measured error in Spanish (automatic language).",
+  "Qwen3-ASR 1.7B：语音转文本，西班牙语实测错误率最低（自动识别语言）。"
+ ],
+ "Qwen3-TTS Base 1,7B: clona una voz desde una referencia de 3 s o más con su transcripción.": [
+  "Qwen3-TTS Base 1.7B: clones a voice from a reference of 3 s or more with its transcription.",
+  "Qwen3-TTS Base 1.7B：根据 3 秒以上的参考音频及其转写文本克隆语音。"
+ ],
+ "Qwen3-TTS CustomVoice 1,7B: texto a voz con hablantes predefinidos e instrucciones de estilo.": [
+  "Qwen3-TTS CustomVoice 1.7B: text to speech with preset speakers and style instructions.",
+  "Qwen3-TTS CustomVoice 1.7B：文本转语音，提供预设音色并支持风格指令。"
+ ],
+ "SD 1.5: imagen a imagen; denoise decide cuánto cambia (1 = todo).": [
+  "SD 1.5: image to image; denoise sets how much changes (1 = everything).",
+  "SD 1.5：图生图；denoise 决定变化程度（1 = 全部）。"
+ ],
+ "SD 1.5: repinta lo blanco de la máscara (canal rojo) y deja intacto el resto.": [
+  "SD 1.5: repaints the white part of the mask (red channel) and leaves the rest untouched.",
+  "SD 1.5：重绘蒙版的白色部分（红色通道），其余保持不变。"
+ ],
+ "SD 1.5 (checkpoint de un solo archivo): texto a imagen.": [
+  "SD 1.5 (single-file checkpoint): text to image.",
+  "SD 1.5（单文件检查点）：文生图。"
+ ],
+ "SDXL, Pony, Illustrious y NoobAI: imagen a imagen; denoise decide cuánto cambia (1 = todo).": [
+  "SDXL, Pony, Illustrious and NoobAI: image to image; denoise sets how much changes (1 = everything).",
+  "SDXL、Pony、Illustrious 和 NoobAI：图生图；denoise 决定变化程度（1 = 全部）。"
+ ],
+ "SDXL, Pony, Illustrious y NoobAI: repinta lo blanco de la máscara (canal rojo) y deja intacto el resto.": [
+  "SDXL, Pony, Illustrious and NoobAI: repaints the white part of the mask (red channel) and leaves the rest untouched.",
+  "SDXL、Pony、Illustrious 和 NoobAI：重绘蒙版的白色部分（红色通道），其余保持不变。"
+ ],
+ "SDXL 1.0, Pony, Illustrious y NoobAI (checkpoint de un solo archivo): texto a imagen.": [
+  "SDXL 1.0, Pony, Illustrious and NoobAI (single-file checkpoint): text to image.",
+  "SDXL 1.0、Pony、Illustrious 和 NoobAI（单文件检查点）：文生图。"
+ ],
+ "Seed-VC v1: convierte la voz de «audio» a la voz de «referencia» (habla, 22 kHz). Antes comprueba la fuente con el STT instalado (exclusiones fijas).": [
+  "Seed-VC v1: converts the voice in “audio” to the voice in “reference” (speech, 22 kHz). First it checks the source with the installed speech-to-text model (fixed exclusions).",
+  "Seed-VC v1：将“音频”中的声音转换为“参考”中的声音（语音，22 kHz）。转换前会用已安装的语音转文本模型检查来源（固定排除项）。"
+ ],
+ "Stable Audio 3 Small-SFX transforma un audio existente con un prompt, entre 0,05 y 1 de fuerza de cambio, hasta 120 segundos. El uso comercial requiere registro con Stability; revisa la licencia. El codificador T5Gemma también se rige por Gemma Terms of Use.": [
+  "Stable Audio 3 Small-SFX transforms existing audio with a prompt, with a change strength from 0.05 to 1, up to 120 seconds. Commercial use requires registering with Stability; check the license. The T5Gemma encoder is also covered by the Gemma Terms of Use.",
+  "Stable Audio 3 Small-SFX 按提示词改造已有音频，变化强度 0.05 到 1，最长 120 秒。商用需向 Stability 注册；请查看许可证。T5Gemma 编码器同时受 Gemma Terms of Use 约束。"
+ ],
+ "Stable Audio 3 Small-SFX genera audio general y ambientes desde texto, hasta 120 segundos. El uso comercial requiere registro con Stability; revisa la licencia. El codificador T5Gemma también se rige por Gemma Terms of Use.": [
+  "Stable Audio 3 Small-SFX generates general audio and ambiences from text, up to 120 seconds. Commercial use requires registering with Stability; check the license. The T5Gemma encoder is also covered by the Gemma Terms of Use.",
+  "Stable Audio 3 Small-SFX 根据文本生成通用音频和环境声，最长 120 秒。商用需向 Stability 注册；请查看许可证。T5Gemma 编码器同时受 Gemma Terms of Use 约束。"
+ ],
+ "Stable Audio 3 Small-SFX genera efectos y ambientes breves desde texto, hasta 120 segundos. El uso comercial requiere registro con Stability; revisa la licencia. El codificador T5Gemma también se rige por Gemma Terms of Use.": [
+  "Stable Audio 3 Small-SFX generates short effects and ambiences from text, up to 120 seconds. Commercial use requires registering with Stability; check the license. The T5Gemma encoder is also covered by the Gemma Terms of Use.",
+  "Stable Audio 3 Small-SFX 根据文本生成短音效和环境声，最长 120 秒。商用需向 Stability 注册；请查看许可证。T5Gemma 编码器同时受 Gemma Terms of Use 约束。"
+ ],
+ "TRELLIS.2-4B: una imagen de un objeto → malla GLB texturizada (PBR) en MPS/Metal; remesh y cierre de agujeros con el stack Metal fijado.": [
+  "TRELLIS.2-4B: one image of an object → textured GLB mesh (PBR) on MPS/Metal; remeshing and hole filling with the pinned Metal stack.",
+  "TRELLIS.2-4B：一张物体图像 → 带纹理的 GLB 网格（PBR），运行于 MPS/Metal；使用固定版本的 Metal 组件重新网格化并填补孔洞。"
+ ],
+ "Escala con un modelo de upscale_models (safetensors) y, si se pide, reduce después con lanczos.": [
+  "Upscales with a model from upscale_models (safetensors) and, if asked, scales down afterwards with lanczos.",
+  "使用 upscale_models 中的模型（safetensors）放大，并可按需再用 lanczos 缩小。"
+ ],
+ "Escala sin modelo (lanczos, bicúbico…): rápido y sin memoria de GPU.": [
+  "Scales without a model (lanczos, bicubic…): fast and with no GPU memory.",
+  "不用模型缩放（lanczos、双三次…）：速度快，不占用 GPU 内存。"
+ ],
+ "Voxtral Mini 4B Realtime: voz a texto por lotes (idioma automático).": [
+  "Voxtral Mini 4B Realtime: batch speech to text (automatic language).",
+  "Voxtral Mini 4B Realtime：批量语音转文本（自动识别语言）。"
+ ],
+ "Wan 2.2 A14B primer y último fotograma a vídeo (16 fps) con sus dos modelos de ruido alto y bajo, como el flujo oficial Wan 2.2 14B First-Last Frame to Video de Comfy Hub: WanFirstLastFrameToVideo recibe start_image y end_image y el resto sigue el flujo i2v 14B.": [
+  "Wan 2.2 A14B first and last frame to video (16 fps) with its high-noise and low-noise models, like Comfy Hub’s official Wan 2.2 14B First-Last Frame to Video workflow: WanFirstLastFrameToVideo takes start_image and end_image, and the rest follows the 14B i2v workflow.",
+  "Wan 2.2 A14B 首尾帧生成视频（16 fps），使用高噪声和低噪声两个模型，与 Comfy Hub 官方工作流 Wan 2.2 14B First-Last Frame to Video 相同：WanFirstLastFrameToVideo 接收 start_image 和 end_image，其余沿用 14B i2v 工作流。"
+ ],
+ "Wan 2.2 A14B imagen a vídeo (16 fps) con sus dos modelos: el de ruido alto (el elegido) hasta `pasos_alto` y el de ruido bajo después, como el flujo oficial video_wan2_2_14B_i2v de ComfyUI (sin la LoRA lightx2v de 4 pasos, que el flujo deja apagada). Las LoRA van por parejas: cada una dice a qué modelo se aplica (`modelo`: alto o bajo).": [
+  "Wan 2.2 A14B image to video (16 fps) with its two models: the high-noise one (the chosen one) up to `pasos_alto` and the low-noise one after that, like ComfyUI’s official video_wan2_2_14B_i2v workflow (without the 4-step lightx2v LoRA, which the workflow leaves off). LoRAs go in pairs: each one says which model it applies to (`modelo`: high or low).",
+  "Wan 2.2 A14B 图生视频（16 fps），使用两个模型：高噪声模型（所选模型）运行到 `pasos_alto`，之后由低噪声模型接手，与 ComfyUI 官方工作流 video_wan2_2_14B_i2v 相同（不含该工作流默认关闭的 4 步 lightx2v LoRA）。LoRA 成对使用：每个都注明应用于哪个模型（`modelo`：高或低）。"
+ ],
+ "Wan 2.2 A14B texto a vídeo (16 fps) con sus dos modelos: el de ruido alto (el elegido) hasta `pasos_alto` y el de ruido bajo después, como el flujo oficial video_wan2_2_14B_t2v de ComfyUI (sin la LoRA lightx2v de 4 pasos, que el flujo deja apagada). Las LoRA van por parejas: cada una dice a qué modelo se aplica (`modelo`: alto o bajo).": [
+  "Wan 2.2 A14B text to video (16 fps) with its two models: the high-noise one (the chosen one) up to `pasos_alto` and the low-noise one after that, like ComfyUI’s official video_wan2_2_14B_t2v workflow (without the 4-step lightx2v LoRA, which the workflow leaves off). LoRAs go in pairs: each one says which model it applies to (`modelo`: high or low).",
+  "Wan 2.2 A14B 文生视频（16 fps），使用两个模型：高噪声模型（所选模型）运行到 `pasos_alto`，之后由低噪声模型接手，与 ComfyUI 官方工作流 video_wan2_2_14B_t2v 相同（不含该工作流默认关闭的 4 步 lightx2v LoRA）。LoRA 成对使用：每个都注明应用于哪个模型（`modelo`：高或低）。"
+ ],
+ "Wan 2.2 TI2V-5B: texto a vídeo (24 fps), como el flujo oficial video_wan2_2_5B_ti2v de ComfyUI. Wan 2.2 A14B (dos modelos de ruido alto y bajo) no entra en esta plantilla.": [
+  "Wan 2.2 TI2V-5B: text to video (24 fps), like ComfyUI’s official video_wan2_2_5B_ti2v workflow. Wan 2.2 A14B (a high-noise and a low-noise model) isn’t covered by this template.",
+  "Wan 2.2 TI2V-5B：文生视频（24 fps），与 ComfyUI 官方工作流 video_wan2_2_5B_ti2v 相同。此模板不适用于 Wan 2.2 A14B（高噪声和低噪声两个模型）。"
+ ],
+ "Whisper (MLX): voz a texto por lotes; alternativa a Voxtral.": [
+  "Whisper (MLX): batch speech to text; an alternative to Voxtral.",
+  "Whisper（MLX）：批量语音转文本；Voxtral 的替代方案。"
+ ],
+ "YuE2 3B: versión de una canción (SheetSage2 saca su melodía) con otro estilo y letra.": [
+  "YuE2 3B: a cover of a song (SheetSage2 extracts its melody) with another style and lyrics.",
+  "YuE2 3B：以不同的风格和歌词翻唱一首歌（由 SheetSage2 提取旋律）。"
+ ],
+ "YuE2 3B (ComfyUI, blueprint oficial): canción con estilo y letra ([verse], [chorus]…).": [
+  "YuE2 3B (ComfyUI, official blueprint): a song with style and lyrics ([verse], [chorus]…).",
+  "YuE2 3B（ComfyUI 官方蓝图）：带风格和歌词的歌曲（[verse]、[chorus]…）。"
+ ],
+ "Z-Image (Turbo por defecto: 8 pasos): texto a imagen con Qwen3 4B y el VAE de Flux, como el flujo oficial image_z_image_turbo de ComfyUI.": [
+  "Z-Image (Turbo by default: 8 steps): text to image with Qwen3 4B and the Flux VAE, like ComfyUI’s official image_z_image_turbo workflow.",
+  "Z-Image（默认 Turbo：8 步）：使用 Qwen3 4B 和 Flux 的 VAE 文生图，与 ComfyUI 官方工作流 image_z_image_turbo 相同。"
+ ],
+ "{1}: entero entre {2} y {3}": [
+  "{1}: an integer between {2} and {3}",
+  "{1}：{2} 到 {3} 之间的整数"
+ ],
+ "{1}: true o false": [
+  "{1}: true or false",
+  "{1}：true 或 false"
+ ],
+ "aceleracion: mflux-estandar o qlip-mlx": [
+  "aceleracion: mflux-estandar or qlip-mlx",
+  "aceleracion：mflux-estandar 或 qlip-mlx"
+ ],
+ "aceleracion: solo MFLUX": [
+  "aceleracion: MFLUX only",
+  "aceleracion：仅限 MFLUX"
+ ],
+ "{1} debe ser true o false": [
+  "{1} must be true or false",
+  "{1} 必须为 true 或 false"
+ ],
+ "{1}: solo archivos bajo AI/generaciones {2}": [
+  "{1}: only files under AI/generaciones {2}",
+  "{1}：仅限{2} AI/generaciones 下的文件"
+ ],
+ "esperando memoria o motor libre ({1})": [
+  "waiting for free memory or a free engine ({1})",
+  "正在等待空闲内存或引擎（{1}）"
+ ],
+ "clase: imagen o audio": [
+  "clase: image or audio",
+  "clase：图像或音频"
+ ],
+ "falta el peso «{1}» de Seed-VC": [
+  "the Seed-VC weight “{1}” is missing",
+  "缺少 Seed-VC 权重“{1}”"
+ ],
+ "falta la imagen de entrada": [
+  "the input image is missing",
+  "缺少输入图像"
+ ],
+ "falta la carpeta de salida": [
+  "the output folder is missing",
+  "缺少输出文件夹"
+ ],
+ "semilla debe ser cero o positiva": [
+  "semilla must be zero or positive",
+  "semilla 必须为零或正数"
+ ],
+ "imagen: PNG, JPEG o WebP": [
+  "image: PNG, JPEG or WebP",
+  "图像：PNG、JPEG 或 WebP"
+ ],
+ "solo componentes auxiliares": [
+  "auxiliary components only",
+  "仅限辅助组件"
+ ],
+ "solo safetensors": [
+  "safetensors only",
+  "仅限 safetensors"
+ ],
+ "grupo inexistente, caducado o usado": [
+  "the group doesn’t exist, has expired or was already used",
+  "该分组不存在、已过期或已使用"
+ ],
+ "activo: true o false": [
+  "activo: true or false",
+  "activo：true 或 false"
+ ],
+ "alternativa local a {1}": [
+  "a local alternative to {1}",
+  "{1} 的本地替代方案"
+ ],
+ "licencia ausente o desconocida": [
+  "missing or unknown license",
+  "许可证缺失或未知"
+ ],
+ "hash global ausente o mal formado": [
+  "the global hash is missing or malformed",
+  "全局哈希缺失或格式错误"
+ ],
+ "hash ausente, truncado o mal formado": [
+  "the hash is missing, truncated or malformed",
+  "哈希缺失、被截断或格式错误"
+ ],
+ "solo archivos regulares": [
+  "regular files only",
+  "仅限普通文件"
+ ],
+ "{1} generaciones de medida con {2}; hasta {4} a la vez, cada una espera memoria libre y no desplaza a nadie": [
+  "{1} measuring generations with {2}; up to {4} at a time, each one waits for free memory and doesn’t displace anyone",
+  "使用 {2} 进行 {1} 次测量生成；最多同时 {4} 次，每次都会等待可用内存，不会挤占其他任务"
+ ],
+ "{1} a la papelera {2}": [
+  "{1} to the Trash {2}",
+  "{1} 移到废纸篓{2}"
+ ],
+ "{1}: entero entre {2} y {3}, múltiplo de {4}, de la forma {5}k+{6}": [
+  "{1}: an integer between {2} and {3}, a multiple of {4}, of the form {5}k+{6}",
+  "{1}：{2} 到 {3} 之间的整数，为 {4} 的倍数，形式为 {5}k+{6}"
+ ],
+ "{1}: entero entre {2} y {3}, múltiplo de {4}": [
+  "{1}: an integer between {2} and {3}, a multiple of {4}",
+  "{1}：{2} 到 {3} 之间的整数，为 {4} 的倍数"
+ ],
+ "{1}: entero entre {2} y {3}, de la forma {4}k+{5}": [
+  "{1}: an integer between {2} and {3}, of the form {4}k+{5}",
+  "{1}：{2} 到 {3} 之间的整数，形式为 {4}k+{5}"
+ ],
+ "la receta del ejecutor no es JSON válido": [
+  "the runner’s recipe isn’t valid JSON",
+  "执行器的配方不是有效的 JSON"
+ ],
+ "cargando IDOL": [
+  "loading IDOL",
+  "正在加载 IDOL"
+ ],
+ "cargando TRELLIS.2": [
+  "loading TRELLIS.2",
+  "正在加载 TRELLIS.2"
+ ],
+ "familia desconocida": [
+  "unknown family",
+  "未知系列"
+ ],
+ "{1} (estado ilegible)": [
+  "{1} (unreadable state)",
+  "{1}（状态无法读取）"
+ ],
+ "FLF2V exige entradas_requeridas {1}": [
+  "FLF2V requires entradas_requeridas {1}",
+  "FLF2V 需要 entradas_requeridas {1}"
+ ],
+ "campos desconocidos: {1}": [
+  "unknown fields: {1}",
+  "未知字段：{1}"
+ ],
+ "campo desconocido": [
+  "unknown field",
+  "未知字段"
+ ],
+ "modo desconocido: {1}": [
+  "unknown mode: {1}",
+  "未知模式：{1}"
+ ],
+ "subgrafos demasiado anidados": [
+  "subgraphs nested too deeply",
+  "子图嵌套过深"
+ ],
+ "demasiados nodos": [
+  "too many nodes",
+  "节点过多"
+ ],
+ "estructura inesperada ({1})": [
+  "unexpected structure ({1})",
+  "结构异常（{1}）"
+ ],
+ "propiedad requerida ausente": [
+  "a required property is missing",
+  "缺少必需的属性"
+ ],
+ "chunk truncado": [
+  "truncated chunk",
+  "数据块被截断"
+ ],
+ "segmento truncado": [
+  "truncated segment",
+  "数据段被截断"
+ ],
+ "identificador repetido": [
+  "repeated identifier",
+  "标识符重复"
+ ],
+ "Arquitecturas verificadas: {1}": [
+  "Verified architectures: {1}",
+  "已验证的架构：{1}"
+ ],
+ "descarga fallida": [
+  "failed download",
+  "下载失败"
+ ],
+ "esperando memoria libre ({1})": [
+  "waiting for free memory ({1})",
+  "正在等待空闲内存（{1}）"
+ ],
+ "motor_version requiere motor": [
+  "motor_version requires motor",
+  "motor_version 需要 motor"
+ ],
+ "Preajuste desconocido: {1}": [
+  "Unknown preset: {1}",
+  "未知预设：{1}"
+ ],
+ "{1} usa otro modelo: {2} → {3}": [
+  "{1} uses another model: {2} → {3}",
+  "{1} 使用其他模型：{2} → {3}"
+ ],
+ "el runtime MFLUX no está instalado": [
+  "the MFLUX runtime isn’t installed",
+  "未安装 MFLUX 运行时"
+ ],
+ "IDOL por ComfyUI: una imagen de un objeto → Gaussian Splat 3D (.ply), con el fondo quitado por BiRefNet, como el flujo oficial 3d_idol_image_to_gaussian_splat.": [
+  "IDOL through ComfyUI: one image of an object → 3D Gaussian Splat (.ply), with the background removed by BiRefNet, like the official 3d_idol_image_to_gaussian_splat workflow.",
+  "通过 ComfyUI 运行的 IDOL：一张物体图像 → 3D 高斯泼溅（.ply），由 BiRefNet 去除背景，与官方工作流 3d_idol_image_to_gaussian_splat 相同。"
+ ],
+ "faltan componentes": [
+  "components are missing",
+  "缺少组件"
+ ],
+ "faltan componentes: {1}": [
+  "missing components: {1}",
+  "缺少组件：{1}"
+ ],
+ "primer audio listo": [
+  "first audio ready",
+  "首段音频已就绪"
+ ],
+ "batch_size debe ser ≥ 1": [
+  "batch_size must be ≥ 1",
+  "batch_size 必须 ≥ 1"
+ ],
+ "URL https ausente": [
+  "the https URL is missing",
+  "缺少 https URL"
+ ],
+ "segmento inexistente: {1}": [
+  "the segment doesn’t exist: {1}",
+  "分段不存在：{1}"
+ ],
+ "instala primero {1}": [
+  "install {1} first",
+  "请先安装 {1}"
+ ],
+ "{1}: debe ser finito": [
+  "{1}: it must be finite",
+  "{1}：必须是有限数"
+ ],
+ "Phonon 4.5M · 9 voces": [
+  "Phonon 4.5M · 9 voices",
+  "Phonon 4.5M · 9 种声音"
+ ],
+ "entradas: hasta {1} imágenes ({2})": [
+  "entradas: up to {1} images ({2})",
+  "entradas：最多 {1} 张图像（{2}）"
+ ],
+ "esta plantilla no usa: {1}": [
+  "this template doesn’t use: {1}",
+  "此模板不使用：{1}"
+ ],
+ "esta plantilla no parte de una construcción anterior": [
+  "this template doesn’t start from an earlier build",
+  "此模板不能基于先前的构建"
+ ],
+ "Sculta no dio la referencia de su lenguaje": [
+  "Sculta didn’t return its language reference",
+  "Sculta 未返回其语言参考"
+ ],
+ "tardó más de {1} s": [
+  "it took more than {1} s",
+  "耗时超过 {1} 秒"
+ ],
+ "Un modelo de texto construye el objeto por piezas y Brida lo revisa contra lo pedido, con imágenes o sin ellas.": [
+  "A text model builds the object from pieces, and Brida checks it against the request, with or without images.",
+  "文本模型用部件构建对象，Brida 对照要求进行检查，可带图像也可不带。"
+ ]
+}

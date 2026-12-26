@@ -1,0 +1,16 @@
+Lleva los modelos locales del catálogo a OpenCode y a DSH. Idempotente.
+
+mcode, OMP, Gentle Shell y Hermes «programar» ya tienen su sincronizador propio
+(mcode-config, omp-modelos, gentle-shell-config, programar-modelos). Este cubre los dos
+que se configuraban a mano:
+
+- OpenCode: mantiene al día el proveedor `local-herdr` de ~/.config/opencode/opencode.json,
+  servido por la instancia `mcode` de mcode-servidor (127.0.0.1:8790), si ya estaba. Nunca lo
+  crea: quien conecta OpenCode es Brida, desde Harnesses, y ahí se puede deshacer.
+- DSH (DeepSeek Harness): proveedor `dsh-local` en los perfiles desktop y tui de
+  ~/.dsh/profiles/*/cordis.patch.yml, servido por la instancia `dsh` (127.0.0.1:8798).
+  Se escribe entre los marcadores `# >>> locales:modelos` y `# <<< locales:modelos`.
+
+Fuente de verdad: ~/.minimax/modelos-locales.json (lo genera mcode-catalogo). La ventana
+que se anuncia es la que sirve el gestor (`ventana_harness`), no la teórica del modelo.
+Uso: modelos-harness-extra [--ver]

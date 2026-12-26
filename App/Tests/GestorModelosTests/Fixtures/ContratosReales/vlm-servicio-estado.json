@@ -1,0 +1,28 @@
+{
+  "version_contrato": 1,
+  "estado": "parado",
+  "url": null,
+  "cabecera_token": "X-Gestor-Token",
+  "token": null,
+  "modelo": null,
+  "pid": null,
+  "reposo_s": 300,
+  "guarda_contenido": false,
+  "modelos": [
+    {
+      "id": "inkling-2-mini",
+      "nombre": "Inkling 2 Mini",
+      "pico_gib": 21.6,
+      "nota": "el de más calidad que cabe junto a Inkling"
+    },
+    {
+      "id": "qwen3.5-0.8b",
+      "nombre": "Qwen3.5 0.8B",
+      "pico_gib": 2.7,
+      "nota": "rápido y ligero; describe peor"
+    }
+  ],
+  "defecto": "inkling-2-mini",
+  "aplazado": null,
+  "error": null
+}

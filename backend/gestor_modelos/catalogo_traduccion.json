@@ -1,0 +1,310 @@
+{
+ "version_catalogo": "2026-12-08-3",
+ "actualizado": "2026-12-08",
+ "fuente": "https://raw.githubusercontent.com/argosopentech/argospm-index/ff90de60728f7c1338ff6b75974e4c89b2442d22/index.json",
+ "indice_commit": "ff90de60728f7c1338ff6b75974e4c89b2442d22",
+ "licencias_declaradas": "https://community.libretranslate.com/t/model-licenses-for-argos-translate/2442",
+ "licencias_declaradas_fecha": "2026-11-21",
+ "runtime": {
+  "id": "argos",
+  "nombre": "Argos Translate",
+  "version": "1.11.0",
+  "licencia": "MIT",
+  "licencia_url": "https://github.com/argosopentech/argos-translate/blob/v1.11.0/README.md",
+  "url": "https://pypi.org/project/argostranslate/1.11.0/",
+  "bytes": 41551,
+  "sha256": "a89b42d82f40843900338f9ac60d4c82fda590b6898247f5d0c15d46731ca7df",
+  "hardware": "cpu-arm64",
+  "nota": "CTranslate2 en CPU; el adaptador de Argos lo ejecuta en un subproceso con sus datos dentro de Brida y no usa MPS.",
+  "lock": "argos_requisitos.lock"
+ },
+ "paquetes": [
+  {
+   "id": "es_en-1_9",
+   "origen": "es",
+   "destino": "en",
+   "tipo": "directo",
+   "motor": "argos",
+   "motor_version": "1.11.0",
+   "version": "1_9",
+   "revision": "argospm-index@ff90de60728f7c1338ff6b75974e4c89b2442d22:translate-es_en-1_9",
+   "licencia_codigo": "MIT",
+   "licencia_paquete": "CC-BY-4.0",
+   "licencia_fuente": "README.md del paquete: modelo OPUS-MT de origen con licencia CC-BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "atribucion": "OPUS-MT (Jörg Tiedemann y Santhosh Thottingal), paquetizado por Argos Open Tech; Stanza (Apache-2.0, The Board of Trustees of the Leland Stanford Junior University) para segmentar frases",
+   "procedencia": "argos-net v1; índice argospm fijado en ff90de60728f7c1338ff6b75974e4c89b2442d22",
+   "bytes": 285208831,
+   "sha256": "c54df2b62fceaf54a3ce5d97db6bf56efd7940063329f6778f4212d2acb370d4",
+   "url": "https://argos-net.com/v1/translate-es_en-1_9.argosmodel",
+   "estado": "disponible",
+   "causa": null,
+   "verificado": "2026-12-08",
+   "recursos": [
+    {
+     "ruta": "resources.json",
+     "url": "https://raw.githubusercontent.com/stanfordnlp/stanza-resources/6c91e03e9281e297a6d7a7d0649a6c7b642058da/resources_1.10.0.json",
+     "bytes": 434061,
+     "sha256": "3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0"
+    },
+    {
+     "ruta": "es/tokenize/combined.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-es/resolve/ab4c9ec6cd67f537f81706e5f2b9420bc9f063a6/models/tokenize/combined.pt",
+     "bytes": 664204,
+     "sha256": "39343c9c4d4d9c6533ced1201d172e4ce47d3f757ee4f7f0bb248d54e484d6ba"
+    },
+    {
+     "ruta": "es/mwt/combined.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-es/resolve/ab4c9ec6cd67f537f81706e5f2b9420bc9f063a6/models/mwt/combined.pt",
+     "bytes": 634165,
+     "sha256": "3e930b89ba7e2d17d894658edffff7a513e76ac32a2f04bd83e12d8a2e4e070c"
+    }
+   ]
+  },
+  {
+   "id": "en_es-1_0",
+   "origen": "en",
+   "destino": "es",
+   "tipo": "directo",
+   "motor": "argos",
+   "motor_version": "1.11.0",
+   "version": "1_0",
+   "revision": "argospm-index@ff90de60728f7c1338ff6b75974e4c89b2442d22:translate-en_es-1_0",
+   "licencia_codigo": "MIT",
+   "licencia_paquete": "CC0-1.0",
+   "licencia_fuente": "declaración del mantenedor en el foro oficial de LibreTranslate (21-11-2026, https://community.libretranslate.com/t/model-licenses-for-argos-translate/2442): el trabajo de entrenamiento y empaquetado se licencia CC0, igual que el código de Argos, que es MIT o CC0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "atribucion": "Argos Open Tech sobre datos Opus (OpenSubtitles, ParaCrawl y UNPC); Stanza (Apache-2.0, The Board of Trustees of the Leland Stanford Junior University) para segmentar frases",
+   "procedencia": "argos-net v1; índice argospm fijado en ff90de60728f7c1338ff6b75974e4c89b2442d22; licencia de la declaración del mantenedor, no incorporada al archivo",
+   "bytes": 87503191,
+   "sha256": "d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4",
+   "url": "https://argos-net.com/v1/translate-en_es-1_0.argosmodel",
+   "estado": "disponible",
+   "causa": null,
+   "verificado": "2026-12-08",
+   "recursos": [
+    {
+     "ruta": "resources.json",
+     "url": "https://raw.githubusercontent.com/stanfordnlp/stanza-resources/6c91e03e9281e297a6d7a7d0649a6c7b642058da/resources_1.10.0.json",
+     "bytes": 434061,
+     "sha256": "3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0"
+    },
+    {
+     "ruta": "en/tokenize/combined.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-en/resolve/92f1a846e29acaa866ed76e433ede3589115a2a9/models/tokenize/combined.pt",
+     "bytes": 650887,
+     "sha256": "6280da0f82125c267e22f5fb912c4e090cb02804232d17a2df9a174df7c8fef1"
+    },
+    {
+     "ruta": "en/mwt/combined.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-en/resolve/92f1a846e29acaa866ed76e433ede3589115a2a9/models/mwt/combined.pt",
+     "bytes": 509238,
+     "sha256": "5f7579111def1f6212c98fa8154ff964bf0eafb9218845ecfa3a1d5a931be237"
+    }
+   ]
+  },
+  {
+   "id": "pt_en-1_9",
+   "origen": "pt",
+   "destino": "en",
+   "tipo": "directo",
+   "motor": "argos",
+   "motor_version": "1.11.0",
+   "version": "1_9",
+   "revision": "argospm-index@ff90de60728f7c1338ff6b75974e4c89b2442d22:translate-pt_en-1_9",
+   "licencia_codigo": "MIT",
+   "licencia_paquete": "CC-BY-4.0",
+   "licencia_fuente": "README.md del paquete: modelo OPUS-MT de origen con licencia CC-BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "atribucion": "OPUS-MT (Jörg Tiedemann y Santhosh Thottingal), paquetizado por Argos Open Tech; Stanza (Apache-2.0, The Board of Trustees of the Leland Stanford Junior University) para segmentar frases",
+   "procedencia": "argos-net v1; índice argospm fijado en ff90de60728f7c1338ff6b75974e4c89b2442d22",
+   "bytes": 69447231,
+   "sha256": "ae76df6f650895c16f2b582065014fab496755ca846ecb19fae81d51f332a38e",
+   "url": "https://argos-net.com/v1/translate-pt_en-1_9.argosmodel",
+   "estado": "disponible",
+   "causa": null,
+   "verificado": "2026-12-08",
+   "recursos": [
+    {
+     "ruta": "resources.json",
+     "url": "https://raw.githubusercontent.com/stanfordnlp/stanza-resources/6c91e03e9281e297a6d7a7d0649a6c7b642058da/resources_1.10.0.json",
+     "bytes": 434061,
+     "sha256": "3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0"
+    },
+    {
+     "ruta": "pt/tokenize/bosque.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-pt/resolve/aba636f9ea30df0de113bca3ad53cdf1e7e484fd/models/tokenize/bosque.pt",
+     "bytes": 635710,
+     "sha256": "e26e2af825ba973f46273c2ef7d0e4f4a5a02288a4d3598e7e45b11e0d1324e8"
+    },
+    {
+     "ruta": "pt/mwt/bosque.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-pt/resolve/aba636f9ea30df0de113bca3ad53cdf1e7e484fd/models/mwt/bosque.pt",
+     "bytes": 597345,
+     "sha256": "824a4c385cbdfcaf9c0b7fc9060cdd6af77305aef0d2549f5fe4ad9911c0ccbf"
+    }
+   ]
+  },
+  {
+   "id": "en_pt-1_9",
+   "origen": "en",
+   "destino": "pt",
+   "tipo": "directo",
+   "motor": "argos",
+   "motor_version": "1.11.0",
+   "version": "1_9",
+   "revision": "argospm-index@ff90de60728f7c1338ff6b75974e4c89b2442d22:translate-en_pt-1_9",
+   "licencia_codigo": "MIT",
+   "licencia_paquete": "CC-BY-4.0",
+   "licencia_fuente": "README.md del paquete: modelo OPUS-MT de origen con licencia CC-BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "atribucion": "OPUS-MT (Jörg Tiedemann y Santhosh Thottingal), paquetizado por Argos Open Tech; Stanza (Apache-2.0, The Board of Trustees of the Leland Stanford Junior University) para segmentar frases",
+   "procedencia": "argos-net v1; índice argospm fijado en ff90de60728f7c1338ff6b75974e4c89b2442d22",
+   "bytes": 66179184,
+   "sha256": "0c5350a2fa5b923de1346edc0d42e08e38bab2e33cede3a0b9a48eb4281ad8a9",
+   "url": "https://argos-net.com/v1/translate-en_pt-1_9.argosmodel",
+   "estado": "disponible",
+   "causa": null,
+   "verificado": "2026-12-08",
+   "recursos": [
+    {
+     "ruta": "resources.json",
+     "url": "https://raw.githubusercontent.com/stanfordnlp/stanza-resources/6c91e03e9281e297a6d7a7d0649a6c7b642058da/resources_1.10.0.json",
+     "bytes": 434061,
+     "sha256": "3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0"
+    },
+    {
+     "ruta": "en/tokenize/combined.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-en/resolve/92f1a846e29acaa866ed76e433ede3589115a2a9/models/tokenize/combined.pt",
+     "bytes": 650887,
+     "sha256": "6280da0f82125c267e22f5fb912c4e090cb02804232d17a2df9a174df7c8fef1"
+    },
+    {
+     "ruta": "en/mwt/combined.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-en/resolve/92f1a846e29acaa866ed76e433ede3589115a2a9/models/mwt/combined.pt",
+     "bytes": 509238,
+     "sha256": "5f7579111def1f6212c98fa8154ff964bf0eafb9218845ecfa3a1d5a931be237"
+    }
+   ]
+  },
+  {
+   "id": "fr_en-1_9",
+   "origen": "fr",
+   "destino": "en",
+   "tipo": "directo",
+   "motor": "argos",
+   "motor_version": "1.11.0",
+   "version": "1_9",
+   "revision": "argospm-index@ff90de60728f7c1338ff6b75974e4c89b2442d22:translate-fr_en-1_9",
+   "licencia_codigo": "MIT",
+   "licencia_paquete": "CC-BY-4.0",
+   "licencia_fuente": "README.md del paquete: modelo OPUS-MT de origen con licencia CC-BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "atribucion": "OPUS-MT (Jörg Tiedemann y Santhosh Thottingal), paquetizado por Argos Open Tech; Stanza (Apache-2.0, The Board of Trustees of the Leland Stanford Junior University) para segmentar frases",
+   "procedencia": "argos-net v1; índice argospm fijado en ff90de60728f7c1338ff6b75974e4c89b2442d22",
+   "bytes": 66585033,
+   "sha256": "3b3052fee6bb1e8e8e632a26a723eb2a2c7710dfe73ba61ffd9b83e85d4f14c1",
+   "url": "https://argos-net.com/v1/translate-fr_en-1_9.argosmodel",
+   "estado": "disponible",
+   "causa": null,
+   "verificado": "2026-12-08",
+   "recursos": [
+    {
+     "ruta": "resources.json",
+     "url": "https://raw.githubusercontent.com/stanfordnlp/stanza-resources/6c91e03e9281e297a6d7a7d0649a6c7b642058da/resources_1.10.0.json",
+     "bytes": 434061,
+     "sha256": "3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0"
+    },
+    {
+     "ruta": "fr/tokenize/combined.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-fr/resolve/4f9115af42caccc9be3f9b5ed7e3fe223e665451/models/tokenize/combined.pt",
+     "bytes": 664944,
+     "sha256": "a176ca2901b2d541826d17fd436258c326fd2c640ef7d2df7eaf639e5d4aa34b"
+    },
+    {
+     "ruta": "fr/mwt/combined.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-fr/resolve/4f9115af42caccc9be3f9b5ed7e3fe223e665451/models/mwt/combined.pt",
+     "bytes": 544913,
+     "sha256": "b371696d3b9f5d6a33cf9984b0109cefa6eb62eeea0eb9a31611fc77e12cd0b3"
+    }
+   ]
+  },
+  {
+   "id": "en_fr-1_9",
+   "origen": "en",
+   "destino": "fr",
+   "tipo": "directo",
+   "motor": "argos",
+   "motor_version": "1.11.0",
+   "version": "1_9",
+   "revision": "argospm-index@ff90de60728f7c1338ff6b75974e4c89b2442d22:translate-en_fr-1_9",
+   "licencia_codigo": "MIT",
+   "licencia_paquete": "CC-BY-4.0",
+   "licencia_fuente": "README.md del paquete: modelo OPUS-MT de origen con licencia CC-BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "atribucion": "OPUS-MT (Jörg Tiedemann y Santhosh Thottingal), paquetizado por Argos Open Tech; Stanza (Apache-2.0, The Board of Trustees of the Leland Stanford Junior University) para segmentar frases",
+   "procedencia": "argos-net v1; índice argospm fijado en ff90de60728f7c1338ff6b75974e4c89b2442d22",
+   "bytes": 65472327,
+   "sha256": "3a65ed83364f4e7b06e30f9dd823db1934899ed3ce839e63f46dc7b09dc797b4",
+   "url": "https://argos-net.com/v1/translate-en_fr-1_9.argosmodel",
+   "estado": "disponible",
+   "causa": null,
+   "verificado": "2026-12-08",
+   "recursos": [
+    {
+     "ruta": "resources.json",
+     "url": "https://raw.githubusercontent.com/stanfordnlp/stanza-resources/6c91e03e9281e297a6d7a7d0649a6c7b642058da/resources_1.10.0.json",
+     "bytes": 434061,
+     "sha256": "3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0"
+    },
+    {
+     "ruta": "en/tokenize/combined.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-en/resolve/92f1a846e29acaa866ed76e433ede3589115a2a9/models/tokenize/combined.pt",
+     "bytes": 650887,
+     "sha256": "6280da0f82125c267e22f5fb912c4e090cb02804232d17a2df9a174df7c8fef1"
+    },
+    {
+     "ruta": "en/mwt/combined.pt",
+     "url": "https://huggingface.co/stanfordnlp/stanza-en/resolve/92f1a846e29acaa866ed76e433ede3589115a2a9/models/mwt/combined.pt",
+     "bytes": 509238,
+     "sha256": "5f7579111def1f6212c98fa8154ff964bf0eafb9218845ecfa3a1d5a931be237"
+    }
+   ]
+  },
+  {
+   "id": "es_pt-pivote-en",
+   "origen": "es",
+   "destino": "pt",
+   "tipo": "pivote",
+   "segmentos": [
+    "es_en-1_9",
+    "en_pt-1_9"
+   ],
+   "motor": "argos",
+   "motor_version": "1.11.0",
+   "version": "1",
+   "revision": "argospm-index@ff90de60728f7c1338ff6b75974e4c89b2442d22:es_en-1_9+en_pt-1_9",
+   "licencia_codigo": "MIT",
+   "licencia_paquete": "CC-BY-4.0",
+   "licencia_fuente": "cada segmento declara su licencia en su propio README.md",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "atribucion": "OPUS-MT (Jörg Tiedemann y Santhosh Thottingal), paquetizado por Argos Open Tech; Stanza (Apache-2.0, The Board of Trustees of the Leland Stanford Junior University) para segmentar frases",
+   "procedencia": "pivote por inglés con dos paquetes argospm fijados en ff90de60728f7c1338ff6b75974e4c89b2442d22",
+   "bytes": null,
+   "sha256": null,
+   "url": null,
+   "estado": "disponible",
+   "causa": null,
+   "verificado": "2026-12-08"
+  }
+ ],
+ "verificado": "2026-12-08",
+ "stanza": {
+  "version": "1.15.1",
+  "recursos_version": "1.10.0",
+  "licencia": "Apache-2.0",
+  "titular": "The Board of Trustees of the Leland Stanford Junior University",
+  "licencia_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "nota": "Los recursos de Stanza se descargan con el paquete (URL fijadas por commit, bytes y SHA-256) a stanza/ dentro de la versión instalada: el paquete original trae un resources.json y un tokenizador de una versión anterior que Stanza no carga, y sin ellos Argos los descargaría en cada traducción."
+ }
+}

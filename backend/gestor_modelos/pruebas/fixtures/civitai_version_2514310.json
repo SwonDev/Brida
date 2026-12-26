@@ -1,0 +1,118 @@
+{
+ "id": 2514310,
+ "modelId": 827184,
+ "name": "v16.0",
+ "nsfwLevel": 60,
+ "createdAt": "2025-12-18T08:44:16.977Z",
+ "updatedAt": "2026-04-23T07:09:38.724Z",
+ "status": "Published",
+ "publishedAt": "2025-12-18T09:16:12.062Z",
+ "trainedWords": [],
+ "trainingStatus": null,
+ "trainingDetails": null,
+ "baseModel": "Illustrious",
+ "baseModelType": "Standard",
+ "description": null,
+ "uploadType": "Created",
+ "usageControl": "Download",
+ "licensingFee": null,
+ "paidAccess": null,
+ "air": "urn:air:sdxl:checkpoint:civitai:827184@2514310",
+ "stats": {
+  "downloadCount": 249023,
+  "thumbsUpCount": 15434
+ },
+ "model": {
+  "name": "WAI-illustrious-SDXL",
+  "type": "Checkpoint",
+  "nsfw": true,
+  "poi": false
+ },
+ "files": [
+  {
+   "id": 2402203,
+   "sizeKB": 6775430.353515625,
+   "name": "WAI-Nsfw-Illustrious-16.safetensors",
+   "overrideName": null,
+   "type": "Model",
+   "pickleScanResult": "Success",
+   "pickleScanMessage": "No Pickle imports",
+   "virusScanResult": "Success",
+   "virusScanMessage": null,
+   "scannedAt": "2025-12-18T09:12:13.798",
+   "metadata": {
+    "format": "SafeTensor",
+    "size": "pruned",
+    "fp": "fp16"
+   },
+   "hashes": {
+    "AutoV1": "4748A7F6",
+    "AutoV2": "A5F58EB1C3",
+    "SHA256": "A5F58EB1C33616C4F06BCA55AF39876A7B817913CD829CAA8ACB111B770C85CC",
+    "CRC32": "DAEE95B7",
+    "BLAKE3": "1A411D9BF3E6C3BEEC249DCF442D0DEDE5E30B7BA30C15D0A5A9C256E6100CC8",
+    "AutoV3": "22D8CB95B807",
+    "SHA256_12": "A5F58EB1C336"
+   },
+   "primary": true,
+   "downloadUrl": "https://civitai.com/api/download/models/2514310?fileId=2402203"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/20ad2af3-9598-47ed-ad77-d09848a334f2/original=true/114266623.jpeg",
+   "nsfwLevel": 1,
+   "width": 1536,
+   "height": 2040,
+   "hash": "UNGm[Zx]59RPLgX8ohs.0znirWxa_MniRjM|",
+   "type": "image",
+   "metadata": {
+    "hash": "UNGm[Zx]59RPLgX8ohs.0znirWxa_MniRjM|",
+    "size": 3553735,
+    "width": 1536,
+    "height": 2040,
+    "nsfwLevelReason": "Knights Vote"
+   },
+   "minor": false,
+   "poi": false,
+   "meta": {
+    "Eta": "0.67",
+    "RNG": "NV",
+    "ENSD": "31337",
+    "Size": "1024x1360",
+    "seed": 2073075463,
+    "Model": "WAI-Nsfw-Illustrious-16",
+    "steps": 30,
+    "hashes": {
+     "model": "a5f58eb1c3"
+    },
+    "prompt": "1girl, hatsune miku, dress, long hair, jewelry, white dress, blue eyes, necklace, bubble, solo, underwater, hair between eyes, looking at viewer, bangs, blue hair, bow, reaching towards viewer, blue theme, air bubble, hair bow, collarbone, floating hair, frills, twintails, blurry foreground, frilled dress, off-shoulder dress, bare shoulders, blurry, very long hair\n,masterpiece,best quality,amazing quality,",
+    "Version": "v1.10.1-92-g6685e532d",
+    "sampler": "Euler a",
+    "cfgScale": 7,
+    "clipSkip": 2,
+    "resources": [
+     {
+      "hash": "a5f58eb1c3",
+      "name": "WAI-Nsfw-Illustrious-16",
+      "type": "model"
+     }
+    ],
+    "Model hash": "a5f58eb1c3",
+    "Hires steps": "20",
+    "Hires upscale": "1.5",
+    "Schedule type": "Automatic",
+    "Hires upscaler": "R-ESRGAN 4x+ Anime6B",
+    "negativePrompt": "bad quality,worst quality,worst detail,sketch,censor,",
+    "Denoising strength": "0.5",
+    "Discard penultimate sigma": "True"
+   },
+   "availability": "Public",
+   "hasMeta": true,
+   "hasPositivePrompt": true,
+   "onSite": false,
+   "remixOfId": null
+  }
+ ],
+ "downloadUrl": "https://civitai.com/api/download/models/2514310"
+}

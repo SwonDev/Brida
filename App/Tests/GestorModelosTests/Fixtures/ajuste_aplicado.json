@@ -1,0 +1,21 @@
+{
+  "version_contrato": 1,
+  "accion": "contexto",
+  "estado": "aplicado",
+  "cambios": ["Cambio de contexto: 8192"],
+  "efectos": ["Cambio persistente confirmado"],
+  "propagacion": {
+    "automatizacion": "ai.gestor-modelos-app.modelos-autodetectar → modelos-sincronizar",
+    "estado": "desconocido",
+    "destinos": ["harnesses locales"],
+    "iniciada_por_app": false
+  },
+  "requiere_confirmacion": true,
+  "confirmacion": {
+    "requerida": true,
+    "huella": "huella-t18-contexto-8192",
+    "confirmado": true
+  },
+  "salida": ["contexto fijado"],
+  "error": null
+}

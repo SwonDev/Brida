@@ -1,0 +1,153 @@
+{
+ "avisos": {
+  "comparativa:programada:llamacpp,qwegn:2026-11-26": {
+   "texto": "Comparativa programada para hy4-flash, inkling-2-mini, qwen2.5-0.5b-instruct: llamacpp b12778, qwegn 0.43.2. Se ejecutará en la próxima ventana ociosa y el mejor motor se elige solo.",
+   "desde": 1795692196.275462
+  },
+  "comparativa:programada:llamacpp:2026-11-26": {
+   "texto": "Comparativa programada para hy4-flash, inkling-2-mini, qwen2.5-0.5b-instruct: llamacpp b12800. Se ejecutará en la próxima ventana ociosa y el mejor motor se elige solo.",
+   "desde": 1795713647.6270988
+  },
+  "comparativa:programada:acestep,llamacpp:2026-11-26": {
+   "texto": "Comparativa programada para hy4-flash, inkling-2-mini, qwen2.5-0.5b-instruct: acestep v0.1.8, llamacpp b12782. Se ejecutará en la próxima ventana ociosa y el mejor motor se elige solo.",
+   "desde": 1795705546.2563698
+  },
+  "comparativa:programada:llamacpp:2026-11-27": {
+   "texto": "Comparativa programada para hy4-flash, inkling-2-mini, qwen2.5-0.5b-instruct: llamacpp b12818. Se ejecutará en la próxima ventana ociosa y el mejor motor se elige solo.",
+   "desde": 1795802217.257185
+  },
+  "pruebas_pesadas:agotado:magnitude": {
+   "texto": "«Qwen3.8 Flash Next Q2_0 con Magnitude (benchmark corto)» no se completó tras 2 intentos (guardia reforzada: memoria libre 4.4 GiB < 22.0 GiB (suelo 16.0)); no se reintenta solo. Revisar a mano.",
+   "desde": 1796133687.991477
+  },
+  "pruebas_pesadas:sesion:2026-11-27 14:10:46": {
+   "texto": "wan14b: cancelado (pico 6.9 GiB), apareció trabajo ajeno (agente o worker): se libera la máquina; ventana cerrada: hay 2 proceso(s) de agente trabajando",
+   "desde": 1795788788.611402
+  },
+  "comparativa:programada:llamacpp:2026-11-28": {
+   "texto": "Comparativa programada para hy4-flash, inkling-2-mini, qwen2.5-0.5b-instruct: llamacpp b12843. Se ejecutará en la próxima ventana ociosa y el mejor motor se elige solo.",
+   "desde": 1796042662.9090781
+  },
+  "comparativa:programada:ollama:2026-11-28": {
+   "texto": "Comparativa programada para inkling-2-mini: ollama v0.40.19. Se ejecutará en la próxima ventana ociosa y el mejor motor se elige solo.",
+   "desde": 1796036285.953516
+  },
+  "pruebas_pesadas:sesion:2026-11-30 11:14:03": {
+   "texto": "⚠️ recarga de chats incompleta; wan14b: cancelado (pico 6.5 GiB), apareció trabajo ajeno (agente o worker): se libera la máquina; h3video: cancelado (pico 11.7 GiB), apareció trabajo ajeno (agente o worker): se libera la máquina; comparativa:inkling-2-mini: aplazado, aplazada: un chat volvió a cargarse (inkling-2-mini); ventana cerrada: hacen falta 107 GiB y quedan 95 bajo el t",
+   "desde": 1796037684.516257
+  },
+  "comparativa:aplazada:comparativa:inkling-2-mini:1796037682": {
+   "texto": "inkling-2-mini: aplazada: un chat volvió a cargarse (inkling-2-mini)",
+   "desde": 1796037682.3428009
+  },
+  "pruebas_pesadas:agotado:wan14b": {
+   "texto": "«Wan 2.2 A14B texto a vídeo a 10 pasos (fp8, dos modelos)» no se completó tras 2 intentos (apareció trabajo ajeno (agente o worker): se libera la máquina); no se reintenta solo. Revisar a mano.",
+   "desde": 1796133688.225914
+  },
+  "pruebas_pesadas:agotado:h3video": {
+   "texto": "«MiniMax H3 texto a vídeo con audio (int8, guardado en galería)» no se completó tras 2 intentos (apareció trabajo ajeno (agente o worker): se libera la máquina); no se reintenta solo. Revisar a mano.",
+   "desde": 1796133688.4560041
+  },
+  "pruebas_pesadas:agotado:comparativa:inkling-2-mini": {
+   "texto": "«Comparativa de motores de inkling-2-mini» no se completó tras 2 intentos (aplazada: un chat volvió a cargarse (inkling-2-mini)); no se reintenta solo. Revisar a mano.",
+   "desde": 1796133688.6774468
+  },
+  "pruebas_pesadas:sesion:2026-11-30 11:31:29": {
+   "texto": "⚠️ recarga de chats incompleta; comparativa:hy4-flash: aplazado, aplazada: un chat volvió a cargarse (inkling-2-mini); comparativa:qwen2.5-0.5b-instruct: aplazado, aplazada: un chat volvió a cargarse (inkling-2-mini); chats: inkling-2-mini recargado",
+   "desde": 1796038702.0932941
+  },
+  "comparativa:aplazada:comparativa:hy4-flash:1796038699": {
+   "texto": "hy4-flash: aplazada: un chat volvió a cargarse (inkling-2-mini)",
+   "desde": 1796038699.305693
+  },
+  "comparativa:aplazada:comparativa:qwen2.5-0.5b-instruct:1796038700": {
+   "texto": "qwen2.5-0.5b-instruct: aplazada: un chat volvió a cargarse (inkling-2-mini)",
+   "desde": 1796038700.398114
+  },
+  "comparativa:programada:splash:2026-11-29": {
+   "texto": "Comparativa programada para inkling-2-mini: splash 1.7.4. Se ejecutará en la próxima ventana ociosa y el mejor motor se elige solo.",
+   "desde": 1796047226.30654
+  },
+  "comparativa:programada:llamacpp:2026-11-29": {
+   "texto": "Comparativa programada para hy4-flash, inkling-2-mini, qwen2.5-0.5b-instruct: llamacpp b12849. Se ejecutará en la próxima ventana ociosa y el mejor motor se elige solo.",
+   "desde": 1796130308.081058
+  },
+  "pruebas_pesadas:sesion:2026-12-01 10:08:00": {
+   "texto": "comparativa:hy4-flash: medido; ventana cerrada: hay 1 proceso(s) de generación o descarga",
+   "desde": 1796120229.59763
+  },
+  "comparativa:resultado:comparativa:hy4-flash:1796120228": {
+   "texto": "hy4-flash: sin cambio: omlx: sin las celdas de 128K; llamacpp: sin las celdas de 128K",
+   "desde": 1796120228.071757
+  },
+  "pruebas_pesadas:sesion:2026-12-01 10:24:20": {
+   "texto": "comparativa:qwen2.5-0.5b-instruct: medido",
+   "desde": 1796120683.8856692
+  },
+  "comparativa:resultado:comparativa:qwen2.5-0.5b-instruct:1796120683": {
+   "texto": "qwen2.5-0.5b-instruct: sin cambio: mlx-serve: sin las celdas de 128K; llamacpp: sin las celdas de 128K",
+   "desde": 1796120683.688951
+  },
+  "comparativa:programada:llamacpp,qwegn,strata:2026-11-29": {
+   "texto": "Comparativa programada para hy4-flash, inkling-2-mini, qwen2.5-0.5b-instruct, qwen3.8-flash-next: llamacpp b12847, qwegn 0.47.0, strata 0.1.70. Se ejecutará en la próxima ventana ociosa y el mejor motor se elige solo.",
+   "desde": 1796122044.041441
+  },
+  "pruebas_pesadas:sesion:2026-12-01 10:49:04": {
+   "texto": "comparativa:qwen3.8-flash-next: medido",
+   "desde": 1796125235.915612
+  },
+  "comparativa:resultado:comparativa:qwen3.8-flash-next:1796125235": {
+   "texto": "qwen3.8-flash-next: sin cambio: el motor actual (strata) sigue siendo el mejor: strata 0.727; magnitude: pierde la visión que sí tiene strata",
+   "desde": 1796125235.6689012
+  }
+ },
+ "servicios": {
+  "hy4-flash": {
+   "fallos": 0
+  },
+  "qwen3.8-flash-next": {
+   "fallos": 0
+  },
+  "inkling-2-mini": {
+   "fallos": 0,
+   "caida_vista": 1795796615
+  },
+  "sensenova-loop-9b": {
+   "fallos": 0
+  },
+  "inkling-2-mini-afinado": {
+   "fallos": 0
+  },
+  "qwen3.5-0.8b": {
+   "fallos": 0
+  },
+  "qwen2.5-0.5b-instruct": {
+   "fallos": 0
+  },
+  "qwen2.5-0.5b-instruct-4bit": {
+   "fallos": 0
+  },
+  "smollm2-135m-instruct": {
+   "fallos": 0
+  },
+  "ternary-bonsai-2.5-27b": {
+   "fallos": 0
+  },
+  "hy-mt3-30b-a3b": {
+   "fallos": 0
+  }
+ },
+ "ultima": 1796133750.4003751,
+ "sueltos": [],
+ "presion_seguida": 0,
+ "memoria": {
+  "presion": 1,
+  "swap": {
+   "usado_gib": 0.0,
+   "total_gib": 0.0
+  },
+  "fecha": 1796133749.525433
+ },
+ "precargas": {},
+ "pendientes_reintento": 1795629486.521186
+}

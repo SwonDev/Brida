@@ -1,0 +1,69 @@
+{
+  "version_contrato": 1,
+  "estado": "preparado",
+  "tipo": "reparacion",
+  "plan_id": "NSW8gKim3gPTRixqQER4jourFjWZP-BX",
+  "expira_en": "2026-12-01T10:04:48+00:00",
+  "huella": "sha256:cb7214c073325d85ff4758bd4c0a41e127ea9919665d7186b2ce9dacd21f17cb",
+  "diagnostico": {
+    "id": "permisos:4eda1f037c4f6780",
+    "codigo": "permisos",
+    "titulo": "Permisos del estado",
+    "severidad": "aviso",
+    "datos": {
+      "tipo": "carpeta",
+      "ruta": "/Volumes/DiscoTrabajo/DATOS_ANTIGUOS/Brida/tmp/pruebas-gestor/fixtures-asis01b-real/estado",
+      "modo_actual": 493,
+      "modo_esperado": 448,
+      "modo_actual_texto": "0o755",
+      "resumen": "la carpeta de estado"
+    },
+    "causa_probable": "el estado del gestor tiene permisos de grupo u otros: debería ser 0700 en carpetas y 0600 en archivos",
+    "objetivo": {
+      "tipo": "permisos",
+      "ruta": "/Volumes/DiscoTrabajo/DATOS_ANTIGUOS/Brida/tmp/pruebas-gestor/fixtures-asis01b-real/estado",
+      "modo_actual": 493,
+      "modo_esperado": 448
+    },
+    "huella": "sha256:8d89d74306de8e7fcb59dba3be2a3b8ac54c5c69642ad2017ff334e87229539f",
+    "aviso": {
+      "texto": "Permisos del estado: la carpeta de estado",
+      "severidad": "aviso",
+      "origen": "asistente",
+      "accion": "arreglar:permisos:4eda1f037c4f6780"
+    }
+  },
+  "pasos": [
+    {
+      "orden": 1,
+      "accion": "permisos.corregir",
+      "resumen": "Dejar /Volumes/DiscoTrabajo/DATOS_ANTIGUOS/Brida/tmp/pruebas-gestor/fixtures-asis01b-real/estado en 0o700 (antes 0o755)",
+      "datos": {
+        "ruta": "/Volumes/DiscoTrabajo/DATOS_ANTIGUOS/Brida/tmp/pruebas-gestor/fixtures-asis01b-real/estado",
+        "modo_actual": 493,
+        "modo_esperado": 448
+      }
+    }
+  ],
+  "deshace": [
+    {
+      "orden": 1,
+      "accion": "permisos.restaurar",
+      "resumen": "Devolver los permisos anteriores (0o755)",
+      "datos": {
+        "ruta": "/Volumes/DiscoTrabajo/DATOS_ANTIGUOS/Brida/tmp/pruebas-gestor/fixtures-asis01b-real/estado",
+        "modo_actual": 493,
+        "modo_esperado": 448
+      }
+    }
+  ],
+  "verificacion": "los permisos efectivos son los esperados",
+  "reversible": true,
+  "requiere_confirmacion": true,
+  "confirmacion": {
+    "requerida": true,
+    "huella": "sha256:cb7214c073325d85ff4758bd4c0a41e127ea9919665d7186b2ce9dacd21f17cb",
+    "confirmado": false
+  },
+  "error": null
+}

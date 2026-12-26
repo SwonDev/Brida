@@ -1,0 +1,332 @@
+{
+ "id": "ideogram46-edicion",
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "imagen",
+ "modo": "img2img",
+ "familias": [
+  "ideogram46"
+ ],
+ "descripcion": "Ideogram 4.6: cambia una imagen con una instrucción escrita y deja igual lo que no se pide tocar, como el flujo oficial image_ideogram_4_6_image_edit de ComfyUI. El resultado conserva el tamaño, así que se puede seguir editando en varias vueltas.",
+ "admite_negativo": false,
+ "carpeta_modelo": "diffusion_models",
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": false,
+ "nodo_checkpoint": "1",
+ "entradas_requeridas": [
+  "imagen"
+ ],
+ "modelo_oficial": {
+  "nombre": "Ideogram 4.6",
+  "archivo": "ideogram_4.6_int8_convrot.safetensors",
+  "carpeta": "diffusion_models",
+  "repo": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+  "ruta": "diffusion_models/ideogram_4.6_int8_convrot.safetensors",
+  "revision": "d93b2476272e07ca999f8931ed950b7d8691c2ac",
+  "bytes": 9588217306,
+  "licencia": {
+   "nombre": "Ideogram 4.6 Non-Commercial",
+   "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+   "uso_comercial": "no",
+   "acceso": true
+  }
+ },
+ "componentes": {
+  "codificador": {
+   "carpeta": "text_encoders",
+   "oficiales": [
+    "qwen3vl_8b_int8_convrot.safetensors"
+   ],
+   "te_modelo": "QWEN3VL_8B"
+  },
+  "vae": {
+   "carpeta": "vae",
+   "oficiales": [
+    "flux2-vae.safetensors"
+   ],
+   "firma_forma": "20dc95ac878d4adcdc439d9a"
+  },
+  "redactor": {
+   "carpeta": "loras",
+   "oficiales": [
+    "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors"
+   ],
+   "revision": "d93b2476272e07ca999f8931ed950b7d8691c2ac"
+  }
+ },
+ "parametros": {
+  "megapixeles": {
+   "tipo": "de_entrada",
+   "entrada": "imagen",
+   "min": 0.25,
+   "max": 2.25
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 60,
+   "defecto": 12
+  },
+  "sampler": {
+   "tipo": "lista",
+   "valores": [
+    "euler",
+    "res_multistep",
+    "dpmpp_2m",
+    "uni_pc"
+   ],
+   "defecto": "euler"
+  },
+  "redactar": {
+   "tipo": "booleano",
+   "defecto": true
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ },
+ "flujo_oficial": "image_ideogram_4_6_image_edit",
+ "grafo": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "$modelo",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "$codificador",
+    "type": "ideogram4",
+    "device": "default"
+   }
+  },
+  "3": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$vae"
+   }
+  },
+  "4": {
+   "class_type": "LoraLoader",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "clip": [
+     "2",
+     0
+    ],
+    "lora_name": "$redactor",
+    "strength_model": 0.0,
+    "strength_clip": 1.0
+   }
+  },
+  "5": {
+   "class_type": "Ideogram46MagicPrompt",
+   "inputs": {
+    "clip": [
+     "4",
+     1
+    ],
+    "prompt": "$prompt",
+    "width": [
+     "18",
+     0
+    ],
+    "height": [
+     "18",
+     1
+    ],
+    "seed": "$seed",
+    "max_length": 8192,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8,
+    "images.image1": [
+     "17",
+     0
+    ]
+   }
+  },
+  "6": {
+   "class_type": "ComfySwitchNode",
+   "inputs": {
+    "switch": "$redactar",
+    "on_false": "$prompt",
+    "on_true": [
+     "5",
+     0
+    ]
+   }
+  },
+  "7": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": [
+     "6",
+     0
+    ],
+    "clip": [
+     "2",
+     0
+    ]
+   }
+  },
+  "8": {
+   "class_type": "KSamplerSelect",
+   "inputs": {
+    "sampler_name": "$sampler"
+   }
+  },
+  "9": {
+   "class_type": "RandomNoise",
+   "inputs": {
+    "noise_seed": "$seed"
+   }
+  },
+  "10": {
+   "class_type": "Ideogram4Scheduler",
+   "inputs": {
+    "steps": "$pasos",
+    "width": [
+     "18",
+     0
+    ],
+    "height": [
+     "18",
+     1
+    ],
+    "mu": 1.25,
+    "std": 2.25,
+    "alpha": 0.25
+   }
+  },
+  "11": {
+   "class_type": "BasicGuider",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "conditioning": [
+     "19",
+     0
+    ]
+   }
+  },
+  "13": {
+   "class_type": "SamplerCustomAdvanced",
+   "inputs": {
+    "noise": [
+     "9",
+     0
+    ],
+    "guider": [
+     "11",
+     0
+    ],
+    "sampler": [
+     "8",
+     0
+    ],
+    "sigmas": [
+     "10",
+     0
+    ],
+    "latent_image": [
+     "19",
+     2
+    ]
+   }
+  },
+  "14": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "13",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ]
+   }
+  },
+  "15": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "20",
+     0
+    ],
+    "filename_prefix": "$prefijo"
+   }
+  },
+  "16": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "$imagen"
+   }
+  },
+  "17": {
+   "class_type": "ImageScaleToTotalPixels",
+   "inputs": {
+    "image": [
+     "16",
+     0
+    ],
+    "upscale_method": "lanczos",
+    "megapixels": "$megapixeles",
+    "resolution_steps": 32
+   }
+  },
+  "18": {
+   "class_type": "GetImageSize",
+   "inputs": {
+    "image": [
+     "17",
+     0
+    ]
+   }
+  },
+  "19": {
+   "class_type": "ReferenceMultiLatent",
+   "inputs": {
+    "positive": [
+     "7",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ],
+    "resolution": "keep resolution",
+    "images.image0": [
+     "17",
+     0
+    ]
+   }
+  },
+  "20": {
+   "class_type": "Ideogram46Snapback",
+   "inputs": {
+    "image": [
+     "14",
+     0
+    ],
+    "reference": [
+     "17",
+     0
+    ],
+    "change_threshold": 15.0,
+    "blur": 8.0,
+    "feather": 60.0,
+    "shade_match": true
+   }
+  }
+ }
+}

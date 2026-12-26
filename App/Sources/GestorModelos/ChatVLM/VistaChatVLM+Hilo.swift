@@ -1,0 +1,378 @@
+//
+//  VistaChatVLM+Hilo.swift — los mensajes de la conversación
+//
+//  El hilo va sobre el mismo lienzo que el resto de Brida. Lo de la persona va en un bloque a la derecha; la
+//  respuesta, a todo el ancho de la columna y sin borde, para que el código y las tablas sean lo único que lo lleva;
+//  donde el fondo se nota, sobre su plano de lectura. Cada estado se dice una vez y dentro del hilo.
+//
+
+import GestorModelosCore
+import SwiftUI
+
+extension VistaChatVLM {
+    /// Ancho de un párrafo; el código y las tablas usan la columna entera.
+    static let anchoParrafo = VistaMarkdownChatVLM.anchoParrafo
+
+    var hilo: some View {
+        ScrollView(.vertical) {
+            LazyVStack(alignment: .leading, spacing: Estilo.espacioSeccion) {
+                ForEach(almacen.conversacionActiva?.mensajes.filter(\.visibleEnChat) ?? []) { mensaje in
+                    Group {
+                        if mensaje.rol == .usuario { mensajePersona(mensaje) } else { respuesta(mensaje) }
+                    }
+                    .id(mensaje.id)
+                    // La pregunta sube desde el cuadro. La respuesta ya estaba a la vista mientras se escribía:
+                    // al guardarse ocupa su sitio sin volver a entrar.
+                    .transition(mensaje.rol == .usuario ? .asymmetric(insertion: .aviso(reducir: reducir), removal: AnyTransition(SaleEnSeco())) : .identity)
+                }
+                if almacen.streaming { respuestaEnCurso.id("chat-stream") }
+                if case let .error(motivo) = almacen.estado { fallo(motivo.texto).id("chat-error") }
+                // Herramientas y tarjetas del turno, justo debajo de la respuesta que las pide.
+                if VistaHerramientasChatVLM.tieneAlgo(almacen) { VistaHerramientasChatVLM(almacen: almacen) }
+            }
+            // Solo se anima la pregunta que se manda. Al guardarse la respuesta, el relevo es seco: con animación, la que se
+            // iba y la guardada se leían una encima de otra. Cambiar de conversación tampoco arrastra nada.
+            .transaction(value: almacen.conversacionActivaID) { $0.animation = nil }
+            .animation(MovimientoBrida.fundido(.estandar, reducir: reducir),
+                       value: almacen.conversacionActiva?.mensajes.count { $0.rol == .usuario })
+            .frame(maxWidth: Self.anchoColumna)
+            .padding(.horizontal, Estilo.espacioMargen)
+            .padding(.top, Estilo.espacioSeccion)
+            .frame(maxWidth: .infinity)
+        }
+        .barrasBrida()
+        // El hilo nace al abrir una conversación: empieza por lo último, no por el principio.
+        .defaultScrollAnchor(.bottom, for: .initialOffset)
+        .scrollPosition($posicionHilo)
+        .onScrollPhaseChange { _, fase in moviendoAMano = fase != .idle }
+        .onScrollGeometryChange(for: PlegadoCabecera.Medida.self) {
+            .init(bajado: $0.contentOffset.y + $0.contentInsets.top, contenido: $0.contentSize.height, visible: $0.containerSize.height)
+        } action: { antes, ahora in
+            let siguiente = PlegadoCabecera.siguiente(cabeceraRecogida, de: antes, a: ahora, aMano: moviendoAMano)
+            if siguiente != cabeceraRecogida { cabeceraRecogida = siguiente }
+        }
+        .onChange(of: almacen.conversacionActiva?.mensajes.count) { _, _ in bajarAlFinal() }
+        .onChange(of: almacen.respuestaEnCurso.count) { _, _ in bajarAlFinal() }
+        // El mensaje guardado sustituye a la respuesta en curso y mide otra cosa.
+        .onChange(of: almacen.streaming) { _, sigue in if !sigue { bajarAlFinal() } }
+    }
+
+    /// Al borde, no a un elemento: la altura de una respuesta larga se sabe después de pedirlo, sobre todo con la ventana
+    /// detrás, y el borde se sigue cuando cambia.
+    private func bajarAlFinal() { posicionHilo.scrollTo(edge: .bottom) }
+
+    // MARK: - Mensajes
+
+    private func mensajePersona(_ mensaje: MensajeConversacionVLM) -> some View {
+        VStack(alignment: .trailing, spacing: Estilo.espacioMicro) {
+            VStack(alignment: .leading, spacing: Estilo.espacioControl) {
+                if !mensaje.imagenes.isEmpty {
+                    FlujoBrida(espacio: Estilo.espacioControl) {
+                        ForEach(Array(mensaje.imagenes.enumerated()), id: \.element.id) { posicion, referencia in
+                            Button {
+                                interfaz.visorImagenes = VisorImagenesChatVLM(imagenes: mensaje.imagenes, indice: posicion)
+                            } label: {
+                                imagen(referencia)
+                            }
+                            .buttonStyle(EstiloBotonPlanoBrida())
+                            .tooltipBrida(TextosZona02a.t("chat.imagen.ampliar"))
+                            .accessibilityLabel(TextosZona02a.t("chat.imagen.ver", String(posicion + 1),
+                                                               String(mensaje.imagenes.count), referencia.nombre))
+                            .accessibilityHint(TextosZona02a.t("chat.imagen.ampliar"))
+                        }
+                    }
+                }
+                ForEach(mensaje.documentos) { documento in
+                    HStack(spacing: Estilo.espacioControl) {
+                        IconoPixel(.planificarDescarga).foregroundStyle(Estilo.textoSecundario).accessibilityHidden(true)
+                        Text(TextosZona02a.t("chat.documento.nombre", documento.etiquetaTipo, documento.nombre))
+                            .font(Estilo.descripcion).foregroundStyle(Estilo.textoEnfasis)
+                            .lineLimit(1).truncationMode(.middle)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(TextosZona02a.t("chat.documento.accesible", documento.etiquetaTipo, documento.nombre))
+                }
+                if !mensaje.texto.isEmpty {
+                    Text(verbatim: mensaje.texto)
+                        .font(Estilo.conversacion).foregroundStyle(Estilo.texto)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .seleccionBrida()
+                }
+            }
+            .padding(.horizontal, Estilo.espacioTarjeta)
+            .padding(.vertical, Estilo.espacioGrupo)
+            .background(Estilo.relleno, in: Estilo.forma(.panel))
+            .overlay { Estilo.forma(.panel).strokeBorder(Estilo.linea, lineWidth: Estilo.grosorLinea) }
+            acciones(de: mensaje).sinDibujoDetras()
+        }
+        .frame(maxWidth: Self.anchoParrafo, alignment: .trailing)
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(TextosZona02a.t("chat.mensaje.usuario"))
+    }
+
+    private func respuesta(_ mensaje: MensajeConversacionVLM) -> some View {
+        let ultima = almacen.conversacionActiva?.mensajes.last?.id == mensaje.id
+        return VStack(alignment: .leading, spacing: Estilo.espacioGrupo) {
+            planoDeRespuesta {
+                if let pensamiento = mensaje.razonamiento, !pensamiento.isEmpty {
+                    BloqueRazonamientoChatVLM(texto: pensamiento, tokensRazonamiento: mensaje.metricas?.tokensRazonamiento,
+                                              enCurso: false, abiertoInicialmente: almacen.desplegarRazonamientoEnCaptura)
+                }
+                if let pasos = mensaje.pasos {
+                    PasosAsistenteVista(
+                        pasos: ResumenPasosAsistente.alDia(pasos.pasos, vigentes: Set(almacen.confirmaciones.map(\.id))),
+                        segundos: pasos.segundos)
+                }
+                if !mensaje.texto.isEmpty {
+                    VistaMarkdownChatVLM(texto: mensaje.texto, clave: mensaje.id.uuidString,
+                                         copiado: copiado, copiar: copiarBloque)
+                }
+                if let busqueda = mensaje.busqueda { FuentesRespuestaVista(busqueda: busqueda) }
+                avisoFinal(mensaje, ultima: ultima)
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                acciones(de: mensaje)
+                if FilasMetricasChatVLM.muestranEn(harness: almacen.harness),
+                   !mensaje.texto.isEmpty || mensaje.tieneRazonamiento || mensaje.truncado {
+                    VistaMetricasRespuestaChatVLM(
+                        modelo: nombreModelo(almacen.conversacionActiva?.modelo ?? ""), metricas: mensaje.metricas)
+                }
+            }
+            .sinDibujoDetras()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(TextosZona02a.t("chat.mensaje.asistente"))
+    }
+
+    /// Lo que se lee de una respuesta, sobre un plano que no deja asomar el dibujo del fondo. Es el mismo mientras se
+    /// escribe y al acabar: el relevo no mueve nada.
+    private func planoDeRespuesta(@ViewBuilder _ contenido: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: Estilo.espacioGrupo, content: contenido)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, Estilo.espacioMicro)
+            .planoDeLectura()
+    }
+
+    /// Por qué una respuesta no está entera, si no lo está.
+    @ViewBuilder
+    private func avisoFinal(_ mensaje: MensajeConversacionVLM, ultima: Bool) -> some View {
+        if mensaje.agotadoRazonando {
+            AvisoLimiteRazonamientoChatVLM(
+                limiteActual: almacen.limiteTokensActual,
+                mostrarAcciones: ultima && !almacen.ocupado,
+                alContinuar: { Task { await almacen.continuarTrasLimite() } },
+                alSubirLimite: { Task { await almacen.subirLimiteYReintentar() } }
+            )
+        } else if mensaje.truncado {
+            nota(TextosZona02a.t("chat.respuesta.limite-tokens"), Estilo.estadoTrabajando)
+        } else if mensaje.detenido {
+            nota(TextosZona02a.t(mensaje.texto.isEmpty ? "chat.respuesta.cancelada.sin-texto"
+                                                       : "chat.respuesta.cancelada.parcial"), Estilo.textoSecundario)
+                .accessibilityLabel(TextosZona02a.t("chat.respuesta.cancelada"))
+        } else if mensaje.texto.isEmpty {
+            nota(TextosZona02a.t("chat.respuesta.vacia"), Estilo.textoSecundario)
+        }
+    }
+
+    private func nota(_ texto: String, _ color: Color) -> some View {
+        Text(verbatim: texto).font(Estilo.descripcion).foregroundStyle(color)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    // MARK: - Acciones
+
+    /// Copiar y repetir a la vista; lo demás, en el menú.
+    private func acciones(de mensaje: MensajeConversacionVLM) -> some View {
+        let esPersona = mensaje.rol == .usuario
+        let libre = !almacen.ocupado
+        let leyendo = interfaz.lectura.estaLeyendo(mensaje: mensaje.id)
+        var otras: [AccionMenuBrida] = []
+        if libre {
+            otras.append(AccionMenuBrida(titulo: TextosZona02a.t("chat.ramificar")) { _ = almacen.ramificar(desde: mensaje.id) })
+            if !mensaje.texto.isEmpty {
+                otras.append(AccionMenuBrida(titulo: TextosZona02a.t("chat.recordar")) { _ = almacen.recordarMensaje(mensaje.id) })
+            }
+        }
+        if !mensaje.texto.isEmpty {
+            otras.append(AccionMenuBrida(titulo: TextosZona02a.t("chat.seleccion.citar")) { citarEnElChat(mensaje.texto) })
+            if !esPersona {
+                otras.append(AccionMenuBrida(titulo: TextosZona02a.t(leyendo ? "chat.seleccion.dejar-leer" : "chat.seleccion.leer")) {
+                    alternarLecturaEnVozAlta(mensaje)
+                })
+            }
+        }
+        return HStack(spacing: Estilo.espacioMicro) {
+            if !mensaje.texto.isEmpty {
+                let hecho = copiado == mensaje.id.uuidString
+                BotonDiscretoChatVLM(titulo: TextosZona02a.t(hecho ? "chat.copiado" : "comun.copiar"),
+                                     icono: hecho ? .cabe : .copiar) {
+                    copiarBloque(mensaje.id.uuidString, ContenidoCopiableChatVLM.texto(mensaje))
+                }
+                .accessibilityLabel(TextosZona02a.t(esPersona ? "chat.copiar.mensaje" : "chat.copiar.respuesta"))
+            }
+            if !esPersona, !mensaje.texto.isEmpty {
+                BotonDiscretoChatVLM(titulo: TextosZona02a.t(leyendo ? "chat.seleccion.dejar-leer" : "chat.seleccion.leer"),
+                                     icono: leyendo ? .detenerTrabajo : .leerEnVozAlta) {
+                    alternarLecturaEnVozAlta(mensaje)
+                }
+                .accessibilityLabel(TextosZona02a.t(leyendo ? "chat.seleccion.dejar-leer" : "chat.seleccion.leer"))
+                .accessibilityHint(TextosZona02a.t("chat.seleccion.leer-ayuda"))
+            }
+            if esPersona, libre, almacen.confirmaciones.isEmpty {
+                BotonDiscretoChatVLM(titulo: TextosZona02a.t("chat.editar"), icono: .actualizacionManual) {
+                    almacen.iniciarEdicion(mensaje.id)
+                }
+                .accessibilityLabel(TextosZona02a.t("chat.editar.accesible"))
+                .accessibilityHint(TextosZona02a.t("chat.editar.hint"))
+            }
+            if !esPersona, libre, almacen.conversacionActiva?.mensajes.last?.id == mensaje.id {
+                BotonDiscretoChatVLM(titulo: TextosZona02a.t("chat.regenerar"), icono: .usarReceta) {
+                    Task { await almacen.regenerar() }
+                }
+                .accessibilityLabel(TextosZona02a.t("chat.regenerar.accesible"))
+            }
+            if !otras.isEmpty {
+                MenuAccionesBrida(TextosZona02a.t("chat.mensaje.mas"), acciones: otras, estiloIconoFila: true,
+                                  iconoSiempreVisible: true)
+            }
+        }
+        // El icono del primer botón queda a plomo con el texto del mensaje.
+        .padding(.leading, esPersona ? 0 : -Estilo.espacioControl)
+    }
+
+    // MARK: - En curso y fallo
+
+    private var respuestaEnCurso: some View {
+        planoDeRespuesta {
+            if !almacen.razonamientoEnCurso.isEmpty {
+                BloqueRazonamientoChatVLM(texto: almacen.razonamientoEnCurso, tokensRazonamiento: nil,
+                                          enCurso: almacen.respuestaEnCurso.isEmpty, abiertoInicialmente: false)
+            }
+            pasosEnCurso(acabada: false)
+            ZStack(alignment: .topLeading) {
+                if almacen.respuestaEnCurso.isEmpty {
+                    HStack(spacing: Estilo.espacioControl) {
+                        OrbesPensamiento(activo: true)
+                        Text(verbatim: textoEspera).font(Estilo.conversacion).foregroundStyle(Estilo.textoSecundario)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .cambioDeEstado(textoEspera)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .transition(.asymmetric(insertion: .opacity, removal: AnyTransition(SaleEnSeco())))
+                } else {
+                    VistaMarkdownChatVLM(texto: almacen.respuestaEnCurso, clave: "en-curso", enCurso: true,
+                                         copiado: copiado, copiar: copiarBloque)
+                        .transition(.asymmetric(insertion: .entraDesde(.bottom, reducir: reducir), removal: AnyTransition(SaleEnSeco())))
+                }
+            }
+            // Solo la llegada de la primera palabra; lo que se va escribiendo después no se anima.
+            .animation(MovimientoBrida.fundido(.estandar, reducir: reducir), value: almacen.respuestaEnCurso.isEmpty)
+            if let busqueda = almacen.busquedaEnCurso { FuentesRespuestaVista(busqueda: busqueda) }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(TextosZona02a.t("chat.streaming.accesible"))
+    }
+
+    @ViewBuilder
+    private func pasosEnCurso(acabada: Bool) -> some View {
+        let pasos = ResumenPasosAsistente.pasos(almacen.herramientasEnCurso, acabada: acabada)
+        if !pasos.isEmpty { PasosAsistenteVista(pasos: pasos) }
+    }
+
+    /// Qué está pasando mientras no llega texto: la espera nunca es silencio.
+    private var textoEspera: String {
+        if almacen.estado == .iniciando {
+            return TextosZona02a.t("chat.espera.cargando", almacen.modelo.map(nombreModelo) ?? TextosZona02a.t("chat.el-modelo"))
+        }
+        if almacen.turnoConHerramientas, let modelo = almacen.modelo, !almacen.modelosCargados.contains(modelo),
+           almacen.razonamientoEnCurso.isEmpty, almacen.herramientasEnCurso.isEmpty, almacen.buscandoEnInternet == nil {
+            return TextosZona02a.t("chat.espera.cargando", nombreModelo(modelo))
+        }
+        if let consulta = almacen.buscandoEnInternet { return TextosZona02a.t("chat.internet.buscando", consulta) }
+        if !almacen.razonamientoEnCurso.isEmpty { return TextosZona02a.t("chat.espera.razonando") }
+        let conImagenes = almacen.conversacionActiva?.mensajes.last?.imagenes.isEmpty == false
+        return TextosZona02a.t(conImagenes ? "chat.enviando.con-imagenes" : "chat.espera.pensando")
+    }
+
+    private func nombreModelo(_ id: String) -> String {
+        opcionesModelo.first { $0.valor == id }?.titulo ?? NombreModelo.presentable(id)
+    }
+
+    private func fallo(_ motivo: String) -> some View {
+        VStack(alignment: .leading, spacing: Estilo.espacioGrupo) {
+            // Lo que llegó a escribirse antes del fallo.
+            if !almacen.herramientasEnCurso.isEmpty || !almacen.respuestaEnCurso.isEmpty {
+                planoDeRespuesta {
+                    pasosEnCurso(acabada: true)
+                    if !almacen.respuestaEnCurso.isEmpty {
+                        VistaMarkdownChatVLM(texto: almacen.respuestaEnCurso, clave: "respuesta-parcial",
+                                             copiado: copiado, copiar: copiarBloque)
+                    }
+                }
+            }
+            HStack(alignment: .top, spacing: Estilo.espacioGrupo) {
+                IconoPixel(.error).foregroundStyle(Estilo.estadoError).padding(.top, 3).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: Estilo.espacioControl) {
+                    Text(verbatim: motivo).font(Estilo.cuerpo).foregroundStyle(Estilo.estadoError)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if almacen.conversacionActiva?.mensajes.last?.rol == .usuario {
+                        Text(TextosZona02a.t("chat.error.reintentar-ayuda"))
+                            .font(Estilo.descripcion).foregroundStyle(Estilo.textoSecundario)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button(TextosZona02a.t("comun.reintentar")) { Task { await almacen.reintentar() } }
+                            .buttonStyle(.bridaSecundario)
+                            .accessibilityLabel(TextosZona02a.t("chat.reintentar.accesible"))
+                    }
+                }
+            }
+            .margenCaja(Estilo.espacioTarjeta)
+            .frame(maxWidth: Self.anchoParrafo, alignment: .leading)
+            .cajaBrida()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(TextosZona02a.t("chat.error.accesible"))
+    }
+
+    private func imagen(_ referencia: ReferenciaImagenConversacionVLM) -> some View {
+        Group {
+            if let imagen = ValidadorImagenChatVLM.previsualizar(referencia) {
+                Image(nsImage: imagen).resizable().aspectRatio(contentMode: .fit)
+                    .frame(maxWidth: 240, maxHeight: 180)
+            } else {
+                HStack(spacing: Estilo.espacioControl) {
+                    IconoPixel(.imagenNoDisponible).foregroundStyle(Estilo.textoSecundario)
+                    Text(TextosZona02a.t("chat.imagen.vista-previa-no-disponible"))
+                        .font(Estilo.descripcion).foregroundStyle(Estilo.textoSecundario)
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Acción de un mensaje: icono y palabra, sin borde, para que manden las palabras de la conversación.
+struct BotonDiscretoChatVLM: View {
+    let titulo: String
+    let icono: IconoBrida
+    let accion: () -> Void
+    @State private var encima = false
+
+    var body: some View {
+        Button(action: accion) {
+            HStack(spacing: Estilo.espacioControl) {
+                IconoPixel(icono).accessibilityHidden(true)
+                Text(verbatim: titulo).font(Estilo.fuente(.boton))
+            }
+            .foregroundStyle(encima ? Estilo.texto : Estilo.textoSecundario)
+            .padding(.horizontal, Estilo.espacioControl)
+            .frame(minHeight: Estilo.altoControl)
+            .fondoDeFila(encima)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(EstiloBotonPlanoBrida())
+        .onHover { encima = $0 }
+    }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "seedvc-conversion",
+ "version": 1,
+ "motor": "seed-vc",
+ "tipo": "audio_voz",
+ "modo": "conversion",
+ "ejecutor": "conversion",
+ "familias": [],
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": false,
+ "requiere_prompt": false,
+ "carpeta_modelo": null,
+ "entradas_requeridas": [
+  "audio",
+  "referencia"
+ ],
+ "descripcion": "Seed-VC v1: convierte la voz de «audio» a la voz de «referencia» (habla, 22 kHz). Antes comprueba la fuente con el STT instalado (exclusiones fijas).",
+ "modelo_oficial": {
+  "nombre": "Seed-VC"
+ },
+ "parametros": {
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 100,
+   "defecto": 30
+  },
+  "ajuste_longitud": {
+   "tipo": "real",
+   "min": 0.5,
+   "max": 2.0,
+   "defecto": 1.0
+  },
+  "cfg": {
+   "tipo": "real",
+   "min": 0.0,
+   "max": 1.0,
+   "defecto": 0.7
+  }
+ },
+ "requiere_consentimiento": true
+}

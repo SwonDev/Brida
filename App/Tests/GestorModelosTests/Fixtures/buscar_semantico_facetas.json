@@ -1,0 +1,38 @@
+{
+ "version_contrato": 1,
+ "error": null,
+ "modo": "semantico",
+ "aviso": null,
+ "resultados": [
+  {
+   "id": "qwen3-30b-moe-mlx",
+   "ambito": "catalogo",
+   "ambitos": ["catalogo", "inventario"],
+   "titulo": "qwen3-30b-moe-mlx",
+   "puntuacion": 0.9142,
+   "procedencia": "catalogo",
+   "fragmento": "modelo Qwen3 30B; motor omlx; formato mlx; MoE; modalidad texto",
+   "facetas": {"fabricante": "qwen", "formato": "mlx", "moe": true, "modalidad": "texto", "cabe": true, "cabe_fuente": "medido", "tamano_gib": 30.5}
+  },
+  {
+   "id": "deepseek-r1-gguf",
+   "ambito": "catalogo",
+   "titulo": "deepseek-r1-gguf",
+   "puntuacion": 0.8109,
+   "procedencia": "catalogo",
+   "fragmento": "modelo DeepSeek R1; motor llamacpp; formato gguf; denso; modalidad texto",
+   "facetas": {"fabricante": "deepseek", "formato": "gguf", "moe": false, "modalidad": "texto", "tamano_gib": 12.5}
+  }
+ ],
+ "facetas": ["fabricante Qwen", "formato MLX", "MoE"],
+ "avisos": [],
+ "facetas_filtros": {"fabricante": "qwen", "formato": "mlx", "moe": true},
+ "recuentos": {
+  "fabricante": {"qwen": 4, "deepseek": 2},
+  "formato": {"mlx": 3, "gguf": 2, "safetensors": 1, "coreml": 1},
+  "moe": {"true": 3, "false": 4},
+  "modalidad": {"texto": 5, "vision": 2},
+  "cabe": {"true": 2}
+ },
+ "texto_libre": "modelos"
+}

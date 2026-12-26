@@ -1,0 +1,34 @@
+{
+  "version_contrato": 1,
+  "estado": "preparado",
+  "job_id": null,
+  "origen": "/Users/modelos/Qwen3-8B.gguf",
+  "destino": "/Users/modelos/Qwen3-8B-q4_k_m.gguf",
+  "formato": "gguf",
+  "cuantizacion": "q4_k_m",
+  "arquitectura": "qwen3",
+  "compatibilidad": {
+    "motor": "llamacpp",
+    "arquitectura": "qwen3",
+    "cuantizacion": "q4_k_m",
+    "contexto": 4096,
+    "nota": null
+  },
+  "tamano_origen_bytes": 8589934592,
+  "memoria_prevista_gib": 6.5,
+  "memoria_disponible_gib": 16.0,
+  "espacio_previsto_bytes": 5368709120,
+  "espacio_disponible_bytes": 1099511627776,
+  "espacio_temporal_bytes": 5368709120,
+  "temporal_carpeta": "/private/var/tmp/brida-conversion",
+  "efectos": [
+    "Escribe la copia cuantizada en el destino.",
+    "El original se lee pero no se modifica."
+  ],
+  "confirmacion": {
+    "requerida": true,
+    "huella": "huella-r503ui-prueba",
+    "confirmado": null
+  },
+  "error": null
+}

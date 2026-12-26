@@ -1,0 +1,27 @@
+{
+  "schema": "brida.suministro/v1",
+  "id": "megakernel",
+  "resolver": {
+    "tipo": "github-commit",
+    "repo": "dangxingyu/megakernel-zoo",
+    "tag": "",
+    "commit": "95e315c808a7d935c10ef924a8fc0d901bfc3b89",
+    "version": "95e315c808a7d935c10ef924a8fc0d901bfc3b89",
+    "motivo_sin_tag": "El catálogo fija un commit directo; el repositorio no publica una etiqueta de release para este runtime."
+  },
+  "artefacto": {
+    "url": "https://codeload.github.com/dangxingyu/megakernel-zoo/tar.gz/95e315c808a7d935c10ef924a8fc0d901bfc3b89",
+    "sha256_asset": "c72e99348f3ba301df71ae6bce755be959f1a3e8db8fafc8c4275d6db4f9f5f3",
+    "bytes": 61997400,
+    "formato": "source.tar.gz",
+    "nombre": "megakernel.tar.gz"
+  },
+  "lock": {
+    "ruta": "datos/suministro/locks/megakernel.txt",
+    "sha256": "ffb92190196017f90b59cf7b4ced8a281e2c61f10a7c9ad7d9fdc08ee600a4ac"
+  },
+  "sbom": {
+    "ruta": "datos/suministro/sbom/megakernel.cdx.json"
+  },
+  "licencia": "Apache-2.0"
+}

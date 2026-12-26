@@ -1,0 +1,57 @@
+{
+  "version_contrato": 1,
+  "estado": "completo",
+  "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+  "clase": "SDXL",
+  "modo": "checkpoint",
+  "flujo": "sdxl-txt2img",
+  "exacto": true,
+  "necesarios": [
+    {
+      "rol": "codificador_l",
+      "carpeta": "text_encoders",
+      "nombre": "clip_l.safetensors",
+      "instalado": "text_encoders/clip_l.safetensors",
+      "equivalente": false
+    },
+    {
+      "rol": "codificador_g",
+      "carpeta": "text_encoders",
+      "nombre": "clip_g.safetensors",
+      "repo": "Comfy-Org/clip",
+      "ruta": "clip_g.safetensors",
+      "rama": "main",
+      "flujo": "sdxl-txt2img",
+      "instalado": "text_encoders/clip_g.safetensors",
+      "equivalente": false
+    },
+    {
+      "rol": "vae",
+      "carpeta": "vae",
+      "nombre": "sdxl_vae.safetensors",
+      "repo": "Comfy-Org/sdxl-vae",
+      "ruta": "sdxl_vae.safetensors",
+      "rama": "main",
+      "flujo": "sdxl-txt2img",
+      "instalado": "vae/sdxl_vae.safetensors",
+      "equivalente": false
+    }
+  ],
+  "faltan": [],
+  "planes": [],
+  "bytes": 0,
+  "grupo_id": null,
+  "plantillas": [
+    "sdxl-txt2img"
+  ],
+  "efectos": [],
+  "confirmacion": null,
+  "trabajos": [],
+  "red": {
+    "usa": false,
+    "proveedores": []
+  },
+  "lee_llavero": false,
+  "error": null,
+  "motivo": null
+}

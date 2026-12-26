@@ -1,0 +1,33 @@
+{
+  "version_contrato": 1,
+  "job_id": "d62e7624",
+  "tipo": "autopiloto",
+  "estado": "completado",
+  "paso": "motor 1 de 3: esperando a que nadie use un modelo para probar comfyui (hay modelos respondiendo: Hy4 Flash)",
+  "progreso": {
+    "hechos": 0,
+    "total": 5,
+    "unidad": "pasos"
+  },
+  "aplazado": {
+    "motivo": "la prueba de comfyui se aplazó: se está cargando un modelo de verdad"
+  },
+  "vista_previa": null,
+  "salidas": [],
+  "hijos": [],
+  "plan_id": "075592f8c30843a7",
+  "huella": "sha256:eddc92c52577e93b8fee83cb6d4015ca61046172ee7dc05bfa412c64cd48d7d5",
+  "comprobacion": null,
+  "rollback": null,
+  "cancelable": false,
+  "error": null,
+  "modo": "migrar",
+  "migracion": {
+    "ensayo": null,
+    "pruebas_motor": null,
+    "funcional": null,
+    "origenes_conservados": null,
+    "vuelta_atras": null,
+    "cancelado_tras_conmutar": null
+  }
+}

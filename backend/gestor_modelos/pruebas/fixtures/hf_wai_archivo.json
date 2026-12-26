@@ -1,0 +1,120 @@
+{
+ "_id": "6a067907eb6bbd09cd519967",
+ "id": "LyliaEngine/waiIllustriousSDXL_v170",
+ "private": false,
+ "pipeline_tag": "text-to-image",
+ "library_name": "diffusers",
+ "tags": [
+  "diffusers",
+  "text-to-image",
+  "lora",
+  "template:diffusion-lora",
+  "base_model:OnomaAIResearch/Illustrious-xl-early-release-v0",
+  "base_model:adapter:OnomaAIResearch/Illustrious-xl-early-release-v0",
+  "license:cdla-permissive-2.0",
+  "region:us"
+ ],
+ "downloads": 368236,
+ "likes": 49,
+ "modelId": "LyliaEngine/waiIllustriousSDXL_v170",
+ "author": "LyliaEngine",
+ "sha": "5ef4e2da7173a160ad04aebcaa2fdcd6d20ed792",
+ "lastModified": "2026-05-15T03:21:23.000Z",
+ "gated": false,
+ "disabled": false,
+ "config": {},
+ "cardData": {
+  "tags": [
+   "text-to-image",
+   "lora",
+   "diffusers",
+   "template:diffusion-lora"
+  ],
+  "widget": [
+   {
+    "output": {
+     "url": "https://huggingface.co/LyliaEngine/waiIllustriousSDXL_v170/resolve/main/images/76cd0a59-f047-4fd6-a33d-9a5b4e025788.png"
+    },
+    "text": "(aged up:2.0), ",
+    "parameters": {
+     "negative_prompt": "bad quality,worst quality,worst detail,sketch,censor, "
+    }
+   },
+   {
+    "output": {
+     "url": "https://huggingface.co/LyliaEngine/waiIllustriousSDXL_v170/resolve/main/images/bf704a4b-9e7c-4651-9387-91f121b24ef3.png"
+    },
+    "text": "1girl, hatsune miku, dress, long hair, jewelry, white dress, blue eyes, necklace, bubble, solo, underwater, hair between eyes, looking at viewer, bangs, blue hair, bow, reaching towards viewer, blue theme, air bubble, hair bow, collarbone, floating hair, frills, twintails, blurry foreground, frilled dress, off-shoulder dress, bare shoulders, blurry, very long hair",
+    "parameters": {
+     "negative_prompt": "bad quality,worst quality,worst detail,sketch,censor, "
+    }
+   },
+   {
+    "output": {
+     "url": "https://huggingface.co/LyliaEngine/waiIllustriousSDXL_v170/resolve/main/images/4e352eae-41d6-495b-9236-3f41d65dba6e.png"
+    },
+    "text": "oil painting \\(medium\\), no lineart, ",
+    "parameters": {
+     "negative_prompt": "bad quality,worst quality,worst detail,sketch,censor, "
+    }
+   }
+  ],
+  "base_model": "OnomaAIResearch/Illustrious-xl-early-release-v0",
+  "instance_prompt": "None",
+  "license": "cdla-permissive-2.0"
+ },
+ "siblings": [
+  {
+   "rfilename": ".gitattributes",
+   "blobId": "28df5f900b358436f0267334b3e3e9af33f917ba",
+   "size": 2307
+  },
+  {
+   "rfilename": "README.md",
+   "blobId": "8469a5a100c653ea2063f402f0ba5a2031220c73",
+   "size": 4326
+  },
+  {
+   "rfilename": "images/4e352eae-41d6-495b-9236-3f41d65dba6e.png",
+   "blobId": "507d9f89d30794833bc01e2d663e2288a340df14",
+   "size": 4276629,
+   "lfs": {
+    "sha256": "e1ddc33c73ee5fd52356cf6446b8364c8d4fd1d7d93522adfa064180d7920867",
+    "size": 4276629,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "images/76cd0a59-f047-4fd6-a33d-9a5b4e025788.png",
+   "blobId": "551cb457a65456947962b3ad13839ccb011d3421",
+   "size": 3094699,
+   "lfs": {
+    "sha256": "dccbd59e3dc76254c83db7b6ab3ec22f49917eb50dffe8bb4f46318f2b127a9d",
+    "size": 3094699,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "images/bf704a4b-9e7c-4651-9387-91f121b24ef3.png",
+   "blobId": "90b2f69403a1f4254311cac8eb75e6a7ef2a7066",
+   "size": 6085837,
+   "lfs": {
+    "sha256": "8ce6c3697284d81e619b07955a677cbede310c6ebbc94414f7ee2c2df5c3bed1",
+    "size": 6085837,
+    "pointerSize": 132
+   }
+  },
+  {
+   "rfilename": "waiIllustriousSDXL_v170.safetensors",
+   "blobId": "b674d5ff688c69f26f25a824a8608d0061762e08",
+   "size": 6938040682,
+   "lfs": {
+    "sha256": "f116b0c78ff441467b0cdc8f1936e1ed18ea31e9997c7b132b1b8db533f0bd04",
+    "size": 6938040682,
+    "pointerSize": 135
+   }
+  }
+ ],
+ "createdAt": "2026-05-15T01:38:15.000Z",
+ "usedStorage": 7179979411
+}

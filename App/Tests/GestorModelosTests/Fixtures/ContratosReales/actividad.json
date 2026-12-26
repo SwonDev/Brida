@@ -1,0 +1,97 @@
+{
+  "version_contrato": 1,
+  "capturado": "2026-12-04T16:44:39+00:00",
+  "eventos": [
+    {
+      "id": "motor-atomic",
+      "fecha": "2026-12-04T15:48:18+00:00",
+      "fuente": "estado.json",
+      "severidad": "info",
+      "tipo": "motor",
+      "resumen": "al día (experimental, commit e110381); la estable b10298-2.1.0 aún no trae inkling2_loop",
+      "detalle_redactado": "inkling-2-mini: cargó en 3 s y generó 256 tokens a 51 tok/s"
+    },
+    {
+      "id": "motor-comfyui",
+      "fecha": "2026-12-04T15:48:24+00:00",
+      "fuente": "estado.json",
+      "severidad": "info",
+      "tipo": "motor",
+      "resumen": "estado de motor",
+      "detalle_redactado": null
+    },
+    {
+      "id": "motor-haru-mlx",
+      "fecha": "2026-12-04T15:48:26+00:00",
+      "fuente": "estado.json",
+      "severidad": "info",
+      "tipo": "motor",
+      "resumen": "estado de motor",
+      "detalle_redactado": null
+    },
+    {
+      "id": "motor-idol-sdk",
+      "fecha": "2026-12-04T15:48:25+00:00",
+      "fuente": "estado.json",
+      "severidad": "info",
+      "tipo": "motor",
+      "resumen": "estado de motor",
+      "detalle_redactado": null
+    },
+    {
+      "id": "motor-llamacpp-prism",
+      "fecha": "2026-12-04T15:48:31+00:00",
+      "fuente": "estado.json",
+      "severidad": "info",
+      "tipo": "motor",
+      "resumen": "estado de motor",
+      "detalle_redactado": null
+    },
+    {
+      "id": "motor-megakernel",
+      "fecha": "2026-12-04T15:48:21+00:00",
+      "fuente": "estado.json",
+      "severidad": "info",
+      "tipo": "motor",
+      "resumen": "al día (experimental, commit 95e315c)",
+      "detalle_redactado": "inkling-2-mini: cargó en 42 s y generó 256 tokens a 100 tok/s; [tope-wired] pedido 107.5 GiB, aplicado 40.0 GiB"
+    },
+    {
+      "id": "motor-mflux",
+      "fecha": "2026-12-04T15:48:25+00:00",
+      "fuente": "estado.json",
+      "severidad": "info",
+      "tipo": "motor",
+      "resumen": "estado de motor",
+      "detalle_redactado": null
+    },
+    {
+      "id": "motor-mlx-audio",
+      "fecha": "2026-12-04T15:48:25+00:00",
+      "fuente": "estado.json",
+      "severidad": "info",
+      "tipo": "motor",
+      "resumen": "estado de motor",
+      "detalle_redactado": null
+    },
+    {
+      "id": "motor-mlx-vlm",
+      "fecha": "2026-12-04T15:48:23+00:00",
+      "fuente": "estado.json",
+      "severidad": "info",
+      "tipo": "motor",
+      "resumen": "estado de motor",
+      "detalle_redactado": null
+    },
+    {
+      "id": "motor-mtplx",
+      "fecha": "2026-12-01T16:46:01+00:00",
+      "fuente": "estado.json",
+      "severidad": "info",
+      "tipo": "motor",
+      "resumen": "probado con un modelo real",
+      "detalle_redactado": "inkling-2-mini: cargó en 58 s y generó 48 tokens a 30 tok/s"
+    }
+  ],
+  "error": null
+}

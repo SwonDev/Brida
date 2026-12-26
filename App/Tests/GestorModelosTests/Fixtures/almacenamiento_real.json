@@ -1,0 +1,765 @@
+{
+  "version_contrato": 1,
+  "estado": "ok",
+  "error": null,
+  "calculado": "2026-11-30T12:54:13+00:00",
+  "volumen": {
+    "ruta": "/Volumes/DiscoExterno",
+    "montado": true,
+    "sistema": "apfs",
+    "total_bytes": 2048198492160,
+    "libre_bytes": 727022301184,
+    "usado_bytes": 1321176190976
+  },
+  "raiz": "/Volumes/DiscoExterno/AI",
+  "carpetas": [
+    {
+      "nombre": "conversation-spill",
+      "ruta": "/Volumes/DiscoExterno/AI/conversation-spill",
+      "tipo": "volcado de conversaciones",
+      "bytes": 0,
+      "archivos": 1,
+      "modificado": "2026-11-25T14:32:57+00:00"
+    },
+    {
+      "nombre": "huggingface",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface",
+      "tipo": "caché de Hugging Face",
+      "bytes": 225211129856,
+      "archivos": 406,
+      "modificado": "2026-11-27T12:34:09+00:00"
+    },
+    {
+      "nombre": "install",
+      "ruta": "/Volumes/DiscoExterno/AI/install",
+      "tipo": "instalaciones",
+      "bytes": 20480,
+      "archivos": 5,
+      "modificado": "2026-11-24T12:33:38+00:00"
+    },
+    {
+      "nombre": "llama.cpp",
+      "ruta": "/Volumes/DiscoExterno/AI/llama.cpp",
+      "tipo": "llama.cpp",
+      "bytes": 0,
+      "archivos": 0,
+      "modificado": "2026-11-20T13:31:52+00:00"
+    },
+    {
+      "nombre": "lmstudio",
+      "ruta": "/Volumes/DiscoExterno/AI/lmstudio",
+      "tipo": "LM Studio (externo)",
+      "bytes": 0,
+      "archivos": 0,
+      "modificado": "2026-11-23T10:59:17+00:00"
+    },
+    {
+      "nombre": "models",
+      "ruta": "/Volumes/DiscoExterno/AI/models",
+      "tipo": "modelos",
+      "bytes": 199011569664,
+      "archivos": 55,
+      "modificado": "2026-11-24T11:11:23+00:00"
+    },
+    {
+      "nombre": "mtp",
+      "ruta": "/Volumes/DiscoExterno/AI/mtp",
+      "tipo": "cabezas MTP",
+      "bytes": 6103797760,
+      "archivos": 38,
+      "modificado": "2026-11-24T11:29:43+00:00"
+    },
+    {
+      "nombre": "mtplx",
+      "ruta": "/Volumes/DiscoExterno/AI/mtplx",
+      "tipo": "sesiones de MTPLX",
+      "bytes": 20676657152,
+      "archivos": 98883,
+      "modificado": "2026-11-30T11:20:24+00:00"
+    },
+    {
+      "nombre": "ollama",
+      "ruta": "/Volumes/DiscoExterno/AI/ollama",
+      "tipo": "Ollama (modelos y estado)",
+      "bytes": 20193910784,
+      "archivos": 1268,
+      "modificado": "2026-11-27T13:18:13+00:00"
+    },
+    {
+      "nombre": "omlx",
+      "ruta": "/Volumes/DiscoExterno/AI/omlx",
+      "tipo": "oMLX",
+      "bytes": 53648109568,
+      "archivos": 557,
+      "modificado": "2026-11-27T13:54:39+00:00"
+    },
+    {
+      "nombre": "packs",
+      "ruta": "/Volumes/DiscoExterno/AI/packs",
+      "tipo": "packs de modelos",
+      "bytes": 1547993088,
+      "archivos": 9,
+      "modificado": "2026-11-24T11:11:33+00:00"
+    },
+    {
+      "nombre": "qwegn",
+      "ruta": "/Volumes/DiscoExterno/AI/qwegn",
+      "tipo": "Qwegn",
+      "bytes": 0,
+      "archivos": 0,
+      "modificado": "2026-11-23T14:39:20+00:00"
+    },
+    {
+      "nombre": "referencias",
+      "ruta": "/Volumes/DiscoExterno/AI/referencias",
+      "tipo": "referencias",
+      "bytes": 268333056,
+      "archivos": 4937,
+      "modificado": "2026-11-26T12:12:28+00:00"
+    },
+    {
+      "nombre": "runtimes",
+      "ruta": "/Volumes/DiscoExterno/AI/runtimes",
+      "tipo": "motores",
+      "bytes": 0,
+      "archivos": 0,
+      "modificado": "2026-11-26T13:00:21+00:00"
+    },
+    {
+      "nombre": "splash",
+      "ruta": "/Volumes/DiscoExterno/AI/splash",
+      "tipo": "Splash (caché)",
+      "bytes": 0,
+      "archivos": 0,
+      "modificado": "2026-11-27T11:54:42+00:00"
+    },
+    {
+      "nombre": "strata-components",
+      "ruta": "/Volumes/DiscoExterno/AI/strata-components",
+      "tipo": "componentes de Strata",
+      "bytes": 176123904,
+      "archivos": 4531,
+      "modificado": "2026-11-30T12:26:50+00:00"
+    },
+    {
+      "nombre": "torch",
+      "ruta": "/Volumes/DiscoExterno/AI/torch",
+      "tipo": "PyTorch",
+      "bytes": 0,
+      "archivos": 0,
+      "modificado": "2026-11-20T13:06:46+00:00"
+    }
+  ],
+  "huggingface": [
+    {
+      "repo": "AtomicChat/Inkling-2-Mini-GGUF",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--AtomicChat--Inkling-2-Mini-GGUF",
+      "bytes": 9168953344,
+      "archivos": 2,
+      "modificado": "2026-11-26T12:51:43+00:00",
+      "revisiones": [
+        {
+          "revision": "309509848b3151419aa26d069eb03db57fd29a00",
+          "en_uso": true
+        },
+        {
+          "revision": "4f0c56af7e0c242e620be6394983d245b8c3fd27",
+          "en_uso": true
+        }
+      ],
+      "usado_por": [
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "atomic",
+          "campo": "pesos"
+        },
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "atomic",
+          "campo": "draft_gguf"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "repo": "Jundot/Hy4-flash-oQ4h-mtp",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp",
+      "bytes": 133461655552,
+      "archivos": 49,
+      "modificado": "2026-11-24T15:58:39+00:00",
+      "revisiones": [
+        {
+          "revision": "6255edf3c073313496b68b5b4405bc3837ec391a",
+          "en_uso": true
+        }
+      ],
+      "usado_por": [
+        {
+          "modelo": "hy4-flash",
+          "motor": "omlx",
+          "campo": "pesos"
+        },
+        {
+          "modelo": "hy4-flash",
+          "motor": "omlx",
+          "campo": "ruta"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "repo": "Qwen/Qwen3.5-0.8B",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Qwen--Qwen3.5-0.8B",
+      "bytes": 1759842304,
+      "archivos": 12,
+      "modificado": "2026-11-24T10:09:25+00:00",
+      "revisiones": [
+        {
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "en_uso": true
+        }
+      ],
+      "usado_por": [
+        {
+          "modelo": "qwen3.5-0.8b",
+          "motor": "omlx",
+          "campo": "ruta"
+        },
+        {
+          "modelo": "qwen3.5-0.8b",
+          "motor": "omlx",
+          "campo": "repo"
+        },
+        {
+          "modelo": "qwen3.5-0.8b",
+          "motor": null,
+          "campo": "repo"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "repo": "Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Youssofal--Inkling-2-Mini-MTPLX-Optimized-Quality",
+      "bytes": 20191653888,
+      "archivos": 20,
+      "modificado": "2026-11-25T10:53:24+00:00",
+      "revisiones": [
+        {
+          "revision": "1ee9bded6a180953aae72654fc88110184172d53",
+          "en_uso": true
+        }
+      ],
+      "usado_por": [
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "mtplx",
+          "campo": "ruta"
+        },
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "megakernel",
+          "campo": "ruta"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "repo": "google/embeddinggemma-2",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--google--embeddinggemma-2",
+      "bytes": 1525858304,
+      "archivos": 16,
+      "modificado": "2026-11-27T12:34:08+00:00",
+      "revisiones": [
+        {
+          "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+          "en_uso": true
+        }
+      ],
+      "usado_por": [
+        {
+          "consumidor": "~/.embeddinggemma/src/egemma/server.py"
+        },
+        {
+          "consumidor": "~/.embeddinggemma/src/egemma/config.py"
+        },
+        {
+          "consumidor": "~/.embeddinggemma/src/egemma/integrations/skill/SKILL.md"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "repo": "incoai/Inkling-2-Mini-DFlash2",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--incoai--Inkling-2-Mini-DFlash2",
+      "bytes": 989986816,
+      "archivos": 3,
+      "modificado": "2026-11-27T11:20:42+00:00",
+      "revisiones": [
+        {
+          "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+          "en_uso": true
+        }
+      ],
+      "usado_por": [
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "splash",
+          "campo": "draft"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "repo": "taller-ejemplo/Inkling-2-Mini-Afinado-MLX-oQ8",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--taller-ejemplo--Inkling-2-Mini-Afinado-MLX-oQ8",
+      "bytes": 18784915456,
+      "archivos": 17,
+      "modificado": "2026-11-25T17:12:17+00:00",
+      "revisiones": [
+        {
+          "revision": "0cbebb37b245ac788505e0568d406dce7d255fde",
+          "en_uso": true
+        }
+      ],
+      "usado_por": [
+        {
+          "modelo": "inkling-2-mini-afinado",
+          "motor": "omlx",
+          "campo": "ruta"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "repo": "mlx-community/embeddinggemma-2-bf16",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--mlx-community--embeddinggemma-2-bf16",
+      "bytes": 1521274880,
+      "archivos": 17,
+      "modificado": "2026-11-27T12:29:59+00:00",
+      "revisiones": [
+        {
+          "revision": "1a4ffddb7905d3f63486748deabe091a01fb6201",
+          "en_uso": true
+        }
+      ],
+      "usado_por": [
+        {
+          "consumidor": "~/.embeddinggemma/src/egemma/config.py"
+        },
+        {
+          "consumidor": "~/.embeddinggemma/src/egemma/integrations/skill/reference/integracion-apps.md"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "repo": "mlx-community/whisper-large-v3-turbo",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--mlx-community--whisper-large-v3-turbo",
+      "bytes": 1614000128,
+      "archivos": 6,
+      "modificado": "2026-11-23T17:40:20+00:00",
+      "revisiones": [
+        {
+          "revision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+          "en_uso": true
+        }
+      ],
+      "usado_por": [
+        {
+          "consumidor": "~/Library/LaunchAgents/com.ejemplo.dictado.plist"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "repo": "nandakishorm/vega-U",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--nandakishorm--vega-U",
+      "bytes": 65916928,
+      "archivos": 7,
+      "modificado": "2026-11-24T10:06:26+00:00",
+      "revisiones": [
+        {
+          "revision": "4d2050287982ca7a7bb0c22fd19a389f5f94474e",
+          "en_uso": true
+        }
+      ],
+      "usado_por": [
+        {
+          "consumidor": "Laya"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--unsloth--Inkling-2-Mini-GGUF",
+      "bytes": 16610545664,
+      "archivos": 1,
+      "modificado": "2026-11-27T11:17:35+00:00",
+      "revisiones": [
+        {
+          "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+          "en_uso": true
+        }
+      ],
+      "usado_por": [
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "splash",
+          "campo": "pesos"
+        },
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "llamacpp",
+          "campo": "pesos"
+        },
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "splash",
+          "campo": "modelo_hf"
+        }
+      ],
+      "huerfano": false
+    }
+  ],
+  "modelos": [
+    {
+      "nombre": "Hy4-flash-GGUF",
+      "ruta": "/Volumes/DiscoExterno/AI/models/Hy4-flash-GGUF",
+      "bytes": 85672681472,
+      "archivos": 5,
+      "modificado": "2026-11-20T17:16:16+00:00",
+      "usado_por": [
+        {
+          "modelo": "hy4-flash",
+          "motor": "omlx",
+          "campo": "mmproj"
+        },
+        {
+          "modelo": "hy4-flash",
+          "motor": "llamacpp",
+          "campo": "pesos"
+        },
+        {
+          "modelo": "hy4-flash",
+          "motor": "llamacpp",
+          "campo": "mmproj"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "nombre": "Inkling-2-Mini",
+      "ruta": "/Volumes/DiscoExterno/AI/models/Inkling-2-Mini",
+      "bytes": 20191670272,
+      "archivos": 13,
+      "modificado": "2026-11-23T10:55:29+00:00",
+      "usado_por": [
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "omlx",
+          "campo": "ruta"
+        },
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "mlx-serve",
+          "campo": "ruta"
+        },
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "mlx-serve",
+          "campo": "pesos"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "nombre": "Qwen3.8-Flash-Next",
+      "ruta": "/Volumes/DiscoExterno/AI/models/Qwen3.8-Flash-Next",
+      "bytes": 83617673216,
+      "archivos": 4,
+      "modificado": "2026-11-24T11:08:44+00:00",
+      "usado_por": [
+        {
+          "modelo": "qwen3.8-flash-next",
+          "motor": "strata",
+          "campo": "pesos"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "nombre": "SenseNova-Loop-9B-hq4g32",
+      "ruta": "/Volumes/DiscoExterno/AI/models/SenseNova-Loop-9B-hq4g32",
+      "bytes": 7943745536,
+      "archivos": 13,
+      "modificado": "2026-11-23T13:19:52+00:00",
+      "usado_por": [
+        {
+          "modelo": "sensenova-loop-9b",
+          "motor": "qwegn",
+          "campo": "ruta"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "nombre": "laya-multilingual",
+      "ruta": "/Volumes/DiscoExterno/AI/models/laya-multilingual",
+      "bytes": 678248448,
+      "archivos": 18,
+      "modificado": "2026-10-08T15:33:49+00:00",
+      "usado_por": [
+        {
+          "consumidor": "~/.local/bin/laya"
+        },
+        {
+          "consumidor": "~/AI/runtimes/laya/model-lock.json"
+        }
+      ],
+      "huerfano": false
+    },
+    {
+      "nombre": "mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+      "ruta": "/Volumes/DiscoExterno/AI/models/mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+      "bytes": 907546624,
+      "archivos": 1,
+      "modificado": "2026-11-24T11:11:23+00:00",
+      "usado_por": [],
+      "huerfano": true
+    }
+  ],
+  "packs": [
+    {
+      "nombre": "qwen3.8-flash-next",
+      "ruta": "/Volumes/DiscoExterno/AI/packs/qwen3.8-flash-next",
+      "bytes": 1547993088,
+      "archivos": 9,
+      "modificado": "2026-11-24T11:11:33+00:00",
+      "usado_por": [
+        {
+          "consumidor": "~/Library/LaunchAgents/ai.gestor-modelos-app.modelo.qwen3.8-flash-next.plist"
+        },
+        {
+          "consumidor": "~/.config/modelos-locales/servicios.json"
+        },
+        {
+          "consumidor": "~/.config/modelos-locales/studio/modelos-servidor.out"
+        }
+      ],
+      "huerfano": false
+    }
+  ],
+  "ollama": [
+    {
+      "nombre": "inkling-2-mini:latest",
+      "manifiesto": "/Volumes/DiscoExterno/AI/ollama/models/manifests/registry.ollama.ai/library/inkling-2-mini/latest",
+      "bytes": 20192526336,
+      "capas": 1262,
+      "modificado": "2026-11-27T13:18:06+00:00",
+      "usado_por": [
+        {
+          "modelo": "inkling-2-mini",
+          "motor": "ollama",
+          "campo": "modelo_ollama"
+        }
+      ],
+      "huerfano": false
+    }
+  ],
+  "huerfanos": [
+    {
+      "tipo": "carpeta",
+      "ruta": "/Volumes/DiscoExterno/AI/models/mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+      "bytes": 907546624
+    }
+  ],
+  "propuesta_limpieza": {
+    "solo_informativa": true,
+    "bytes_recuperables": 21446791168,
+    "elementos": [
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/blobs/0f/0f21fc5a1580b73263dd9903596bddbd41692d40ded8a132a3027a2c8e4d1ead",
+        "bytes": 19526021120,
+        "tipo": "blob_sin_repo",
+        "riesgo": "bajo",
+        "motivo": "blob del almacén común que no enlaza ningún repo (era de models--thinkingmachines--Inkling-2-Mini, que ya no existe); si es clon APFS de otra copia, liberará menos"
+      },
+      {
+        "tipo": "huerfano_carpeta",
+        "ruta": "/Volumes/DiscoExterno/AI/models/mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+        "bytes": 907546624,
+        "riesgo": "medio",
+        "motivo": "no lo nombra el catálogo ni ninguna configuración conocida; revisa que no lo use otra herramienta antes de borrarlo"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/64a79501d1a4d53a58155a5d4356eac63a5f74fffc2254ce3e2f224ff5337eda.729234d2.incomplete",
+        "bytes": 402395136,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/49ff529849740b0caaf0227a291df647b74fe8e3b7157ed7cca0ef7474098aa6.f0a7e451.incomplete",
+        "bytes": 256000000,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/82abc46542d1eb7aadf6235b22e9ee74ac5dd2873a518b174871dede07f63646.d13960ad.incomplete",
+        "bytes": 143261696,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/592e065f5fc48286819b118b45d5adb9836aa90c7a835e64e927c70fb7bc71d3.480824e8.incomplete",
+        "bytes": 77443072,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/bc1ef44d90a7de1c1a393202209ea8e17fc76310486fce70743bfd40f3a62c98.51454590.incomplete",
+        "bytes": 67059712,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/bc1ef44d90a7de1c1a393202209ea8e17fc76310486fce70743bfd40f3a62c98.3a86e9c1.incomplete",
+        "bytes": 67059712,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/blobs/.huggingface-shared-blobs",
+        "bytes": 4096,
+        "tipo": "blob_sin_repo",
+        "riesgo": "bajo",
+        "motivo": "blob del almacén común que no enlaza ningún repo; si es clon APFS de otra copia, liberará menos"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/592e065f5fc48286819b118b45d5adb9836aa90c7a835e64e927c70fb7bc71d3.9c1113a1.incomplete",
+        "bytes": 0,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/82abc46542d1eb7aadf6235b22e9ee74ac5dd2873a518b174871dede07f63646.44fb0e32.incomplete",
+        "bytes": 0,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/49ff529849740b0caaf0227a291df647b74fe8e3b7157ed7cca0ef7474098aa6.001a51e2.incomplete",
+        "bytes": 0,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/c5167d3c1450eec32c0872d7b71f3ee792363d4eca73cd5e04481953389cd84b.d1911810.incomplete",
+        "bytes": 0,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/8b7c77153a8cf29dfecf06944beed0acb96f80059131297bb4d7ea4f0e09a523.40aa98a7.incomplete",
+        "bytes": 0,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/d46a5d014f0ab96fd3afb6fb19fa2d828dae9f822b2dfa268003b931cbc173b8.aad4ece0.incomplete",
+        "bytes": 0,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/64a79501d1a4d53a58155a5d4356eac63a5f74fffc2254ce3e2f224ff5337eda.1d4a1a21.incomplete",
+        "bytes": 0,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/c5167d3c1450eec32c0872d7b71f3ee792363d4eca73cd5e04481953389cd84b.066d6744.incomplete",
+        "bytes": 0,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/8b7c77153a8cf29dfecf06944beed0acb96f80059131297bb4d7ea4f0e09a523.7d299bef.incomplete",
+        "bytes": 0,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/huggingface/hub/models--Jundot--Hy4-flash-oQ4h-mtp/blobs/d46a5d014f0ab96fd3afb6fb19fa2d828dae9f822b2dfa268003b931cbc173b8.6a69efe9.incomplete",
+        "bytes": 0,
+        "tipo": "descarga_a_medias",
+        "riesgo": "bajo",
+        "motivo": "descarga sin terminar (si hay una descarga en curso, es la suya)"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/llama.cpp",
+        "bytes": 0,
+        "tipo": "carpeta_vacia",
+        "riesgo": "bajo",
+        "motivo": "carpeta vacía"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/lmstudio",
+        "bytes": 0,
+        "tipo": "carpeta_vacia",
+        "riesgo": "bajo",
+        "motivo": "carpeta vacía"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/qwegn",
+        "bytes": 0,
+        "tipo": "carpeta_vacia",
+        "riesgo": "bajo",
+        "motivo": "carpeta vacía"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/runtimes",
+        "bytes": 0,
+        "tipo": "carpeta_vacia",
+        "riesgo": "bajo",
+        "motivo": "carpeta vacía"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/splash",
+        "bytes": 0,
+        "tipo": "carpeta_vacia",
+        "riesgo": "bajo",
+        "motivo": "carpeta vacía"
+      },
+      {
+        "ruta": "/Volumes/DiscoExterno/AI/torch",
+        "bytes": 0,
+        "tipo": "carpeta_vacia",
+        "riesgo": "bajo",
+        "motivo": "carpeta vacía"
+      }
+    ],
+    "nota": "no se borra nada desde aquí; el borrado exige la confirmación del usuario por otra orden"
+  },
+  "limites": {
+    "tamanos": "espacio asignado por archivo; los clones APFS cuentan enteros en cada sitio",
+    "consumidores": "búsqueda por nombre en 1133 archivos de configuración (tope 6000)",
+    "duracion_s": 3.04
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "version_contrato": 1,
+  "estado": "aceptado",
+  "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+  "clase": null,
+  "modo": null,
+  "flujo": null,
+  "exacto": null,
+  "necesarios": [],
+  "faltan": [],
+  "planes": [
+    {
+      "plan_id": "b29-sdxl-text_encoders",
+      "huella": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "repo": "Comfy-Org/clip",
+      "archivo": "clip_g.safetensors",
+      "carpeta": "text_encoders",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 1336725504,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "plan_id": "b29-sdxl-vae",
+      "huella": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "repo": "Comfy-Org/sdxl-vae",
+      "archivo": "sdxl_vae.safetensors",
+      "carpeta": "vae",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 335544320,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "bytes": 0,
+  "grupo_id": "dddddddddddddddd",
+  "plantillas": [],
+  "efectos": [],
+  "confirmacion": null,
+  "trabajos": [
+    {
+      "plan_id": "b29-sdxl-text_encoders",
+      "job_id": "b29-job-text_encoders",
+      "archivo": "clip_g.safetensors",
+      "error": null
+    },
+    {
+      "plan_id": "b29-sdxl-vae",
+      "job_id": "b29-job-vae",
+      "archivo": "sdxl_vae.safetensors",
+      "error": null
+    }
+  ],
+  "red": {
+    "usa": false,
+    "proveedores": []
+  },
+  "lee_llavero": false,
+  "error": null,
+  "motivo": null
+}

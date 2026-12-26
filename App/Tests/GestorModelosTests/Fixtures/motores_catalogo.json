@@ -1,0 +1,171 @@
+{
+  "version_contrato": 1,
+  "capturado": "2026-11-24T11:33:31+00:00",
+  "motores": [
+    {
+      "id": "atomic",
+      "version_instalada": "rama-e110381",
+      "version_disponible": "rama fb69fff (experimental; fijado e110381)",
+      "origen_oficial": "AtomicBot-ai/atomic-engine",
+      "sha256": null,
+      "estado": "al día (experimental, commit e110381); la estable b10298-2.1.0 aún no trae inkling2_loop",
+      "salud": null,
+      "modelos_compatibles": [
+        "inkling-2-mini"
+      ]
+    },
+    {
+      "id": "llamacpp",
+      "version_instalada": "b12675",
+      "version_disponible": null,
+      "origen_oficial": null,
+      "sha256": null,
+      "estado": "instalado",
+      "salud": null,
+      "modelos_compatibles": [
+        "hy4-flash",
+        "inkling-2-mini"
+      ]
+    },
+    {
+      "id": "megakernel",
+      "version_instalada": null,
+      "version_disponible": null,
+      "origen_oficial": "dangxingyu/megakernel-zoo",
+      "sha256": null,
+      "estado": "c-95e315c lista, pendiente de prueba (hay modelos cargados: Inkling 2 Mini)",
+      "salud": null,
+      "modelos_compatibles": [
+        "inkling-2-mini"
+      ]
+    },
+    {
+      "id": "mlx-serve",
+      "version_instalada": "/Users/usuario-prueba/AI/runtimes/mlx-serve/26.11.4-pre-release.1",
+      "version_disponible": null,
+      "origen_oficial": null,
+      "sha256": null,
+      "estado": "instalado",
+      "salud": null,
+      "modelos_compatibles": [
+        "inkling-2-mini"
+      ]
+    },
+    {
+      "id": "mlx-vlm",
+      "version_instalada": null,
+      "version_disponible": null,
+      "origen_oficial": "mlx-vlm",
+      "sha256": null,
+      "estado": "no instalado",
+      "salud": null,
+      "modelos_compatibles": []
+    },
+    {
+      "id": "mtplx",
+      "version_instalada": "2.13.3",
+      "version_disponible": null,
+      "origen_oficial": null,
+      "sha256": null,
+      "estado": "pendiente de probar con un modelo real",
+      "salud": null,
+      "modelos_compatibles": [
+        "inkling-2-mini"
+      ]
+    },
+    {
+      "id": "ollama",
+      "version_instalada": "v0.40.18",
+      "version_disponible": null,
+      "origen_oficial": "ollama/ollama",
+      "sha256": null,
+      "estado": "activa v0.40.18",
+      "salud": null,
+      "modelos_compatibles": [
+        "inkling-2-mini"
+      ]
+    },
+    {
+      "id": "omlx",
+      "version_instalada": "0.8.3",
+      "version_disponible": "0.8.3",
+      "origen_oficial": null,
+      "sha256": null,
+      "estado": "al día",
+      "salud": null,
+      "modelos_compatibles": [
+        "hy4-flash",
+        "inkling-2-mini",
+        "inkling-2-mini-afinado",
+        "qwen3.5-0.8b"
+      ]
+    },
+    {
+      "id": "qwegn",
+      "version_instalada": "0.36.0",
+      "version_disponible": "0.36.0",
+      "origen_oficial": null,
+      "sha256": null,
+      "estado": "al día",
+      "salud": null,
+      "modelos_compatibles": [
+        "sensenova-loop-9b"
+      ]
+    },
+    {
+      "id": "rapid-mlx",
+      "version_instalada": null,
+      "version_disponible": null,
+      "origen_oficial": "rapid-mlx",
+      "sha256": null,
+      "estado": "no instalado",
+      "salud": null,
+      "modelos_compatibles": []
+    },
+    {
+      "id": "sd-cpp",
+      "version_instalada": null,
+      "version_disponible": null,
+      "origen_oficial": "leejet/stable-diffusion.cpp",
+      "sha256": null,
+      "estado": "no instalado",
+      "salud": null,
+      "modelos_compatibles": []
+    },
+    {
+      "id": "splash",
+      "version_instalada": "1.7.2",
+      "version_disponible": "1.7.2",
+      "origen_oficial": "incoai/splash",
+      "sha256": null,
+      "estado": "bloqueado: #735 abierto (pánico del kernel en M5 Max); instalado sin ejecutar",
+      "salud": null,
+      "modelos_compatibles": [
+        "inkling-2-mini"
+      ]
+    },
+    {
+      "id": "strata",
+      "version_instalada": "0.1.66",
+      "version_disponible": "0.1.67",
+      "origen_oficial": null,
+      "sha256": null,
+      "estado": "0.1.67 disponible; espero a que no haya modelos cargados",
+      "salud": null,
+      "modelos_compatibles": [
+        "qwen3.8-flash-next"
+      ]
+    },
+    {
+      "id": "vllm-mlx",
+      "version_instalada": null,
+      "version_disponible": null,
+      "origen_oficial": "vllm-mlx",
+      "sha256": null,
+      "estado": "no instalado",
+      "salud": null,
+      "modelos_compatibles": []
+    }
+  ],
+  "error": null
+}

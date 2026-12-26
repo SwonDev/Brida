@@ -1,0 +1,22 @@
+{
+  "version_contrato": 1,
+  "proveedor": "civitai",
+  "operacion": "buscar",
+  "consulta": "flux",
+  "cursor": "mc1:.a588f439173fe7d4",
+  "limite": 2,
+  "referencia": {
+    "repo": null,
+    "revision": null,
+    "ruta": null,
+    "modelo_id": null,
+    "version_id": null,
+    "file_id": null,
+    "sha256": null
+  },
+  "filtros_hf": {},
+  "filtros_civitai": {
+    "checkpoint_type": "Merge",
+    "nsfw": false
+  }
+}

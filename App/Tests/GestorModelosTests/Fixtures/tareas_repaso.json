@@ -1,0 +1,321 @@
+{
+ "version_contrato": 1,
+ "estado": "ok",
+ "error": null,
+ "tareas": [
+  {
+   "fase": "repasando",
+   "paso": {
+    "codigo": "leyendo",
+    "modelo": "otro",
+    "mismo": false
+   },
+   "id": "65472a73-0f03-4f69-8c8a-312cfbc7e533",
+   "titulo": "Cambia el menú",
+   "carpeta": "/Users/persona/web",
+   "modelo": "falso",
+   "copia": "a12cf7b13a3d",
+   "arbol": "/Users/persona/brida/tmp/pruebas-gestor/p/estado/agentes/proyectos/61c258c0e864/copias/a12cf7b13a3d/arbol",
+   "tras": [],
+   "creada": 1798452027,
+   "desde": 1798452033,
+   "frase": "Lo repasa otro.",
+   "turno": null,
+   "terminado": {
+    "resumen": "He creado hecho.txt.",
+    "falta": null,
+    "cuando": 1798452031
+   },
+   "preguntas": [],
+   "repaso": {
+    "guardado": 1,
+    "vueltas": 0,
+    "tope": 2,
+    "pruebas": {
+     "estado": "fallan",
+     "orden": "test -f a.txt",
+     "de": "proyecto",
+     "cambiada": true,
+     "bien": null,
+     "total": null,
+     "salida": "",
+     "frase": null
+    },
+    "lectura": null
+   },
+   "con_repaso": true,
+   "repasa": null,
+   "nuevo_desde": null,
+   "sigue_sola": false,
+   "parte_de": null,
+   "la_esperan": [
+    "a2be0ae5-dae7-4603-8fb5-ebb20583f095"
+   ],
+   "llevada_con": null,
+   "quieta_desde": null,
+   "minutos": null,
+   "tokens": null,
+   "limites": [],
+   "gasto": {
+    "segundos": 4,
+    "peticiones": 0,
+    "tokens": 0,
+    "hoy": {
+     "segundos": 4,
+     "peticiones": 0,
+     "tokens": 0
+    },
+    "memoria_gib": 0.0
+   },
+   "cambios": {
+    "archivos": 3,
+    "mas": 2,
+    "menos": 2
+   }
+  },
+  {
+   "fase": "te_espera",
+   "que": {
+    "codigo": "pregunta"
+   },
+   "id": "aab4d33a-f625-44db-895f-ff4a198d3672",
+   "titulo": "Elige el color",
+   "carpeta": "/Users/persona/api",
+   "modelo": "falso",
+   "copia": "47cb979bbbec",
+   "arbol": "/Users/persona/brida/tmp/pruebas-gestor/p/estado/agentes/proyectos/890e3850e3fe/copias/47cb979bbbec/arbol",
+   "tras": [],
+   "creada": 1798452027,
+   "desde": 1798452032,
+   "frase": "Te ha preguntado algo.",
+   "turno": null,
+   "terminado": null,
+   "preguntas": [
+    {
+     "id": 1,
+     "texto": "¿De qué color?",
+     "opciones": [
+      "rojo",
+      "azul"
+     ]
+    }
+   ],
+   "repaso": null,
+   "con_repaso": true,
+   "repasa": null,
+   "nuevo_desde": null,
+   "sigue_sola": false,
+   "parte_de": null,
+   "la_esperan": [],
+   "llevada_con": null,
+   "quieta_desde": null,
+   "minutos": null,
+   "tokens": null,
+   "limites": [],
+   "gasto": {
+    "segundos": 19,
+    "peticiones": 7,
+    "tokens": 70,
+    "hoy": {
+     "segundos": 19,
+     "peticiones": 7,
+     "tokens": 70
+    },
+    "memoria_gib": 0.15
+   },
+   "cambios": {
+    "archivos": 0,
+    "mas": 0,
+    "menos": 0
+   }
+  },
+  {
+   "fase": "lista",
+   "confirmada": false,
+   "id": "65472a73-0f03-4f69-8c8a-312cfbc7e533",
+   "titulo": "Cambia el menú",
+   "carpeta": "/Users/persona/web",
+   "modelo": "falso",
+   "copia": "a12cf7b13a3d",
+   "arbol": "/Users/persona/brida/tmp/pruebas-gestor/p/estado/agentes/proyectos/61c258c0e864/copias/a12cf7b13a3d/arbol",
+   "tras": [],
+   "creada": 1798452027,
+   "desde": 1798452048,
+   "frase": null,
+   "turno": null,
+   "terminado": {
+    "resumen": "He creado hecho.txt.",
+    "falta": null,
+    "cuando": 1798452044
+   },
+   "preguntas": [],
+   "repaso": {
+    "guardado": 2,
+    "vueltas": 2,
+    "tope": 2,
+    "pruebas": {
+     "estado": "fallan",
+     "orden": "test -f a.txt",
+     "de": "proyecto",
+     "cambiada": true,
+     "bien": null,
+     "total": null,
+     "salida": "",
+     "frase": null
+    },
+    "lectura": {
+     "modelo": "otro",
+     "mismo": false,
+     "resumen": "Hace lo que se pidió.",
+     "pegas": [],
+     "frase": null,
+     "estado": "hecha"
+    }
+   },
+   "con_repaso": true,
+   "repasa": null,
+   "nuevo_desde": 2,
+   "sigue_sola": false,
+   "parte_de": null,
+   "la_esperan": [
+    "a2be0ae5-dae7-4603-8fb5-ebb20583f095"
+   ],
+   "llevada_con": null,
+   "quieta_desde": null,
+   "minutos": null,
+   "tokens": null,
+   "limites": [],
+   "gasto": {
+    "segundos": 23,
+    "peticiones": 15,
+    "tokens": 150,
+    "hoy": {
+     "segundos": 23,
+     "peticiones": 15,
+     "tokens": 150
+    },
+    "memoria_gib": 0.19
+   },
+   "cambios": {
+    "archivos": 3,
+    "mas": 2,
+    "menos": 2
+   }
+  },
+  {
+   "fase": "en_espera",
+   "motivo": {
+    "codigo": "tras",
+    "tarea": "65472a73-0f03-4f69-8c8a-312cfbc7e533"
+   },
+   "id": "a2be0ae5-dae7-4603-8fb5-ebb20583f095",
+   "titulo": "Ajusta el pie",
+   "carpeta": "/Users/persona/web",
+   "modelo": "falso",
+   "copia": null,
+   "arbol": null,
+   "tras": [
+    "65472a73-0f03-4f69-8c8a-312cfbc7e533"
+   ],
+   "creada": 1798452027,
+   "desde": 1798452027,
+   "frase": "«Cambia el menú» ha acabado con algo pendiente. Míralo: si te vale, dala por buena y esta sigue.",
+   "turno": 0,
+   "terminado": null,
+   "preguntas": [],
+   "repaso": null,
+   "con_repaso": true,
+   "repasa": null,
+   "nuevo_desde": null,
+   "sigue_sola": true,
+   "parte_de": null,
+   "la_esperan": [],
+   "llevada_con": null,
+   "quieta_desde": null,
+   "minutos": null,
+   "tokens": null,
+   "limites": [],
+   "gasto": null,
+   "cambios": null
+  },
+  {
+   "fase": "lista",
+   "confirmada": false,
+   "id": "aab4d33a-f625-44db-895f-ff4a198d3672",
+   "titulo": "Elige el color",
+   "carpeta": "/Users/persona/api",
+   "modelo": "falso",
+   "copia": "47cb979bbbec",
+   "arbol": "/Users/persona/brida/tmp/pruebas-gestor/p/estado/agentes/proyectos/890e3850e3fe/copias/47cb979bbbec/arbol",
+   "tras": [],
+   "creada": 1798452027,
+   "desde": 1798452054,
+   "frase": null,
+   "turno": null,
+   "terminado": {
+    "resumen": "He creado hecho.txt.",
+    "falta": null,
+    "cuando": 1798452050
+   },
+   "preguntas": [],
+   "repaso": {
+    "guardado": 2,
+    "vueltas": 0,
+    "tope": 2,
+    "pruebas": {
+     "estado": "pasan",
+     "orden": "python3 -m unittest discover",
+     "de": "proyecto",
+     "cambiada": false,
+     "bien": 1,
+     "total": 1,
+     "salida": null,
+     "frase": null
+    },
+    "lectura": {
+     "modelo": "otro",
+     "mismo": false,
+     "resumen": "Hace lo que se pidió.",
+     "pegas": [],
+     "frase": null,
+     "estado": "hecha"
+    }
+   },
+   "con_repaso": true,
+   "repasa": null,
+   "nuevo_desde": null,
+   "sigue_sola": false,
+   "parte_de": null,
+   "la_esperan": [],
+   "llevada_con": null,
+   "quieta_desde": null,
+   "minutos": null,
+   "tokens": null,
+   "limites": [],
+   "gasto": {
+    "segundos": 26,
+    "peticiones": 8,
+    "tokens": 80,
+    "hoy": {
+     "segundos": 26,
+     "peticiones": 8,
+     "tokens": 80
+    },
+    "memoria_gib": 0.0
+   },
+   "cambios": {
+    "archivos": 1,
+    "mas": 2,
+    "menos": 0
+   }
+  }
+ ],
+ "acciones": [
+  {
+   "accion": "repasar",
+   "id": "65472a73-0f03-4f69-8c8a-312cfbc7e533"
+  }
+ ],
+ "presion": 1,
+ "gasta_mas": null
+}

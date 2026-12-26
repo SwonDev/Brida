@@ -1,0 +1,52 @@
+{
+  "version_contrato": 1,
+  "job_id": null,
+  "motor": "sd-cpp",
+  "estado": "preparado",
+  "version": "master-abc1234",
+  "origen_oficial": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master/sd.zip",
+  "sha256_esperado": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sha256_verificado": false,
+  "paso": null,
+  "cancelable": false,
+  "rollback": {
+    "disponible": false,
+    "estado": null
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "github"
+    ],
+    "peticiones_estimadas": 2,
+    "coste_conocido": null
+  },
+  "confirmacion": {
+    "requerida": true,
+    "huella": "4ee40bf3c53798a645cfd27400b10e59f84595d5affbfa3333be7fed45eef889",
+    "confirmado": false
+  },
+  "destino": {
+    "ruta": "/private/tmp/b9-c13-ej-GSvU/runtimes/sd-cpp",
+    "staging_nvme": false
+  },
+  "compilacion": {
+    "max_jobs": 2,
+    "makeflags": "-j2",
+    "cmake_build_parallel_level": "2"
+  },
+  "prueba": {
+    "turno_separado": true,
+    "estado": null,
+    "detalle": null
+  },
+  "progreso": {
+    "fases": [],
+    "pasos": []
+  },
+  "requiere_confirmacion": true,
+  "error": null,
+  "artefacto": "sd-master-abc1234-arm64.zip",
+  "url_artefacto": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master/sd.zip",
+  "bytes_artefacto": 1024
+}

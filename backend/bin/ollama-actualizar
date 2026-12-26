@@ -1,0 +1,50 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Ollama: el actualizador legado queda retirado. La vía real es motores-registro-actualizar, que gestiona
+el motor del registro y adopta su instalación previa sin descargar nada. Este script solo delega:
+  --estado  muestra la versión activa;
+  --volver  prepara la vuelta atrás con el flujo: se confirma en la app, nada cambia por sí solo;
+  sin opciones: adopta la instalación previa si procede y delega en motores-registro-actualizar.
+Uso: ollama-actualizar [--estado | --volver]
+"""
+import os
+import sys
+
+sys.dont_write_bytecode = True
+
+def _biblioteca() -> str:
+    """El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+    `GESTOR_LIB` manda: borradores y pruebas aíslan el paquete con ella."""
+    propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.environ.get("GESTOR_LIB"):
+        return os.environ["GESTOR_LIB"]
+    return propia if os.path.isdir(os.path.join(propia, "gestor_modelos")) else os.path.expanduser("~/.local/lib")
+
+
+LIB = _biblioteca()
+sys.path.insert(0, LIB)
+
+from gestor_modelos import motores, reversibles  # noqa: E402
+from gestor_modelos.argumentos import revisar  # noqa: E402
+
+REGISTRADOR = os.path.join(os.path.dirname(os.path.realpath(__file__)), "motores-registro-actualizar")
+
+
+def main() -> int:
+    if "--estado" in sys.argv:
+        print(f"ollama instalada={motores.version_instalada('ollama') or '—'}")
+        return 0
+    if "--volver" in sys.argv:
+        datos = reversibles.motor_preparar("ollama")
+        print(f"ollama: {datos['estado']} de {datos.get('de') or '—'} a {datos.get('a') or '—'}; confirma la vuelta en la app")
+        return 0 if datos["estado"] == "preparado" else 1
+    for aviso in motores.adoptar_legados():
+        print(aviso)
+    os.execv(REGISTRADOR, [REGISTRADOR])
+
+
+if __name__ == "__main__":
+    # La ayuda y las erratas se resuelven antes de tocar nada: sin esto, «--help» actualizaba.
+    _r = revisar("ollama-actualizar", sys.argv[1:], __doc__, {"--estado", "--volver"})
+    if _r is not None:
+        raise SystemExit(_r)
+    sys.exit(main())

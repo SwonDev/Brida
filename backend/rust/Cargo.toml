@@ -1,0 +1,81 @@
+# Workspace del núcleo Rust de Brida: biblioteca común y binario de prueba.
+# Procedencia: los lints derivan de BeautifulRust (Morgan Linton, MIT); la atribución completa está en NOTICE.
+# Las seis reglas marcadas [lib] se conservan con la biblioteca presente.
+# La puerta es clippy con -D warnings: ver puerta.sh.
+
+[workspace]
+members = ["app", "brida-agentes", "brida-nucleo", "brida-ordenes", "brida-prueba", "brida-recinto", "brida-suministro"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["preserve_order", "float_roundtrip"] }
+# HTTPS con el almacén de certificados del sistema (Security.framework), sin raíces propias.
+ureq = { version = "3.6.0", default-features = false, features = ["native-tls-no-default", "json"] }
+regex = "1.13.2"
+jiff = "1.1.1"
+# SQLite incluido (sin depender del del sistema), para el historial de uso de los gestores.
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+libc = "0.2.191"
+sha1 = "0.11.0"
+sha2 = "0.11.3"
+tar = { version = "0.4.46", default-features = false }
+flate2 = "1.1.11"
+ruzstd = "0.9.1"
+# Zip de lectura con deflate (los paquetes de stable-diffusion.cpp se publican en .zip).
+zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2"] }
+base64 = "0.23.1"
+unicode-normalization = "0.1.26"
+# Lectura de los plist de launchd (XML o binario), como `plistlib`.
+plist = { version = "1.10.5", default-features = false }
+# Validación sintáctica de YAML 1.2 en Rust puro (para `mcode-config`, sin PyYAML ni bun).
+saphyr-parser = "0.4.1"
+# Enteros grandes para verificar Ed25519 como `brida_mcp/firma.py` (mismas aceptaciones y rechazos).
+num-bigint = "0.5.1"
+
+# Lints derivados de BeautifulRust (Morgan Linton, MIT); el aviso está en NOTICE.
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "deny"
+panic_in_result_fn = "warn"
+missing_panics_doc = "warn"
+missing_errors_doc = "warn"
+missing_assert_message = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+fn_params_excessive_bools = "warn"
+struct_excessive_bools = "warn"
+clone_on_ref_ptr = "warn"
+redundant_clone = "warn"
+rc_buffer = "warn"
+exhaustive_enums = "warn"
+string_add = "warn"
+wildcard_imports = "warn"
+dbg_macro = "warn"
+todo = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+as_conversions = "warn"
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+module_inception = "allow"
+enum_glob_use = "allow"

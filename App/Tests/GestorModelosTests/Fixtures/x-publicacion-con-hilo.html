@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Muestra sintética de X (fixture de prueba)</title>
+</head>
+<body>
+  <main>
+    <article data-testid="tweet">
+      <div data-testid="User-Name"><a href="/usuario">Usuario de prueba</a></div>
+      <a href="/usuario/status/1001"><time datetime="2026-11-27T10:15:00.000Z">27 nov</time></a>
+      <div data-testid="tweetText">Probando un modelo local en el Mac, sin enviar nada fuera. <a href="https://github.com/owner/repo">repo</a></div>
+      <div data-testid="tweetPhoto"><img src="https://pbs.twimg.com/media/ejemplo.jpg"></div>
+      <div role="group"><span>Responder</span><span>Repostear</span></div>
+    </article>
+    <article data-testid="tweet">
+      <div data-testid="User-Name"><a href="/usuario">Usuario de prueba</a></div>
+      <a href="/usuario/status/1002"><time datetime="2026-11-27T10:17:00.000Z">27 nov</time></a>
+      <div data-testid="tweetText">Segunda parte del hilo: la prueba usa un fixture HTML.</div>
+      <div role="group"><span>Responder</span></div>
+    </article>
+    <article data-testid="tweet">
+      <div data-testid="User-Name"><a href="/otra">Otra cuenta</a></div>
+      <a href="/otra/status/2001"><time datetime="2026-11-27T11:00:00.000Z">27 nov</time></a>
+      <div data-testid="tweetText">Respuesta de otra persona: no forma parte del hilo.</div>
+      <div role="group"></div>
+    </article>
+  </main>
+</body>
+</html>

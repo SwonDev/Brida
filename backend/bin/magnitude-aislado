@@ -1,0 +1,59 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}-I${IFS}"$0"${IFS}"$@"
+"""Magnitude (experimental) SIEMPRE aislado en el runtimes de Brida: HOME, XDG_* y TMPDIR dentro de
+<RUNTIMES_DEDICADOS>/magnitude, de modo que ~/.magnitude no existe nunca y el ejecutable y su estado no viven en la
+red. HF_HUB_CACHE es la caché de `plan ejecutar` (el gestor descarga los pesos; Magnitude solo los descubre). Sin
+autoactualización (autoDownloadUpdates: false) y solo en 127.0.0.1:10100. El destino lo decide la función ÚNICA del
+producto (`motores.destino_instalable`); la caché de HF es dato y exige el volumen de datos.
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+sys.dont_write_bytecode = True
+_RAIZ_BACKEND = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+for _ruta in (os.path.expanduser("~/.local/lib"), _RAIZ_BACKEND, os.environ.get("GESTOR_LIB")):   # manda la última
+    if _ruta:
+        sys.path[:] = [_ruta, *(r for r in sys.path if r != _ruta)]
+
+# `update` incluida: la versión solo la cambia `magnitude-actualizar`, que verifica y prueba antes.
+PROHIBIDAS = ("_install-cli", "connections", "hf", "update")
+
+
+def salir(codigo: int, mensaje: str):
+    print(mensaje, file=sys.stderr)
+    raise SystemExit(codigo)
+
+
+def main(argv: list[str]):
+    if argv and argv[0] in PROHIBIDAS:
+        salir(64, f"orden no permitida en el Magnitude aislado: {argv[0]}")
+    try:
+        from gestor_modelos import almacenamiento_config, magnitude_runtime, motores, rutas
+    except Exception as error:  # sin biblioteca no hay rutas: no se adivina dónde vive el runtime
+        salir(75, f"no puedo cargar las rutas de Brida ({type(error).__name__}): Magnitude no arranca")
+    base = magnitude_runtime.raiz()
+    if not motores.destino_instalable(base):
+        salir(75, f"el destino del runtime de Brida ({base}) no está disponible: Magnitude no arranca")
+    if not rutas.NVME or not os.path.isdir(rutas.NVME):
+        salir(75, "el almacenamiento de datos de Brida no está disponible: Magnitude no arranca")
+    # La caché de HF es la de Brida, esté en el disco que esté; nunca la que otras aplicaciones tienen en la casa.
+    hf = rutas.HF_HUB
+    if not hf or (almacenamiento_config.contiene(os.path.expanduser("~"), hf)
+                  and not almacenamiento_config.contiene(rutas.NVME, hf)):
+        salir(75, f"la caché de Hugging Face de Brida ({hf}) no es válida o está en la carpeta personal, fuera de la "
+                  "biblioteca: Magnitude no arranca")
+    if not os.path.isdir(hf):
+        salir(75, f"la caché de Hugging Face de Brida ({hf}) no está disponible: Magnitude no arranca")
+    binario = os.path.join(base, "cli", "actual", "magnitude")
+    if rutas.permiso_ruta(binario, os.X_OK, archivo=True) != rutas.SI:
+        salir(127, f"Magnitude no está instalado en {base}: ejecuta magnitude-actualizar --instalar")
+    try:
+        magnitude_runtime.preparar_casa(base)
+    except (OSError, ValueError) as error:
+        salir(75, f"no puedo preparar la casa aislada de Magnitude ({error}): Magnitude no arranca")
+    os.execve(binario, [binario, *argv], {**os.environ, **magnitude_runtime.entorno_aislado(base, hf)})
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

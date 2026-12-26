@@ -1,0 +1,53 @@
+{
+ "version_contrato": 1,
+ "capturado": "2026-11-30T16:16:25+0000",
+ "reserva_chats": {
+  "reserva_gib": 14.5,
+  "prefill_largo": null,
+  "detalle": [
+   {
+    "id": "inkling-2-mini",
+    "nombre": "Inkling 2 Mini",
+    "ocupa_gib": 63.9,
+    "previsto_gib": 78.4,
+    "crecimiento_gib": 14.5,
+    "contexto": 262144,
+    "trabajando": false,
+    "prefill_tokens": null
+   }
+  ]
+ },
+ "memoria": {
+  "total_gib": 128,
+  "wired_gib": 65.3, "para_modelos_gib": 92.8, "quedan_para_modelos_gib": 20.0,
+  "libre_gib": 62.7,
+  "presion": 1,
+  "techo_gib": 104.0,
+  "techo_actual_gib": 85.3,
+  "wired_reposo_gib": 3.2,
+  "reservas": {
+   "sistema_gib": 8.0,
+   "sistema_base_gib": 8.0,
+   "generacion": {
+    "imagen": 31.5,
+    "video": 104.6,
+    "audio_voz": 14.4,
+    "musica": 20.8,
+    "3d": 52.0
+   }
+  }
+ },
+ "margen_memoria": {
+  "presion": 1,
+  "sistema_gib": 8.0,
+  "techo_seguro_gib": 96.0
+ },
+ "notas": "memoria(ctx) = base + ctx·KV/token + pico de generación; «medido» con dos puntos o más y pico",
+ "red": {
+  "usa": false
+ },
+ "lee_llavero": false,
+ "error": null,
+ "modelos": [],
+ "combinaciones": {}
+}

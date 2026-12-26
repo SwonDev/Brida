@@ -1,0 +1,18 @@
+{
+  "version_contrato": 1,
+  "accion": "cargar",
+  "estado": "aplicado",
+  "cambios": [
+    {
+      "campo": "activo",
+      "antes": "false",
+      "despues": "true"
+    }
+  ],
+  "efectos": [
+    "modelo cargado en el harness local"
+  ],
+  "propagacion_remota": false,
+  "requiere_confirmacion": true,
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "_nota": "Nombres inventados para probar la mudanza de una instalación antigua.",
+  "aplicacion": "org.ejemplo.gestor-antiguo",
+  "etiquetas": "org.ejemplo",
+  "etiquetas_ajenas": ["com.ejemplo"],
+  "agente_indice": "com.ejemplo.disco-indice",
+  "acceso_identificador": "org.ejemplo.acceso-discos",
+  "acceso_app": "Acceso Disco.app",
+  "acceso_ejecutable": "acceso-disco",
+  "almacenamiento": "disco-antiguo",
+  "carpeta_datos": "DATOS_ANTIGUOS/Brida"
+}

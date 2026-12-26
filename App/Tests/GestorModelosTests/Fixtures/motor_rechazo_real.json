@@ -1,0 +1,53 @@
+{
+ "version_contrato": 1,
+ "job_id": null,
+ "motor": "acestep",
+ "estado": "error",
+ "version": null,
+ "origen_oficial": null,
+ "sha256_esperado": null,
+ "sha256_verificado": false,
+ "paso": null,
+ "cancelable": false,
+ "rollback": {
+  "disponible": false,
+  "estado": null
+ },
+ "red": {
+  "usa": true,
+  "proveedores": [
+   "github"
+  ],
+  "peticiones_estimadas": 2,
+  "coste_conocido": null
+ },
+ "confirmacion": {
+  "requerida": true,
+  "huella": null,
+  "confirmado": false
+ },
+ "destino": {
+  "ruta": null,
+  "staging_nvme": false
+ },
+ "compilacion": {
+  "max_jobs": 2,
+  "makeflags": "-j2",
+  "cmake_build_parallel_level": "2"
+ },
+ "prueba": {
+  "turno_separado": true,
+  "estado": null,
+  "detalle": null
+ },
+ "progreso": {
+  "fases": [],
+  "pasos": []
+ },
+ "requiere_confirmacion": true,
+ "notas": null,
+ "error": {
+  "codigo": "entrada",
+  "mensaje": "motor no instalable desde el registro"
+ }
+}

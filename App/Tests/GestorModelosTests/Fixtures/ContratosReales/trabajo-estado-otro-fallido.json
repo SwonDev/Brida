@@ -1,0 +1,17 @@
+{
+  "version_contrato": 1,
+  "job_id": "53c0713b",
+  "tipo": "almacenamiento",
+  "estado": "fallido",
+  "paso": null,
+  "progreso": null,
+  "cancelable": false,
+  "calculado": null,
+  "duracion_s": null,
+  "vista_previa": null,
+  "salidas": [],
+  "error": {
+    "codigo": "no_arranco",
+    "mensaje": "prueba manual sin arrancar"
+  }
+}

@@ -1,0 +1,29 @@
+usage: unificada [-h] [--host HOST] [--puerto PUERTO] --gestor GESTOR
+                 [--inactividad INACTIVIDAD]
+                 [--keychain-servicio KEYCHAIN_SERVICIO] [--timeout TIMEOUT]
+                 [--max-conexiones MAX_CONEXIONES] [--red]
+
+API local unificada (OpenAI / Anthropic / Ollama) delante del gateway mcode-
+servidor. Se lanza bajo demanda y se cierra tras --inactividad minutos sin
+peticiones. El token se pasa solo por UNIFICADA_TOKEN o Keychain (--keychain-
+servicio), nunca por argv.
+
+options:
+  -h, --help            show this help message and exit
+  --host HOST           host a escuchar (solo loopback: 127.0.0.1, localhost,
+                        ::1)
+  --puerto PUERTO       puerto (por defecto 8920)
+  --gestor GESTOR       gateway mcode-servidor, obligatorio: su URL base (p.
+                        ej. http://127.0.0.1:8790) o su nombre (p. ej. mcode)
+  --inactividad INACTIVIDAD
+                        minutos sin peticiones antes de cerrarse (por defecto
+                        10; 0 desactiva)
+  --keychain-servicio KEYCHAIN_SERVICIO
+                        nombre de servicio en el llavero de macOS para leer el
+                        token Bearer
+  --timeout TIMEOUT     timeout de socket/lectura en segundos (por defecto
+                        30.0)
+  --max-conexiones MAX_CONEXIONES
+                        máximo de conexiones concurrentes (por defecto 64)
+  --red                 atiende a los equipos de la red local; exige una clave
+                        en UNIFICADA_TOKEN

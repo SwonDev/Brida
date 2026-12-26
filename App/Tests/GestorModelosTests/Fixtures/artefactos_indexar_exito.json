@@ -1,0 +1,14 @@
+{
+  "version_contrato": 1,
+  "estado": "ok",
+  "error": null,
+  "job_id": "job-indexado-1",
+  "modelo_embed": "embeddinggemma-2",
+  "dimension": 256,
+  "cuantizacion_embed": "bf16",
+  "aplazado_ram": null,
+  "total": 0,
+  "indexados": 0,
+  "con_error": 0,
+  "errores": []
+}

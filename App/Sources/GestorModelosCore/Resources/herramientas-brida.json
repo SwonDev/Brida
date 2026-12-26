@@ -1,0 +1,4932 @@
+{
+  "areas": [
+    {
+      "id": "nucleo",
+      "titulos": {
+        "es": "Interfaz de Brida",
+        "en": "Brida's interface",
+        "zh-Hans": "Brida 界面"
+      }
+    },
+    {
+      "id": "consultas",
+      "titulos": {
+        "es": "Estado y consumo",
+        "en": "Status and usage",
+        "zh-Hans": "状态和用量"
+      }
+    },
+    {
+      "id": "modelos",
+      "titulos": {
+        "es": "Modelos",
+        "en": "Models",
+        "zh-Hans": "模型"
+      }
+    },
+    {
+      "id": "descargas",
+      "titulos": {
+        "es": "Descargas",
+        "en": "Downloads",
+        "zh-Hans": "下载"
+      }
+    },
+    {
+      "id": "archivos",
+      "titulos": {
+        "es": "Archivos de los modelos",
+        "en": "Model files",
+        "zh-Hans": "模型文件"
+      }
+    },
+    {
+      "id": "motores",
+      "titulos": {
+        "es": "Motores",
+        "en": "Engines",
+        "zh-Hans": "引擎"
+      }
+    },
+    {
+      "id": "servidores",
+      "titulos": {
+        "es": "Servidores",
+        "en": "Servers",
+        "zh-Hans": "服务器"
+      }
+    },
+    {
+      "id": "red",
+      "titulos": {
+        "es": "Red y puertos",
+        "en": "Network and ports",
+        "zh-Hans": "网络和端口"
+      }
+    },
+    {
+      "id": "velocidad",
+      "titulos": {
+        "es": "Velocidad",
+        "en": "Speed",
+        "zh-Hans": "速度"
+      }
+    },
+    {
+      "id": "ajustes",
+      "titulos": {
+        "es": "Ajustes y perfiles",
+        "en": "Settings and profiles",
+        "zh-Hans": "设置和配置文件"
+      }
+    },
+    {
+      "id": "preferencias",
+      "titulos": {
+        "es": "Preferencias de Brida",
+        "en": "Brida preferences",
+        "zh-Hans": "Brida 偏好设置"
+      }
+    },
+    {
+      "id": "inicio",
+      "titulos": {
+        "es": "Puesta en marcha",
+        "en": "Getting started",
+        "zh-Hans": "开始使用"
+      }
+    },
+    {
+      "id": "harnesses",
+      "titulos": {
+        "es": "Programas",
+        "en": "Apps",
+        "zh-Hans": "程序"
+      }
+    },
+    {
+      "id": "generar",
+      "titulos": {
+        "es": "Imagen y vídeo",
+        "en": "Image and video",
+        "zh-Hans": "图像和视频"
+      }
+    },
+    {
+      "id": "tresd",
+      "titulos": {
+        "es": "Objetos 3D",
+        "en": "3D objects",
+        "zh-Hans": "3D 对象"
+      }
+    },
+    {
+      "id": "flujos",
+      "titulos": {
+        "es": "Flujos de ComfyUI",
+        "en": "ComfyUI workflows",
+        "zh-Hans": "ComfyUI 工作流"
+      }
+    },
+    {
+      "id": "audio",
+      "titulos": {
+        "es": "Voz, música y sonido",
+        "en": "Voice, music and sound",
+        "zh-Hans": "语音、音乐和声音"
+      }
+    },
+    {
+      "id": "galeria",
+      "titulos": {
+        "es": "Galería",
+        "en": "Gallery",
+        "zh-Hans": "图库"
+      }
+    },
+    {
+      "id": "texto",
+      "titulos": {
+        "es": "Textos y chat por voz",
+        "en": "Text and voice chat",
+        "zh-Hans": "文本和语音聊天"
+      }
+    },
+    {
+      "id": "buscar",
+      "titulos": {
+        "es": "Buscar",
+        "en": "Search",
+        "zh-Hans": "搜索"
+      }
+    },
+    {
+      "id": "personal",
+      "titulos": {
+        "es": "Tus cosas",
+        "en": "Your things",
+        "zh-Hans": "你的内容"
+      }
+    },
+    {
+      "id": "documentos",
+      "titulos": {
+        "es": "Tus documentos",
+        "en": "Your documents",
+        "zh-Hans": "你的文档"
+      }
+    },
+    {
+      "id": "reparar",
+      "titulos": {
+        "es": "Diagnóstico y reparación",
+        "en": "Diagnostics and repair",
+        "zh-Hans": "诊断和修复"
+      }
+    },
+    {
+      "id": "espacio",
+      "titulos": {
+        "es": "Espacio en disco",
+        "en": "Disk space",
+        "zh-Hans": "磁盘空间"
+      }
+    },
+    {
+      "id": "automatismos",
+      "titulos": {
+        "es": "Actualizaciones y automatismos",
+        "en": "Updates and automations",
+        "zh-Hans": "更新和自动化"
+      }
+    },
+    {
+      "id": "ejecutar",
+      "titulos": {
+        "es": "Ejecutar otros modelos",
+        "en": "Run other models",
+        "zh-Hans": "运行其他模型"
+      }
+    },
+    {
+      "id": "mac",
+      "titulos": {
+        "es": "Otras apps del Mac",
+        "en": "Other apps on the Mac",
+        "zh-Hans": "Mac 上的其他应用"
+      }
+    },
+    {
+      "id": "entrenar",
+      "titulos": {
+        "es": "Entrenar un LoRA",
+        "en": "Train a LoRA",
+        "zh-Hans": "训练 LoRA"
+      }
+    }
+  ],
+  "herramientas": [
+    {
+      "nombre": "abrir_area",
+      "area": "nucleo",
+      "titulos": {
+        "es": "Buscar la herramienta adecuada",
+        "en": "Find the right tool",
+        "zh-Hans": "查找合适的工具"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "ui_estado",
+      "area": "nucleo",
+      "titulos": {
+        "es": "Consultar qué muestra Brida",
+        "en": "Check what Brida displays",
+        "zh-Hans": "查询 Brida 显示的内容"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "ui_navegar",
+      "area": "nucleo",
+      "titulos": {
+        "es": "Abrir una sección",
+        "en": "Open a section",
+        "zh-Hans": "打开某个部分"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "ui_filtrar",
+      "area": "buscar",
+      "titulos": {
+        "es": "Aplicar un filtro",
+        "en": "Apply a filter",
+        "zh-Hans": "应用筛选"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "ui_abrir_modelo",
+      "area": "nucleo",
+      "titulos": {
+        "es": "Abrir la ficha de un modelo",
+        "en": "Open a model's card",
+        "zh-Hans": "打开模型信息卡"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "ui_comando",
+      "area": "preferencias",
+      "titulos": {
+        "es": "Ejecutar un comando de interfaz",
+        "en": "Run an interface command",
+        "zh-Hans": "执行界面命令"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "estado",
+      "area": "nucleo",
+      "titulos": {
+        "es": "Consultar el estado",
+        "en": "Check status",
+        "zh-Hans": "查询状态"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "salud_ver",
+      "area": "reparar",
+      "titulos": {
+        "es": "Consultar la salud de Brida",
+        "en": "Check Brida's health",
+        "zh-Hans": "查询 Brida 的健康状况"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "memoria_ver",
+      "area": "consultas",
+      "titulos": {
+        "es": "Consultar la memoria",
+        "en": "Check memory",
+        "zh-Hans": "查询内存"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "disco_ver",
+      "area": "espacio",
+      "titulos": {
+        "es": "Consultar el espacio en disco",
+        "en": "Check disk space",
+        "zh-Hans": "查询磁盘空间"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "descargas_ver",
+      "area": "descargas",
+      "titulos": {
+        "es": "Consultar las descargas",
+        "en": "Check downloads",
+        "zh-Hans": "查询下载"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "trabajo_ver",
+      "area": "consultas",
+      "titulos": {
+        "es": "Consultar un trabajo",
+        "en": "Check a job",
+        "zh-Hans": "查询任务"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "actividad_ver",
+      "area": "consultas",
+      "titulos": {
+        "es": "Consultar la actividad",
+        "en": "Check activity",
+        "zh-Hans": "查询活动"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "consumo_ver",
+      "area": "consultas",
+      "titulos": {
+        "es": "Consultar el consumo",
+        "en": "Check usage",
+        "zh-Hans": "查询用量"
+      },
+      "limites": {
+        "dias": {
+          "minimo": 1,
+          "maximo": 365
+        },
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "registros_ver",
+      "area": "servidores",
+      "titulos": {
+        "es": "Consultar los registros",
+        "en": "Check logs",
+        "zh-Hans": "查询日志"
+      },
+      "limites": {
+        "lineas": {
+          "minimo": 1,
+          "maximo": 200
+        },
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "cuentas_ver",
+      "area": "consultas",
+      "titulos": {
+        "es": "Consultar las cuentas",
+        "en": "Check accounts",
+        "zh-Hans": "查询账户"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "base_estado",
+      "area": "inicio",
+      "titulos": {
+        "es": "Consultar la base de Brida",
+        "en": "Check Brida's base components",
+        "zh-Hans": "查询 Brida 的基础组件"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "base_version",
+      "area": "inicio",
+      "titulos": {
+        "es": "Consultar una versión de la base",
+        "en": "Check a base component version",
+        "zh-Hans": "查询基础组件的版本"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_cargar",
+      "area": "modelos",
+      "titulos": {
+        "es": "Cargar un modelo",
+        "en": "Load a model",
+        "zh-Hans": "加载模型"
+      },
+      "limites": {
+        "contexto": {
+          "minimo": 1024,
+          "maximo": 2097152
+        }
+      },
+      "firma": [
+        "modelo.cargar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": true,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_liberar",
+      "area": "modelos",
+      "titulos": {
+        "es": "Liberar un modelo",
+        "en": "Unload a model",
+        "zh-Hans": "将模型移出内存"
+      },
+      "limites": {},
+      "firma": [
+        "modelo.liberar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": true,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_reiniciar",
+      "area": "modelos",
+      "titulos": {
+        "es": "Reiniciar un modelo",
+        "en": "Restart a model",
+        "zh-Hans": "重启模型"
+      },
+      "limites": {
+        "contexto": {
+          "minimo": 1024,
+          "maximo": 2097152
+        }
+      },
+      "firma": [
+        "modelo.reiniciar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": true,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "cargas_ver",
+      "area": "modelos",
+      "titulos": {
+        "es": "Consultar las cargas",
+        "en": "Check model loads",
+        "zh-Hans": "查询模型加载"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_prever",
+      "area": "consultas",
+      "titulos": {
+        "es": "Prever la memoria de un modelo",
+        "en": "Estimate a model's memory",
+        "zh-Hans": "预估模型内存"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_mantener",
+      "area": "modelos",
+      "titulos": {
+        "es": "Fijar un modelo en memoria",
+        "en": "Keep a model in memory",
+        "zh-Hans": "将模型固定在内存中"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_activar",
+      "area": "archivos",
+      "titulos": {
+        "es": "Activar un modelo ya descargado",
+        "en": "Activate an already downloaded model",
+        "zh-Hans": "激活已下载的模型"
+      },
+      "limites": {},
+      "firma": [
+        "ajuste.activar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "trabajo_cancelar",
+      "area": "consultas",
+      "titulos": {
+        "es": "Cancelar un trabajo",
+        "en": "Cancel a job",
+        "zh-Hans": "取消任务"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "actualizaciones_ver",
+      "area": "modelos",
+      "titulos": {
+        "es": "Consultar las versiones nuevas",
+        "en": "Check for new versions",
+        "zh-Hans": "查询新版本"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_actualizar",
+      "area": "modelos",
+      "titulos": {
+        "es": "Actualizar un modelo",
+        "en": "Update a model",
+        "zh-Hans": "更新模型"
+      },
+      "limites": {},
+      "firma": [
+        "actualizar_modelo.ejecutar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_version_volver",
+      "area": "modelos",
+      "titulos": {
+        "es": "Volver a la versión anterior de un modelo",
+        "en": "Go back to a model's previous version",
+        "zh-Hans": "恢复模型的上一个版本"
+      },
+      "limites": {},
+      "firma": [
+        "actualizar_modelo.revertir"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_version_borrar",
+      "area": "modelos",
+      "titulos": {
+        "es": "Borrar la versión anterior de un modelo",
+        "en": "Delete a model's previous version",
+        "zh-Hans": "删除模型的上一个版本"
+      },
+      "limites": {},
+      "firma": [
+        "actualizar_modelo.borrar_anterior"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelos_ejecutables",
+      "area": "ejecutar",
+      "titulos": {
+        "es": "Consultar qué modelos se pueden ejecutar",
+        "en": "Check which models can run",
+        "zh-Hans": "查询可运行的模型"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 10000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_ejecutar",
+      "area": "ejecutar",
+      "titulos": {
+        "es": "Ejecutar un modelo",
+        "en": "Run a model",
+        "zh-Hans": "运行模型"
+      },
+      "limites": {
+        "max_tokens": {
+          "minimo": 1,
+          "maximo": 4096
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_ejecucion_resultado",
+      "area": "ejecutar",
+      "titulos": {
+        "es": "Consultar el resultado de un modelo",
+        "en": "Check a model's result",
+        "zh-Hans": "查询模型运行结果"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "modelo_ejecucion_cancelar",
+      "area": "ejecutar",
+      "titulos": {
+        "es": "Cancelar la ejecución de un modelo",
+        "en": "Cancel a model run",
+        "zh-Hans": "取消模型运行"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelos_recomendados",
+      "area": "buscar",
+      "titulos": {
+        "es": "Consultar los modelos recomendados",
+        "en": "Check recommended models",
+        "zh-Hans": "查询推荐模型"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "modelo_variantes",
+      "area": "buscar",
+      "titulos": {
+        "es": "Consultar las variantes de un modelo",
+        "en": "Check a model's variants",
+        "zh-Hans": "查询模型的变体"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "descarga_planear",
+      "area": "descargas",
+      "titulos": {
+        "es": "Preparar una descarga",
+        "en": "Plan a download",
+        "zh-Hans": "规划下载"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "modelo_descargar",
+      "area": "descargas",
+      "titulos": {
+        "es": "Descargar un modelo",
+        "en": "Download a model",
+        "zh-Hans": "下载模型"
+      },
+      "limites": {},
+      "firma": [
+        "plan.ejecutar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": true
+    },
+    {
+      "nombre": "descarga_pausar",
+      "area": "descargas",
+      "titulos": {
+        "es": "Pausar o reanudar una descarga",
+        "en": "Pause or resume a download",
+        "zh-Hans": "暂停或继续下载"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "descarga_cancelar",
+      "area": "descargas",
+      "titulos": {
+        "es": "Cancelar una descarga",
+        "en": "Cancel a download",
+        "zh-Hans": "取消下载"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "descarga_quitar",
+      "area": "descargas",
+      "titulos": {
+        "es": "Quitar una descarga de la lista",
+        "en": "Remove a download from the list",
+        "zh-Hans": "从列表中移除下载"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "puesta_en_marcha_planear",
+      "area": "inicio",
+      "titulos": {
+        "es": "Consultar qué falta para un uso",
+        "en": "Check what a use needs",
+        "zh-Hans": "查询某项用途还缺什么"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "puesta_en_marcha_ver",
+      "area": "inicio",
+      "titulos": {
+        "es": "Consultar la puesta en marcha",
+        "en": "Check setup progress",
+        "zh-Hans": "查询初始设置进度"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "puesta_en_marcha_continuar",
+      "area": "inicio",
+      "titulos": {
+        "es": "Reintentar la puesta en marcha",
+        "en": "Retry setup",
+        "zh-Hans": "重试初始设置"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "puesta_en_marcha_parar",
+      "area": "inicio",
+      "titulos": {
+        "es": "Quitar lo que falta por instalar",
+        "en": "Remove what is left to install",
+        "zh-Hans": "移除未完成的安装"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "licencia_preparar",
+      "area": "descargas",
+      "titulos": {
+        "es": "Consultar la licencia de un modelo",
+        "en": "View a model's license",
+        "zh-Hans": "查看模型的许可证"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": true
+    },
+    {
+      "nombre": "descargas_ajustes_ver",
+      "area": "descargas",
+      "titulos": {
+        "es": "Consultar los ajustes de descarga",
+        "en": "Check download settings",
+        "zh-Hans": "查询下载设置"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "descargas_limite",
+      "area": "descargas",
+      "titulos": {
+        "es": "Limitar la velocidad de descarga",
+        "en": "Limit download speed",
+        "zh-Hans": "限制下载速度"
+      },
+      "limites": {
+        "mib_s": {
+          "minimo": 0,
+          "maximo": 1024
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "descargas_servidor",
+      "area": "descargas",
+      "titulos": {
+        "es": "Cambiar el servidor o el proxy de descarga",
+        "en": "Change the download server or proxy",
+        "zh-Hans": "更改下载服务器或代理"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "descargas_directas",
+      "area": "descargas",
+      "titulos": {
+        "es": "Quitar el servidor o el proxy de descarga",
+        "en": "Remove the download server or proxy",
+        "zh-Hans": "移除下载服务器或代理"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "descargas_cuenta",
+      "area": "descargas",
+      "titulos": {
+        "es": "Enviar tu cuenta al servidor de descargas",
+        "en": "Send your account to the download server",
+        "zh-Hans": "向下载服务器发送你的账户"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelos_tamano",
+      "area": "espacio",
+      "titulos": {
+        "es": "Consultar el espacio que libera cada modelo",
+        "en": "Check the space each model frees",
+        "zh-Hans": "查询每个模型可释放的空间"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_archivos",
+      "area": "archivos",
+      "titulos": {
+        "es": "Consultar los archivos de un modelo",
+        "en": "Check a model's files",
+        "zh-Hans": "查询模型的文件"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "modelo_verificar",
+      "area": "archivos",
+      "titulos": {
+        "es": "Verificar los archivos de un modelo",
+        "en": "Verify a model's files",
+        "zh-Hans": "验证模型文件"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_mover",
+      "area": "archivos",
+      "titulos": {
+        "es": "Mover los archivos de un modelo",
+        "en": "Move a model's files",
+        "zh-Hans": "移动模型文件"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_copiar",
+      "area": "archivos",
+      "titulos": {
+        "es": "Guardar una copia de un modelo",
+        "en": "Back up a model",
+        "zh-Hans": "备份模型"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_restaurar",
+      "area": "archivos",
+      "titulos": {
+        "es": "Restaurar un modelo desde su copia",
+        "en": "Restore a model from its backup",
+        "zh-Hans": "从备份恢复模型"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_borrar",
+      "area": "archivos",
+      "titulos": {
+        "es": "Borrar un modelo",
+        "en": "Delete a model",
+        "zh-Hans": "删除模型"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "archivos_locales_ver",
+      "area": "archivos",
+      "titulos": {
+        "es": "Consultar los archivos de modelos",
+        "en": "Check model files",
+        "zh-Hans": "查询模型文件"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "archivo_identificar",
+      "area": "archivos",
+      "titulos": {
+        "es": "Identificar un archivo de modelo",
+        "en": "Identify a model file",
+        "zh-Hans": "识别模型文件"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": true
+    },
+    {
+      "nombre": "archivo_importar",
+      "area": "archivos",
+      "titulos": {
+        "es": "Importar un archivo de modelo",
+        "en": "Import a model file",
+        "zh-Hans": "导入模型文件"
+      },
+      "limites": {},
+      "firma": [
+        "identificar.importar.copiar",
+        "identificar.importar.enlazar",
+        "identificar.importar.mover"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "conversion_formatos",
+      "area": "modelos",
+      "titulos": {
+        "es": "Consultar los formatos de conversión",
+        "en": "Check conversion formats",
+        "zh-Hans": "查询转换格式"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_convertir",
+      "area": "modelos",
+      "titulos": {
+        "es": "Convertir un modelo",
+        "en": "Convert a model",
+        "zh-Hans": "转换模型"
+      },
+      "limites": {},
+      "firma": [
+        "conversion.ejecutar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "conversion_ver",
+      "area": "modelos",
+      "titulos": {
+        "es": "Consultar una conversión",
+        "en": "Check a conversion",
+        "zh-Hans": "查询转换"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "conversion_cancelar",
+      "area": "modelos",
+      "titulos": {
+        "es": "Cancelar una conversión",
+        "en": "Cancel a conversion",
+        "zh-Hans": "取消转换"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "motores_ver",
+      "area": "motores",
+      "titulos": {
+        "es": "Consultar los motores",
+        "en": "Check engines",
+        "zh-Hans": "查询引擎"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "motor_instalar",
+      "area": "motores",
+      "titulos": {
+        "es": "Instalar o actualizar un motor",
+        "en": "Install or update an engine",
+        "zh-Hans": "安装或更新引擎"
+      },
+      "limites": {},
+      "firma": [
+        "motor.instalar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "motor_decision_quitar",
+      "area": "motores",
+      "titulos": {
+        "es": "Dejar de usar una versión con avisos",
+        "en": "Stop using a version with warnings",
+        "zh-Hans": "停用有警告的版本"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "motor_version_volver",
+      "area": "motores",
+      "titulos": {
+        "es": "Volver a la versión anterior de un motor",
+        "en": "Go back to an engine's previous version",
+        "zh-Hans": "恢复引擎的上一个版本"
+      },
+      "limites": {},
+      "firma": [
+        "motor.revertir"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "motor_integrar",
+      "area": "motores",
+      "titulos": {
+        "es": "Integrar un motor propuesto",
+        "en": "Add a proposed engine",
+        "zh-Hans": "集成推荐的引擎"
+      },
+      "limites": {},
+      "firma": [
+        "motor.instalar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "motor_retirar",
+      "area": "motores",
+      "titulos": {
+        "es": "Retirar un motor integrado",
+        "en": "Remove an added engine",
+        "zh-Hans": "移除已集成的引擎"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "componentes_ver",
+      "area": "automatismos",
+      "titulos": {
+        "es": "Consultar los componentes",
+        "en": "Check components",
+        "zh-Hans": "查询组件"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "componentes_comprobar",
+      "area": "automatismos",
+      "titulos": {
+        "es": "Buscar actualizaciones de componentes",
+        "en": "Check for component updates",
+        "zh-Hans": "检查组件更新"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "componente_actualizar",
+      "area": "automatismos",
+      "titulos": {
+        "es": "Actualizar un runtime o un nodo",
+        "en": "Update a runtime or node",
+        "zh-Hans": "更新运行时或节点"
+      },
+      "limites": {},
+      "firma": [
+        "actualizaciones.nodo",
+        "actualizaciones.runtime"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "componente_volver",
+      "area": "automatismos",
+      "titulos": {
+        "es": "Volver a la versión anterior de un componente",
+        "en": "Go back to a component's previous version",
+        "zh-Hans": "恢复组件的上一个版本"
+      },
+      "limites": {},
+      "firma": [
+        "actualizaciones.revertir"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "nodo_encender",
+      "area": "automatismos",
+      "titulos": {
+        "es": "Encender o apagar un nodo",
+        "en": "Turn a node on or off",
+        "zh-Hans": "启用或停用节点"
+      },
+      "limites": {},
+      "firma": [
+        "actualizaciones.nodo"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "componente_cancelar",
+      "area": "automatismos",
+      "titulos": {
+        "es": "Cancelar la actualización de un componente",
+        "en": "Cancel a component update",
+        "zh-Hans": "取消组件更新"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "aceleracion_ver",
+      "area": "velocidad",
+      "titulos": {
+        "es": "Consultar la aceleración de ComfyUI",
+        "en": "Check ComfyUI acceleration",
+        "zh-Hans": "查询 ComfyUI 加速"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "aceleracion_cambiar",
+      "area": "velocidad",
+      "titulos": {
+        "es": "Activar o quitar la aceleración de ComfyUI",
+        "en": "Turn ComfyUI acceleration on or off",
+        "zh-Hans": "启用或关闭 ComfyUI 加速"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "api_ver",
+      "area": "red",
+      "titulos": {
+        "es": "Consultar la API unificada",
+        "en": "Check the unified API",
+        "zh-Hans": "查询统一 API"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "api_encender",
+      "area": "red",
+      "titulos": {
+        "es": "Encender o parar la API unificada",
+        "en": "Turn the unified API on or off",
+        "zh-Hans": "开启或停止统一 API"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "api_arranque",
+      "area": "red",
+      "titulos": {
+        "es": "Arrancar la API unificada con el Mac",
+        "en": "Start the unified API with your Mac",
+        "zh-Hans": "随 Mac 启动统一 API"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "servidores_ver",
+      "area": "servidores",
+      "titulos": {
+        "es": "Consultar los servidores",
+        "en": "Check servers",
+        "zh-Hans": "查询服务器"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "servidor_ver",
+      "area": "servidores",
+      "titulos": {
+        "es": "Consultar un servidor",
+        "en": "Check a server",
+        "zh-Hans": "查询一个服务器"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "servidor_cambiar",
+      "area": "servidores",
+      "titulos": {
+        "es": "Arrancar, parar o reiniciar un servidor",
+        "en": "Start, stop or restart a server",
+        "zh-Hans": "启动、停止或重启服务器"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": true,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "servidor_version",
+      "area": "servidores",
+      "titulos": {
+        "es": "Cambiar la versión de un servidor",
+        "en": "Change a server's version",
+        "zh-Hans": "更改服务器版本"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": true,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "servidor_ajustar",
+      "area": "servidores",
+      "titulos": {
+        "es": "Cambiar los límites de un servidor",
+        "en": "Change a server's limits",
+        "zh-Hans": "更改服务器限制"
+      },
+      "limites": {
+        "contexto": {
+          "minimo": 0,
+          "maximo": 262144
+        },
+        "paralelismo": {
+          "minimo": 1,
+          "maximo": 8
+        },
+        "ttl_s": {
+          "minimo": 30,
+          "maximo": 86400
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "servidor_auto",
+      "area": "servidores",
+      "titulos": {
+        "es": "Arrancar un servidor con Brida",
+        "en": "Start a server with Brida",
+        "zh-Hans": "随 Brida 启动服务器"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": true,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "servidores_recuperar",
+      "area": "servidores",
+      "titulos": {
+        "es": "Recuperar los servidores caídos",
+        "en": "Recover stopped servers",
+        "zh-Hans": "恢复已停止的服务器"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "peticion_abortar",
+      "area": "servidores",
+      "titulos": {
+        "es": "Cortar una petición",
+        "en": "Abort a request",
+        "zh-Hans": "中止请求"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_puerto",
+      "area": "red",
+      "titulos": {
+        "es": "Cambiar el puerto de un modelo",
+        "en": "Change a model's port",
+        "zh-Hans": "更改模型的端口"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "velocidad_ver",
+      "area": "velocidad",
+      "titulos": {
+        "es": "Consultar la velocidad medida",
+        "en": "Check measured speed",
+        "zh-Hans": "查询测得的速度"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "aprendizaje_ver",
+      "area": "ajustes",
+      "titulos": {
+        "es": "Consultar lo que Brida decide sola",
+        "en": "Check what Brida decides on its own",
+        "zh-Hans": "查询 Brida 自行做出的决定"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "aprendizaje_cambiar",
+      "area": "ajustes",
+      "titulos": {
+        "es": "Cambiar lo que Brida ajusta sola",
+        "en": "Change what Brida adjusts on its own",
+        "zh-Hans": "更改 Brida 自行调整的内容"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_calibrar",
+      "area": "velocidad",
+      "titulos": {
+        "es": "Medir la memoria de un modelo",
+        "en": "Measure a model's memory",
+        "zh-Hans": "测量模型内存"
+      },
+      "limites": {},
+      "firma": [
+        "memoria.calibrar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_probar",
+      "area": "velocidad",
+      "titulos": {
+        "es": "Probar un modelo de apoyo",
+        "en": "Test a helper model",
+        "zh-Hans": "测试辅助模型"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "benchmark_lanzar",
+      "area": "velocidad",
+      "titulos": {
+        "es": "Medir la velocidad de un modelo",
+        "en": "Benchmark a model",
+        "zh-Hans": "测试模型速度"
+      },
+      "limites": {
+        "contexto": {
+          "minimo": 1024,
+          "maximo": 2097152
+        }
+      },
+      "firma": [
+        "benchmark.ejecutar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "benchmark_multimedia",
+      "area": "velocidad",
+      "titulos": {
+        "es": "Medir la velocidad al generar",
+        "en": "Benchmark generation",
+        "zh-Hans": "测试生成速度"
+      },
+      "limites": {
+        "repeticiones": {
+          "minimo": 1,
+          "maximo": 5
+        }
+      },
+      "firma": [
+        "benchmark_multimedia.ejecutar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_mejora",
+      "area": "velocidad",
+      "titulos": {
+        "es": "Activar o quitar una mejora de un modelo",
+        "en": "Turn a model improvement on or off",
+        "zh-Hans": "启用或移除模型的改进"
+      },
+      "limites": {},
+      "firma": [
+        "mejora_modelo.cambiar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_mejora_descargar",
+      "area": "velocidad",
+      "titulos": {
+        "es": "Descargar una mejora de un modelo",
+        "en": "Download a model improvement",
+        "zh-Hans": "下载模型的改进"
+      },
+      "limites": {},
+      "firma": [
+        "mejora_modelo.cambiar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_ajustar",
+      "area": "ajustes",
+      "titulos": {
+        "es": "Cambiar un ajuste de un modelo",
+        "en": "Change a model setting",
+        "zh-Hans": "更改模型设置"
+      },
+      "limites": {},
+      "firma": [
+        "ajuste.capas",
+        "ajuste.contexto",
+        "ajuste.flash",
+        "ajuste.motor",
+        "ajuste.razonamiento"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "razonamiento_imponer",
+      "area": "ajustes",
+      "titulos": {
+        "es": "Imponer el nivel de razonamiento",
+        "en": "Enforce the reasoning level",
+        "zh-Hans": "强制推理级别"
+      },
+      "limites": {},
+      "firma": [
+        "ajuste.imponer"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "perfiles_ver",
+      "area": "ajustes",
+      "titulos": {
+        "es": "Consultar los perfiles",
+        "en": "Check profiles",
+        "zh-Hans": "查询配置文件"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "perfil_cambiar",
+      "area": "ajustes",
+      "titulos": {
+        "es": "Cambiar el perfil de un modelo",
+        "en": "Change a model's profile",
+        "zh-Hans": "更改模型的配置文件"
+      },
+      "limites": {
+        "top_k": {
+          "minimo": 0,
+          "maximo": 512
+        },
+        "semilla": {
+          "minimo": -1,
+          "maximo": 2147483647
+        },
+        "contexto": {
+          "minimo": 512,
+          "maximo": 1048576
+        },
+        "max_respuesta": {
+          "minimo": 1,
+          "maximo": 1048576
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_instrucciones",
+      "area": "ajustes",
+      "titulos": {
+        "es": "Cambiar las instrucciones de un modelo",
+        "en": "Change a model's instructions",
+        "zh-Hans": "更改模型的指令"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "perfil_aplicar",
+      "area": "ajustes",
+      "titulos": {
+        "es": "Aplicar un perfil a un modelo",
+        "en": "Apply a profile to a model",
+        "zh-Hans": "为模型应用配置文件"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "retencion_ver",
+      "area": "ajustes",
+      "titulos": {
+        "es": "Consultar cuánto se quedan los modelos en memoria",
+        "en": "Check how long models stay in memory",
+        "zh-Hans": "查询模型在内存中的保留时间"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_retencion",
+      "area": "ajustes",
+      "titulos": {
+        "es": "Cambiar cuánto se queda un modelo en memoria",
+        "en": "Change how long a model stays in memory",
+        "zh-Hans": "更改模型在内存中的保留时间"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "rendimiento_ver",
+      "area": "preferencias",
+      "titulos": {
+        "es": "Consultar el perfil de rendimiento",
+        "en": "Check the performance profile",
+        "zh-Hans": "查询性能配置"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "rendimiento_cambiar",
+      "area": "preferencias",
+      "titulos": {
+        "es": "Cambiar el perfil de rendimiento",
+        "en": "Change the performance profile",
+        "zh-Hans": "更改性能配置"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "metricas_exportar",
+      "area": "preferencias",
+      "titulos": {
+        "es": "Guardar las métricas en un archivo",
+        "en": "Save metrics to a file",
+        "zh-Hans": "将指标保存到文件"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "generacion_opciones",
+      "area": "generar",
+      "titulos": {
+        "es": "Consultar con qué se puede generar",
+        "en": "Check what can be generated",
+        "zh-Hans": "查询可用于生成的模型"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "imagenes_de_partida",
+      "area": "generar",
+      "titulos": {
+        "es": "Consultar imágenes de partida",
+        "en": "Check source images",
+        "zh-Hans": "查询源图像"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "audios_de_partida",
+      "area": "audio",
+      "titulos": {
+        "es": "Consultar audios de partida",
+        "en": "Check source audio",
+        "zh-Hans": "查询源音频"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "imagen_crear",
+      "area": "generar",
+      "titulos": {
+        "es": "Crear una imagen",
+        "en": "Create an image",
+        "zh-Hans": "创建图像"
+      },
+      "limites": {
+        "ancho": {
+          "minimo": 64,
+          "maximo": 4096
+        },
+        "alto": {
+          "minimo": 64,
+          "maximo": 4096
+        },
+        "cantidad": {
+          "minimo": 1,
+          "maximo": 8
+        },
+        "semilla": {
+          "minimo": 0,
+          "maximo": 9007199254740991
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "imagen_editar",
+      "area": "generar",
+      "titulos": {
+        "es": "Editar una imagen",
+        "en": "Edit an image",
+        "zh-Hans": "编辑图像"
+      },
+      "limites": {
+        "ampliar": {
+          "minimo": 2,
+          "maximo": 8
+        },
+        "semilla": {
+          "minimo": 0,
+          "maximo": 9007199254740991
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "video_crear",
+      "area": "generar",
+      "titulos": {
+        "es": "Crear un vídeo",
+        "en": "Create a video",
+        "zh-Hans": "创建视频"
+      },
+      "limites": {
+        "segundos": {
+          "minimo": 1,
+          "maximo": 60
+        },
+        "ancho": {
+          "minimo": 64,
+          "maximo": 4096
+        },
+        "alto": {
+          "minimo": 64,
+          "maximo": 4096
+        },
+        "semilla": {
+          "minimo": 0,
+          "maximo": 9007199254740991
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "voz_crear",
+      "area": "audio",
+      "titulos": {
+        "es": "Leer un texto en voz alta",
+        "en": "Read text aloud",
+        "zh-Hans": "朗读文本"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "voz_clonar",
+      "area": "audio",
+      "titulos": {
+        "es": "Clonar una voz",
+        "en": "Clone a voice",
+        "zh-Hans": "克隆声音"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "voz_convertir",
+      "area": "audio",
+      "titulos": {
+        "es": "Cambiar la voz de una grabación",
+        "en": "Change the voice in a recording",
+        "zh-Hans": "转换录音的声音"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "audio_transcribir",
+      "area": "audio",
+      "titulos": {
+        "es": "Transcribir un audio",
+        "en": "Transcribe audio",
+        "zh-Hans": "转写音频"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": true
+    },
+    {
+      "nombre": "transcripcion_leer",
+      "area": "audio",
+      "titulos": {
+        "es": "Leer una transcripción",
+        "en": "Read a transcript",
+        "zh-Hans": "阅读转写文本"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "musica_crear",
+      "area": "audio",
+      "titulos": {
+        "es": "Crear música",
+        "en": "Create music",
+        "zh-Hans": "创建音乐"
+      },
+      "limites": {
+        "segundos": {
+          "minimo": 5,
+          "maximo": 600
+        },
+        "semilla": {
+          "minimo": 0,
+          "maximo": 9007199254740991
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "sonido_crear",
+      "area": "audio",
+      "titulos": {
+        "es": "Crear un efecto de sonido",
+        "en": "Create a sound effect",
+        "zh-Hans": "创建音效"
+      },
+      "limites": {
+        "segundos": {
+          "minimo": 1,
+          "maximo": 120
+        },
+        "semilla": {
+          "minimo": 0,
+          "maximo": 9007199254740991
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "ambiente_crear",
+      "area": "audio",
+      "titulos": {
+        "es": "Crear un ambiente sonoro",
+        "en": "Create an ambient sound",
+        "zh-Hans": "创建环境音"
+      },
+      "limites": {
+        "segundos": {
+          "minimo": 1,
+          "maximo": 120
+        },
+        "semilla": {
+          "minimo": 0,
+          "maximo": 9007199254740991
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "imagenes_para_3d",
+      "area": "tresd",
+      "titulos": {
+        "es": "Consultar imágenes para 3D",
+        "en": "Check images for 3D",
+        "zh-Hans": "查询用于 3D 的图像"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "objeto3d_crear",
+      "area": "tresd",
+      "titulos": {
+        "es": "Crear un objeto 3D",
+        "en": "Create a 3D object",
+        "zh-Hans": "创建 3D 对象"
+      },
+      "limites": {
+        "semilla": {
+          "minimo": 0,
+          "maximo": 9007199254740991
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "objeto3d_construir",
+      "area": "tresd",
+      "titulos": {
+        "es": "Construir un objeto 3D por piezas",
+        "en": "Build a 3D object from pieces",
+        "zh-Hans": "用部件构建 3D 对象"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "objeto3d_cambiar",
+      "area": "tresd",
+      "titulos": {
+        "es": "Cambiar un objeto 3D construido",
+        "en": "Change a built 3D object",
+        "zh-Hans": "修改已构建的 3D 对象"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "objeto3d_terminar",
+      "area": "tresd",
+      "titulos": {
+        "es": "Quedarse con la mejor versión",
+        "en": "Keep the best version",
+        "zh-Hans": "保留最佳版本"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "objeto3d_version",
+      "area": "tresd",
+      "titulos": {
+        "es": "Volver a otra versión de un objeto 3D",
+        "en": "Go back to another version of a 3D object",
+        "zh-Hans": "恢复 3D 对象的其他版本"
+      },
+      "limites": {
+        "version": {
+          "minimo": 0,
+          "maximo": 99
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "objeto3d_exportar",
+      "area": "tresd",
+      "titulos": {
+        "es": "Guardar un objeto 3D en otro formato",
+        "en": "Save a 3D object in another format",
+        "zh-Hans": "以其他格式保存 3D 对象"
+      },
+      "limites": {
+        "version": {
+          "minimo": 0,
+          "maximo": 99
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "persona3d_crear",
+      "area": "tresd",
+      "titulos": {
+        "es": "Crear una persona en 3D",
+        "en": "Create a 3D person",
+        "zh-Hans": "创建 3D 人物"
+      },
+      "limites": {
+        "semilla": {
+          "minimo": 0,
+          "maximo": 9007199254740991
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "generacion_componentes",
+      "area": "descargas",
+      "titulos": {
+        "es": "Descargar lo que falta para generar",
+        "en": "Download what generation is missing",
+        "zh-Hans": "下载生成所缺的组件"
+      },
+      "limites": {},
+      "firma": [
+        "generar.componentes"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "pack_descargar",
+      "area": "descargas",
+      "titulos": {
+        "es": "Descargar lo necesario para una función",
+        "en": "Download what a feature needs",
+        "zh-Hans": "下载某项功能所需的内容"
+      },
+      "limites": {},
+      "firma": [
+        "generar.componentes"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "generacion_repetir",
+      "area": "galeria",
+      "titulos": {
+        "es": "Repetir una generación",
+        "en": "Repeat a generation",
+        "zh-Hans": "重新生成"
+      },
+      "limites": {
+        "semilla": {
+          "minimo": 0,
+          "maximo": 9007199254740991
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "flujos_ver",
+      "area": "flujos",
+      "titulos": {
+        "es": "Consultar los flujos de ComfyUI",
+        "en": "Check ComfyUI workflows",
+        "zh-Hans": "查询 ComfyUI 工作流"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "flujo_ver",
+      "area": "flujos",
+      "titulos": {
+        "es": "Consultar un flujo de ComfyUI",
+        "en": "Check a ComfyUI workflow",
+        "zh-Hans": "查询一个 ComfyUI 工作流"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "flujo_traer",
+      "area": "flujos",
+      "titulos": {
+        "es": "Traer un flujo de ComfyUI",
+        "en": "Bring in a ComfyUI workflow",
+        "zh-Hans": "导入 ComfyUI 工作流"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "flujo_quitar",
+      "area": "flujos",
+      "titulos": {
+        "es": "Quitar un flujo de ComfyUI",
+        "en": "Remove a ComfyUI workflow",
+        "zh-Hans": "移除 ComfyUI 工作流"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "flujo_descargar",
+      "area": "flujos",
+      "titulos": {
+        "es": "Descargar los modelos de un flujo",
+        "en": "Download a workflow's models",
+        "zh-Hans": "下载工作流的模型"
+      },
+      "limites": {},
+      "firma": [
+        "generar.componentes"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "flujo_usar",
+      "area": "flujos",
+      "titulos": {
+        "es": "Generar con un flujo de ComfyUI",
+        "en": "Generate with a ComfyUI workflow",
+        "zh-Hans": "用 ComfyUI 工作流生成"
+      },
+      "limites": {
+        "segundos": {
+          "minimo": 1,
+          "maximo": 600
+        },
+        "ancho": {
+          "minimo": 64,
+          "maximo": 4096
+        },
+        "alto": {
+          "minimo": 64,
+          "maximo": 4096
+        },
+        "semilla": {
+          "minimo": 0,
+          "maximo": 9007199254740991
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "comfyui_nodos_ver",
+      "area": "flujos",
+      "titulos": {
+        "es": "Consultar los nodos de los flujos",
+        "en": "Check workflow nodes",
+        "zh-Hans": "查询工作流节点"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "comfyui_plantilla_guardar",
+      "area": "flujos",
+      "titulos": {
+        "es": "Guardar una plantilla de ComfyUI",
+        "en": "Save a ComfyUI template",
+        "zh-Hans": "保存 ComfyUI 模板"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "galeria_ver",
+      "area": "galeria",
+      "titulos": {
+        "es": "Consultar la Galería",
+        "en": "Check the Gallery",
+        "zh-Hans": "查询图库"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "generacion_ver",
+      "area": "galeria",
+      "titulos": {
+        "es": "Consultar una generación",
+        "en": "Check a generation",
+        "zh-Hans": "查询一项生成内容"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "galeria_borrar",
+      "area": "galeria",
+      "titulos": {
+        "es": "Borrar de la Galería",
+        "en": "Delete from the Gallery",
+        "zh-Hans": "从图库删除"
+      },
+      "limites": {},
+      "firma": [
+        "generaciones.borrar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "galeria_restaurar",
+      "area": "galeria",
+      "titulos": {
+        "es": "Restaurar en la Galería",
+        "en": "Restore to the Gallery",
+        "zh-Hans": "恢复到图库"
+      },
+      "limites": {},
+      "firma": [
+        "generaciones.restaurar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "generacion_guardar",
+      "area": "galeria",
+      "titulos": {
+        "es": "Guardar una generación temporal",
+        "en": "Keep a temporary generation",
+        "zh-Hans": "保留临时生成内容"
+      },
+      "limites": {},
+      "firma": [
+        "generar.guardar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "generacion_descartar",
+      "area": "galeria",
+      "titulos": {
+        "es": "Descartar una generación temporal",
+        "en": "Discard a temporary generation",
+        "zh-Hans": "丢弃临时生成内容"
+      },
+      "limites": {},
+      "firma": [
+        "generar.descartar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "texto_escribir",
+      "area": "texto",
+      "titulos": {
+        "es": "Pedir un texto a otro modelo",
+        "en": "Ask another model for text",
+        "zh-Hans": "请另一个模型写文本"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "prompt_mejorar",
+      "area": "generar",
+      "titulos": {
+        "es": "Mejorar una descripción",
+        "en": "Improve a prompt",
+        "zh-Hans": "优化提示词"
+      },
+      "limites": {
+        "variante": {
+          "minimo": 0,
+          "maximo": 9
+        },
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "imagen_describir",
+      "area": "galeria",
+      "titulos": {
+        "es": "Describir una imagen",
+        "en": "Describe an image",
+        "zh-Hans": "描述图像"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "chat_ver",
+      "area": "texto",
+      "titulos": {
+        "es": "Consultar el chat por voz",
+        "en": "Check voice chat",
+        "zh-Hans": "查询语音聊天"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "chat_encender",
+      "area": "texto",
+      "titulos": {
+        "es": "Encender el chat por voz o con imágenes",
+        "en": "Start voice or image chat",
+        "zh-Hans": "启动语音或图像聊天"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "haru_encender",
+      "area": "texto",
+      "titulos": {
+        "es": "Hablar con Haru",
+        "en": "Talk with Haru",
+        "zh-Hans": "与 Haru 对话"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "chat_apagar",
+      "area": "texto",
+      "titulos": {
+        "es": "Apagar el chat por voz o con imágenes",
+        "en": "Stop voice or image chat",
+        "zh-Hans": "停止语音或图像聊天"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "voces_ver",
+      "area": "texto",
+      "titulos": {
+        "es": "Consultar las voces y el dictado",
+        "en": "Check voices and dictation",
+        "zh-Hans": "查询语音与听写"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "voz_elegir",
+      "area": "texto",
+      "titulos": {
+        "es": "Elegir la voz o el dictado",
+        "en": "Choose the voice or dictation",
+        "zh-Hans": "选择语音或听写"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "voces_medir",
+      "area": "texto",
+      "titulos": {
+        "es": "Medir las voces instaladas",
+        "en": "Measure installed voices",
+        "zh-Hans": "评测已安装的语音"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "brida_buscar",
+      "area": "buscar",
+      "titulos": {
+        "es": "Buscar en Brida",
+        "en": "Search Brida",
+        "zh-Hans": "在 Brida 中搜索"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "modelos_buscar",
+      "area": "buscar",
+      "titulos": {
+        "es": "Buscar modelos en Internet",
+        "en": "Search models online",
+        "zh-Hans": "在线搜索模型"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "modelo_ficha",
+      "area": "buscar",
+      "titulos": {
+        "es": "Leer la ficha de un modelo publicado",
+        "en": "Read a published model’s card",
+        "zh-Hans": "阅读已发布模型的说明"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "modelo_cabe",
+      "area": "consultas",
+      "titulos": {
+        "es": "Comprobar si un modelo cabe",
+        "en": "Check whether a model fits",
+        "zh-Hans": "检查模型能否运行"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "galeria_buscar",
+      "area": "galeria",
+      "titulos": {
+        "es": "Buscar en la Galería",
+        "en": "Search the Gallery",
+        "zh-Hans": "在图库中搜索"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "imagenes_parecidas",
+      "area": "galeria",
+      "titulos": {
+        "es": "Buscar imágenes parecidas",
+        "en": "Find similar images",
+        "zh-Hans": "查找相似图像"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "relaciones_ver",
+      "area": "consultas",
+      "titulos": {
+        "es": "Consultar con qué se relaciona algo",
+        "en": "Check what something relates to",
+        "zh-Hans": "查询关联内容"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "x_novedades",
+      "area": "buscar",
+      "titulos": {
+        "es": "Consultar las novedades de X",
+        "en": "Check news from X",
+        "zh-Hans": "查询 X 上的新动态"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "x_guardados_ver",
+      "area": "buscar",
+      "titulos": {
+        "es": "Consultar lo que guardaste de X",
+        "en": "Check what you saved from X",
+        "zh-Hans": "查询你从 X 保存的内容"
+      },
+      "limites": {
+        "dias": {
+          "minimo": 1,
+          "maximo": 3650
+        },
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "internet_buscar",
+      "area": "buscar",
+      "titulos": {
+        "es": "Buscar en Internet",
+        "en": "Search the web",
+        "zh-Hans": "搜索网络"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": true
+    },
+    {
+      "nombre": "colecciones_ver",
+      "area": "documentos",
+      "titulos": {
+        "es": "Consultar tus colecciones",
+        "en": "Check your collections",
+        "zh-Hans": "查询你的合集"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "coleccion_buscar",
+      "area": "documentos",
+      "titulos": {
+        "es": "Buscar en tus documentos",
+        "en": "Search your documents",
+        "zh-Hans": "搜索你的文档"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "coleccion_ver",
+      "area": "documentos",
+      "titulos": {
+        "es": "Consultar una colección",
+        "en": "Check a collection",
+        "zh-Hans": "查询一个合集"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "coleccion_crear",
+      "area": "documentos",
+      "titulos": {
+        "es": "Crear una colección",
+        "en": "Create a collection",
+        "zh-Hans": "创建合集"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "coleccion_crear_de_web",
+      "area": "documentos",
+      "titulos": {
+        "es": "Crear una colección de una página",
+        "en": "Create a collection from a page",
+        "zh-Hans": "从网页创建合集"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "coleccion_revisar",
+      "area": "documentos",
+      "titulos": {
+        "es": "Poner al día una colección",
+        "en": "Refresh a collection",
+        "zh-Hans": "更新合集"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "coleccion_borrar",
+      "area": "documentos",
+      "titulos": {
+        "es": "Borrar una colección",
+        "en": "Delete a collection",
+        "zh-Hans": "删除合集"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "indice_ver",
+      "area": "galeria",
+      "titulos": {
+        "es": "Consultar el índice de búsqueda",
+        "en": "Check the search index",
+        "zh-Hans": "查询搜索索引"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "indice_carpetas_ver",
+      "area": "galeria",
+      "titulos": {
+        "es": "Consultar las carpetas del índice",
+        "en": "Check the index folders",
+        "zh-Hans": "查询索引文件夹"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "indice_actualizar",
+      "area": "galeria",
+      "titulos": {
+        "es": "Actualizar el índice de búsqueda",
+        "en": "Update the search index",
+        "zh-Hans": "更新搜索索引"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "indice_carpeta_anadir",
+      "area": "galeria",
+      "titulos": {
+        "es": "Añadir una carpeta al índice",
+        "en": "Add a folder to the index",
+        "zh-Hans": "将文件夹加入索引"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "indice_carpeta_quitar",
+      "area": "galeria",
+      "titulos": {
+        "es": "Quitar una carpeta del índice",
+        "en": "Remove a folder from the index",
+        "zh-Hans": "从索引中移除文件夹"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "indice_borrar",
+      "area": "galeria",
+      "titulos": {
+        "es": "Borrar el índice de búsqueda",
+        "en": "Delete the search index",
+        "zh-Hans": "删除搜索索引"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "diagnostico_ver",
+      "area": "reparar",
+      "titulos": {
+        "es": "Diagnosticar problemas",
+        "en": "Diagnose problems",
+        "zh-Hans": "诊断问题"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "fallo_explicar",
+      "area": "reparar",
+      "titulos": {
+        "es": "Pedir ayuda a otro modelo con un fallo",
+        "en": "Ask another model about a fault",
+        "zh-Hans": "请另一个模型分析故障"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": true
+    },
+    {
+      "nombre": "problema_reparar",
+      "area": "reparar",
+      "titulos": {
+        "es": "Reparar un problema",
+        "en": "Repair a problem",
+        "zh-Hans": "修复问题"
+      },
+      "limites": {},
+      "firma": [
+        "asistente.reparacion"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "problema_descargar",
+      "area": "reparar",
+      "titulos": {
+        "es": "Reparar un problema con una descarga",
+        "en": "Repair a problem with a download",
+        "zh-Hans": "通过下载修复问题"
+      },
+      "limites": {},
+      "firma": [
+        "asistente.reparacion"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "reparacion_deshacer",
+      "area": "reparar",
+      "titulos": {
+        "es": "Deshacer una reparación",
+        "en": "Undo a repair",
+        "zh-Hans": "撤销修复"
+      },
+      "limites": {},
+      "firma": [
+        "asistente.reparacion"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "aviso_resolver",
+      "area": "reparar",
+      "titulos": {
+        "es": "Resolver un aviso",
+        "en": "Resolve an alert",
+        "zh-Hans": "处理提醒"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "salud_informe",
+      "area": "reparar",
+      "titulos": {
+        "es": "Preparar un informe para pedir ayuda",
+        "en": "Prepare a report to ask for help",
+        "zh-Hans": "准备求助报告"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "motor_desinstalar",
+      "area": "motores",
+      "titulos": {
+        "es": "Desinstalar un motor",
+        "en": "Uninstall an engine",
+        "zh-Hans": "卸载引擎"
+      },
+      "limites": {},
+      "firma": [
+        "motor.desinstalar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "motor_conservar",
+      "area": "motores",
+      "titulos": {
+        "es": "Dejar de esperar para desinstalar un motor",
+        "en": "Stop waiting to uninstall an engine",
+        "zh-Hans": "取消等待卸载引擎"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "limpieza_ver",
+      "area": "espacio",
+      "titulos": {
+        "es": "Consultar qué se puede limpiar",
+        "en": "Check what can be cleaned up",
+        "zh-Hans": "查询可清理的内容"
+      },
+      "limites": {
+        "dias_sin_uso": {
+          "minimo": 1,
+          "maximo": 3650
+        },
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "limpieza_hacer",
+      "area": "espacio",
+      "titulos": {
+        "es": "Limpiar archivos",
+        "en": "Clean up files",
+        "zh-Hans": "清理文件"
+      },
+      "limites": {
+        "dias_sin_uso": {
+          "minimo": 1,
+          "maximo": 3650
+        }
+      },
+      "firma": [
+        "limpieza.ejecutar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "limpieza_deshacer",
+      "area": "espacio",
+      "titulos": {
+        "es": "Restaurar una limpieza",
+        "en": "Restore a cleanup",
+        "zh-Hans": "恢复清理的文件"
+      },
+      "limites": {},
+      "firma": [
+        "limpieza.restaurar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "chats_en_disco_ver",
+      "area": "espacio",
+      "titulos": {
+        "es": "Consultar las conversaciones guardadas en disco",
+        "en": "Check conversations saved on disk",
+        "zh-Hans": "查询磁盘上保存的对话"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "chats_en_disco_limitar",
+      "area": "espacio",
+      "titulos": {
+        "es": "Limitar las conversaciones guardadas en disco",
+        "en": "Limit conversations saved on disk",
+        "zh-Hans": "限制磁盘上保存的对话"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "espacio_retenido_ver",
+      "area": "espacio",
+      "titulos": {
+        "es": "Consultar qué retiene espacio ya borrado",
+        "en": "Check what holds deleted space",
+        "zh-Hans": "查询占用已删除空间的程序"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "recomendaciones_refrescar",
+      "area": "buscar",
+      "titulos": {
+        "es": "Actualizar recomendaciones",
+        "en": "Refresh recommendations",
+        "zh-Hans": "刷新推荐"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "reparar_rutas",
+      "area": "reparar",
+      "titulos": {
+        "es": "Poner en su sitio lo que Brida no encuentra",
+        "en": "Put back what Brida can’t find",
+        "zh-Hans": "将 Brida 找不到的内容放回原处"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "loras_actualizar",
+      "area": "buscar",
+      "titulos": {
+        "es": "Buscar LoRAs nuevos",
+        "en": "Look for new LoRAs",
+        "zh-Hans": "查找新的 LoRA"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "duplicados_comprobar",
+      "area": "espacio",
+      "titulos": {
+        "es": "Buscar modelos repetidos",
+        "en": "Look for duplicate models",
+        "zh-Hans": "查找重复模型"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelos_pendientes_probar",
+      "area": "modelos",
+      "titulos": {
+        "es": "Probar los modelos pendientes",
+        "en": "Test pending models",
+        "zh-Hans": "测试待处理的模型"
+      },
+      "limites": {},
+      "firma": [
+        "pendientes.probar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "tareas_fondo_ver",
+      "area": "preferencias",
+      "titulos": {
+        "es": "Consultar las tareas en segundo plano",
+        "en": "Check background tasks",
+        "zh-Hans": "查询后台任务"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "tareas_fondo_activar",
+      "area": "preferencias",
+      "titulos": {
+        "es": "Activar las tareas en segundo plano",
+        "en": "Turn on background tasks",
+        "zh-Hans": "启用后台任务"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "herramientas_ver",
+      "area": "inicio",
+      "titulos": {
+        "es": "Consultar las herramientas que usa Brida",
+        "en": "Check Brida’s tools",
+        "zh-Hans": "查询 Brida 使用的工具"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "herramienta_instalar",
+      "area": "inicio",
+      "titulos": {
+        "es": "Instalar una herramienta",
+        "en": "Install a tool",
+        "zh-Hans": "安装工具"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "autopiloto_ver",
+      "area": "motores",
+      "titulos": {
+        "es": "Consultar el autopiloto",
+        "en": "Check the autopilot",
+        "zh-Hans": "查询自动驾驶"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "autopiloto_diagnosticar",
+      "area": "motores",
+      "titulos": {
+        "es": "Comprobar un motor o un modelo",
+        "en": "Check an engine or a model",
+        "zh-Hans": "检查引擎或模型"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "autopiloto_registros",
+      "area": "motores",
+      "titulos": {
+        "es": "Leer los registros del autopiloto",
+        "en": "Read the autopilot’s logs",
+        "zh-Hans": "读取自动驾驶日志"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "autopiloto_instalar",
+      "area": "motores",
+      "titulos": {
+        "es": "Dejar listo un motor o un modelo",
+        "en": "Get an engine or a model ready",
+        "zh-Hans": "准备好引擎或模型"
+      },
+      "limites": {},
+      "firma": [
+        "autopiloto.ejecutar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "autopiloto_reparar",
+      "area": "motores",
+      "titulos": {
+        "es": "Reparar un motor o un modelo",
+        "en": "Repair an engine or a model",
+        "zh-Hans": "修复引擎或模型"
+      },
+      "limites": {},
+      "firma": [
+        "autopiloto.ejecutar"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "mudanza_ensayar",
+      "area": "espacio",
+      "titulos": {
+        "es": "Ensayar el cambio de disco de los motores",
+        "en": "Rehearse moving the engines",
+        "zh-Hans": "预演迁移引擎"
+      },
+      "limites": {},
+      "firma": [
+        "autopiloto.ensayar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "mudanza_hacer",
+      "area": "espacio",
+      "titulos": {
+        "es": "Cambiar de disco los motores",
+        "en": "Move the engines to another disk",
+        "zh-Hans": "迁移引擎"
+      },
+      "limites": {},
+      "firma": [
+        "autopiloto.ejecutar"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "mudanza_deshacer",
+      "area": "espacio",
+      "titulos": {
+        "es": "Devolver los motores a su disco",
+        "en": "Move the engines back",
+        "zh-Hans": "撤销引擎迁移"
+      },
+      "limites": {},
+      "firma": [
+        "autopiloto.revertir"
+      ],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "actualizacion_automatica_ver",
+      "area": "automatismos",
+      "titulos": {
+        "es": "Consultar la actualización automática",
+        "en": "Check automatic updates",
+        "zh-Hans": "查询自动更新"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "actualizacion_automatica_cambiar",
+      "area": "automatismos",
+      "titulos": {
+        "es": "Cambiar la actualización automática",
+        "en": "Change automatic updates",
+        "zh-Hans": "更改自动更新"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "componente_canal",
+      "area": "automatismos",
+      "titulos": {
+        "es": "Elegir las versiones de un componente",
+        "en": "Choose a component’s versions",
+        "zh-Hans": "选择组件的版本渠道"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "componente_automatico",
+      "area": "automatismos",
+      "titulos": {
+        "es": "Actualizar solo un componente",
+        "en": "Update a component automatically",
+        "zh-Hans": "自动更新组件"
+      },
+      "limites": {},
+      "firma": [
+        "actualizaciones.politica"
+      ],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "motores_integrar_solos",
+      "area": "automatismos",
+      "titulos": {
+        "es": "Integrar motores nuevos sin preguntar",
+        "en": "Add new engines automatically",
+        "zh-Hans": "自动集成新引擎"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "entrenamiento_lora",
+      "area": "entrenar",
+      "titulos": {
+        "es": "Consultar el entrenamiento LoRA",
+        "en": "Check LoRA training",
+        "zh-Hans": "查询 LoRA 训练"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "entrenamiento_lora_planificar",
+      "area": "entrenar",
+      "titulos": {
+        "es": "Ensayar un entrenamiento LoRA",
+        "en": "Dry-run a LoRA training",
+        "zh-Hans": "预演 LoRA 训练"
+      },
+      "limites": {
+        "steps": {
+          "minimo": 1,
+          "maximo": 100000
+        },
+        "epochs": {
+          "minimo": 1,
+          "maximo": 1000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "entrenamiento_lora_lanzar",
+      "area": "entrenar",
+      "titulos": {
+        "es": "Lanzar un entrenamiento LoRA",
+        "en": "Start a LoRA training",
+        "zh-Hans": "启动 LoRA 训练"
+      },
+      "limites": {
+        "steps": {
+          "minimo": 1,
+          "maximo": 100000
+        },
+        "epochs": {
+          "minimo": 1,
+          "maximo": 1000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "entrenamiento_lora_pausar",
+      "area": "entrenar",
+      "titulos": {
+        "es": "Pausar un entrenamiento LoRA",
+        "en": "Pause a LoRA training",
+        "zh-Hans": "暂停 LoRA 训练"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "entrenamiento_lora_reanudar",
+      "area": "entrenar",
+      "titulos": {
+        "es": "Reanudar un entrenamiento LoRA",
+        "en": "Resume a LoRA training",
+        "zh-Hans": "继续 LoRA 训练"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "entrenamiento_lora_cancelar",
+      "area": "entrenar",
+      "titulos": {
+        "es": "Cancelar un entrenamiento LoRA",
+        "en": "Cancel a LoRA training",
+        "zh-Hans": "取消 LoRA 训练"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "mac_estado",
+      "area": "mac",
+      "titulos": {
+        "es": "Consultar el control del Mac",
+        "en": "Check Mac control",
+        "zh-Hans": "查询 Mac 控制状态"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "mac_app",
+      "area": "mac",
+      "titulos": {
+        "es": "Buscar una app del Mac",
+        "en": "Find an app on the Mac",
+        "zh-Hans": "查找 Mac 上的应用"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "mac_abrir",
+      "area": "mac",
+      "titulos": {
+        "es": "Manejar una app del Mac",
+        "en": "Control an app on the Mac",
+        "zh-Hans": "控制 Mac 上的应用"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": true
+    },
+    {
+      "nombre": "mac_ver",
+      "area": "mac",
+      "titulos": {
+        "es": "Mirar la app que se maneja",
+        "en": "Look at the app being controlled",
+        "zh-Hans": "查看正在控制的应用"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 5000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "mac_previa",
+      "area": "mac",
+      "titulos": {
+        "es": "Consultar una acción pendiente",
+        "en": "Check a pending action",
+        "zh-Hans": "查看待批准的操作"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "mac_actuar",
+      "area": "mac",
+      "titulos": {
+        "es": "Actuar en otra app",
+        "en": "Act in another app",
+        "zh-Hans": "在其他应用中操作"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": true
+    },
+    {
+      "nombre": "mac_actuar_con_permiso",
+      "area": "mac",
+      "titulos": {
+        "es": "Actuar en otra app con tu permiso",
+        "en": "Act in another app with your permission",
+        "zh-Hans": "经你许可在其他应用中操作"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": true
+    },
+    {
+      "nombre": "mac_terminar",
+      "area": "mac",
+      "titulos": {
+        "es": "Dejar de manejar la app",
+        "en": "Stop controlling the app",
+        "zh-Hans": "停止控制应用"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "harnesses_ver",
+      "area": "harnesses",
+      "titulos": {
+        "es": "Consultar los programas",
+        "en": "Check apps",
+        "zh-Hans": "查询程序"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "harness_conexiones",
+      "area": "harnesses",
+      "titulos": {
+        "es": "Consultar las conexiones de los programas",
+        "en": "Check app connections",
+        "zh-Hans": "查询程序的连接"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "harness_abrir",
+      "area": "harnesses",
+      "titulos": {
+        "es": "Abrir un programa",
+        "en": "Open an app",
+        "zh-Hans": "打开程序"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "trabajar_ver",
+      "area": "harnesses",
+      "titulos": {
+        "es": "Consultar las sesiones de Trabajar",
+        "en": "Check Work sessions",
+        "zh-Hans": "查询“工作”会话"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "trabajar_preparar",
+      "area": "harnesses",
+      "titulos": {
+        "es": "Preparar un encargo en una carpeta",
+        "en": "Set up a request in a folder",
+        "zh-Hans": "在文件夹中准备任务"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "harness_conectar",
+      "area": "harnesses",
+      "titulos": {
+        "es": "Conectar un programa",
+        "en": "Connect an app",
+        "zh-Hans": "连接程序"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "harness_modelo",
+      "area": "harnesses",
+      "titulos": {
+        "es": "Cambiar el modelo de un programa",
+        "en": "Change an app's model",
+        "zh-Hans": "更改程序的模型"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "harness_desconectar",
+      "area": "harnesses",
+      "titulos": {
+        "es": "Desconectar un programa",
+        "en": "Disconnect an app",
+        "zh-Hans": "断开程序"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "preferencias_ver",
+      "area": "preferencias",
+      "titulos": {
+        "es": "Consultar las preferencias de Brida",
+        "en": "Check Brida's preferences",
+        "zh-Hans": "查询 Brida 的偏好设置"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "preferencia_cambiar",
+      "area": "preferencias",
+      "titulos": {
+        "es": "Cambiar una preferencia de Brida",
+        "en": "Change a Brida preference",
+        "zh-Hans": "更改 Brida 的偏好设置"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modo_seguro_activar",
+      "area": "reparar",
+      "titulos": {
+        "es": "Activar el modo seguro",
+        "en": "Turn on safe mode",
+        "zh-Hans": "启用安全模式"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "puertos_ver",
+      "area": "red",
+      "titulos": {
+        "es": "Consultar los puertos",
+        "en": "Check the ports",
+        "zh-Hans": "查询端口"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "puertos_cambiar",
+      "area": "red",
+      "titulos": {
+        "es": "Cambiar el rango de puertos",
+        "en": "Change the port range",
+        "zh-Hans": "更改端口范围"
+      },
+      "limites": {
+        "inicio": {
+          "minimo": 1024,
+          "maximo": 45535
+        },
+        "fin": {
+          "minimo": 1024,
+          "maximo": 45535
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "red_local_ver",
+      "area": "red",
+      "titulos": {
+        "es": "Consultar la red local",
+        "en": "Check local network access",
+        "zh-Hans": "查询局域网访问"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "red_local_cambiar",
+      "area": "red",
+      "titulos": {
+        "es": "Abrir o cerrar la red local",
+        "en": "Open or close local network access",
+        "zh-Hans": "开放或关闭局域网访问"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "procesos_sueltos_ver",
+      "area": "servidores",
+      "titulos": {
+        "es": "Consultar servidores sueltos",
+        "en": "Check stray servers",
+        "zh-Hans": "查询零散的服务器"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "proceso_cerrar",
+      "area": "servidores",
+      "titulos": {
+        "es": "Cerrar un servidor suelto",
+        "en": "Close a stray server",
+        "zh-Hans": "关闭零散的服务器"
+      },
+      "limites": {
+        "pid": {
+          "minimo": 1,
+          "maximo": 99999999
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "memoria_vaciar",
+      "area": "modelos",
+      "titulos": {
+        "es": "Vaciar la memoria",
+        "en": "Free all memory",
+        "zh-Hans": "释放全部内存"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "imagen_servidor",
+      "area": "modelos",
+      "titulos": {
+        "es": "Encender o apagar un modelo de imagen",
+        "en": "Turn an image model on or off",
+        "zh-Hans": "启用或停用图像模型"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelos_sincronizar",
+      "area": "archivos",
+      "titulos": {
+        "es": "Buscar modelos nuevos en este Mac",
+        "en": "Look for new models on this Mac",
+        "zh-Hans": "在这台 Mac 上查找新模型"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "modelo_ignorar",
+      "area": "buscar",
+      "titulos": {
+        "es": "Ignorar un modelo detectado",
+        "en": "Ignore a detected model",
+        "zh-Hans": "忽略检测到的模型"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "motores_actualizar",
+      "area": "motores",
+      "titulos": {
+        "es": "Actualizar todos los motores",
+        "en": "Update all engines",
+        "zh-Hans": "更新所有引擎"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "personal_ver",
+      "area": "personal",
+      "titulos": {
+        "es": "Consultar lo que tienes guardado",
+        "en": "Check what you have saved",
+        "zh-Hans": "查询你保存的内容"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": false
+    },
+    {
+      "nombre": "personal_favorito",
+      "area": "personal",
+      "titulos": {
+        "es": "Cambiar tus favoritos",
+        "en": "Change your favorites",
+        "zh-Hans": "更改你的收藏"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "personal_alias",
+      "area": "personal",
+      "titulos": {
+        "es": "Cambiar el alias de un modelo",
+        "en": "Change a model's alias",
+        "zh-Hans": "更改模型的别名"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "personal_proyecto",
+      "area": "personal",
+      "titulos": {
+        "es": "Cambiar un proyecto",
+        "en": "Change a project",
+        "zh-Hans": "更改项目"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "personal_proyecto_contenido",
+      "area": "personal",
+      "titulos": {
+        "es": "Cambiar lo que hay en un proyecto",
+        "en": "Change what's in a project",
+        "zh-Hans": "更改项目中的内容"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "personal_estilo",
+      "area": "personal",
+      "titulos": {
+        "es": "Cambiar un estilo del Estudio",
+        "en": "Change a Studio style",
+        "zh-Hans": "更改工作室风格"
+      },
+      "limites": {
+        "semilla": {
+          "minimo": -1,
+          "maximo": 9007199254740991
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "personal_glosario",
+      "area": "personal",
+      "titulos": {
+        "es": "Cambiar tu glosario",
+        "en": "Change your glossary",
+        "zh-Hans": "更改你的词汇表"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "personal_prompt",
+      "area": "personal",
+      "titulos": {
+        "es": "Cambiar tus prompts guardados",
+        "en": "Change your saved prompts",
+        "zh-Hans": "更改你保存的提示词"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "personal_recordar",
+      "area": "personal",
+      "titulos": {
+        "es": "Recordar algo de ti",
+        "en": "Remember something about you",
+        "zh-Hans": "记住关于你的信息"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "personal_recuerdo",
+      "area": "personal",
+      "titulos": {
+        "es": "Cambiar lo que el Asistente recuerda de ti",
+        "en": "Change what the Assistant remembers about you",
+        "zh-Hans": "更改助手记住的关于你的内容"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    }
+  ]
+}

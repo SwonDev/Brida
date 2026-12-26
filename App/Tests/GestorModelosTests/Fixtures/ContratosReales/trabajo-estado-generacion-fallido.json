@@ -1,0 +1,61 @@
+{
+  "version_contrato": 1,
+  "job_id": "4884ea74",
+  "tipo": "generar",
+  "estado": "fallido",
+  "paso": "fallido",
+  "cancelable": false,
+  "progreso": {
+    "hechos": null,
+    "total": null,
+    "unidad": "pasos"
+  },
+  "vista_previa": null,
+  "salidas": [],
+  "aplazado": null,
+  "receta": {
+    "version_contrato": 1,
+    "tipo": "imagen",
+    "modo": "txt2img",
+    "motor_id": "mflux",
+    "plantilla": {
+      "id": "mflux-flux2",
+      "version": 1,
+      "sha256": "c174fbf7fc22ef3083b91aa7f869fcb657d8ebe53ea454c6b0045877ea9e5988"
+    },
+    "modelo": {
+      "id": "hf:mflux-community/flux2-klein-4b-mflux-q4@794cd159538149ad9830848508c31f0ea7088e58",
+      "sha256": null,
+      "revision": "794cd159538149ad9830848508c31f0ea7088e58",
+      "familia": "flux2",
+      "base": null,
+      "bytes": 4619702626
+    },
+    "parametros": {
+      "ancho": 768,
+      "alto": 768,
+      "pasos": 4,
+      "seed": 424242
+    },
+    "loras": [],
+    "entradas": [],
+    "contenido_adultos": true
+  },
+  "carpeta": "/Volumes/DiscoTrabajo/AI/generaciones/imagen/2026-11-24/4884ea74",
+  "metricas": null,
+  "efimero": false,
+  "guardada": null,
+  "efimera_huella": null,
+  "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": "local: sin red ni coste de API"
+  },
+  "lee_llavero": false,
+  "error": {
+    "codigo": "ejecucion",
+    "mensaje": "MFLUX salió con 1: ckages/mflux/models/common/tokenizer/tokenizer_loader.py\", line 333, in _raise_missing_tokenizer_error\n    raise FileNotFoundError(message) from download_error\nFileNotFoundError: Failed to download tokenizer files for Hugging Face repo 'mflux-community/flux2-klein-4b-mflux-q4'. Checked 'tokenizer'."
+  },
+  "componentes": null
+}

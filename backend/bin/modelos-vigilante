@@ -1,0 +1,2748 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Vigilante de los modelos locales: detecta fallos y los repara solo, sin cortar respuestas.
+
+Lo lanza cada minuto ai.gestor-modelos-app.modelos-vigilante (y el menú con «Reparar ahora»). Nunca carga
+un modelo que nadie pidió (la carga es bajo demanda) ni toca uno que esté trabajando. Para saber
+si un servidor trabaja vale para todos los motores: conexiones abiertas en su puerto o su
+registro escribiéndose. `/health` no basta: durante un prefill largo puede no contestar.
+
+Qué repara:
+- Servidor colgado: encendido, sin responder, sin conexiones y con el registro quieto 3 min →
+  se reinicia. Con espera creciente: como mucho 3 reinicios por hora; si sigue, se apaga y se
+  avisa para elegir otro motor.
+- Fuga de memoria (oMLX #5539, mlx-serve #1300): ocioso 5 min y ocupando bastante más de lo
+  que piden sus pesos y su KV → se reinicia (la caché en SSD sobrevive).
+- Archivo de un modelo dañado: se comprueban en reposo, uno por turno, y se vuelve a bajar solo el
+  que no coincide con su huella (si el usuario no ha apagado esa reparación; entonces avisa).
+- Proceso huérfano que ocupa el puerto de un modelo apagado → se cierra.
+- Catálogo ausente o roto → se regenera.
+- Registros de servicio de más de 64 MB → se recortan a sus últimos 8 MB.
+Repara antes de avisar: un aviso es la **última** salida, solo cuando la
+reparación automática ya falló, y lleva su causa y su acción de un clic.
+- Falta el binario del motor elegido de un modelo: se reenlaza `actual` a la versión instalada más reciente
+  que pase la prueba de humo; una ruta muerta se deriva a `reparar-rutas`; sin versión se reinstala por
+  `motor instalar`. Solo avisa si todo eso falla.
+- Los ajustes automáticos que funcionan («vuelta a X con NK») van al Historial como ajuste
+  realizado, no como aviso. Cada pasada recomprueba todos los avisos activos y retira los que
+  ya no se cumplen: ningún aviso sobrevive a su causa.
+Qué solo avisa (menú y notificación):
+- Un servidor que se cayó con error (con la causa si es memoria de Metal).
+- El troncal configurado no está conectado (con su nombre real).
+Además deja en ~/.local/state/modelos-motores/ las versiones de los motores y los modelos de la
+caché de Hugging Face que aún no están en el menú, para que el menú no tenga que calcular nada.
+
+Uso: modelos-vigilante [--ahora] [--ver] [--salud]
+  --salud: hace en este momento la revisión del Centro de salud y responde en JSON si la hizo o por qué no.
+"""
+from __future__ import annotations
+
+import calendar
+import copy
+import contextlib
+import glob
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import time
+import uuid
+import importlib.util
+from importlib.machinery import SourceFileLoader
+
+H = os.path.expanduser("~")
+sys.dont_write_bytecode = True   # un .pyc dentro de Brida.app invalida su firma
+
+
+def _biblioteca() -> str:
+    """El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+    `GESTOR_LIB` manda: borradores y pruebas aíslan el paquete con ella."""
+    propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.environ.get("GESTOR_LIB"):
+        return os.environ["GESTOR_LIB"]
+    return propia if os.path.isdir(os.path.join(propia, "gestor_modelos")) else os.path.expanduser("~/.local/lib")
+
+
+LIB = _biblioteca()
+sys.path.insert(0, LIB)
+from gestor_modelos import cantidades, rutas  # noqa: E402
+from gestor_modelos.argumentos import revisar  # noqa: E402
+from gestor_modelos.tabla_procesos import salida_ps, salida_ps_pid  # noqa: E402
+from gestor_modelos.turno_app import (  # noqa: E402
+    descargas_activas as _descargas_activas, pruebas_en_curso as _pruebas_pesadas_en_curso, trabajos_vivos as _trabajos_vivos)
+from gestor_modelos.util import reciente  # noqa: E402
+
+_cargador_modelos_control = SourceFileLoader("modelos_control", rutas.orden_propia("modelos-control"))
+mc = importlib.util.module_from_spec(importlib.util.spec_from_loader("modelos_control", _cargador_modelos_control))
+_cargador_modelos_control.exec_module(mc)
+
+DIR = rutas.ESTADO   # el que resuelve rutas (raices.json o el estado que ya existe), no una ruta literal
+ESTADO = f"{DIR}/vigilante.json"
+REGISTRO_INSTANCIAS = f"{H}/.config/modelos-locales/instancias.json"
+MARCA_SIN_VOLUMEN = f"{H}/.config/modelos-locales/estado-sin-volumen.json"
+VERSIONES = f"{DIR}/versiones.json"
+DETECTADOS = f"{DIR}/detectados.json"
+LOG = f"{H}/.minimax/modelos-vigilante.log"
+HUB = rutas.HF_HUB
+IGNORADOS = f"{H}/.config/modelos-locales/detectados-ignorados.json"
+SALIDAS_NORMALES = {0, 15, -15, 143, 75}   # fin limpio, apagado (reposo, descargar) o guardia de memoria
+MAX_REINICIOS_HORA = 3
+LECTURA_REGISTRO_MAX = 1024 * 1024   # de lo que un servicio escribe entre dos pasadas, lo más reciente
+PLAZO_GESTOR_S = 9.0
+PLAZO_TERM_GESTOR_S = 3.0
+PLAZO_KILL_GESTOR_S = 3.0
+FALLOS_GESTOR_CONSECUTIVOS = 3
+RAM = mc.ram_total_gib()
+# Centro de salud: una pasada ligera cada 15 min, como mucho 5 s y solo en reposo.
+INTERVALO_SALUD_S = 15 * 60
+PLAZO_SALUD_S = 5.0
+ESPERA_SALUD_S = 20.0   # lo que `--salud` aguarda a que termine una pasada en marcha
+VIGENCIA_SALUD_MODELOS_S = 24 * 3600
+
+
+def log(msg: str) -> None:
+    linea = f"[{time.strftime('%F %T')}] {msg}"
+    print(linea, flush=True)
+    try:
+        if os.path.isfile(LOG) and os.path.getsize(LOG) > 2 * 1024 * 1024:
+            os.replace(LOG, LOG + ".1")
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(linea + "\n")
+    except OSError:
+        pass
+
+
+def cargar_json(ruta: str, defecto):
+    try:
+        return json.load(open(ruta, encoding="utf-8"))
+    except (OSError, ValueError):
+        return defecto
+
+
+def guardar_json(ruta: str, datos) -> None:
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    tmp = ruta + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, ruta)
+
+
+def notificar(titulo: str, texto: str) -> None:
+    """Notificación de macOS sin esperar a que se muestre.
+
+    Con un montaje de red colgado, `osascript` puede tardar minutos (Launch Services toca el volumen; visto al
+    desenchufar el Thunderbolt). Esperarlo, o dejar que su error se propague, tumbaba la pasada antes de reescribir
+    almacenamientos.json. El aviso ya está guardado en el estado; la notificación es un extra.
+    """
+    from gestor_modelos.idioma_frases import para_la_persona
+
+    # El texto puede venir del registro de un motor: va como argumento, nunca dentro del código.
+    try:
+        subprocess.Popen(["osascript", "-e", "on run argv", "-e",
+                          "display notification (item 1 of argv) with title (item 2 of argv)", "-e", "end run",
+                          para_la_persona(texto)[:220], para_la_persona(titulo)],
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         start_new_session=True)
+    except OSError as error:
+        log(f"notificación no lanzada: {type(error).__name__}")
+
+
+class LaunchdNoContesta(OSError):
+    """launchd no ha dicho si el servicio está en marcha."""
+
+
+def launchd(servicio: str) -> tuple[int | None, int | None]:
+    """(pid, último código de salida) del servicio. Lanza `LaunchdNoContesta` si no se puede saber: sin PID, el vigilante
+    cierra a quien ocupe su puerto."""
+    try:
+        r = subprocess.run(["launchctl", "list", servicio], capture_output=True, text=True, timeout=15)
+    except subprocess.TimeoutExpired as error:
+        raise LaunchdNoContesta(servicio) from error
+    out, pid = r.stdout, re.search(r'"PID" = (\d+);', r.stdout)
+    if not pid and r.returncode not in (0, 113):   # 113: launchd no lo conoce
+        raise LaunchdNoContesta(servicio)
+    st = re.search(r'"LastExitStatus" = (-?\d+);', out)
+    salida = int(st.group(1)) if st else None
+    # `launchctl list <servicio>` da el estado de wait() en bruto: 36608 es la salida 143
+    # (apagado por TERM) desplazada 8 bits; las señales vienen en los bits bajos.
+    if salida is not None and salida > 255:
+        salida >>= 8
+    return (int(pid.group(1)) if pid else None), salida
+
+
+def segundos_vivo(pid: int) -> float:
+    try:
+        out = salida_ps_pid(pid, "etime=").strip()
+    except subprocess.TimeoutExpired:
+        return 0   # sin dato a tiempo: se trata como «no se puede saber» y no reinicia el servicio
+    if not out:
+        return 0
+    dias, _, resto = out.rpartition("-")
+    partes = [int(x) for x in resto.split(":")]
+    while len(partes) < 3:
+        partes.insert(0, 0)
+    return (int(dias) if dias else 0) * 86400 + partes[0] * 3600 + partes[1] * 60 + partes[2]
+
+
+def conexiones(puerto: int) -> int | None:
+    """Conexiones establecidas de `puerto`, o None si la lectura no responde a tiempo o no se puede
+    ejecutar. Un dato desconocido no decide nada: quien llame debe exigir un cero conocido para
+    reiniciar — un error de lectura no es «cero conexiones»."""
+    return mc._proc.conexiones(puerto)
+
+
+def quieto_s(servicio: str) -> float:
+    log_srv = mc.log_de(servicio)
+    try:
+        return time.time() - os.path.getmtime(log_srv) if log_srv else 1e9
+    except OSError:
+        return 1e9
+
+
+def cpu_s(pid: int) -> float | None:
+    """Tiempo de CPU acumulado del proceso y sus descendientes (el lanzador y el motor); None si no se puede saber."""
+    try:
+        out = salida_ps(["ps", "-axo", "pid=,ppid=,time="])
+    except (OSError, subprocess.SubprocessError):
+        return None
+    hijos, tiempo = {}, {}
+    for linea in out.splitlines():
+        p, pp, t = linea.split()
+        hijos.setdefault(int(pp), []).append(int(p))
+        m, _, rest = t.rpartition(":")
+        h, _, m = m.rpartition(":")
+        tiempo[int(p)] = (int(h) if h else 0) * 3600 + int(m or 0) * 60 + float(rest)
+    if pid not in tiempo:
+        return None
+    total, pila = 0.0, [pid]
+    while pila:
+        x = pila.pop()
+        total += tiempo.get(x, 0)
+        pila += hijos.get(x, [])
+    return total
+
+
+def trabajando(spec: dict, pid: int, st: dict) -> bool:
+    """Trabaja si su registro se escribe o si gasta CPU desde la pasada anterior. Las conexiones
+    abiertas no sirven: un servidor colgado sigue aceptándolas y los clientes se quedan esperando. Sin saber lo que gasta, no
+    se dice que no trabaje: al que no trabaja se le reinicia."""
+    cpu, antes = cpu_s(pid), st.get("cpu")
+    if cpu is None:
+        return True
+    st["cpu"] = cpu
+    return quieto_s(spec["servicio"]) < 120 or antes is None or cpu - antes > 1.0
+
+
+def servicio_en_vuelo(spec: dict, pid: int | None, st: dict) -> bool:
+    """La misma guarda de petición y arranque que usa la pasada de vigilancia."""
+    if pid is None:
+        return False
+    if trabajando(spec, pid, st):
+        return True
+    try:
+        espera = float(spec.get("espera_s") or 240) + 60
+    except (TypeError, ValueError):
+        espera = 300.0
+    return segundos_vivo(pid) < espera
+
+
+def limite_memoria(spec: dict) -> float:
+    """Lo que puede ocupar con holgura: pesos + KV del contexto configurado + 24 GB."""
+    if spec.get("guardia_gb"):
+        return float(spec["guardia_gb"]) + 8
+    pesos = float(spec.get("pesos_gib") or 0)
+    if spec.get("motor") == "omlx":   # el mismo tope que le pone mcode-servidor (--memory-guard-gb)
+        return max(16, min(RAM * 0.75, (pesos or 16) * 1.5 + 76)) + 8
+    kv = float(spec.get("kv_kib_por_token") or 0) * int(spec.get("contexto") or 0) / 1048576
+    return min(RAM * 0.85, pesos + kv + 24) if pesos else RAM * 0.85
+
+
+def cola_log(servicio: str) -> str:
+    log_srv = mc.log_de(servicio)
+    try:
+        with open(log_srv, "rb") as f:
+            f.seek(max(0, os.path.getsize(log_srv) - 20000))
+            return f.read().decode("utf-8", "replace")
+    except (OSError, TypeError):
+        return ""
+
+
+def lo_nuevo_del_registro(servicio: str, st: dict) -> str:
+    """Lo que el servicio ha escrito desde la última pasada; `st["registro"]` guarda hasta dónde se leyó. La primera
+    vez, y si el registro se ha recortado, solo su final."""
+    try:
+        with open(mc.log_de(servicio), "rb") as f:
+            fin = os.fstat(f.fileno()).st_size
+            visto = st.get("registro")
+            desde = visto if isinstance(visto, int) and visto <= fin else fin - 20000
+            f.seek(max(0, desde, fin - LECTURA_REGISTRO_MAX))
+            texto = f.read(LECTURA_REGISTRO_MAX)
+            st["registro"] = f.tell()
+        return texto.decode("utf-8", "replace")
+    except (OSError, TypeError):
+        return ""
+
+
+def accion_de_caida(ident: str) -> str | None:
+    """El clic que arregla la causa concreta de la caída, si el Asistente la reconoce."""
+    try:
+        from gestor_modelos import asistente_reparacion
+        accion = asistente_reparacion.accion_de_modelo(ident)
+    except Exception as error:  # noqa: BLE001 — sin acción, el aviso se da igual
+        log(f"{ident}: no se pudo buscar la causa ({type(error).__name__})")
+        return None
+    return accion if accion and not accion.startswith("arreglar:motor_") else None
+
+
+def causa_en_log(servicio: str) -> str:
+    cola = cola_log(servicio)
+    if re.search(r"Insufficient Memory|out of memory|OOM|kIOGPUCommandBufferCallbackErrorOutOfMemory", cola, re.I):
+        return "se quedó sin memoria de Metal"
+    lineas = [l for l in cola.splitlines() if re.search(r"error|exception|traceback|fatal", l, re.I)]
+    return lineas[-1].strip()[:160] if lineas else ""
+
+
+def anotar_caida(ident: str, servicio: str) -> None:
+    """Apunta en el registro de uso con qué configuración se cayó: el motor sustituye al proceso que la apuntó y no
+    puede hacerlo él. Si no llegó a atender nada desde que arrancó, no arrancó."""
+    try:
+        from gestor_modelos import convivencia, registro_uso
+        carga = convivencia.ultima(ident)
+        tipo = registro_uso.tipo_de_fallo(mc.log_de(servicio) or "")
+        if tipo != registro_uso.SIN_MEMORIA and carga and any(
+                p.get("modelo") == ident for p in registro_uso.peticiones(float(carga.get("desde") or 0))):
+            tipo = registro_uso.CAIDA
+        registro_uso.anotar_corte(ident, tipo, (carga or {}).get("configuracion"))
+    except Exception as error:  # noqa: BLE001 — apuntarlo nunca tumba la pasada
+        log(f"{ident}: no se pudo apuntar la caída ({type(error).__name__}: {error})")
+
+
+def _motor_vigente_cambio(ident: str, spec: dict) -> bool | None:
+    """Compara la instantánea del vigilante con el motor que manda en el catálogo ahora.
+
+    `None` significa que no se pudo comprobar, para que cada punto de decisión conserve su conducta
+    anterior ante un fallo de lectura.
+    """
+    from gestor_modelos import fallback_hardware
+
+    anterior = str(spec.get("motor_elegido") or spec.get("motor") or "").strip()
+    if not anterior:
+        return None
+    try:
+        vigente = fallback_hardware._spec_vigente(ident)
+    except Exception:  # noqa: BLE001 — un error de lectura no debe alterar la acción ya existente
+        return None
+    if not isinstance(vigente, dict) or not vigente:
+        return None
+    motor_vigente = str(vigente.get("motor_elegido") or vigente.get("motor") or "").strip()
+    if not motor_vigente:
+        return None
+    return motor_vigente != anterior
+
+
+def _degradar_vigilante(ident: str, spec: dict, est: dict) -> dict | None:
+    """Tras MAX_REINICIOS_HORA reinicios fallidos, prueba otro motor antes de apagar.
+
+    Devuelve el resultado de la degradación, `motor-cambio` si manda un pin más reciente, o None si no se pudo
+    probar. Si la degradación es fresca y salió bien, se anota el aviso «fallback:<id>» (visible en cuanto se
+    crea, sin esperar la notificación), se marca `degradado_en` para dar un periodo de gracia (la pasada
+    siguiente no apaga un servicio recién degradado) y se reinicia el presupuesto de fallos. El presupuesto de
+    reinicios NO se reinicia. Un «degradado» idempotente confirma que el mismo motor ya se degradó en esta hora;
+    si sigue fallando, `reiniciar` lo para y avisa, sin repetir la degradación. Nunca lanza: un fallo de la
+    degradación (p. ej. una instalación antigua sin `fallback_hardware`) devuelve None y el vigilante apaga como
+    siempre. El pin que la degradación escribe se devuelve con «motor-revertir» o «fijar-motor».
+    """
+    from gestor_modelos import fallback_hardware
+
+    anterior = {"motor": str(spec.get("motor_elegido") or spec.get("motor") or "").strip(),
+                "contexto": int(spec.get("contexto") or spec.get("contexto_max") or 0)}
+    if not anterior["motor"]:
+        return None
+    cambio = _motor_vigente_cambio(ident, spec)
+    if cambio is True:
+        log(f"{ident}: el motor vigente cambió durante el diagnóstico; se deja para la siguiente pasada")
+        return {"estado": "motor-cambio"}
+    if cambio is None:
+        log(f"{ident}: no pude releer el motor vigente; la degradación no se pudo probar")
+        return None
+    try:
+        # Con un pin de usuario la degradación no se aplica, pero se avisa de la alternativa concreta;
+        # `avisar_fn` lleva el veredicto al aviso del vigilante.
+        resultado = fallback_hardware.degradar(
+            ident, "vigilante_reinicios", anterior=anterior,
+            avisar_fn=lambda clave, texto: avisar(est, clave, texto, caduca=time.time() + 24 * 3600))
+    except Exception as e:  # noqa: BLE001 — el vigilante no puede morir por la degradación
+        log(f"{ident}: la degradación no se pudo probar ({type(e).__name__}: {e})")
+        return None
+    if resultado.get("estado") == "degradado" and not resultado.get("idempotente"):
+        veredicto = resultado.get("veredicto") or f"{ident}: se cambió de motor"
+        # El aviso sobrevive al sanar; caduca a las 24 h (lo retira `revisar_avisos`), se reconoce o se revierte.
+        avisar(est, f"fallback:{ident}", veredicto, caduca=time.time() + 24 * 3600)
+        st = est.setdefault("servicios", {}).setdefault(ident, {})
+        # sin periodo de gracia. La degradación es una reparación fresca; el presupuesto de fallos
+        # queda reiniciado para que el motor nuevo no reentre de nuevo en «reiniciar».
+        st["fallos"] = 0
+        log(f"{ident}: {veredicto} (avisado)")
+    else:
+        log(f"{ident}: la degradación no salió ({resultado.get('estado') or 'sin resultado'})")
+    return resultado
+
+
+def reiniciar(ident: str, spec: dict, motivo: str, est: dict, *, pid: int | None = None) -> None:
+    """Aplica la decisión pura al estado del servicio y ejecuta su acción."""
+    from gestor_modelos import fallback_hardware
+
+    tenia_servicios = "servicios" in est
+    servicios = est.setdefault("servicios", {})
+    tenia_estado = ident in servicios
+    st_previo = copy.deepcopy(servicios.get(ident)) if tenia_estado else None
+    st = est.setdefault("servicios", {}).setdefault(ident, {})
+
+    def restaurar_estado_local() -> None:
+        if tenia_estado:
+            st.clear()
+            st.update(st_previo)
+        else:
+            servicios.pop(ident, None)
+        if not tenia_servicios and not servicios:
+            est.pop("servicios", None)
+
+    anterior_motor = str(spec.get("motor_elegido") or spec.get("motor") or "").strip()
+    st["motor"] = anterior_motor
+    st["origen"] = fallback_hardware._origen_pin(ident)
+    st.setdefault("cupo", fallback_hardware.CUPO_ORIGINAL)
+    ahora = time.time()
+    pid = pid if pid is not None else launchd(spec["servicio"])[0]
+    st["en_vuelo"] = servicio_en_vuelo(spec, pid, st)
+    par_anterior = st.get("par")
+    # La especificación llega como instantánea de una pasada anterior. Comprueba el pin justo antes
+    # del registro: si cambió durante esta preparación, no guardes la pareja antigua.
+    if _motor_vigente_cambio(ident, spec) is True:
+        log(f"{ident}: el motor vigente cambió desde el diagnóstico; se deja para la siguiente pasada")
+        restaurar_estado_local()
+        return
+    registro = fallback_hardware.registrar_par_vigilante(
+        ident, anterior_motor, st["origen"], par_previo=par_anterior)
+    cambio_local = isinstance(par_anterior, dict) and par_anterior != registro["par"]
+    if registro["cambio_usuario"] or (cambio_local and st["origen"] == "usuario"):
+        st.update(par=registro["par"], reinicios=[], cupo=fallback_hardware.CUPO_ORIGINAL,
+                  errores={anterior_motor: []}, degradaciones={anterior_motor: []})
+    elif cambio_local and st["origen"] == "auto":
+        st.update(par=registro["par"], reinicios=list(registro.get("reinicios") or []),
+                  cupo=int(registro.get("cupo") or fallback_hardware.CUPO_DEGRADADO))
+    elif registro.get("cupo") is not None and not isinstance(par_anterior, dict):
+        # La carga puede registrar la degradación antes de la primera pasada del vigilante.
+        st.update(par=registro["par"], reinicios=list(registro.get("reinicios") or []),
+                  cupo=int(registro["cupo"]))
+    else:
+        st["par"] = registro["par"]
+    # Los topes de la fila 5 se cuentan con el estado compartido del fallback (mismo fichero que
+    # `degradar`), no con el estado del vigilante.
+    compartido = fallback_hardware._leer_estado(suave=True) or {}
+    errores_compartidos = compartido.get("errores") if isinstance(compartido.get("errores"), dict) else {}
+    degradaciones_compartidas = (compartido.get("degradaciones_log")
+                                if isinstance(compartido.get("degradaciones_log"), dict) else {})
+    st["errores"] = {st["motor"]: errores_compartidos.get(ident, [])}
+    st["degradaciones"] = {st["motor"]: degradaciones_compartidas.get(ident, [])}
+    try:
+        alternativa = fallback_hardware.seleccionar_alternativa(
+            ident, spec, contexto=spec.get("contexto") or spec.get("contexto_max"))
+    except Exception as error:  # noqa: BLE001 — un selector que falla equivale a no tener alternativa segura
+        alternativa = None
+        log(f"{ident}: no pude seleccionar una alternativa ({type(error).__name__})")
+    decision = fallback_hardware.decidir_reparacion(st, ahora, alternativa=alternativa)
+    st.update(decision["estado"])
+    accion = decision.get("accion")
+    if accion == "nada":
+        return
+    if accion == "reiniciar":
+        if _motor_vigente_cambio(ident, spec) is True:
+            log(f"{ident}: el motor vigente cambió antes de reiniciar; se deja para la siguiente pasada")
+            restaurar_estado_local()
+            return
+        # reloj: cuenta para el tope, que evita repetir sin fin lo que falla
+        hace_hora = [t for t in st.get("reinicios", []) if ahora - t < 3600]
+        log(f"{ident}: {motivo}; lo reinicio")
+        subprocess.run(["launchctl", "kickstart", "-k", f"gui/{os.getuid()}/{spec['servicio']}"], capture_output=True)
+        st["reinicios"] = hace_hora + [ahora]
+        st["fallos"] = 0
+        return
+    if accion == "degradar":
+        resultado = _degradar_vigilante(ident, spec, est)
+        if isinstance(resultado, dict) and resultado.get("estado") == "motor-cambio":
+            restaurar_estado_local()
+            return
+        if isinstance(resultado, dict) and resultado.get("estado") == "degradado" and not resultado.get("idempotente"):
+            nuevo = str(resultado.get("motor") or "").strip()
+            st["par"] = {"motor": nuevo, "origen": "auto"}
+            st["motor"] = nuevo
+            st["origen"] = "auto"
+            st["cupo"] = fallback_hardware.CUPO_DEGRADADO
+            st["reinicios"] = []
+            st["fallos"] = 0
+            try:
+                fallback_hardware.registrar_par_vigilante(
+                    ident, nuevo, "auto", cupo=fallback_hardware.CUPO_DEGRADADO, reinicios=[])
+            except Exception as error:  # noqa: BLE001 — se conserva el cambio aplicado y se anota el fallo
+                log(f"{ident}: no se pudo guardar el nuevo par del vigilante ({type(error).__name__})")
+            return
+        if isinstance(resultado, dict) and resultado.get("estado") == "revertido":
+            st["par"] = {"motor": anterior_motor, "origen": "auto"}
+        # La degradación no salió: se para y se avisa (el ciclo tiene límite).
+        accion = "parar"
+    if accion == "parar":
+        if _motor_vigente_cambio(ident, spec) is True:
+            log(f"{ident}: el motor vigente cambió antes de apagar; se deja para la siguiente pasada")
+            restaurar_estado_local()
+            return
+        anterior_motor = anterior_motor or st.get("motor") or ""
+        mc.parar_servicio(spec["servicio"], spec["puerto"], motor=spec.get("motor"))
+        alternativa = str((decision.get("alternativa") or "").strip())
+        causas = {
+            "motor-del-usuario": "tras agotar los reinicios de una hora, el motor que fijaste sigue fallando",
+            "sin-alternativa": "no hay otro motor instalado, compatible y que quepa en memoria",
+            "tope-cambios": "se alcanzó el límite de cambios de motor en 24 horas",
+            "tope-errores": "se alcanzó el límite de errores de degradación en una hora",
+        }
+        causa = causas.get(decision.get("motivo"), str(decision.get("motivo") or motivo))
+        aviso = f"{mc.nombre_dicho(ident)}: {causa}; lo he apagado."
+        if alternativa and alternativa != anterior_motor:
+            aviso += f" Podría usar {fallback_hardware.nombre_motor(alternativa)}; cámbialo en Ajustes del modelo."
+        else:
+            aviso += " No encuentro una alternativa segura que pueda usar ahora."
+        avisar(est, f"colgado:{ident}", aviso)
+        log(aviso)
+        st["fallos"] = 0
+
+
+def avisar(est: dict, clave: str, texto: str, *, accion: str | None = None, caduca: float | None = None) -> None:
+    avisos = est.setdefault("avisos", {})
+    if clave not in avisos:
+        notificar("Modelos locales", texto)
+    anterior = avisos.get(clave) or {}
+    aviso = {"texto": texto, "desde": anterior.get("desde", time.time()),
+             "severidad": "aviso", "origen": "vigilante"}
+    if accion:
+        aviso["accion"] = accion   # el aviso lleva su acción de un clic
+    if caduca is not None:
+        aviso["caduca"] = caduca   # El aviso caduca (lo retira `revisar_avisos`)
+    avisos[clave] = aviso
+
+
+def quitar_aviso(est: dict, clave: str) -> None:
+    est.setdefault("avisos", {}).pop(clave, None)
+
+
+# ── reparar antes de avisar ───────────────────────────────────────────────────────────────────────────────
+# Un aviso es la última salida: primero se intenta la reparación automática (reenlazar `actual` a la versión
+# instalada más reciente que pase la prueba de humo, derivar rutas muertas a `reparar-rutas`, reinstalar por
+# `motor instalar`) y solo se avisa si todo eso falla, con su causa y su acción de un clic. Una
+# actualización en curso no se avisa: se espera la siguiente pasada. Cada pasada recomprueba los avisos
+# activos y retira los que ya no se cumplen: ningún aviso sobrevive a su causa.
+
+CANDADOS_ACTUALIZACION = ("actualizaciones-elementos.lock", "actualizaciones.lock")
+LOCK_HARNESS = f"{H}/.local/state/harness-mantenimiento/locks"
+VIGENCIA_MTIME_S = 300   # una raíz de runtime tocada recientemente sugiere una actualización en curso
+REINTENTO_SERVICIOS_S = 600   # si faltan servicios de modelos, cada cuánto se vuelve a intentar crearlos
+MARGEN_REINSTALACION_S = 180   # si en este tiempo no consta ninguna instalación, la que se lanzó no llegó a empezar
+REINTENTO_B9_S = 3600    # no se lanza `motor instalar` dos veces para el mismo
+                         # motor en una hora
+PASADAS_ARCHIVO_FALTANTE = 2   # pasadas seguidas con el volumen montado y el archivo faltante antes de actuar
+PASADAS_VOLUMEN_AUSENTE = 3    # pasadas con un volumen declarado sin montar antes de avisar
+
+
+def _candado_tomado(ruta: str) -> bool:
+    """True si otro proceso tiene ese candado (flock excluyente, sin bloquear). Nunca crea el fichero."""
+    if not os.path.isfile(ruta):
+        return False
+    import fcntl
+    try:
+        fd = os.open(ruta, os.O_RDONLY)
+    except OSError:
+        return False
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return True
+    fcntl.flock(fd, fcntl.LOCK_UN)   # queda libre: en este instante no hay actualización en curso
+    return False
+
+
+def actualizacion_en_curso(raiz: str, motor: str = "", *, recien_tocada: bool = True) -> bool:
+    """True si hay una actualización tocando este runtime ahora: su candado está tomado, o `actual` está
+    en cambio (un enlace temporal a medio mover, o la raíz tocada en los últimos minutos). Mientras esté
+    en cambio el vigilante espera la siguiente pasada y no avisa. Con `recien_tocada=False`, que la raíz se
+    acabe de tocar no cuenta: lo hizo una reinstalación que ya terminó."""
+    for nombre in CANDADOS_ACTUALIZACION:
+        if _candado_tomado(rutas.estado(nombre)):
+            return True
+    try:
+        from gestor_modelos import motores
+        actualizador = (motores.registro().get(motor) or {}).get("actualizador") or ""
+    except Exception:
+        actualizador = ""
+    if actualizador and _candado_tomado(f"{LOCK_HARNESS}/{actualizador}.lock"):
+        return True
+    if any(os.path.lexists(os.path.join(raiz, f".{c}.tmp")) for c in ("actual", "anterior")):
+        return True
+    try:
+        return recien_tocada and reciente(os.path.getmtime(raiz), VIGENCIA_MTIME_S)
+    except OSError:
+        return False
+
+
+def _ruta_muerta(ruta: str) -> bool:
+    """True si la ruta está en un volumen que ya no existe (ruta muerta: de `reparar-rutas` es). Los
+    runtimes viven siempre en el disco local; un binario bajo un montaje de /Volumes que ya no está, muere."""
+    partes = os.path.abspath(ruta).split(os.sep)
+    if len(partes) > 2 and partes[1] == "Volumes":
+        return not os.path.exists(os.sep.join(partes[:3]))
+    return False
+
+
+def _runtime_de(spec: dict) -> tuple[str, str] | None:
+    """(motor, raíz del runtime) del motor elegido de un modelo: la carpeta del registro si el motor está
+    registrado; si no, la ruta analizada del binario (…/runtimes/<runtime>/…)."""
+    motor = str(spec.get("motor") or "")
+    if motor:
+        try:
+            from gestor_modelos import motores
+            if motores.registro().get(motor):
+                return motor, motores.carpeta(motor)
+        except Exception as error:  # noqa: BLE001
+            log(f"runtime de {motor}: {type(error).__name__}: {error}")
+    partes = os.path.expanduser(str(spec.get("binario") or "")).split(os.sep)
+    if "runtimes" in partes:
+        i = partes.index("runtimes")
+        if i + 1 < len(partes):
+            return motor, os.sep.join(partes[: i + 2])
+    return None
+
+
+def _binario_relativo(raiz: str, motor: str, spec: dict) -> str:
+    """El binario del motor relativo a la raíz del runtime: `<raiz>/actual/<rel>` → `<rel>`. Vacío si
+    ningún binario conocido cuelga de esa raíz."""
+    prefijo = os.path.join(raiz, "actual") + os.sep
+    candidatos = []
+    try:
+        from gestor_modelos import motores
+        candidatos.append(motores.ruta_registro((motores.registro().get(motor) or {}).get("binario")))
+    except Exception as error:  # noqa: BLE001
+        log(f"binario de {motor}: {type(error).__name__}: {error}")
+    candidatos.append(os.path.expanduser(str(spec.get("binario") or "")))
+    for br in candidatos:
+        if br.startswith(prefijo):
+            return br[len(prefijo):]
+    return ""
+
+
+def _clave_version(version: str) -> tuple:
+    """Clave de orden: los segmentos numéricos en tupla (b13099 > b9; 0.51.0 > 0.10.0) y el nombre de desempate."""
+    return (tuple(int(p) for p in re.findall(r"\d+", version)), version)
+
+
+def _versiones_instaladas(raiz: str, relativo: str) -> list[str]:
+    """Versiones instaladas del runtime, la más reciente primero: carpetas que tienen el binario del motor.
+
+    El listado de la raíz es acotado: si no contesta dentro del plazo, la raíz se omite con su motivo."""
+    avisos: list[str] = []
+    entradas, estado = rutas.scandir_entradas_acotado(raiz, avisos=avisos)
+    if estado == rutas.LENTO:
+        log(f"versiones instaladas de {raiz}: no respondió dentro del plazo; se omite la raíz")
+        return []
+    if estado != rutas.SI:
+        return []
+    salida = []
+    for n, clase in entradas:
+        if n.startswith(".") or clase != "d":
+            continue
+        if relativo and rutas.es_archivo_acotado(os.path.join(raiz, n, relativo)) != rutas.SI:
+            continue
+        salida.append(n)
+    return sorted(salida, key=_clave_version, reverse=True)
+
+
+def prueba_humo(motor: str, binario: str) -> tuple[str, str]:
+    """(estado, detalle) de la prueba de humo: la prueba propia del motor si el registro define una; si
+    no, el arranque en seco (`--version` responde), la misma garantía que runtimes-locales aplica antes
+    de dejar llegar un binario a `actual`."""
+    try:
+        from gestor_modelos import humo_motores, motores
+        if (motores.registro().get(motor) or {}).get("humo"):
+            return humo_motores.probar(motor, binario)
+    except Exception as error:  # noqa: BLE001
+        log(f"prueba de humo de {motor}: {type(error).__name__}: {error}")
+    try:
+        r = subprocess.run([binario, "--version"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError) as error:
+        return "fallo", type(error).__name__
+    if r.returncode != 0:
+        return "fallo", f"`--version` salió con {r.returncode}"
+    return "ok", (r.stdout or "").strip()[:80]
+
+
+def _relink(raiz: str, version: str) -> None:
+    """Apunta `actual` a `version` de forma atómica y conserva el anterior como `anterior` (la misma
+    semántica que el `_enlazar` de `motor instalar`: el enlace temporal se prepara antes de tocar
+    nada, así que si algo falla a medias ambos enlaces quedan como estaban)."""
+    actual = os.path.join(raiz, "actual")
+    tmp = os.path.join(raiz, ".actual.tmp")
+    if os.path.lexists(tmp):
+        os.unlink(tmp)
+    os.symlink(version, tmp)
+    try:
+        if os.path.islink(actual) and os.readlink(actual) != version:
+            anterior_tmp = os.path.join(raiz, ".anterior.tmp")
+            if os.path.lexists(anterior_tmp):
+                os.unlink(anterior_tmp)
+            os.symlink(os.readlink(actual), anterior_tmp)
+            os.replace(anterior_tmp, os.path.join(raiz, "anterior"))
+        os.replace(tmp, actual)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+        raise
+
+
+def _reenlazar_actual(raiz: str, motor: str, relativo: str, *, humo_fn=None) -> str | None:
+    """Si falta el binario del motor, reenlaza `actual` a la versión instalada más reciente que pase la
+    prueba de humo. Devuelve la versión reenlazada, o None si ninguna pasa."""
+    humo = humo_fn or prueba_humo
+    for version in _versiones_instaladas(raiz, relativo):
+        binario_v = os.path.join(raiz, version, relativo) if relativo else os.path.join(raiz, version)
+        estado, _ = humo(motor, binario_v)
+        if estado == "ok":
+            _relink(raiz, version)
+            return version
+    return None
+
+
+def _derivar_reparar_rutas() -> bool:
+    """Las rutas muertas son de `reparar-rutas`: su pasada las diagnostica, las
+    repara y emite su aviso con la acción «Reparar». True si la operación existe; si no, el vigilante avisa."""
+    try:
+        from gestor_modelos import reparar_rutas   # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+def _registro_reinstalacion(est: dict, motor: str) -> tuple[int, float]:
+    """(intentos, fecha del último lanzamiento) de `motor instalar` para un motor. El estado anterior
+    solo guardaba la fecha del último lanzamiento: se migra al conteo de intentos sin perderlo."""
+    lanzadas = est.setdefault("reinstalaciones", {})
+    previo = lanzadas.get(motor)
+    if isinstance(previo, (int, float)):
+        previo = {"intentos": 1, "fecha": float(previo)}
+        lanzadas[motor] = previo
+    if not isinstance(previo, dict):
+        return 0, 0.0
+    return int(previo.get("intentos") or 0), float(previo.get("fecha") or 0.0)
+
+
+def _reinstalacion_en_curso(est: dict, motor: str) -> bool | None:
+    """Cómo va la que lanzó el vigilante: `True` si sigue, `False` si terminó sin dejar el motor puesto o no llegó a
+    empezar y `None` si no hay ninguna o aún no consta."""
+    from gestor_modelos import averias_motor
+    intentos, fecha = _registro_reinstalacion(est, motor)
+    vista = averias_motor.instalacion(motor)
+    if vista.get("activo"):
+        return True
+    if not intentos:
+        return None
+    acabo = float(vista.get("creado") or 0) >= fecha
+    return False if acabo or not reciente(fecha, MARGEN_REINSTALACION_S) else None
+
+
+def _lanzar_b9(est: dict, ident: str, motor: str, *, lanzar=None) -> bool:
+    """No hay ninguna versión instalada: se reinstala por `motor instalar` con el plan de siempre. True si
+    la reinstalación quedó lanzada (o ya en marcha); la siguiente pasada la recomprueba. Cuenta
+    intentos y fecha por motor y nunca lanza dos veces en una hora."""
+    ahora = time.time()
+    intentos, fecha = _registro_reinstalacion(est, motor)
+    if reciente(fecha, REINTENTO_B9_S, ahora):
+        return True   # el último lanzamiento es de hace menos de una hora
+    from gestor_modelos import motores_autoinstalar
+    try:
+        (lanzar or motores_autoinstalar.lanzar)(motor)
+    except Exception as error:
+        log(f"instalación de {motor}: {type(error).__name__}: {error}")
+        return False
+    est["reinstalaciones"][motor] = {"intentos": intentos + 1, "fecha": ahora}
+    log(f"{ident}: no hay versión de {motor}; la reinstalo (intento {intentos + 1})")
+    return True
+
+
+def _avisar_falta(est: dict, ident: str, spec: dict, causa: str) -> None:
+    """La última salida: el aviso lleva la causa y la acción de un clic (la reparación del Asistente, que
+    diagnostica y propone el plan con su vuelta atrás)."""
+    from gestor_modelos import averias_motor
+    from gestor_modelos.asistente_reparacion import accion_arreglar
+    motor = str(spec.get("motor") or "")
+    accion = (accion_arreglar("dependencia_faltante", motor) if averias_motor.reinstalable(motor)
+              else accion_arreglar("modelo_incompatible", ident))
+    avisar(est, f"binario:{ident}",
+           f"Falta el programa {spec.get('motor')} de {mc.nombre_dicho(ident)}: {causa}. "
+           f"El Asistente puede repararlo con un clic.",
+           accion=accion)
+
+
+def reparar_o_avisar_binario(est: dict, ident: str, spec: dict, *, humo_fn=None, lanzar_b9=None) -> None:
+    """Repara antes de avisar. Un motor que falta se repara solo —reenlazar `actual` a la versión instalada
+    más reciente que pase la prueba de humo, derivar rutas muertas a `reparar-rutas`, reinstalar por
+    `motor instalar` si no hay versión— y solo se avisa si todo eso falla. Una actualización en curso no
+    se avisa: la siguiente pasada lo recomprueba."""
+    binario = os.path.expanduser(str(spec.get("binario") or ""))
+    volumen = _volumen_de(binario)
+    if volumen is not None and not _volumen_montado(volumen) and _tiene_mecanismo(binario):
+        # el binario cuelga de un volumen declarado de Brida que simplemente
+        # no está montado: lo lleva la rama del volumen ausente (modelos_perdidos/_volumen_ausente).
+        # No se deriva a reparar-rutas ni se retira el aviso: un volumen desmontado no es ruta muerta.
+        log(f"{ident}: el volumen {os.path.basename(volumen)} no está montado; lo lleva la rama de volumen ausente")
+        return
+    if _ruta_muerta(binario):
+        if _derivar_reparar_rutas():
+            log(f"{ident}: ruta muerta ({binario.replace(H, '~')}); es de `reparar-rutas`")
+            quitar_aviso(est, f"binario:{ident}")   # la debe `reparar-rutas`: su aviso lleva la causa y la acción
+            return
+        _avisar_falta(est, ident, spec, "su runtime está en un volumen que ya no existe")
+        return
+    runtime = _runtime_de(spec)
+    if runtime is None:
+        _avisar_falta(est, ident, spec, "su runtime no está en el catálogo")
+        return
+    motor, raiz = runtime
+    from gestor_modelos import motores_desinstalados, procedencia
+    if motores_desinstalados.de(motor) is not None:
+        quitar_aviso(est, f"binario:{ident}")   # lo quitó la persona: la ficha del modelo ofrece instalarlo
+        return
+    if procedencia.motivo_de(motor):   # puede estar en un disco desconectado: no se cambia por otra
+        _avisar_falta(est, ident, spec, "la versión que pusiste tú no responde")
+        return
+    en_curso = _reinstalacion_en_curso(est, motor)
+    if en_curso:
+        quitar_aviso(est, f"binario:{ident}")   # Brida lo está reparando; el aviso pediría algo ya en curso
+        _anotar_reponiendo(est, motor)
+        return
+    if actualizacion_en_curso(raiz, motor, recien_tocada=en_curso is None):
+        log(f"{ident}: hay una actualización tocando {motor}; espero la siguiente pasada y no aviso")
+        return
+    relativo = _binario_relativo(raiz, motor, spec)
+    version = _reenlazar_actual(raiz, motor, relativo, humo_fn=humo_fn)
+    if version:
+        log(f"{ident}: reenlacé {motor} a {version} (pasó la prueba de humo)")
+        quitar_aviso(est, f"binario:{ident}")
+        return
+    if _versiones_instaladas(raiz, relativo):
+        _avisar_falta(est, ident, spec, "ninguna versión instalada pasa la prueba de humo")
+        return
+    # Tras un intento, si sigue sin versión, `motor instalar` no lo reinstaló: el aviso es la última salida y
+    # lleva la acción de reintentar.
+    if en_curso is False:
+        _avisar_falta(est, ident, spec, f"no he podido reinstalar {motor}")
+        return
+    if _lanzar_b9(est, ident, motor, lanzar=lanzar_b9):
+        quitar_aviso(est, f"binario:{ident}")
+        _anotar_reponiendo(est, motor)
+        return
+    _avisar_falta(est, ident, spec, "no hay versión instalada y Brida no pudo reinstalarlo")
+
+
+def _reponiendo(est: dict, cat: dict, *, con_servicio: bool) -> list[str]:
+    """Los motores que se están instalando, sin los que va a repasar quien lo pide: Salud los nombra."""
+    de_servicio = {str(s.get("motor")) for s in cat.values() if s.get("propio")}
+    return [m for m in est.get("motores_reponiendo") or [] if (m in de_servicio) == con_servicio]
+
+
+def _anotar_reponiendo(est: dict, motor: str) -> None:
+    if motor not in est.setdefault("motores_reponiendo", []):
+        est["motores_reponiendo"].append(motor)
+
+
+def vigilar_motores(est: dict, cat: dict) -> None:
+    """Repone los motores que alguien ha borrado y que ningún servicio echa en falta: los del Estudio, la voz y los
+    documentos solo se abren al usarlos. Los de los modelos con servicio los lleva `reparar_o_avisar_binario`."""
+    from gestor_modelos import averias_motor, motores
+    est["motores_reponiendo"] = _reponiendo(est, cat, con_servicio=True)
+    vistos, con_servicio = set(est.get("motores_vistos") or []), {str(s.get("motor")) for s in cat.values() if s.get("propio")}
+    for ident, ficha in motores.registro().items():
+        if ficha.get("gestion") not in ("registro", "actualizador"):
+            continue
+        if averias_motor.en_el_disco(ident):
+            vistos.add(ident)
+            quitar_aviso(est, f"motor:{ident}")
+            if not reciente(_registro_reinstalacion(est, ident)[1], REINTENTO_B9_S):
+                est["reinstalaciones"].pop(ident, None)   # si se vuelve a borrar, se repone otra vez
+        elif ficha.get("desinstalado"):
+            vistos.discard(ident)
+            quitar_aviso(est, f"motor:{ident}")
+        elif ident in vistos and ident not in con_servicio and averias_motor.borrado(ident):
+            _reponer_motor(est, ident, str(ficha.get("binario") or ""))
+    est["motores_vistos"] = sorted(vistos)
+
+
+def _reponer_motor(est: dict, motor: str, relativo: str) -> None:
+    from gestor_modelos import averias_motor, idioma, motores
+    from gestor_modelos.asistente_reparacion import accion_arreglar
+    raiz = motores.carpeta(motor)
+
+    def reponiendo() -> None:
+        quitar_aviso(est, f"motor:{motor}")
+        _anotar_reponiendo(est, motor)
+    en_curso = _reinstalacion_en_curso(est, motor)
+    if en_curso:
+        return reponiendo()
+    if actualizacion_en_curso(raiz, motor, recien_tocada=en_curso is None):
+        return
+    if _versiones_instaladas(raiz, relativo):   # solo se ha perdido el enlace: no se vuelve a descargar nada
+        humos, estados = est.setdefault("motores_humo", {}), []
+        if time.time() < float(humos.get(motor) or 0):
+            return
+
+        def humo(ident: str, binario: str) -> tuple[str, str]:
+            resultado = prueba_humo(ident, binario)
+            estados.append(resultado[0])
+            return resultado
+        if version := _reenlazar_actual(raiz, motor, relativo, humo_fn=humo):
+            humos.pop(motor, None)
+            log(f"{motor}: vuelvo a enlazar la versión {version}, que sigue en el disco")
+            return
+        aplazada = "aplazada" in estados   # ahora no hay memoria para probarlo
+        humos[motor] = time.time() + (REINTENTO_SERVICIOS_S if aplazada else REINTENTO_B9_S)
+        if aplazada:
+            return
+    if en_curso is None and _lanzar_b9(est, motor, motor):
+        return reponiendo()
+    avisar(est, f"motor:{motor}", idioma.texto("aviso_motor_borrado", motor=averias_motor.nombre_motor(motor)),
+           accion=accion_arreglar("dependencia_faltante", motor))
+
+
+def revisar_avisos(est: dict, cat: dict) -> None:
+    """Cada pasada recomprueba la causa de los avisos activos y retira los que ya no se
+    cumplen; ningún aviso sobrevive a su causa. Los servicios, el troncal, los agentes, la memoria y la
+    caché se recomprueban en su propia sección de la pasada (y se retiran allí donde cambian); aquí quedan
+    las causas sin sección propia: los avisos caducados, los avisos de un modelo que ya no está en el
+    catálogo (binario, caida y colgado), que sobreviven a su sujeto para siempre, y los avisos viejos ya
+    clasificados como información (ajustes automáticos: se mueven al Historial con el contrato compartido
+    de `avisos`)."""
+    from gestor_modelos import avisos as ciclo
+    for clave, motivo in ciclo.depurar(est, cat):
+        log(f"aviso retirado: {clave} ({motivo})")
+
+
+def es_antiguo(spec: dict) -> bool:
+    """La regla de modelos antiguos del radar: los modelos marcados como antiguos o
+    legado no se repoblan y no se mantienen como recomendados; solo los retira del
+    inventario activo."""
+    return bool(spec.get("antiguo") or spec.get("legado"))
+
+
+def _ya_en_cola(ident: str) -> bool:
+    """¿Ya hay una descarga activa que restaura o actualiza este modelo?"""
+    try:
+        from gestor_modelos import descargas
+        return any((t.get("entrada") or {}).get("actualiza") == ident
+                   and t.get("estado") in descargas.ACTIVOS for t in descargas.cola())
+    except Exception:
+        return False
+
+
+def _encolar_restauracion(ident: str, spec: dict) -> None:
+    """Vuelve a descargar el modelo desde su fuente a la raíz de datos (con un plan nuevo), con el mismo
+    constructor de entrada que usan `plan ejecutar` y `planificar` (repo, revisión y `actualiza`), y
+    lanza el trabajador."""
+    from gestor_modelos import descargas
+    origen = spec.get("origen_descarga") if isinstance(spec.get("origen_descarga"), dict) else {}
+    entrada = {"origen": "hf", "repo": str(origen.get("repo") or ""),
+               "revision": origen.get("commit"), "actualiza": ident}
+    descargas.encolar(entrada, {"que": f"restaurar {ident}"})
+    descargas.lanzar_trabajador()
+
+
+def _quitar_del_inventario(ident: str, motivo: str) -> bool:
+    """Saca el modelo del inventario activo (el catálogo) con una escritura atómica y guarda una copia
+    restaurable de su entrada en el estado: todo cambio automático deja registro y se puede deshacer."""
+    ruta = mc.CATALOGO
+    datos = cargar_json(ruta, None)
+    if not isinstance(datos, dict):
+        return False
+    anidado = isinstance(datos.get("modelos"), dict)
+    modelos = datos["modelos"] if anidado else datos
+    if ident not in modelos:
+        return False
+    entrada = modelos.pop(ident)
+    tmp = ruta + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, ruta)
+    retirados = cargar_json(f"{DIR}/modelos-retirados.json", [])
+    retirados.append({"id": ident, "entrada": entrada, "motivo": motivo, "fecha": time.time()})
+    guardar_json(f"{DIR}/modelos-retirados.json", retirados[-20:])
+    return True
+
+
+def _anotar_historial(est: dict, clave: str, texto: str) -> None:
+    """Entrada informativa del Historial (Actividad), no un aviso: los ajustes y retiradas que ya
+    ocurrieron se enseñan como resultado, no se piden como tarea."""
+    try:
+        from gestor_modelos import avisos as ciclo
+        ciclo.importar(est, clave, {"texto": texto, "severidad": "info", "origen": "vigilante"})
+    except Exception as error:
+        log(f"historial: {type(error).__name__}")
+
+
+def _volumen_de(ruta: str) -> str | None:
+    """El volumen `/Volumes/<nombre>` del que cuelga la ruta, o None si no cuelga de ningún volumen
+    (el disco del Mac no se toca en este caso)."""
+    partes = os.path.abspath(ruta).split(os.sep)
+    if len(partes) > 2 and partes[1] == "Volumes" and partes[2]:
+        return os.sep.join(partes[:3])
+    return None
+
+
+def _volumen_montado(volumen: str) -> bool:
+    """True si el volumen es un punto de montaje del sistema (tabla del núcleo, sin tocar el disco).
+    Un volumen de red colgado sigue en la tabla: distinguirlo es la guarda `inaccesible()` de quien llama."""
+    from gestor_modelos import almacenamiento_config as ac
+    montaje = ac.montaje_de(volumen)
+    punto = (montaje or {}).get("punto") or ""
+    return bool(punto) and ac.contiene(punto, volumen) and ac.contiene(volumen, punto)
+
+
+def _tiene_mecanismo(ruta: str) -> bool:
+    """¿Brida ya tiene un mecanismo para este volumen? Está declarado en la configuración de
+    almacenamientos (troncal o adicional) y `brida-red` mantiene montados los volúmenes de red."""
+    from gestor_modelos import almacenamiento_config as ac
+    try:
+        return ac.declaracion_de(ruta) is not None
+    except Exception:
+        return False
+
+
+def _reconectar_volumen(ruta: str) -> bool:
+    """Reconexión automática por el mecanismo que ya tiene Brida: se lanza la pasada de `brida-red`,
+    que reintenta el montaje del volumen declarado con la contraseña guardada en el llavero. True si se
+    lanzó; False si Brida no conoce el volumen o su agente no está instalado."""
+    if not _tiene_mecanismo(ruta):
+        return False
+    brida_red = rutas.orden_propia("brida-red")
+    if not os.path.exists(brida_red):
+        return False
+    try:
+        subprocess.Popen([brida_red], start_new_session=True,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return True
+    except OSError:
+        return False
+
+
+def _volumen_ausente(est: dict, volumen: str, ruta: str, *, reconectar) -> None:
+    """Un volumen desmontado no es pérdida: no se retira nada ni se encola ninguna descarga. Brida
+    intenta la reconexión automática si ya tiene un mecanismo para ese volumen y, si tras varias pasadas
+    sigue sin montar, se avisa con el nombre real del volumen (el que cuelga de la ruta en tiempo de
+    ejecución; nunca un nombre escrito en el código). Sin mecanismo de reconexión también se cuentan las
+    pasadas y se avisa, con una acción útil para quien lee el aviso («Conecta el disco …»): el aviso se
+    retira solo cuando el volumen vuelve."""
+    nombre = os.path.basename(volumen)
+    mecanismo = _tiene_mecanismo(ruta)
+    volmenes = est.setdefault("volmenes_sin_montar", {})
+    registro = volmenes.get(nombre) or {"pasadas": 0}
+    registro["pasadas"] += 1
+    volmenes[nombre] = registro
+    if mecanismo and reconectar(ruta):
+        log(f"{nombre}: sin montar; lanzo la reconexión automática de Brida")
+    if registro["pasadas"] >= PASADAS_VOLUMEN_AUSENTE:
+        if mecanismo:
+            avisar(est, f"volumen:{nombre}",
+                   f"{nombre} no está montado: los modelos guardados allí no están disponibles. Brida "
+                   f"sigue intentando reconectarlo y no retira nada mientras tanto.")
+        else:
+            avisar(est, f"volumen:{nombre}",
+                   f"{nombre} no está montado: los modelos guardados allí no están disponibles. Brida no "
+                   f"conoce este volumen y no puede reconectarlo sola. Conecta el disco {nombre} para "
+                   f"recuperar el acceso; no se retira nada mientras tanto.")
+    else:
+        log(f"{nombre}: sin montar ({registro['pasadas']}/{PASADAS_VOLUMEN_AUSENTE} pasadas); espero")
+
+
+def modelos_perdidos(est: dict, cat: dict, *, encolar_fn=None, quitar_fn=None, reconectar_fn=None) -> dict:
+    """Modelos a los que se les perdieron los archivos. Un volumen desmontado o
+    inaccesible no es pérdida: no se retira nada ni se encola ninguna descarga; se intenta la reconexión
+    automática si Brida ya tiene un mecanismo para ese volumen y, si tras varias pasadas no lo consigue,
+    se avisa con el nombre real del volumen. Solo se actúa cuando el volumen está montado y el archivo
+    falta en N pasadas seguidas: entonces, si la fuente es descargable se vuelve a descargar (con un plan nuevo) o
+    el modelo sale del inventario activo con su explicación en el Historial. Los modelos antiguos no se
+    repoblan. Nada de esto es un aviso: la descarga se ve en Descargas y la salida en el Historial."""
+    encolar = encolar_fn or _encolar_restauracion
+    quitar = quitar_fn or _quitar_del_inventario
+    reconectar = reconectar_fn or _reconectar_volumen
+    from gestor_modelos.almacenamiento_config import inaccesible
+    res = {"restaurando": [], "salen": []}
+    volmenes_vistos: set[str] = set()
+    volmenes_ausentes_vistos: set[str] = set()
+    for ident, spec in sorted(cat.items()):
+        if not spec.get("propio"):
+            continue
+        ruta = str(spec.get("pesos") or spec.get("ruta") or "")
+        if not ruta:
+            continue
+        ruta = os.path.abspath(ruta)
+        volumen = _volumen_de(ruta)
+        if volumen is None:
+            continue   # no cuelga de un volumen: fuera de este caso (el disco del Mac no se toca)
+        volmenes_vistos.add(volumen)
+        nombre = os.path.basename(volumen)
+        if not _volumen_montado(volumen):
+            if nombre not in volmenes_ausentes_vistos:
+                volmenes_ausentes_vistos.add(nombre)
+                _volumen_ausente(est, volumen, ruta, reconectar=reconectar)
+            continue   # un volumen desmontado no es pérdida: no se retira nada ni se encola descarga
+        # El volumen ha vuelto: su aviso (si había) ya no tiene causa.
+        quitar_aviso(est, f"volumen:{nombre}")
+        (est.get("volmenes_sin_montar") or {}).pop(nombre, None)
+        if inaccesible(ruta):
+            continue   # el almacenamiento no responde: ni se afirma que falte ni se actúa
+        if os.path.exists(ruta):
+            (est.get("archivos_faltantes") or {}).pop(ident, None)
+            continue
+        # Volumen montado y archivo que falta: se confirma en pasadas seguidas antes de actuar.
+        faltantes = est.setdefault("archivos_faltantes", {})
+        registro = faltantes.get(ident) or {"pasadas": 0}
+        registro["pasadas"] += 1
+        faltantes[ident] = registro
+        if registro["pasadas"] < PASADAS_ARCHIVO_FALTANTE:
+            log(f"{ident}: falta su archivo en {nombre}; lo confirmo en la siguiente pasada")
+            continue
+        origen = spec.get("origen_descarga") if isinstance(spec.get("origen_descarga"), dict) else {}
+        if origen.get("repo") and not es_antiguo(spec):
+            if _ya_en_cola(ident):
+                continue   # ya se está restaurando
+            encolar(ident, spec)
+            res["restaurando"].append(ident)
+            log(f"{ident}: se le perdieron los archivos; lo vuelvo a descargar de {origen.get('repo')} (con un plan nuevo)")
+            continue
+        if es_antiguo(spec):
+            motivo = (f"{mc.nombre_dicho(ident)} es un modelo antiguo: sale del inventario activo. "
+                      f"No se mantiene como recomendado.")
+        else:
+            motivo = (f"{mc.nombre_dicho(ident)} sale del inventario activo: se le perdieron los archivos "
+                      f"con el volumen y su fuente no es descargable.")
+        if quitar(ident, motivo):
+            res["salen"].append(ident)
+            _anotar_historial(est, f"retirado:{ident}", motivo)
+            log(motivo)
+    # Contabilidad que ya no tiene sujeto: volúmenes que el catálogo dejó de referenciar y modelos que
+    # salieron. Se retira para que el estado no acumule entradas huérfanas.
+    vistos = {os.path.basename(v) for v in volmenes_vistos}
+    for nombre in list(est.get("volmenes_sin_montar") or {}):
+        if nombre not in vistos:
+            est["volmenes_sin_montar"].pop(nombre, None)
+            quitar_aviso(est, f"volumen:{nombre}")
+    for ident in list(est.get("archivos_faltantes") or {}):
+        if ident not in cat:
+            est["archivos_faltantes"].pop(ident, None)
+    return res
+
+def reponer_servicios(est: dict, cat: dict) -> None:
+    """Un modelo del catálogo sin su servicio no se puede encender: `modelos-servicios` lo vuelve a crear."""
+    faltan = [i for i, s in cat.items() if s.get("propio") and not s.get("ambiguo") and s.get("motor") != "externo"
+              and s.get("servicio") and not os.path.isfile(os.path.join(rutas.AGENTES, f"{s['servicio']}.plist"))
+              and not rutas.hay_parada_deliberada(s["servicio"])]   # `modelos-servicios` tampoco crea el de uno parado
+    if not faltan or rutas.aislado() or reciente(est.get("servicios_repuestos"), REINTENTO_SERVICIOS_S):
+        return
+    est["servicios_repuestos"] = time.time()
+    log(f"falta el servicio de {', '.join(faltan)}; lo vuelvo a crear")
+    subprocess.run([rutas.orden_propia("modelos-servicios")], capture_output=True, timeout=300)
+
+
+def reparar_no_cargados(cat: dict) -> list[str]:
+    """Vuelve a cargar los servicios de modelo con plist presente pero no cargados.
+
+    Autoreparación: se ejecuta antes de avisar, así un servicio descargado se repara solo
+    y el usuario no recibe un aviso de algo ya arreglado. Idempotente: un servicio ya
+    cargado no se toca; sin plist no se fabrica ninguno. Una parada deliberada del
+    usuario no se revive: su marca vive en el estado de Brida hasta que el usuario vuelva
+    a arrancar el servicio; una caída no deliberada sí. El cerrojo del servicio cubre la
+    carga: si una recarga o un arranque están en curso, la reparación se salta el
+    servicio y lo reintenta en la pasada siguiente."""
+    reparados = []
+    for ident, spec in cat.items():
+        if not spec.get("propio"):
+            continue
+        etiqueta = spec.get("servicio")
+        if not etiqueta:
+            continue
+        ruta = os.path.join(rutas.AGENTES, f"{etiqueta}.plist")
+        if not os.path.isfile(ruta) or rutas.esta_cargado(etiqueta):
+            continue
+        if rutas.hay_parada_deliberada(etiqueta):
+            continue   # parada deliberada: el usuario lo paró a propósito; no se revive
+        try:
+            with rutas.cerrojo_servicio(etiqueta):
+                rutas.asegurar_cargado(ruta, etiqueta)
+        except rutas.ServicioEnCurso:
+            continue   # una recarga o un arranque están en curso; se reintenta luego
+        log(f"{ident}: plist presente pero no cargado; lo vuelvo a cargar")
+        reparados.append(ident)
+    return reparados
+
+
+def _ruta_gestor_en_home(ruta: str | None) -> str | None:
+    if not isinstance(ruta, str) or not ruta:
+        return None
+    try:
+        raiz = os.path.realpath(H)
+        real = os.path.realpath(ruta)
+        return real if os.path.commonpath((raiz, real)) == raiz else None
+    except (OSError, ValueError):
+        return None
+
+
+def _marca_inicio_proceso(pid: int) -> int | None:
+    if mc._proc is None:
+        return None
+    try:
+        if mc._proc.es_zombi(pid):
+            return None
+        return mc._proc.inicio(pid)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def _gestores_vivos() -> dict[str, dict]:
+    """Resuelve PID y puerto solo desde el registro y las marcas de proceso del gestor."""
+    if mc._proc is None:
+        return {}
+    registro = cargar_json(REGISTRO_INSTANCIAS, {})
+    if not isinstance(registro, dict):
+        return {}
+    vivos, antiguos = {}, []
+    for nombre, datos in registro.items():
+        if not isinstance(datos, dict):
+            continue
+        pidfile = _ruta_gestor_en_home(datos.get("pid"))
+        try:
+            puerto = int(datos.get("puerto"))
+            with open(pidfile, encoding="utf-8") as archivo:
+                pid = int(archivo.read().strip())
+        except (OSError, TypeError, ValueError):
+            continue
+        if puerto < 1 or puerto > 65535 or pid <= 1:
+            continue
+        marca_ruta = _ruta_gestor_en_home(datos.get("inicio") or f"{pidfile}.inicio")
+        if marca_ruta is None or marca_ruta != os.path.realpath(f"{pidfile}.inicio"):
+            continue
+        if os.path.isfile(marca_ruta):
+            try:
+                with open(marca_ruta, encoding="utf-8") as archivo:
+                    marca = json.load(archivo)
+                inicio = int(marca["inicio"])
+                if int(marca["pid"]) != pid or _marca_inicio_proceso(pid) != inicio:
+                    continue
+            except (OSError, KeyError, TypeError, ValueError):
+                continue
+            vivos[str(nombre)] = {"pid": pid, "inicio": inicio, "puerto": puerto}
+        else:
+            # Compatibilidad con gestores anteriores al archivo de marca: solo se valida
+            # el PID si es quien escucha en el puerto que el propio registro le asigna.
+            antiguos.append((str(nombre), pid, puerto))
+    if antiguos:
+        try:
+            escuchas = {puerto: next(iter(mc._proc.oyentes(puerto) or ()), None) for _, _, puerto in antiguos}
+        except (OSError, ValueError, subprocess.SubprocessError):
+            escuchas = {}
+        for nombre, pid, puerto in antiguos:
+            inicio = _marca_inicio_proceso(pid) if escuchas.get(puerto) == pid else None
+            if inicio is not None:
+                vivos[nombre] = {"pid": pid, "inicio": inicio, "puerto": puerto}
+    return vivos
+
+
+def _sigue_mismo_gestor(pid: int, inicio: int) -> bool:
+    return _marca_inicio_proceso(pid) == inicio
+
+
+def _esperar_salida_gestor(pid: int, inicio: int, plazo: float) -> bool:
+    limite = time.monotonic() + max(0.0, plazo)
+    while _sigue_mismo_gestor(pid, inicio):
+        restante = limite - time.monotonic()
+        if restante <= 0:
+            return False
+        time.sleep(min(0.25, restante))
+    return True
+
+
+def reiniciar_gestor(nombre: str, gestor_vivo: dict, estado_gestor: dict) -> None:
+    pid, inicio = int(gestor_vivo["pid"]), int(gestor_vivo["inicio"])
+    causa = (f"/v1/models no respondió en menos de 10 s durante "
+             f"{FALLOS_GESTOR_CONSECUTIVOS} comprobaciones consecutivas")
+    if not _sigue_mismo_gestor(pid, inicio):
+        log(f"gestor {nombre}: no envío señales porque el PID {pid} ya no coincide con su marca de inicio")
+        estado_gestor["fallos"] = 0
+        return
+    log(f"gestor {nombre} (PID {pid}): {causa}; envío SIGTERM")
+    try:
+        os.kill(pid, signal.SIGTERM)
+    except OSError as error:
+        log(f"gestor {nombre} (PID {pid}): no se pudo enviar SIGTERM: {type(error).__name__}: {error}")
+        estado_gestor["fallos"] = 0
+        return
+    if _esperar_salida_gestor(pid, inicio, PLAZO_TERM_GESTOR_S):
+        log(f"gestor {nombre} (PID {pid}): terminó tras SIGTERM; launchd podrá relanzarlo")
+        estado_gestor["fallos"] = 0
+        return
+    if not _sigue_mismo_gestor(pid, inicio):
+        log(f"gestor {nombre}: el PID cambió tras SIGTERM; no envío SIGKILL")
+        estado_gestor["fallos"] = 0
+        return
+    log(f"gestor {nombre} (PID {pid}): sigue vivo tras SIGTERM; envío SIGKILL al mismo PID")
+    try:
+        os.kill(pid, signal.SIGKILL)
+    except OSError as error:
+        log(f"gestor {nombre} (PID {pid}): no se pudo enviar SIGKILL: {type(error).__name__}: {error}")
+    if _esperar_salida_gestor(pid, inicio, PLAZO_KILL_GESTOR_S):
+        log(f"gestor {nombre} (PID {pid}): terminó tras SIGKILL; launchd podrá relanzarlo")
+    else:
+        log(f"gestor {nombre} (PID {pid}): sigue vivo tras SIGKILL; no se pudo confirmar su salida")
+    estado_gestor["fallos"] = 0
+
+
+def vigilar_gestores(est: dict) -> None:
+    """Comprueba los gestores HTTP registrados; el ciclo del vigilante corre cada minuto."""
+    gestores = _gestores_vivos()
+    fallos = est.setdefault("gestores", {})
+    if not isinstance(fallos, dict):
+        fallos = {}
+        est["gestores"] = fallos
+    for nombre, gestor_vivo in gestores.items():
+        estado_gestor = fallos.setdefault(nombre, {})
+        if not isinstance(estado_gestor, dict):
+            estado_gestor = fallos[nombre] = {}
+        datos = mc.get(f"http://127.0.0.1:{gestor_vivo['puerto']}/v1/models", timeout=PLAZO_GESTOR_S)
+        if isinstance(datos, dict) and isinstance(datos.get("data"), list):
+            estado_gestor["fallos"] = 0
+            continue
+        try:
+            estado_gestor["fallos"] = int(estado_gestor.get("fallos") or 0) + 1
+        except (TypeError, ValueError):
+            estado_gestor["fallos"] = 1
+        if estado_gestor["fallos"] >= FALLOS_GESTOR_CONSECUTIVOS:
+            reiniciar_gestor(nombre, gestor_vivo, estado_gestor)
+    for nombre in set(fallos) - set(gestores):
+        if isinstance(fallos[nombre], dict):
+            fallos[nombre]["fallos"] = 0
+
+
+def vigilar_gestor_parado(est: dict) -> None:
+    """Sin el gestor ningún modelo responde. Si se quedó parado, se vuelve a abrir; si no puede, se dice por qué."""
+    from gestor_modelos import asistente_reparacion as ar
+    averia = next(iter(ar.diagnosticar(codigo="mcode_parado")["diagnosticos"]), None)
+    # Termina con 0 solo si se lo pidieron con `--parar`: quien lo hizo lo quiere parado.
+    if averia is None or averia["datos"].get("ultimo_codigo") == 0:
+        est.pop("gestor_parado", None)
+        est.pop("gestor_ocupado", None)
+        quitar_aviso(est, "gestor:mcode")
+        return
+    # Al abrirse se muda si su puerto está ocupado. Si no había otro libre, se vuelve a intentar cuando lo suelten.
+    ocupado = averia["datos"].get("ocupante") is not None
+    soltado, est["gestor_ocupado"] = est.get("gestor_ocupado") and not ocupado, ocupado
+    est["gestor_parado"] = 1 if soltado else int(est.get("gestor_parado") or 0) + 1
+    if est["gestor_parado"] == 1:   # launchd deja de insistir con lo que falla al abrirse
+        etiqueta = averia["objetivo"]["etiqueta"]
+        log(f"{averia['titulo']}: lo vuelvo a abrir")
+        subprocess.run(["launchctl", "kickstart", f"gui/{os.getuid()}/{etiqueta}"], capture_output=True, timeout=20)
+        return
+    avisar(est, "gestor:mcode", f"{averia['titulo']}: {averia['causa_probable']}",
+           accion=ar.accion_arreglar("mcode_parado", "servidor"))
+
+
+def vigilar_servicios(est: dict, cat: dict) -> None:
+    from gestor_modelos import autopiloto, modalidades, reparacion_pesos
+    from gestor_modelos.almacenamiento_config import inaccesible
+    servidores = mc.servidores()
+    if cat and est.get("servicios"):   # de un modelo que ya no está no queda nada que vigilar
+        est["servicios"] = {i: s for i, s in est["servicios"].items() if i in cat}
+    est["motores_reponiendo"] = _reponiendo(est, cat, con_servicio=False)
+    for ident, spec in cat.items():
+        if not spec.get("propio"):
+            continue
+        servicio, puerto = spec["servicio"], spec["puerto"]
+        st = est.setdefault("servicios", {}).setdefault(ident, {})
+        try:
+            pid, salida = launchd(servicio)
+        except LaunchdNoContesta:
+            log(f"{ident}: launchd no dice si está en marcha; lo miro en la próxima pasada")
+            continue
+        binario = os.path.expanduser(spec.get("binario") or "")
+        if binario and inaccesible(binario):
+            pass   # su almacenamiento no responde: ni se afirma que falte ni se retira un aviso ya dado
+        elif binario and not os.path.exists(binario):
+            reparar_o_avisar_binario(est, ident, spec)
+        else:
+            quitar_aviso(est, f"binario:{ident}")
+        # Encendido o no: MLX y oMLX leen los pesos con la primera petición y, si no pueden, siguen en marcha.
+        leido = st.get("registro")
+        if reparacion_pesos.archivo_ilegible(lo_nuevo_del_registro(servicio, st)) and ident not in autopiloto.sospechosos():
+            try:
+                autopiloto.sospechar(ident)   # `vigilar_pesos` comprueba sus archivos en cuanto el modelo quede libre
+            except (OSError, rutas.VolumenCaido) as error:
+                st["registro"] = leido   # se vuelve a leer en la próxima pasada
+                log(f"{ident}: no pudo leer un archivo y no se ha podido anotar ({type(error).__name__}: {error})")
+        if pid is None:
+            st["fallos"] = 0
+            st.pop("cpu", None)
+            # Caída con error: se avisa una vez por caída (la identifica la hora de su registro).
+            marca = round(time.time() - quieto_s(servicio))
+            if salida is not None and salida not in SALIDAS_NORMALES and st.get("caida_vista") != marca:
+                st["caida_vista"] = marca
+                anotar_caida(ident, servicio)
+                causa = causa_en_log(servicio)
+                avisar(est, f"caida:{ident}", f"{mc.nombre_dicho(ident)} se cerró con error ({salida})"
+                       + (f": {causa}" if causa else "") + ". Se volverá a cargar cuando un programa lo pida.",
+                       accion=accion_de_caida(ident))
+                log(f"{ident}: se cerró con código {salida} {causa}")
+            # Un huérfano que se quedó con su puerto impediría volver a cargarlo.
+            for s in servidores:
+                if puerto in s["puertos"]:
+                    log(f"{ident}: el proceso {s['pid']} ocupa su puerto con el servicio apagado; lo cierro")
+                    mc.cerrar(s["pid"])
+            continue
+        quitar_aviso(est, f"caida:{ident}")
+        if mc.get(f"http://127.0.0.1:{puerto}{modalidades.ruta_salud(spec.get('motor'))}", 5) is not None:
+            st["fallos"] = 0
+            st.pop("cpu", None)
+            quitar_aviso(est, f"colgado:{ident}")
+            # Fuga de memoria: solo si lleva 5 min ocioso. El cero debe ser un dato conocido: si
+            # lsof no responde (None) no se reinicia nada — un error no es «sin conexiones».
+            s = next((x for x in servidores if puerto in x["puertos"]), None)
+            if s and s["ram_gib"] > limite_memoria(spec):
+                vivas = conexiones(puerto)
+                if vivas == 0 and quieto_s(servicio) > 300:
+                    reiniciar(ident, spec, f"ocupa {cantidades.memoria(s['ram_gib'])} estando ocioso (más de {cantidades.cifra(limite_memoria(spec))})", est, pid=pid)
+            continue
+        # Encendido sin responder: cargando, trabajando o colgado.
+        if servicio_en_vuelo(spec, pid, st):
+            continue
+        st["fallos"] = st.get("fallos", 0) + 1
+        if st["fallos"] >= 3:
+            reiniciar(ident, spec, "no responde y no está trabajando", est, pid=pid)
+
+
+def pasada_servicios(est: dict, cat: dict) -> None:
+    """La vigilancia de servicios de una pasada. Una lectura que no responde (el lsof de
+    `servidores`, launchd) no derriba el resto de la pasada: se registra y se sigue; el estado
+    queda coherente y la pasada siguiente arranca limpia."""
+    try:
+        vigilar_servicios(est, cat)
+    except Exception as error:  # noqa: BLE001 — una lectura que no responde no tumba la pasada
+        log(f"servicios: no pude completar la pasada ({type(error).__name__}: {error}); sigo con el resto")
+
+
+def recortar_registros() -> None:
+    for ruta in glob.glob(f"{H}/.config/modelos-locales/servicios/*.log") + [f"{H}/.minimax/mlx-serve.log"]:
+        try:
+            if os.path.getsize(ruta) <= 64 * 1024 * 1024:
+                continue
+            with open(ruta, "rb") as f:
+                f.seek(-8 * 1024 * 1024, os.SEEK_END)
+                cola = f.read()
+            # Se trunca en el sitio: launchd abre el registro en modo «append» y sigue escribiendo.
+            with open(ruta, "r+b") as f:
+                f.truncate(0)
+                f.write(cola)
+            log(f"registro recortado: {ruta.replace(H, '~')}")
+        except OSError:
+            continue
+
+
+def versiones() -> dict:
+    """Versión instalada de cada motor, sin ejecutar nada pesado."""
+    v = {}
+    from gestor_modelos.almacenamiento_config import realpath_seguro
+
+    def leer(ruta: str) -> str | None:   # nunca entra en un recurso de red que no responde
+        real = realpath_seguro(ruta)
+        return os.path.basename(real) if real else None
+
+    v["omlx"] = (leer(os.path.join(rutas.RUNTIMES_DEDICADOS, "omlx")) or leer(f"{H}/AI/runtimes/omlx")
+                 or "").removeprefix("omlx-") or None
+    v["mlx-serve"] = leer(f"{H}/AI/runtimes/mlx-serve/actual")
+    v["qwegn"] = leer(f"{H}/AI/runtimes/qwegn/actual")
+    v["llamacpp"] = leer(f"{H}/AI/runtimes/llamacpp/actual")
+    v["ollama"] = leer(f"{H}/AI/runtimes/ollama/actual")
+    v["megakernel"] = leer(f"{H}/AI/runtimes/megakernel-zoo/actual")   # Experimental, contexto 32K
+    v["splash"] = leer(os.path.join(rutas.RUNTIMES_DEDICADOS, "splash", "actual")) or leer(f"{H}/AI/runtimes/splash/actual")
+    try:
+        recibo = open(f"{H}/.local/share/uv/tools/mtplx/uv-receipt.toml", encoding="utf-8").read()
+        m = re.search(r'name = "mtplx".*?specifier = "==([^"]+)"', recibo, re.S)
+        v["mtplx"] = m.group(1) if m else None
+    except OSError:
+        v["mtplx"] = None
+    motores = cargar_json(f"{DIR}/estado.json", {})
+    v["strata"] = (motores.get("strata") or {}).get("instalada")
+    try:   # motores instalados por el registro del gestor v2 (p. ej. stable-diffusion.cpp)
+        from gestor_modelos import motores as reg
+        for ident, m in reg.registro().items():
+            if m.get("gestion") == "registro" and reg.version_instalada(ident):
+                v[ident] = reg.version_instalada(ident)
+    except Exception:
+        pass
+    return v
+
+
+# Plazo duro de la parte que toca almacenamientos: con un recurso de red colgado, un syscall bloqueado no lanza
+# ninguna excepción. Se ejecuta en un hilo daemon; si no termina a tiempo, la pasada sigue sin sus datos y el
+# hilo muere con el proceso.
+PLAZO_ALMACENAMIENTO_S = 45
+PLAZO_DETECTADOS_S = 60
+PLAZO_SERVICIOS_S = 20
+# La pasada de carpetas observadas también corre con plazo duro; si un montaje se queda
+# bloqueado en el núcleo, la ronda sigue y el hilo se abandona hasta la próxima (con_plazo).
+PLAZO_DOCUMENTOS_S = 20
+
+
+_COLGADOS: dict = {}   # nombre de la función → hilo que agotó su plazo y sigue vivo (bloqueado en el núcleo)
+
+
+def con_plazo(funcion, plazo: float, *args):
+    """(terminó, resultado) de `funcion(*args)` en un hilo daemon con `plazo` segundos como máximo.
+
+    Si la vez anterior se quedó colgada (montaje de red sin cable) y su hilo sigue vivo, no se lanza otro: cada pasada
+    añadiría un hilo bloqueado más. Se devuelve «no terminó» hasta que el colgado acabe por su cuenta."""
+    import threading
+    nombre = getattr(funcion, "__name__", "almacenamiento")
+    previo = _COLGADOS.get(nombre)
+    if previo is not None:
+        if previo.is_alive():
+            return False, None
+        del _COLGADOS[nombre]
+    salida: list = []
+
+    def correr() -> None:
+        try:
+            salida.append(funcion(*args))
+        except Exception as error:  # noqa: BLE001 — se anota y la pasada sigue
+            log(f"{getattr(funcion, '__name__', 'almacenamiento')}: {type(error).__name__}: {error}")
+            salida.append(None)
+
+    hilo = threading.Thread(target=correr, name="vigilante-almacenamiento", daemon=True)
+    hilo.start()
+    hilo.join(plazo)
+    if hilo.is_alive():
+        log(f"{nombre}: no terminó en {plazo:.0f} s; se deja para la próxima pasada")
+        _COLGADOS[nombre] = hilo
+        return False, None
+    return True, salida[0] if salida else None
+
+
+def vigilar_documentos(pasada=None) -> dict | None:
+    """Pasada de las carpetas observadas con plazo duro (nunca bloquea la ronda).
+
+    `pasada` es inyectable para las pruebas; en producción usa `documentos.pasada_vigilancia`.
+    Solo se registra el id y el estado de cada colección, nunca las rutas privadas.
+    """
+    if pasada is None:
+        try:
+            from gestor_modelos import documentos
+            pasada = documentos.pasada_vigilancia
+        except Exception as error:  # noqa: BLE001 — un módulo roto no debe tumbar la ronda
+            log(f"documentos: no se pudo cargar ({type(error).__name__})")
+            return None
+    hecho, resultado = con_plazo(pasada, PLAZO_DOCUMENTOS_S)
+    if not hecho:
+        log("documentos: la pasada no terminó en plazo; se reintenta en la próxima")
+        return None
+    filas = resultado.get("colecciones") if isinstance(resultado, dict) else None
+    for fila in filas or []:
+        if not isinstance(fila, dict):
+            continue
+        sin_respuesta = fila.get("sin_respuesta") or []
+        faltan = fila.get("faltan") or []
+        if sin_respuesta or faltan:
+            # Aviso agregado y sin rutas privadas: una colección con una raíz caída
+            # y otra sana también tiene que quedar registrada.
+            log(f"documentos {fila.get('id')}: {len(sin_respuesta)} raíz(es) sin respuesta, "
+                f"{len(faltan)} ausente(s)")
+        elif fila.get("estado") in ("no_responde", "falta", "error", "indexando"):
+            log(f"documentos {fila.get('id')}: {fila.get('estado')}")
+    return resultado
+
+
+def datos_disco(troncal: dict | None, nombre: str, inventario: dict | None) -> dict:
+    """Contenido de disco.json.
+
+    Con troncal configurado: sus cifras si está conectado y verificado; si no, `conectado: false` SIN cifras, para
+    que la barra nunca rotule con su nombre las cifras de otro disco. Sin troncal configurado: el disco donde está el
+    almacén o, sin él, el del Mac, con su `nombre`."""
+    import shutil
+    from gestor_modelos import almacenamiento_config as ac
+    ahora = time.time()
+    if troncal is not None:
+        if troncal["estado"] == ac.CONECTADO and ac.ruta_accesible(str(troncal["raiz"])):
+            entrada = next((a for a in (inventario or {}).get("almacenamientos") or []
+                            if "troncal" in a.get("papeles", [])), None)
+            try:
+                uso = shutil.disk_usage(str(troncal["raiz"]))
+                return {"conectado": True, "nombre": (entrada or {}).get("nombre") or nombre,
+                        "libre_gib": round(uso.free / 1024**3, 1), "total_gib": round(uso.total / 1024**3, 1),
+                        "fecha": ahora}
+            except OSError:
+                pass
+        return {"conectado": False, "nombre": nombre, "fecha": ahora}
+    disco_del_mac = ac.nombre_del_disco_del_mac()
+    candidatos = []
+    volumen = ac.volumen_del_almacen(rutas.NVME)
+    if volumen is not None and volumen != "/":
+        candidatos.append((volumen, os.path.basename(volumen)))
+    candidatos.append((os.path.expanduser("~"), disco_del_mac))
+    for ruta, nombre_disco in candidatos:
+        try:
+            uso = shutil.disk_usage(ruta)
+        except OSError:
+            continue
+        return {"conectado": True, "nombre": nombre_disco, "libre_gib": round(uso.free / 1024**3, 1),
+                "total_gib": round(uso.total / 1024**3, 1), "fecha": ahora}
+    return {"conectado": False, "nombre": disco_del_mac, "fecha": ahora}
+
+
+def revisar_almacenamiento(cat: dict) -> dict:
+    """Todo lo que toca almacenamientos, para correr con plazo: estado del troncal, inventario, disco y versiones.
+
+    Cada parte falla por su cuenta (se anota); ninguna escribe el estado: eso lo hace la pasada principal."""
+    from gestor_modelos import almacenamiento_config as ac
+    res: dict = {"troncal": None, "nombre": ac.NOMBRE_GENERICO, "inventario": None, "disco": None,
+                 "versiones": None, "hub_accesible": False}
+    try:
+        config = ac.cargar()
+        res["nombre"] = ac.nombre_visible("inicio", config)
+        res["troncal"] = ac.estado_troncal(config)
+    except Exception as error:  # noqa: BLE001
+        log(f"troncal: {type(error).__name__}: {error}")
+    try:
+        from gestor_modelos import inventario_almacenamientos as inv
+        res["inventario"] = inv.recoger(cat)
+    except Exception as error:  # noqa: BLE001
+        log(f"almacenamientos: {type(error).__name__}: {error}")
+    try:
+        res["disco"] = datos_disco(res["troncal"], res["nombre"], res["inventario"])
+    except Exception as error:  # noqa: BLE001
+        log(f"disco: {type(error).__name__}: {error}")
+    try:
+        res["versiones"] = versiones()
+    except Exception as error:  # noqa: BLE001
+        log(f"versiones: {type(error).__name__}: {error}")
+    _nombres_hub, estado_hub = rutas.scandir_nombres_acotado(HUB, limite=20_000)
+    res["hub_accesible"] = estado_hub == rutas.SI
+    return res
+
+
+AVISO_TRONCAL = "almacenamiento"
+
+
+def mudar_aviso_troncal(est: dict) -> None:
+    """Un aviso guardado con la clave de versiones anteriores pasa a la vigente con su fecha: si se quedara, nadie
+    lo retiraría al volver el disco."""
+    from gestor_modelos import identidad
+    avisos = est.get("avisos")
+    anterior = identidad.anterior("almacenamiento")
+    if anterior and isinstance(avisos, dict) and anterior in avisos:
+        avisos.setdefault(AVISO_TRONCAL, avisos[anterior])
+        del avisos[anterior]
+
+
+def aplicar_troncal(est: dict, troncal: dict | None, nombre: str) -> None:
+    """Aviso del troncal, con su nombre real y diciendo la verdad: no conectado, o conectado pero sin verificar
+    (con el motivo). Sin troncal configurado no se avisa de nada."""
+    mudar_aviso_troncal(est)
+    if troncal is None or troncal["estado"] == "conectado":
+        quitar_aviso(est, AVISO_TRONCAL)
+    elif troncal["estado"] == "sin_verificar":
+        avisar(est, AVISO_TRONCAL, f"{nombre} está conectado pero no se pudo verificar: {troncal.get('motivo')}")
+    else:
+        avisar(est, AVISO_TRONCAL, f"{nombre} no está conectado: lo guardado allí no está disponible")
+
+
+AVISO_RED = "red-nueva:"
+
+
+def avisar_redes_nuevas(est: dict) -> bool:
+    """`brida-red` no conecta un disco en una red donde nunca lo ha visto conectado: se dice qué hacer. Devuelve si uno de ellos
+    es el troncal, que ya no necesita el aviso de que no está conectado."""
+    from gestor_modelos import almacenamiento_config as ac, idioma
+    config = ac.cargar()
+    carpeta = os.path.expanduser(os.environ.get("BRIDA_RED_ESTADO") or f"{H}/.local/state/brida-red")
+    volumenes = (cargar_json(f"{carpeta}/estado.json", {}) or {}).get("volumenes") or {}
+    troncal = config.get("troncal") if isinstance(config.get("troncal"), dict) else {}
+    declarados = [troncal, *(a.get("volumen") for a in config.get("adicionales") or [] if isinstance(a, dict))]
+    nuevos = {}
+    for disco in declarados:
+        ident = disco.get("uuid") if isinstance(disco, dict) else None
+        if ident and isinstance(volumenes.get(ident), dict) and volumenes[ident].get("situacion") == "otra_red":
+            nuevos[AVISO_RED + ident] = os.path.basename(str(disco.get("ruta") or "").rstrip("/")) or ident.rpartition("/")[2]
+    for clave in [c for c in est.get("avisos") or {} if c.startswith(AVISO_RED) and c not in nuevos]:
+        quitar_aviso(est, clave)
+    for clave, nombre in nuevos.items():
+        avisar(est, clave, idioma.texto("red_sin_conocer", disco=nombre))
+    return AVISO_RED + str(troncal.get("uuid")) in nuevos
+
+
+def avisar_troncal_sin_respuesta(est: dict) -> None:
+    """La revisión de almacenamientos no terminó a tiempo: con troncal configurado no se deja el aviso de la
+    pasada anterior (quizá «conectado»), se dice que no responde. Solo lee la configuración local."""
+    try:
+        from gestor_modelos import almacenamiento_config as ac
+        config = ac.cargar()
+        if ac.nombre_troncal(config) is None:
+            return
+        mudar_aviso_troncal(est)
+        avisar(est, AVISO_TRONCAL, f"{ac.nombre_visible('inicio', config)} no responde: lo guardado allí no está "
+               "disponible por ahora")
+    except Exception as error:  # noqa: BLE001 — la pasada sigue
+        log(f"troncal: {type(error).__name__}: {error}")
+
+
+def extras_v2(est: dict, e: dict | None) -> None:
+    """Gestor v2: wired en reposo para el estimador y reintento de las altas que esperaban memoria libre (como mucho
+    cada 10 min y solo con todo ocioso). El espacio del almacenamiento lo da `revisar_almacenamiento`."""
+    try:
+        from gestor_modelos import hardware
+        if e is None:
+            return
+        if not any(m["activo"] for m in e["modelos"]) and not e["sueltos"]:
+            hardware.anotar_wired_reposo(e["wired_gib"])
+        from gestor_modelos import descargas
+        if descargas.revisar():   # trabajos en cola sin trabajador (p. ej. tras reiniciar el Mac)
+            log("hay descargas en cola sin trabajador; lo lanzo")
+            descargas.lanzar_trabajador()
+        from gestor_modelos import aprovision_ejecutor
+        if aprovision_ejecutor.revisar():
+            log("la puesta en marcha quedó a medias; sigo con ella")
+        pendientes = cargar_json(f"{DIR}/pendientes.json", {})
+        ocioso = not any(m["trabajando"] for m in e["modelos"])
+        if pendientes and ocioso and not reciente(est.get("pendientes_reintento"), 600):
+            est["pendientes_reintento"] = time.time()
+            log(f"reintento las altas pendientes: {', '.join(pendientes)}")
+            subprocess.Popen([rutas.orden_propia("modelos-descargas"), "--pendientes"], start_new_session=True,
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                             cwd=rutas.cwd_seguro())
+    except Exception as error:
+        log(f"extras del gestor v2: {error}")
+    try:   # Novedades de X, como mucho cada 6 h y solo con todo ocioso
+        from gestor_modelos import novedades
+        if e is not None and novedades.quizas_recoger_x(not any(m["trabajando"] for m in e["modelos"])):
+            log("recojo las novedades de X (agent-reach, solo lectura)")
+    except Exception as error:
+        log(f"novedades de X: {type(error).__name__}")
+    try:   # Integrar motores nuevos de confianza, una vez al día y con todo ocioso
+        from gestor_modelos import motores_integrados
+        if e is not None and motores_integrados.quizas_integrar(not any(m["trabajando"] for m in e["modelos"])):
+            log("reviso si hay motores nuevos que integrar")
+    except Exception as error:
+        log(f"integración de motores: {type(error).__name__}")
+    try:   # Revisiones o versiones nuevas de lo instalado, una vez al día y con todo ocioso (sin descargar)
+        from gestor_modelos import actualizaciones
+        if e is not None and actualizaciones.quizas_comprobar(not any(m["trabajando"] for m in e["modelos"])):
+            log("compruebo si hay versiones nuevas de los modelos instalados")
+    except Exception as error:
+        log(f"actualizaciones: {type(error).__name__}")
+    try:   # Motores, runtimes y nodos, solo con todo ocioso: todos una vez al día y los motores, además, cada 6 h y
+           # tras cada arranque. Nunca los pesos, ni lo que la persona fijó o desactivó.
+        from gestor_modelos import actualizaciones_elemento
+        if e is not None and actualizaciones_elemento.quizas_actualizar(not any(m["trabajando"] for m in e["modelos"])):
+            log("pongo al día los motores y sus piezas")
+    except Exception as error:
+        log(f"actualizaciones-elemento: {type(error).__name__}")
+
+
+CADA_BUSQUEDA_S = 3600
+CADA_CIFRAS_S = 1800   # lee cuatro órdenes: unos segundos cada media hora
+
+
+def vigilar_busqueda(est: dict, e: dict | None) -> None:
+    """La búsqueda de la Galería por lo que muestra cada archivo, al día sola: como mucho cada hora y con todo ocioso."""
+    if e is None or reciente(est.get("busqueda_mirada"), CADA_BUSQUEDA_S):
+        return
+    if any(m.get("trabajando") for m in e.get("modelos") or []):
+        return   # se mira en cuanto el Mac descanse
+    est["busqueda_mirada"] = time.time()
+    try:
+        from gestor_modelos import artefactos_busqueda
+        if artefactos_busqueda.quizas_indexar(True):
+            log("pongo al día la búsqueda de la Galería")
+    except Exception as error:  # noqa: BLE001 — se vuelve a mirar en otra pasada
+        log(f"búsqueda de la Galería: {type(error).__name__}: {error}")
+
+
+def vigilar_cifras(est: dict) -> None:
+    """Brida se comprueba a sí misma: si dos de sus sitios dan cifras distintas de lo mismo, lo dice, y deja de decirlo en
+    cuanto vuelven a coincidir. Con un modelo de otro programa cargado también se mira: es cuando más fácil es equivocarse."""
+    if reciente(est.get("cifras_miradas"), CADA_CIFRAS_S):
+        return
+    est["cifras_miradas"] = time.time()
+    try:
+        from gestor_modelos import cuadre
+        resultado = cuadre.comprobar(previo=est.get("cifras"))
+        est["cifras"] = resultado
+        if texto := cuadre.aviso(resultado):
+            log("cifras que no coinciden: " + json.dumps(resultado["diferencias"], ensure_ascii=False))
+            avisar(est, "cifras", texto)
+        elif resultado["estado"] == "cuadra":
+            quitar_aviso(est, "cifras")
+        else:
+            log("cifras: no se pudo leer " + ", ".join(resultado["sin_leer"]))
+    except Exception as error:  # noqa: BLE001 — se vuelve a mirar en otra pasada
+        log(f"cifras: {type(error).__name__}: {error}")
+
+
+def vigilar_deteccion(est: dict, *, lanzar=None) -> None:
+    """Brida se comprueba contra el Mac: que los modelos y los motores que dice tener estén, y que no se deje ninguno. Al
+    arrancar, cuando algo cambia (instalar, borrar, mover, actualizar) y una vez al día. Se lanza aparte, porque tarda unos segundos;
+    lo que no haya podido corregir se dice, y se deja de decir en cuanto cuadra."""
+    from gestor_modelos import cuadre_deteccion as cd
+    try:
+        ultima = cd.ultima()
+        if texto := cd.aviso(ultima):
+            avisar(est, "deteccion", texto)
+        elif ultima.get("estado") == "cuadra":
+            quitar_aviso(est, "deteccion")
+        firma = cd.firma()
+        pide = cd.toca(vista=est.get("deteccion_firma"))
+        est["deteccion_firma"] = firma
+        # Una que se quedó a medias se vuelve a pedir al cabo de un rato, no en cada pasada.
+        if not pide or (est.get("deteccion_pedida") == pide and reciente(est.get("deteccion_lanzada"), CADA_CIFRAS_S)):
+            return
+        est["deteccion_pedida"], est["deteccion_lanzada"] = pide, time.time()
+        (lanzar or _lanzar_deteccion)()
+    except Exception as error:  # noqa: BLE001 — se vuelve a mirar en otra pasada
+        log(f"detección: {type(error).__name__}: {error}")
+
+
+def _lanzar_deteccion() -> None:
+    subprocess.Popen(["/usr/bin/nice", "-n", "15", rutas.orden_propia("modelos-control"), "cuadre", "deteccion", "--corregir", "--json"],
+                     cwd=rutas.cwd_seguro(), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True)
+
+
+def _checks_deteccion(centro) -> list:
+    """Si lo que Brida dice que hay es lo que hay, para el Centro de salud y su diagnóstico."""
+    from gestor_modelos import cuadre_deteccion as cd
+    ultima = cd.ultima()
+    if not ultima or not reciente(ultima.get("capturado"), 3 * cd.CADA_S):
+        return []
+    if ultima.get("estado") != "distinto":
+        return [_check_salud(centro, "datos:integridad", "backend", "correcto", 5)]
+    # Es el nombre de un archivo o de un repositorio, que lo pone cualquiera: solo lo que se puede enseñar.
+    de = "".join(c for c in str(ultima["diferencias"][0]["de"]).rsplit("/", 1)[-1] if c.isprintable())[:120] or "?"
+    return [_check_salud(centro, "datos:integridad", "backend", "aviso", 5, "deteccion_distinta",
+                         "Lo que Brida enseña no coincide con lo que hay en este Mac.", {"tipo": "otro", "valor": de})]
+
+
+def vigilar_recomendados() -> None:
+    """Qué modelos caben en este Mac: la primera lista sin que nadie la pida y después una nueva cada 12 h."""
+    try:
+        from gestor_modelos import recomendaciones
+        if recomendaciones.quizas_recalcular():
+            log("busco qué modelos recomendar para este Mac")
+    except Exception as error:  # noqa: BLE001 — se vuelve a intentar en otra pasada
+        log(f"recomendados: {type(error).__name__}: {error}")
+
+
+PLAZO_RUTAS_S = 20   # El diagnóstico de rutas corre con plazo duro; un montaje colgado no retiene la pasada.
+
+
+def vigilar_rutas_pass(est: dict, e: dict | None) -> None:
+    """Rutas muertas de runtimes y almacenamiento: diagnostica (solo lectura), emite o retira el aviso de una
+    línea en el estado y, si todo está ocioso, lanza la reparación automática en un proceso aparte. Falla
+    por su cuenta; nunca tumba la ronda. Como sus vecinos, con plazo duro."""
+    try:
+        from gestor_modelos import reparar_rutas
+        ocioso = bool(e) and not any(m["trabajando"] for m in e["modelos"])
+        _, lanzo = con_plazo(reparar_rutas.vigilar_rutas, PLAZO_RUTAS_S, est, ocioso)
+        if lanzo:
+            log("hay rutas muertas; lanzo la reparación automática")
+    except Exception as error:
+        log(f"rutas: {type(error).__name__}")
+
+
+def extras_red_local() -> None:
+    """La puerta a la red local sigue abierta hasta que la persona la cierra, también al reiniciar el Mac."""
+    try:
+        from gestor_modelos import red_local
+        if red_local.mantener():
+            log("repongo la puerta a la red local, que sigue abierta")
+    except Exception as error:  # noqa: BLE001 — la siguiente pasada lo vuelve a intentar
+        log(f"red local: {type(error).__name__}")
+
+
+def extras_espacio() -> None:
+    """Lo que esperaba a que un motor o un modelo se apagara: desinstalar, vaciar sus conversaciones y, con lo que haya
+    ahora en disco, repartir su límite."""
+    try:
+        from gestor_modelos import desinstalar_motor
+        for hecho in desinstalar_motor.terminar_pendientes():
+            if hecho["estado"] == "desinstalado":
+                log(f"{hecho['motor']}: desinstalado al quedar libre")
+    except Exception as error:  # noqa: BLE001 — la siguiente pasada lo vuelve a intentar
+        log(f"desinstalación pendiente: {type(error).__name__}: {error}")
+    try:
+        from gestor_modelos import conversaciones_disco
+        conversaciones_disco.pasada()
+    except Exception as error:  # noqa: BLE001
+        log(f"conversaciones guardadas: {type(error).__name__}: {error}")
+
+
+def extras_uso(est: dict, e: dict | None) -> None:
+    """Comparativa con otras apps: historial de uso, avisos de caché y de memoria (sin acciones), precarga (solo si el
+    usuario la activó) y archivo Prometheus (solo si se activó). Cada parte falla por su cuenta."""
+    try:
+        from gestor_modelos import historial
+        historial.ingerir()
+        vistas = set()
+        from gestor_modelos import avisos as ciclo_avisos
+        for texto in historial.regresiones():
+            clave = "cache:" + str(abs(hash(texto)) % 10**8)
+            vistas.add(clave)
+            # información pura, no un aviso que pida algo: va al Historial (Actividad)
+            # y no cuenta para el distintivo «N avisos».
+            ciclo_avisos.importar(est, clave, {"texto": texto + ". Solo es un aviso: no se cambia nada.",
+                                              "severidad": "info", "origen": "vigilante"})
+        for clave in [k for k in (est.get("avisos") or {}) if k.startswith("cache:") and k not in vistas]:
+            quitar_aviso(est, clave)
+    except Exception as error:
+        log(f"historial de uso: {error}")
+    try:
+        from gestor_modelos import procesos
+        nivel, swap = procesos.presion_memoria(), procesos.swap_gib() or {}
+        est["presion_seguida"] = (est.get("presion_seguida") or 0) + 1 if (nivel or 1) >= 2 else 0
+        if est["presion_seguida"] >= 2 or swap.get("usado_gib", 0) >= 8:
+            # un aviso que no le pide nada a la persona no es un aviso: es información.
+            # La presión de memoria se registra una vez en el Historial (Actividad) y el Centro de salud
+            # la sigue como comprobación; no cuenta para el distintivo «N avisos».
+            if not est.get("memoria_vista"):
+                est["memoria_vista"] = True
+                from gestor_modelos import avisos as ciclo_avisos
+                ciclo_avisos.importar(est, f"memoria:presion:{int(time.time())}",
+                                     {"texto": f"Presión de memoria {'CRÍTICA' if nivel == 4 else 'alta' if nivel == 2 else 'normal'}"
+                                              f" y {cantidades.memoria(swap.get('usado_gib', 0))} de swap en uso. Solo es un aviso: no se descarga nada.",
+                                      "severidad": "info", "origen": "vigilante"})
+        else:
+            est.pop("memoria_vista", None)
+            quitar_aviso(est, "memoria:presion")   # el aviso viejo de versiones anteriores
+        est["memoria"] = {"presion": nivel, "swap": swap, "fecha": time.time()}
+    except Exception as error:
+        log(f"presión de memoria: {error}")
+    try:
+        from gestor_modelos import retencion
+        hoy, ahora = time.strftime("%F"), time.strftime("%H:%M")
+        hechas = est.setdefault("precargas", {})
+        libres = e is not None and not any(m.get("activo") or m.get("trabajando") for m in e["modelos"]) \
+            and not e.get("sueltos")
+        for ident in retencion.leer():
+            hora = retencion.de(ident).get("precarga")
+            if not hora or hechas.get(ident) == hoy:
+                continue
+            h, m = map(int, hora.split(":"))
+            minutos = (int(ahora[:2]) * 60 + int(ahora[3:])) - (h * 60 + m)
+            if 0 <= minutos < 10 and libres:   # nunca desplaza a otro: solo con nada cargado ni trabajando
+                hechas[ident] = hoy
+                log(f"precarga de {ident} a las {hora} (activada por el usuario)")
+                subprocess.Popen([rutas.orden_propia("modelos-control"), "cargar", ident], start_new_session=True,
+                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                 cwd=rutas.cwd_seguro())
+                libres = False
+    except Exception as error:
+        log(f"precarga: {error}")
+    try:
+        from gestor_modelos import historial, rutas
+        if rutas.ajuste("prometheus_archivo") or rutas.ajuste("prometheus_http"):
+            historial.escribir_prometheus(e)
+    except Exception as error:
+        log(f"prometheus: {error}")
+
+
+def vigilar_permiso_auxiliar(est: dict, troncal: dict | None) -> None:
+    """Aviso claro si falta «Acceso almacenamiento.app» o macOS aún no concedió permiso de volúmenes."""
+    try:
+        from gestor_modelos import acceso_almacenamiento as aa
+        ruta_vol = None
+        if isinstance(troncal, dict) and troncal.get("estado") in ("conectado", "sin_verificar"):
+            ruta_cruda = troncal.get("raiz") or troncal.get("punto")
+            ruta_vol = os.fspath(ruta_cruda) if ruta_cruda is not None else None
+        diag = aa.diagnosticar_permiso(ruta_vol, home=H)
+        if not diag["ok"] and diag.get("mensaje"):
+            # Sin el auxiliar no hay permiso que dar: lo crea Brida al abrirse.
+            avisar(est, "acceso:permiso", diag["mensaje"],
+                   accion="permiso-discos" if diag["codigo"] == "permiso_volumenes" else None)
+        else:
+            quitar_aviso(est, "acceso:permiso")
+        from gestor_modelos import idioma
+        if rutas.acceso_rechazado():
+            avisar(est, "acceso:app", aa.aviso_app_alterada())
+        else:
+            quitar_aviso(est, "acceso:app")
+        if aa.por_renovar():
+            from gestor_modelos.asistente_reparacion import accion_arreglar
+            avisar(est, "acceso:por-renovar", idioma.texto("averia_acceso_aviso"),
+                   accion=accion_arreglar("acceso_por_renovar", "acceso"))
+        else:
+            quitar_aviso(est, "acceso:por-renovar")
+    except Exception as error:  # noqa: BLE001 — no bloquea la vigilancia
+        log(f"acceso almacenamiento: {type(error).__name__}")
+
+
+def detectar_hf(cat: dict) -> list[dict]:
+    """Modelos de chat en las cachés de Hugging Face de las bibliotecas de la persona que no están en el menú. Solo se
+    listan: activarlos es una decisión del usuario (no se crean servicios ni se tocan harnesses).
+    Sin la caché accesible no se lista nada; una ruta del catálogo en un almacenamiento que no responde no se
+    resuelve (se compara tal cual), para no quedarse colgado en ella."""
+    from gestor_modelos import bibliotecas, pesos_estado
+    from gestor_modelos.almacenamiento_config import inaccesible
+    avisos: list[str] = []
+    repos: dict[str, str] = {}
+    for hub in dict.fromkeys([HUB, *(b.hub for b in bibliotecas.anteriores())]):
+        if inaccesible(hub) or rutas.es_directorio_acotado(hub) != rutas.SI:
+            continue
+        nombres_hub, estado_hub = rutas.scandir_nombres_acotado(hub, avisos=avisos)
+        if estado_hub == rutas.LENTO:
+            log(f"caché de HF: el listado de {hub} no respondió dentro del plazo; se omite")
+            continue
+        for carpeta in nombres_hub:
+            if carpeta.startswith("models--"):
+                repos.setdefault(carpeta, os.path.join(hub, carpeta))
+    if not repos:
+        return []
+    usadas = set()
+    for spec in cat.values():
+        for sub in [spec, *(spec.get("motores") or {}).values()]:
+            for clave in ("ruta", "pesos"):
+                if sub.get(clave):
+                    ruta = os.path.expanduser(sub[clave])
+                    usadas.add(os.path.abspath(ruta) if inaccesible(ruta) else os.path.realpath(ruta))
+    ignorados = set(cargar_json(IGNORADOS, []))
+    res = []
+    for carpeta, repo in sorted(repos.items()):
+        nombre = carpeta.removeprefix("models--").replace("--", "/", 1)
+        if nombre in ignorados:
+            continue
+        ref_main = f"{repo}/refs/main"
+        snapshot = None
+        if rutas.es_archivo_acotado(ref_main) == rutas.SI:
+            try:
+                with open(ref_main, encoding="utf-8") as f:
+                    snapshot = f"{repo}/snapshots/{f.read().strip()}"
+            except OSError:
+                snapshot = None
+        if snapshot is None:
+            # Descargado con --revision <commit>: no hay refs/main. Vale si hay una sola instantánea.
+            snaps = f"{repo}/snapshots"
+            nombres_snap, estado_snap = rutas.scandir_entradas_acotado(snaps, avisos=avisos)
+            fotos = [n for n, clase in nombres_snap if clase == "d"]
+            if estado_snap == rutas.LENTO or len(fotos) != 1:
+                continue
+            snapshot = f"{snaps}/{fotos[0]}"
+        resuelto = rutas.realpath_acotado(snapshot)
+        if resuelto is None or resuelto in usadas:
+            continue
+        config = f"{snapshot}/config.json"
+        if rutas.es_archivo_acotado(config) != rutas.SI:
+            continue
+        try:
+            with open(config, encoding="utf-8") as f:
+                cfg = json.load(f)
+        except (OSError, ValueError):
+            continue
+        arqs = " ".join(cfg.get("architectures") or [])
+        if not re.search(r"ForCausalLM|ForConditionalGeneration", arqs) or re.search(r"Whisper|Embed|Encoder|Bert", arqs):
+            continue
+        # Un modelo de chat declara su parte de lenguaje. Sin ella son piezas sueltas de otro programa: activarlo no serviría.
+        if not any(isinstance(c, dict) and c.get("num_hidden_layers") for c in (cfg, cfg.get("text_config"))):
+            continue
+        nombres_snap, estado_snap = rutas.scandir_nombres_acotado(snapshot, avisos=avisos)
+        if estado_snap == rutas.LENTO:
+            continue
+        pesos = [f for f in nombres_snap if f.endswith(".safetensors")]
+        if not pesos or pesos_estado.carpeta(snapshot) != pesos_estado.INSTALADO:
+            continue
+        indice = f"{snapshot}/model.safetensors.index.json"
+        if rutas.es_archivo_acotado(indice) == rutas.SI:
+            mapa = set((cargar_json(indice, {}).get("weight_map") or {}).values())
+            if not all(rutas.es_archivo_acotado(f"{snapshot}/{f}") == rutas.SI for f in mapa):
+                continue
+        tam = 0
+        for f in pesos:
+            estado_p, info = rutas.stat_acotado(f"{snapshot}/{f}")
+            if estado_p == rutas.SI and info is not None:
+                tam += info.st_size
+        tam /= 1024**3
+        res.append({"repo": nombre, "ruta": snapshot, "gib": round(tam, 1), "regla": pesos_estado.REGLA,
+                    "formato": "mlx" if "quantization" in cfg else "hf",
+                    "vision": "vision_config" in cfg,
+                    # Lo que necesita `modelos-control activar`, que corre desde el menú sin acceso directo al almacenamiento.
+                    "config": {k: cfg[k] for k in ("text_config", "max_position_embeddings", "layer_types",
+                               "num_hidden_layers", "num_key_value_heads", "num_attention_heads", "head_dim",
+                               "hidden_size") if k in cfg}})
+    return res
+
+
+PLAZO_PESOS_S = 20
+
+
+def vigilar_pesos(est: dict, e: dict | None) -> None:
+    """Archivos de modelo dañados: se comprueban en reposo, uno por turno, y se reparan o se avisa de ellos."""
+    if e is None:
+        return
+    from gestor_modelos import reparacion_pesos
+    cargados = {m["id"] for m in e.get("modelos") or [] if m.get("activo")}
+    # En un hilo con plazo, sobre su propia copia: si el disco no contesta, la pasada sigue sin él.
+    copia = {"avisos": dict(est.get("avisos") or {}), "integridad_turno": est.get("integridad_turno"),
+             "integridad_a_la_vista": est.get("integridad_a_la_vista"),
+             "comprobaciones_contadas": dict(est.get("comprobaciones_contadas") or {})}
+    reposo = not motivo_no_reposo(e)
+
+    def revisar_pesos() -> bool:
+        reparacion_pesos.vigilar(copia, reposo=reposo, cargados=cargados, avisar=avisar, quitar_aviso=quitar_aviso,
+                                 registrar=log)
+        return True
+
+    _, hecho = con_plazo(revisar_pesos, PLAZO_PESOS_S)
+    if hecho:
+        est.update({k: v for k, v in copia.items() if v is not None})
+
+
+def vigilar_splash(est: dict, cat: dict) -> None:
+    """Mantiene Splash en su última versión, también en un Mac nuevo y aunque haya modelos en marcha: el que siga con otra
+    pasa a ella cuando nadie lo usa. Lo que avisó una Brida anterior sobre versiones retenidas ya no vale."""
+    avisos = est.get("avisos") or {}
+    for clave in [c for c in avisos if c.startswith("splash:")]:
+        del avisos[clave]
+    try:
+        from gestor_modelos import procesos, splash_automatico
+        libre = any(spec.get("propio") and spec.get("motor") == splash_automatico.MOTOR
+                    and (pid := launchd(spec["servicio"])[0])
+                    and splash_automatico.con_otra_version(procesos.orden_de(pid))
+                    and conexiones(spec["puerto"]) == 0 and quieto_s(spec["servicio"]) > 300 for spec in cat.values())
+        if splash_automatico.quizas_actualizar(por_recargar=libre):
+            log("Splash: " + ("recargo un modelo que nadie usa con la versión activa" if libre
+                              else "miro si hay una versión nueva"))
+    except Exception as error:  # noqa: BLE001 — la siguiente pasada lo vuelve a intentar
+        log(f"Splash: {type(error).__name__}: {error}")
+
+
+def vigilar_pruebas_pesadas(est: dict) -> None:
+    """Recoge los avisos de las pruebas pesadas automáticas y, si toca, abre su ventana.
+
+    La decisión y la ejecución viven en `gestor_modelos.pruebas_pesadas`; aquí solo se llama a su pasada, que no
+    hace nada si no quedan casos pendientes o si la máquina no está ociosa. El trabajo corre en un proceso aparte:
+    esta pasada del vigilante no se queda esperando dos horas. Sin LaunchAgents nuevos.
+    """
+    try:
+        from gestor_modelos import pruebas_pesadas as pp
+    except Exception as error:  # noqa: BLE001
+        log(f"pruebas pesadas: no se pudo cargar ({type(error).__name__})")
+        return
+    from gestor_modelos import avisos as ciclo_avisos
+    for clave, aviso in list(pp.avisos_pendientes().items()):
+        ciclo_avisos.importar(est, "pruebas_pesadas:" + clave, {
+            "texto": aviso.get("texto", ""), "desde": aviso.get("fecha", time.time()),
+            "origen": "pruebas_pesadas"})
+        pp.confirmar_aviso(clave)
+    try:
+        mensaje = pp.quizas()
+        if mensaje:
+            log("pruebas pesadas: " + mensaje)
+    except Exception as error:  # noqa: BLE001 — nunca tumba la pasada del vigilante
+        log(f"pruebas pesadas: {type(error).__name__}: {error}")
+
+
+def vigilar_comparativas(est: dict) -> None:
+    """Avisos de la comparativa y vigilancia de los cambios de motor aplicados (vuelta atrás)."""
+    try:
+        from gestor_modelos import comparativa_motores as cm
+    except Exception as error:  # noqa: BLE001
+        log(f"comparativa de motores: no se pudo cargar ({type(error).__name__})")
+        return
+    from gestor_modelos import avisos as ciclo_avisos
+    for clave, aviso in list(cm.avisos_pendientes().items()):
+        ciclo_avisos.importar(est, "comparativa:" + clave, {
+            "texto": aviso.get("texto", ""), "desde": aviso.get("fecha", time.time()),
+            "origen": "comparativa"})
+        cm.confirmar_aviso(clave)
+    try:
+        for resultado in cm.vigilar_cambios():
+            log(f"comparativa: {resultado.get('modelo')} {resultado.get('estado')}")
+        cm.tras_actualizaciones()
+        if nuevos := cm.programar_vision():
+            log("pruebas de imágenes programadas: " + ", ".join(nuevos))
+    except Exception as error:  # noqa: BLE001 — nunca tumba la pasada del vigilante
+        log(f"comparativa: vigilancia falló ({type(error).__name__})")
+
+
+def vigilar_autoajuste(cat: dict) -> None:
+    """Aplica lo que Brida aprende del uso de cada modelo y recarga el que tenga un cambio pendiente cuando nadie lo
+    usa. Los que carga el gestor no hacen falta: se apagan solos y arrancan ya con el cambio."""
+    try:
+        from gestor_modelos import autoajuste
+        for hecho in autoajuste.revisar():
+            log(f"autoajuste: {hecho['id']} {hecho.get('campo') or ''} {hecho['resultado']}")
+        for ident in autoajuste.por_recargar():
+            spec = cat.get(ident) or {}
+            if not spec.get("propio") or launchd(spec["servicio"])[0] is None:
+                continue
+            if conexiones(spec["puerto"]) == 0 and quieto_s(spec["servicio"]) > 300:
+                log(f"{ident}: lo recargo con su nueva configuración; nadie lo está usando")
+                subprocess.run(["launchctl", "kickstart", "-k", f"gui/{os.getuid()}/{spec['servicio']}"],
+                               capture_output=True)
+    except Exception as error:  # noqa: BLE001 — nunca tumba la pasada del vigilante
+        log(f"autoajuste: {type(error).__name__}: {error}")
+
+
+# ── Centro de salud ────────────────────────────────────────────────────────────────── La batería es de lectura
+# y usa lo que la pasada ya recogió (almacenamiento, catálogo, avisos y estado de procesos): no abre modelos, no
+# ejecuta humo, no arranca servicios y no hace peticiones de red. El dominio y la puntuación viven en
+# `centro_salud`; aquí solo se observan hechos, se reparte el peso y se persiste.
+
+def _ruta_salud() -> str:
+    return os.path.join(DIR, "salud.json")
+
+
+def _peticion_salud() -> str:
+    """Marca de una revisión pedida que aún no se ha hecho: la atiende la primera pasada que pueda."""
+    return os.path.join(DIR, "salud-pedida.json")
+
+
+class SaludAplazada(Exception):
+    """La revisión pedida no se ha podido hacer ahora; `codigo` completa la clave `salud_aplazada_<codigo>`."""
+
+    def __init__(self, codigo: str):
+        super().__init__(codigo)
+        self.codigo = codigo
+
+
+def _guardar_salud(datos: dict) -> None:
+    """Escritura atómica y privada: temporal único en el mismo directorio, 0600 antes de escribir."""
+    ruta = _ruta_salud()
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    temporal = f"{ruta}.{os.getpid()}.{uuid.uuid4().hex}.tmp"
+    try:
+        descriptor = os.open(temporal, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        os.fchmod(descriptor, 0o600)
+        with os.fdopen(descriptor, "w", encoding="utf-8") as archivo:
+            json.dump(datos, archivo, ensure_ascii=False, indent=1)
+            archivo.flush()
+            os.fsync(archivo.fileno())
+        os.replace(temporal, ruta)
+    finally:
+        if os.path.exists(temporal):
+            os.unlink(temporal)
+
+
+def _iso_salud(ts: float) -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(ts))
+
+
+def _epoch_salud(texto) -> float:
+    try:
+        return float(calendar.timegm(time.strptime(texto, "%Y-%m-%dT%H:%M:%SZ")))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def motivo_no_reposo(e: dict | None) -> str:
+    """Código del motivo; vacío solo si no hay generación, carga, descarga, instalación, prueba ni proceso suelto."""
+    if e is None:
+        return "sin_estado"
+    if any(m.get("trabajando") for m in e.get("modelos") or []):
+        return "modelo_trabajando"
+    if e.get("sueltos"):
+        return "proceso_suelto"
+    try:
+        if _trabajos_vivos() or _descargas_activas() or _pruebas_pesadas_en_curso():
+            return "trabajo_en_curso"
+    except Exception as error:  # noqa: BLE001 — ante la duda no se revisa
+        log(f"salud: no se pudo comprobar el reposo ({type(error).__name__})")
+        return "sin_estado"
+    return ""
+
+
+def _check_salud(centro, ident, categoria, estado, peso, codigo=None, resumen=None, evidencia=None, reparable=False,
+                 averia=None, usos=()):
+    """`averia`: el diagnóstico del Asistente que la arregla, para que su fila lleve el botón. `usos`: para qué hace falta."""
+    causa = None if codigo is None else {"codigo": codigo, "resumen": resumen}
+    evidencias = [e for e in (evidencia, averia and {"tipo": "diagnostico", "valor": averia},
+                              usos and {"tipo": "usos", "valor": ",".join(usos)}) if e]
+    return centro.comprobacion(id=ident, categoria=categoria, estado=estado, peso=peso, causa=causa,
+                               evidencias=evidencias, reparable=reparable)
+
+
+def _averia_del_aviso(aviso) -> str | None:
+    """El diagnóstico que abre el botón de un aviso; `None` si no lleva ninguno."""
+    accion = str((aviso or {}).get("accion") or "") if isinstance(aviso, dict) else ""
+    return accion.removeprefix("arreglar:") if accion.startswith("arreglar:") else None
+
+
+def _alias_almacen(entrada: dict) -> str:
+    papeles = entrada.get("papeles") or []
+    if "troncal" in papeles:
+        return "Biblioteca principal"
+    if any(str(p).startswith("biblioteca:") for p in papeles):
+        return "Biblioteca"
+    return "Disco del Mac" if entrada.get("tipo") == "interno" else "Almacenamiento externo"
+
+
+def _checks_almacenamiento(centro, almac: dict | None, terminado: bool) -> list:
+    if not terminado or not almac:
+        return [_check_salud(centro, "almacenamiento:revision", "almacenamiento", "desconocido", 25,
+                             "revision_aplazada", "La revisión de almacenamiento no terminó a tiempo.")]
+    troncal = almac.get("troncal")
+    if troncal and troncal.get("estado") != "conectado":
+        sin_verificar = troncal.get("estado") == "sin_verificar"
+        sin_respuesta = "no responde" in str(troncal.get("motivo") or "").lower()
+        if sin_respuesta:
+            estado, codigo, resumen = "critico", "volumen_sin_respuesta", "La biblioteca configurada no responde."
+        elif sin_verificar:
+            estado, codigo, resumen = "aviso", "volumen_sin_verificar", "La biblioteca está conectada pero no se pudo verificar."
+        else:
+            estado, codigo, resumen = "critico", "volumen_no_conectado", "La biblioteca configurada no está disponible."
+        return [_check_salud(centro, "almacenamiento:troncal", "almacenamiento", estado, 25, codigo, resumen,
+                             {"tipo": "volumen", "valor": "Biblioteca principal"})]
+    inventario = almac.get("inventario")
+    entradas = inventario.get("almacenamientos") if isinstance(inventario, dict) else None
+    if entradas is None:
+        return [_check_salud(centro, "almacenamiento:revision", "almacenamiento", "desconocido", 25,
+                             "revision_aplazada", "No se pudo inventariar el almacenamiento.")]
+    if not entradas:
+        return [_check_salud(centro, "almacenamiento:sin_configurar", "almacenamiento", "no_aplica", 25,
+                             "sin_almacenamiento", "No hay almacenamientos configurados.")]
+    if any("sin_verificar" in (a.get("papeles") or []) for a in entradas):
+        return [_check_salud(centro, "almacenamiento:sin_verificar", "almacenamiento", "aviso", 25,
+                             "volumen_sin_verificar", "Hay un almacenamiento conectado sin verificar.")]
+    return [_check_salud(centro, "almacenamiento:raices", "almacenamiento", "correcto", 25)]
+
+
+def _checks_espacio(centro, almac: dict | None, terminado: bool) -> list:
+    if not terminado or not almac:
+        return [_check_salud(centro, "espacio:revision", "espacio", "desconocido", 20,
+                             "revision_aplazada", "La revisión de espacio no terminó a tiempo.")]
+    entradas = ((almac.get("inventario") or {}).get("almacenamientos") or [])
+    medidas = [(a["libre_bytes"], a["total_bytes"], _alias_almacen(a)) for a in entradas
+               if isinstance(a.get("libre_bytes"), int) and isinstance(a.get("total_bytes"), int)
+               and a["total_bytes"] > 0]
+    disco = almac.get("disco") or {}
+    if not medidas and disco.get("conectado") and float(disco.get("total_gib") or 0) > 0:
+        medidas.append((int(float(disco["libre_gib"]) * 1024 ** 3), int(float(disco["total_gib"]) * 1024 ** 3),
+                        "Disco del Mac"))
+    if not medidas:
+        return [_check_salud(centro, "espacio:sin_medir", "espacio", "desconocido", 20,
+                             "espacio_sin_medir", "No se pudo medir el espacio libre.")]
+    libre, total, alias = min(medidas, key=lambda m: m[0] / m[1])
+    estado = centro.estado_espacio(libre, total)
+    if estado == "correcto":
+        return [_check_salud(centro, "espacio:volumenes", "espacio", "correcto", 20)]
+    return [_check_salud(centro, "espacio:volumenes", "espacio", estado, 20,
+                         "espacio_critico" if estado == "critico" else "espacio_bajo",
+                         f"{alias}: {libre * 100 // total} % libre.", {"tipo": "volumen", "valor": alias})]
+
+
+def _checks_motores(centro, cat: dict, est: dict) -> list:
+    from gestor_modelos import averias_motor
+    propios = sorted(i for i, s in cat.items() if s.get("propio"))
+    avisos = est.get("avisos") or {}
+    if borrado := next((c for c in sorted(avisos) if c.startswith("motor:")), None):
+        motor = borrado.removeprefix("motor:")
+        return [_check_salud(centro, "motores:configurados", "motores", "critico", 30, "motor_ausente",
+                             "Falta un programa que estaba instalado.",
+                             {"tipo": "motor", "valor": averias_motor.nombre_motor(motor)}, True,
+                             _averia_del_aviso(avisos[borrado]), usos=averias_motor.usos(motor))]
+    reponiendo = est.get("motores_reponiendo")
+    if not propios and not reponiendo:
+        return [_check_salud(centro, "motores:sin_configurar", "motores", "no_aplica", 30,
+                             "sin_motores", "No hay motores configurados.")]
+    # Se recorren todos los motores y se conserva el peor hallazgo; un aviso de un motor nunca puede
+    # ocultar el crítico de otro. `gravedad` ordena critico > aviso > desconocido.
+    gravedad = {"critico": 0, "aviso": 1, "desconocido": 2}
+    peor = None
+    for ident in propios:
+        for orden, (clave, estado, codigo, resumen, reparable) in enumerate((
+                ("colgado", "critico", "motor_colgado", "El servicio configurado no responde.", True),
+                ("binario", "critico", "modelo_incompatible", "Falta el archivo del motor configurado.", True),
+                ("caida", "aviso", "servicio_cerrado", "El servicio se cerró con error; se cargará al pedirlo.", False))):
+            if f"{clave}:{ident}" in avisos:
+                candidato = (gravedad.get(estado, 3), orden, ident, (estado, codigo, resumen, reparable, _averia_del_aviso(avisos[f"{clave}:{ident}"])))
+                if peor is None or candidato[:3] < peor[:3]:
+                    peor = candidato
+                break
+    if reponiendo and (peor is None or peor[0] > gravedad["critico"]):
+        return [_check_salud(centro, "motores:configurados", "motores", "aviso", 30, "motor_reinstalando",
+                             "Se está volviendo a instalar un programa que faltaba.",
+                             {"tipo": "motor", "valor": averias_motor.nombre_motor(reponiendo[0])})]
+    if peor:
+        estado, codigo, resumen, reparable, averia = peor[3]
+        return [_check_salud(centro, "motores:configurados", "motores", estado, 30, codigo, resumen,
+                             {"tipo": "motor", "valor": mc.nombre_dicho(peor[2])}, reparable, averia)]
+    return [_check_salud(centro, "motores:configurados", "motores", "correcto", 30)]
+
+
+def _checks_modelos(centro, cat: dict, ahora: float) -> list:
+    from gestor_modelos import autopiloto, reparacion_pesos
+    from gestor_modelos.asistente_reparacion import id_instancia
+    if danados := sorted(autopiloto.modelos_danados()):   # también los del Estudio, que no están en `cat`
+        ident = danados[0]
+        return [_check_salud(centro, "modelos:integridad", "modelos", "critico", 10, "modelo_corrupto",
+                             "Un modelo tiene un archivo dañado.",
+                             {"tipo": "modelo", "valor": mc.nombre_dicho(ident) if ident in cat else reparacion_pesos.nombre(ident)},
+                             reparable=True, averia=id_instancia("modelo_corrupto", ident))]
+    if not cat:
+        return [_check_salud(centro, "modelos:sin_configurar", "modelos", "no_aplica", 10,
+                             "sin_modelos", "No hay modelos configurados.")]
+    from gestor_modelos import actualizaciones
+    cache = cargar_json(actualizaciones.CACHE, {})
+    por_id = {m.get("id"): m for m in cache.get("modelos") or [] if isinstance(m, dict)}
+    if not reciente(cache.get("ts"), VIGENCIA_SALUD_MODELOS_S, ahora):
+        por_id = {}
+    # Se recorren todos los modelos y se conserva el peor hallazgo; un «desconocido» de un modelo nunca
+    # puede ocultar el «ausente» (crítico) de otro.
+    peor = None
+    for ident in sorted(cat):
+        entrada, evidencia = por_id.get(ident), {"tipo": "modelo", "valor": mc.nombre_dicho(ident)}
+        estado = entrada.get("estado") if entrada else None
+        # Sin red, sin origen o sin haberse mirado hoy no se sabe si hay otra versión, pero sí si el modelo está entero.
+        if entrada is None or estado in ("desconocido", "error", "sin_origen") \
+                or entrada.get("instalado") is None:
+            estado = actualizaciones.pesos_en_disco(cat[ident])
+        if estado == "desconocido":
+            candidato = (1, ident, _check_salud(
+                centro, "modelos:configurados", "modelos", "desconocido", 10,
+                "modelo_sin_verificar", "No se pudo verificar un modelo configurado.", evidencia))
+        elif estado == "danado":
+            candidato = (0, ident, _check_salud(
+                centro, "modelos:configurados", "modelos", "critico", 10, "modelo_corrupto",
+                "Un modelo tiene un archivo dañado.", evidencia))
+        elif estado == "ausente":
+            candidato = (0, ident, _check_salud(
+                centro, "modelos:configurados", "modelos", "critico", 10, "modelo_ausente",
+                "Falta un archivo de un modelo configurado.", evidencia))
+        elif estado not in ("al_dia", "actualizacion", "correcto"):
+            candidato = (1, ident, _check_salud(
+                centro, "modelos:configurados", "modelos", "desconocido", 10,
+                "modelo_sin_verificar", "Estado de verificación no concluyente.", evidencia))
+        else:
+            continue
+        if peor is None or candidato[:2] < peor[:2]:
+            peor = candidato
+    if peor:
+        return [peor[2]]
+    return [_check_salud(centro, "modelos:configurados", "modelos", "correcto", 10)]
+
+
+def _comprobaciones_salud(centro, est: dict, cat: dict, e: dict | None, almac: dict | None, terminado: bool,
+                          ahora: float) -> list:
+    # Entre las dos pesan lo de siempre: con el contraste hecho, el servicio cede su parte.
+    deteccion = _checks_deteccion(centro)
+    peso = 15 - sum(c["peso"] for c in deteccion)
+    if not cat:
+        backend = _check_salud(centro, "backend:catalogo", "backend", "aviso", peso,
+                               "catalogo_vacio", "El catálogo de modelos está vacío.")
+    elif not terminado:
+        backend = _check_salud(centro, "backend:revision", "backend", "desconocido", peso,
+                               "revision_aplazada", "La revisión de almacenamiento no terminó a tiempo.")
+    # reloj: la pasada de cada minuto la corrige; no es un vigilante parado
+    elif float(est.get("ultima") or 0) and ahora - float(est["ultima"]) > 180:
+        backend = _check_salud(centro, "backend:vigilante", "backend", "aviso", peso,
+                               "vigilante_atrasado", "El vigilante no se ejecutaba desde hace más de 3 minutos.")
+    else:
+        backend = _check_salud(centro, "backend:vigilante", "backend", "correcto", peso)
+    return (_checks_almacenamiento(centro, almac, terminado) + _checks_espacio(centro, almac, terminado)
+            + _checks_motores(centro, cat, est) + _checks_modelos(centro, cat, ahora) + [backend] + deteccion)
+
+
+def calcular_salud(est: dict, cat: dict, e: dict | None, almac: dict | None, terminado: bool,
+                   ahora: float | None = None, forzar: bool = False) -> dict | None:
+    """Instantánea v1 o None si no toca (fuera de intervalo o sin reposo). No escribe: solo lee estado."""
+    ahora = time.time() if ahora is None else float(ahora)
+    previa = cargar_json(_ruta_salud(), None)
+    if not isinstance(previa, dict):
+        previa = {}
+    if not forzar and previa.get("version_contrato") == 1:
+        proxima = _epoch_salud(previa.get("proxima_comprobacion"))
+        if ahora < proxima <= ahora + INTERVALO_SALUD_S:
+            return None
+    if motivo_no_reposo(e):
+        return None
+    from gestor_modelos import centro_salud
+    return centro_salud.instantanea(_comprobaciones_salud(centro_salud, est, cat, e, almac, terminado, ahora),
+                                    capturado=_iso_salud(ahora),
+                                    proxima_comprobacion=_iso_salud(ahora + INTERVALO_SALUD_S))
+
+
+def revisar_salud(est: dict, cat: dict, e: dict | None, almac: dict | None, terminado: bool,
+                  ahora: float | None = None, forzar: bool = False) -> dict | None:
+    """Batería ligera bajo plazo, una sola ronda y persistencia atómica 0600. `None` si aún no toca.
+
+    Con `forzar`, o si alguien la pidió y sigue pendiente, no espera al intervalo; si aun así no puede hacerse,
+    lanza `SaludAplazada` con el motivo y la petición queda para la siguiente pasada."""
+    forzar = forzar or os.path.exists(_peticion_salud())
+    if forzar and (motivo := motivo_no_reposo(e)):
+        raise SaludAplazada(motivo)
+    hecho, datos = con_plazo(calcular_salud, PLAZO_SALUD_S, est, cat, e, almac, terminado, ahora, forzar)
+    if not hecho:
+        raise SaludAplazada("plazo")
+    if not isinstance(datos, dict):
+        if forzar:
+            raise SaludAplazada("sin_resultado")
+        return None
+    try:
+        _guardar_salud(datos)
+    except OSError as error:
+        log(f"salud: no se pudo guardar ({type(error).__name__})")
+        raise SaludAplazada("sin_guardar") from error
+    with contextlib.suppress(FileNotFoundError):
+        os.unlink(_peticion_salud())
+    log(f"salud: {'sin nota' if datos.get('puntuacion') is None else str(datos['puntuacion']) + ' puntos'}, "
+        f"cobertura {float(datos.get('cobertura') or 0):.0%}")
+    return datos
+
+
+def salud_ahora() -> dict:
+    """«Comprobar ahora»: servicios y almacenamiento se vuelven a mirar en este momento y con eso se hace la batería.
+
+    La petición se anota antes de intentarlo: si no puede hacerse o el proceso se corta, la atiende la primera
+    pasada en reposo."""
+    if (causa := rutas.volumen_caido(DIR)) is not None:
+        return {"adelantada": False, "codigo": "volumen", "causa": causa}
+    from harness_mantenimiento import candado
+    guardar_json(_peticion_salud(), {"pedida": time.time()})
+    limite = time.monotonic() + ESPERA_SALUD_S
+    while True:
+        with candado("modelos-vigilante") as lock:
+            if lock:
+                try:
+                    _revisar_con_lectura_nueva()
+                except SaludAplazada as aplazada:
+                    return {"adelantada": False, "codigo": aplazada.codigo}
+                return {"adelantada": True}
+        if time.monotonic() >= limite:
+            return {"adelantada": False, "codigo": "pasada_en_curso"}
+        time.sleep(0.5)
+
+
+def _revisar_con_lectura_nueva() -> None:
+    from gestor_modelos import avisos as avisos_compartidos
+    est = cargar_json(ESTADO, {})
+    avisos_iniciales = copy.deepcopy(est.get("avisos") if isinstance(est.get("avisos"), dict) else {})
+    cat = mc.catalogo()
+    try:
+        e = mc.estado()
+    except Exception as error:  # noqa: BLE001 — sin el estado no se sabe si hay reposo
+        log(f"salud: no se pudo leer el estado ({type(error).__name__})")
+        e = None
+    if motivo := motivo_no_reposo(e):   # antes de sondear: con trabajo en marcha no se molesta a los servicios
+        raise SaludAplazada(motivo)
+    pasada_servicios(est, cat)
+    terminado, almac = con_plazo(revisar_almacenamiento, PLAZO_ALMACENAMIENTO_S, cat)
+    try:
+        revisar_salud(est, cat, e, almac, terminado, forzar=True)
+    finally:
+        avisos_compartidos.guardar_estado_vigilante(est, avisos_iniciales, ESTADO)
+
+
+def terminar_cambios_de_tareas(est: dict) -> None:
+    """Pone al día los servicios que estaban en uso cuando tocaba, sin esperar a que se abra Brida."""
+    try:
+        from gestor_modelos import agentes_brida
+        hecho = agentes_brida.reintentar()
+    except Exception as error:  # noqa: BLE001 — un fallo aquí no puede dejar los modelos sin vigilar
+        log(f"tareas en segundo plano: {type(error).__name__}: {error}")
+        return
+    from gestor_modelos import avisos as ciclo, idioma
+    relevo = (hecho or {}).get("gestor_antiguo") or {}
+    if "copia" in relevo:
+        texto = idioma.texto("gestor_antiguo_sustituido", ruta=relevo["ruta"], copia=relevo["copia"])
+        ciclo.importar(est, "gestor:antiguo", {"texto": texto, "severidad": "info", "origen": "vigilante"})
+        log(texto)
+    if "sin_relanzar" in relevo:
+        log(f"gestor de una Brida anterior: {relevo['sin_relanzar']}")
+    if "fallo" in relevo:
+        if "gestor:sin-cambiar" not in (est.get("avisos") or {}):
+            log(f"gestor de una Brida anterior: {relevo['fallo']}")
+        avisar(est, "gestor:sin-cambiar", idioma.texto("gestor_antiguo_sin_cambiar", ruta=relevo["ruta"],
+                                                       carpeta=os.path.dirname(relevo["ruta"])))
+    else:
+        quitar_aviso(est, "gestor:sin-cambiar")
+    terminadas = [t for t in (hecho or {}).get("tareas", []) if t["resultado"] != "aplazada"]
+    if terminadas:
+        log("tareas en segundo plano: " + ", ".join(f"{t['etiqueta']} {t['resultado']}" for t in terminadas))
+
+
+def estado_sin_volumen() -> dict | None:
+    """El estado mínimo de la pasada, con su aviso, si el volumen del estado no está disponible; `None` si lo está.
+
+    Sin él no hay catálogo, cola ni avisos que leer, y escribir fallaría o se quedaría esperando. Se notifica una
+    vez por corte: la marca va en el disco del Mac, que es lo único seguro que sigue ahí."""
+    causa = rutas.volumen_caido(DIR)
+    if causa is None:
+        if os.path.exists(MARCA_SIN_VOLUMEN):
+            os.unlink(MARCA_SIN_VOLUMEN)
+            log("el volumen del estado ha vuelto; sigo donde estaba")
+        return None
+    if cargar_json(MARCA_SIN_VOLUMEN, {}).get("causa") != causa:
+        log(causa)
+        notificar("Brida", causa)
+        guardar_json(MARCA_SIN_VOLUMEN, {"causa": causa, "desde": time.time()})
+    return {"avisos": {"volumen:estado": {"texto": causa, "severidad": "error", "origen": "vigilante"}}}
+
+
+def vigilar(ahora: bool = False) -> dict:
+    if (sin_volumen := estado_sin_volumen()) is not None:
+        return sin_volumen
+    est = cargar_json(ESTADO, {})
+    avisos_iniciales = copy.deepcopy(est.get("avisos") if isinstance(est.get("avisos"), dict) else {})
+    # La reparación de gestores es lo primero: otras tareas de la pasada pueden tardar.
+    vigilar_gestores(est)
+    terminar_cambios_de_tareas(est)
+    try:
+        vigilar_gestor_parado(est)
+    except Exception as error:  # noqa: BLE001 — no bloquea la vigilancia de los modelos
+        log(f"gestor: {type(error).__name__}: {error}")
+    ciclo_avisos = None
+    pp = None
+    try:
+        from gestor_modelos import avisos as ciclo_avisos, pruebas_pesadas as pp
+        ciclo_avisos.migrar_heredados(est, ESTADO, pp.ESTADO)
+        datos_pruebas = pp.leer(pp.ESTADO, {})
+        ciclo_avisos.reconciliar(est, datos_pruebas.get("hechos") or {},
+                                 recargas=datos_pruebas.get("recargas") or {},
+                                 casos_en_curso=set((datos_pruebas.get("en_curso") or {}).get("casos") or []))
+    except Exception as error:  # noqa: BLE001 — la migración nunca bloquea la vigilancia de servicios
+        log(f"avisos: no se pudo migrar ({type(error).__name__}): {error}")
+    if not cargar_json(mc.CATALOGO, None):
+        log("catálogo ausente o roto; lo regenero")
+        subprocess.run([rutas.orden_propia("mcode-catalogo")], capture_output=True, timeout=300)
+    cat = mc.catalogo()
+    reponer_servicios(est, cat)
+    reparar_no_cargados(cat)   # autoreparación: plist presente pero no cargado, antes de avisar
+    pasada_servicios(est, cat)
+    # Para el menú, que no busca procesos en cada pasada: con su marca de inicio, para descartar un
+    # PID reutilizado; «Cerrar este proceso» lo vuelve a comprobar en el momento. Un solo `estado()`
+    # por pasada (lo usan los sueltos y los extras del gestor v2).
+    try:
+        e = mc.estado()
+        est["sueltos"] = [{**s, "inicio": mc._proc.inicio(s["pid"]) if mc._proc else None} for s in e["sueltos"]]
+    except Exception as error:
+        e = None
+        log(f"no pude listar los procesos sueltos: {error}")
+    recortar_registros()
+    try:   # Agentes con /usr/bin/env o etiquetas temporales (avalancha de avisos «env» de macOS)
+        from gestor_modelos import guardia_agentes
+        problemas = guardia_agentes.revisar()
+        if problemas:
+            log("guardia de LaunchAgents: " + guardia_agentes.texto(problemas))
+            avisar(est, "agentes", "LaunchAgents que provocan avisos de segundo plano: " + guardia_agentes.texto(problemas))
+        else:
+            quitar_aviso(est, "agentes")
+    except Exception as error:
+        log(f"guardia de LaunchAgents: {type(error).__name__}")
+    terminado, almac = con_plazo(revisar_almacenamiento, PLAZO_ALMACENAMIENTO_S, cat)
+    if terminado and almac:
+        aplicar_troncal(est, None if avisar_redes_nuevas(est) else almac["troncal"], almac["nombre"])
+        vigilar_permiso_auxiliar(est, almac["troncal"])
+        if almac["inventario"] is not None:
+            guardar_json(f"{DIR}/almacenamientos.json", almac["inventario"])
+            os.chmod(f"{DIR}/almacenamientos.json", 0o600)
+        if almac["disco"] is not None:
+            guardar_json(f"{DIR}/disco.json", almac["disco"])
+        if almac["versiones"] is not None:
+            guardar_json(VERSIONES, almac["versiones"])
+    elif not terminado:
+        avisar_troncal_sin_respuesta(est)
+    try:
+        revisar_salud(est, cat, e, almac, terminado)
+    except SaludAplazada:
+        pass   # la petición sigue anotada y la siguiente pasada lo vuelve a intentar
+    except Exception as error:  # noqa: BLE001 — la salud nunca tumba la vigilancia de servicios
+        log(f"salud: {type(error).__name__}: {error}")
+    vigilar_documentos()
+    extras_v2(est, e)
+    vigilar_busqueda(est, e)
+    vigilar_cifras(est)
+    vigilar_deteccion(est)
+    vigilar_recomendados()
+    extras_espacio()
+    extras_red_local()
+    extras_uso(est, e)
+    vigilar_rutas_pass(est, e)
+    vigilar_splash(est, cat)
+    try:
+        vigilar_motores(est, cat)
+    except Exception as error:  # noqa: BLE001 — un motor ilegible no deja sin vigilar lo demás
+        log(f"motores: {type(error).__name__}: {error}")
+    vigilar_pesos(est, e)
+    vigilar_pruebas_pesadas(est)
+    vigilar_comparativas(est)
+    vigilar_autoajuste(cat)
+    # recomprueba los avisos activos y retira los que ya no se cumplen; los modelos a los que se les
+    # perdieron los archivos se restauran solos o salen del inventario activo con su explicación en
+    # el Historial. Nada de esto espera a que alguien lo pida.
+    revisar_avisos(est, cat)
+    modelos_perdidos(est, cat)
+    if ciclo_avisos and pp:
+        datos_pruebas = pp.leer(pp.ESTADO, {})
+        ciclo_avisos.reconciliar(est, datos_pruebas.get("hechos") or {},
+                                 recargas=datos_pruebas.get("recargas") or {},
+                                 casos_en_curso=set((datos_pruebas.get("en_curso") or {}).get("casos") or []))
+        try:
+            from gestor_modelos import comparativa_motores as cm
+            cola = cargar_json(cm.COLA, None) if os.path.isfile(cm.COLA) else None
+            if isinstance(cola, dict):
+                ciclo_avisos.reconciliar_programadas(est, cola.get("casos") or {})
+        except Exception as error:  # noqa: BLE001 — no bloquea los avisos de otros productores
+            log(f"avisos de comparativa: no se pudo reconciliar ({type(error).__name__})")
+    # La caché de HF cambia poco: se mira cada 10 min o al pedirlo.
+    # Sin la caché accesible no se lista nada de ella: la lista anterior se vacía en la misma pasada. Lo que apuntó otra
+    # versión de Brida con otra regla no espera: se rehace en la primera pasada, igual que el índice.
+    from gestor_modelos import indice_instalados
+    if indice_instalados.de_otra_regla():
+        indice_instalados.asegurar_recalculo()
+    viejo = (not os.path.exists(DETECTADOS) or not reciente(os.path.getmtime(DETECTADOS), 600)
+             or indice_instalados.detectados() is None)
+    if terminado and almac and not almac["hub_accesible"]:
+        if cargar_json(DETECTADOS, []):
+            guardar_json(DETECTADOS, [])
+    elif terminado and (ahora or viejo):
+        # Si la pasada de almacenamiento agotó su plazo, el almacenamiento es sospechoso: no se lanza otro hilo
+        # que se quedaría colgado igual (se reintenta en la próxima pasada).
+        hecho, detectados = con_plazo(detectar_hf, PLAZO_DETECTADOS_S, cat)
+        if hecho and detectados is not None:
+            guardar_json(DETECTADOS, detectados)
+    try:   # Inventario de servicios externos; solo lee y clasifica, nunca repara aquí.
+        # Con plazo duro como sus vecinos: un montaje o una sonda colgada no puede retener la pasada.
+        from gestor_modelos import servicios_externos
+        hecho, externos = con_plazo(servicios_externos.inventariar, PLAZO_SERVICIOS_S)
+        if hecho and externos:
+            guardar_json(f"{DIR}/servicios-externos.json", externos)
+            os.chmod(f"{DIR}/servicios-externos.json", 0o600)   # lleva rutas del usuario (abreviadas a ~)
+        elif not hecho:
+            log("servicios externos: el inventario no terminó en su plazo")
+    except Exception as error:  # noqa: BLE001 — no bloquea la pasada del vigilante
+        log(f"servicios externos: {type(error).__name__}")
+    est["ultima"] = time.time()
+    from gestor_modelos import avisos as avisos_compartidos
+    avisos_compartidos.guardar_estado_vigilante(est, avisos_iniciales, ESTADO)
+    return est
+
+
+if __name__ == "__main__":
+    r = revisar("modelos-vigilante", sys.argv[1:], __doc__, {"--ahora", "--ver", "--salud"})
+    if r is not None:
+        raise SystemExit(r)
+    if "--salud" in sys.argv:
+        print(json.dumps(salud_ahora(), ensure_ascii=False))
+        raise SystemExit(0)
+    from harness_mantenimiento import candado
+    with candado("modelos-vigilante") as lock:
+        if not lock:
+            raise SystemExit(0)
+        e = vigilar("--ahora" in sys.argv)
+        if "--ver" in sys.argv or "--ahora" in sys.argv:
+            avisos = [a["texto"] for a in (e.get("avisos") or {}).values()]
+            print("\n".join(avisos) if avisos else "Todo en orden")

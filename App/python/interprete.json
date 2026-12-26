@@ -1,0 +1,10 @@
+{
+  "version": "3.15.3",
+  "publicacion": "20261215",
+  "arquitectura": "arm64",
+  "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+  "bytes": 25304445,
+  "sha256": "84b278fa787bc1df60ca98b94e717170ac663718e63e0babaa5777d152578646",
+  "licencia": "PSF-2.0",
+  "licencias": "Las de sus bibliotecas enlazadas están en App/python/licencias, tomadas del archivo completo de la misma publicación."
+}

@@ -1,0 +1,184 @@
+{
+ "id": 827184,
+ "name": "WAI-illustrious-SDXL",
+ "coverImageId": null,
+ "sfwCoverImageId": null,
+ "description": "(recortado)",
+ "allowNoCredit": true,
+ "allowCommercialUse": [
+  "Image",
+  "RentCivit"
+ ],
+ "allowDerivatives": true,
+ "allowDifferentLicense": true,
+ "type": "Checkpoint",
+ "minor": false,
+ "sfwOnly": false,
+ "poi": false,
+ "nsfw": true,
+ "nsfwLevel": 60,
+ "availability": "Public",
+ "userId": 31176,
+ "hasActivePaidAccess": false,
+ "hasSfwFace": false,
+ "baseModels": [
+  "Illustrious"
+ ],
+ "cosmetic": null,
+ "eventDecoration": null,
+ "supportsGeneration": true,
+ "stats": {
+  "downloadCount": 1612305,
+  "thumbsUpCount": 86832,
+  "thumbsDownCount": 216,
+  "commentCount": 2150,
+  "tippedAmountCount": 161121
+ },
+ "creator": {
+  "username": "WAI0731",
+  "image": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/89402b8c-e932-4076-b38a-c8ecff677bf6/width=96/WAI0731.jpeg"
+ },
+ "tags": [
+  "anime",
+  "base model"
+ ],
+ "modelVersions": [
+  {
+   "id": 2883731,
+   "index": 0,
+   "name": "v17.0",
+   "baseModel": "Illustrious",
+   "baseModelType": "Standard",
+   "createdAt": "2026-04-23T07:09:38.724Z",
+   "publishedAt": "2026-04-23T13:02:02.382Z",
+   "status": "Published",
+   "flags": 0,
+   "availability": "Public",
+   "nsfwLevel": 60,
+   "covered": true,
+   "coveredNext": true,
+   "stats": {
+    "downloadCount": 241957,
+    "thumbsUpCount": 11008,
+    "thumbsDownCount": 10
+   },
+   "files": [
+    {
+     "id": 2763986,
+     "sizeKB": 6775430.353515625,
+     "name": "WAI-Nsfw-Illustrious-17.safetensors",
+     "overrideName": null,
+     "type": "Model",
+     "pickleScanResult": "Success",
+     "pickleScanMessage": "No Pickle imports",
+     "virusScanResult": "Success",
+     "virusScanMessage": null,
+     "scannedAt": "2026-04-23T12:23:07.571Z",
+     "metadata": {
+      "format": "SafeTensor",
+      "size": "pruned",
+      "fp": "fp16",
+      "isRequired": false
+     },
+     "hashes": {
+      "AutoV1": "2F7C2B24",
+      "AutoV2": "F116B0C78F",
+      "SHA256": "F116B0C78FF441467B0CDC8F1936E1ED18EA31E9997C7B132B1B8DB533F0BD04",
+      "CRC32": "BBAEFE08",
+      "BLAKE3": "1762AFDFBC3F22A1BB34C6AA85405414FE838828F771CA444776DEEA141F8BE8",
+      "AutoV3": "9676C4622AF2",
+      "SHA256_12": "F116B0C78FF4"
+     },
+     "downloadUrl": "https://civitai.com/api/download/models/2883731?fileId=2763986",
+     "primary": true
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/bf704a4b-9e7c-4651-9387-91f121b24ef3/original=true/128374653.jpeg",
+     "nsfwLevel": 1,
+     "width": 2048,
+     "height": 2688,
+     "hash": "UaH3,VWXRPt7O[t7V[j@56jYWVoe.Tj[xCof",
+     "type": "image",
+     "minor": false,
+     "poi": false,
+     "hasMeta": true,
+     "hasPositivePrompt": true,
+     "onSite": false,
+     "remixOfId": null
+    }
+   ],
+   "downloadUrl": "https://civitai.com/api/download/models/2883731",
+   "description": null
+  },
+  {
+   "id": 2514310,
+   "index": 1,
+   "name": "v16.0",
+   "baseModel": "Illustrious",
+   "baseModelType": "Standard",
+   "createdAt": "2025-12-18T08:44:16.977Z",
+   "publishedAt": "2025-12-18T09:16:12.062Z",
+   "status": "Published",
+   "flags": 0,
+   "availability": "Public",
+   "nsfwLevel": 60,
+   "covered": true,
+   "coveredNext": true,
+   "stats": {
+    "downloadCount": 249023,
+    "thumbsUpCount": 15434,
+    "thumbsDownCount": 25
+   },
+   "files": [
+    {
+     "id": 2402203,
+     "sizeKB": 6775430.353515625,
+     "name": "WAI-Nsfw-Illustrious-16.safetensors",
+     "overrideName": null,
+     "type": "Model",
+     "pickleScanResult": "Success",
+     "pickleScanMessage": "No Pickle imports",
+     "virusScanResult": "Success",
+     "virusScanMessage": null,
+     "scannedAt": "2025-12-18T09:12:13.798Z",
+     "metadata": {
+      "format": "SafeTensor",
+      "size": "pruned",
+      "fp": "fp16"
+     },
+     "hashes": {
+      "AutoV1": "4748A7F6",
+      "AutoV2": "A5F58EB1C3",
+      "SHA256": "A5F58EB1C33616C4F06BCA55AF39876A7B817913CD829CAA8ACB111B770C85CC",
+      "CRC32": "DAEE95B7",
+      "BLAKE3": "1A411D9BF3E6C3BEEC249DCF442D0DEDE5E30B7BA30C15D0A5A9C256E6100CC8",
+      "AutoV3": "22D8CB95B807",
+      "SHA256_12": "A5F58EB1C336"
+     },
+     "downloadUrl": "https://civitai.com/api/download/models/2514310?fileId=2402203",
+     "primary": true
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/20ad2af3-9598-47ed-ad77-d09848a334f2/original=true/114266623.jpeg",
+     "nsfwLevel": 1,
+     "width": 1536,
+     "height": 2040,
+     "hash": "UNGm[Zx]59RPLgX8ohs.0znirWxa_MniRjM|",
+     "type": "image",
+     "minor": false,
+     "poi": false,
+     "hasMeta": true,
+     "hasPositivePrompt": true,
+     "onSite": false,
+     "remixOfId": null
+    }
+   ],
+   "downloadUrl": "https://civitai.com/api/download/models/2514310",
+   "description": null
+  }
+ ]
+}

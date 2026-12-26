@@ -1,0 +1,12 @@
+{
+  "version_contrato": 1,
+  "job_id": "voz-915",
+  "estado": "aplazado",
+  "paso": "en cola",
+  "aplazado": {
+    "motivo": "esperando memoria o motor libre"
+  },
+  "cancelable": true,
+  "error": null,
+  "salidas": []
+}

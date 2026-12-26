@@ -1,0 +1,274 @@
+{
+ "id": "ideogram46-txt2img",
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "familias": [
+  "ideogram46"
+ ],
+ "descripcion": "Ideogram 4.6: texto a imagen con rótulos y maquetación, como el flujo oficial image_ideogram_4_6_text_to_image de ComfyUI. Antes de dibujar, su redactor convierte la petición en la descripción estructurada que lee el modelo; si se apaga, la petición tiene que venir ya escrita así.",
+ "admite_negativo": false,
+ "carpeta_modelo": "diffusion_models",
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": false,
+ "nodo_checkpoint": "1",
+ "entradas_requeridas": [],
+ "modelo_oficial": {
+  "nombre": "Ideogram 4.6",
+  "archivo": "ideogram_4.6_int8_convrot.safetensors",
+  "carpeta": "diffusion_models",
+  "repo": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+  "ruta": "diffusion_models/ideogram_4.6_int8_convrot.safetensors",
+  "revision": "d93b2476272e07ca999f8931ed950b7d8691c2ac",
+  "bytes": 9588217306,
+  "licencia": {
+   "nombre": "Ideogram 4.6 Non-Commercial",
+   "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+   "uso_comercial": "no",
+   "acceso": true
+  }
+ },
+ "componentes": {
+  "codificador": {
+   "carpeta": "text_encoders",
+   "oficiales": [
+    "qwen3vl_8b_int8_convrot.safetensors"
+   ],
+   "te_modelo": "QWEN3VL_8B"
+  },
+  "vae": {
+   "carpeta": "vae",
+   "oficiales": [
+    "flux2-vae.safetensors"
+   ],
+   "firma_forma": "20dc95ac878d4adcdc439d9a"
+  },
+  "redactor": {
+   "carpeta": "loras",
+   "oficiales": [
+    "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors"
+   ],
+   "revision": "d93b2476272e07ca999f8931ed950b7d8691c2ac"
+  }
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 32,
+   "defecto": 1024
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 32,
+   "defecto": 1024
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 60,
+   "defecto": 12
+  },
+  "sampler": {
+   "tipo": "lista",
+   "valores": [
+    "euler",
+    "res_multistep",
+    "dpmpp_2m",
+    "uni_pc"
+   ],
+   "defecto": "euler"
+  },
+  "redactar": {
+   "tipo": "booleano",
+   "defecto": true
+  },
+  "seed": {
+   "tipo": "semilla"
+  },
+  "lote": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 4,
+   "defecto": 1
+  }
+ },
+ "flujo_oficial": "image_ideogram_4_6_text_to_image",
+ "grafo": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "$modelo",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "$codificador",
+    "type": "ideogram4",
+    "device": "default"
+   }
+  },
+  "3": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$vae"
+   }
+  },
+  "4": {
+   "class_type": "LoraLoader",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "clip": [
+     "2",
+     0
+    ],
+    "lora_name": "$redactor",
+    "strength_model": 0.0,
+    "strength_clip": 1.0
+   }
+  },
+  "5": {
+   "class_type": "Ideogram46MagicPrompt",
+   "inputs": {
+    "clip": [
+     "4",
+     1
+    ],
+    "prompt": "$prompt",
+    "width": "$ancho",
+    "height": "$alto",
+    "seed": "$seed",
+    "max_length": 8192,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   }
+  },
+  "6": {
+   "class_type": "ComfySwitchNode",
+   "inputs": {
+    "switch": "$redactar",
+    "on_false": "$prompt",
+    "on_true": [
+     "5",
+     0
+    ]
+   }
+  },
+  "7": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": [
+     "6",
+     0
+    ],
+    "clip": [
+     "2",
+     0
+    ]
+   }
+  },
+  "8": {
+   "class_type": "KSamplerSelect",
+   "inputs": {
+    "sampler_name": "$sampler"
+   }
+  },
+  "9": {
+   "class_type": "RandomNoise",
+   "inputs": {
+    "noise_seed": "$seed"
+   }
+  },
+  "10": {
+   "class_type": "Ideogram4Scheduler",
+   "inputs": {
+    "steps": "$pasos",
+    "width": "$ancho",
+    "height": "$alto",
+    "mu": 1.25,
+    "std": 2.25,
+    "alpha": 0.25
+   }
+  },
+  "11": {
+   "class_type": "BasicGuider",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "conditioning": [
+     "7",
+     0
+    ]
+   }
+  },
+  "12": {
+   "class_type": "EmptyFlux2LatentImage",
+   "inputs": {
+    "width": "$ancho",
+    "height": "$alto",
+    "batch_size": "$lote"
+   }
+  },
+  "13": {
+   "class_type": "SamplerCustomAdvanced",
+   "inputs": {
+    "noise": [
+     "9",
+     0
+    ],
+    "guider": [
+     "11",
+     0
+    ],
+    "sampler": [
+     "8",
+     0
+    ],
+    "sigmas": [
+     "10",
+     0
+    ],
+    "latent_image": [
+     "12",
+     0
+    ]
+   }
+  },
+  "14": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "13",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ]
+   }
+  },
+  "15": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "14",
+     0
+    ],
+    "filename_prefix": "$prefijo"
+   }
+  }
+ }
+}

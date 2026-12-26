@@ -1,0 +1,44 @@
+{
+ "version_contrato": 1,
+ "estado": "ok",
+ "consulta": {
+  "texto": "un faro sobre el mar"
+ },
+ "resultados": [
+  {
+   "ambito": "generaciones",
+   "ruta": "/Volumes/DiscoTrabajo/AI/generaciones/imagen/2026-11-24/3db6209c/salida.png",
+   "clave": null,
+   "job_id": "3db6209c",
+   "tipo": "imagen",
+   "similitud": 0.7706
+  },
+  {
+   "ambito": "generaciones",
+   "ruta": "/Volumes/DiscoTrabajo/AI/generaciones/imagen/2026-11-25/4daf6812/salida_00001_.png",
+   "clave": null,
+   "job_id": "4daf6812",
+   "tipo": "imagen",
+   "similitud": 0.7677
+  },
+  {
+   "ambito": "generaciones",
+   "ruta": "/Volumes/DiscoTrabajo/AI/generaciones/imagen/2026-11-24/2140e3b8/salida.png",
+   "clave": null,
+   "job_id": "2140e3b8",
+   "tipo": "imagen",
+   "similitud": 0.7668
+  }
+ ],
+ "indexadas": 700,
+ "nuevas": 1,
+ "pendientes": 2,
+ "dimensiones": 256,
+ "modelo": "embeddinggemma-2",
+ "red": {
+  "usa": false,
+  "local": "http://127.0.0.1:8737"
+ },
+ "lee_llavero": false,
+ "error": null
+}

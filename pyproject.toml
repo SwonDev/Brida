@@ -1,0 +1,53 @@
+# Manifiesto Python de Brida. Cubre el backend (CLI modelos-control y suite) y el servidor MCP
+# de App/mcp. Solo declara el entorno y el análisis: el código se ejecuta desde el árbol (quien
+# lo lanza pone backend/ y App/mcp/ en sys.path), no se empaqueta ni se distribuye.
+[project]
+name = "brida-python"
+version = "0.0.0"
+description = "Entorno reproducible de las herramientas Python de Brida: backend y MCP."
+requires-python = ">=3.12.16"
+license = "Apache-2.0"
+dependencies = [
+  # Única dependencia de ejecución: gestor_modelos/mlx_entornos.py la importa para leer y comparar
+  # requisitos de los entornos MLX, y falla con un mensaje accionable si no está. La suite la
+  # necesita en test_mlx_entornos. El resto del runtime es la biblioteca estándar; los ejecutores
+  # de motores (mlx, torch, aiohttp…) usan el intérprete del motor, no este.
+  "packaging>=26.4",
+]
+
+[dependency-groups]
+# Ruff es herramienta de desarrollo y CI: ni lo importa el runtime ni viaja con la app.
+# Pruebas: la suite usa unittest de la biblioteca estándar y no añade paquetes propios; los SDK
+# opcionales de test_api_unificada (openai, anthropic) se omiten si no están instalados.
+dev = ["ruff>=0.17.8"]
+
+[tool.uv]
+# Sin construcción de paquete: no hay backend de build y nada se instala como distribución.
+package = false
+required-version = ">=0.14.0"
+
+[tool.ruff]
+target-version = "py315"
+line-length = 120
+# Exclusiones razonadas: raíces ignoradas por Git, entornos virtuales, compilaciones y cachés. No se excluye ninguna carpeta con
+# código fuente versionable ni las pruebas.
+extend-exclude = [
+  "builds",
+  "tmp",
+  ".git",
+  ".venv",
+  "**/.venv",
+  "**/.build",
+  "**/__pycache__",
+  "**/site-packages",
+]
+
+[tool.ruff.lint]
+# Reglas acotadas: E4/E9 (sintaxis e indentación), E7 (código inalcanzable) y F (errores lógicos
+# de pyflakes). Sin reglas de estilo ni de orden de imports: esta configuración no reformatea el
+# código.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# Crea al importarse, con `globals()`, los delegados de la base y del worker.
+"backend/gestor_modelos/entrenamiento_lora_registro.py" = ["F821"]

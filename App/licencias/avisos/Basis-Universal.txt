@@ -1,0 +1,4 @@
+Basis Universal
+Copyright (C) 2019-2024 Binomial LLC. All Rights Reserved.
+
+Licensed under the Apache License, Version 2.0.

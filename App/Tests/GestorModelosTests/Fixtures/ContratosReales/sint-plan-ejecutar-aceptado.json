@@ -1,0 +1,41 @@
+{
+  "version_contrato": 1,
+  "plan_id": "pl4n1d",
+  "job_id": "5d2f9c1e",
+  "estado": "aceptado",
+  "paso": "en cola",
+  "archivos": [],
+  "efectos": [
+    "Descargar hf"
+  ],
+  "propagacion": {
+    "automatizacion": "ai.gestor-modelos-app.modelos-autodetectar → modelos-sincronizar",
+    "estado": "desconocido",
+    "destinos": [
+      "harnesses locales"
+    ],
+    "iniciada_por_app": false
+  },
+  "cancelable": true,
+  "rollback": {
+    "disponible": false,
+    "estado": null
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "hf"
+    ],
+    "peticiones_estimadas": null,
+    "coste_conocido": null
+  },
+  "lee_llavero": true,
+  "aplazado": null,
+  "requiere_confirmacion": true,
+  "confirmacion": {
+    "requerida": true,
+    "huella": "sha256:abababababababababababababababababababababababababababababababab",
+    "confirmado": true
+  },
+  "error": null
+}

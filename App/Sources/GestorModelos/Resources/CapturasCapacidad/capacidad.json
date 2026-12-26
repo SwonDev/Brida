@@ -1,0 +1,129 @@
+{
+  "version_contrato": 1,
+  "capturado": "2026-11-25T16:45:00+00:00",
+  "memoria": {
+    "total_gib": 128.0,
+    "wired_gib": 74.2,
+    "libre_gib": 53.8,
+    "presion": "normal",
+    "techo_gib": 96.0,
+    "techo_actual_gib": 88.0,
+    "wired_reposo_gib": 16.0,
+    "reservas": {
+      "sistema_gib": 8.0,
+      "generacion": {
+        "imagen": 14.3,
+        "video": 78.6,
+        "audio_voz": 14.4,
+        "musica": 20.8,
+        "3d": 52.0
+      }
+    }
+  },
+  "modelos": [
+    {
+      "id": "qwen-demo-27b",
+      "motor": "mlx-lm",
+      "cargado": true,
+      "huella_gib": 42.4,
+      "kv_en_uso": {"tokens": 9216, "n_ctx": 32768, "ranuras": 4},
+      "modelo_memoria": {
+        "fuente": "estimado",
+        "base_gib": 41.0,
+        "kv_kib_por_token": 96.0,
+        "pico_generacion_gib": 1.4,
+        "kv_tipo": "f16",
+        "puntos": 0,
+        "calibrado": null
+      },
+      "contexto_configurado": 32768,
+      "contexto_maximo_modelo": 131072,
+      "memoria_a_contexto": {"4096": 42.8, "8192": 43.2, "16384": 44.0, "32768": 45.4, "65536": 48.3, "131072": 54.1},
+      "necesita_gib": 45.4,
+      "cabe_ahora": true,
+      "contexto_max_ahora": 131072,
+      "contexto_max_absoluto": 131072,
+      "motivo": null
+    },
+    {
+      "id": "sense-demo-9b",
+      "motor": "llamacpp",
+      "cargado": false,
+      "huella_gib": null,
+      "kv_en_uso": null,
+      "modelo_memoria": {
+        "fuente": "medido",
+        "base_gib": 8.7,
+        "kv_kib_por_token": 64.0,
+        "pico_generacion_gib": 0.8,
+        "kv_tipo": "q8_0",
+        "puntos": 4,
+        "calibrado": "2026-11-25T11:02:00+00:00"
+      },
+      "contexto_configurado": 32768,
+      "contexto_maximo_modelo": 262144,
+      "memoria_a_contexto": {"4096": 9.8, "8192": 10.1, "16384": 10.6, "32768": 11.5, "65536": 13.5, "131072": 17.5, "262144": 25.5},
+      "necesita_gib": 11.5,
+      "cabe_ahora": true,
+      "contexto_max_ahora": 262144,
+      "contexto_max_absoluto": 262144,
+      "motivo": null
+    },
+    {
+      "id": "inkling-demo-2b",
+      "motor": "mlx-lm",
+      "cargado": false,
+      "huella_gib": null,
+      "kv_en_uso": null,
+      "modelo_memoria": {
+        "fuente": "estimado con una medida previa",
+        "base_gib": 3.4,
+        "kv_kib_por_token": 28.0,
+        "pico_generacion_gib": 0.5,
+        "kv_tipo": "f16",
+        "puntos": 1,
+        "calibrado": null
+      },
+      "contexto_configurado": 32768,
+      "contexto_maximo_modelo": 131072,
+      "memoria_a_contexto": {"4096": 4.0, "8192": 4.1, "16384": 4.3, "32768": 4.8, "65536": 5.7, "131072": 7.5},
+      "necesita_gib": 4.8,
+      "cabe_ahora": true,
+      "contexto_max_ahora": 131072,
+      "contexto_max_absoluto": 131072,
+      "motivo": null
+    }
+  ],
+  "combinaciones": {
+    "sin_reserva": [
+      {
+        "modelos": [
+          {"id": "sense-demo-9b", "contexto": 262144, "gib": 25.5},
+          {"id": "inkling-demo-2b", "contexto": 131072, "gib": 7.5}
+        ],
+        "total_gib": 33.0
+      },
+      {
+        "modelos": [
+          {"id": "qwen-demo-27b", "contexto": 32768, "gib": 45.4},
+          {"id": "sense-demo-9b", "contexto": 32768, "gib": 11.5},
+          {"id": "inkling-demo-2b", "contexto": 32768, "gib": 4.8}
+        ],
+        "total_gib": 61.7
+      }
+    ],
+    "reserva_imagen": [
+      {
+        "modelos": [
+          {"id": "sense-demo-9b", "contexto": 131072, "gib": 17.5},
+          {"id": "inkling-demo-2b", "contexto": 131072, "gib": 7.5}
+        ],
+        "total_gib": 25.0
+      }
+    ]
+  },
+  "notas": "memoria(ctx) = base + ctx·KV/token + pico de generación; medido con dos puntos o más y pico.",
+  "red": {"usa": false},
+  "lee_llavero": false,
+  "error": null
+}

@@ -1,0 +1,15 @@
+[package]
+name = "brida-terminal-humo"
+description = "Abre una sesión con el motor y el ayudante recién compilados, y les pasa lo peor que puede traer un archivo."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+libc.workspace = true
+objc2.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

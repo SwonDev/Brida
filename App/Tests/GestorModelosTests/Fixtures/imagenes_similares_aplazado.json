@@ -1,0 +1,22 @@
+{
+ "version_contrato": 1,
+ "estado": "aplazado",
+ "consulta": {
+  "texto": "un faro sobre el mar"
+ },
+ "resultados": [],
+ "indexadas": null,
+ "nuevas": null,
+ "pendientes": null,
+ "dimensiones": 256,
+ "modelo": "embeddinggemma-2",
+ "red": {
+  "usa": false,
+  "local": "http://127.0.0.1:8737"
+ },
+ "lee_llavero": false,
+ "error": {
+  "codigo": "servicio",
+  "mensaje": "la búsqueda por significado (127.0.0.1:8737) no responde"
+ }
+}

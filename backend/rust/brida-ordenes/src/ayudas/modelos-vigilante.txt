@@ -1,0 +1,34 @@
+Vigilante de los modelos locales: detecta fallos y los repara solo, sin cortar respuestas.
+
+Lo lanza cada minuto ai.gestor-modelos-app.modelos-vigilante (y el menú con «Reparar ahora»). Nunca carga
+un modelo que nadie pidió (la carga es bajo demanda) ni toca uno que esté trabajando. Para saber
+si un servidor trabaja vale para todos los motores: conexiones abiertas en su puerto o su
+registro escribiéndose. `/health` no basta: durante un prefill largo puede no contestar.
+
+Qué repara:
+- Servidor colgado: encendido, sin responder, sin conexiones y con el registro quieto 3 min →
+  se reinicia. Con espera creciente: como mucho 3 reinicios por hora; si sigue, se apaga y se
+  avisa para elegir otro motor.
+- Fuga de memoria (oMLX #5539, mlx-serve #1300): ocioso 5 min y ocupando bastante más de lo
+  que piden sus pesos y su KV → se reinicia (la caché en SSD sobrevive).
+- Archivo de un modelo dañado: se comprueban en reposo, uno por turno, y se vuelve a bajar solo el
+  que no coincide con su huella (si el usuario no ha apagado esa reparación; entonces avisa).
+- Proceso huérfano que ocupa el puerto de un modelo apagado → se cierra.
+- Catálogo ausente o roto → se regenera.
+- Registros de servicio de más de 64 MB → se recortan a sus últimos 8 MB.
+Repara antes de avisar: un aviso es la **última** salida, solo cuando la
+reparación automática ya falló, y lleva su causa y su acción de un clic.
+- Falta el binario del motor elegido de un modelo: se reenlaza `actual` a la versión instalada más reciente
+  que pase la prueba de humo; una ruta muerta se deriva a `reparar-rutas`; sin versión se reinstala por
+  `motor instalar`. Solo avisa si todo eso falla.
+- Los ajustes automáticos que funcionan («vuelta a X con NK») van al Historial como ajuste
+  realizado, no como aviso. Cada pasada recomprueba todos los avisos activos y retira los que
+  ya no se cumplen: ningún aviso sobrevive a su causa.
+Qué solo avisa (menú y notificación):
+- Un servidor que se cayó con error (con la causa si es memoria de Metal).
+- El troncal configurado no está conectado (con su nombre real).
+Además deja en ~/.local/state/modelos-motores/ las versiones de los motores y los modelos de la
+caché de Hugging Face que aún no están en el menú, para que el menú no tenga que calcular nada.
+
+Uso: modelos-vigilante [--ahora] [--ver] [--salud]
+  --salud: hace en este momento la revisión del Centro de salud y responde en JSON si la hizo o por qué no.

@@ -1,0 +1,382 @@
+{
+  "version_contrato": 1,
+  "capturado": "2026-12-04T16:44:38+00:00",
+  "sueltos_capturado": "2026-12-04T16:44:10+00:00",
+  "fuente": "estado_menu",
+  "wired_gib": 54.7,
+  "ram_total_gib": 128,
+  "modelos": [
+    {
+      "id": "hy4-flash",
+      "nombre": "Hy4 Flash",
+      "motor": "omlx",
+      "servidor_propio": true,
+      "activo": false,
+      "trabajando": false,
+      "ram_gib": null,
+      "usuarios": [],
+      "contexto": 262144,
+      "vision": true,
+      "opciones_contexto": [
+        131072
+      ],
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Sin razonar"
+        ],
+        [
+          "low",
+          "Bajo"
+        ],
+        [
+          "high",
+          "Alto"
+        ]
+      ],
+      "motores": [
+        "llamacpp",
+        "omlx"
+      ],
+      "motor_elegido": "omlx",
+      "motores_bloqueados": {},
+      "tok_s": null
+    },
+    {
+      "id": "inkling-2-mini",
+      "nombre": "Inkling 2 Mini",
+      "motor": "mtplx",
+      "servidor_propio": true,
+      "activo": true,
+      "trabajando": false,
+      "ram_gib": 35.3,
+      "usuarios": [],
+      "contexto": 262144,
+      "vision": true,
+      "opciones_contexto": [
+        131072,
+        262144
+      ],
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Esfuerzo 0 (piensa lo mínimo)"
+        ],
+        [
+          "minimal",
+          "Mínimo"
+        ],
+        [
+          "low",
+          "Bajo"
+        ],
+        [
+          "medium",
+          "Medio"
+        ],
+        [
+          "high",
+          "Alto"
+        ],
+        [
+          "xhigh",
+          "Máximo"
+        ]
+      ],
+      "motores": [
+        "atomic",
+        "llamacpp",
+        "megakernel",
+        "mlx-serve",
+        "mtplx",
+        "ollama",
+        "omlx",
+        "splash"
+      ],
+      "motor_elegido": "mtplx",
+      "motores_bloqueados": {
+        "splash": "bloqueado hasta https://github.com/incoai/splash/issues/735"
+      },
+      "tok_s": 94.52
+    },
+    {
+      "id": "inkling-2-mini-afinado",
+      "nombre": "Inkling 2 Mini Afinado",
+      "motor": "omlx",
+      "servidor_propio": true,
+      "activo": false,
+      "trabajando": false,
+      "ram_gib": null,
+      "usuarios": [],
+      "contexto": 262144,
+      "vision": true,
+      "opciones_contexto": [
+        131072,
+        262144
+      ],
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Esfuerzo 0 (piensa lo mínimo)"
+        ],
+        [
+          "minimal",
+          "Mínimo"
+        ],
+        [
+          "low",
+          "Bajo"
+        ],
+        [
+          "medium",
+          "Medio"
+        ],
+        [
+          "high",
+          "Alto"
+        ],
+        [
+          "xhigh",
+          "Máximo"
+        ]
+      ],
+      "motores": [
+        "omlx"
+      ],
+      "motor_elegido": "omlx",
+      "motores_bloqueados": {},
+      "tok_s": null
+    },
+    {
+      "id": "ternary-bonsai-2.5-27b",
+      "nombre": "Ternary Bonsai 2.5 27B",
+      "motor": "llamacpp",
+      "servidor_propio": true,
+      "activo": true,
+      "trabajando": true,
+      "ram_gib": 15.0,
+      "usuarios": [
+        "OMP"
+      ],
+      "contexto": 262144,
+      "vision": false,
+      "opciones_contexto": [
+        131072,
+        262144
+      ],
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "niveles_razonamiento": [
+        [
+          "low",
+          "Bajo"
+        ],
+        [
+          "medium",
+          "Medio"
+        ],
+        [
+          "xhigh",
+          "Máximo"
+        ]
+      ],
+      "motores": [
+        "llamacpp-prism"
+      ],
+      "motor_elegido": "llamacpp-prism",
+      "motores_bloqueados": {},
+      "tok_s": 31.61
+    },
+    {
+      "id": "qwen2.5-0.5b-instruct",
+      "nombre": "Qwen2.5 0.5B Instruct",
+      "motor": "mlx-serve",
+      "servidor_propio": true,
+      "activo": false,
+      "trabajando": false,
+      "ram_gib": null,
+      "usuarios": [],
+      "contexto": 32768,
+      "vision": false,
+      "opciones_contexto": [],
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "niveles_razonamiento": [],
+      "motores": [
+        "llamacpp",
+        "mlx-serve"
+      ],
+      "motor_elegido": "mlx-serve",
+      "motores_bloqueados": {},
+      "tok_s": 248.1
+    },
+    {
+      "id": "qwen2.5-0.5b-instruct-4bit",
+      "nombre": "Qwen2.5 0.5B Instruct 4bit",
+      "motor": "omlx",
+      "servidor_propio": true,
+      "activo": false,
+      "trabajando": false,
+      "ram_gib": null,
+      "usuarios": [],
+      "contexto": 32768,
+      "vision": false,
+      "opciones_contexto": [],
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "niveles_razonamiento": [],
+      "motores": [
+        "mlx-serve",
+        "omlx"
+      ],
+      "motor_elegido": "omlx",
+      "motores_bloqueados": {},
+      "tok_s": 155.8
+    },
+    {
+      "id": "qwen3.5-0.8b",
+      "nombre": "Qwen3.5 0.8B",
+      "motor": "omlx",
+      "servidor_propio": true,
+      "activo": false,
+      "trabajando": false,
+      "ram_gib": null,
+      "usuarios": [],
+      "contexto": 262144,
+      "vision": true,
+      "opciones_contexto": [
+        131072,
+        262144
+      ],
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Sin razonar"
+        ],
+        [
+          "low",
+          "Activado"
+        ]
+      ],
+      "motores": [
+        "omlx"
+      ],
+      "motor_elegido": "omlx",
+      "motores_bloqueados": {},
+      "tok_s": 90.9
+    },
+    {
+      "id": "qwen3.8-flash-next",
+      "nombre": "Qwen3.8 Flash Next",
+      "motor": "strata",
+      "servidor_propio": true,
+      "activo": false,
+      "trabajando": false,
+      "ram_gib": null,
+      "usuarios": [],
+      "contexto": 262144,
+      "vision": true,
+      "opciones_contexto": [
+        131072,
+        262144
+      ],
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Sin razonar"
+        ],
+        [
+          "low",
+          "Activado"
+        ]
+      ],
+      "motores": [],
+      "motor_elegido": null,
+      "motores_bloqueados": {},
+      "tok_s": null
+    },
+    {
+      "id": "sensenova-loop-9b",
+      "nombre": "SenseNova Loop 9B",
+      "motor": "qwegn",
+      "servidor_propio": true,
+      "activo": false,
+      "trabajando": false,
+      "ram_gib": null,
+      "usuarios": [],
+      "contexto": 524288,
+      "vision": true,
+      "opciones_contexto": [
+        131072,
+        262144,
+        524288
+      ],
+      "razonamiento": "auto",
+      "razonamiento_forzar": false,
+      "niveles_razonamiento": [
+        [
+          "off",
+          "Sin razonar"
+        ],
+        [
+          "low",
+          "Activado"
+        ]
+      ],
+      "motores": [],
+      "motor_elegido": null,
+      "motores_bloqueados": {},
+      "tok_s": null
+    }
+  ],
+  "sueltos": [],
+  "modelos_servicio": [
+    {
+      "id": "embeddinggemma-2",
+      "nombre": "EmbeddingGemma 2",
+      "modalidad": "embeddings",
+      "subtipo": "embedding",
+      "motor": "egemma",
+      "motores": [
+        "egemma"
+      ],
+      "repo": "google/embeddinggemma-2",
+      "pesos": "mlx-community/embeddinggemma-2-bf16",
+      "revision": null,
+      "dimension": 768,
+      "instalado": true,
+      "activo": true,
+      "servicio": "http://127.0.0.1:8737",
+      "fuente": "servicio-existente"
+    },
+    {
+      "id": "laya-multilingual",
+      "nombre": "Laya multilingual",
+      "modalidad": "decision",
+      "subtipo": "clasificador",
+      "motor": "laya-mlx",
+      "motores": [
+        "laya-mlx"
+      ],
+      "repo": "convaiinnovations/laya-multilingual",
+      "pesos": "/Volumes/DiscoTrabajo/AI/models/laya-multilingual",
+      "revision": "1720e3e3357cfe1e281542e223f8273b0890ca34",
+      "dimension": null,
+      "instalado": true,
+      "activo": null,
+      "servicio": null,
+      "fuente": "servicio-existente"
+    }
+  ],
+  "error": null
+}

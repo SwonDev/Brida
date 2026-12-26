@@ -1,0 +1,220 @@
+{
+ "id": "ming02-txt2img",
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "familias": [
+  "ming"
+ ],
+ "descripcion": "Ming-Image 0.2 Design (inclusionAI, 6B): texto a imagen para diseño —pantallas de interfaz, infografías y pósteres con mucho texto— con salida RGBA de canal alfa real, como el flujo oficial image_ming_image_01_design_t2i de ComfyUI (sin el mejorador de prompts opcional de Qwen3.8-27B). Destaca en maquetación larga y estructurada, en respetar el texto citado entre comillas y en fondos y elementos transparentes para componer.",
+ "admite_negativo": false,
+ "carpeta_modelo": "diffusion_models",
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": true,
+ "lora_clase": "LoraLoaderModelOnly",
+ "nodo_checkpoint": "1",
+ "entradas_requeridas": [],
+ "componentes": {
+  "codificador": {
+   "carpeta": "text_encoders",
+   "oficiales": [
+    "ming_image_0.2_ling_mini_2.0_int8_convrot.safetensors"
+   ],
+   "revision": "6d403d8d73dcad7de33d60c856ceeb1e6a90e591"
+  },
+  "vae": {
+   "carpeta": "vae",
+   "oficiales": [
+    "ming_image_vae_bf16.safetensors"
+   ],
+   "revision": "6d403d8d73dcad7de33d60c856ceeb1e6a90e591"
+  }
+ },
+ "modelo_oficial": {
+  "nombre": "Ming-Image 0.2 Design"
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 8,
+   "defecto": 1024
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 8,
+   "defecto": 1024
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 60,
+   "defecto": 12
+  },
+  "seed": {
+   "tipo": "semilla"
+  },
+  "lote": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 4,
+   "defecto": 1
+  }
+ },
+ "grafo": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "$modelo",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "$codificador",
+    "type": "qwen_image",
+    "device": "default"
+   }
+  },
+  "3": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$vae"
+   }
+  },
+  "4": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "$prompt",
+    "clip": [
+     "2",
+     0
+     ]
+   }
+  },
+  "5": {
+   "class_type": "ModelSamplingFlux",
+   "inputs": {
+    "model": [
+     "14",
+     0
+    ],
+    "max_shift": 1.15,
+    "base_shift": 0.5,
+    "width": "$ancho",
+    "height": "$alto"
+   }
+  },
+  "6": {
+   "class_type": "BasicGuider",
+   "inputs": {
+    "model": [
+     "5",
+     0
+     ],
+    "conditioning": [
+     "4",
+     0
+     ]
+   }
+  },
+  "7": {
+   "class_type": "BasicScheduler",
+   "inputs": {
+    "model": [
+     "5",
+     0
+     ],
+    "scheduler": "simple",
+    "steps": "$pasos",
+    "denoise": 1.0
+   }
+  },
+  "8": {
+   "class_type": "KSamplerSelect",
+   "inputs": {
+    "sampler_name": "euler"
+   }
+  },
+  "9": {
+   "class_type": "RandomNoise",
+   "inputs": {
+    "noise_seed": "$seed"
+   }
+  },
+  "10": {
+   "class_type": "EmptyLatentImage",
+   "inputs": {
+    "width": "$ancho",
+    "height": "$alto",
+    "batch_size": "$lote"
+   }
+  },
+  "11": {
+   "class_type": "SamplerCustomAdvanced",
+   "inputs": {
+    "noise": [
+     "9",
+     0
+     ],
+    "guider": [
+     "6",
+     0
+     ],
+    "sampler": [
+     "8",
+     0
+     ],
+    "sigmas": [
+     "7",
+     0
+     ],
+    "latent_image": [
+     "10",
+     0
+     ]
+   }
+  },
+  "12": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "11",
+     0
+     ],
+    "vae": [
+     "3",
+     0
+     ]
+   }
+  },
+  "13": {
+   "class_type": "SaveImageAdvanced",
+   "inputs": {
+    "images": [
+     "12",
+     0
+    ],
+    "filename_prefix": "$prefijo",
+    "format": "png"
+   }
+  },
+  "14": {
+   "class_type": "ModelAttentionBackend",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "attention": "pytorch attention"
+   }
+  }
+ },
+ "flujo_oficial": "image_ming_image_01_design_t2i"
+}

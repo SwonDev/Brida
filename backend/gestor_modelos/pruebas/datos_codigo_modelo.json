@@ -1,0 +1,16 @@
+[
+ {"nombre": "nada", "archivos": {"config.json": {"model_type": "x"}}, "codigo": null},
+ {"nombre": "model_file", "archivos": {"config.json": {"model_file": "x.py"}, "x.py": ""}, "codigo": "x.py"},
+ {"nombre": "model_file sin su archivo", "archivos": {"config.json": {"model_file": "x.py"}}, "codigo": "x.py"},
+ {"nombre": "auto_map con su archivo", "archivos": {"config.json": {"auto_map": {"AutoModel": "modeling_x.Modelo"}}, "modeling_x.py": ""}, "codigo": "modeling_x.py"},
+ {"nombre": "auto_map sin su archivo", "archivos": {"config.json": {"auto_map": {"AutoModel": "modeling_x.Modelo"}}}, "codigo": null},
+ {"nombre": "auto_map de otro repositorio", "archivos": {"config.json": {"auto_map": {"AutoModel": "otro/repo--modeling_x.Modelo"}}}, "codigo": "otro/repo--modeling_x.Modelo"},
+ {"nombre": "tokenizador", "archivos": {"config.json": {}, "tokenizer_config.json": {"auto_map": {"AutoTokenizer": ["tok.Lento", null]}}, "tok.py": ""}, "codigo": "tok.py"},
+ {"nombre": "procesador", "archivos": {"processor_config.json": {"auto_map": {"AutoProcessor": "proc.P"}}, "proc.py": ""}, "codigo": "proc.py"},
+ {"nombre": "en una subcarpeta", "archivos": {"config.json": {"auto_map": {"AutoModel": "codigo/m.M"}}, "codigo/m.py": ""}, "codigo": "codigo/m.py"},
+ {"nombre": "una revisión de la caché", "archivos": {"snapshots/abc/config.json": {"model_file": "x.py"}}, "codigo": "x.py"},
+ {"nombre": "pickle", "archivos": {"config.json": {}, "voces.pkl": ""}, "codigo": "voces.pkl"},
+ {"nombre": "un .py que nadie pide", "archivos": {"config.json": {}, "ejemplo.py": ""}, "codigo": null},
+ {"nombre": "configuración que no es un objeto", "archivos": {"config.json": ["model_file"]}, "codigo": null},
+ {"nombre": "model_file vacío", "archivos": {"config.json": {"model_file": null}}, "codigo": null}
+]

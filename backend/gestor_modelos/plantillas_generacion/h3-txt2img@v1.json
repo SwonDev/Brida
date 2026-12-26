@@ -1,0 +1,233 @@
+{
+ "id": "h3-txt2img",
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "familias": [
+  "h3"
+ ],
+ "descripcion": "MiniMax H3 (el modelo de vídeo fl2va) en modo imagen: un fotograma, como el flujo oficial image_minimax_h3_t2i de ComfyUI (sin la LoRA turbo, que el flujo deja apagada).",
+ "admite_negativo": false,
+ "carpeta_modelo": "diffusion_models",
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": true,
+ "lora_clase": "LoraLoaderModelOnly",
+ "nodo_checkpoint": "1",
+ "entradas_requeridas": [],
+ "componentes": {
+  "codificador": {
+   "carpeta": "text_encoders",
+   "oficiales": [
+    "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+   ],
+   "te_modelo": "QWEN3VL_32B"
+  },
+  "vae_video": {
+   "carpeta": "vae",
+   "oficiales": [
+    "minimax_h3_video_vae_fp16.safetensors",
+    "minimax_h3_video_vae_int8_convrot.safetensors"
+   ],
+   "firma_forma": "f3a8d425dd43981bf396b5f0"
+  }
+ },
+ "modelo_oficial": {
+  "nombre": "MiniMax H3",
+  "licencia": {
+   "nombre": "MiniMax H3 Community License Agreement",
+   "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE",
+   "uso_comercial": "con_limite",
+   "acceso": false
+  }
+ },
+ "medida": {
+  "modelo": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+  "chip": "Apple M5 Max",
+  "nucleos_gpu": 40,
+  "carga_s": 91.05,
+  "generacion_s": 93.66,
+  "pasos": 30,
+  "ancho": 1024,
+  "alto": 1024
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 32,
+   "defecto": 1024
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 32,
+   "defecto": 1024
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 60,
+   "defecto": 30
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ },
+ "grafo": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "$modelo",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "$codificador",
+    "type": "minimax",
+    "device": "default"
+   }
+  },
+  "3": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$vae_video"
+   }
+  },
+  "4": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "$prompt",
+    "clip": [
+     "2",
+     0
+    ]
+   }
+  },
+  "5": {
+   "class_type": "BasicGuider",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "conditioning": [
+     "4",
+     0
+    ]
+   }
+  },
+  "6": {
+   "class_type": "RandomNoise",
+   "inputs": {
+    "noise_seed": "$seed"
+   }
+  },
+  "7": {
+   "class_type": "KSamplerSelect",
+   "inputs": {
+    "sampler_name": "res_multistep"
+   }
+  },
+  "8": {
+   "class_type": "BasicScheduler",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "scheduler": "simple",
+    "steps": "$pasos",
+    "denoise": 1.0
+   }
+  },
+  "9": {
+   "class_type": "EmptyLatentImage",
+   "inputs": {
+    "width": "$ancho",
+    "height": "$alto",
+    "batch_size": 1
+   }
+  },
+  "10": {
+   "class_type": "SamplerCustomAdvanced",
+   "inputs": {
+    "noise": [
+     "6",
+     0
+    ],
+    "guider": [
+     "5",
+     0
+    ],
+    "sampler": [
+     "7",
+     0
+    ],
+    "sigmas": [
+     "8",
+     0
+    ],
+    "latent_image": [
+     "9",
+     0
+    ]
+   }
+  },
+  "11": {
+   "class_type": "LTXVSeparateAVLatent",
+   "inputs": {
+    "av_latent": [
+     "10",
+     0
+    ]
+   }
+  },
+  "12": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "11",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ]
+   }
+  },
+  "13": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "12",
+     0
+    ],
+    "filename_prefix": "$prefijo"
+   }
+  }
+ },
+ "flujo_oficial": "image_minimax_h3_t2i",
+ "loras_obligatorias": [
+  {
+   "id": "loras/huggingface/s3_raw_lora.safetensors",
+   "nombre": "Sulphur-3 · s3_raw_lora",
+   "archivo": "s3_raw_lora.safetensors",
+   "base": "MiniMaxAI/MiniMax-H3",
+   "sha256": "9ecc541adf8f09ca21dbea44d00ffa39d9376aee5b4bc8aa25aa60ba7eedb50f",
+   "origen": "hf",
+   "repo": "SulphurAI/Sulphur-3",
+   "revision": "988224b9913740d60ee54b5a53c7a892467edc76",
+   "archivo_b2": "s3_raw_lora.safetensors",
+   "peso_recomendado": 1.0,
+   "motivo": "LoRA Sulphur-3 obligatoria para las plantillas MiniMax H3."
+  }
+ ],
+ "loras_recomendadas": []
+}

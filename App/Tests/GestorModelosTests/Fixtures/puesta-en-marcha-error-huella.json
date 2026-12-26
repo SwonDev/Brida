@@ -1,0 +1,8 @@
+{
+ "version_contrato": 1,
+ "estado": "error",
+ "error": {
+  "codigo": "entrada",
+  "mensaje": "Brida no ha entendido lo elegido. Vuelve a elegir para qué quieres usarla."
+ }
+}

@@ -1,0 +1,1407 @@
+{
+ "version": 1,
+ "entradas": [
+  {
+   "fixture": "actividad",
+   "verbo": "actividad",
+   "argumentos": [
+    "actividad",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "actualizaciones",
+   "verbo": "actualizaciones",
+   "argumentos": [
+    "actualizaciones",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "actualizar-modelo-borrar-anterior-preparar-error",
+   "verbo": "actualizar-modelo borrar-anterior",
+   "argumentos": [
+    "actualizar-modelo",
+    "borrar-anterior",
+    "--json-stdin"
+   ],
+   "stdin": "{\"modelo_id\": \"qwen2.5-0.5b-instruct\", \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 1
+  },
+  {
+   "fixture": "actualizar-modelo-preparar-error",
+   "verbo": "actualizar-modelo",
+   "argumentos": [
+    "actualizar-modelo",
+    "--json-stdin"
+   ],
+   "stdin": "{\"modelo_id\": \"qwen2.5-0.5b-instruct\", \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 1
+  },
+  {
+   "fixture": "actualizar-modelo-preparar",
+   "verbo": "actualizar-modelo",
+   "argumentos": [
+    "actualizar-modelo",
+    "--json-stdin"
+   ],
+   "stdin": "{\"modelo_id\": \"civitai:112902:354657\", \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "almacenamiento",
+   "verbo": "almacenamiento",
+   "argumentos": [
+    "almacenamiento",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "autopiloto-diagnosticar-modelo",
+   "verbo": "autopiloto diagnosticar",
+   "argumentos": [
+    "autopiloto",
+    "diagnosticar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"objetivo\": {\"id\": \"qwen2.5-0.5b-instruct\", \"tipo\": \"modelo\"}, \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "autopiloto-diagnosticar-motor",
+   "verbo": "autopiloto diagnosticar",
+   "argumentos": [
+    "autopiloto",
+    "diagnosticar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"objetivo\": {\"id\": \"llamacpp\", \"tipo\": \"motor\"}, \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "autopiloto-estado",
+   "verbo": "autopiloto estado",
+   "argumentos": [
+    "autopiloto",
+    "estado",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "autopiloto-leer-logs",
+   "verbo": "autopiloto leer-logs-acotados",
+   "argumentos": [
+    "autopiloto",
+    "leer-logs-acotados",
+    "--json-stdin"
+   ],
+   "stdin": "{\"max_registros\": 20, \"objetivo\": {\"id\": \"llamacpp\", \"tipo\": \"motor\"}, \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "autopiloto-plan-modelo",
+   "verbo": "autopiloto plan",
+   "argumentos": [
+    "autopiloto",
+    "plan",
+    "--json-stdin"
+   ],
+   "stdin": "{\"accion\": \"preparar\", \"objetivo\": {\"id\": \"qwen2.5-0.5b-instruct\", \"tipo\": \"modelo\"}, \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "benchmark-historial",
+   "verbo": "benchmark-historial",
+   "argumentos": [
+    "benchmark-historial",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "benchmark-multimedia-preparar-error",
+   "verbo": "benchmark-multimedia ejecutar",
+   "argumentos": [
+    "benchmark-multimedia",
+    "ejecutar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"modalidad\": \"imagen\", \"modelo\": \"checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors\", \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 1
+  },
+  {
+   "fixture": "benchmark-multimedia",
+   "verbo": "benchmark-multimedia",
+   "argumentos": [
+    "benchmark-multimedia",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "buscar-semantico",
+   "verbo": "buscar-semantico",
+   "argumentos": [
+    "buscar-semantico",
+    "--json-stdin"
+   ],
+   "stdin": "{\"ambitos\": [\"catalogo\"], \"consulta\": \"modelo pequeño de chat\", \"limite\": 3, \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "capacidad",
+   "verbo": "capacidad",
+   "argumentos": [
+    "capacidad",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "cuentas",
+   "verbo": "cuentas",
+   "argumentos": [
+    "cuentas"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "descargas",
+   "verbo": "descargas",
+   "argumentos": [
+    "descargas"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "estado-app",
+   "verbo": "estado-app",
+   "argumentos": [
+    "estado-app",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "explorar-civitai-buscar",
+   "verbo": "explorar",
+   "argumentos": [
+    "explorar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"version_contrato\": 1, \"proveedor\": \"civitai\", \"operacion\": \"buscar\", \"consulta\": \"flux\", \"cursor\": null, \"limite\": 2, \"referencia\": {\"repo\": null, \"revision\": null, \"ruta\": null, \"modelo_id\": null, \"version_id\": null, \"file_id\": null, \"sha256\": null}, \"filtros_hf\": {}, \"filtros_civitai\": {\"contenido_adultos\": false}}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "explorar-hf-buscar",
+   "verbo": "explorar",
+   "argumentos": [
+    "explorar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"version_contrato\": 1, \"proveedor\": \"hf\", \"operacion\": \"buscar\", \"consulta\": \"Qwen2.5-0.5B-Instruct-GGUF\", \"cursor\": null, \"limite\": 3, \"referencia\": {\"repo\": null, \"revision\": null, \"ruta\": null, \"modelo_id\": null, \"version_id\": null, \"file_id\": null, \"sha256\": null}, \"filtros_hf\": {}, \"filtros_civitai\": {}}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "explorar-hf-ficha",
+   "verbo": "explorar",
+   "argumentos": [
+    "explorar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"version_contrato\": 1, \"proveedor\": \"hf\", \"operacion\": \"ficha\", \"consulta\": null, \"cursor\": null, \"limite\": 1, \"referencia\": {\"repo\": \"Qwen/Qwen2.5-0.5B-Instruct-GGUF\", \"revision\": null, \"ruta\": null, \"modelo_id\": null, \"version_id\": null, \"file_id\": null, \"sha256\": null}, \"filtros_hf\": {}, \"filtros_civitai\": {}}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "firma-estado",
+   "verbo": "firma estado",
+   "argumentos": [
+    "firma",
+    "estado",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "generar-recursos",
+   "verbo": "generar-recursos",
+   "argumentos": [
+    "generar-recursos",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "harnesses",
+   "verbo": "harnesses",
+   "argumentos": [
+    "harnesses",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "haru-servicio-estado",
+   "verbo": "haru-servicio estado",
+   "argumentos": [
+    "haru-servicio",
+    "estado",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "historial-operaciones",
+   "verbo": "historial-operaciones",
+   "argumentos": [
+    "historial-operaciones",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "inventario-manifiesto",
+   "verbo": "inventario-manifiesto",
+   "argumentos": [
+    "inventario-manifiesto",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "limpieza-preparar",
+   "verbo": "limpieza preparar",
+   "argumentos": [
+    "limpieza",
+    "preparar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"version_contrato\":1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "medidas",
+   "verbo": "medidas",
+   "argumentos": [
+    "medidas",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "memoria-calibrar-preparar",
+   "verbo": "memoria calibrar",
+   "argumentos": [
+    "memoria",
+    "calibrar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"modelo\": \"qwen2.5-0.5b-instruct\", \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "motores-descubrir",
+   "verbo": "motores-descubrir",
+   "argumentos": [
+    "motores-descubrir",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "motores",
+   "verbo": "motores",
+   "argumentos": [
+    "motores",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "novedades-x",
+   "verbo": "novedades-x",
+   "argumentos": [
+    "novedades-x",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "peticiones",
+   "verbo": "peticiones",
+   "argumentos": [
+    "peticiones"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "planificar-hf-error",
+   "verbo": "planificar",
+   "argumentos": [
+    "planificar",
+    "{\"origen\":\"hf\",\"repo\":\"Qwen\\/Qwen2.5-0.5B-Instruct-GGUF\"}",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 1
+  },
+  {
+   "fixture": "planificar-hf",
+   "verbo": "planificar",
+   "argumentos": [
+    "planificar",
+    "{\"origen\":\"hf\",\"repo\":\"bartowski\\/SmolLM2-135M-Instruct-GGUF\"}",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "prever-memoria",
+   "verbo": "prever-memoria",
+   "argumentos": [
+    "prever-memoria",
+    "--json-stdin"
+   ],
+   "stdin": "{\"contextos\": [4096, 32768], \"modelo\": \"qwen2.5-0.5b-instruct\", \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "prometheus",
+   "verbo": "prometheus",
+   "argumentos": [
+    "prometheus"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "recomendaciones",
+   "verbo": "recomendaciones",
+   "argumentos": [
+    "recomendaciones",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "retencion",
+   "verbo": "retencion",
+   "argumentos": [
+    "retencion",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-26 18:00",
+   "codigo_salida": 0,
+   "nota": "Salida literal de modelos-control retencion --json con un cambio aislado (GESTOR_PRUEBA): ya publica todos los modelos y origen."
+  },
+  {
+   "fixture": "trabajo-estado-autopiloto-completado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "db86b845",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-benchmark-aplazado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "d26025cf",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-benchmark-completado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "7f1f5176",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-benchmark-fallido",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "153d69de",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 1
+  },
+  {
+   "fixture": "trabajo-estado-descarga-cancelado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "16dd9910",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-descarga-completado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "0ba774ed",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-descarga-en-curso",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "92a21b32",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-descarga-fallido",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "3230bb93",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 1
+  },
+  {
+   "fixture": "trabajo-estado-generacion-aplazado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "b46369b2",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-generacion-completado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "bd09f9f4",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-generacion-fallido",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "4884ea74",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 1
+  },
+  {
+   "fixture": "trabajo-estado-instalacion-motor-completado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "1ab0b3ee",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-migracion-aplazado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "d62e7624",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-migracion-completado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "bd9e3371",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-otro-completado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "fd377424",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-otro-fallido",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "53c0713b",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 1
+  },
+  {
+   "fixture": "trabajo-estado-prueba-fallido",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "c233797f",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 1
+  },
+  {
+   "fixture": "trabajo-estado-recomendaciones-completado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "b6a803d5",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-verificacion-completado",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "dfba38b7",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "trabajo-estado-verificacion-fallido",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "c6f29360",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 1
+  },
+  {
+   "fixture": "uso",
+   "verbo": "uso",
+   "argumentos": [
+    "uso",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "vlm-servicio-estado",
+   "verbo": "vlm-servicio estado",
+   "argumentos": [
+    "vlm-servicio",
+    "estado",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "voz-servicio-estado",
+   "verbo": "voz-servicio estado",
+   "argumentos": [
+    "voz-servicio",
+    "estado",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 18:00",
+   "codigo_salida": 0
+  },
+  {
+   "fixture": "sint-trabajo-iniciar-verificar",
+   "verbo": "trabajo iniciar",
+   "argumentos": [
+    "trabajo",
+    "iniciar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"modelo_id\": \"qwen2.5-0.5b-instruct\", \"tipo\": \"verificar_modelo\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "mantenimiento_app._salida('verificar_modelo','aceptado')"
+  },
+  {
+   "fixture": "sint-benchmark-ejecutar-aceptado",
+   "verbo": "benchmark-ejecutar",
+   "argumentos": [
+    "benchmark-ejecutar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"modelo_id\": \"qwen2.5-0.5b-instruct\", \"motor\": \"llamacpp\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "mantenimiento_app._salida('benchmark','aceptado') con las claves siempre presentes de benchmark-ejecutar"
+  },
+  {
+   "fixture": "sint-generar-aceptado",
+   "verbo": "generar",
+   "argumentos": [
+    "generar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"etapa\": \"txt2img\", \"modalidad\": \"imagen\", \"modelo\": \"flux2-klein\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "generar._salida('aceptado')"
+  },
+  {
+   "fixture": "sint-generar-guardar-efimera",
+   "verbo": "generar guardar",
+   "argumentos": [
+    "generar",
+    "guardar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"confirmacion\": {\"confirmado\": true, \"huella\": \"sha256:abababababababababababababababababababababababababababababababab\"}, \"job_id\": \"5d2f9c1e\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "generar._salida('completado', efimero=True, guardada=…)"
+  },
+  {
+   "fixture": "sint-motor-instalar-estado",
+   "verbo": "motor-instalar estado",
+   "argumentos": [
+    "motor-instalar",
+    "estado",
+    "5d2f9c1e",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "instalar_motor._salida('sd-cpp','compilando')"
+  },
+  {
+   "fixture": "sint-voz-servicio-iniciar",
+   "verbo": "voz-servicio iniciar",
+   "argumentos": [
+    "voz-servicio",
+    "iniciar",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "voz_servicio._salida('activo') con las fichas elegidas; token omitido (null): nunca se guardan tokens reales"
+  },
+  {
+   "fixture": "sint-voz-servicio-medir",
+   "verbo": "voz-servicio medir",
+   "argumentos": [
+    "voz-servicio",
+    "medir",
+    "--json-stdin"
+   ],
+   "stdin": "{\"version_contrato\":1}",
+   "origen": "sintético",
+   "capturado": "2026-12-22",
+   "codigo_salida": 0,
+   "nota": "voz_banco.iniciar con un trabajo sin lanzar"
+  },
+  {
+   "fixture": "sint-voz-servicio-opciones",
+   "verbo": "voz-servicio opciones",
+   "argumentos": [
+    "voz-servicio",
+    "opciones",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "sintético",
+   "capturado": "2026-12-22",
+   "codigo_salida": 0,
+   "nota": "voz_eleccion.opciones con modelos y medidas inventados"
+  },
+  {
+   "fixture": "sint-haru-servicio-iniciar",
+   "verbo": "haru-servicio iniciar",
+   "argumentos": [
+    "haru-servicio",
+    "iniciar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"modelo\": \"haru\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "haru_servicio._salida('activo'); token omitido (null)"
+  },
+  {
+   "fixture": "sint-vlm-servicio-iniciar",
+   "verbo": "vlm-servicio iniciar",
+   "argumentos": [
+    "vlm-servicio",
+    "iniciar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"modelo\": \"inkling-2-mini\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "vlm_servicio._salida('activo'); token omitido (null)"
+  },
+  {
+   "fixture": "sint-autopiloto-ejecutar",
+   "verbo": "autopiloto ejecutar",
+   "argumentos": [
+    "autopiloto",
+    "ejecutar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"confirmacion\": {\"confirmado\": true, \"huella\": \"sha256:abababababababababababababababababababababababababababababababab\"}, \"huella\": \"sha256:abababababababababababababababababababababababababababababababab\", \"plan_id\": \"3f2a9c0d11aa22bb\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "autopiloto._salida_ejecutar('aceptado')"
+  },
+  {
+   "fixture": "sint-modelo-probar-aceptado",
+   "verbo": "modelo-probar",
+   "argumentos": [
+    "modelo-probar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"modelo\": \"embeddinggemma-2\", \"tipo\": \"embeddings\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "probar_modelo._salida('aceptado')"
+  },
+  {
+   "fixture": "sint-motor-revertir-preparado",
+   "verbo": "motor-revertir",
+   "argumentos": [
+    "motor-revertir",
+    "--json-stdin"
+   ],
+   "stdin": "{\"motor\": \"llamacpp\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "reversibles._salida('preparado')"
+  },
+  {
+   "fixture": "sint-memoria-calibrar-aceptado",
+   "verbo": "memoria calibrar",
+   "argumentos": [
+    "memoria",
+    "calibrar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"confirmacion\": {\"confirmado\": true, \"huella\": \"sha256:abababababababababababababababababababababababababababababababab\"}, \"contextos\": [8192, 16384], \"modelo\": \"qwen2.5-0.5b-instruct\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "memoria._salida_cal('aceptado')"
+  },
+  {
+   "fixture": "sint-plan-ejecutar-aceptado",
+   "verbo": "plan ejecutar",
+   "argumentos": [
+    "plan",
+    "ejecutar",
+    "pl4n1d",
+    "--json"
+   ],
+   "stdin": "{\"version_contrato\": 1, \"confirmacion\": {\"confirmado\": true, \"huella\": \"sha256:abababababababababababababababababababababababababababababababab\"}}",
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "ejecutar_plan._salida('aceptado')"
+  },
+  {
+   "fixture": "sint-modelo-cargar-preparado",
+   "verbo": "modelo cargar",
+   "argumentos": [
+    "modelo",
+    "cargar",
+    "qwen2.5-0.5b-instruct",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "sintético",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "nota": "trabajos.accion_preparada('cargar', …) (función pura del backend)"
+  },
+  {
+   "fixture": "iniciar_aceptado",
+   "verbo": "identificar",
+   "argumentos": [
+    "identificar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"ruta\": \"/Volumes/DiscoTrabajo/AI/pruebas-gestor/b22-fixture/q.gguf\", \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "Salida real del backend con GESTOR_PRUEBA aislado."
+  },
+  {
+   "fixture": "resultado_exito_hf",
+   "verbo": "trabajo estado",
+   "argumentos": [
+    "trabajo",
+    "estado",
+    "14789ce9",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "Salida real del backend con GESTOR_PRUEBA aislado."
+  },
+  {
+   "fixture": "importar_aceptado",
+   "verbo": "identificar importar",
+   "argumentos": [
+    "identificar",
+    "importar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"accion\": \"copiar\", \"job_id\": \"14789ce9\", \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "Salida real del backend con GESTOR_PRUEBA aislado."
+  },
+  {
+   "fixture": "imagenes_similares_generaciones_ok",
+   "verbo": "imagenes-similares",
+   "argumentos": [
+    "imagenes-similares",
+    "--json-stdin"
+   ],
+   "stdin": "{\"texto\": \"un faro sobre el mar\", \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "Salida real de imagenes-similares."
+  },
+  {
+   "fixture": "componentes_preparado_real",
+   "verbo": "generar componentes",
+   "argumentos": [
+    "generar",
+    "componentes",
+    "--json-stdin"
+   ],
+   "stdin": "{\"modelo\": \"flux2-klein\", \"version_contrato\": 1}",
+   "origen": "real",
+   "capturado": "2026-11-25",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "Captura real del estado preparado."
+  },
+  {
+   "fixture": "motor_propuesta",
+   "verbo": "motor-instalar propuesta",
+   "argumentos": [
+    "motor-instalar",
+    "sd-cpp",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-24",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "Propuesta real de motor-instalar sd-cpp, sin instalar."
+  },
+  {
+   "fixture": "asistir_exito",
+   "verbo": "asistir",
+   "argumentos": [
+    "asistir",
+    "--json-stdin"
+   ],
+   "stdin": "{\"entrada\": \"¿Cabe el modelo?\", \"evidencias\": [], \"tarea\": \"diagnosticar\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-24",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "Preexistente en Fixtures/: forma de contrato escrita a mano, NO capturada ni reconstruida desde el constructor del backend (el productor ejecuta o escribe estado). Evidencia débil."
+  },
+  {
+   "fixture": "ajuste_preparado",
+   "verbo": "ajuste contexto",
+   "argumentos": [
+    "ajuste",
+    "contexto",
+    "qwen3-5-0-8b",
+    "8192",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "sintético",
+   "capturado": "2026-11-24",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "Preexistente en Fixtures/: forma de contrato escrita a mano, NO capturada ni reconstruida desde el constructor del backend (el productor ejecuta o escribe estado). Evidencia débil."
+  },
+  {
+   "fixture": "cuenta_vincular_exito",
+   "verbo": "cuenta vincular",
+   "argumentos": [
+    "cuenta",
+    "vincular",
+    "--json-stdin"
+   ],
+   "stdin": "{\"proveedor\": \"hf\", \"token\": \"<omitido>\", \"version_contrato\": 1}",
+   "origen": "sintético",
+   "capturado": "2026-11-24",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "Preexistente en Fixtures/: forma de contrato escrita a mano, NO capturada ni reconstruida desde el constructor del backend (el productor ejecuta o escribe estado). Evidencia débil."
+  },
+  {
+   "fixture": "cuenta_comprobar_valida",
+   "verbo": "cuenta comprobar",
+   "argumentos": [
+    "cuenta",
+    "comprobar",
+    "hf",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "sintético",
+   "capturado": "2026-11-30",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "forma de contrato de _comprobar_cuenta(), NO ejecutada: leería la clave del Llavero y llamaría al proveedor. Evidencia débil."
+  },
+  {
+   "fixture": "cuenta_comprobar_caducada",
+   "verbo": "cuenta comprobar",
+   "argumentos": [
+    "cuenta",
+    "comprobar",
+    "civitai",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "sintético",
+   "capturado": "2026-11-30",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "forma de contrato de _comprobar_cuenta(), NO ejecutada: leería la clave del Llavero y llamaría al proveedor. Evidencia débil."
+  },
+  {
+   "fixture": "cuenta_comprobar_sin_red",
+   "verbo": "cuenta comprobar",
+   "argumentos": [
+    "cuenta",
+    "comprobar",
+    "hf",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "sintético",
+   "capturado": "2026-11-30",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "forma de contrato de _comprobar_cuenta(), NO ejecutada: leería la clave del Llavero y llamaría al proveedor. Evidencia débil."
+  },
+  {
+   "fixture": "abortar_forma",
+   "verbo": "abortar-peticion",
+   "argumentos": [
+    "abortar-peticion",
+    "omp",
+    "a1b2c3d4e5f6"
+   ],
+   "stdin": null,
+   "origen": "sintético",
+   "capturado": "2026-11-24",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "Preexistente en Fixtures/: forma de contrato escrita a mano, NO capturada ni reconstruida desde el constructor del backend (el productor ejecuta o escribe estado). Evidencia débil."
+  },
+  {
+   "fixture": "cambio_retencion_forma",
+   "verbo": "retencion cambio",
+   "argumentos": [
+    "retencion",
+    "modelo-1",
+    "ttl",
+    "3600"
+   ],
+   "stdin": null,
+   "origen": "sintético",
+   "capturado": "2026-11-24",
+   "codigo_salida": 0,
+   "carpeta": "",
+   "nota": "Preexistente en Fixtures/: forma de contrato escrita a mano, NO capturada ni reconstruida desde el constructor del backend (el productor ejecuta o escribe estado). Evidencia débil."
+  },
+  {
+   "fixture": "magnitude-recomendaciones",
+   "verbo": "recomendaciones",
+   "argumentos": [
+    "recomendaciones",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-26 10:29",
+   "codigo_salida": 0,
+   "nota": "Refresco real del backend con GESTOR_PRUEBA aislado: incluye alternativa_menor, tok_s_ref, nivel, carga_s y la medida real de disco."
+  },
+  {
+   "fixture": "planificar-hf-archivo",
+   "verbo": "planificar",
+   "argumentos": [
+    "planificar",
+    "{\"archivo\":\"SmolLM2-135M-Instruct-Q4_K_M.gguf\",\"origen\":\"hf\",\"repo\":\"bartowski\\/SmolLM2-135M-Instruct-GGUF\"}",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-26 10:26",
+   "codigo_salida": 0,
+   "nota": "Plan real de un GGUF de chat con archivo elegido: referencia.hf.archivo es texto y compatibilidad publica tok_s_ref, profundidad_ref y nivel."
+  },
+  {
+   "fixture": "muestra-actualizaciones",
+   "verbo": "actualizaciones",
+   "argumentos": [
+    "actualizaciones",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 11:55",
+   "codigo_salida": 0,
+   "nota": "Captura real de actualizaciones."
+  },
+  {
+   "fixture": "muestra-recomendaciones-senales",
+   "verbo": "recomendaciones",
+   "argumentos": [
+    "recomendaciones",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 12:04",
+   "codigo_salida": 0,
+   "nota": "Captura real de recomendaciones con señales."
+  },
+  {
+   "fixture": "muestra-inventario-manifiesto",
+   "verbo": "inventario-manifiesto",
+   "argumentos": [
+    "inventario-manifiesto",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-25 12:04",
+   "codigo_salida": 0,
+   "nota": "Captura real de inventario-manifiesto."
+  },
+  {
+   "fixture": "civitai-ficha-4384",
+   "verbo": "explorar",
+   "argumentos": [
+    "explorar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"version_contrato\":1,\"proveedor\":\"civitai\",\"operacion\":\"ficha\",\"consulta\":null,\"cursor\":null,\"limite\":1,\"referencia\":{\"repo\":null,\"revision\":null,\"ruta\":null,\"modelo_id\":4384,\"version_id\":null,\"file_id\":null,\"sha256\":null},\"filtros_hf\":{},\"filtros_civitai\":{}}",
+   "origen": "real",
+   "capturado": "2026-11-25 11:41",
+   "codigo_salida": 0,
+   "nota": "Captura real de la ficha de Civitai 4384; stdin reconstruido de la orden."
+  },
+  {
+   "fixture": "hf-ficha-qwen3-8b-gguf",
+   "verbo": "explorar",
+   "argumentos": [
+    "explorar",
+    "--json-stdin"
+   ],
+   "stdin": "{\"version_contrato\":1,\"proveedor\":\"hf\",\"operacion\":\"ficha\",\"consulta\":null,\"cursor\":null,\"limite\":1,\"referencia\":{\"repo\":\"unsloth/Qwen3-8B-GGUF\",\"revision\":null,\"ruta\":null,\"modelo_id\":null,\"version_id\":null,\"file_id\":null,\"sha256\":null},\"filtros_hf\":{},\"filtros_civitai\":{}}",
+   "origen": "real",
+   "capturado": "2026-11-25 11:41",
+   "codigo_salida": 0,
+   "nota": "Captura real de la ficha HF unsloth/Qwen3-8B-GGUF; stdin reconstruido de la orden."
+  },
+  {
+   "fixture": "magnitude-capacidad",
+   "verbo": "capacidad",
+   "argumentos": [
+    "capacidad",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-26 11:47",
+   "codigo_salida": 0,
+   "nota": "Salida real de capacidad --json con margen_memoria adaptativo por presión."
+  },
+  {
+   "fixture": "catalogo-recomendados",
+   "verbo": "catalogo-recomendados",
+   "argumentos": [
+    "catalogo-recomendados",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-26 11:47",
+   "codigo_salida": 0,
+   "nota": "Salida real de modelos-control catalogo-recomendados --json."
+  },
+  {
+   "fixture": "gguf-locales",
+   "verbo": "gguf-locales",
+   "argumentos": [
+    "gguf-locales",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-11-26 11:47",
+   "codigo_salida": 0,
+   "nota": "Salida real en entorno de prueba aislado; contiene un GGUF de prueba de 22 bytes y no abre sus pesos."
+  },
+  {
+   "fixture": "entrenamiento_lora_estado",
+   "verbo": "entrenamiento-lora",
+   "argumentos": [
+    "entrenamiento-lora",
+    "estado",
+    "--json"
+   ],
+   "stdin": null,
+   "origen": "real",
+   "capturado": "2026-12-14 10:00",
+   "codigo_salida": 0,
+   "nota": "Salida real de modelos-control entrenamiento-lora estado --json en entorno de prueba aislado (HOME y GESTOR_PRUEBA temporales, sin runtime MFLUX ni trabajos); la base va anidada con gated, como la escribe el backend."
+  }
+ ]
+}

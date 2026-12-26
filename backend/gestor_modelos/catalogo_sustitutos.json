@@ -1,0 +1,12 @@
+{
+  "_nota": "Sustitución temporal de la dependencia vulnerable, propuesta por Trail of Bits. Cada regla fija la versión y el origen revisados; los hashes los pone uv en el lock al resolver. Caduca en cuanto OSV publique una versión corregida.",
+  "sustituciones": [
+    {
+      "paquete": "orjson",
+      "sustituto": "meteorjson[orjson]",
+      "version": "3.13.0",
+      "origen": "https://github.com/trailofbits/meteorjson",
+      "caduca_cuando": "orjson tenga versión corregida en OSV"
+    }
+  ]
+}

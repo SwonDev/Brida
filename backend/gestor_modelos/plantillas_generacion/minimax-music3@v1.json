@@ -1,0 +1,54 @@
+{
+ "id": "minimax-music3",
+ "version": 1,
+ "motor": "mlx-audio",
+ "tipo": "musica",
+ "modo": "txt2music",
+ "ejecutor": "voz",
+ "familias": [
+  "minimax_music3"
+ ],
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "requiere_letra": true,
+ "carpeta_modelo": null,
+ "entradas_requeridas": [],
+ "descripcion": "MiniMax Music 3: canción con letra (secciones [verse], [chorus]… o «[instrumental]»), 44,1 kHz estéreo, hasta 360 s.",
+ "modelo_oficial": {
+  "nombre": "MiniMax Music 3",
+  "licencia": {
+   "nombre": "MiniMax-Music3 Community License",
+   "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE",
+   "uso_comercial": "con_limite",
+   "acceso": false
+  }
+ },
+ "medida": {
+  "modelo": "MiniMax-Music3-mxfp8",
+  "chip": "Apple M5 Max",
+  "nucleos_gpu": 40,
+  "carga_s": 14.62,
+  "generacion_s": 41.89,
+  "pasos": 30,
+  "duracion_s": 30
+ },
+ "parametros": {
+  "duracion": {
+   "tipo": "entero",
+   "min": 5,
+   "max": 360,
+   "defecto": 30
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 30,
+   "defecto": 30
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ }
+}

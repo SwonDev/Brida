@@ -1,0 +1,229 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Lleva los modelos locales del catálogo a OpenCode y a DSH. Idempotente.
+
+mcode, OMP, Gentle Shell y Hermes «programar» ya tienen su sincronizador propio
+(mcode-config, omp-modelos, gentle-shell-config, programar-modelos). Este cubre los dos
+que se configuraban a mano:
+
+- OpenCode: mantiene al día el proveedor `local-herdr` de ~/.config/opencode/opencode.json,
+  servido por la instancia `mcode` de mcode-servidor (127.0.0.1:8790), si ya estaba. Nunca lo
+  crea: quien conecta OpenCode es Brida, desde Harnesses, y ahí se puede deshacer.
+- DSH (DeepSeek Harness): proveedor `dsh-local` en los perfiles desktop y tui de
+  ~/.dsh/profiles/*/cordis.patch.yml, servido por la instancia `dsh` (127.0.0.1:8798).
+  Se escribe entre los marcadores `# >>> locales:modelos` y `# <<< locales:modelos`.
+
+Fuente de verdad: ~/.minimax/modelos-locales.json (lo genera mcode-catalogo). La ventana
+que se anuncia es la que sirve el gestor (`ventana_harness`), no la teórica del modelo.
+Uso: modelos-harness-extra [--ver]
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+import time
+
+H = os.path.expanduser("~")
+def _brida_lib() -> str:
+    import importlib.util as _iu
+    _dir_bin = os.path.dirname(os.path.realpath(__file__))
+    for _cand in (os.environ.get("GESTOR_LIB"), os.path.dirname(_dir_bin),
+                  os.path.join(os.path.dirname(_dir_bin), "lib")):
+        if _cand and os.path.isdir(os.path.join(_cand, "gestor_modelos")):
+            if _cand not in sys.path:
+                sys.path.insert(0, _cand)
+            return _cand
+    _spec = _iu.find_spec("gestor_modelos")
+    if _spec and _spec.submodule_search_locations:
+        return os.path.dirname(os.path.abspath(next(iter(_spec.submodule_search_locations))))
+    _legado = os.path.expanduser("~/.local/lib")
+    if os.path.isdir(os.path.join(_legado, "gestor_modelos")) and _legado not in sys.path:
+        sys.path.insert(0, _legado)
+    return _legado
+
+_BRIDA_LIB = _brida_lib()
+from gestor_modelos import puertos_gestores  # noqa: E402
+from gestor_modelos.argumentos import revisar  # noqa: E402
+
+CATALOGO = f"{H}/.minimax/modelos-locales.json"
+OPENCODE = f"{H}/.config/opencode/opencode.json"
+REGISTROS_HARNESSES = f"{H}/Library/Application Support/Brida/Harnesses"
+DSH_PERFILES = [f"{H}/.dsh/profiles/{p}/cordis.patch.yml" for p in ("desktop", "tui", "headless")]
+INICIO = "# >>> locales:modelos"
+FIN = "# <<< locales:modelos"
+SALIDA_MAX = 32768
+
+
+def salida(m: dict) -> int:
+    """Tope de salida: 32K, o la mitad de la ventana si es más pequeña."""
+    return min(SALIDA_MAX, int(m.get("ventana_harness") or m.get("contexto") or 32768) // 2)
+
+# Niveles de razonamiento que entiende cada familia. mcode-servidor traduce el
+# `reasoning_effort` de la petición a lo que espera la plantilla del modelo.
+ESFUERZOS = {
+    "inkling-2-mini": ["off", "minimal", "low", "medium", "high", "xhigh"],
+    "hy4-flash": ["off", "low", "high"],
+    "sensenova-loop-9b": ["off", "high"],
+}
+
+
+def nombre(ident: str, m: dict) -> str:
+    base = {"inkling-2-mini": "Inkling 2 Mini", "hy4-flash": "Hy4 Flash",
+            "sensenova-loop-9b": "SenseNova Loop 9B"}.get(ident, ident)
+    extra = "texto y visión" if m.get("vision") else "texto"
+    return f"{base} (local · {extra})"
+
+
+def modelos() -> dict:
+    d = json.load(open(CATALOGO, encoding="utf-8"))
+    d = d.get("modelos", d)
+    return {k: v for k, v in sorted(d.items()) if not v.get("ambiguo")}
+
+
+def respaldo(ruta: str) -> None:
+    shutil.copy2(ruta, f"{ruta}.bak-locales")   # una sola copia: la del cambio anterior
+
+
+def brida_decide_opencode() -> bool:
+    """¿Lo tiene conectado Brida o lo desconectó la persona? Si no se puede saber, sí: no se toca."""
+    for archivo, claves in (("decisiones.json", ("omitidos", "conexiones")),
+                            ("configuraciones.json", ("registros",))):
+        try:
+            d = json.load(open(f"{REGISTROS_HARNESSES}/{archivo}", encoding="utf-8"))
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError):
+            return True
+        if not isinstance(d, dict):
+            return True
+        for clave in claves:
+            valor = d.get(clave, [])
+            if not isinstance(valor, (dict, list)) or "opencode" in valor:
+                return True
+    return False
+
+
+def opencode(cat: dict, ver: bool) -> None:
+    d = {}
+    if not brida_decide_opencode() and os.path.isfile(OPENCODE):
+        d = json.load(open(OPENCODE, encoding="utf-8"))
+    if "local-herdr" not in (d.get("provider") or {}):
+        print("  OpenCode: lo conecta Brida desde Harnesses; no lo toco")
+        return
+    prov = d["provider"]["local-herdr"]
+    prov.update({"npm": "@ai-sdk/openai-compatible", "name": "Modelos locales (mcode-servidor)",
+                 "options": {"baseURL": puertos_gestores.url("mcode")}})
+    prov["models"] = {
+        ident: {
+            "name": nombre(ident, m),
+            "tools": True,
+            "reasoning": True,
+            "attachment": bool(m.get("vision")),
+            "limit": {"context": int(m.get("ventana_harness") or m.get("contexto") or 32768),
+                      "output": salida(m)},
+            "cost": {"input": 0, "output": 0},
+        }
+        for ident, m in cat.items()
+    }
+    # `llama-local` apuntaba a un servidor que Brida no lleva: nada escucha en su puerto.
+    d["provider"].pop("llama-local", None)
+    nuevo = json.dumps(d, indent=2, ensure_ascii=False) + "\n"
+    if ver:
+        print(json.dumps(prov, indent=1, ensure_ascii=False)[:1500])
+        return
+    if open(OPENCODE, encoding="utf-8").read() != nuevo:
+        respaldo(OPENCODE)
+        open(OPENCODE, "w", encoding="utf-8").write(nuevo)
+        print(f"  OpenCode: {len(cat)} modelos en local-herdr")
+    else:
+        print("  OpenCode: ya estaba al día")
+
+
+def bloque_dsh(cat: dict, sangria: str) -> list[str]:
+    # s4: campos DENTRO de compat/reasoningEfforts (dos niveles más que «- id»). Con un
+    # nivel menos quedaban como hermanos y DSH Desktop descartaba los modelos.
+    s, s2, s3, s4 = sangria, sangria + "  ", sangria + "    ", sangria + "        "
+    l = [f"{s}{INICIO} (generado por modelos-harness-extra) >>>",
+         f"{s}dsh-local:",
+         f"{s2}displayName: Modelos locales · este equipo",
+         f"{s2}api: openai-completions",
+         f"{s2}baseURL: {puertos_gestores.url('dsh')}",
+         f"{s2}headers:",
+         f"{s3}Authorization: Bearer dsh-local-sin-clave",
+         f"{s2}transport: sse",
+         f"{s2}timeoutMs: 600000",
+         f"{s2}streamIdleTimeoutMs: 600000",
+         f"{s2}retryPolicy:",
+         f"{s3}mode: normal",
+         f"{s3}maxRetries: 0",
+         f"{s2}models:"]
+    for ident, m in cat.items():
+        entrada = "[text, image]" if m.get("vision") else "[text]"
+        l += [f"{s3}- id: {ident}",
+              f'{s3}  name: "{nombre(ident, m)}"',
+              f"{s3}  contextWindow: {int(m.get('ventana_harness') or m.get('contexto') or 32768)}",
+              f"{s3}  maxTokens: {salida(m)}",
+              f"{s3}  input: {entrada}",
+              f"{s3}  compat:",
+              f"{s4}supportsStore: false",
+              f"{s4}supportsDeveloperRole: false",
+              f"{s4}supportsUsageInStreaming: true",
+              f"{s4}supportsStrictMode: false",
+              f"{s4}maxTokensField: max_tokens",
+              f"{s4}supportsReasoningEffort: true",
+              f"{s4}thinkingFormat: openai",
+              f"{s3}  reasoningEfforts:"]
+        for e in ESFUERZOS.get(ident, ["high"]):
+            l.append(f"{s4}{e}: {e}")
+    l.append(f"{s}{FIN} <<<")
+    return l
+
+
+def dsh(cat: dict, ver: bool) -> None:
+    for ruta in DSH_PERFILES:
+        if not os.path.isfile(ruta):
+            continue
+        lineas = open(ruta, encoding="utf-8").read().split("\n")
+        # Quita el bloque anterior, si lo hay.
+        if any(x.strip().startswith(INICIO) for x in lineas):
+            i = next(n for n, x in enumerate(lineas) if x.strip().startswith(INICIO))
+            j = next(n for n, x in enumerate(lineas) if x.strip().startswith(FIN))
+            del lineas[i:j + 1]
+        # Primer `providers:` del plugin llm-pi-ai.
+        try:
+            p = next(n for n, x in enumerate(lineas) if x.strip() == "providers:")
+        except StopIteration:
+            print(f"  DSH: sin `providers:` en {ruta}; no lo toco", file=sys.stderr)
+            continue
+        sangria = " " * (len(lineas[p]) - len(lineas[p].lstrip()) + 2)
+        lineas[p + 1:p + 1] = bloque_dsh(cat, sangria)
+        nuevo = "\n".join(lineas)
+        perfil = os.path.basename(os.path.dirname(ruta))
+        if ver:
+            print("\n".join(bloque_dsh(cat, sangria))[:1500])
+            return
+        if open(ruta, encoding="utf-8").read() != nuevo:
+            respaldo(ruta)
+            open(ruta, "w", encoding="utf-8").write(nuevo)
+            print(f"  DSH ({perfil}): {len(cat)} modelos en dsh-local")
+        else:
+            print(f"  DSH ({perfil}): ya estaba al día")
+
+
+def main() -> int:
+    r = revisar("modelos-harness-extra", sys.argv[1:], __doc__, {"--ver"})
+    if r is not None:
+        return r
+    ver = "--ver" in sys.argv
+    cat = modelos()
+    if not cat:
+        print("el catálogo no tiene modelos publicables; no toco nada", file=sys.stderr)
+        return 1
+    opencode(cat, ver)
+    dsh(cat, ver)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

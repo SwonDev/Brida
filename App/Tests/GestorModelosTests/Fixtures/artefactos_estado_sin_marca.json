@@ -1,0 +1,27 @@
+{
+  "version_contrato": 1,
+  "estado": "ok",
+  "error": null,
+  "estado_indice": "listo",
+  "modelo_embed": "embeddinggemma-2",
+  "dimension": 256,
+  "cuantizacion_embed": "bf16",
+  "ram_libre_gib": 24.0,
+  "aplazado_ram": null,
+  "modelos_disponibles": [
+    {
+      "id": "embeddinggemma-2",
+      "nombre": "EmbeddingGemma 2",
+      "dimension": 256,
+      "cuantizacion": "bf16",
+      "licencia": "Apache-2.0",
+      "disponible": true,
+      "motivo": "servicio local en 127.0.0.1:8737"
+    }
+  ],
+  "trabajando": false,
+  "trabajo": null,
+  "archivos": { "total": 40, "indexados": 40, "con_error": 0 },
+  "errores": [],
+  "actualizado": null
+}

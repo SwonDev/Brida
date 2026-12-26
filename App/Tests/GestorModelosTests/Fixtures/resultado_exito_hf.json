@@ -1,0 +1,70 @@
+{
+  "version_contrato": 1,
+  "job_id": "14789ce9",
+  "tipo": "identificar",
+  "estado": "completado",
+  "paso": "identificado",
+  "progreso": {
+    "hechos": 272,
+    "total": 272,
+    "unidad": "bytes"
+  },
+  "aplazado": null,
+  "vista_previa": null,
+  "salidas": [],
+  "resultado": {
+    "sha256": "e9fda93bb0a57d9383746f7d8173174254551d7ba6db5e138a6bfd24420ac670",
+    "sha256_por_archivo": {
+      "q.gguf": "e9fda93bb0a57d9383746f7d8173174254551d7ba6db5e138a6bfd24420ac670"
+    },
+    "bytes": 272,
+    "clase": "archivo",
+    "descripcion": {
+      "formato": "gguf",
+      "arquitectura": "qwen3",
+      "familia": "qwen3",
+      "cuantizacion": "Q4_K_M",
+      "nombre": null,
+      "tamano": null,
+      "contexto": 32768,
+      "pistas_repo": [
+        "org/repo-GGUF"
+      ]
+    },
+    "referencia": {
+      "proveedor": "hf",
+      "repo": "org/repo-GGUF",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "archivo": "q.gguf",
+      "gated": null
+    },
+    "coincidencia": "exacta",
+    "plan": {
+      "destino": "/Volumes/DiscoTrabajo/AI/pruebas-gestor/hub/models--org--repo-GGUF/blobs/e9fda93bb0a57d9383746f7d8173174254551d7ba6db5e138a6bfd24420ac670",
+      "acciones": [
+        "enlazar",
+        "mover"
+      ],
+      "destino_existe": false,
+      "efectos": [
+        "enlazar: /Volumes/DiscoTrabajo/AI/pruebas-gestor/b22-fixture/q.gguf → /Volumes/DiscoTrabajo/AI/pruebas-gestor/hub/models--org--repo-GGUF/blobs/e9fda93bb0a57d9383746f7d8173174254551d7ba6db5e138a6bfd24420ac670",
+        "mover: /Volumes/DiscoTrabajo/AI/pruebas-gestor/b22-fixture/q.gguf → /Volumes/DiscoTrabajo/AI/pruebas-gestor/hub/models--org--repo-GGUF/blobs/e9fda93bb0a57d9383746f7d8173174254551d7ba6db5e138a6bfd24420ac670"
+      ],
+      "siguiente": {
+        "planificar": {
+          "origen": "hf",
+          "repo": "org/repo-GGUF",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "huella": "sha256:13e763097b0eaed5994026093e0609721adddaa7f10c8d5d7fc3566cd1270409",
+      "requiere_confirmacion": true,
+      "huellas_por_accion": {
+        "enlazar": "sha256:accion-enlazar-0000",
+        "mover": "sha256:accion-mover-0001"
+      }
+    }
+  },
+  "cancelable": false,
+  "error": null
+}

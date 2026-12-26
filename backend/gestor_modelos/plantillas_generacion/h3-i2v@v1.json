@@ -1,0 +1,294 @@
+{
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "video",
+ "familias": [
+  "h3"
+ ],
+ "fps": 24,
+ "admite_negativo": false,
+ "carpeta_modelo": "diffusion_models",
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": true,
+ "lora_clase": "LoraLoaderModelOnly",
+ "nodo_checkpoint": "1",
+ "componentes": {
+  "codificador": {
+   "carpeta": "text_encoders",
+   "familia": "h3"
+  },
+  "vae_video": {
+   "carpeta": "vae",
+   "familia": "h3",
+   "contiene": "video"
+  },
+  "vae_audio": {
+   "carpeta": "vae",
+   "familia": "h3",
+   "contiene": "audio"
+  }
+ },
+ "modelo_oficial": {
+  "nombre": "MiniMax H3",
+  "licencia": {
+   "nombre": "MiniMax H3 Community License Agreement",
+   "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE",
+   "uso_comercial": "con_limite",
+   "acceso": false
+  }
+ },
+ "medida": {
+  "modelo": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+  "chip": "Apple M5 Max",
+  "nucleos_gpu": 40,
+  "carga_s": 145.33,
+  "generacion_s": 273.1,
+  "pasos": 8,
+  "ancho": 640,
+  "alto": 640,
+  "fotogramas": 124
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 1344,
+   "multiplo": 32,
+   "defecto": 832
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 1344,
+   "multiplo": 32,
+   "defecto": 480
+  },
+  "fotogramas": {
+   "tipo": "entero",
+   "min": 22,
+   "max": 362,
+   "rejilla": [
+    5,
+    17
+   ],
+   "defecto": 124
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 50,
+   "defecto": 20
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ },
+ "id": "h3-i2v",
+ "modo": "img2vid",
+ "descripcion": "MiniMax H3: imagen (primer fotograma) a vídeo con audio.",
+ "entradas_requeridas": [
+  "imagen"
+ ],
+ "grafo": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "$modelo",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "$codificador",
+    "type": "minimax",
+    "device": "default"
+   }
+  },
+  "3": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$vae_video"
+   }
+  },
+  "4": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$vae_audio"
+   }
+  },
+  "5": {
+   "class_type": "MiniMaxH3ImageToVideo",
+   "inputs": {
+    "clip": [
+     "2",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ],
+    "prompt": "$prompt",
+    "width": "$ancho",
+    "height": "$alto",
+    "length": "$fotogramas",
+    "first_frame": [
+     "15",
+     0
+    ]
+   }
+  },
+  "6": {
+   "class_type": "BasicGuider",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "conditioning": [
+     "5",
+     0
+    ]
+   }
+  },
+  "7": {
+   "class_type": "RandomNoise",
+   "inputs": {
+    "noise_seed": "$seed"
+   }
+  },
+  "8": {
+   "class_type": "KSamplerSelect",
+   "inputs": {
+    "sampler_name": "res_multistep"
+   }
+  },
+  "9": {
+   "class_type": "BasicScheduler",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "scheduler": "simple",
+    "steps": "$pasos",
+    "denoise": 1.0
+   }
+  },
+  "10": {
+   "class_type": "SamplerCustomAdvanced",
+   "inputs": {
+    "noise": [
+     "7",
+     0
+    ],
+    "guider": [
+     "6",
+     0
+    ],
+    "sampler": [
+     "8",
+     0
+    ],
+    "sigmas": [
+     "9",
+     0
+    ],
+    "latent_image": [
+     "5",
+     1
+    ]
+   }
+  },
+  "11": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "10",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ]
+   }
+  },
+  "12": {
+   "class_type": "VAEDecodeAudio",
+   "inputs": {
+    "samples": [
+     "10",
+     0
+    ],
+    "vae": [
+     "4",
+     0
+    ]
+   }
+  },
+  "13": {
+   "class_type": "CreateVideo",
+   "inputs": {
+    "images": [
+     "11",
+     0
+    ],
+    "fps": 24.0,
+    "audio": [
+     "12",
+     0
+    ]
+   }
+  },
+  "14": {
+   "class_type": "SaveVideo",
+   "inputs": {
+    "video": [
+     "13",
+     0
+    ],
+    "filename_prefix": "$prefijo",
+    "format": "mp4",
+    "format.codec": "auto"
+   }
+  },
+  "15": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "$imagen"
+   }
+  }
+ },
+ "loras_obligatorias": [
+  {
+   "id": "loras/huggingface/s3_raw_lora.safetensors",
+   "nombre": "Sulphur-3 · s3_raw_lora",
+   "archivo": "s3_raw_lora.safetensors",
+   "base": "MiniMaxAI/MiniMax-H3",
+   "sha256": "9ecc541adf8f09ca21dbea44d00ffa39d9376aee5b4bc8aa25aa60ba7eedb50f",
+   "origen": "hf",
+   "repo": "SulphurAI/Sulphur-3",
+   "revision": "988224b9913740d60ee54b5a53c7a892467edc76",
+   "archivo_b2": "s3_raw_lora.safetensors",
+   "peso_recomendado": 1.0,
+   "motivo": "LoRA Sulphur-3 obligatoria para las plantillas MiniMax H3."
+  }
+ ],
+ "loras_recomendadas": [
+  {
+   "id": "loras/huggingface/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+   "nombre": "Turbo H3 · 8 pasos",
+   "archivo": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+   "base": "MiniMaxAI/MiniMax-H3",
+   "sha256": "2339acdf19bfe123f46b971ea35d367a84adb85de43627e1eceafa5a5b2b111e",
+   "origen": "hf",
+   "repo": "Comfy-Org/MiniMax-H3",
+   "revision": "4b53a35191437de05370da548e59aeabe2a5a09a",
+   "archivo_b2": "loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+   "peso_recomendado": 1.0,
+   "pasos_sugeridos": 8,
+   "motivo": "Acelera el flujo MiniMax H3 con una configuración de 8 pasos."
+  }
+ ]
+}

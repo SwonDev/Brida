@@ -1,0 +1,60 @@
+{
+ "version_contrato": 1,
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "motor_id": "comfyui",
+ "plantilla": {
+  "id": "sdxl-txt2img",
+  "version": 1,
+  "sha256": "48124bc82dfe7db38a413e69d4bf67e3af4e793de98af64a7eb5d59c3a07deee"
+ },
+ "modelo": {
+  "id": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+  "sha256": "fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64",
+  "revision": null,
+  "familia": "sdxl",
+  "base": "SDXL Lightning",
+  "bytes": 6939220250
+ },
+ "prompt": "canario-b20-55e860e5e0e5, a lighthouse on a cliff at sunset, oil painting",
+ "negativo": "",
+ "parametros": {
+  "ancho": 832,
+  "alto": 832,
+  "pasos": 6,
+  "cfg": 2.0,
+  "sampler": "dpmpp_sde",
+  "scheduler": "karras",
+  "seed": 424242,
+  "lote": 1
+ },
+ "loras": [],
+ "entradas": [],
+ "contenido_adultos": true,
+ "salidas": [
+  {
+   "ruta": "/Volumes/DiscoTrabajo/AI/generaciones/imagen/2026-11-24/24fb2415/salida_00001_.png",
+   "mime": "image/png",
+   "bytes": 1005514,
+   "sha256": "50ace25b87085c99837b1227ffdbda001dfbbf10620226d8bacb599c2302f276"
+  }
+ ],
+ "duracion_s": 22.9,
+ "metricas": {
+  "tipo": "imagen",
+  "duracion_s": 22.83,
+  "arranque_s": 3.03,
+  "carga_s": 14.78,
+  "generacion_s": 4.9,
+  "pasos": 6,
+  "segundos_por_paso": 0.817,
+  "imagenes": 1,
+  "segundos_por_imagen": 19.68,
+  "imagenes_por_s": 0.0508,
+  "resolucion": "832x832",
+  "motor": "comfyui",
+  "motor_version": "v0.46.0"
+ },
+ "motor_version": "v0.46.0",
+ "terminada": "2026-12-01 14:47:39"
+}

@@ -1,0 +1,210 @@
+{
+ "id": "flux1-dif-txt2img",
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "carpeta_modelo": "diffusion_models",
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": true,
+ "lora_clase": "LoraLoaderModelOnly",
+ "nodo_checkpoint": "1",
+ "entradas_requeridas": [],
+ "familias": [
+  "flux"
+ ],
+ "descripcion": "Flux.1 de solo difusión (dev o Krea dev): texto a imagen con CLIP-L, T5-XXL y el VAE de Flux, como el flujo oficial flux1_krea_dev de ComfyUI.",
+ "admite_negativo": false,
+ "componentes": {
+  "clip_l": {
+   "carpeta": "text_encoders",
+   "oficiales": [
+    "clip_l.safetensors"
+   ],
+   "te_modelo": "CLIP_L"
+  },
+  "t5": {
+   "carpeta": "text_encoders",
+   "oficiales": [
+    "t5xxl_fp16.safetensors",
+    "t5xxl_fp8_e4m3fn_scaled.safetensors"
+   ],
+   "te_modelo": "T5_XXL"
+  },
+  "vae": {
+   "carpeta": "vae",
+   "oficiales": [
+    "ae.safetensors"
+   ],
+   "firma_forma": "41e7408375e68ac4532c5ec4"
+  }
+ },
+ "modelo_oficial": {
+  "nombre": "FLUX.1"
+ },
+ "medida": {
+  "modelo": "flux1-krea-dev_fp8_scaled.safetensors",
+  "chip": "Apple M5 Max",
+  "nucleos_gpu": 40,
+  "carga_s": 36.18,
+  "generacion_s": 37.74,
+  "pasos": 20,
+  "ancho": 1024,
+  "alto": 1024
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 50,
+   "defecto": 20
+  },
+  "sampler": {
+   "tipo": "lista",
+   "valores": [
+    "euler",
+    "heun",
+    "dpmpp_2m",
+    "deis",
+    "uni_pc"
+   ],
+   "defecto": "euler"
+  },
+  "scheduler": {
+   "tipo": "lista",
+   "valores": [
+    "simple",
+    "normal",
+    "beta",
+    "sgm_uniform"
+   ],
+   "defecto": "simple"
+  },
+  "seed": {
+   "tipo": "semilla"
+  },
+  "lote": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 4,
+   "defecto": 1
+  }
+ },
+ "grafo": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "$modelo",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "DualCLIPLoader",
+   "inputs": {
+    "clip_name1": "$clip_l",
+    "clip_name2": "$t5",
+    "type": "flux",
+    "device": "default"
+   }
+  },
+  "3": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$vae"
+   }
+  },
+  "4": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "$prompt",
+    "clip": [
+     "2",
+     0
+    ]
+   }
+  },
+  "5": {
+   "class_type": "ConditioningZeroOut",
+   "inputs": {
+    "conditioning": [
+     "4",
+     0
+    ]
+   }
+  },
+  "6": {
+   "class_type": "EmptySD3LatentImage",
+   "inputs": {
+    "width": "$ancho",
+    "height": "$alto",
+    "batch_size": "$lote"
+   }
+  },
+  "7": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "positive": [
+     "4",
+     0
+    ],
+    "negative": [
+     "5",
+     0
+    ],
+    "latent_image": [
+     "6",
+     0
+    ],
+    "seed": "$seed",
+    "steps": "$pasos",
+    "cfg": 1.0,
+    "sampler_name": "$sampler",
+    "scheduler": "$scheduler",
+    "denoise": 1.0
+   }
+  },
+  "8": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "7",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ]
+   }
+  },
+  "9": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "8",
+     0
+    ],
+    "filename_prefix": "$prefijo"
+   }
+  }
+ },
+ "flujo_oficial": "flux1_krea_dev"
+}

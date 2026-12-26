@@ -1,0 +1,68 @@
+{
+ "id": "mflux-flux",
+ "version": 1,
+ "motor": "mflux",
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "familias": [
+  "flux"
+ ],
+ "descripcion": "Familia Flux con MFLUX (MLX): un repo de la caché de Hugging Face del almacenamiento de datos. Sin negativo.",
+ "admite_negativo": false,
+ "carpeta_modelo": null,
+ "modelo_oficial": {
+  "nombre": "FLUX.1"
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 50,
+   "defecto": 4
+  },
+  "guia": {
+   "tipo": "real",
+   "min": 0.0,
+   "max": 10.0,
+   "defecto": 3.5
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ },
+ "orden": [
+  "--steps",
+  "$pasos",
+  "--seed",
+  "$seed",
+  "--width",
+  "$ancho",
+  "--height",
+  "$alto",
+  "--guidance",
+  "$guia"
+ ],
+ "bases_mflux": [
+  "krea-dev",
+  "schnell",
+  "dev"
+ ],
+ "entradas_requeridas": [],
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": true
+}

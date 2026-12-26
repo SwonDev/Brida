@@ -1,0 +1,30 @@
+{
+  "version_contrato": 1,
+  "job_id": "db86b845",
+  "tipo": "autopiloto",
+  "estado": "completado",
+  "paso": "completado",
+  "progreso": {
+    "hechos": 1,
+    "total": 1,
+    "unidad": "pasos"
+  },
+  "aplazado": null,
+  "vista_previa": null,
+  "salidas": [],
+  "hijos": [],
+  "plan_id": "111934f5e3294e72",
+  "huella": "sha256:a1d12d6daec6a0b7d5006e2279c8df8cdaa297b602b7a2424b2f4d0ff847e758",
+  "comprobacion": {
+    "estado": "coincide",
+    "ok": true,
+    "con_referencia": 1,
+    "sin_referencia": 0,
+    "distintos": []
+  },
+  "rollback": null,
+  "cancelable": false,
+  "error": null,
+  "modo": null,
+  "migracion": null
+}

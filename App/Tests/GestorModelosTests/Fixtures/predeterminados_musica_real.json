@@ -1,0 +1,67 @@
+{
+  "musica.txt2music": {
+    "modelo": "checkpoints/huggingface/ace_step_1.5_turbo_aio.safetensors",
+    "plantilla": "ace-step15-txt2music@v1",
+    "listo": true
+  },
+  "imagen.img2img": {
+    "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+    "plantilla": "sdxl-img2img@v1",
+    "listo": true
+  },
+  "imagen.inpaint": {
+    "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+    "plantilla": "sdxl-inpaint@v1",
+    "listo": true
+  },
+  "imagen.txt2img": {
+    "modelo": "hf:mflux-community/flux2-klein-4b-mflux-q4@794cd159538149ad9830848508c31f0ea7088e58",
+    "plantilla": "mflux-flux2@v1",
+    "listo": true
+  },
+  "video.img2vid": {
+    "modelo": "diffusion_models/huggingface/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "plantilla": "h3-i2v@v1",
+    "listo": true
+  },
+  "video.txt2vid": {
+    "modelo": "diffusion_models/huggingface/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "plantilla": "h3-t2v@v1",
+    "listo": true
+  },
+  "3d.img2splat": {
+    "modelo": null,
+    "plantilla": "idol-splat@v1",
+    "listo": false
+  },
+  "audio_voz.tts": {
+    "modelo": "hf:mlx-community/Kokoro-82M-bf16@a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+    "plantilla": "kokoro-tts@v1",
+    "listo": true
+  },
+  "audio_voz.clonacion": {
+    "modelo": "hf:mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16@a6eb4f68e4b056f1215157bb696209bc82a6db48",
+    "plantilla": "qwen3tts-clonacion@v1",
+    "listo": true
+  },
+  "audio_voz.conversion": {
+    "modelo": null,
+    "plantilla": "seedvc-conversion@v1",
+    "listo": false
+  },
+  "imagen.upscale": {
+    "modelo": "upscale_models/Upscaler/RealESRGAN_x4plus_anime_6B.safetensors",
+    "plantilla": "upscale-modelo@v1",
+    "listo": true
+  },
+  "audio_voz.stt": {
+    "modelo": "hf:mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16@9977a0f5c0fce8472083af92957497118adc412b",
+    "plantilla": "voxtral-stt@v1",
+    "listo": true
+  },
+  "musica.cover": {
+    "modelo": "checkpoints/huggingface/yue2_3b_int8_convrot.safetensors",
+    "plantilla": "yue2-cover@v1",
+    "listo": true
+  }
+}

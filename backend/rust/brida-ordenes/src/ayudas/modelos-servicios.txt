@@ -1,0 +1,22 @@
+Un servidor compartido por cada modelo del catálogo. Idempotente.
+
+Para cada modelo del catálogo resuelto por `rutas.CATALOGO`:
+- Le asigna un puerto ESTABLE (desde 8810; se guarda en servicios.json y no cambia).
+- Escribe el LaunchAgent `ai.gestor-modelos-app.modelo.<id>`, que ejecuta
+  `mcode-servidor --servir-modelo <id> --puerto <p>` con el motor que diga el catálogo.
+  No arranca al iniciar sesión ni se relanza solo: lo encienden el gestor (cuando un
+  harness pide el modelo) o el menú, y lo apaga `modelos-control reposo` sin uso.
+- Retira los LaunchAgents de modelos que ya no están (sin residuos).
+- No tumba un modelo en uso: un servicio sano y ocioso (puerto cerrado, o `/health` con cero
+  peticiones en vuelo y cero entradas KV activas) se recarga en el momento; solo se aplaza si
+  tiene trabajo en curso o no se puede probar su descanso (un error HTTP, un timeout o un JSON
+  roto con el puerto abierto). Un servicio que el usuario paró a propósito no se recarga ni se
+  vuelve a cargar hasta que lo vuelva a arrancar. El plist anterior se respalda para poder
+  restaurarlo. La recarga va verificada (bootout comprobado, espera a que el servicio salga,
+  bootstrap con reintentos y carga confirmada con launchctl print); si sigue fallando, restaura
+  el plist anterior y lo recarga, y el fallo queda registrado con su causa. Un plist
+  semánticamente equivalente (otro orden o formato) no provoca recarga. El cerrojo del servicio
+  evita recargar o descargar mientras un arranque está en curso.
+Después regenera el catálogo, que marca esos modelos como «compartido».
+
+Uso: modelos-servicios [--ver]

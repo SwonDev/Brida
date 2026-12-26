@@ -1,0 +1,12 @@
+{
+  "version_contrato": 1,
+  "accion": "cargar",
+  "estado": "preparado",
+  "cambios": [],
+  "efectos": [
+    "Cargar «qwen2.5-0.5b-instruct» (local; no escribe overrides)"
+  ],
+  "propagacion_remota": false,
+  "requiere_confirmacion": true,
+  "error": null
+}

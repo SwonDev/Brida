@@ -1,0 +1,21 @@
+{
+  "version_contrato": 1,
+  "job_id": "3a3d06ed",
+  "tipo": "identificar",
+  "estado": "fallido",
+  "paso": "fallido",
+  "progreso": {
+    "hechos": 273,
+    "unidad": "bytes",
+    "total": 273
+  },
+  "aplazado": null,
+  "vista_previa": null,
+  "salidas": [],
+  "resultado": null,
+  "cancelable": false,
+  "error": {
+    "codigo": "hash_no_coincide",
+    "mensaje": "el sha256 calculado no es el dado"
+  }
+}

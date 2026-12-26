@@ -1,0 +1,74 @@
+{
+ "id": "mflux-flux2",
+ "version": 1,
+ "motor": "mflux",
+ "binario": "mflux-generate-flux2",
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "familias": [
+  "flux2"
+ ],
+ "descripcion": "FLUX.2 Klein con MFLUX (MLX), destilado: guía fija en 1,0. Sin negativo.",
+ "admite_negativo": false,
+ "carpeta_modelo": null,
+ "modelo_oficial": {
+  "nombre": "FLUX.2 Klein 4B",
+  "archivo": "FLUX.2-klein-4B-mflux-4bit"
+ },
+ "medida": {
+  "modelo": "flux2-klein-4b-mflux-q4",
+  "chip": "Apple M5 Max",
+  "nucleos_gpu": 40,
+  "carga_s": 3.02,
+  "generacion_s": 9.57,
+  "pasos": 4,
+  "ancho": 768,
+  "alto": 768
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 50,
+   "defecto": 4
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ },
+ "orden": [
+  "--steps",
+  "$pasos",
+  "--seed",
+  "$seed",
+  "--width",
+  "$ancho",
+  "--height",
+  "$alto"
+ ],
+ "bases_mflux": [
+  "flux2-klein-base-4b",
+  "flux2-klein-base-9b",
+  "flux2-klein-9b-kv",
+  "flux2-klein-4b",
+  "flux2-klein-9b"
+ ],
+ "entradas_requeridas": [],
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": true
+}

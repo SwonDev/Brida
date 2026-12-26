@@ -1,0 +1,98 @@
+{
+ "version": 1,
+ "actualizado": "2026-12-13",
+ "nota": "Catálogo de la comparación ciega por perfil. Cada modelo lleva revisión (commit) y cuantización fijadas; la licencia que manda es la de los pesos originales. Los controles son Qwen3.8 Flash Next (texto, código y visión: su ficha declara multimodal) e Hy4 Flash (texto y código); los candidatos son las familias pequeñas actuales. Aquí no se descarga ni carga ningún peso.",
+ "perfiles": ["texto", "codigo", "vision"],
+ "modelos": [
+  {
+   "id": "qwen3.8-flash-next",
+   "rol": "control",
+   "nombre": "Qwen3.8 Flash Next",
+   "repositorio": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+   "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+   "cuantizacion": "Q2_0",
+   "motor": "magnitude",
+   "perfiles": ["texto", "codigo", "vision"],
+   "licencia": "Qwen-Community-1.0",
+   "licencia_origen": "Qwen/Qwen3.8-Flash-Next",
+   "licencia_fuente": "La ficha del original Qwen/Qwen3.8-Flash-Next declara license:other con license_name qwen-community-1.0; su LICENSE es la Qwen Community License 1.0, no Apache-2.0; manda el original, no la etiqueta apache-2.0 del repo GGUF comunitario.",
+   "mtp": {"estado": "declarado", "medido": false}
+  },
+  {
+   "id": "hy4-flash",
+   "rol": "control",
+   "nombre": "Hy4 Flash",
+   "repositorio": "Jundot/Hy4-flash-oQ4h-mtp",
+   "revision": "6255edf3c073313496b68b5b4405bc3837ec391a",
+   "cuantizacion": "oQ4h-mtp",
+   "motor": "omlx",
+   "perfiles": ["texto", "codigo"],
+   "licencia": "Tencent-Hy-License-1.0",
+   "licencia_origen": "Jundot/Hy4-flash-oQ4h-mtp",
+   "licencia_fuente": "La ficha del repo declara license:other con license_name tencent-hy-license; su LICENSE es la Tencent Hy License, Version 1.0, derivada de Apache 2.0 con términos comerciales para grandes servicios gestionados (MaaS).",
+   "mtp": {"estado": "activo", "medido": false}
+  },
+  {
+   "id": "kev-9b-8bit",
+   "rol": "candidato",
+   "nombre": "KEV 9B (8-bit)",
+   "repositorio": "mlx-community/kev-9b-8bit",
+   "revision": "9839a6437be08edb552f3afbc6016e1ff6164077",
+   "cuantizacion": "8bit",
+   "motor": "mlx",
+   "perfiles": ["texto", "codigo"],
+   "licencia": "Apache-2.0",
+   "licencia_origen": "jaredpalmer/kev-9b",
+   "licencia_fuente": "El README del repo de cuantización declara license:apache-2.0 y base_model jaredpalmer/kev-9b (base_model_relation: quantized); el repo base no trae archivo LICENSE, manda la ficha apache-2.0 del original.",
+   "mtp": {"estado": "ausente", "medido": false}
+  },
+  {
+   "id": "nanbeige4.3-3b-oq8e",
+   "rol": "candidato",
+   "nombre": "Nanbeige4.3 3B (oQ8e)",
+   "repositorio": "mlx-community/Nanbeige4.3-3B-oQ8e",
+   "revision": "cd9625f370381244ce95937add04ee2fbd9d3290",
+   "cuantizacion": "oQ8e",
+   "motor": "mlx",
+   "perfiles": ["texto", "codigo"],
+   "licencia": "Apache-2.0",
+   "licencia_origen": "Nanbeige/Nanbeige4.3-3B",
+   "licencia_fuente": "LICENSE del repo de cuantización leído (Apache License, Version 2.0); la base Nanbeige/Nanbeige4.3-3B declara apache-2.0.",
+   "mtp": {"estado": "ausente", "medido": false}
+  },
+  {
+   "id": "inkling-2-mini-oq3.5e",
+   "rol": "candidato",
+   "nombre": "Inkling 2 Mini (oQ3.5e)",
+   "repositorio": "mlx-community/Inkling-2-Mini-oQ3.5e",
+   "revision": "b480dce9eba1fd1ef2e67973e2f82d17795a1b43",
+   "cuantizacion": "oQ3.5e",
+   "motor": "mlx",
+   "perfiles": ["vision", "texto"],
+   "licencia": "Apache-2.0",
+   "licencia_origen": "thinkingmachines/Inkling-2-Mini",
+   "licencia_fuente": "El repo de cuantización no trae LICENSE ni etiqueta de licencia; manda el original thinkingmachines/Inkling-2-Mini, cuya ficha declara license:apache-2.0 con license_link a apache.org. Consta que la cuantización hereda esa licencia.",
+   "mtp": {"estado": "declarado", "medido": false}
+  },
+  {
+   "id": "kat-coder-v2.5-dev-mxfp4",
+   "rol": "candidato",
+   "nombre": "KAT-Coder V2.5 Dev (MLX mxfp4)",
+   "repositorio": "majentik/KAT-Coder-V2.5-Dev-MLX-MXFP4",
+   "revision": "bd2947a733955e45ea44fa4ce345e0665438b701",
+   "cuantizacion": "mxfp4",
+   "motor": "mlx",
+   "perfiles": ["codigo"],
+   "licencia": "Apache-2.0",
+   "licencia_origen": "Kwaipilot/KAT-Coder-V2.5-Dev",
+   "licencia_fuente": "El README del repo de cuantización declara license:apache-2.0 y base_model Kwaipilot/KAT-Coder-V2.5-Dev; la base declara apache-2.0.",
+   "mtp": {"estado": "ausente", "medido": false}
+  }
+ ],
+ "variantes_no_catalogables": [
+  {
+   "repositorio": "mlx-community/KAT-Coder-V2.5-Dev-MLX-mxfp4",
+   "motivo": "El repo no publica pesos (solo .gitattributes); no se cataloga ni se recomienda esa variante. La cuantización publicada de KAT-Coder-V2.5-Dev que sí trae pesos es majentik/KAT-Coder-V2.5-Dev-MLX-MXFP4 (apache-2.0), incluida arriba."
+  }
+ ]
+}

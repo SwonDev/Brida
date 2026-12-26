@@ -1,0 +1,102 @@
+{
+  "version_contrato": 1,
+  "estado": "preparado",
+  "modelo": "checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+  "clase": "SDXL",
+  "modo": "checkpoint",
+  "flujo": "sdxl-txt2img",
+  "exacto": true,
+  "necesarios": [
+    {
+      "rol": "codificador_l",
+      "carpeta": "text_encoders",
+      "nombre": "clip_l.safetensors",
+      "instalado": "text_encoders/clip_l.safetensors",
+      "equivalente": false
+    },
+    {
+      "rol": "codificador_g",
+      "carpeta": "text_encoders",
+      "nombre": "clip_g.safetensors",
+      "repo": "Comfy-Org/clip",
+      "ruta": "clip_g.safetensors",
+      "rama": "main",
+      "flujo": "sdxl-txt2img"
+    },
+    {
+      "rol": "vae",
+      "carpeta": "vae",
+      "nombre": "sdxl_vae.safetensors",
+      "repo": "Comfy-Org/sdxl-vae",
+      "ruta": "sdxl_vae.safetensors",
+      "rama": "main",
+      "flujo": "sdxl-txt2img"
+    }
+  ],
+  "faltan": [
+    {
+      "rol": "codificador_g",
+      "carpeta": "text_encoders",
+      "nombre": "clip_g.safetensors",
+      "repo": "Comfy-Org/clip",
+      "ruta": "clip_g.safetensors",
+      "rama": "main",
+      "flujo": "sdxl-txt2img"
+    },
+    {
+      "rol": "vae",
+      "carpeta": "vae",
+      "nombre": "sdxl_vae.safetensors",
+      "repo": "Comfy-Org/sdxl-vae",
+      "ruta": "sdxl_vae.safetensors",
+      "rama": "main",
+      "flujo": "sdxl-txt2img"
+    }
+  ],
+  "planes": [
+    {
+      "plan_id": "b29-sdxl-text_encoders",
+      "huella": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "repo": "Comfy-Org/clip",
+      "archivo": "clip_g.safetensors",
+      "carpeta": "text_encoders",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 1336725504,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "plan_id": "b29-sdxl-vae",
+      "huella": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "repo": "Comfy-Org/sdxl-vae",
+      "archivo": "sdxl_vae.safetensors",
+      "carpeta": "vae",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 335544320,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "bytes": 1672269824,
+  "grupo_id": "dddddddddddddddd",
+  "plantillas": [
+    "sdxl-txt2img"
+  ],
+  "efectos": [
+    "descarga 2 componentes (1,6 GiB) a la caché de HF del almacén local, cada uno con su sha256 del Hub verificado",
+    "los enlaza en su carpeta de ComfyUI con su .hf.json (procedencia)"
+  ],
+  "confirmacion": {
+    "requerida": true,
+    "huella": "sha256:b288c5dc0164f72de6db0879b27e2f7b802275f444dd726740a9e6c779bf5c5f",
+    "confirmado": false
+  },
+  "trabajos": [],
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "hf"
+    ]
+  },
+  "lee_llavero": true,
+  "error": null,
+  "motivo": null
+}

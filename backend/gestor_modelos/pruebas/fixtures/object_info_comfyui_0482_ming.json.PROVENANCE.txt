@@ -1,0 +1,32 @@
+Fixture de /object_info (ComfyUI v0.48.2) — los 14 nodos que usa la plantilla ming02-txt2img@v1.
+
+Qué es: la forma que el endpoint /object_info de ComfyUI da a cada clase de nodo del flujo Ming 0.2,
+para que `generar.problemas_de_plantillas` inspeccione la plantilla sin arrancar el motor.
+
+De dónde sale (captura en vivo, no reconstrucción por AST): se arrancó el runtime instalado de
+ComfyUI v0.48.2 (`~/AI/runtimes/comfyui/v0.48.2/ComfyUI/main.py`) de forma aislada y se capturó el
+`/object_info` real, del que se extrajeron los 14 nodos de la plantilla:
+- runtime: v0.48.2 (el instalado; `comfyui_version.py` → `__version__ = "0.48.2"`).
+- arranque aislado: `--listen 127.0.0.1 --port <alto al azar> --cpu --offline --disable-all-custom-nodes
+  --disable-assets --disable-metadata --database-url sqlite:///:memory: --disable-auto-launch`, con
+  HOME, TMPDIR, base, models, output, input, temp y user-dir bajo el temporal de la repo (nunca el HOME
+  real), y sin credenciales ni red (`env -i`, `HF_HUB_OFFLINE=1`). El servidor se cerró por su PID.
+- fecha: 13-12-2026. El `/object_info` devolvió 710 nodos; aquí van los 14 de la plantilla.
+
+Por qué v0.48.2 y no 0.48.0: Brida sirve el runtime instalado (v0.48.2), así que el object_info de
+referencia es el de esa versión (decisión tomada al preparar la prueba). El registro de motores fija
+`version_fijada: "0.48.0"`; ese detalle de registro queda aparte.
+
+Notas de fidelidad de la captura:
+- `unet_name` y `clip_name` vienen vacíos (`[[]]`): en una captura aislada no hay modelos instalados que
+  enumerar. No afecta a la inspección, porque la plantilla rellena esos cargadores con placeholders
+  (`$modelo`, `$codificador`, `$vae`) y `problemas_de_plantillas` no comprueba las opciones de los valores
+  que empiezan por «$». `vae_name` trae `pixel_space`, que `VAELoader.vae_list` añade siempre.
+- `ModelAttentionBackend` solo ofrece `pytorch attention`: «comfy kitchen attention» (atención INT8
+  cuantizada) existe solo en GPUs Nvidia y AMD (`COMFY_KITCHEN_INT8_ATTENTION_IS_AVAILABLE` es falso en
+  Apple Silicon), así que en este runtime la única opción válida es `pytorch attention`.
+- Los nodos V3 se serializan como los emite el runtime (`add_to_dict_v1`): `SaveImageAdvanced` trae su
+  DynamicCombo `format` (png/exr/avif) con sus sub-opciones anidadas (`bit_depth`, `input_color_space`,
+  `channels` con defecto «auto»); `ModelAttentionBackend` trae `model` + `attention` (COMBO).
+- Las listas de carpeta de una captura en vivo enumeran lo instalado en el momento; aquí, al no haber
+  modelos, salen vacías salvo `pixel_space`. Es el estado fiel del runtime aislado.

@@ -1,0 +1,9 @@
+{
+  "version_contrato": 1,
+  "objetivo": {
+    "tipo": "motor",
+    "id": "llamacpp"
+  },
+  "registros": [],
+  "error": null
+}

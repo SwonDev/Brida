@@ -1,0 +1,71 @@
+{
+ "avisos": {
+  "pruebas_pesadas:agotado:h3video": {
+   "texto": "«MiniMax H3 texto a vídeo con audio (int8, guardado en galería)» no se completó tras 2 intentos (apareció trabajo ajeno (agente o worker): se libera la máquina); no se reintenta solo. Revisar a mano.",
+   "desde": 1796039415.1297941,
+   "severidad": "aviso",
+   "origen": "pruebas_pesadas",
+   "accion": "reintentar:h3video"
+  },
+  "pruebas_pesadas:recarga:inkling-2-mini": {
+   "texto": "El chat inkling-2-mini no volvió a responder: LM Studio está instalado, pero su servidor no responde. Use «Recargar».",
+   "desde": 1796039420.5,
+   "severidad": "aviso",
+   "origen": "pruebas_pesadas",
+   "accion": "recargar:inkling-2-mini"
+  },
+  "disco-externo:espacio": {
+   "texto": "El almacenamiento de DiscoExterno no responde a tiempo: puede estar lento o desconectado. Revisa su conexión y vuelve a intentarlo.",
+   "desde": 1796039428.4,
+   "severidad": "aviso",
+   "origen": "vigilante"
+  },
+  "discotrabajo:disco": {
+   "texto": "DiscoTrabajo no responde: lo guardado allí no está disponible por ahora",
+   "desde": 1796039430.2,
+   "severidad": "aviso",
+   "origen": "vigilante"
+  },
+  "colgado:omp": {
+   "texto": "omp: tras agotar los reinicios de una hora, el motor que fijaste sigue fallando; lo he apagado. No encuentro una alternativa segura que pueda usar ahora.",
+   "desde": 1796039444.9,
+   "severidad": "aviso",
+   "origen": "vigilante"
+  },
+  "comparativa:programada:llamacpp:2026-11-30": {
+   "texto": "Comparativa programada para hy4-flash, inkling-2-mini, qwen2.5-0.5b-instruct: llamacpp b12855. Se ejecutará en la próxima ventana ociosa y el mejor motor se elige solo.",
+   "desde": 1796038828.002242,
+   "severidad": "info",
+   "origen": "comparativa",
+   "tipo": "programada"
+  }
+ },
+ "historial_avisos": [
+  {
+   "id": "comparativa:programada:llamacpp:2026-11-30",
+   "texto": "Comparativa programada para hy4-flash, inkling-2-mini, qwen2.5-0.5b-instruct: llamacpp b12858. Se ejecutará en la próxima ventana ociosa.",
+   "desde": 1796042881.4522188,
+   "severidad": "info",
+   "origen": "comparativa",
+   "tipo": "programada"
+  },
+  {
+   "id": "comparativa:resultado:inkling-2-mini:2026-11-29",
+   "texto": "Comparativa de inkling-2-mini terminada sin cambio: mtplx y omlx empatan en la matriz de contexto.",
+   "desde": 1796035600.0,
+   "severidad": "info",
+   "origen": "comparativa",
+   "tipo": "resultado"
+  },
+  {
+   "id": "pruebas_pesadas:sesion:qwen2.5-0.5b-instruct:2026-11-29",
+   "texto": "Prueba pesada de qwen2.5-0.5b-instruct medida: 42 tok/s con llama.cpp.",
+   "desde": 1796034600.0,
+   "severidad": "info",
+   "origen": "pruebas_pesadas",
+   "tipo": "sesion"
+  }
+ ],
+ "ultima": 1796039476.739292,
+ "sueltos": []
+}

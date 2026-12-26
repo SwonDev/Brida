@@ -1,0 +1,56 @@
+{
+ "version_contrato": 1,
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "motor_id": "mflux",
+ "plantilla": {
+  "id": "mflux-flux2",
+  "version": 1,
+  "sha256": "eff8a35322f48e750296366dbf417098af369539470693f29a862b5067000aec"
+ },
+ "modelo": {
+  "id": "hf:mflux-community/flux2-klein-4b-mflux-q4@794cd159538149ad9830848508c31f0ea7088e58",
+  "sha256": null,
+  "revision": "794cd159538149ad9830848508c31f0ea7088e58",
+  "familia": "flux2",
+  "base": null,
+  "bytes": 4619702626
+ },
+ "prompt": "canario-b20-7acc20f13f18, a lighthouse on a cliff at sunset, oil painting",
+ "negativo": "",
+ "parametros": {
+  "ancho": 768,
+  "alto": 768,
+  "pasos": 4,
+  "seed": 424242
+ },
+ "loras": [],
+ "entradas": [],
+ "contenido_adultos": true,
+ "salidas": [
+  {
+   "ruta": "/Volumes/DiscoTrabajo/AI/generaciones/imagen/2026-11-24/3db6209c/salida.png",
+   "mime": "image/png",
+   "bytes": 1101894,
+   "sha256": "15f41e7bce873b18b03f43dabba3ee57cfd50c0aa5b440c9f8f8c324f271322d"
+  }
+ ],
+ "duracion_s": 16.1,
+ "metricas": {
+  "tipo": "imagen",
+  "duracion_s": 16.12,
+  "arranque_s": 0.0,
+  "carga_s": 4.02,
+  "generacion_s": 12.09,
+  "pasos": 4,
+  "segundos_por_paso": 3.022,
+  "imagenes": 1,
+  "segundos_por_imagen": 16.11,
+  "imagenes_por_s": 0.0621,
+  "resolucion": "768x768",
+  "motor": "mflux",
+  "motor_version": "0.24.0"
+ },
+ "motor_version": "0.24.0",
+ "terminada": "2026-12-01 14:42:19"
+}

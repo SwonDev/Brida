@@ -1,0 +1,31 @@
+{
+  "schema": "brida.suministro/v1",
+  "id": "mlx-audio",
+  "resolver": {
+    "tipo": "pypi",
+    "repo": "Neywa-Labs/mlx-audio",
+    "tag": "v0.6.12",
+    "commit": "1e3eb780dc1f35913170c174988257a244d13246",
+    "version": "0.6.12"
+  },
+  "artefacto": {
+    "url": "https://files.pythonhosted.org/packages/62/5d/f07c5e5a0206e8d24609fe3449e3e0970c8b48ac1bfd8b600a58277370dc/mlx_audio-0.6.12-py3-none-any.whl",
+    "sha256_asset": "9de18c5223cd2ee0aa37c57f7e4cbee0bb856fe0f259ce66fc04a55e406ca310",
+    "bytes": 3228787,
+    "formato": "wheel",
+    "nombre": "mlx_audio-0.6.12-py3-none-any.whl"
+  },
+  "lock": {
+    "ruta": "datos/suministro/locks/mlx-audio.txt",
+    "sha256": "2f3a5507579394d64e0c0c870380853158b313d706e3bc8e6dbbb8d32749282b"
+  },
+  "sbom": {
+    "ruta": "datos/suministro/sbom/mlx-audio.cdx.json"
+  },
+  "licencia": "MIT",
+  "raiz": {
+    "paquete": "mlx-audio",
+    "version": "0.6.12",
+    "en_lock": true
+  }
+}

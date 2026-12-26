@@ -1,0 +1,105 @@
+{
+ "qwegn": {
+  "instalada": "0.47.0",
+  "publicada": "0.47.0",
+  "comprobado": "2026-12-10 15:31:31",
+  "resultado": "al día",
+  "prueba": "sensenova-loop-9b: cargó en 24 s y generó 48 tokens a 36 tok/s"
+ },
+ "strata": {
+  "instalada": "0.1.70",
+  "publicada": "0.1.70",
+  "comprobado": "2026-12-10 16:40:10",
+  "resultado": "al día",
+  "prueba": "qwen3.8-flash-next: cargó en 20 s y generó 48 tokens a 46 tok/s"
+ },
+ "omlx": {
+  "instalada": "0.8.4",
+  "publicada": "0.8.4",
+  "comprobado": "2026-12-10 16:40:04",
+  "resultado": "al día",
+  "prueba": "qwen2.5-0.5b-instruct-4bit: cargó en 38 s y generó 48 tokens a 124 tok/s",
+  "anterior": "0.8.3",
+  "ubicacion": "/Volumes/DiscoTrabajo/AI/runtimes"
+ },
+ "mtplx": {
+  "instalada": "2.13.3",
+  "prueba": "inkling-2-mini: cargó en 55 s y generó 48 tokens a 32 tok/s",
+  "resultado": "probado con un modelo real",
+  "comprobado": "2026-12-07 16:32:56",
+  "probada": "2.13.3:0547ff4f869e6d9d",
+  "probada_en": 1796661176.816519
+ },
+ "atomic": {
+  "publicada": null,
+  "comprobado": "2026-12-10 16:40:11",
+  "resultado": "al día (experimental, commit e110381)",
+  "instalada": "rama-e110381",
+  "prueba": "inkling-2-mini: cargó en 3 s y generó 256 tokens a 51 tok/s"
+ },
+ "splash": {
+  "instalada": "1.7.4",
+  "publicada": "1.7.4",
+  "resultado": "bloqueado: #735 sigue abierto; bloqueo previo: sin corrección confirmada",
+  "comprobado": "2026-12-10 16:40:13"
+ },
+ "ollama": {
+  "publicada": null,
+  "comprobado": "2026-12-10 15:31:39",
+  "resultado": "al día",
+  "instalada": "v0.40.19",
+  "prueba": "inkling-2-mini: cargó en 63 s y generó 256 tokens a 12 tok/s"
+ },
+ "megakernel": {
+  "publicada": null,
+  "comprobado": "2026-12-10 16:40:13",
+  "resultado": "al día (experimental, commit 95e315c)",
+  "instalada": "c-95e315c",
+  "prueba": "inkling-2-mini: cargó en 42 s y generó 256 tokens a 100 tok/s; [tope-wired] pedido 107.5 GiB, aplicado 40.0 GiB"
+ },
+ "mflux": {
+  "instalada": "0.24.0",
+  "publicada": "0.24.0",
+  "comprobado": "2026-12-10 16:40:19"
+ },
+ "comfyui": {
+  "instalada": "v0.46.0",
+  "publicada": "v0.46.0",
+  "comprobado": "2026-12-10 16:40:16"
+ },
+ "mlx-audio": {
+  "instalada": "0.6.8",
+  "publicada": "0.6.8",
+  "comprobado": "2026-12-10 16:40:20"
+ },
+ "idol-sdk": {
+  "instalada": "c-8db7003",
+  "publicada": "c-8db7003",
+  "comprobado": "2026-12-10 16:40:24"
+ },
+ "haru-mlx": {
+  "instalada": "c-7fe6b76",
+  "publicada": "c-7fe6b76",
+  "comprobado": "2026-12-10 16:40:25"
+ },
+ "seed-vc": {
+  "instalada": "c-51383ef",
+  "publicada": "c-51383ef",
+  "comprobado": "2026-12-10 16:40:26"
+ },
+ "mlx-vlm": {
+  "instalada": "0.8.1",
+  "publicada": "0.8.1",
+  "comprobado": "2026-12-10 16:40:14"
+ },
+ "llamacpp-prism": {
+  "instalada": "prism-b12178-03ec600",
+  "publicada": "prism-b12178-03ec600",
+  "comprobado": "2026-12-10 16:40:27"
+ },
+ "acestep": {
+  "instalada": "v0.1.8",
+  "publicada": "v0.1.8",
+  "comprobado": "2026-12-10 16:40:22"
+ }
+}

@@ -1,0 +1,7 @@
+mlx>=0.32; sys_platform == 'darwin' and platform_machine == 'arm64'
+numpy
+safetensors
+tokenizers
+aiohttp
+jinja2
+huggingface-hub

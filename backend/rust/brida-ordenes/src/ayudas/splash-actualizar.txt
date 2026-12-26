@@ -1,0 +1,8 @@
+Mantiene Splash (incoai/splash), motor de chat, en su última versión estable, solo y con vuelta atrás.
+
+Consulta las versiones publicadas en GitHub, descarga la última, comprueba su huella y la pone como activa; la anterior se
+conserva. Nada automático la retiene: solo una fijación de la persona, que lo haya desinstalado o que use una versión suya.
+Si la nueva no arranca o no contesta con un modelo de la persona, sigue la que funcionaba y se reintenta en la pasada
+siguiente. Los modelos en marcha no se tocan. La lógica y las pruebas viven en gestor_modelos/splash_automatico.py.
+
+Uso: splash-actualizar [--estado|--forzar]

@@ -1,0 +1,50 @@
+{
+ "sin_sesion": {
+  "version_contrato": 1,
+  "error": null,
+  "estado": "rota",
+  "acciones": [
+   "reparar"
+  ]
+ },
+ "trabajando": {
+  "version_contrato": 1,
+  "error": null,
+  "estado": "trabajando",
+  "acciones": [
+   "cancelar"
+  ],
+  "sesion": {
+   "app": {
+    "bundle_id": "com.ejemplo.correo",
+    "nombre": "Correo"
+   },
+   "desde": "2026-12-22T17:51:35Z",
+   "accion": {
+    "tipo": "pulsar",
+    "nombre": "Siguiente"
+   }
+  }
+ },
+ "archivo": {
+  "version_contrato": 1,
+  "pid": 22027,
+  "driver": "/private/tmp/tmptqlpcupy/cua-driver",
+  "inicio": 5203582527626,
+  "supervisor": {
+   "pid": 46189,
+   "inicio": 5203579154263
+  },
+  "carpeta": "/private/tmp/mac-jlswwtef",
+  "enchufe": "/private/tmp/mac-jlswwtef/s",
+  "app": {
+   "bundle_id": "com.ejemplo.correo",
+   "nombre": "Correo"
+  },
+  "desde": "2026-12-22T17:51:35Z",
+  "accion": {
+   "tipo": "pulsar",
+   "nombre": "Siguiente"
+  }
+ }
+}

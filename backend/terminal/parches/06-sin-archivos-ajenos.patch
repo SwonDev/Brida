@@ -1,0 +1,71 @@
+Que Brida no abra nunca un archivo que nombre un programa.
+
+El protocolo de imágenes de kitty deja decir «la imagen está en esta ruta», y el panel la leía con los permisos de Brida, que pueden
+ser más que los del programa. Las lee la sesión y manda la imagen ya hecha; aquí se cierra lo que Tern no releva: las consultas y los
+fotogramas de una animación.
+
+diff --git a/lib/term/src/graphics/media.rs b/lib/term/src/graphics/media.rs
+index ef37bde..ec939fb 100644
+--- a/lib/term/src/graphics/media.rs
++++ b/lib/term/src/graphics/media.rs
+@@ -9,6 +9,7 @@
+ use std::{
+ 	io::{Read, Seek, SeekFrom},
+ 	path::{Path, PathBuf},
++	sync::atomic::{AtomicBool, Ordering},
+ };
+ 
+ use stencil_image::{Bitmap, Format, Limits};
+@@ -63,6 +64,16 @@ pub fn decode_png(data: &[u8]) -> Result<Bitmap, (Code, String)> {
+ 	})
+ }
+ 
++/// Whether no screen of this process reads the files programs name.
++static REFUSED: AtomicBool = AtomicBool::new(false);
++
++/// From now on no screen of this process opens a file, temporary file or
++/// shared memory object a program names: for a mirror, whose host reads them
++/// and relays the images, and which may be allowed more than the program is.
++pub fn refuse_media() {
++	REFUSED.store(true, Ordering::Relaxed);
++}
++
+ /// Read the data of a file, temporary file or shared memory object medium.
+ ///
+ /// `name` is the payload of the command interpreted as a path. `size` and
+@@ -80,6 +91,9 @@ pub fn read_medium(
+ 	size: u32,
+ 	limit: usize,
+ ) -> Result<Vec<u8>, (Code, String)> {
++	if REFUSED.load(Ordering::Relaxed) {
++		return Err((Code::EInval, "not read here".to_owned()));
++	}
+ 	match kind {
+ 		Transmission::Shm => read_shm(name, offset, size, limit),
+ 		Transmission::File | Transmission::TempFile => {
+diff --git a/lib/term/src/graphics/mod.rs b/lib/term/src/graphics/mod.rs
+index 22708e9..979d03c 100644
+--- a/lib/term/src/graphics/mod.rs
++++ b/lib/term/src/graphics/mod.rs
+@@ -22,6 +22,8 @@ use std::sync::Arc;
+ use stencil_color::{Rgba, Rgba8};
+ use stencil_encoding::base64;
+ 
++pub use media::refuse_media;
++
+ pub use self::{
+ 	command::ParseError,
+ 	placeholder::{PLACEHOLDER_CHAR, PlaceholderSpan, diacritic_number, placeholders_in_row},
+diff --git a/lib/term/src/lib.rs b/lib/term/src/lib.rs
+index 7400986..9f8cd51 100644
+--- a/lib/term/src/lib.rs
++++ b/lib/term/src/lib.rs
+@@ -73,7 +73,7 @@ pub use self::{
+ 	graphics::{
+ 		CellSize, Ctx, Graphics, ImageView, Outcome, PLACEHOLDER_CHAR, ParseError, PlaceholderSpan,
+ 		PlacementView, RelayedImage, Scroll, Upload, UploadState, diacritic_number,
+-		placeholders_in_row,
++		placeholders_in_row, refuse_media,
+ 	},
+ 	keys::{
+ 		Key, KeyAction, KeyEvent, Keypad, Media, ModifierKey, encode_key, encode_other_key,

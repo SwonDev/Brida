@@ -1,0 +1,172 @@
+{
+  "version_contrato": 1,
+  "capturado": "2026-11-25T17:44:50Z",
+  "volumen_montado": true,
+  "planes": [
+    {
+      "plan_id": "075592f8c30843a7",
+      "objetivo": {
+        "tipo": "migracion",
+        "id": "runtimes-a-nvme"
+      },
+      "estado": "obsoleto",
+      "huella": "sha256:eddc92c52577e93b8fee83cb6d4015ca61046172ee7dc05bfa412c64cd48d7d5",
+      "vigente": false,
+      "ensayo": "ok"
+    },
+    {
+      "plan_id": "111934f5e3294e72",
+      "objetivo": {
+        "tipo": "modelo",
+        "id": "qwen2.5-0.5b-instruct"
+      },
+      "estado": "listo",
+      "huella": "sha256:a1d12d6daec6a0b7d5006e2279c8df8cdaa297b602b7a2424b2f4d0ff847e758",
+      "vigente": false,
+      "ensayo": null
+    },
+    {
+      "plan_id": "2c812f4545664953",
+      "objetivo": {
+        "tipo": "migracion",
+        "id": "runtimes-a-nvme"
+      },
+      "estado": "obsoleto",
+      "huella": "sha256:eddc92c52577e93b8fee83cb6d4015ca61046172ee7dc05bfa412c64cd48d7d5",
+      "vigente": false,
+      "ensayo": null
+    },
+    {
+      "plan_id": "2d7c1f5506df4d15",
+      "objetivo": {
+        "tipo": "modelo",
+        "id": "civitai:28907"
+      },
+      "estado": "listo",
+      "huella": "sha256:c4cb2f9a5263d72d33f00162c475b5fa9ef0841635dca6f17293ad69d6204617",
+      "vigente": false,
+      "ensayo": null
+    },
+    {
+      "plan_id": "4b2d9dffe2e34003",
+      "objetivo": {
+        "tipo": "modelo",
+        "id": "civitai:28907"
+      },
+      "estado": "listo",
+      "huella": "sha256:c4cb2f9a5263d72d33f00162c475b5fa9ef0841635dca6f17293ad69d6204617",
+      "vigente": false,
+      "ensayo": null
+    },
+    {
+      "plan_id": "794bd4adca5e4b1e",
+      "objetivo": {
+        "tipo": "modelo",
+        "id": "hf:mlx-community/Qwen2.5-0.5B-Instruct-4bit"
+      },
+      "estado": "bloqueado",
+      "huella": "sha256:95011b0192cf97b137b66e7f8e57cd34ae5772696e1e7c6089a4b300e7d341ce",
+      "vigente": false,
+      "ensayo": null
+    },
+    {
+      "plan_id": "7ab4fc2c5b674948",
+      "objetivo": {
+        "tipo": "modelo",
+        "id": "hf:mlx-community/Qwen2.5-0.5B-Instruct-4bit"
+      },
+      "estado": "bloqueado",
+      "huella": "sha256:95011b0192cf97b137b66e7f8e57cd34ae5772696e1e7c6089a4b300e7d341ce",
+      "vigente": false,
+      "ensayo": null
+    },
+    {
+      "plan_id": "964651918fe84062",
+      "objetivo": {
+        "tipo": "migracion",
+        "id": "runtimes-a-nvme"
+      },
+      "estado": "obsoleto",
+      "huella": "sha256:eddc92c52577e93b8fee83cb6d4015ca61046172ee7dc05bfa412c64cd48d7d5",
+      "vigente": false,
+      "ensayo": null
+    },
+    {
+      "plan_id": "dc42c71fcdf14000",
+      "objetivo": {
+        "tipo": "modelo",
+        "id": "hf:mlx-community/embeddinggemma-2-bf16"
+      },
+      "estado": "bloqueado",
+      "huella": "sha256:8d1a58eae56abbc22c43ff19994862f56a462aa57f4a9b90844edaba5e3d1ecf",
+      "vigente": false,
+      "ensayo": null
+    },
+    {
+      "plan_id": "fedf176a5202413d",
+      "objetivo": {
+        "tipo": "modelo",
+        "id": "qwen2.5-0.5b-instruct"
+      },
+      "estado": "listo",
+      "huella": "sha256:a1d12d6daec6a0b7d5006e2279c8df8cdaa297b602b7a2424b2f4d0ff847e758",
+      "vigente": false,
+      "ensayo": null
+    }
+  ],
+  "trabajos": [
+    {
+      "job_id": "437363bf",
+      "estado": "completado",
+      "paso": "ensayo 3 de 3: copia y comprobación de mlx-audio",
+      "objetivo": {
+        "tipo": "migracion",
+        "id": "runtimes-a-nvme"
+      }
+    },
+    {
+      "job_id": "d62e7624",
+      "estado": "completado",
+      "paso": "motor 1 de 3: esperando a que nadie use un modelo para probar comfyui (hay modelos respondiendo: Hy4 Flash)",
+      "objetivo": {
+        "tipo": "migracion",
+        "id": "runtimes-a-nvme"
+      }
+    },
+    {
+      "job_id": "e9c24629",
+      "estado": "completado",
+      "paso": "motor 1 de 3: prueba de comfyui desde DiscoTrabajo",
+      "objetivo": {
+        "tipo": "migracion",
+        "id": "runtimes-a-nvme"
+      }
+    },
+    {
+      "job_id": "bd9e3371",
+      "estado": "completado",
+      "paso": "completado",
+      "objetivo": {
+        "tipo": "migracion",
+        "id": "runtimes-a-nvme"
+      }
+    },
+    {
+      "job_id": "db86b845",
+      "estado": "completado",
+      "paso": "completado",
+      "objetivo": {
+        "tipo": "modelo",
+        "id": "qwen2.5-0.5b-instruct"
+      }
+    }
+  ],
+  "intentos_fallidos": [],
+  "migraciones_pendientes": [],
+  "ubicaciones": {
+    "comfyui": "nvme",
+    "mflux": "nvme",
+    "mlx-audio": "nvme"
+  },
+  "error": null
+}

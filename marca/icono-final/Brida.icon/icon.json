@@ -1,0 +1,44 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.04314,0.43137,0.46667,1.00000"
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "Banda.png",
+          "name": "Banda"
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.18
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name": "Pilares.png",
+          "name": "Pilares"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.12
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

@@ -1,0 +1,222 @@
+{
+ "id": "wan22-5b-t2v",
+ "version": 1,
+ "motor": "comfyui",
+ "carpeta_modelo": "diffusion_models",
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": true,
+ "lora_clase": "LoraLoaderModelOnly",
+ "nodo_checkpoint": "1",
+ "entradas_requeridas": [],
+ "tipo": "video",
+ "modo": "txt2vid",
+ "familias": [
+  "wan22_5b"
+ ],
+ "fps": 24,
+ "descripcion": "Wan 2.2 TI2V-5B: texto a vídeo (24 fps), como el flujo oficial video_wan2_2_5B_ti2v de ComfyUI. Wan 2.2 A14B (dos modelos de ruido alto y bajo) no entra en esta plantilla.",
+ "admite_negativo": true,
+ "componentes": {
+  "codificador": {
+   "carpeta": "text_encoders",
+   "oficiales": [
+    "umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+   ],
+   "te_modelo": "T5_XXL"
+  },
+  "vae": {
+   "carpeta": "vae",
+   "oficiales": [
+    "wan2.2_vae.safetensors"
+   ],
+   "firma_forma": "00849e486326e1690717c822"
+  }
+ },
+ "modelo_oficial": {
+  "nombre": "Wan 2.2 5B",
+  "archivo": "wan2.2_ti2v_5B_fp16.safetensors"
+ },
+ "medida": {
+  "modelo": "wan2.2_ti2v_5B_fp16.safetensors",
+  "chip": "Apple M5 Max",
+  "nucleos_gpu": 40,
+  "carga_s": 55.8,
+  "generacion_s": 317.36,
+  "pasos": 20,
+  "ancho": 1280,
+  "alto": 704,
+  "fotogramas": 49,
+  "guia": 5.0
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 1280,
+   "multiplo": 32,
+   "defecto": 1280
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 1280,
+   "multiplo": 32,
+   "defecto": 704
+  },
+  "fotogramas": {
+   "tipo": "entero",
+   "min": 5,
+   "max": 121,
+   "rejilla": [
+    1,
+    4
+   ],
+   "defecto": 121
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 50,
+   "defecto": 20
+  },
+  "guia": {
+   "tipo": "real",
+   "min": 1.0,
+   "max": 10.0,
+   "defecto": 5.0
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ },
+ "grafo": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "$modelo",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "ModelSamplingSD3",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "shift": 8.0
+   }
+  },
+  "3": {
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "$codificador",
+    "type": "wan",
+    "device": "default"
+   }
+  },
+  "4": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$vae"
+   }
+  },
+  "5": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "$prompt",
+    "clip": [
+     "3",
+     0
+    ]
+   }
+  },
+  "6": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "$negativo",
+    "clip": [
+     "3",
+     0
+    ]
+   }
+  },
+  "7": {
+   "class_type": "Wan22ImageToVideoLatent",
+   "inputs": {
+    "vae": [
+     "4",
+     0
+    ],
+    "width": "$ancho",
+    "height": "$alto",
+    "length": "$fotogramas",
+    "batch_size": 1
+   }
+  },
+  "8": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "2",
+     0
+    ],
+    "positive": [
+     "5",
+     0
+    ],
+    "negative": [
+     "6",
+     0
+    ],
+    "latent_image": [
+     "7",
+     0
+    ],
+    "seed": "$seed",
+    "steps": "$pasos",
+    "cfg": "$guia",
+    "sampler_name": "uni_pc",
+    "scheduler": "simple",
+    "denoise": 1.0
+   }
+  },
+  "9": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "8",
+     0
+    ],
+    "vae": [
+     "4",
+     0
+    ]
+   }
+  },
+  "10": {
+   "class_type": "CreateVideo",
+   "inputs": {
+    "images": [
+     "9",
+     0
+    ],
+    "fps": 24.0
+   }
+  },
+  "11": {
+   "class_type": "SaveVideo",
+   "inputs": {
+    "video": [
+     "10",
+     0
+    ],
+    "filename_prefix": "$prefijo",
+    "format": "mp4",
+    "format.codec": "auto"
+   }
+  }
+ },
+ "flujo_oficial": "video_wan2_2_5B_ti2v"
+}

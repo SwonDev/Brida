@@ -1,0 +1,68 @@
+{
+  "version_contrato": 1,
+  "job_id": "d26025cf",
+  "tipo": "benchmark",
+  "estado": "completado",
+  "progreso": {
+    "hechos": 0,
+    "total": 4,
+    "unidad": "medidas"
+  },
+  "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": "local: sin red ni coste de API"
+  },
+  "lee_llavero": false,
+  "propagacion": {
+    "automatizacion": null,
+    "estado": "no_aplica",
+    "destinos": [],
+    "iniciada_por_app": false
+  },
+  "cancelable": false,
+  "error": null,
+  "benchmark": {
+    "modelo": "smollm2-135m-instruct",
+    "motor": "llamacpp",
+    "medidas": [
+      "ttft",
+      "prefill",
+      "decode",
+      "memoria"
+    ]
+  },
+  "resultado": {
+    "ttft_s": null,
+    "prefill_tok_s": null,
+    "prefill_por_longitud": {},
+    "decode_tok_s": null,
+    "memoria_gib": null,
+    "carga_s": null
+  },
+  "aplazado": {
+    "motivo": "hay modelos respondiendo: Inkling 2 Mini"
+  },
+  "medidas_registradas": [],
+  "confirmacion": {
+    "requerida": true,
+    "huella": "5b9858d2847e49358d53c4c628ea012067061958d766175a1587438031a3b0ee",
+    "confirmado": true
+  },
+  "efectos": [
+    "carga temporal del modelo en un puerto de prueba; se descarga al terminar",
+    "se aplaza si hay modelos en uso, si no cabe sin desplazar a otro o (Ollama, Atomic, megakernel) si hay algo cargado",
+    "registro local de la medida en medidas.jsonl"
+  ],
+  "prevision": {
+    "duracion_estimada_s": null,
+    "memoria_estimada_gib": 1.8,
+    "necesita_carga": true,
+    "procedencia": {
+      "duracion": null,
+      "memoria": "guardia de memoria (prever, estimado)",
+      "carga": "arranca su propio servidor en un puerto de prueba"
+    }
+  }
+}

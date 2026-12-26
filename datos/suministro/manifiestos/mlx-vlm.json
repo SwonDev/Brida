@@ -1,0 +1,31 @@
+{
+  "schema": "brida.suministro/v1",
+  "id": "mlx-vlm",
+  "resolver": {
+    "tipo": "pypi",
+    "repo": "Neywa-Labs/mlx-vlm",
+    "tag": "v0.8.5",
+    "commit": "17b6dd1de772062a1255798e1d6f811c54fae1bd",
+    "version": "0.8.5"
+  },
+  "artefacto": {
+    "url": "https://files.pythonhosted.org/packages/d2/d1/d03188ed4c2a01d8a3e97e3009bf6b73abe9b0f922116ae7440c958d060c/mlx_vlm-0.8.5-py3-none-any.whl",
+    "sha256_asset": "7c5220d0d69191fca2c1d26713307002fd1a5cf24d32e740a404ed2dc56010e8",
+    "bytes": 4089537,
+    "formato": "wheel",
+    "nombre": "mlx_vlm-0.8.5-py3-none-any.whl"
+  },
+  "lock": {
+    "ruta": "datos/suministro/locks/mlx-vlm.txt",
+    "sha256": "1430721ac328a88153b4413f76b93f5af7337526674df74f0c0f7fb0df6077e5"
+  },
+  "sbom": {
+    "ruta": "datos/suministro/sbom/mlx-vlm.cdx.json"
+  },
+  "licencia": "MIT",
+  "raiz": {
+    "paquete": "mlx-vlm",
+    "version": "0.8.5",
+    "en_lock": true
+  }
+}

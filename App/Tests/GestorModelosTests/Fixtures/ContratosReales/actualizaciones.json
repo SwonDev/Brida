@@ -1,0 +1,260 @@
+{
+  "version_contrato": 1,
+  "estado": "ok",
+  "error": null,
+  "desde_cache": true,
+  "capturado": "2026-11-25T11:55:35+00:00",
+  "modelos": [
+    {
+      "id": "hy4-flash",
+      "nombre": "hy4-flash",
+      "tipo": "chat",
+      "origen": "huggingface",
+      "instalado": {
+        "repo": "Jundot/Hy4-flash-oQ4h-mtp",
+        "revision": "6255edf3c073313496b68b5b4405bc3837ec391a"
+      },
+      "estado": "al_dia",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "inkling-2-mini",
+      "nombre": "inkling-2-mini",
+      "tipo": "chat",
+      "origen": "huggingface",
+      "instalado": {
+        "repo": "Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality",
+        "revision": "1ee9bded6a180953aae72654fc88110184172d53"
+      },
+      "estado": "al_dia",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "inkling-2-mini-afinado",
+      "nombre": "inkling-2-mini-afinado",
+      "tipo": "chat",
+      "origen": "huggingface",
+      "instalado": {
+        "repo": "taller-ejemplo/Inkling-2-Mini-Afinado-MLX-oQ8",
+        "revision": "0cbebb37b245ac788505e0568d406dce7d255fde"
+      },
+      "estado": "al_dia",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "qwen2.5-0.5b-instruct",
+      "nombre": "qwen2.5-0.5b-instruct",
+      "tipo": "chat",
+      "origen": "huggingface",
+      "instalado": {
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "revision": "9217f5db79a29953eb74d5343926648285ec7e67"
+      },
+      "estado": "al_dia",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "qwen2.5-0.5b-instruct-4bit",
+      "nombre": "qwen2.5-0.5b-instruct-4bit",
+      "tipo": "chat",
+      "origen": "huggingface",
+      "instalado": {
+        "repo": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3"
+      },
+      "estado": "al_dia",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "qwen3.5-0.8b",
+      "nombre": "qwen3.5-0.8b",
+      "tipo": "chat",
+      "origen": "huggingface",
+      "instalado": {
+        "repo": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17"
+      },
+      "estado": "al_dia",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "qwen3.8-flash-next",
+      "nombre": "qwen3.8-flash-next",
+      "tipo": "chat",
+      "origen": null,
+      "instalado": null,
+      "estado": "sin_origen",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "sensenova-loop-9b",
+      "nombre": "sensenova-loop-9b",
+      "tipo": "chat",
+      "origen": null,
+      "instalado": null,
+      "estado": "sin_origen",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "civitai:2341949:2634279",
+      "nombre": "RealESRGAN x4plus anime",
+      "tipo": "recurso_civitai",
+      "origen": "civitai",
+      "instalado": {
+        "modelo_id": 2341949,
+        "version_id": 2634279
+      },
+      "estado": "al_dia",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "civitai:112902:354657",
+      "nombre": "DreamShaper XL",
+      "tipo": "recurso_civitai",
+      "origen": "civitai",
+      "instalado": {
+        "modelo_id": 112902,
+        "version_id": 354657
+      },
+      "estado": "actualizacion",
+      "disponible": {
+        "version_id": 355868,
+        "nombre": "SFW Lightning DPM++ SDE",
+        "publicada": "2024-02-22T16:11:42.663Z",
+        "base_model": "SDXL Lightning",
+        "mismo_base": true,
+        "notas": {
+          "fuente": "civitai",
+          "entradas": [
+            {
+              "id": "355868",
+              "titulo": "SFW Lightning DPM++ SDE",
+              "fecha": "2024-02-22T16:11:42.663Z",
+              "texto": "SFW version of DSXL Lightning. It should be as safe as base SDXL if not a bit more. Check details and instructions on the base Lightning versions.",
+              "enlaces": []
+            }
+          ],
+          "completas": true
+        }
+      },
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "civitai:122359:135867",
+      "nombre": "Detail Tweaker XL",
+      "tipo": "recurso_civitai",
+      "origen": "civitai",
+      "instalado": {
+        "modelo_id": 122359,
+        "version_id": 135867
+      },
+      "estado": "al_dia",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "civitai:2840146:3228867",
+      "nombre": "Faster! Harder! Shake Harder! | H3 Motion Booster(ANIME Edition Update)",
+      "tipo": "recurso_civitai",
+      "origen": "civitai",
+      "instalado": {
+        "modelo_id": 2840146,
+        "version_id": 3228867
+      },
+      "estado": "actualizacion",
+      "disponible": {
+        "version_id": 3299686,
+        "nombre": "ANIME Edition",
+        "publicada": "2026-09-05T20:57:37.495Z",
+        "base_model": "MiniMax H3",
+        "mismo_base": true,
+        "notas": {
+          "fuente": "civitai",
+          "entradas": [
+            {
+              "id": "3299686",
+              "titulo": "ANIME Edition",
+              "fecha": "2026-09-05T20:57:37.495Z",
+              "texto": "NEW UPDATE — FASTER! ANIME Edition\n\nFASTER! ANIME is a newly trained 2D animation-specific version.\n\nIt is not a variant of the old V1, and it is not simply FASTER! V2 with an anime style added on top.\n\nUnlike FASTER! V2, this version was trained entirely on anime material and captioned with animation-native motion language rather than realistic human physics.\n\nIt focuses more on anime timing, large pose changes, sharp reversals, strong bounce, exaggerated follow-through, delayed secondary motion, expressive facial animation, and brief anime smear.\n\nBecause of this, it generally keeps a much stronger 2D anime look even at higher LoRA weights.\n\nHowever, prompt wording matters a lot.\n\nIf you describe the motion using too much realistic body physics, weight transfer, grounded force, or live-action movement language, the result can still drift toward a more 3D look.\n\nDon’t prompt it like live action. Prompt it like animation.\n\nSIMPLE PROMPT STRUCTURE\n\nFull speed from the first cycle.\n\nLarge pose-to-pose travel with tightly spaced cycles.\n\nCompressed pose → short transition → open pose → snap into the next cycle.\n\nStrong bounce.\n\nChest follows a beat late, hair follows after the head, secondary parts react last.\n\nBrief anime smear on the fastest reversals.\n\nFacial expressions also change with the motion instead of staying fixed.\n\nAll example videos include their prompts.\n\nYou can also paste this template into Grok, ChatGPT, or another AI, then tell it your character, pose, camera angle, and desired motion and let it rewrite the prompt for you.\n\nYou guys will probably make much better videos with it than I do. :)\n\nRECOMMENDED USAGE\n\n• Best for I2V\n\n• T2V works, but usually needs more rerolls\n\n• Recommended together with 2D / Anime NSFW LoRAs\n\n• Prompt style has a major impact on the performance ceiling of this LoRA",
+              "enlaces": []
+            },
+            {
+              "id": "3246346",
+              "titulo": "V0.2 REF2VA",
+              "fecha": "2026-08-19T20:14:53.538Z",
+              "texto": "Ref2VA Edition\n\nA few users have reported that V2 already works very well with the FL2VA/Ref2VA Hybrid model, so this version is not intended to replace it.\n\nThis is a native Ref2VA-trained variant. In my testing, it provides better reference character consistency, with some trade-offs in image quality and overall stability.\n\nSince it's already finished, I'm releasing it so you can try both and choose whichever works better for your workflow.",
+              "enlaces": []
+            }
+          ],
+          "completas": true
+        }
+      },
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "civitai:58390:62833",
+      "nombre": "Detail Tweaker LoRA (细节调整LoRA)",
+      "tipo": "recurso_civitai",
+      "origen": "civitai",
+      "instalado": {
+        "modelo_id": 58390,
+        "version_id": 62833
+      },
+      "estado": "al_dia",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    },
+    {
+      "id": "civitai:16014:28907",
+      "nombre": "Anime Lineart / Manga-like (线稿/線画/マンガ風/漫画风) Style",
+      "tipo": "recurso_civitai",
+      "origen": "civitai",
+      "instalado": {
+        "modelo_id": 16014,
+        "version_id": 28907
+      },
+      "estado": "al_dia",
+      "disponible": null,
+      "comprobado": "2026-11-25T11:55:35+00:00",
+      "motivo": null
+    }
+  ],
+  "resumen": {
+    "al_dia": 10,
+    "actualizacion": 2,
+    "sin_origen": 2,
+    "otros": 0
+  },
+  "red": {
+    "usa": false,
+    "proveedores": [
+      "huggingface",
+      "civitai"
+    ],
+    "peticiones_estimadas": 12,
+    "coste_conocido": "metadatos; sin coste de API"
+  },
+  "lee_llavero": true
+}

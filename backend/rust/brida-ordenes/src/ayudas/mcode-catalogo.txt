@@ -1,0 +1,26 @@
+Genera el catálogo de modelos locales que mcode-servidor sabe arrancar.
+
+Por qué existe: mcode tiene que poder ofrecer «todos los modelos del Mac, los de
+ahora y los que vengan» sin depender de Hermes ni de Bionic. Ese catálogo no se
+puede adivinar desde los nombres de fichero — hay que saber qué GGUF es el modelo,
+cuál es su proyector de visión, cuál es un borrador, y con qué binario arranca
+cada uno. Esa información ya está medida y escrita en tres sitios:
+
+  1. `~/.hermes/models.d/*.json`  — los perfiles ya calibrados en este Mac
+     (contexto, sampling, `spec_draft_n_max: 2` para el DSpark…). **Leerlos no es
+     depender de Hermes**: no se ejecuta nada suyo, se leen ficheros.
+  2. `<biblioteca>/models/`      — el escaneo, para lo que no tenga perfil (la raíz la resuelve
+                                    `gestor_modelos.rutas.carpeta_models()`, única fuente).
+  3. Overrides a mano            — gana siempre.
+
+Lo que NO es un modelo de chat, y por qué se descarta:
+
+  · bajo `dspark/`, o con `dspark`/`draft` en el nombre  → es un borrador
+  · con `mmproj` en el nombre                            → proyector de visión
+  · `flux*`, `ideogram*`, `*TTS*`, `loras`               → difusión o voz
+  · `embed`, `encoder`                                   → embeddings
+  · un directorio sin pesos utilizables                   → nada que arrancar
+
+Uso:
+    mcode-catalogo              regenera ~/.minimax/modelos-locales.json
+    mcode-catalogo --ver        lo enseña sin escribir

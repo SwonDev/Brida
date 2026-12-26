@@ -1,0 +1,30 @@
+{
+  "version_contrato": 1,
+  "tipo": "carga_modelo",
+  "job_id": "c41f9580",
+  "estado": "fallido",
+  "paso": "No cabe: necesita 101.71 GiB y quedan 90.5 bajo el techo.",
+  "progreso": {
+    "hechos": 0,
+    "total": 3,
+    "unidad": "pasos"
+  },
+  "cancelable": false,
+  "error": {
+    "codigo": "memoria",
+    "mensaje": "No cabe: necesita 101.71 GiB y quedan 90.5 bajo el techo."
+  },
+  "resultado": {
+    "estado": "fallo",
+    "accion": "cargar",
+    "modelo": "qwen2.5-0.5b-instruct-4bit",
+    "error": {
+      "codigo": "memoria",
+      "mensaje": "No cabe: necesita 101.71 GiB y quedan 90.5 bajo el techo."
+    }
+  },
+  "accion": "cargar",
+  "modelo": "qwen2.5-0.5b-instruct-4bit",
+  "contexto": 32768,
+  "efectos": []
+}

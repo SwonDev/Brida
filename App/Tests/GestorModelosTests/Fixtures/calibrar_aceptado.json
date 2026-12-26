@@ -1,0 +1,17 @@
+{
+  "version_contrato": 1,
+  "estado": "aceptado",
+  "tipo": "calibrar_memoria",
+  "job_id": "a1b2c3d4e5f6",
+  "modelo": "sense-demo-9b",
+  "motor": "llamacpp",
+  "contextos": [8192, 32768, 131072],
+  "efectos": [],
+  "confirmacion": null,
+  "paso": "en cola",
+  "progreso": null,
+  "cancelable": true,
+  "red": {"usa": false},
+  "lee_llavero": false,
+  "error": null
+}

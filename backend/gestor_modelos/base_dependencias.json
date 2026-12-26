@@ -1,0 +1,555 @@
+{
+  "version_contrato": 1,
+  "niveles": [
+    "arranque",
+    "base",
+    "al_usarlo"
+  ],
+  "componentes": [
+    {
+      "id": "mcode-servidor",
+      "nivel": "arranque",
+      "origen": "bundle de Brida",
+      "version_minima": null,
+      "version_fijada": "bundle",
+      "sha256": null,
+      "licencia": "código Brida",
+      "bytes": null,
+      "humo": {
+        "tipo": "ayuda"
+      },
+      "opcional": false,
+      "resolutor": "backend/bin/mcode-servidor",
+      "instalable_propia": false,
+      "sin_fijacion_motivo": "No aplica una versión mínima: el ejecutable está incluido en el bundle de Brida.",
+      "actualizacion": null
+    },
+    {
+      "id": "modelos-control",
+      "nivel": "arranque",
+      "origen": "bundle de Brida",
+      "version_minima": null,
+      "version_fijada": "bundle",
+      "sha256": null,
+      "licencia": "código Brida",
+      "bytes": null,
+      "humo": {
+        "tipo": "ayuda"
+      },
+      "opcional": false,
+      "instalable_propia": false,
+      "resolutor": "backend/bin/modelos-control",
+      "sin_fijacion_motivo": "No aplica una versión mínima: el ejecutable está incluido en el bundle de Brida.",
+      "actualizacion": null
+    },
+    {
+      "id": "python-app",
+      "nivel": "arranque",
+      "origen": "bundle de Brida",
+      "version_minima": "3.12",
+      "version_fijada": "3.15.3",
+      "sha256": "84b278fa787bc1df60ca98b94e717170ac663718e63e0babaa5777d152578646",
+      "licencia": "PSF-2.0",
+      "bytes": 25304445,
+      "humo": {
+        "tipo": "version",
+        "esperada": "3.15.3"
+      },
+      "opcional": false,
+      "resolutor": "backend/python-control",
+      "instalable_propia": false,
+      "sin_fijacion_motivo": null,
+      "actualizacion": {
+        "tipo": "python",
+        "version_url": "https://www.python.org/downloads/",
+        "ecosistema": "GIT",
+        "paquete": "https://github.com/python/cpython.git",
+        "version_tag_prefix": "v"
+      }
+    },
+    {
+      "id": "embeddinggemma-2-bf16",
+      "nivel": "base",
+      "origen": "Hugging Face mlx-community/embeddinggemma-2-bf16",
+      "version_minima": null,
+      "version_fijada": "1a4ffddb7905d3f63486748deabe091a01fb6201",
+      "sha256": "ffaf2604b011ad0634022529bac930a4f6a2feba22687d8d5890434d186b459c",
+      "licencia": "Apache-2.0",
+      "bytes": 1521224632,
+      "humo": {
+        "tipo": "salud del servicio y consulta de embeddings"
+      },
+      "opcional": false,
+      "resolutor": "servicios_externos y motores.json",
+      "instalable_propia": false,
+      "sin_fijacion_motivo": "No aplica una versión mínima: revisión de Hugging Face fijada por commit inmutable.",
+      "actualizacion": null
+    },
+    {
+      "id": "packaging",
+      "nivel": "base",
+      "origen": "PyPI, App/python/requisitos.txt",
+      "version_minima": "26.3",
+      "version_fijada": "26.4",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "licencia": "Apache-2.0 OR BSD-2-Clause",
+      "bytes": 140049,
+      "humo": {
+        "tipo": "import"
+      },
+      "opcional": false,
+      "resolutor": "paquete empaquetado con el runtime",
+      "instalable_propia": false,
+      "sin_fijacion_motivo": null,
+      "actualizacion": {
+        "tipo": "pypi",
+        "version_url": "https://pypi.org/pypi/packaging/json",
+        "ecosistema": "PyPI",
+        "paquete": "packaging"
+      }
+    },
+    {
+      "id": "cua-driver",
+      "nivel": "base",
+      "origen": "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.76.2/cua-driver-rs-0.76.2-darwin-arm64.tar.gz",
+      "version_minima": "0.28.0",
+      "version_fijada": "0.76.2",
+      "sha256": "0537e6ab6e97fff056eb1ce02d93af4e5d4161102805db606e93e9f22b7500c0",
+      "licencia": "MIT",
+      "bytes": 72937729,
+      "humo": {
+        "tipo": "version",
+        "argumentos": [
+          "--version"
+        ]
+      },
+      "opcional": false,
+      "resolutor": "backend/gestor_modelos/cua_driver.py",
+      "instalable_propia": true,
+      "sin_fijacion_motivo": null,
+      "actualizacion": {
+        "tipo": "npm",
+        "version_url": "https://registry.npmjs.org/@trycua/cua-driver/latest",
+        "ecosistema": "npm",
+        "paquete": "@trycua/cua-driver"
+      }
+    },
+    {
+      "id": "bun",
+      "nivel": "al_usarlo",
+      "origen": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip",
+      "version_minima": "1.4.5",
+      "version_fijada": "1.4.5",
+      "sha256": "b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10",
+      "licencia": "MIT",
+      "bytes": 39827261,
+      "humo": {
+        "tipo": "version",
+        "argumentos": [
+          "--version"
+        ]
+      },
+      "opcional": true,
+      "resolutor": "release arm64 oficial; licencia MIT del proyecto",
+      "instalable_propia": true,
+      "sin_fijacion_motivo": null,
+      "actualizacion": {
+        "tipo": "github",
+        "version_url": "https://api.github.com/repos/oven-sh/bun/releases/latest",
+        "ecosistema": "GIT",
+        "paquete": "https://github.com/oven-sh/bun.git",
+        "version_tag_prefix": "bun-v"
+      }
+    },
+    {
+      "id": "catalogos-motores-modelos-servicios",
+      "nivel": "al_usarlo",
+      "origen": "registros oficiales de Brida",
+      "version_minima": null,
+      "version_fijada": null,
+      "sha256": null,
+      "licencia": null,
+      "bytes": null,
+      "humo": {
+        "tipo": "plan verificado y reconciliador existente"
+      },
+      "opcional": false,
+      "resolutor": "motores.json, componentes.py, hf.py, civitai.py y catalogo_traduccion.json",
+      "instalable_propia": false,
+      "sin_fijacion_motivo": "No aplica una licencia única ni una versión mínima: conjunto dinámico con licencias por fuente.",
+      "actualizacion": null
+    },
+    {
+      "id": "ffmpeg",
+      "nivel": "al_usarlo",
+      "origen": "https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffmpeg.zip",
+      "version_minima": "9.1",
+      "version_fijada": "9.1",
+      "sha256": "1f66e9a690a7f1c9e60b012379f8869c11818d1797f45b21dbb2f2564ba61ae1",
+      "licencia": "GPL-2.0-or-later",
+      "bytes": 28623086,
+      "humo": {
+        "tipo": "version",
+        "argumentos": [
+          "-version"
+        ]
+      },
+      "opcional": true,
+      "resolutor": "build arm64 firmada de Martin Riedl; incluye x264 y x265",
+      "instalable_propia": true,
+      "sin_fijacion_motivo": null,
+      "actualizacion": {
+        "tipo": "ffmpeg",
+        "version_url": "https://ffmpeg.org/download.html",
+        "ecosistema": "GIT",
+        "paquete": "https://github.com/ffmpeg/ffmpeg",
+        "version_tag_prefix": "n"
+      }
+    },
+    {
+      "id": "ffprobe",
+      "nivel": "al_usarlo",
+      "origen": "https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffprobe.zip",
+      "version_minima": "9.1",
+      "version_fijada": "9.1",
+      "sha256": "6ef2df5f575042923a28537ab37adf936f28bf3e7b85de23a1447ed447ec1dbd",
+      "licencia": "GPL-2.0-or-later",
+      "bytes": 28541295,
+      "humo": {
+        "tipo": "version",
+        "argumentos": [
+          "-version"
+        ]
+      },
+      "opcional": true,
+      "resolutor": "build arm64 firmada de Martin Riedl; incluye x264 y x265",
+      "instalable_propia": true,
+      "sin_fijacion_motivo": null,
+      "actualizacion": {
+        "tipo": "ffmpeg",
+        "version_url": "https://ffmpeg.org/download.html",
+        "ecosistema": "GIT",
+        "paquete": "https://github.com/ffmpeg/ffmpeg",
+        "version_tag_prefix": "n"
+      }
+    },
+    {
+      "id": "gh",
+      "nivel": "al_usarlo",
+      "origen": "GitHub CLI opcional; no se redistribuye",
+      "version_minima": null,
+      "version_fijada": null,
+      "sha256": null,
+      "licencia": "MIT",
+      "bytes": null,
+      "humo": {
+        "tipo": "version"
+      },
+      "opcional": true,
+      "resolutor": "PATH, humo de versión",
+      "instalable_propia": false,
+      "sin_fijacion_motivo": "No se fija una versión mínima: herramienta opcional del usuario; Brida no la redistribuye.",
+      "actualizacion": {
+        "tipo": "github",
+        "version_url": "https://api.github.com/repos/cli/cli/releases/latest",
+        "ecosistema": "GIT",
+        "paquete": "https://github.com/cli/cli.git",
+        "version_tag_prefix": "v"
+      }
+    },
+    {
+      "id": "git",
+      "nivel": "al_usarlo",
+      "origen": "Git de macOS o distribución del usuario; no se redistribuye",
+      "version_minima": null,
+      "version_fijada": null,
+      "sha256": null,
+      "licencia": "GPL-2.0-only",
+      "bytes": null,
+      "humo": {
+        "tipo": "version"
+      },
+      "opcional": true,
+      "resolutor": "PATH, humo de versión",
+      "instalable_propia": false,
+      "sin_fijacion_motivo": "No se fija una versión mínima: herramienta del sistema o del usuario; Brida no la redistribuye.",
+      "actualizacion": {
+        "tipo": "git-scm",
+        "version_url": "https://git-scm.com/install/",
+        "ecosistema": "GIT",
+        "paquete": "https://github.com/git/git.git",
+        "version_tag_prefix": "v"
+      }
+    },
+    {
+      "id": "gltfkit2",
+      "nivel": "al_usarlo",
+      "origen": "GitHub Release 0.5.15",
+      "version_minima": "0.5.15",
+      "version_fijada": "0.5.15",
+      "sha256": "9d0c338282acce4986494aa02a5f1495278f56c60d43f31453fefea6875b4928",
+      "licencia": "MIT y términos del XCFramework",
+      "bytes": 36733405,
+      "humo": {
+        "tipo": "importacion glTF"
+      },
+      "opcional": false,
+      "resolutor": "Package.swift y Package.resolved",
+      "instalable_propia": false,
+      "sin_fijacion_motivo": null,
+      "actualizacion": {
+        "tipo": "github-etiquetas",
+        "version_url": "https://api.github.com/repos/warrenm/GLTFKit2/tags",
+        "ecosistema": "GIT",
+        "paquete": "https://github.com/warrenm/GLTFKit2.git",
+        "version_tag_prefix": ""
+      }
+    },
+    {
+      "id": "laya-multilingual",
+      "nivel": "al_usarlo",
+      "origen": "Hugging Face convaiinnovations/laya-multilingual",
+      "version_minima": null,
+      "version_fijada": "d271d5625fc09acfb6e28398584275fdbec9134f",
+      "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+      "licencia": "Apache-2.0",
+      "bytes": 678217891,
+      "humo": {
+        "tipo": "salud del servicio y consulta tipada"
+      },
+      "opcional": true,
+      "resolutor": "servicios_externos y motores.json",
+      "instalable_propia": false,
+      "sin_fijacion_motivo": "No aplica una versión mínima: revisión de Hugging Face fijada por commit inmutable.",
+      "actualizacion": null
+    },
+    {
+      "id": "omp",
+      "nivel": "al_usarlo",
+      "origen": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-darwin-arm64",
+      "version_minima": "19.8.14",
+      "version_fijada": "19.8.14",
+      "sha256": "47c2af460568b8cab892eae098e7580044b381178ff5e7bf6176e1ae2679dc8d",
+      "licencia": "MIT",
+      "bytes": 362722368,
+      "humo": {
+        "tipo": "version",
+        "argumentos": [
+          "--version"
+        ]
+      },
+      "opcional": true,
+      "resolutor": "backend/gestor_modelos/programa_omp.py",
+      "instalable_propia": true,
+      "sin_fijacion_motivo": null,
+      "actualizacion": {
+        "tipo": "github",
+        "version_url": "https://api.github.com/repos/can1357/oh-my-pi/releases/latest",
+        "ecosistema": "GIT",
+        "paquete": "https://github.com/can1357/oh-my-pi.git",
+        "version_tag_prefix": "v"
+      }
+    },
+    {
+      "id": "tern",
+      "nivel": "al_usarlo",
+      "origen": "https://github.com/stencil-hq/tern/releases/download/v1.0.3/Tern-1.0.3-macos-arm64.zip",
+      "version_minima": "1.0.3",
+      "version_fijada": "1.0.3",
+      "sha256": "7beb34493531825ff0dc9ac22446bf8112b3f10e4acb3cb3fe09b233d989be4b",
+      "licencia": "MIT",
+      "bytes": 140682039,
+      "humo": {
+        "tipo": "firma, notarización y versión de la app"
+      },
+      "opcional": true,
+      "resolutor": "backend/gestor_modelos/terminal_tern.py",
+      "instalable_propia": true,
+      "sin_fijacion_motivo": null,
+      "actualizacion": {
+        "tipo": "github",
+        "version_url": "https://api.github.com/repos/stencil-hq/tern/releases/latest",
+        "ecosistema": "GIT",
+        "paquete": "https://github.com/stencil-hq/tern.git",
+        "version_tag_prefix": "v"
+      }
+    },
+    {
+      "id": "uv",
+      "nivel": "al_usarlo",
+      "origen": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz",
+      "version_minima": "0.14.0",
+      "version_fijada": "0.14.0",
+      "sha256": "9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1",
+      "licencia": "MIT OR Apache-2.0",
+      "bytes": 14761448,
+      "humo": {
+        "tipo": "version",
+        "argumentos": [
+          "--version"
+        ]
+      },
+      "opcional": true,
+      "resolutor": "archivo compartido con uvx; publica uv y uvx",
+      "instalable_propia": true,
+      "sin_fijacion_motivo": null,
+      "actualizacion": {
+        "tipo": "github",
+        "version_url": "https://api.github.com/repos/astral-sh/uv/releases/latest",
+        "ecosistema": "GIT",
+        "paquete": "https://github.com/astral-sh/uv.git",
+        "version_tag_prefix": ""
+      }
+    },
+    {
+      "id": "uvx",
+      "nivel": "al_usarlo",
+      "origen": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz",
+      "version_minima": "0.14.0",
+      "version_fijada": "0.14.0",
+      "sha256": "9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1",
+      "licencia": "MIT OR Apache-2.0",
+      "bytes": 14761448,
+      "humo": {
+        "tipo": "version",
+        "argumentos": [
+          "--version"
+        ]
+      },
+      "opcional": true,
+      "resolutor": "alias del binario uv incluido en el mismo archivo",
+      "instalable_propia": true,
+      "sin_fijacion_motivo": null,
+      "actualizacion": {
+        "tipo": "github",
+        "version_url": "https://api.github.com/repos/astral-sh/uv/releases/latest",
+        "ecosistema": "GIT",
+        "paquete": "https://github.com/astral-sh/uv.git",
+        "version_tag_prefix": ""
+      }
+    }
+  ],
+  "ejecutables_declarados": [
+    "afconvert",
+    "bash",
+    "bun",
+    "cc",
+    "clang",
+    "codesign",
+    "cp",
+    "cua-driver",
+    "diskutil",
+    "earshot",
+    "ffmpeg",
+    "ffprobe",
+    "footprint",
+    "gh",
+    "git",
+    "launchctl",
+    "log",
+    "lsof",
+    "mcode-servidor",
+    "mdfind",
+    "mlx_lm.convert",
+    "mlx_lm.generate",
+    "modelos-control",
+    "mount",
+    "omp",
+    "openssl",
+    "osascript",
+    "pmset",
+    "ps",
+    "say",
+    "security",
+    "sh",
+    "sips",
+    "spctl",
+    "sw_vers",
+    "sysctl",
+    "timeout",
+    "top",
+    "uv",
+    "uvx",
+    "vm_stat",
+    "xcodebuild",
+    "xcode-select",
+    "xcrun", "scutil", "awk", "sleep"],
+  "dominios_declarados": [
+    "api.github.com",
+    "api.osv.dev",
+    "civitai.com",
+    "codeload.github.com",
+    "ffmpeg.org",
+    "files.pythonhosted.org",
+    "git-scm.com",
+    "git.ffmpeg.org",
+    "github.com",
+    "huggingface.co",
+    "lmstudio.ai",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "www.python.org",
+    "x.com",
+    "export.arxiv.org",
+    "registry.npmjs.org",
+    "rekor.sigstore.dev",
+    "token.actions.githubusercontent.com", "exa.ai", "mcp.exa.ai"],
+  "dominios_referencia": [
+    "ai.google.dev",
+    "aider.chat",
+    "code.claude.com",
+    "creativecommons.org",
+    "developers.openai.com",
+    "docs.anthropic.com",
+    "docs.continue.dev",
+    "docs.openclaw.ai",
+    "docs.openhands.dev",
+    "docs.swift.org",
+    "ejemplo.com",
+    "ejemplo.invalid",
+    "example.invalid",
+    "goose-docs.ai",
+    "hermes-agent.nousresearch.com",
+    "json-schema.org",
+    "mirror.ejemplo.org",
+    "mirror.example.org",
+    "openai.com",
+    "opencode.ai",
+    "opensource.org",
+    "proxy-seguro.example",
+    "proxy.example",
+    "schemas.openxmlformats.org",
+    "stability.ai",
+    "www.apache.org",
+    "www.gnu.org",
+    "www.npmjs.com",
+    "www.w3.org",
+    "zed.dev",
+    "arxiv.org",
+    "platform.claude.com",
+    "platform.openai.com",
+    "api-docs.deepseek.com"],
+  "fuentes_dinamicas": {
+    "motores": [
+      "backend/gestor_modelos/motores.json",
+      "backend/gestor_modelos/motores_reconciliar.py"
+    ],
+    "servicios": [
+      "backend/gestor_modelos/motores.json",
+      "backend/gestor_modelos/servicios_externos.py"
+    ],
+    "modelos": [
+      "backend/gestor_modelos/motores.json",
+      "backend/gestor_modelos/componentes.py",
+      "backend/gestor_modelos/hf.py",
+      "backend/gestor_modelos/civitai.py",
+      "backend/gestor_modelos/catalogo_traduccion.json",
+      "backend/gestor_modelos/licencias_modelos.py",
+      "App/Sources/GestorModelos/PresentacionCatalogo.swift"
+    ],
+    "licencias_tamano_sha": [
+      "planes de descarga y metadatos oficiales"
+    ]
+  },
+  "retiradas": {}
+}

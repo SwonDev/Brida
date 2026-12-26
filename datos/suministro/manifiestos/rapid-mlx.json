@@ -1,0 +1,31 @@
+{
+  "schema": "brida.suministro/v1",
+  "id": "rapid-mlx",
+  "resolver": {
+    "tipo": "pypi",
+    "repo": "raullenchai/Rapid-MLX",
+    "tag": "v1.1.5",
+    "commit": "67404fcc50f0f38df7abd76770b73292fbd1bc25",
+    "version": "1.1.5"
+  },
+  "artefacto": {
+    "url": "https://files.pythonhosted.org/packages/f3/e9/f6f1342ec2883b09e3ce3c5d7019df27d61e23af0453cec540c2ad177b33/rapid_mlx-1.1.5-py3-none-any.whl",
+    "sha256_asset": "f231647b1e54a849da39ea0ef4ccfa9613c077bbbbf7009d305189945a5a8715",
+    "bytes": 6291027,
+    "formato": "wheel",
+    "nombre": "rapid_mlx-1.1.5-py3-none-any.whl"
+  },
+  "lock": {
+    "ruta": "datos/suministro/locks/rapid-mlx.txt",
+    "sha256": "05d61cfdff686d87a60e6efb154107a7e361ac395a5f332384a2a44ee029f1e5"
+  },
+  "sbom": {
+    "ruta": "datos/suministro/sbom/rapid-mlx.cdx.json"
+  },
+  "licencia": "Apache-2.0",
+  "raiz": {
+    "paquete": "rapid-mlx",
+    "version": "1.1.5",
+    "en_lock": true
+  }
+}

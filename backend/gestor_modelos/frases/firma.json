@@ -1,0 +1,1214 @@
+{
+ "macOS pedirá permiso una vez para que «Acceso almacenamiento» pueda acceder a los volúmenes de almacenamiento. Acepta el diálogo del sistema cuando aparezca o actívalo en Ajustes del Sistema › Privacidad y seguridad › Archivos y carpetas.": [
+  "macOS will ask for permission once so that “Acceso almacenamiento” can reach the storage volumes. Accept the system dialog when it appears or turn it on in System Settings › Privacy & Security › Files and Folders.",
+  "macOS 会请求一次权限，让“Acceso almacenamiento”访问存储卷。请在系统对话框出现时接受，或在“系统设置”›“隐私与安全性”›“文件与文件夹”中启用。"
+ ],
+ "falta el fuente del auxiliar: {1}": [
+  "the helper’s source is missing: {1}",
+  "缺少辅助程序的源代码：{1}"
+ ],
+ "esta copia de Brida no trae «Acceso almacenamiento» y el Mac no tiene las herramientas de desarrollo de Apple para compilarlo; vuelve a instalar Brida": [
+  "this copy of Brida doesn’t include “Acceso almacenamiento” and the Mac doesn’t have Apple’s developer tools to build it; reinstall Brida",
+  "此 Brida 副本不含“Acceso almacenamiento”，且这台 Mac 没有用于编译它的 Apple 开发者工具；请重新安装 Brida"
+ ],
+ "no se pudo compilar «Acceso almacenamiento»: {1}": [
+  "“Acceso almacenamiento” couldn’t be built: {1}",
+  "无法编译“Acceso almacenamiento”：{1}"
+ ],
+ "no se pudo firmar «Acceso almacenamiento»: {1}": [
+  "“Acceso almacenamiento” couldn’t be signed: {1}",
+  "无法签名“Acceso almacenamiento”：{1}"
+ ],
+ "ya no se guarda el «{1}» anterior": [
+  "the previous “{1}” is no longer kept",
+  "不再保存之前的“{1}”"
+ ],
+ "el servicio {1} sigue cargado después del bootout": [
+  "the {1} service is still loaded after the bootout",
+  "bootout 之后服务 {1} 仍处于加载状态"
+ ],
+ "bootstrap aceptado en {1} pero launchctl print no confirma la carga": [
+  "bootstrap accepted at {1} but launchctl print doesn’t confirm the load",
+  "{1} 处已接受 bootstrap，但 launchctl print 未确认加载"
+ ],
+ "en modo aislado se debe pasar un `home` temporal; nunca se toca el HOME real": [
+  "in isolated mode a temporary `home` must be given; the real HOME is never touched",
+  "隔离模式下必须传入临时 `home`；绝不改动真实的 HOME"
+ ],
+ "Falta «{1}.app» ({2}) en ~/Applications. Vuelve a ejecutar la puesta en marcha o los servicios de Brida para crearlo.": [
+  "“{1}.app” ({2}) is missing from ~/Applications. Run the setup or Brida’s services again to create it.",
+  "~/Applications 中缺少“{1}.app”（{2}）。请重新运行初始设置或 Brida 的服务以创建它。"
+ ],
+ "no se pudo instalar «Acceso almacenamiento» en {1}: {2}": [
+  "“Acceso almacenamiento” couldn’t be installed at {1}: {2}",
+  "无法将“Acceso almacenamiento”安装到 {1}：{2}"
+ ],
+ "el compilador no produjo el ejecutable de «Acceso almacenamiento»": [
+  "the compiler didn’t produce the “Acceso almacenamiento” program",
+  "编译器未生成“Acceso almacenamiento”可执行文件"
+ ],
+ "no se pudo consultar {1}: {2}": [
+  "{1} couldn’t be queried: {2}",
+  "无法查询 {1}：{2}"
+ ],
+ "no se pudo descargar {1}: {2}": [
+  "{1} couldn’t be unloaded: {2}",
+  "无法将 {1} 移出内存：{2}"
+ ],
+ "no se pudo cargar {1}: {2}": [
+  "{1} couldn’t be loaded: {2}",
+  "无法加载 {1}：{2}"
+ ],
+ "no se pudo confirmar la carga de {1}: {2}": [
+  "the load of {1} couldn’t be confirmed: {2}",
+  "无法确认 {1} 已加载：{2}"
+ ],
+ "no se pudo comprobar la salida de {1}: {2}": [
+  "the exit of {1} couldn’t be checked: {2}",
+  "无法核实 {1} 是否已退出：{2}"
+ ],
+ "{1}: no se pudo leer ({2})": [
+  "{1}: couldn’t be read ({2})",
+  "{1}：无法读取（{2}）"
+ ],
+ "código {1}": [
+  "code {1}",
+  "代码 {1}"
+ ],
+ "{1}: no se pudo escribir el plist ({2})": [
+  "{1}: the plist couldn’t be written ({2})",
+  "{1}：无法写入 plist（{2}）"
+ ],
+ "{1}; además falló la restauración ({2})": [
+  "{1}; the restore also failed ({2})",
+  "{1}；恢复也失败了（{2}）"
+ ],
+ "Pega tu clave de API de {1}. Se guardará en el Llavero de macOS y no se mostrará en ningún sitio.": [
+  "Paste your {1} API key. It will be saved in the macOS Keychain and won’t be shown anywhere.",
+  "粘贴你的 {1} API 密钥。它将保存在 macOS 钥匙串中，不会在任何地方显示。"
+ ],
+ "Cuenta de {1} vinculada{2}": [
+  "{1} account connected{2}",
+  "已关联 {1} 账户{2}"
+ ],
+ "Cuenta de {1} desvinculada": [
+  "{1} account disconnected",
+  "已取消关联 {1} 账户"
+ ],
+ "Créala en huggingface.co/settings/tokens (con permiso de lectura basta).": [
+  "Create it at huggingface.co/settings/tokens (read permission is enough).",
+  "请在 huggingface.co/settings/tokens 创建（读取权限即可）。"
+ ],
+ "Créala en civitai.com/user/account (API Keys).": [
+  "Create it at civitai.com/user/account (API Keys).",
+  "请在 civitai.com/user/account（API Keys）创建。"
+ ],
+ "Cancelado: no se ha guardado nada": [
+  "Canceled: nothing was saved",
+  "已取消：未保存任何内容"
+ ],
+ "Cancelado: la cuenta sigue vinculada": [
+  "Canceled: the account is still connected",
+  "已取消：账户仍处于关联状态"
+ ],
+ "cuenta desconocida «{1}» (hay: {2})": [
+  "unknown account “{1}” (available: {2})",
+  "未知账户“{1}”（可用：{2}）"
+ ],
+ "una prueba no puede usar un llavero real": [
+  "a test can’t use a real keychain",
+  "测试不能使用真实的钥匙串"
+ ],
+ "No se pudo guardar la clave de {1} en el Llavero": [
+  "Couldn’t save the {1} key in the Keychain",
+  "无法将 {1} 密钥保存到钥匙串"
+ ],
+ "el esquema del proxy debe ser http o https": [
+  "the proxy scheme must be http or https",
+  "代理协议必须是 http 或 https"
+ ],
+ "la credencial del proxy debe venir en la URL": [
+  "the proxy credential must come in the URL",
+  "代理凭据必须包含在 URL 中"
+ ],
+ "No se pudo guardar la credencial del proxy en el Llavero": [
+  "Couldn’t save the proxy credential in the Keychain",
+  "无法将代理凭据保存到钥匙串"
+ ],
+ "security salió con código {1}": [
+  "security exited with code {1}",
+  "security 以代码 {1} 退出"
+ ],
+ "operación de llavero no permitida": [
+  "keychain operation not allowed",
+  "不允许的钥匙串操作"
+ ],
+ "la operación de llavero no está acotada al llavero autorizado": [
+  "the keychain operation isn’t limited to the authorized keychain",
+  "钥匙串操作未限定于已授权的钥匙串"
+ ],
+ "operación de llavero no permitida o sin ruta explícita": [
+  "keychain operation not allowed or without an explicit path",
+  "钥匙串操作不被允许或缺少明确路径"
+ ],
+ "una prueba solo puede usar su llavero temporal, configurado con GESTOR_TMP_PRUEBAS": [
+  "a test can only use its temporary keychain, set with GESTOR_TMP_PRUEBAS",
+  "测试只能使用通过 GESTOR_TMP_PRUEBAS 设置的临时钥匙串"
+ ],
+ "las operaciones normales solo pueden usar Inicio de sesión": [
+  "normal operations can only use the login keychain",
+  "常规操作只能使用“登录”钥匙串"
+ ],
+ "Gestor de modelos: {1}": [
+  "Model manager: {1}",
+  "模型管理器：{1}"
+ ],
+ "La clave nueva está guardada, pero no se pudo quitar la anterior del Llavero": [
+  "The new key is saved, but the previous one couldn’t be removed from the Keychain",
+  "新密钥已保存，但无法从钥匙串中移除旧密钥"
+ ],
+ "¿Quitar la clave de {1} del Llavero? Las descargas que la necesiten dejarán de funcionar hasta que la vuelvas a vincular.": [
+  "Remove the {1} key from the Keychain? Downloads that need it will stop working until you connect it again.",
+  "要将 {1} 的密钥从钥匙串中移除吗？需要它的下载将暂时无法使用，直到你重新关联。"
+ ],
+ "Gestor de modelos: proxy {1}": [
+  "Model manager: proxy {1}",
+  "模型管理器：代理 {1}"
+ ],
+ "hay_proxy({1}) desconocido: {2}: {3}": [
+  "hay_proxy({1}) unknown: {2}: {3}",
+  "hay_proxy({1}) 未知：{2}：{3}"
+ ],
+ "(empiezan por «hf_»)": [
+  "(they start with “hf_”)",
+  "（以“hf_”开头）"
+ ],
+ "el disco está conectado pero no responde. Revisa si macOS pide el permiso de acceso al volumen y vuelve a intentarlo": [
+  "the disk is connected but isn’t responding. Check whether macOS is asking for permission to access the volume and try again",
+  "磁盘已连接但没有响应。请检查 macOS 是否在请求访问该卷的权限，然后重试"
+ ],
+ "autopiloto ejecutar (también la migración)": [
+  "autopilot: run (also the migration)",
+  "自动驾驶：执行（包括迁移）"
+ ],
+ "autopiloto revertir (vuelta atrás de la migración)": [
+  "autopilot: undo (goes back from the migration)",
+  "自动驾驶：撤销（从迁移还原）"
+ ],
+ "autopiloto ensayar (prueba en seco de la migración)": [
+  "autopilot: rehearse (dry run of the migration)",
+  "自动驾驶：预演（迁移的模拟运行）"
+ ],
+ "identificar importar con accion enlazar": [
+  "identify: import by linking",
+  "识别：以链接方式导入"
+ ],
+ "identificar importar con accion mover": [
+  "identify: import by moving",
+  "识别：以移动方式导入"
+ ],
+ "identificar importar con accion copiar": [
+  "identify: import by copying",
+  "识别：以复制方式导入"
+ ],
+ "motor-desinstalar (borra sus programas y cachés; los modelos y los ajustes se quedan)": [
+  "uninstall an engine (deletes its programs and caches; models and settings stay)",
+  "卸载引擎（删除其程序和缓存；保留模型和设置）"
+ ],
+ "autoaprovision confirmar (instala los modelos y motores elegidos y acepta sus licencias)": [
+  "setup: confirm (installs the chosen models and engines and accepts their licenses)",
+  "初始设置：确认（安装所选模型和引擎并接受其许可证）"
+ ],
+ "ajuste flash (Flash Attention por defecto de un modelo de llama.cpp)": [
+  "setting: flash (default Flash Attention of a llama.cpp model)",
+  "设置：flash（llama.cpp 模型的默认 Flash Attention）"
+ ],
+ "ajuste capas (capas en la GPU por defecto de un modelo de llama.cpp)": [
+  "setting: layers (default GPU layers of a llama.cpp model)",
+  "设置：层数（llama.cpp 模型的默认 GPU 层数）"
+ ],
+ "limpieza restaurar (desde la papelera del almacenamiento)": [
+  "cleanup: restore (from the storage’s trash)",
+  "清理：恢复（从存储的废纸篓）"
+ ],
+ "generar guardar (la salida efímera pasa a su carpeta)": [
+  "generation: save (the temporary output moves to its folder)",
+  "生成：保存（临时输出移至其文件夹）"
+ ],
+ "generar descartar (borra la salida efímera)": [
+  "generation: discard (deletes the temporary output)",
+  "生成：丢弃（删除临时输出）"
+ ],
+ "convertir y cuantizar un modelo (crea una salida junto al original)": [
+  "convert and quantize a model (creates an output next to the original)",
+  "转换并量化模型（在原文件旁创建输出）"
+ ],
+ "revertir una conversión (borra solo el resultado generado)": [
+  "undo a conversion (deletes only the generated result)",
+  "撤销转换（仅删除生成的结果）"
+ ],
+ "generaciones borrar (a la papelera del almacenamiento)": [
+  "generations: delete (to the storage’s trash)",
+  "生成结果：删除（移至存储的废纸篓）"
+ ],
+ "generaciones restaurar (desde la papelera del almacenamiento)": [
+  "generations: restore (from the storage’s trash)",
+  "生成结果：恢复（从存储的废纸篓）"
+ ],
+ "cargar UN modelo (enciende su servicio compartido y comprueba que responde)": [
+  "load ONE model (turns on its shared service and checks that it responds)",
+  "加载一个模型（启动其共享服务并检查是否响应）"
+ ],
+ "liberar UN modelo (apaga su servicio y comprueba que baja la memoria)": [
+  "free ONE model (turns off its service and checks that memory goes down)",
+  "将一个模型移出内存（停止其服务并检查内存是否下降）"
+ ],
+ "reiniciar UN modelo (liberar y volver a cargar el mismo modelo)": [
+  "restart ONE model (free it and load the same model again)",
+  "重启一个模型（移出内存后重新加载同一模型）"
+ ],
+ "asistente aplicar-reparacion (plan de diagnóstico confirmado)": [
+  "Assistant: apply repair (confirmed diagnosis plan)",
+  "助手：应用修复（已确认的诊断计划）"
+ ],
+ "memoria calibrar (carga temporal de un modelo para medir su memoria)": [
+  "memory: calibrate (temporary load of a model to measure its memory)",
+  "内存：校准（临时加载模型以测量其内存）"
+ ],
+ "generar componentes (descarga los componentes que le faltan a un modelo)": [
+  "generation: components (downloads the components a model is missing)",
+  "生成：组件（下载模型缺少的组件）"
+ ],
+ "motor-revertir (vuelta a la versión anterior)": [
+  "engine: go back to the previous version",
+  "引擎：恢复之前的版本"
+ ],
+ "actualizar-modelo revertir (vuelta a la revisión anterior)": [
+  "model update: go back to the previous revision",
+  "模型更新：恢复之前的修订版"
+ ],
+ "actualizaciones elemento runtime (MLX o binario de runtimes-locales)": [
+  "updates: runtime (MLX or a runtimes-locales binary)",
+  "更新：运行时（MLX 或 runtimes-locales 的二进制文件）"
+ ],
+ "actualizaciones revertir elemento (snapshot de runtime o nodo)": [
+  "updates: undo an item (runtime or node snapshot)",
+  "更新：撤销某项（运行时或节点快照）"
+ ],
+ "actualizaciones política automática (opt-in firmado por elemento)": [
+  "updates: automatic policy (signed opt-in per item)",
+  "更新：自动策略（按项目签名启用）"
+ ],
+ "benchmark-multimedia ejecutar (medida estándar por modalidad)": [
+  "multimedia benchmark: run (standard measurement per modality)",
+  "多媒体基准测试：执行（按模态的标准测量）"
+ ],
+ "mflux-qlip activar (opt-in de la aceleración qlip-mlx en MFLUX)": [
+  "turn on qlip-mlx acceleration in MFLUX",
+  "在 MFLUX 中启用 qlip-mlx 加速"
+ ],
+ "probar los modelos pendientes": [
+  "test the pending models",
+  "测试待测模型"
+ ],
+ "modelo-ejecucion autorizar (deja ejecutar el código que trae un modelo, en esa revisión)": [
+  "authorize running a model’s code (lets that revision’s own code run)",
+  "授权运行模型代码（允许该修订版自带的代码运行）"
+ ],
+ "registrar la clave de operador (con la firma de Brida, salvo el primer registro)": [
+  "register the operator key (with Brida’s signature, except the first time)",
+  "注册操作员密钥（需要 Brida 的签名，首次除外）"
+ ],
+ "revocar la clave de operador": [
+  "revoke the operator key",
+  "撤销操作员密钥"
+ ],
+ "registrar una clave local de Brida Pruebas": [
+  "register a local Brida Pruebas key",
+  "注册本地 Brida Pruebas 密钥"
+ ],
+ "revocar una clave local de Brida Pruebas": [
+  "revoke a local Brida Pruebas key",
+  "撤销本地 Brida Pruebas 密钥"
+ ],
+ "autorizar desde Brida instalada el alta local de Brida Pruebas": [
+  "authorize the local registration of Brida Pruebas from the installed Brida",
+  "由已安装的 Brida 授权本地注册 Brida Pruebas"
+ ],
+ "asignar acciones y ámbito a una clave secundaria (operador)": [
+  "assign actions and scope to a secondary key (operator)",
+  "为次要密钥分配操作和范围（操作员）"
+ ],
+ "recuperar un registro de claves dañado (operador, ligado a sus bytes)": [
+  "recover a damaged key registry (operator, tied to its bytes)",
+  "恢复损坏的密钥登记（操作员，与其字节绑定）"
+ ],
+ "reparar un registro de nonces dañado (operador, ligado a sus bytes)": [
+  "repair a damaged nonce registry (operator, tied to its bytes)",
+  "修复损坏的 nonce 登记（操作员，与其字节绑定）"
+ ],
+ "registro de claves no válido": [
+  "invalid key registry",
+  "密钥登记无效"
+ ],
+ "la clave no tiene ámbito asignado; el operador debe autorizar sus acciones y ámbito": [
+  "the key has no scope assigned; the operator must authorize its actions and scope",
+  "该密钥未分配范围；操作员必须授权其操作和范围"
+ ],
+ "el ámbito de la clave no coincide con el contexto de la operación": [
+  "the key’s scope doesn’t match the operation’s context",
+  "密钥范围与操作上下文不符"
+ ],
+ "la acción «{1}» está fuera del alcance de la clave": [
+  "action “{1}” is outside the key’s scope",
+  "操作“{1}”超出密钥的范围"
+ ],
+ "la clave está caducada": [
+  "the key has expired",
+  "密钥已过期"
+ ],
+ "la clave de operador no tiene el aval de la principal de Brida; con el ancla activa hace falta (firma operador registrar con la firma de Brida sobre operador.registrar)": [
+  "the operator key isn’t endorsed by Brida’s main key, which is required with the anchor active (firma operador registrar with Brida’s signature on operador.registrar)",
+  "操作员密钥未获 Brida 主密钥背书；锚点启用时必须有背书（使用 firma operador registrar，并由 Brida 对 operador.registrar 签名）"
+ ],
+ "la firma es de otro dominio; aquí solo vale «{1}»": [
+  "the signature is from another domain; only “{1}” is valid here",
+  "签名属于其他域；此处仅“{1}”有效"
+ ],
+ "firma con forma no válida (algoritmo, fecha, nonce, valor)": [
+  "malformed signature (algorithm, date, nonce, value)",
+  "签名格式无效（算法、日期、nonce、值）"
+ ],
+ "la fecha de la firma no es la de ahora (±{1} min, UTC)": [
+  "the signature’s date isn’t the current one (±{1} min, UTC)",
+  "签名日期与当前时间不符（±{1} 分钟，UTC）"
+ ],
+ "nonce no válido": [
+  "invalid nonce",
+  "nonce 无效"
+ ],
+ "la firma no corresponde a la clave {1}, a esta acción o a esta huella": [
+  "the signature doesn’t match key {1}, this action or this fingerprint",
+  "签名与密钥 {1}、此操作或此指纹不符"
+ ],
+ "la generación del registro ({1}) no es la anclada en Brida ({2}): registro restaurado o editado; recupéralo con firma brida recuperar": [
+  "the registry’s generation ({1}) isn’t the one anchored in Brida ({2}): the registry was restored or edited; recover it with firma brida recuperar",
+  "登记的代数（{1}）与 Brida 锚定的（{2}）不符：登记被恢复或编辑过；请用 firma brida recuperar 恢复"
+ ],
+ "etiqueta no válida": [
+  "invalid label",
+  "标签无效"
+ ],
+ "ranura no válida": [
+  "invalid slot",
+  "槽位无效"
+ ],
+ "el sello del registro de claves no es válido": [
+  "the key registry’s seal isn’t valid",
+  "密钥登记的封印无效"
+ ],
+ "el sello del registro no es de la clave de operador registrada": [
+  "the registry’s seal isn’t from the registered operator key",
+  "登记的封印并非来自已注册的操作员密钥"
+ ],
+ "la clave de operador no tiene el aval de la clave principal actual; no puede sellar": [
+  "the operator key isn’t endorsed by the current main key; it can’t seal",
+  "操作员密钥未获当前主密钥背书；无法封印"
+ ],
+ "el sello del registro no corresponde a su contenido": [
+  "the registry’s seal doesn’t match its content",
+  "登记的封印与其内容不符"
+ ],
+ "el registro de firmas está ocupado por otra operación ({1}): la transacción pendiente se conserva y se reconcilia en una orden posterior": [
+  "another operation is using the signature registry ({1}): the pending transaction is kept and settled in a later command",
+  "签名登记正被其他操作占用（{1}）：待处理事务会保留，并在之后的命令中处理"
+ ],
+ "volumen sin montar: la transacción pendiente se conserva ({1})": [
+  "volume not mounted: the pending transaction is kept ({1})",
+  "卷未挂载：待处理事务已保留（{1}）"
+ ],
+ "no se pudo reconciliar la transacción pendiente: {1}": [
+  "the pending transaction couldn’t be settled: {1}",
+  "无法处理待处理事务：{1}"
+ ],
+ "clave pública no válida": [
+  "invalid public key",
+  "公钥无效"
+ ],
+ "el registro de nonces está dañado": [
+  "the nonce registry is damaged",
+  "nonce 登记已损坏"
+ ],
+ "con el ancla activa, la firma de operador necesita registros de operador y de claves válidos": [
+  "with the anchor active, the operator’s signature needs valid operator and key registries",
+  "锚点启用时，操作员签名需要有效的操作员登记和密钥登记"
+ ],
+ "este backend no está dentro de una Brida.app: no hay claves que consultar (fallo cerrado)": [
+  "this backend isn’t inside a Brida.app: there are no keys to check (fails closed)",
+  "此后端不在 Brida.app 内：没有可查询的密钥（默认拒绝）"
+ ],
+ "esta Brida no declara con qué identidad se firmó: vuelve a instalarla": [
+  "this Brida doesn’t declare the identity it was signed with: reinstall it",
+  "此 Brida 未声明其签名身份：请重新安装"
+ ],
+ "HOME no es la carpeta de la cuenta: no se consulta la Brida instalada (fallo cerrado)": [
+  "HOME isn’t the account’s folder: the installed Brida isn’t queried (fails closed)",
+  "HOME 不是该账户的文件夹：不查询已安装的 Brida（默认拒绝）"
+ ],
+ "esta Brida no está en Aplicaciones: muévela allí para confirmar acciones": [
+  "this Brida isn’t in Applications: move it there to confirm actions",
+  "此 Brida 不在“应用程序”中：请移到那里以便确认操作"
+ ],
+ "la Brida instalada no devolvió el ancla (salida {1})": [
+  "the installed Brida didn’t return the anchor (exit {1})",
+  "已安装的 Brida 未返回锚点（退出码 {1}）"
+ ],
+ "respuesta del ancla con forma no válida": [
+  "malformed anchor response",
+  "锚点响应格式无效"
+ ],
+ "el ancla de Brida rechazó «{1}»: {2}": [
+  "Brida’s anchor rejected “{1}”: {2}",
+  "Brida 的锚点拒绝了“{1}”：{2}"
+ ],
+ "la firma es anterior a la última reparación del registro de nonces; pide una firma nueva": [
+  "the signature is older than the last repair of the nonce registry; ask for a new one",
+  "签名早于 nonce 登记的上次修复；请重新获取签名"
+ ],
+ "esa firma ya se usó (nonce repetido)": [
+  "that signature was already used (repeated nonce)",
+  "该签名已使用（nonce 重复）"
+ ],
+ "Brida aún no ha anclado su clave en el llavero; abre Brida para completar el alta. No se acepta ninguna firma hasta entonces": [
+  "Brida hasn’t anchored its key in the keychain yet; open Brida to finish registering it. No signature is accepted until then",
+  "Brida 尚未在钥匙串中锚定其密钥；请打开 Brida 完成注册。在此之前不接受任何签名"
+ ],
+ "la clave principal del registro no es la que Brida tiene anclada (registro sustituido); se rechaza la firma": [
+  "the registry’s main key isn’t the one Brida has anchored (replaced registry); the signature is rejected",
+  "登记的主密钥并非 Brida 锚定的密钥（登记被替换）；签名已拒绝"
+ ],
+ "el registro de nonces no coincide con el ancla de Brida (se restauró, modificó o borró); se rechaza la firma y se reinicia con una barrera: pide una firma nueva": [
+  "the nonce registry doesn’t match Brida’s anchor (it was restored, changed or deleted); the signature is rejected and it restarts with a barrier: ask for a new signature",
+  "nonce 登记与 Brida 的锚点不符（已被恢复、更改或删除）；签名已拒绝，并以屏障重新开始：请重新获取签名"
+ ],
+ "Brida aún no ha anclado su clave": [
+  "Brida hasn’t anchored its key yet",
+  "Brida 尚未锚定其密钥"
+ ],
+ "la generación del registro no es la anclada + 1 o no hay una firma consumida que la avale": [
+  "the registry’s generation isn’t the anchored one + 1, or no used signature endorses it",
+  "登记的代数不是锚定值 + 1，或没有已使用的签名为其背书"
+ ],
+ "una ranura exige la firma v2 de su dominio ({1}); la firma sin dominio solo vale por la vía real": [
+  "a slot requires the v2 signature of its domain ({1}); a signature with no domain is only valid on the real path",
+  "槽位需要其域（{1}）的 v2 签名；不带域的签名仅在真实路径下有效"
+ ],
+ "de operador": [
+  "from the operator",
+  "操作员的"
+ ],
+ "de Brida": [
+  "from Brida",
+  "Brida 的"
+ ],
+ "el registro de nonces de firmas está dañado o no se puede leer: no se acepta ninguna firma hasta repararlo (firma nonces reparar, con la firma del operador)": [
+  "the signature nonce registry is damaged or can’t be read: no signature is accepted until it’s repaired (firma nonces reparar, with the operator’s signature)",
+  "签名 nonce 登记已损坏或无法读取：修复前不接受任何签名（使用操作员签名执行 firma nonces reparar）"
+ ],
+ "la ranura de pruebas exige el volumen real de datos y no se pudo resolver con GESTOR_PRUEBA_RAIZ activo: comprueba el almacenamiento configurado en Brida": [
+  "the test slot requires the real data volume and it couldn’t be resolved with GESTOR_PRUEBA_RAIZ active: check the storage configured in Brida",
+  "测试槽位需要真实的数据卷，但在 GESTOR_PRUEBA_RAIZ 启用时无法确定：请检查 Brida 中配置的存储"
+ ],
+ "datos fuera de la ranura: {1}": [
+  "data outside the slot: {1}",
+  "数据在槽位之外：{1}"
+ ],
+ "hace falta la confirmación firmada de la ranura de pruebas (confirmacion.firma)": [
+  "the signed confirmation of the test slot is needed (confirmacion.firma)",
+  "需要测试槽位的签名确认（confirmacion.firma）"
+ ],
+ "no hay una clave registrada para esta ranura de pruebas": [
+  "no key is registered for this test slot",
+  "此测试槽位没有已注册的密钥"
+ ],
+ "la firma no corresponde a una clave de la ranura de pruebas": [
+  "the signature doesn’t match any key of the test slot",
+  "签名与测试槽位的密钥不符"
+ ],
+ "esta orden solo existe para una ranura de pruebas": [
+  "this command only exists for a test slot",
+  "此命令仅用于测试槽位"
+ ],
+ "clave_publica debe ser SPKI DER base64 de una clave P-256": [
+  "clave_publica must be the base64 SPKI DER of a P-256 key",
+  "clave_publica 必须是 P-256 密钥的 base64 SPKI DER"
+ ],
+ "hace falta la confirmación firmada por Brida (confirmacion.firma)": [
+  "the confirmation signed by Brida is needed (confirmacion.firma)",
+  "需要由 Brida 签名的确认（confirmacion.firma）"
+ ],
+ "no hay una clave activa de Brida registrada": [
+  "no active Brida key is registered",
+  "没有已注册的有效 Brida 密钥"
+ ],
+ "la firma no corresponde a una clave activa de Brida": [
+  "the signature doesn’t match an active Brida key",
+  "签名与有效的 Brida 密钥不符"
+ ],
+ "no se pudo crear la clave local del sello": [
+  "the local seal key couldn’t be created",
+  "无法创建本地封印密钥"
+ ],
+ "canal o confirmación no válidos para la autorización": [
+  "invalid channel or confirmation for the authorization",
+  "授权的渠道或确认无效"
+ ],
+ "registro de operador no válido": [
+  "invalid operator registry",
+  "操作员登记无效"
+ ],
+ "el registro de operador está dañado: recuperarlo": [
+  "the operator registry is damaged: recover it",
+  "操作员登记已损坏：请恢复"
+ ],
+ "ya hubo una clave de operador: registrar otra": [
+  "there was already an operator key: register another one",
+  "曾有操作员密钥：请注册另一个"
+ ],
+ "no hay clave de Brida": [
+  "there’s no Brida key",
+  "没有 Brida 密钥"
+ ],
+ "acción no autorizada para el operador": [
+  "action not authorized for the operator",
+  "操作员未获授权执行此操作"
+ ],
+ "la operación local necesita una confirmación de operador ligada a esta clave": [
+  "the local operation needs an operator confirmation tied to this key",
+  "本地操作需要与此密钥绑定的操作员确认"
+ ],
+ "la operación local requiere la firma del operador registrado": [
+  "the local operation requires the registered operator’s signature",
+  "本地操作需要已注册操作员的签名"
+ ],
+ "no hay una clave de operador activa": [
+  "there’s no active operator key",
+  "没有有效的操作员密钥"
+ ],
+ "el operador solo puede registrar claves Brida Pruebas": [
+  "the operator can only register Brida Pruebas keys",
+  "操作员只能注册 Brida Pruebas 密钥"
+ ],
+ "el alta solo se admite desde la sesión local del propietario del estado": [
+  "registration is only allowed from the local session of the state’s owner",
+  "仅允许状态文件所有者在本地会话中注册"
+ ],
+ "esta acción solo registra la etiqueta Brida Pruebas": [
+  "this action only registers the Brida Pruebas label",
+  "此操作仅注册 Brida Pruebas 标签"
+ ],
+ "el alta necesita una firma de Brida ligada a la huella de la clave": [
+  "the registration needs a Brida signature tied to the key’s fingerprint",
+  "注册需要与密钥指纹绑定的 Brida 签名"
+ ],
+ "la autorización debe proceder de la clave principal de Brida instalada": [
+  "the authorization must come from the installed Brida’s main key",
+  "授权必须来自已安装 Brida 的主密钥"
+ ],
+ "huella_clave no válida": [
+  "invalid huella_clave",
+  "huella_clave 无效"
+ ],
+ "la revocación solo se admite desde la sesión local del propietario del estado": [
+  "revocation is only allowed from the local session of the state’s owner",
+  "仅允许状态文件所有者在本地会话中撤销"
+ ],
+ "campos: version_contrato, huella_clave, ambito, acciones, caduca_el, confirmacion, sello?": [
+  "fields: version_contrato, huella_clave, ambito, acciones, caduca_el, confirmacion, sello?",
+  "字段：version_contrato、huella_clave、ambito、acciones、caduca_el、confirmacion、sello?"
+ ],
+ "la asignación solo se admite desde la sesión local del propietario del estado": [
+  "assignment is only allowed from the local session of the state’s owner",
+  "仅允许状态文件所有者在本地会话中分配"
+ ],
+ "la recuperación solo se admite desde la sesión local del propietario del estado": [
+  "recovery is only allowed from the local session of the state’s owner",
+  "仅允许状态文件所有者在本地会话中恢复"
+ ],
+ "la reparación solo se admite desde la sesión local del propietario del estado": [
+  "repair is only allowed from the local session of the state’s owner",
+  "仅允许状态文件所有者在本地会话中修复"
+ ],
+ "clave_publica: base64 del SPKI DER de una clave P-256": [
+  "clave_publica: base64 of the SPKI DER of a P-256 key",
+  "clave_publica：P-256 密钥 SPKI DER 的 base64"
+ ],
+ "{1} está dañado": [
+  "{1} is damaged",
+  "{1} 已损坏"
+ ],
+ "no se pudo comprobar la generación anclada del registro: {1}": [
+  "the registry’s anchored generation couldn’t be checked: {1}",
+  "无法核实登记的锚定代数：{1}"
+ ],
+ "el registro concede permisos a claves secundarias sin el sello del operador": [
+  "the registry grants permissions to secondary keys without the operator’s seal",
+  "登记在没有操作员封印的情况下向次要密钥授予权限"
+ ],
+ "el registro concede permisos a claves secundarias y no lleva el sello del operador": [
+  "the registry grants permissions to secondary keys and doesn’t carry the operator’s seal",
+  "登记向次要密钥授予权限，但没有操作员封印"
+ ],
+ "transacción pendiente sin los campos esperados": [
+  "pending transaction without the expected fields",
+  "待处理事务缺少预期字段"
+ ],
+ "la transacción pendiente de firmas es ilegible; revísala sin borrarla: {1}": [
+  "the pending signature transaction can’t be read; check it without deleting it: {1}",
+  "无法读取待处理的签名事务；请检查，不要删除：{1}"
+ ],
+ "el ancla de Brida no aceptó el registro: {1}": [
+  "Brida’s anchor didn’t accept the registry: {1}",
+  "Brida 的锚点未接受登记：{1}"
+ ],
+ "no se pudo leer el registro anterior antes de publicar: {1}": [
+  "the previous registry couldn’t be read before publishing: {1}",
+  "发布前无法读取之前的登记：{1}"
+ ],
+ "la función de auditoría rechazó el asiento final": [
+  "the audit function rejected the final entry",
+  "审计功能拒绝了最终条目"
+ ],
+ "falló la auditoría final; el registro anterior quedó intacto: {1}": [
+  "the final audit failed; the previous registry is intact: {1}",
+  "最终审计失败；之前的登记保持不变：{1}"
+ ],
+ "el bloqueo {1} lo tiene otro proceso desde hace más de {2} s": [
+  "another process has held the lock {1} for more than {2} s",
+  "锁 {1} 已被其他进程占用超过 {2} 秒"
+ ],
+ "el registro de operador también está dañado: recupéralo primero (firma operador registrar con la firma de Brida sobre operador.registrar); si después sigue dañado, firma brida recuperar --json-stdin con la firma del operador": [
+  "the operator registry is also damaged: recover it first (firma operador registrar with Brida’s signature on operador.registrar); if it’s still damaged after that, firma brida recuperar --json-stdin with the operator’s signature",
+  "操作员登记也已损坏：请先恢复它（使用 firma operador registrar，并由 Brida 对 operador.registrar 签名）；若之后仍损坏，请使用操作员签名执行 firma brida recuperar --json-stdin"
+ ],
+ "firma brida recuperar --json-stdin con la firma del operador": [
+  "firma brida recuperar --json-stdin with the operator’s signature",
+  "使用操作员签名执行 firma brida recuperar --json-stdin"
+ ],
+ "la Brida instalada no trae el modo auxiliar del ancla v{1}; instala la versión de Brida que lo incluye": [
+  "the installed Brida doesn’t include the anchor’s helper mode v{1}; install the version of Brida that has it",
+  "已安装的 Brida 不含锚点辅助模式 v{1}；请安装包含该模式的 Brida 版本"
+ ],
+ "no se pudo consultar a la Brida instalada ({1})": [
+  "the installed Brida couldn’t be queried ({1})",
+  "无法查询已安装的 Brida（{1}）"
+ ],
+ "la respuesta del ancla no es JSON": [
+  "the anchor’s response isn’t JSON",
+  "锚点的响应不是 JSON"
+ ],
+ "el ancla de Brida no respondió ({1})": [
+  "Brida’s anchor didn’t respond ({1})",
+  "Brida 的锚点没有响应（{1}）"
+ ],
+ "no se pudo comprobar el ancla de Brida ({1}); no se acepta ninguna firma": [
+  "Brida’s anchor couldn’t be checked ({1}); no signature is accepted",
+  "无法核实 Brida 的锚点（{1}）；不接受任何签名"
+ ],
+ "el registro de nonces no coincide con el ancla de Brida y la autorrevocación sin aval no puede reiniciarlo: revoca la clave de operador con la firma de Brida (operador.revocar)": [
+  "the nonce registry doesn’t match Brida’s anchor and a self-revocation with no endorsement can’t restart it: revoke the operator key with Brida’s signature (operador.revocar)",
+  "nonce 登记与 Brida 的锚点不符，且未获背书的自行撤销无法重新开始：请用 Brida 的签名撤销操作员密钥（operador.revocar）"
+ ],
+ "el ancla de Brida no pudo avanzar ({1}); se rechaza la firma": [
+  "Brida’s anchor couldn’t move forward ({1}); the signature is rejected",
+  "Brida 的锚点无法推进（{1}）；签名已拒绝"
+ ],
+ "la raíz de ranuras cambió": [
+  "the slots root changed",
+  "槽位根目录已变化"
+ ],
+ "{1}: ranura no válida o inexistente": [
+  "{1}: the slot isn’t valid or doesn’t exist",
+  "{1}：槽位无效或不存在"
+ ],
+ "{1}: la ranura no existe o la raíz cambió": [
+  "{1}: the slot doesn’t exist or the root changed",
+  "{1}：槽位不存在或根目录已变化"
+ ],
+ "el registro de la ranura no es válido; se rechaza la firma": [
+  "the slot’s registry isn’t valid; the signature is rejected",
+  "槽位登记无效；签名已拒绝"
+ ],
+ "la raíz de datos de la ranura de pruebas no es válida": [
+  "the test slot’s data root isn’t valid",
+  "测试槽位的数据根目录无效"
+ ],
+ "no se puede abrir el cerrojo del registro de la ranura": [
+  "the lock of the slot’s registry can’t be opened",
+  "无法打开槽位登记的锁"
+ ],
+ "la ranura de pruebas cambió durante la verificación; se rechaza la firma ({1})": [
+  "the test slot changed during verification; the signature is rejected ({1})",
+  "测试槽位在验证期间发生变化；签名已拒绝（{1}）"
+ ],
+ "la clave de operador no puede firmar «{1}»: solo Brida": [
+  "the operator key can’t sign “{1}”: only Brida can",
+  "操作员密钥无法签名“{1}”：仅 Brida 可以"
+ ],
+ "la firma de operador no lleva dominio: solo vale por la vía real": [
+  "the operator’s signature carries no domain: it’s only valid on the real path",
+  "操作员签名不带域：仅在真实路径下有效"
+ ],
+ "no hay una clave de operador registrada (o está revocada)": [
+  "no operator key is registered (or it’s revoked)",
+  "没有已注册的操作员密钥（或已被撤销）"
+ ],
+ "el registro local de claves no es válido; se rechaza la firma": [
+  "the local key registry isn’t valid; the signature is rejected",
+  "本地密钥登记无效；签名已拒绝"
+ ],
+ "Hace falta la confirmación con la huella preparada": [
+  "The confirmation with the prepared fingerprint is needed",
+  "需要带已准备指纹的确认"
+ ],
+ "no se pudo borrar la clave del sello: {1}": [
+  "the seal key couldn’t be deleted: {1}",
+  "无法删除封印密钥：{1}"
+ ],
+ "clave borrada; no se pudieron retirar las autorizaciones guardadas: {1}": [
+  "key deleted; the saved authorizations couldn’t be removed: {1}",
+  "密钥已删除；无法移除已保存的授权：{1}"
+ ],
+ "la clave de operador no puede ser la de Brida": [
+  "the operator key can’t be Brida’s",
+  "操作员密钥不能是 Brida 的密钥"
+ ],
+ "{1} exige la firma de Brida (operador.registrar)": [
+  "{1} requires Brida’s signature (operador.registrar)",
+  "{1} 需要 Brida 的签名（operador.registrar）"
+ ],
+ "no hay una clave de operador registrada": [
+  "no operator key is registered",
+  "没有已注册的操作员密钥"
+ ],
+ "revocar exige la firma de Brida o la del operador": [
+  "revoking requires Brida’s or the operator’s signature",
+  "撤销需要 Brida 或操作员的签名"
+ ],
+ "estas acciones solo se autorizan para la etiqueta Brida Pruebas": [
+  "these actions are only authorized for the Brida Pruebas label",
+  "这些操作仅对 Brida Pruebas 标签授权"
+ ],
+ "la etiqueta solo se admite para acciones de Brida Pruebas": [
+  "the label is only allowed for Brida Pruebas actions",
+  "该标签仅允许用于 Brida Pruebas 的操作"
+ ],
+ "el registro de la clave de operador está dañado; no se acepta su firma": [
+  "the operator key’s registry is damaged; its signature isn’t accepted",
+  "操作员密钥的登记已损坏；不接受其签名"
+ ],
+ "etiqueta no válida (1–64 caracteres, sin controles)": [
+  "invalid label (1–64 characters, no control characters)",
+  "标签无效（1–64 个字符，不含控制字符）"
+ ],
+ "no se pudo validar o bloquear el registro local de claves": [
+  "the local key registry couldn’t be validated or locked",
+  "无法验证或锁定本地密钥登记"
+ ],
+ "alcance no válido": [
+  "invalid scope",
+  "范围无效"
+ ],
+ "fecha no válida": [
+  "invalid date",
+  "日期无效"
+ ],
+ "ámbito, acciones o caducidad no válidos": [
+  "invalid scope, actions or expiry",
+  "范围、操作或有效期无效"
+ ],
+ "no se pudo recuperar el registro local de claves: {1}": [
+  "the local key registry couldn’t be recovered: {1}",
+  "无法恢复本地密钥登记：{1}"
+ ],
+ "no se pudo reparar el registro de nonces: {1}": [
+  "the nonce registry couldn’t be repaired: {1}",
+  "无法修复 nonce 登记：{1}"
+ ],
+ "el alta inicial de Brida ya se consumió para otra clave: el ancla del llavero no admite una principal nueva sin la firma de la actual (rotación)": [
+  "Brida’s first registration was already used for another key: the keychain anchor doesn’t accept a new main key without the current one’s signature (rotation)",
+  "Brida 的首次注册已用于其他密钥：没有当前主密钥的签名（轮换），钥匙串锚点不接受新的主密钥"
+ ],
+ "la clave no es la que Brida instalada tiene en su Secure Enclave; no se da de alta": [
+  "the key isn’t the one the installed Brida has in its Secure Enclave; it isn’t registered",
+  "该密钥不是已安装 Brida 在安全隔区中的密钥；不予注册"
+ ],
+ "el alta exige la prueba firmada por la clave nueva (alta: firma v2 «real» de firma.brida.alta)": [
+  "registration requires proof signed by the new key (alta: “real” v2 signature of firma.brida.alta)",
+  "注册需要由新密钥签名的证明（alta：对 firma.brida.alta 的“real”v2 签名）"
+ ],
+ "la prueba del alta no es una firma de la clave nueva sobre firma.brida.alta y su huella": [
+  "the registration proof isn’t a signature by the new key on firma.brida.alta and its fingerprint",
+  "注册证明不是新密钥对 firma.brida.alta 及其指纹的签名"
+ ],
+ "ya hay una clave registrada: sustituirla exige la firma de la actual (rotacion)": [
+  "a key is already registered: replacing it requires the current one’s signature (rotacion)",
+  "已有注册的密钥：替换它需要当前密钥的签名（rotacion）"
+ ],
+ "el registro local de claves está dañado o no se pudo actualizar; no se trata como primera alta (recuperación: firma brida recuperar con la firma del operador)": [
+  "the local key registry is damaged or couldn’t be updated; it isn’t treated as a first registration (to recover it: firma brida recuperar with the operator’s signature)",
+  "本地密钥登记已损坏或无法更新；不视为首次注册（恢复方法：使用操作员签名执行 firma brida recuperar）"
+ ],
+ "bloqueo de firmas no válido": [
+  "invalid signature lock",
+  "签名锁无效"
+ ],
+ "el registro local de claves no es válido o está dañado; se rechazan firmas. Recuperación: {1}": [
+  "the local key registry isn’t valid or is damaged; signatures are rejected. To recover it: {1}",
+  "本地密钥登记无效或已损坏；拒绝签名。恢复方法：{1}"
+ ],
+ "la Brida instalada no tiene la firma de código esperada": [
+  "the installed Brida doesn’t have the expected code signature",
+  "已安装的 Brida 没有预期的代码签名"
+ ],
+ "el almacén de la ranura cambió": [
+  "the slot’s store changed",
+  "槽位的存储已变化"
+ ],
+ "{1}: su ruta real cae en la ranura por un enlace": [
+  "{1}: its real path falls inside the slot through a link",
+  "{1}：其真实路径通过链接落入槽位中"
+ ],
+ "el registro de la ranura no es válido": [
+  "the slot’s registry isn’t valid",
+  "槽位登记无效"
+ ],
+ "se alcanzó el máximo de claves de la ranura": [
+  "the slot reached its maximum number of keys",
+  "槽位的密钥数量已达上限"
+ ],
+ "la ranura de pruebas cambió antes de ejecutar; no se ha tocado nada": [
+  "the test slot changed before running; nothing was touched",
+  "测试槽位在执行前发生变化；未改动任何内容"
+ ],
+ "acción sin firma definida: {1}": [
+  "action with no defined signature: {1}",
+  "未定义签名的操作：{1}"
+ ],
+ "el registro de la clave de operador está dañado; se rechaza la firma": [
+  "the operator key’s registry is damaged; the signature is rejected",
+  "操作员密钥的登记已损坏；签名已拒绝"
+ ],
+ "no se pudo guardar la autorización duradera: {1}": [
+  "the lasting authorization couldn’t be saved: {1}",
+  "无法保存长期授权：{1}"
+ ],
+ "el registro de la clave de operador está dañado ({1}); se rechazan sus firmas. Recuperación: firma operador registrar con la firma de Brida (operador.registrar)": [
+  "the operator key’s registry is damaged ({1}); its signatures are rejected. To recover it: firma operador registrar with Brida’s signature (operador.registrar)",
+  "操作员密钥的登记已损坏（{1}）；拒绝其签名。恢复方法：使用 Brida 的签名执行 firma operador registrar（operador.registrar）"
+ ],
+ "no se puede leer el registro de operador: {1}": [
+  "the operator registry can’t be read: {1}",
+  "无法读取操作员登记：{1}"
+ ],
+ "el registro de claves de Brida no es válido; no se registra un operador": [
+  "Brida’s key registry isn’t valid; no operator is registered",
+  "Brida 的密钥登记无效；不注册操作员"
+ ],
+ "el aval del operador es la firma de la clave principal de Brida": [
+  "the operator’s endorsement is the signature of Brida’s main key",
+  "操作员的背书是 Brida 主密钥的签名"
+ ],
+ "el registro de operador está dañado; no se puede revocar desde él": [
+  "the operator registry is damaged; it can’t revoke",
+  "操作员登记已损坏；无法据此撤销"
+ ],
+ "la clave ya está registrada con otra etiqueta": [
+  "the key is already registered with another label",
+  "该密钥已以其他标签注册"
+ ],
+ "se alcanzó el máximo de claves registradas": [
+  "the maximum number of registered keys was reached",
+  "已注册密钥数量达到上限"
+ ],
+ "la clave de Brida no puede ser la clave de operador": [
+  "Brida’s key can’t be the operator key",
+  "Brida 的密钥不能作为操作员密钥"
+ ],
+ "ya hay una clave activa con esa etiqueta": [
+  "there’s already an active key with that label",
+  "已有使用该标签的有效密钥"
+ ],
+ "no se pudo escribir la auditoría de autorización; no se registró la clave": [
+  "the authorization audit couldn’t be written; the key wasn’t registered",
+  "无法写入授权审计；未注册密钥"
+ ],
+ "no hay una clave principal activa de Brida instalada": [
+  "there’s no active main key of the installed Brida",
+  "没有已安装 Brida 的有效主密钥"
+ ],
+ "la clave principal no puede registrarse como Brida Pruebas": [
+  "the main key can’t be registered as Brida Pruebas",
+  "主密钥不能注册为 Brida Pruebas"
+ ],
+ "ya hay otra clave activa con la etiqueta Brida Pruebas": [
+  "there’s already another active key with the Brida Pruebas label",
+  "已有另一个使用 Brida Pruebas 标签的有效密钥"
+ ],
+ "la clave no existe en el registro local": [
+  "the key isn’t in the local registry",
+  "本地登记中没有该密钥"
+ ],
+ "la clave principal no se revoca por esta ruta": [
+  "the main key isn’t revoked this way",
+  "主密钥不能以这种方式撤销"
+ ],
+ "esta ruta local solo revoca claves Brida Pruebas": [
+  "this local path only revokes Brida Pruebas keys",
+  "此本地方式仅可撤销 Brida Pruebas 密钥"
+ ],
+ "la clave ya está revocada": [
+  "the key is already revoked",
+  "该密钥已被撤销"
+ ],
+ "no se pudo escribir la auditoría de autorización; no se revocó la clave": [
+  "the authorization audit couldn’t be written; the key wasn’t revoked",
+  "无法写入授权审计；未撤销密钥"
+ ],
+ "la clave principal no se reasigna": [
+  "the main key isn’t reassigned",
+  "主密钥不可重新分配"
+ ],
+ "el registro de claves no está dañado; no hay nada que recuperar": [
+  "the key registry isn’t damaged; there’s nothing to recover",
+  "密钥登记未损坏；没有需要恢复的内容"
+ ],
+ "no hay registro de claves que recuperar": [
+  "there’s no key registry to recover",
+  "没有可恢复的密钥登记"
+ ],
+ "la recuperación necesita una confirmación del operador ligada a los bytes dañados (huella sha256 del archivo)": [
+  "the recovery needs an operator confirmation tied to the damaged bytes (the file’s sha256 fingerprint)",
+  "恢复需要与损坏字节绑定的操作员确认（文件的 sha256 指纹）"
+ ],
+ "la recuperación requiere la firma del operador registrado": [
+  "the recovery requires the registered operator’s signature",
+  "恢复需要已注册操作员的签名"
+ ],
+ "la clave principal no puede ser la clave de operador": [
+  "the main key can’t be the operator key",
+  "主密钥不能作为操作员密钥"
+ ],
+ "la principal recuperada no es la que Brida tiene anclada en su llavero": [
+  "the recovered main key isn’t the one Brida has anchored in its keychain",
+  "恢复的主密钥不是 Brida 在钥匙串中锚定的密钥"
+ ],
+ "el registro de nonces no está dañado; no hay nada que reparar": [
+  "the nonce registry isn’t damaged; there’s nothing to repair",
+  "nonce 登记未损坏；没有需要修复的内容"
+ ],
+ "la reparación necesita una confirmación del operador ligada a los bytes dañados (huella sha256 del archivo)": [
+  "the repair needs an operator confirmation tied to the damaged bytes (the file’s sha256 fingerprint)",
+  "修复需要与损坏字节绑定的操作员确认（文件的 sha256 指纹）"
+ ],
+ "la reparación requiere la firma del operador registrado": [
+  "the repair requires the registered operator’s signature",
+  "修复需要已注册操作员的签名"
+ ],
+ "la firma del operador no corresponde a esta reparación": [
+  "the operator’s signature doesn’t match this repair",
+  "操作员签名与此次修复不符"
+ ],
+ "no se pudo consultar el ancla de Brida: {1}": [
+  "Brida’s anchor couldn’t be queried: {1}",
+  "无法查询 Brida 的锚点：{1}"
+ ],
+ "no se pudo dar de alta en el ancla de Brida: {1}": [
+  "it couldn’t be registered in Brida’s anchor: {1}",
+  "无法在 Brida 的锚点中注册：{1}"
+ ],
+ "el ancla aceptó el alta pero no se pudo publicar el registro de nonces: {1}": [
+  "the anchor accepted the registration but the nonce registry couldn’t be published: {1}",
+  "锚点已接受注册，但无法发布 nonce 登记：{1}"
+ ],
+ "no hay clave activa; la recuperación exige una alta local de operador": [
+  "there’s no active key; the recovery requires a local operator registration",
+  "没有有效密钥；恢复需要本地注册操作员"
+ ],
+ "la clave nueva ya figura en el registro": [
+  "the new key is already in the registry",
+  "新密钥已在登记中"
+ ],
+ "falló la auditoría final y no se pudo restaurar el registro anterior: {1}. El registro puede haber quedado publicado: la marca de transacción sigue pendiente y la próxima reconciliación asentará lo que el registro contenga": [
+  "the final audit failed and the previous registry couldn’t be restored: {1}. The registry may have been published: the transaction mark is still pending and the next pass will settle whatever the registry contains",
+  "最终审计失败，且无法恢复之前的登记：{1}。登记可能已发布：事务标记仍待处理，下次处理时将按登记内容完成"
+ ],
+ "un dato de la ranura cambió: {1}": [
+  "some of the slot’s data changed: {1}",
+  "槽位的某项数据已变化：{1}"
+ ],
+ "la ranura de pruebas cambió durante el alta; no se registra la clave": [
+  "the test slot changed during the registration; the key isn’t registered",
+  "测试槽位在注册期间发生变化；未注册密钥"
+ ],
+ "la raíz de datos de la ranura de pruebas no es válida; se rechaza la firma": [
+  "the test slot’s data root isn’t valid; the signature is rejected",
+  "测试槽位的数据根目录无效；签名已拒绝"
+ ],
+ "esta clave ya fue revocada y no puede reactivarse": [
+  "this key was already revoked and can’t be reactivated",
+  "该密钥已被撤销，无法重新启用"
+ ],
+ "falló la auditoría de autorización; no se registró la clave: {1}": [
+  "the authorization audit failed; the key wasn’t registered: {1}",
+  "授权审计失败；未注册密钥：{1}"
+ ],
+ "no se pudo publicar el registro de claves; el estado anterior se conserva": [
+  "the key registry couldn’t be published; the previous state is kept",
+  "无法发布密钥登记；保留之前的状态"
+ ],
+ "no se pudo publicar el registro local; el estado anterior se conserva": [
+  "the local registry couldn’t be published; the previous state is kept",
+  "无法发布本地登记；保留之前的状态"
+ ],
+ "falló la auditoría de autorización; no se revocó la clave: {1}": [
+  "the authorization audit failed; the key wasn’t revoked: {1}",
+  "授权审计失败；未撤销密钥：{1}"
+ ],
+ "no se pudo publicar la revocación; el estado anterior se conserva": [
+  "the revocation couldn’t be published; the previous state is kept",
+  "无法发布撤销；保留之前的状态"
+ ],
+ "conceder permisos exige el sello del operador sobre el registro resultante (gestor-operador firmar-registro)": [
+  "granting permissions requires the operator’s seal on the resulting registry (gestor-operador firmar-registro)",
+  "授予权限需要操作员对结果登记加盖封印（gestor-operador firmar-registro）"
+ ],
+ "no se pudo publicar el alcance; el estado anterior se conserva": [
+  "the scope couldn’t be published; the previous state is kept",
+  "无法发布范围；保留之前的状态"
+ ],
+ "el registro de operador también está dañado: la recuperación es manual (con el registro de operador)": [
+  "the operator registry is also damaged: it has to be recovered by hand",
+  "操作员登记也已损坏：需要手动恢复"
+ ],
+ "no se pudo comprobar el ancla de Brida: {1}": [
+  "Brida’s anchor couldn’t be checked: {1}",
+  "无法核实 Brida 的锚点：{1}"
+ ],
+ "el ancla de Brida no aceptó el registro recuperado: {1}": [
+  "Brida’s anchor didn’t accept the recovered registry: {1}",
+  "Brida 的锚点未接受恢复的登记：{1}"
+ ],
+ "el registro de operador está dañado: reparación manual": [
+  "the operator registry is damaged: repair it by hand",
+  "操作员登记已损坏：请手动修复"
+ ],
+ "el ancla de Brida no aceptó el ledger reparado: {1}": [
+  "Brida’s anchor didn’t accept the repaired ledger: {1}",
+  "Brida 的锚点未接受修复后的账本：{1}"
+ ],
+ "el registro conserva claves previas; el alta inicial ya no está permitida": [
+  "the registry keeps earlier keys; the first registration is no longer allowed",
+  "登记中保留了之前的密钥；不再允许首次注册"
+ ],
+ "el ancla de Brida no aceptó la rotación: {1}": [
+  "Brida’s anchor didn’t accept the rotation: {1}",
+  "Brida 的锚点未接受轮换：{1}"
+ ],
+ "{1}: «{2}» es un enlace simbólico o no es un directorio": [
+  "{1}: “{2}” is a symbolic link or isn’t a folder",
+  "{1}：“{2}”是符号链接或不是文件夹"
+ ],
+ "{1}: no se puede inspeccionar «{2}»": [
+  "{1}: “{2}” can’t be inspected",
+  "{1}：无法检查“{2}”"
+ ],
+ "la huella está vacía; sin huella no hay nada que firmar": [
+  "the fingerprint is empty; without a fingerprint there’s nothing to sign",
+  "指纹为空；没有指纹就没有可签名的内容"
+ ],
+ "el firmador de operador no está disponible en este Mac": [
+  "the operator signer isn’t available on this Mac",
+  "这台 Mac 上没有操作员签名程序"
+ ],
+ "el firmador de operador rechazó la firma": [
+  "the operator signer rejected the signature",
+  "操作员签名程序拒绝了签名"
+ ],
+ "el firmador de operador no devolvió una firma válida": [
+  "the operator signer didn’t return a valid signature",
+  "操作员签名程序未返回有效签名"
+ ],
+ "no se pudo firmar con el firmador de operador: {1}": [
+  "it couldn’t be signed with the operator signer: {1}",
+  "无法用操作员签名程序签名：{1}"
+ ],
+ "actualizaciones elemento nodo (actualizar, encender o apagar)": [
+  "updates: node item (update, turn on or turn off)",
+  "更新：节点项（更新、开启或关闭）"
+ ],
+ "bootstrap falló en {1} (código {2})": [
+  "bootstrap failed at {1} (code {2})",
+  "{1} 处 bootstrap 失败（代码 {2}）"
+ ],
+ "bootout falló en {1} (código {2})": [
+  "bootout failed at {1} (code {2})",
+  "{1} 处 bootout 失败（代码 {2}）"
+ ],
+ "Eso no parece una clave de {1}": [
+  "That doesn’t look like a {1} key",
+  "这看起来不像 {1} 密钥"
+ ],
+ "Eso no parece una clave de {1} (empiezan por «hf_»)": [
+  "That doesn’t look like a {1} key (they start with “hf_”)",
+  "这看起来不像 {1} 密钥（以“hf_”开头）"
+ ],
+ "ajuste contexto": [
+  "setting: context",
+  "设置：上下文"
+ ],
+ "ajuste razonamiento": [
+  "setting: reasoning",
+  "设置：推理"
+ ],
+ "ajuste motor": [
+  "setting: engine",
+  "设置：引擎"
+ ],
+ "ajuste imponer": [
+  "setting: force",
+  "设置：强制"
+ ],
+ "ajuste activar": [
+  "setting: activate",
+  "设置：启用"
+ ],
+ "motor-instalar confirmar": [
+  "engine: install",
+  "引擎：安装"
+ ],
+ "actualizar-modelo": [
+  "model: update",
+  "模型：更新"
+ ],
+ "actualizar-modelo borrar-anterior": [
+  "model: delete the previous revision",
+  "模型：删除旧修订版"
+ ],
+ "actualizar-modelo revertir": [
+  "model: roll back the update",
+  "模型：回退更新"
+ ],
+ "plan ejecutar <plan_id> (descarga)": [
+  "plan: run <plan_id> (download)",
+  "计划：执行 <plan_id>（下载）"
+ ],
+ "limpieza ejecutar": [
+  "cleanup: run",
+  "清理：执行"
+ ],
+ "mejora-modelo (activa o quita la visión o el borrador especulativo de un modelo)": [
+  "mejora-modelo (turns a model’s vision or speculative draft on or off)",
+  "mejora-modelo（启用或移除模型的视觉或推测解码草稿）"
+ ]
+}

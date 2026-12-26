@@ -1,0 +1,12 @@
+{
+  "version_contrato": 1,
+  "job_id": "voz-916",
+  "estado": "fallido",
+  "paso": "error",
+  "error": {
+    "codigo": "memoria",
+    "mensaje": "no hay suficiente memoria libre"
+  },
+  "cancelable": false,
+  "salidas": []
+}

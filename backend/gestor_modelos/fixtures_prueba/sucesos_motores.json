@@ -1,0 +1,82 @@
+[
+ {
+  "resultado": "actualizado de v0.49.0 a v0.49.3",
+  "frase": "Tal pasó de la versión v0.49.0 a la v0.49.3."
+ },
+ {
+  "resultado": "b13046 → b13047 (la anterior queda de respaldo)",
+  "frase": "Tal pasó de la versión b13046 a la b13047."
+ },
+ {
+  "resultado": "al día",
+  "frase": "Tal está al día."
+ },
+ {
+  "resultado": "probado con un modelo real",
+  "frase": "Tal se probó con un modelo y funcionó."
+ },
+ {
+  "resultado": "reprobada y desvetada 0.40.25",
+  "frase": "Tal se probó con un modelo y funcionó."
+ },
+ {
+  "resultado": "reinstalado por reconciliación: prism-b12178-03ec600",
+  "frase": "Tal se volvió a instalar para dejarlo como estaba."
+ },
+ {
+  "resultado": "v0.2.1: git -c falló: fatal: Remote branch v0.2.1 not found in upstream origin",
+  "frase": "La versión nueva de Tal no se pudo poner."
+ },
+ {
+  "resultado": "v0.1.8: Tal v0.1.8: no hay versión corregida compatible; se conserva la instalación actual y se reintenta en la siguiente pasada",
+  "frase": "La versión nueva de Tal no se pudo poner."
+ },
+ {
+  "resultado": "v0.47.0: la prueba no pasó (240 s)",
+  "frase": "La versión nueva de Tal no se pudo poner."
+ },
+ {
+  "resultado": "c-95e315c lista, pendiente de prueba (hay modelos cargados: Uno)",
+  "frase": "Hay una versión nueva de Tal; se probará cuando no haya modelos en uso."
+ },
+ {
+  "resultado": "no pude instalar 1.2: sin red",
+  "frase": "No se pudo instalar Tal."
+ },
+ {
+  "resultado": "nada activo · la compilación fijada está lista",
+  "frase": "Tal no está instalado."
+ },
+ {
+  "resultado": "su almacenamiento no responde",
+  "frase": "No se pudo revisar Tal: su disco no responde."
+ },
+ {
+  "resultado": "instalado, sin salud",
+  "frase": "Tal tuvo un problema."
+ },
+ {
+  "resultado": "bloqueado: el fallo #735 sigue abierto",
+  "frase": "La versión nueva de Tal tiene un fallo conocido; Brida espera a la siguiente."
+ },
+ {
+  "resultado": "algo que nadie ha previsto",
+  "frase": "Se revisó Tal."
+ },
+ {
+  "resultado": null,
+  "frase": "Se revisó Tal."
+ },
+ {
+  "resultado": 7,
+  "frase": "Se revisó Tal."
+ },
+ {
+  "resultado": "0.6 descartada y vuelta a 0.5: no carga el modelo",
+  "frase": "La versión nueva de Tal no se pudo poner."
+ },
+ {
+  "resultado": "0.6 falla y no se pudo volver a 0.5",
+  "frase": "Tal tuvo un problema."
+ }
+]

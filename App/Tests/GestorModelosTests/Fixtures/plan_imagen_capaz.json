@@ -1,0 +1,68 @@
+{
+    "version_contrato": 1,
+    "estado": "pendiente",
+    "error": null,
+    "capacidades": [
+        {
+            "id": "imagen",
+            "candidato": "imagen-krea2-turbo",
+            "modelo": "Krea 2 Turbo",
+            "estado": "por_instalar",
+            "memoria_minima_gib": null,
+            "opciones": [
+                {
+                    "id": "capaz",
+                    "modelo": "Krea 2 Turbo",
+                    "bytes": 18988960710,
+                    "elegida": true
+                },
+                {
+                    "id": "ligera",
+                    "modelo": "FLUX.2 Klein 4B",
+                    "bytes": 4619699951,
+                    "elegida": false
+                }
+            ]
+        }
+    ],
+    "motores": [],
+    "modelos": [
+        {
+            "id": "imagen-krea2-turbo",
+            "nombre": "Krea 2 Turbo",
+            "motor": "comfyui",
+            "repo": "Comfy-Org/Krea-2",
+            "revision": "588feaf955b08b9ac4723eeb751752ab045dba71",
+            "bytes": 18988960710,
+            "falta_bytes": 18988960710,
+            "reutilizado_bytes": 0,
+            "licencia": {
+                "nombre": "Krea 2 Community License",
+                "url": "https://huggingface.co/Comfy-Org/Krea-2/blob/588feaf955b08b9ac4723eeb751752ab045dba71/LICENSE.pdf"
+            }
+        }
+    ],
+    "licencias": [
+        {
+            "id": "krea-2-community-license",
+            "nombre": "Krea 2 Community License",
+            "url": "https://huggingface.co/Comfy-Org/Krea-2/blob/588feaf955b08b9ac4723eeb751752ab045dba71/LICENSE.pdf",
+            "condicion": "Uso comercial permitido si tu empresa factura menos de 1 000 000 USD al año; por encima necesitas una licencia de Krea.",
+            "sha256": "b82a2805162bde714a4eb27b9063c4fc3345d08a30be055134a6160e5430ba74",
+            "bytes": 137711,
+            "revision": "588feaf955b08b9ac4723eeb751752ab045dba71",
+            "modelos": [
+                "Krea 2 Turbo"
+            ],
+            "aceptada": false
+        }
+    ],
+    "descarga_bytes": 18988960710,
+    "ocupa_bytes": 18988960710,
+    "biblioteca_por_crear": null,
+    "disponible_bytes": 390349787136,
+    "faltan_bytes": 0,
+    "cabe": true,
+    "motivo": null,
+    "huella": "sha256:73a8d2c2bfd357fe4e178bf07f82a6ca"
+}

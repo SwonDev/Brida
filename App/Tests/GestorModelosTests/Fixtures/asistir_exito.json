@@ -1,0 +1,30 @@
+{
+  "version_contrato": 1,
+  "estado": "ok",
+  "tarea": "diagnosticar",
+  "resumen": "El modelo cabe en memoria con el contexto propuesto.",
+  "evidencias": [
+    {
+      "fuente": "hardware.json",
+      "fecha": null
+    }
+  ],
+  "propuesta": {
+    "referencia": {
+      "hf": {
+        "repo": "unsloth/Qwen3.8-27B-GGUF",
+        "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "civitai": null
+    },
+    "ids_archivos": [
+      "qwen3.8-27b-Q4_K_M.gguf"
+    ],
+    "motivo": "metadatos completos en ficha",
+    "incertidumbres": [
+      "RAM libre cambiante"
+    ]
+  },
+  "requiere_confirmacion": true,
+  "error": null
+}

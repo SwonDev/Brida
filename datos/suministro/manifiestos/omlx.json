@@ -1,0 +1,32 @@
+{
+  "schema": "brida.suministro/v1",
+  "id": "omlx",
+  "resolver": {
+    "tipo": "github-release",
+    "repo": "jundot/omlx",
+    "tag": "v0.8.4",
+    "commit": "bc55984ab090682c2ea90876f5e64afe5cfd67a4",
+    "version": "0.8.4"
+  },
+  "artefacto": {
+    "url": "https://github.com/jundot/omlx/releases/download/v0.8.4/omlx-0.8.4-cp312-cp312-macosx_15_0_universal2.whl",
+    "sha256_asset": "0f1e350de597ce0d9948003d95cd3cec1f3bc38e85c6ec7b9991ca4b51b96ae6",
+    "bytes": 41586783,
+    "formato": "wheel",
+    "nombre": "omlx-0.8.4-cp312-cp312-macosx_15_0_universal2.whl"
+  },
+  "lock": {
+    "ruta": "datos/suministro/locks/omlx.txt",
+    "sha256": "660781cc1d8c8fd63f4aae50fdf9d9dbb4a878b4179b342b9e6bffaf7103fd01"
+  },
+  "sbom": {
+    "ruta": "datos/suministro/sbom/omlx.cdx.json"
+  },
+  "licencia": "Apache-2.0",
+  "raiz": {
+    "paquete": "omlx",
+    "version": "0.8.4",
+    "en_lock": false,
+    "motivo": "La rueda de GitHub se valida por sha256_asset; las dependencias se fijan en este lock separado."
+  }
+}

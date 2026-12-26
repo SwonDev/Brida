@@ -1,0 +1,131 @@
+{
+ "version_contrato": 1,
+ "comfyui": "v0.49.3",
+ "paquete": "0.1.165",
+ "flujos": [
+  {
+   "flujo": "image_z_image_turbo",
+   "titulo": "Z-Image-Turbo: texto a imagen",
+   "descripcion": "Modelo fundacional eficiente de generación de imágenes con transformador de difusión de flujo único, compatible con inglés y chino.",
+   "seccion": "Imagen",
+   "medio": "image",
+   "usos": 9792,
+   "plantilla": "flujo-image-z-image-turbo-db1ab6",
+   "tipo": "imagen",
+   "modo": "txt2img",
+   "importado": false,
+   "motivo": null
+  },
+  {
+   "flujo": "image_qwen_image_2_1_image_edit",
+   "titulo": "Qwen Image 2.1: Edición de imagen",
+   "descripcion": "Edita imágenes con Qwen Image 2.1 introduciendo dos imágenes de referencia en un único modelo que gestiona tanto la generación como la edición, y luego compara el resultado con el original. Ideal para ediciones con consistencia de personaje, composición de recortes de producto con transparencia real y pases de transferencia de estilo en 2K nativo.",
+   "seccion": "Imagen",
+   "medio": "image",
+   "usos": 8680,
+   "plantilla": "flujo-image-qwen-image-2-1-image-61124a",
+   "tipo": "imagen",
+   "modo": "img2img",
+   "importado": false,
+   "motivo": null
+  },
+  {
+   "flujo": "image_qwen_image_edit_2509",
+   "titulo": "Qwen Image Edit 2509",
+   "descripcion": "Edición avanzada de imágenes con soporte multi-imagen, consistencia mejorada e integración de ControlNet.",
+   "seccion": "Imagen",
+   "medio": "image",
+   "usos": 1035,
+   "plantilla": "flujo-image-qwen-image-edit-2509-0c2741",
+   "tipo": "imagen",
+   "modo": "img2img",
+   "importado": false,
+   "motivo": null
+  },
+  {
+   "flujo": "image_anima_lllite_image_inpainting",
+   "titulo": "Anima Lllite: Inpainting de imagen",
+   "descripcion": "Inpinte imágenes de anime con Anima LLLite, una variante ligera de ControlNet que aplica correcciones de bajo rango para una edición precisa basada en máscaras. Ingrese 1 imagen y reciba 1 salida inpintada más una vista de comparación. Ideal para corregir detalles de personajes, eliminar objetos no deseados de escenas de anime y restaurar Fondos sin problemas.",
+   "seccion": "Imagen",
+   "medio": "image",
+   "usos": 52,
+   "plantilla": "flujo-image-anima-lllite-image-i-f08691",
+   "tipo": null,
+   "modo": null,
+   "importado": false,
+   "motivo": {
+    "codigo": "entradas",
+    "detalle": [
+     "Painter"
+    ],
+    "texto": "Pide archivos que el Estudio no puede darle: Painter."
+   }
+  },
+  {
+   "flujo": "video_minimax_h3_i2v",
+   "titulo": "MiniMax H3: imagen a vídeo",
+   "descripcion": "Convierte una imagen inicial en un clip de vídeo corto y de alta calidad con MiniMax H3, un modelo multimodal unificado que genera imágenes y audio sincronizado en una sola pasada. El flujo de trabajo toma 1 imagen de entrada y produce 1 salida de vídeo, con texto o medios de referencia opcionales para dirigir el movimiento, el estilo o el sonido. Ideal para la visualización rápida de conceptos, pruebas de animación basadas en personajes y la creación de clips para redes sociales con diseño de sonido integrado.",
+   "seccion": "Vídeo",
+   "medio": "image",
+   "usos": 8912,
+   "plantilla": "flujo-video-minimax-h3-i2v-bc2003",
+   "tipo": "video",
+   "modo": "img2vid",
+   "importado": false,
+   "motivo": null
+  },
+  {
+   "flujo": "video_minimax_h3_t2v",
+   "titulo": "MiniMax H3: texto a vídeo",
+   "descripcion": "Genera vídeo con audio estéreo nativo directamente desde un prompt de texto usando MiniMax H3, un modelo omni-modal que sintetiza voz, efectos de sonido y música en una sola pasada. La salida es de hasta 2K de resolución, 24fps y aproximadamente 15 segundos de duración, sin necesidad de entradas de archivos: solo un prompt para una salida de vídeo. Ideal para visualización rápida de conceptos, creación de contenido en redes sociales y narración sincronizada con audio.",
+   "seccion": "Vídeo",
+   "medio": "image",
+   "usos": 2348,
+   "plantilla": "flujo-video-minimax-h3-t2v-236036",
+   "tipo": "video",
+   "modo": "txt2vid",
+   "importado": false,
+   "motivo": null
+  },
+  {
+   "flujo": "audio_minimax_music_3",
+   "titulo": "MiniMax Music 3: Texto a Música",
+   "descripcion": "Crea canciones de larga duración a partir de indicaciones de texto con MiniMax Music 3, generando pistas completas de 5 minutos con estructura estable y audio de alta fidelidad. Ingresa un título estructurado que describa letras, estilo, estado de ánimo y arreglo, y recibe una canción finalizada como salida. Ideal para productores musicales que prototipan demos y creadores de contenido que necesitan pistas de fondo originales.",
+   "seccion": "Música y efectos",
+   "medio": "image",
+   "usos": 347,
+   "plantilla": "flujo-audio-minimax-music-3-4834de",
+   "tipo": "audio",
+   "modo": "txt2audio",
+   "importado": false,
+   "motivo": null
+  },
+  {
+   "flujo": "audio_ace_step_1_5_split",
+   "titulo": "Flujo de trabajo de generación de música ACE-Step 1.5",
+   "descripcion": "Ingresa un prompt de texto que describa el estilo musical y la letra opcional. Genera una canción de audio completa y de alta calidad en menos de 10 segundos en hardware de consumo.",
+   "seccion": "Música y efectos",
+   "medio": "audio",
+   "usos": 29,
+   "plantilla": "flujo-audio-ace-step-1-5-split-e983a9",
+   "tipo": "audio",
+   "modo": "txt2audio",
+   "importado": false,
+   "motivo": null
+  },
+  {
+   "flujo": "audio_yue2_music_cover",
+   "titulo": "YuE2: Versión musical",
+   "descripcion": "Crea una nueva versión de una canción a partir de un audio de referencia con YuE2. Conserva la melodía original mientras cambias el estilo musical, las voces, la letra y los arreglos.",
+   "seccion": "Música y efectos",
+   "medio": "image",
+   "usos": 28,
+   "plantilla": "flujo-audio-yue2-music-cover-a36ee9",
+   "tipo": "audio",
+   "modo": "audio2audio",
+   "importado": false,
+   "motivo": null
+  }
+ ],
+ "error": null
+}

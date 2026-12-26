@@ -1,0 +1,306 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Toolchain de nanoattention: Zig 0.17.0 y Lean 4.35.0 con hash publicado.
+
+Instala en la raíz de runtimes dedicados de Brida (`rutas.RUNTIMES_DEDICADOS`; nunca una ruta de red) con
+hashes publicados (`ziglang.org/download/index.json` y el digest de la release de `leanprover/lean4`); sin
+hash o con otro hash no instala nada. `NANOATTENTION_RAIZ` fija una raíz de prueba y
+`NANOATTENTION_TOOLCHAIN_ORIGEN` (solo pruebas) sirve artefactos locales verificados igual.
+El toolchain no instala elan: `lean` y `lake` del propio tarball bastan y así no queda una pieza sin usar.
+`nanoattention-actualizar --instalar` lo invoca él mismo si falta Zig o Lean: una sola vía, sin pasos
+manuales para el usuario ni para el autopiloto o el Asistente.
+Uso: nanoattention-toolchain --estado | --instalar
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+
+ZIG_VERSION, ZIG_URL = "0.17.0", "https://ziglang.org/download/0.17.0/zig-aarch64-macos-0.17.0.tar.xz"
+ZIG_SHA256 = "b607e9b9234790a008116ae5bdb71c6243b84b9fb42a53a9e70fde41c06c536a"
+LEAN_VERSION = "4.35.0"
+LEAN_URL = "https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-darwin_aarch64.tar.zst"
+LEAN_SHA256 = "c0c6f34f35ba1dcc5c4a5fd106fefab9eb5e8469712624dd2c868d51b63177c2"
+LEAN_TOOLCHAIN = "leanprover--lean4---v4.35.0"   # carpeta que espera el árbol de Lean/elan
+BLOQUEO = "NANOATTENTION_BLOQUEADO"
+REGISTRO_SHA256 = "BRIDA-SHA256"   # sha256 ya verificado del artefacto; lo cita ORIGEN.txt del motor
+
+
+class Fallo(RuntimeError):
+    """Error con código estable (`red_temporal`, `hash`, `destino`…) para el mensaje de la app."""
+
+    def __init__(self, codigo: str, mensaje: str):
+        super().__init__(mensaje)
+        self.codigo, self.mensaje = codigo, mensaje
+
+
+def _modulos():
+    """`rutas` y `almacenamiento_config` desde el árbol del script o la instalación (~/.local/lib)."""
+    script = os.path.dirname(os.path.realpath(__file__))
+    candidatos = (os.environ.get("GESTOR_LIB"), os.path.dirname(script), os.path.join(os.path.dirname(script), "lib"),
+                  os.path.join(os.path.expanduser("~"), ".local", "lib"))
+    for candidato in candidatos:
+        if candidato and os.path.isdir(os.path.join(candidato, "gestor_modelos")):
+            if candidato not in sys.path:
+                sys.path.insert(0, candidato)
+            break
+    try:
+        from gestor_modelos import almacenamiento_config, rutas
+    except ImportError as e:
+        raise Fallo("origen", f"no encuentro la biblioteca del gestor para resolver la raíz: {e}") from e
+    return rutas, almacenamiento_config
+
+
+def base_runtimes(*, entorno=None, modulos=None) -> str:
+    """Raíz `runtimes` efectiva, resuelta con `rutas`; una raíz de prueba se acepta por variable."""
+    entorno = os.environ if entorno is None else entorno
+    raiz = entorno.get("NANOATTENTION_TOOLCHAIN_RAIZ") or ""
+    if not raiz and entorno.get("NANOATTENTION_RAIZ"):
+        raiz = os.path.dirname(os.path.abspath(os.path.expanduser(entorno["NANOATTENTION_RAIZ"])))
+    if raiz:
+        return os.path.abspath(os.path.expanduser(raiz))
+    return os.path.abspath((modulos or _modulos())[0].RUNTIMES_DEDICADOS)
+
+
+def _version_ok(binario: str, esperada: str, entorno, orden: str = "--version") -> bool:
+    rutas, _almacenamiento = _modulos()
+    if rutas.permiso_ruta(binario, os.X_OK, archivo=True) != rutas.SI:
+        return False
+    try:
+        salida = subprocess.run([binario, orden], capture_output=True, text=True, timeout=20,
+                                env=entorno).stdout
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return re.search(rf"(?<![\d.]){re.escape(esperada)}(?![\d.])", salida) is not None
+
+
+def _zig_ok(pistas: dict, entorno) -> bool:
+    return _version_ok(pistas["zig"], ZIG_VERSION, entorno, "version")   # Zig no admite --version
+
+
+def _lean_ok(pistas: dict, entorno) -> bool:
+    rutas, _almacenamiento = _modulos()
+    return (_version_ok(pistas["lean"], LEAN_VERSION, entorno)
+            and rutas.permiso_ruta(pistas["lake"], os.X_OK, archivo=True) == rutas.SI)
+
+
+def _pistas(base: str) -> dict:
+    lean = os.path.join(base, "lean", "elan", "toolchains", LEAN_TOOLCHAIN, "bin")
+    return {"zig": os.path.join(base, "zig", ZIG_VERSION, "zig"), "lean": os.path.join(lean, "lean"),
+            "lake": os.path.join(lean, "lake")}
+
+
+def estado(base: str, *, entorno=None, modulos=None) -> dict:
+    entorno = os.environ if entorno is None else entorno
+    _, almacenamiento = modulos or _modulos()
+    pistas = _pistas(base)
+    if almacenamiento.estado_ruta(base)[0] == almacenamiento.INACCESIBLE:
+        return {"raiz": base, "colgado": True, "zig": False, "lean": False, "rutas": pistas}
+    return {"raiz": base, "colgado": False, "rutas": pistas,
+            "zig": _zig_ok(pistas, entorno), "lean": _lean_ok(pistas, entorno)}
+
+
+def _texto_estado(datos: dict) -> str:
+    if datos["colgado"]:
+        return f"raíz: {datos['raiz']}\nzig: colgado\nlean: colgado"
+    zig = f"zig: {ZIG_VERSION}" if datos["zig"] else "zig: falta"
+    lean = f"lean: {LEAN_VERSION}" if datos["lean"] else "lean: falta"
+    return f"raíz: {datos['raiz']}\n{zig} ({datos['rutas']['zig']})\n{lean} ({datos['rutas']['lean']})"
+
+
+def _sha256(ruta: str) -> str:
+    resumen = hashlib.sha256()
+    with open(ruta, "rb") as f:
+        for bloque in iter(lambda: f.read(1 << 20), b""):
+            resumen.update(bloque)
+    return resumen.hexdigest()
+
+
+def descargar(url: str, destino: str, *, entorno=None, timeout: float = 600) -> None:
+    """Trae `url` a `destino`; un fallo de red no deja nada instalado (`red_temporal`)."""
+    if not url.startswith("https://"):
+        raise Fallo("origen", f"la descarga solo admite https://: {url}")
+    entorno = os.environ if entorno is None else entorno
+    origen = entorno.get("NANOATTENTION_TOOLCHAIN_ORIGEN")
+    if origen:   # solo pruebas: artefactos locales, con la misma verificación de sha256
+        try:
+            shutil.copyfile(os.path.join(origen, os.path.basename(url)), destino)
+        except OSError as e:
+            raise Fallo("origen", f"falta el artefacto {os.path.basename(url)} en {origen}: {e}") from e
+        return
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as respuesta, open(destino, "wb") as f:
+            shutil.copyfileobj(respuesta, f, 1 << 20)
+    except urllib.error.HTTPError as e:
+        raise Fallo("red_temporal", f"no se pudo descargar {os.path.basename(url)}: respondió {e.code}") from e
+    except (urllib.error.URLError, OSError) as e:
+        raise Fallo("red_temporal", f"no se pudo descargar {os.path.basename(url)}: sin conexión") from e
+
+
+def _retirar(ruta: str) -> None:
+    if os.path.isdir(ruta) and not os.path.islink(ruta):
+        shutil.rmtree(ruta)
+    elif os.path.lexists(ruta):
+        os.remove(ruta)
+
+
+def _publicar(origen: str, destino: str) -> None:
+    """Deja `destino` apuntando a `origen` con un único rename: quien lo lee ve lo viejo o lo nuevo.
+
+    `destino` es un enlace a una carpeta hermana `.<nombre>-XXXXXXXX`. Solo una carpeta real heredada (puesta
+    a mano) obliga a apartarla antes; si el cambio falla, vuelve a su sitio. Las hermanas que ya no se usan,
+    incluidas las de una pasada interrumpida, se retiran al final (la llamada va bajo el candado).
+    """
+    padre, nombre = os.path.split(destino)
+    os.makedirs(padre, exist_ok=True)
+    prefijo = f".{nombre}-"
+    carpeta = tempfile.mkdtemp(prefix=prefijo, dir=padre)
+    enlace, heredada = carpeta + ".enlace", carpeta + ".heredada"
+    try:
+        os.replace(origen, carpeta)
+        os.symlink(os.path.basename(carpeta), enlace)
+        if os.path.isdir(destino) and not os.path.islink(destino):
+            os.replace(destino, heredada)
+        os.replace(enlace, destino)
+    except BaseException:
+        if os.path.lexists(heredada) and not os.path.lexists(destino):
+            os.replace(heredada, destino)
+        _retirar(enlace)
+        _retirar(carpeta)
+        raise
+    for hermana in os.listdir(padre):
+        if hermana.startswith(prefijo) and hermana != os.path.basename(carpeta):
+            _retirar(os.path.join(padre, hermana))
+
+
+def _carpeta_del_artefacto(extraido: str, marcador: str) -> str:
+    """La carpeta extraída (o su primer nivel) que contiene `marcador`."""
+    for carpeta in (extraido, *(os.path.join(extraido, n) for n in sorted(os.listdir(extraido)))):
+        if os.path.exists(os.path.join(carpeta, marcador)):
+            return carpeta
+    raise Fallo("archivo", f"el artefacto no contiene {marcador}")
+
+
+def _traer(base: str, url: str, sha256: str, destino: str, marcador: str, descargar_, entorno) -> None:
+    """Descarga, verifica el sha256 publicado, extrae y publica; lo temporal muere en `finally`."""
+    if not sha256:
+        raise Fallo("hash", f"no hay sha256 publicado para {os.path.basename(url)}: no instalo nada")
+    creada = not os.path.exists(base)
+    os.makedirs(base, exist_ok=True)
+    trabajo = tempfile.mkdtemp(prefix=".incoming-", dir=base)
+    try:
+        archivo = os.path.join(trabajo, os.path.basename(url))
+        try:
+            descargar_(url, archivo, entorno=entorno)
+        except urllib.error.HTTPError as e:
+            raise Fallo("red_temporal", f"no se pudo descargar {os.path.basename(url)}: respondió {e.code}") from e
+        except urllib.error.URLError as e:
+            raise Fallo("red_temporal", f"no se pudo descargar {os.path.basename(url)}: sin conexión") from e
+        real = _sha256(archivo)
+        if real != sha256:
+            raise Fallo("hash", f"el sha256 de {os.path.basename(url)} ({real}) no es el publicado "
+                                f"({sha256}): no instalo nada")
+        if archivo.endswith(".zst"):   # el tar de macOS no trae zstd; el Python de Brida sí
+            from compression import zstd
+            comprimido, archivo = archivo, archivo.removesuffix(".zst")
+            try:
+                with zstd.open(comprimido) as origen, open(archivo, "wb") as salida:
+                    shutil.copyfileobj(origen, salida, 1 << 20)
+            except (zstd.ZstdError, EOFError) as e:
+                raise Fallo("archivo", f"no se pudo descomprimir {os.path.basename(url)}: {e}") from e
+            os.unlink(comprimido)
+        extraido = os.path.join(trabajo, "x")
+        os.makedirs(extraido)
+        ruta = (entorno or os.environ).get("PATH") or "/usr/bin:/bin"
+        tar = subprocess.run(["tar", "-xf", archivo, "-C", extraido], capture_output=True, text=True,
+                             env={**os.environ, **(entorno or {}), "PATH": ruta})
+        if tar.returncode:
+            raise Fallo("archivo", f"no se pudo descomprimir {os.path.basename(url)}: {tar.stderr[-300:]}")
+        carpeta = _carpeta_del_artefacto(extraido, marcador)
+        with open(os.path.join(carpeta, REGISTRO_SHA256), "w", encoding="utf-8") as f:
+            f.write(sha256 + "\n")
+        _publicar(carpeta, destino)
+    finally:
+        shutil.rmtree(trabajo, ignore_errors=True)
+        if creada:   # un fallo antes de publicar no deja ni la carpeta de la raíz
+            try:
+                os.rmdir(base)
+            except OSError:
+                pass
+
+
+def _en_red(base: str, almacenamiento) -> bool:
+    """También por un enlace local que apunte a la red; no entra en un montaje que no responde."""
+    return almacenamiento.en_volumen_de_red(almacenamiento.real_de_la_ruta(base)[1] or base)
+
+
+def instalar(base: str, *, descargar_=None, entorno=None, modulos=None) -> dict:
+    entorno = os.environ if entorno is None else entorno
+    descargar_ = descargar_ or descargar
+    _, almacenamiento = modulos or _modulos()
+    if almacenamiento.estado_ruta(base)[0] == almacenamiento.INACCESIBLE:
+        raise Fallo("colgado", f"la raíz de runtimes ({base}) no responde: no instalo nada")
+    if _en_red(base, almacenamiento):
+        raise Fallo("red", f"la raíz de runtimes ({base}) está en una ruta de red: el toolchain se instala en "
+                           "la raíz de runtimes dedicados de Brida")
+    try:
+        pistas = _pistas(base)
+        if not _zig_ok(pistas, entorno):
+            _traer(base, ZIG_URL, ZIG_SHA256, os.path.dirname(pistas["zig"]), "zig", descargar_, entorno)
+        if not _lean_ok(pistas, entorno):
+            _traer(base, LEAN_URL, LEAN_SHA256, os.path.dirname(os.path.dirname(pistas["lean"])),
+                   os.path.join("bin", "lean"), descargar_, entorno)
+    except Fallo:
+        raise
+    except OSError as e:
+        raise Fallo("destino", f"no se pudo escribir el toolchain en {base}: {e}") from e
+    datos = estado(base, entorno=entorno, modulos=(None, almacenamiento))
+    if not (datos["zig"] and datos["lean"]):
+        raise Fallo("archivo", f"el toolchain publicado en {base} no responde con la versión esperada")
+    return datos
+
+
+def _con_candado(base: str, argv: list[str], almacenamiento):
+    """Un segundo `--instalar` espera al lockf; el hijo entra con la variable marcada."""
+    if os.environ.get(BLOQUEO) == "1":
+        return None
+    if almacenamiento.estado_ruta(base)[0] == almacenamiento.INACCESIBLE or _en_red(base, almacenamiento):
+        return None   # instalar dará el error de red/colgado sin crear nada
+    try:
+        os.makedirs(base, exist_ok=True)
+    except OSError as e:
+        raise Fallo("destino", f"no se pudo escribir el toolchain en {base}: {e}") from e
+    return subprocess.run(["/usr/bin/lockf", "-k", "-t", "900", os.path.join(base, ".nanoattention.lock"),
+                           sys.executable, "-B", os.path.realpath(__file__), *argv],
+                          env={**os.environ, BLOQUEO: "1"})
+
+
+def main(argv=None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv not in (["--estado"], ["--instalar"]):
+        print("uso: nanoattention-toolchain --estado | --instalar", file=sys.stderr)
+        return 2
+    try:
+        modulos = _modulos()
+        base = base_runtimes(modulos=modulos)
+        if argv == ["--estado"]:
+            print(_texto_estado(estado(base, modulos=modulos)))
+            return 0
+        con_candado = _con_candado(base, argv, modulos[1])
+        if con_candado is not None:
+            return con_candado.returncode
+        print(_texto_estado(instalar(base, modulos=modulos)))
+        return 0
+    except Fallo as e:
+        print(f"{e.codigo}: {e.mensaje}", file=sys.stderr)
+        return 75 if e.codigo in ("red_temporal", "colgado") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

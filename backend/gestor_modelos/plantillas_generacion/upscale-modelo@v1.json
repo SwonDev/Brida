@@ -1,0 +1,78 @@
+{
+ "id": "upscale-modelo",
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "imagen",
+ "modo": "upscale",
+ "familias": [
+  "upscaler"
+ ],
+ "carpeta_modelo": "upscale_models",
+ "requiere_modelo": true,
+ "requiere_prompt": false,
+ "admite_negativo": false,
+ "admite_loras": false,
+ "entradas_requeridas": [
+  "imagen"
+ ],
+ "descripcion": "Escala con un modelo de upscale_models (safetensors) y, si se pide, reduce después con lanczos.",
+ "modelo_oficial": {
+  "nombre": "Real-ESRGAN"
+ },
+ "parametros": {
+  "escala_final": {
+   "tipo": "real",
+   "min": 0.25,
+   "max": 1.0,
+   "defecto": 1.0
+  }
+ },
+ "grafo": {
+  "1": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "$imagen"
+   }
+  },
+  "2": {
+   "class_type": "UpscaleModelLoader",
+   "inputs": {
+    "model_name": "$modelo"
+   }
+  },
+  "3": {
+   "class_type": "ImageUpscaleWithModel",
+   "inputs": {
+    "upscale_model": [
+     "2",
+     0
+    ],
+    "image": [
+     "1",
+     0
+    ]
+   }
+  },
+  "4": {
+   "class_type": "ImageScaleBy",
+   "inputs": {
+    "image": [
+     "3",
+     0
+    ],
+    "upscale_method": "lanczos",
+    "scale_by": "$escala_final"
+   }
+  },
+  "5": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "4",
+     0
+    ],
+    "filename_prefix": "$prefijo"
+   }
+  }
+ }
+}

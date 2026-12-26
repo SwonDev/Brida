@@ -1,0 +1,193 @@
+{
+  "_id": "6ad606e33e96a35b56d56615",
+  "id": "gradium/phonon-40m-multilingual",
+  "private": false,
+  "pipeline_tag": "text-to-speech",
+  "library_name": "transformers",
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "gradium_phonon_tts",
+    "text-to-audio",
+    "text-to-speech",
+    "tts",
+    "streaming",
+    "on-device",
+    "phonon",
+    "en",
+    "fr",
+    "de",
+    "es",
+    "pt",
+    "license:cc-by-nc-4.0",
+    "endpoints_compatible",
+    "region:us"
+  ],
+  "downloads": 25881,
+  "likes": 190,
+  "modelId": "gradium/phonon-40m-multilingual",
+  "author": "gradium",
+  "sha": "6cd789ef4d045ecaaf164e8c49483f90f7346c48",
+  "lastModified": "2026-12-08T19:04:18.000Z",
+  "gated": "auto",
+  "disabled": false,
+  "model-index": null,
+  "config": {
+    "architectures": [
+      "GradiumPhononTTSForConditionalGeneration"
+    ],
+    "model_type": "gradium_phonon_tts",
+    "tokenizer_config": {
+      "bos_token": "\u0000<s>",
+      "eos_token": "\u0000</s>",
+      "unk_token": "\u0000<unk>",
+      "pad_token": "\u0000<pad>"
+    },
+    "chat_template_jinja": "{%- set training = messages | length == 2 -%}\n{%- if messages | length > 2 or messages[0]['role'] != 'user' or (training and messages[1]['role'] != 'assistant') -%}\n    {{- raise_exception('Gradium Phonon TTS takes one `user` message per conversation, followed by the `assistant` target audio to train on.') -}}\n{%- endif -%}\n{%- if training -%}\n    {%- set target = messages[1]['content'] -%}\n    {%- if target is string or target | length != 1 or target[0]['type'] != 'audio' -%}\n        {{- raise_exception('The `assistant` turn holds one `audio` item, the target.') -}}\n    {%- endif -%}\n{%- endif -%}\n{%- set content = messages[0]['content'] -%}\n{%- if content is string -%}\n    {%- set texts = [content] -%}\n    {%- set num_audio = 0 -%}\n{%- else -%}\n    {%- set texts = content | selectattr('type', 'equalto', 'text') | map(attribute='text') | list -%}\n    {%- set num_audio = content | selectattr('type', 'equalto', 'audio') | list | length -%}\n{%- endif -%}\n{%- if texts | length > 1 or (texts | length == 0 and not training) or num_audio > 1 -%}\n    {{- raise_exception('The `user` turn holds one `text` item and at most one `audio` item (the voice).') -}}\n{%- endif -%}\n{%- set voice = '<|audio_prompt|>' if num_audio else '' -%}\n{%- set text = (texts[0] if texts else '') | trim -%}\n{%- if training -%}\n    {{- voice ~ text ~ '<|audio_bos|><|audio_prompt|>' -}}\n{%- else -%}\n    {{- voice ~ text -}}\n    {%- if add_generation_prompt -%}\n        {{- '<|audio_bos|>' -}}\n    {%- endif -%}\n{%- endif -%}\n"
+  },
+  "cardData": {
+    "license": "cc-by-nc-4.0",
+    "language": [
+      "en",
+      "fr",
+      "de",
+      "es",
+      "pt"
+    ],
+    "pipeline_tag": "text-to-speech",
+    "library_name": "transformers",
+    "tags": [
+      "text-to-speech",
+      "tts",
+      "streaming",
+      "on-device",
+      "phonon"
+    ]
+  },
+  "transformersInfo": {
+    "auto_model": "AutoModelForTextToWaveform",
+    "pipeline_tag": "text-to-audio",
+    "processor": "AutoProcessor"
+  },
+  "gguf": {
+    "total": 50539363,
+    "totalFileSize": 60397792
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "c5971c21f545c008aeee92d87182a05cfd4cbe96",
+      "size": 1620
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "c2768c4476ce557f4d9e79ed5333b29a8e09c0bb",
+      "size": 10758
+    },
+    {
+      "rfilename": "chat_template.jinja",
+      "blobId": "39eb3a9fe332cfedb49e17a50e5ae53deb294de4",
+      "size": 1513
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "5ddd955511e851a1f8c744ac23b69eb6000565d5",
+      "size": 4674
+    },
+    {
+      "rfilename": "default-voice.safetensors",
+      "blobId": "18530f8b2ed9b5252490ba0df8ee67304af86718",
+      "size": 256136,
+      "lfs": {
+        "sha256": "dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a",
+        "size": 256136,
+        "pointerSize": 131
+      }
+    },
+    {
+      "rfilename": "generation_config.json",
+      "blobId": "4626eedd4e8a443ed054f1aa2767c401e840f73c",
+      "size": 220
+    },
+    {
+      "rfilename": "model.q4k.gguf",
+      "blobId": "1322492505d6c51fb2310a1f6bedcec6bc4953e2",
+      "size": 60397792,
+      "lfs": {
+        "sha256": "e747dba85aad8ab0e2bd8b04cf32815e0b110a90e95353dcdfa9c1817fb2adce",
+        "size": 60397792,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "model.q8.gguf",
+      "blobId": "a1ba95bd7fac66d3b22b3320e9a618669ae35c3a",
+      "size": 74553568,
+      "lfs": {
+        "sha256": "96fa067813244e0c6c5997b98ec2596b65ec8574b14916b48e97db056ff97e27",
+        "size": 74553568,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "model.safetensors",
+      "blobId": "fa40b36b8f9881486a8e716577b360786a36fa4b",
+      "size": 121713400,
+      "lfs": {
+        "sha256": "54337d793c7e6ee231a4b24164fe23621cac06a726ddb55d57776ac0f8133210",
+        "size": 121713400,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "processor_config.json",
+      "blobId": "a6d9a43860cfd0e930e3d905bdfe1f86936c33e9",
+      "size": 747
+    },
+    {
+      "rfilename": "tokenizer.5.0.0.json",
+      "blobId": "7a2cc3e19442cb01dee088877402e2ea84f7e3bb",
+      "size": 296928
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "e2d7bebf27916234f26883ad8e55c5219d0ae148",
+      "size": 277749
+    },
+    {
+      "rfilename": "tokenizer.model",
+      "blobId": "1795004a1ef540bfd7503173e73f68415833cfea",
+      "size": 65303,
+      "lfs": {
+        "sha256": "6ff32b815a8325c2989b1b140794cb18ec4ffabda8fc80df955fa336cd58b162",
+        "size": 65303,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "89101f16a3ea9bdd36dea4460b0e5fcf394d7cd8",
+      "size": 575
+    }
+  ],
+  "spaces": [
+    "gradium/phonon",
+    "andito/phonon-webgpu",
+    "srivatsavdamaraju02/phonon_vatsav",
+    "yuvidhepe/t3-voice-demo",
+    "JJ-life/phonon",
+    "eustlb/phonon-on-the-hub"
+  ],
+  "createdAt": "2026-10-19T12:02:43.000Z",
+  "safetensors": {
+    "parameters": {
+      "F32": 10305313,
+      "BF16": 40234050
+    },
+    "total": 50539363
+  },
+  "usedStorage": 257242335,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "descripcion": "Banco de pruebas de la taxonomía de modalidades: una entrada por modelo/artefacto del inventario. La clasificación contrasta con el clasificador del backend (modelos-control explorar --json-stdin, operación ficha, solo lectura).",
+  "taxonomia": ["texto", "codigo", "imagen", "video", "audio_voz", "musica", "embeddings", "multimodal", "otro"],
+  "entradas": [
+    {
+      "id": "A1",
+      "nombre": "Hy4 Flash",
+      "origen": "hf",
+      "repo": "Jundot/Hy4-flash-oQ4h-mtp",
+      "señales": {
+        "pipeline_tag": "image-text-to-text",
+        "library": "mlx",
+        "tags": ["mlx", "oq", "oqh", "quantized", "hy_v4_flash", "mtp"],
+        "architectures": ["HYV4FlashForConditionalGeneration"],
+        "model_type": "hy_v4_flash",
+        "formato": "safetensors",
+        "mmproj": true
+      },
+      "modalidad_esperada": "multimodal",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "Variante GGUF local (AtomicChat, ~80 GiB): architecture hy_v4_flash en cabecera, tags image-text-to-text/multimodal; mmproj-Hy4-flash-F16.gguf (clip) confirma visión."
+    },
+    {
+      "id": "A2",
+      "nombre": "Inkling 2 Mini",
+      "origen": "hf",
+      "repo": "Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality",
+      "señales": {
+        "pipeline_tag": "image-text-to-text",
+        "library": "mtplx",
+        "tags": ["mlx", "mtplx", "apple-silicon", "mac", "macos", "inkling", "inkling-2-mini", "inkling-2", "thinking-machines", "local-llm", "coding", "vision", "moe", "nvfp4", "mxfp8", "speculative-decoding", "multi-token-prediction"],
+        "architectures": ["Inkling2LoopForConditionalGeneration"],
+        "model_type": "inkling2_loop",
+        "formato": "safetensors",
+        "mmproj": false
+      },
+      "modalidad_esperada": "multimodal",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "Incluye mtp.safetensors (componente de decodificación especulativa); misma compilación oficial de pesos que la copia local models/Inkling-2-Mini (SHA-256 idénticos)."
+    },
+    {
+      "id": "A3",
+      "nombre": "Inkling 2 Mini Afinado",
+      "origen": "hf",
+      "repo": "taller-ejemplo/Inkling-2-Mini-Afinado-MLX-oQ8",
+      "señales": {
+        "pipeline_tag": "image-text-to-text",
+        "library": "mlx",
+        "tags": ["mlx", "omlx", "oq", "oq8", "8-bit", "nvfp4", "mxfp8", "apple-silicon", "abliterated", "uncensored", "inkling2", "inkling-2-mini", "inkling2_loop", "looped-transformer"],
+        "architectures": ["Inkling2LoopForConditionalGeneration"],
+        "model_type": "inkling2_loop",
+        "formato": "safetensors",
+        "mmproj": false
+      },
+      "modalidad_esperada": "multimodal",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "Abliterado; misma arquitectura que A2."
+    },
+    {
+      "id": "A4",
+      "nombre": "Qwen2.5 0.5B Instruct",
+      "origen": "hf",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "señales": {
+        "pipeline_tag": "text-generation",
+        "library": "gguf",
+        "tags": ["chat"],
+        "architectures": null,
+        "model_type": "qwen2",
+        "formato": "gguf",
+        "mmproj": false
+      },
+      "modalidad_esperada": "texto",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "Cabecera GGUF: general.architecture qwen2, qwen2.5-0.5b-instruct, context 32768."
+    },
+    {
+      "id": "A5",
+      "nombre": "Qwen2.5 0.5B Instruct 4bit",
+      "origen": "hf",
+      "repo": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+      "señales": {
+        "pipeline_tag": "text-generation",
+        "library": "mlx",
+        "tags": ["chat", "mlx"],
+        "architectures": ["Qwen2ForCausalLM"],
+        "model_type": "qwen2",
+        "formato": "safetensors",
+        "mmproj": false
+      },
+      "modalidad_esperada": "texto",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": null
+    },
+    {
+      "id": "A6",
+      "nombre": "Qwen3.5 0.8B",
+      "origen": "hf",
+      "repo": "Qwen/Qwen3.5-0.8B",
+      "señales": {
+        "pipeline_tag": "image-text-to-text",
+        "library": "transformers",
+        "tags": ["text-generation", "image-text-to-text", "multimodal"],
+        "architectures": ["Qwen3_5ForConditionalGeneration"],
+        "model_type": "qwen3_5",
+        "formato": "safetensors",
+        "mmproj": false
+      },
+      "modalidad_esperada": "multimodal",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "README YAML: pipeline_tag image-text-to-text («Unified Vision-Language Foundation»); architectures Qwen3_5ForConditionalGeneration; catálogo vision=true."
+    },
+    {
+      "id": "A7",
+      "nombre": "Qwen3.8 Flash Next",
+      "origen": "local",
+      "repo": null,
+      "señales": {
+        "pipeline_tag": null,
+        "library": "strata",
+        "tags": [],
+        "architectures": null,
+        "model_type": "qwen4exp",
+        "formato": "gguf",
+        "mmproj": true
+      },
+      "modalidad_esperada": "multimodal",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "GGUF local (2 shards ~78 GiB). Cabecera: architecture qwen4exp, descripción 'A Preview of the Qwen4 Architecture'. mmproj-Qwen3.8-Flash-Next-BF16.gguf (clip/mmproj, tags image-text-to-text, repo ISTA-DASLab) confirma visión; pack Strata derivado del mismo GGUF; mtp-q2_0 es su MTP draft. Sin card propia ni repo HF registrado en disco."
+    },
+    {
+      "id": "A8",
+      "nombre": "SenseNova Loop 9B",
+      "origen": "hf",
+      "repo": "sensenova/SenseNova-Loop-9B",
+      "señales": {
+        "pipeline_tag": "image-text-to-text",
+        "library": "transformers",
+        "tags": ["multimodal", "text-generation", "image-text-to-text", "looped-transformer", "mhc", "custom_code"],
+        "architectures": ["SenseNovaLoopForConditionalGeneration"],
+        "model_type": "sensenova_loop",
+        "formato": "qwegn",
+        "mmproj": false
+      },
+      "modalidad_esperada": "multimodal",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "Checkpoint local hq4g32 (model.qlsa + model.qwp) del HF de sensenova/SenseNova-Loop-9B (Apache 2.0)."
+    },
+    {
+      "id": "B1",
+      "nombre": "whisper-large-v3-turbo (MLX)",
+      "origen": "hf",
+      "repo": "mlx-community/whisper-large-v3-turbo",
+      "señales": {
+        "pipeline_tag": "automatic-speech-recognition",
+        "library": "mlx",
+        "tags": [],
+        "architectures": null,
+        "model_type": "whisper",
+        "formato": "safetensors",
+        "mmproj": false
+      },
+      "modalidad_esperada": "audio_voz",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "Weights.safetensors; convertida de large-v3-turbo."
+    },
+    {
+      "id": "B2",
+      "nombre": "embeddinggemma-2 (oficial)",
+      "origen": "hf",
+      "repo": "google/embeddinggemma-2",
+      "señales": {
+        "pipeline_tag": "feature-extraction",
+        "library": "transformers",
+        "tags": ["embedding", "feature-extraction", "sentence-transformers", "multimodal-embedding", "multimodal", "vision", "audio", "video", "image-feature-extraction", "audio-feature-extraction", "video-feature-extraction", "sentence-similarity"],
+        "architectures": ["EmbeddingGemma2Model"],
+        "model_type": "embedding_gemma2",
+        "formato": "safetensors",
+        "mmproj": false
+      },
+      "modalidad_esperada": "embeddings",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "Multimodal (texto+imagen+video+audio) pero la taxonomía de pipeline la clasifica como feature-extraction -> embeddings."
+    },
+    {
+      "id": "B3",
+      "nombre": "embeddinggemma-2-bf16 (MLX)",
+      "origen": "hf",
+      "repo": "mlx-community/embeddinggemma-2-bf16",
+      "señales": {
+        "pipeline_tag": "feature-extraction",
+        "library": "mlx",
+        "tags": ["mlx", "mlx-vlm", "embedding", "feature-extraction", "sentence-similarity", "multimodal", "image-feature-extraction"],
+        "architectures": ["EmbeddingGemma2Model"],
+        "model_type": "embedding_gemma2",
+        "formato": "safetensors",
+        "mmproj": false
+      },
+      "modalidad_esperada": "embeddings",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "Derivado de B2 (base google/embeddinggemma-2)."
+    },
+    {
+      "id": "B4",
+      "nombre": "vega-U",
+      "origen": "hf",
+      "repo": "nandakishorm/vega-U",
+      "señales": {
+        "pipeline_tag": null,
+        "library": null,
+        "tags": [],
+        "architectures": null,
+        "model_type": "vega-universal",
+        "formato": "safetensors",
+        "mmproj": false
+      },
+      "modalidad_esperada": "otro",
+      "ambiguo": true,
+      "motivo": "Formato no estándar (vega-universal), sin card ni arquitecturas declaradas; backbone Qwen3.5-0.8B no incluido (apunta a ruta de Kaggle).",
+      "nota": "engine.safetensors + port.safetensors + stats.npz (63 MB), 24 layers, d_model 1024, latent 64, world 256, ssm_state 32."
+    },
+    {
+      "id": "B5",
+      "nombre": "Inkling-2-Mini-DFlash2 (draft)",
+      "origen": "hf",
+      "repo": "incoai/Inkling-2-Mini-DFlash2",
+      "señales": {
+        "pipeline_tag": null,
+        "library": null,
+        "tags": [],
+        "architectures": ["DFlash2DraftModel"],
+        "model_type": "qwen3",
+        "formato": "safetensors",
+        "mmproj": false
+      },
+      "modalidad_esperada": "texto",
+      "ambiguo": true,
+      "motivo": "Sin card ni pipeline_tag; deducción por config (DFlash2DraftModel + dflash_config, block_size 8, target_layer_ids [5,23,41,48]) = componente de draft de texto.",
+      "nota": "No es el modelo principal; es el draft de decodificación especulativa para Inkling 2 Mini."
+    },
+    {
+      "id": "B6",
+      "nombre": "Inkling-2-Mini-GGUF (AtomicChat)",
+      "origen": "hf",
+      "repo": "AtomicChat/Inkling-2-Mini-GGUF",
+      "señales": {
+        "pipeline_tag": "image-text-to-text",
+        "library": "gguf",
+        "tags": ["gguf", "llama.cpp", "inkling2", "moe"],
+        "architectures": null,
+        "model_type": "dflash",
+        "formato": "gguf",
+        "mmproj": false
+      },
+      "modalidad_esperada": "texto",
+      "ambiguo": true,
+      "motivo": "La repo tiene card multimodal (pipeline_tag image-text-to-text, mmproj de visión); el archivo local es el draft DSpark opcional (architecture dflash, block_size 8). Ambigüedad a nivel archivo vs repo.",
+      "nota": "dspark-Inkling-2-Mini-Q8_0.gguf (481 MB): draft exportado de mtp.safetensors de Thinking Machines para decodificación especulativa, texto puro; el repo además publica mmproj y files principales con visión."
+    },
+    {
+      "id": "B7",
+      "nombre": "Inkling-2-Mini-GGUF (unsloth)",
+      "origen": "hf",
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "señales": {
+        "pipeline_tag": null,
+        "library": null,
+        "tags": [],
+        "architectures": null,
+        "model_type": "inkling2_loop",
+        "formato": "gguf",
+        "mmproj": false
+      },
+      "modalidad_esperada": "multimodal",
+      "ambiguo": true,
+      "motivo": "Sin card ni config propia; cabecera GGUF: general.architecture inkling2_loop, general.name Inkling-2-Mini, context 1048576 (el modelo es el mismo que la copia oficial A2; no se puede verificar jerarquía de cuantización UD Q4_K_M).",
+      "nota": "Single-file GGUF (16 GB), sin mmproj incluido (la visión del modelo completo depende del mmproj externo)."
+    },
+    {
+      "id": "B8",
+      "nombre": "laya-multilingual",
+      "origen": "local",
+      "repo": null,
+      "señales": {
+        "pipeline_tag": null,
+        "library": null,
+        "tags": [],
+        "architectures": ["ModernBertForMaskedLM"],
+        "model_type": null,
+        "formato": "safetensors",
+        "mmproj": false
+      },
+      "modalidad_esperada": "texto",
+      "ambiguo": true,
+      "motivo": "Encoder ModernBERT (masked LM) con rl_agent_config (jhu-clsp/mmBERT-base; model_name rl-agent); taxonomía no distingue encoder de texto vs embeddings, sin card.",
+      "nota": "model.safetensors 647 MB + encoder/ + tokenizer/ + rl_agent_config.json (15987 updates, 4 epochs, world_size 1)."
+    },
+    {
+      "id": "B9",
+      "nombre": "ollama: inkling-2-mini",
+      "origen": "local",
+      "repo": null,
+      "señales": {
+        "pipeline_tag": null,
+        "library": "ollama",
+        "tags": [],
+        "architectures": null,
+        "model_type": "inkling2_loop",
+        "formato": "ollama",
+        "mmproj": null
+      },
+      "modalidad_esperada": "multimodal",
+      "ambiguo": true,
+      "motivo": "Paquete ollama local (manifiesto con 2 runners: mlx/safetensors + llamacpp/gguf, 19 GB); la modalidad se deduce del hermano oficial Inkling 2 Mini, no de una card propia.",
+      "nota": "No hay repo HF ni card; origen local custom."
+    },
+    {
+      "id": "B10",
+      "nombre": "Qwen3.8-Flash-Next — pack Strata",
+      "origen": "local",
+      "repo": null,
+      "señales": {
+        "pipeline_tag": null,
+        "library": "strata",
+        "tags": [],
+        "architectures": null,
+        "model_type": "qwen4exp",
+        "formato": "pack-strata",
+        "mmproj": false
+      },
+      "modalidad_esperada": "multimodal",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "dense.bin (1.5 GB) + index.txt (native experts) generado por tools/iq_pack.py desde Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf; tokenizer/ incluido. Es el mismo modelo que A7."
+    },
+    {
+      "id": "B11",
+      "nombre": "Qwen3.8-Flash-Next — mtp-q2_0",
+      "origen": "local",
+      "repo": null,
+      "señales": {
+        "pipeline_tag": null,
+        "library": "strata",
+        "tags": [],
+        "architectures": null,
+        "model_type": "qwen4exp-mtp",
+        "formato": "gguf",
+        "mmproj": false
+      },
+      "modalidad_esperada": "texto",
+      "ambiguo": true,
+      "motivo": "Componente auxiliar MTP del mismo modelo; cabecera GGUF: general.architecture qwen4exp-mtp, strata.mtp.source = Qwen/Qwen3.8-Flash-Next BF16 checkpoint (mtp.* tensors); sin card propia.",
+      "nota": "mtp-q2_0.gguf 889 MB + tensors/ (5.214 GB, 31 tensores, 28 shards) + rt/draft_vocab.bin (425 KB)."
+    },
+    {
+      "id": "B12a",
+      "nombre": "Detail Tweaker LoRA (Civitai 58390/62833)",
+      "origen": "civitai",
+      "repo": null,
+      "modelo_id": 58390,
+      "version_id": 62833,
+      "señales": {
+        "pipeline_tag": null,
+        "library": null,
+        "tags": [],
+        "architectures": null,
+        "model_type": null,
+        "formato": "safetensors",
+        "mmproj": false,
+        "type": "LORA",
+        "baseModel": "SD 1.5"
+      },
+      "modalidad_esperada": "imagen",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "add_detail.safetensors (37.8 MB); trainedWords []; licencia allowNoCredit + allowDerivatives."
+    },
+    {
+      "id": "B12b",
+      "nombre": "Anime Lineart LoRA (Civitai 16014/28907)",
+      "origen": "civitai",
+      "repo": null,
+      "modelo_id": 16014,
+      "version_id": 28907,
+      "señales": {
+        "pipeline_tag": null,
+        "library": null,
+        "tags": [],
+        "architectures": null,
+        "model_type": null,
+        "formato": "safetensors",
+        "mmproj": false,
+        "type": "LORA",
+        "baseModel": "SD 1.5"
+      },
+      "modalidad_esperada": "imagen",
+      "ambiguo": false,
+      "motivo": null,
+      "nota": "animeoutlineV4_16.safetensors (19.0 MB); trainedWords 'lineart, monochrome'."
+    }
+  ]
+}

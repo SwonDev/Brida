@@ -1,0 +1,53 @@
+{
+ "id": "idol-splat",
+ "version": 1,
+ "motor": "idol-sdk",
+ "tipo": "3d",
+ "modo": "img2splat",
+ "ejecutor": "idol",
+ "familias": [],
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": false,
+ "requiere_prompt": false,
+ "carpeta_modelo": null,
+ "entradas_requeridas": [
+  "imagen"
+ ],
+ "descripcion": "IDOL: una imagen de un objeto → Gaussian Splat 3D (.ply estándar 3DGS); quita el fondo y encuadra.",
+ "modelo_oficial": {
+  "nombre": "Idol"
+ },
+ "parametros": {
+  "modo_entrada": {
+   "tipo": "lista",
+   "valores": [
+    "synthetic",
+    "real"
+   ],
+   "defecto": "synthetic"
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 100,
+   "defecto": 50
+  },
+  "gaussianos": {
+   "tipo": "entero",
+   "min": 32768,
+   "max": 1048576,
+   "multiplo": 32,
+   "defecto": 262144
+  },
+  "cfg": {
+   "tipo": "real",
+   "min": 0.0,
+   "max": 10.0,
+   "defecto": 3.0
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "version_contrato": 1,
+  "proveedor": "civitai",
+  "operacion": "buscar",
+  "consulta": "flux",
+  "cursor": "mc1:.ea1c0cc1879e95c3",
+  "limite": 2,
+  "referencia": {
+    "repo": null,
+    "revision": null,
+    "ruta": null,
+    "modelo_id": null,
+    "version_id": null,
+    "file_id": null,
+    "sha256": null
+  },
+  "filtros_hf": {},
+  "filtros_civitai": {
+    "checkpoint_type": "Trained",
+    "allow_commercial_use": [
+      "Image",
+      "RentCivit"
+    ],
+    "nsfw": false
+  }
+}

@@ -1,0 +1,13 @@
+Mantiene Strata (Niko1221/Strata), el motor Metal de Qwen3.8 Flash Next, en su última versión.
+
+Usa el actualizador oficial de Strata: lee su feed FIRMADO (claves integradas), descarga el
+motor y el «control», comprueba el SHA-256 y solo cambia de versión tras una prueba de
+arranque propia. Aquí se añade lo que el oficial no sabe de este Mac:
+- La carpeta de componentes es la del almacenamiento configurado (STRATA_COMPONENTS_DIR del catálogo). Sin ella,
+  instalaría un motor nuevo bajo ~.
+- Nunca para un modelo cargado (sin --stop-model ni --start-again) y solo actualiza con la
+  memoria libre, porque su prueba de arranque carga el modelo.
+- Después, prueba de humo propia con el servicio real (motores_prueba). Si no genera, vuelve
+  a la versión anterior con `strata components rollback`, comprueba que ha vuelto y no lo repite con esa versión.
+Uso: strata-actualizar [--comprobar | --manual]
+  --manual  acción explícita del usuario: actualiza aunque el motor no se actualice solo

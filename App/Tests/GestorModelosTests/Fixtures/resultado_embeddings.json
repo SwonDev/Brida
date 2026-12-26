@@ -1,0 +1,56 @@
+{
+  "version_contrato": 1,
+  "job_id": "b6d69e51",
+  "tipo": "probar_modelo",
+  "estado": "completado",
+  "paso": "completado",
+  "progreso": {
+    "hechos": 5,
+    "total": 5,
+    "unidad": "casos"
+  },
+  "prueba": {
+    "tipo": "embeddings",
+    "accion": "benchmark",
+    "motor_id": "embeddinggemma",
+    "prueba_id": "embedding-pares-v1",
+    "modelo": "embeddinggemma-2",
+    "dimensions": null,
+    "repeticiones": 5,
+    "fixture_version": 1
+  },
+  "resultado": {
+    "tipo": "embeddings",
+    "dimension": 768,
+    "dimensions_pedidas": null,
+    "vector_norm_media": 1.0,
+    "similitud_positiva": 0.9044,
+    "similitud_negativa": 0.586,
+    "margen": 0.3184,
+    "acierto": 1.0,
+    "casos": 6,
+    "textos": 18,
+    "batch_size": 18,
+    "tokens_entrada": 195,
+    "latencia_primera_ms": 190.0,
+    "latencia_p50_ms": 185.05,
+    "latencia_p95_ms": 189.64,
+    "textos_s": 98.2,
+    "tokens_s": 1064.3,
+    "repeticiones": 5,
+    "modelo": "embeddinggemma-2",
+    "motor": "embeddinggemma",
+    "prueba_id": "embedding-pares-v1",
+    "fixture_version": 1,
+    "accion": "benchmark"
+  },
+  "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": "local: sin red ni coste de API"
+  },
+  "lee_llavero": false,
+  "aplazado": null,
+  "error": null
+}

@@ -1,0 +1,10 @@
+# Lo que importa el backend de control de Brida con el intérprete que viaja en la app. Los motores
+# (mlx, torch, aiohttp…) usan su propio entorno, nunca este. Tras cambiarlo, regenera el bloqueo:
+#   uv pip compile App/python/requisitos.in --python-platform aarch64-apple-darwin \
+#     --python-version 3.15 --generate-hashes --only-binary :all: --no-header -q \
+#     --output-file App/python/requisitos.txt
+huggingface-hub
+packaging
+pillow
+pypdfium2
+pyyaml

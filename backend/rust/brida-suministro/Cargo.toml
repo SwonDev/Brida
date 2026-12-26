@@ -1,0 +1,17 @@
+[package]
+name = "brida-suministro"
+description = "Verificador offline de la cadena de suministro de runtimes de Brida."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+brida-nucleo = { version = "0.1.0", path = "../brida-nucleo" }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+zip = { workspace = true }
+
+[lints]
+workspace = true

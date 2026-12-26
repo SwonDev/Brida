@@ -1,0 +1,65 @@
+{
+ "id": "upscale-simple",
+ "version": 1,
+ "motor": "comfyui",
+ "tipo": "imagen",
+ "modo": "upscale",
+ "familias": [],
+ "carpeta_modelo": null,
+ "requiere_modelo": false,
+ "requiere_prompt": false,
+ "admite_negativo": false,
+ "admite_loras": false,
+ "entradas_requeridas": [
+  "imagen"
+ ],
+ "descripcion": "Escala sin modelo (lanczos, bicúbico…): rápido y sin memoria de GPU.",
+ "parametros": {
+  "factor": {
+   "tipo": "real",
+   "min": 1.0,
+   "max": 4.0,
+   "defecto": 2.0
+  },
+  "metodo": {
+   "tipo": "lista",
+   "valores": [
+    "lanczos",
+    "bicubic",
+    "bilinear",
+    "area",
+    "nearest-exact"
+   ],
+   "defecto": "lanczos"
+  }
+ },
+ "grafo": {
+  "1": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "$imagen"
+   }
+  },
+  "2": {
+   "class_type": "ImageScaleBy",
+   "inputs": {
+    "image": [
+     "1",
+     0
+    ],
+    "upscale_method": "$metodo",
+    "scale_by": "$factor"
+   }
+  },
+  "3": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "2",
+     0
+    ],
+    "filename_prefix": "$prefijo"
+   }
+  }
+ }
+}

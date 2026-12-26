@@ -1,0 +1,56 @@
+{
+  "version_contrato": 1,
+  "plan_id": "TAYfNWVW80RulkF9hxc1iHJQNNyzXbUA",
+  "job_id": "3230bb93",
+  "estado": "fallido",
+  "paso": "Hugging Face deniega el acceso (403): puede ser un modelo restringido que exige aceptar sus condiciones con la cuenta vinculada",
+  "archivos": [
+    {
+      "nombre": "diffusion_models/flux3-image-klein-base-int8-convrot.safetensors",
+      "bytes_total": 5807427339,
+      "bytes_hechos": 5807427339,
+      "sha256_esperado": "8949ecfc1bf3871b08be02cf43ec7276a4914e1a86eade6b5eb8f4204426bc92",
+      "sha256_verificado": true,
+      "reanudable": true,
+      "trozo_bytes": 67108864,
+      "transferencia": "rangos"
+    }
+  ],
+  "efectos": [
+    "Descargar hf"
+  ],
+  "propagacion": {
+    "automatizacion": "rutina-local.modelos-autodetectar → modelos-sincronizar",
+    "estado": "desconocido",
+    "destinos": [
+      "harnesses locales",
+      "equipo remoto"
+    ],
+    "iniciada_por_app": false
+  },
+  "cancelable": false,
+  "rollback": {
+    "disponible": false,
+    "estado": null
+  },
+  "red": {
+    "coste_conocido": null,
+    "peticiones_estimadas": null,
+    "proveedores": [
+      "hf"
+    ],
+    "usa": true
+  },
+  "lee_llavero": true,
+  "aplazado": null,
+  "requiere_confirmacion": true,
+  "confirmacion": {
+    "requerida": true,
+    "huella": null,
+    "confirmado": false
+  },
+  "error": {
+    "codigo": "descarga",
+    "mensaje": "la descarga o el alta no se completó; el paso trae el detalle"
+  }
+}

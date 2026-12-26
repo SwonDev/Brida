@@ -1,0 +1,105 @@
+{
+ "id": "mlx-community/MiniMax-Music3-mxfp8",
+ "sha": "d00a12c3c7f80eb66379dd02dd0f30ed0ce2d96e",
+ "siblings": [
+  {
+   "rfilename": ".gitattributes",
+   "size": 1580
+  },
+  {
+   "rfilename": "LICENSE",
+   "size": 7373
+  },
+  {
+   "rfilename": "README.md",
+   "size": 3935
+  },
+  {
+   "rfilename": "config.json",
+   "size": 1607
+  },
+  {
+   "rfilename": "model-00001-of-00003.safetensors",
+   "size": 5367222327,
+   "lfs": {
+    "size": 5367222327,
+    "sha256": "bf401989345219258b1a9b3eb10e74faa619a626f92d089a9d6c1949d63a2817"
+   }
+  },
+  {
+   "rfilename": "model-00002-of-00003.safetensors",
+   "size": 5364501497,
+   "lfs": {
+    "size": 5364501497,
+    "sha256": "54117b8658e1d1981b5fcd550992cd72e246bdd7433ec891bdda0033bf204a98"
+   }
+  },
+  {
+   "rfilename": "model-00003-of-00003.safetensors",
+   "size": 3125366332,
+   "lfs": {
+    "size": 3125366332,
+    "sha256": "a71aa696d66edbe08972aece48d6304b6ae7a6ce3229dab1b496549c69ce816c"
+   }
+  },
+  {
+   "rfilename": "model.safetensors.index.json",
+   "size": 143381
+  },
+  {
+   "rfilename": "scheduler/scheduler_config.json",
+   "size": 483
+  },
+  {
+   "rfilename": "tokenizer/chat_template.jinja",
+   "size": 4168
+  },
+  {
+   "rfilename": "tokenizer/tokenizer.json",
+   "size": 11423801,
+   "lfs": {
+    "size": 11423801,
+    "sha256": "b1537fa9e59a537276ecbc2e12d0438edff635a1f4a4948e679774b5feb3e610"
+   }
+  },
+  {
+   "rfilename": "tokenizer/tokenizer_config.json",
+   "size": 377
+  }
+ ],
+ "tags": [
+  "mlx-audio",
+  "safetensors",
+  "minimax_music3",
+  "mlx",
+  "apple-silicon",
+  "music-generation",
+  "text-to-music",
+  "text-to-audio",
+  "quantized",
+  "mxfp8",
+  "base_model:MiniMaxAI/MiniMax-Music3",
+  "base_model:quantized:MiniMaxAI/MiniMax-Music3",
+  "license:other",
+  "8-bit",
+  "region:us"
+ ],
+ "pipeline_tag": "text-to-audio",
+ "library_name": "mlx-audio",
+ "gated": false,
+ "downloads": 429,
+ "likes": 5,
+ "lastModified": "2026-08-16T17:34:14.000Z",
+ "cardData": {
+  "license": "other"
+ },
+ "config": {
+  "architectures": [
+   "MiniMaxMusic3ForConditionalGeneration"
+  ],
+  "model_type": "minimax_music3",
+  "quantization_config": {
+   "bits": 8
+  }
+ }
+}

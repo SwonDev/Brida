@@ -1,0 +1,203 @@
+Brida
+Copyright 2026 Los autores de Brida
+
+Este producto se distribuye bajo la licencia Apache, versión 2.0 (véase el archivo LICENSE).
+
+La relación completa de lo ajeno que viaja en la app, con el texto íntegro de cada licencia, está en
+`Contents/Resources/LICENCIAS-DE-TERCEROS.txt`, en «Acerca de» › «Ver licencias de terceros» y, en formato
+CycloneDX, en `Contents/Resources/sbom.cdx.json`. La genera `App/scripts/licencias.py` a partir de lo que se
+enlaza y se copia de verdad. Este aviso recoge lo que cada autoría pide que se mencione.
+
+## Fuentes incluidas
+
+Las fuentes viajan dentro de la app, en `Contents/Resources/Fuentes/`, cada una con su licencia.
+
+| Fuente | Autoría | Licencia |
+|---|---|---|
+| OpenTUI Mono (OpenMono 1.000, sobre Iosevka) | Renzhi Li (Belleve Invis), Ahmed Hatem y Anomaly | SIL Open Font License 1.1 |
+| Inter 4.1 Regular | The Inter Project Authors | SIL Open Font License 1.1 |
+| Departure Mono 1.500 | Helena Zhang (helenazhang.com) | SIL Open Font License 1.1 |
+| Hanken Grotesk (recortada al alfabeto latino; en Brida, «Brida Hanken») | The Hanken Grotesk Project Authors | SIL Open Font License 1.1 |
+| Instrument Sans (recortada al alfabeto latino; en Brida, «Brida Instrument») | The Instrument Sans Project Authors | SIL Open Font License 1.1 |
+| Newsreader (recortada al alfabeto latino; en Brida, «Brida Newsreader») | The Newsreader Project Authors | SIL Open Font License 1.1 |
+| Archivo (recortada al alfabeto latino; en Brida, «Brida Archivo») | The Archivo Project Authors | SIL Open Font License 1.1 |
+| Red Hat Mono (recortada al alfabeto latino; en Brida, «Brida RedHatMono») | The Red Hat Mono Project Authors | SIL Open Font License 1.1 |
+| Schibsted Grotesk (recortada al alfabeto latino; en Brida, «Brida Schibsted») | The Schibsted Grotesk Project Authors | SIL Open Font License 1.1 |
+| Shantell Sans (recortada al alfabeto latino; en Brida, «Brida Shantell») | The Shantell Sans Project Authors | SIL Open Font License 1.1 |
+| Atkinson Hyperlegible Next (recortada al alfabeto latino; en Brida, «Brida Atkinson») | The Atkinson Hyperlegible Next Project Authors | SIL Open Font License 1.1 |
+| Figtree (recortada al alfabeto latino; en Brida, «Brida Figtree») | The Figtree Project Authors | SIL Open Font License 1.1 |
+| Rubik (recortada al alfabeto latino; en Brida, «Brida Rubik») | The Rubik Project Authors | SIL Open Font License 1.1 |
+| Host Grotesk (recortada al alfabeto latino; en Brida, «Brida Host») | The Host Grotesk Project Authors | SIL Open Font License 1.1 |
+| Literata (recortada al alfabeto latino; en Brida, «Brida Literata») | The Literata Project Authors | SIL Open Font License 1.1 |
+| Gloock (recortada al alfabeto latino; en Brida, «Brida Gloock») | The Gloock Project Authors | SIL Open Font License 1.1 |
+| VT323 (recortada al alfabeto latino; en Brida, «Brida VT323») | The VT323 Project Authors | SIL Open Font License 1.1 |
+
+## Componentes de terceros incluidos
+
+| Componente | Autoría | Licencia | Nota |
+|---|---|---|---|
+| RifeMetal 0.1.8 (`App/Vendor/RifeMetal`, revisión `ac64080`) | cinemore | Apache-2.0 | Interpolación de fotogramas de «Suavizar movimiento». Se incluye el código con cambios; origen, cambios y SHA-256 de los pesos en `App/Vendor/RifeMetal/PROCEDENCIA.md`. |
+| Pesos Practical-RIFE v4.25 (`rife-v4.25.rmw`) | © 2021 hzwer | MIT | Viajan dentro de RifeMetal; atribución completa en `Atribuciones-RifeMetal.txt`, en los recursos de la app. |
+
+Los paquetes de Rust que enlaza el binario `brida` están en esa relación, uno por uno. Los iconos de la
+interfaz de píxel son de pixelarticons (Gerrit Halfmann, MIT), los demás juegos se dibujaron para Brida, y los logotipos de fabricantes, de lobe-icons (LobeHub,
+MIT); las marcas pertenecen a sus titulares y solo sirven para identificarlos. GLTFKit2 lleva dentro cgltf
+(MIT), KTX-Software (Apache-2.0), Basis Universal (Apache-2.0) y Zstandard (BSD-3-Clause). El cálculo de
+memoria de los modelos adapta código de llmfit (Alex Jones, MIT), y la gestión de motores, de
+atomic-chat-core (AtomicBot, MIT).
+
+## Intérprete de Python incluido
+
+Las órdenes de Brida se ejecutan con un CPython 3.15.3 que viaja en `Contents/Resources/python/`. Es la
+compilación `install_only_stripped` para Apple Silicon de python-build-standalone, de Astral
+(<https://github.com/astral-sh/python-build-standalone>, publicación 20261215), fijada por SHA-256 en
+`App/python/interprete.json`. Brida le quita las partes que no usa y no modifica su código.
+
+CPython es © 2001 Python Software Foundation y se distribuye bajo la PSF License 2.0. Los textos de su
+licencia y de las bibliotecas que lleva enlazadas están en `Contents/Resources/python/licencias/`:
+
+| Biblioteca | Licencia |
+|---|---|
+| bzip2 | bzip2-1.0.6 |
+| expat | MIT |
+| libedit | BSD-3-Clause |
+| libffi | MIT |
+| liblzma (XZ Utils) | 0BSD |
+| libuuid | BSD-3-Clause |
+| mpdecimal | BSD-2-Clause |
+| ncurses | X11 |
+| OpenSSL 3 | Apache-2.0 |
+| SQLite | dominio público |
+| zlib y zlib-ng | Zlib |
+| Zstandard | BSD-3-Clause |
+
+Con él viajan estos paquetes de PyPI, fijados con hash en `App/python/requisitos.txt`. Cada uno conserva
+su licencia en `<paquete>.dist-info/licenses/`:
+
+| Paquete | Licencia |
+|---|---|
+| anyio, filelock, h11, PyYAML, truststore | MIT |
+| click, fsspec, httpcore2, httpx2, idna | BSD-3-Clause |
+| huggingface_hub | Apache-2.0 |
+| hf-xet, con los crates de Rust que lleva compilados | Apache-2.0 y las de cada crate |
+| packaging | Apache-2.0 o BSD-2-Clause |
+| Pillow, con sus bibliotecas de imagen | MIT-CMU y las de cada biblioteca |
+| pypdfium2, con PDFium y sus dependencias | BSD-3-Clause, Apache-2.0 y las de cada dependencia |
+| tqdm | MPL-2.0 y MIT |
+| typing_extensions | PSF-2.0 |
+
+## uv incluido
+
+Los entornos de los motores de Python se crean con uv 0.14.0, de Astral (<https://github.com/astral-sh/uv>), que viaja
+sin modificar en `Contents/Resources/herramientas/`, fijado por SHA-256 en
+`backend/gestor_modelos/base_dependencias.json`. Se distribuye bajo las licencias MIT y Apache-2.0, a elección de quien
+lo recibe; sus textos están en `Contents/Resources/herramientas/licencias/`. Los paquetes de Rust que lleva compilados
+figuran uno por uno, con sus avisos, en la relación completa.
+
+## Configuración de lints — BeautifulRust (MIT)
+
+Los lints de Rust y la configuración de clippy del workspace derivan de BeautifulRust, de
+Morgan Linton (<https://github.com/morganlinton/BeautifulRust>), bajo la licencia MIT. Los
+archivos derivados son `backend/rust/Cargo.toml` (bloque `[workspace.lints]`) y
+`backend/rust/clippy.toml`, adaptados al workspace de Brida.
+
+Copyright (c) 2026 Morgan Linton
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Paquetes de traducción
+
+Brida no incluye los paquetes de traducción: los descarga con consentimiento explícito y
+verifica bytes y SHA-256 de un manifiesto curado (`backend/gestor_modelos/catalogo_traduccion.json`).
+La atribución de cada paquete es parte del contrato de la orden `traduccion` y se muestra en
+la app.
+
+### Traducciones de OPUS-MT — CC-BY-4.0
+
+`es_en-1_9`, `pt_en-1_9`, `en_pt-1_9`, `fr_en-1_9` y `en_fr-1_9` son modelos OPUS-MT de
+Jörg Tiedemann y Santhosh Thottingal (Universidad de Helsinki), paquetizados por Argos Open
+Tech. Su `README.md` declara la licencia CC-BY-4.0 y se conserva junto al paquete instalado.
+
+### `en_es-1_0` — CC0-1.0
+
+El paquete no incorpora una licencia propia. Argos Open Tech, su mantenedor, declaró en el
+foro oficial de LibreTranslate (21-11-2026,
+<https://community.libretranslate.com/t/model-licenses-for-argos-translate/2442>) que el
+trabajo de entrenamiento y empaquetado de este paquete se licencia bajo CC0, la misma
+licencia que el código de Argos Translate (MIT o CC0). Los datos de entrenamiento son de
+Opus (OpenSubtitles, ParaCrawl y UNPC) y la segmentación de frases usa Stanza (Apache-2.0).
+
+### Stanza 1.15.1 — Apache-2.0
+
+Los seis paquetes directos (`es_en-1_9`, `en_es-1_0`, `pt_en-1_9`, `en_pt-1_9`, `fr_en-1_9` y
+`en_fr-1_9`) y el pivote que los encadena segmentan las frases con Stanza, licencia Apache-2.0
+(<https://www.apache.org/licenses/LICENSE-2.0>), titular:
+The Board of Trustees of the Leland Stanford Junior University. Brida descarga con cada paquete, bajo el mismo
+consentimiento, los recursos de Stanza 1.10.0 que ese paquete necesita (`resources.json` de
+`stanfordnlp/stanza-resources` y los modelos de tokenización de `stanfordnlp/stanza-<idioma>` en
+Hugging Face, cuyas tarjetas declaran `apache-2.0`), fijados por commit y verificados por SHA-256
+y bytes. Sin ellos Argos los descargaría en cada traducción. Esos modelos se entrenaron con
+corpus de Universal Dependencies; la tarjeta del modelo no detalla la licencia de cada corpus.
+
+### Argos Translate 1.11.0 — MIT
+
+El motor se distribuye como entorno dedicado y su licencia (MIT) y la de sus dependencias
+(en particular Stanza, Apache-2.0) se conservan con la instalación.
+
+## GLTFKit2 0.5.15 — Warren Moore (MIT)
+
+GLTFKit2 se incluye en la aplicación. Su fichero `LICENSE` en el commit
+`e69e354c4f31ea07b7816b8cbe2ddb28e897d073` conserva el siguiente aviso:
+
+Copyright (c) 2021 Warren Moore
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Programas que Brida descarga aparte
+
+Los motores y las herramientas que instalas no viajan en la app: Brida los descarga de la publicación de cada proyecto.
+Son programas aparte, y la licencia de cada motor se lee en su ficha. Estos llevan la GPL; Brida no copia su código, su
+documentación ni sus ejemplos.
+
+| Programa | Autoría | Licencia | Cómo se usa |
+|---|---|---|---|
+| Sculta (<https://github.com/wrong-nebula/sculta>) | wrong-nebula | GPL-3.0-or-later | Monta los objetos de «Construir con piezas» en el Estudio 3D. Se descarga de su publicación oficial, sin modificar, y se ejecuta por su línea de órdenes. |
+| ComfyUI (<https://github.com/Comfy-Org/ComfyUI>) | Comfy Org | GPL-3.0-only | Genera imagen, vídeo, música y efectos. Se ejecuta como un servidor aparte, y Brida le habla por su API en este Mac. |
+| Seed-VC (<https://github.com/Plachtaa/seed-vc>) | Plachtaa | GPL-3.0 | Convierte una voz en otra. Corre en su propio entorno de Python, donde un guion de Brida lo llama; se comunican por la entrada y la salida del proceso. |
+| FFmpeg y ffprobe (<https://ffmpeg.org>), en la compilación de Martin Riedl, con x264 y x265 | The FFmpeg developers | GPL-2.0-or-later | Convierten audio y vídeo. Solo se descargan si tu Mac no los tiene, y se ejecutan por su línea de órdenes. |
+| SafariConverterLib (<https://github.com/AdguardTeam/SafariConverterLib>) | AdguardTeam | GPL-3.0 | Convierte las listas de bloqueo del navegador de licencias. Se ejecuta por su línea de órdenes. |
+
+Ese navegador descarga también las listas EasyList y EasyPrivacy, de The EasyList authors (<https://easylist.to/>), con
+licencia GPL-3.0-or-later o CC-BY-SA-3.0-or-later.

@@ -1,0 +1,113 @@
+{
+  "version_contrato": 1,
+  "job_id": "bd09f9f4",
+  "tipo": "generar",
+  "estado": "completado",
+  "paso": "completado",
+  "cancelable": false,
+  "progreso": {
+    "hechos": 50,
+    "total": 50,
+    "unidad": "pasos"
+  },
+  "vista_previa": {
+    "ruta": "/Volumes/DiscoTrabajo/AI/generaciones/.efimeras/bd09f9f4/previas/previa-0050.jpg",
+    "mime": "image/jpeg",
+    "bytes": 94588,
+    "paso": 50
+  },
+  "salidas": [
+    {
+      "ruta": "/Volumes/DiscoTrabajo/AI/generaciones/.efimeras/bd09f9f4/salida_00001_.png",
+      "mime": "image/png",
+      "bytes": 1518007,
+      "sha256": "43f8b63c786b12004b55053d7abd0b942648d8c558de8c8f89d0ce4143f5b360"
+    }
+  ],
+  "aplazado": null,
+  "receta": {
+    "version_contrato": 1,
+    "tipo": "imagen",
+    "modo": "txt2img",
+    "motor_id": "comfyui",
+    "plantilla": {
+      "id": "flux3-klein-txt2img",
+      "version": 1,
+      "sha256": "4cb0fd139b0153e15a5052adad9eb1cfbb81318882135ff9a7a817760673b212"
+    },
+    "modelo": {
+      "id": "diffusion_models/huggingface/flux3-image-klein-base-int8-convrot.safetensors",
+      "sha256": "8949ecfc1bf3871b08be02cf43ec7276a4914e1a86eade6b5eb8f4204426bc92",
+      "revision": null,
+      "familia": "flux3",
+      "base": null,
+      "bytes": 5807427339
+    },
+    "parametros": {
+      "ancho": 1024,
+      "alto": 1024,
+      "pasos": 50,
+      "guia": 3.5,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "seed": 20261125,
+      "lote": 1
+    },
+    "loras": [],
+    "entradas": [],
+    "contenido_adultos": true,
+    "componentes": {
+      "codificador": {
+        "id": "text_encoders/huggingface/qwen3vl_4b_int8_convrot.safetensors",
+        "sha256": "32de113cbf8282b02cbff0794b637b9d6676da09314a1db5a30bcea9bf4ee01c",
+        "bytes": 4858559240
+      },
+      "vae": {
+        "id": "vae/huggingface/flux2-vae.safetensors",
+        "sha256": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5",
+        "bytes": 336213556
+      }
+    },
+    "consentimiento": null,
+    "efimero": true,
+    "origen": "operador"
+  },
+  "carpeta": "/Volumes/DiscoTrabajo/AI/generaciones/.efimeras/bd09f9f4",
+  "metricas": {
+    "tipo": "imagen",
+    "duracion_s": 258.43,
+    "arranque_s": 9.31,
+    "carga_s": 10.96,
+    "generacion_s": 238.06,
+    "pasos": 50,
+    "segundos_por_paso": 4.761,
+    "imagenes": 1,
+    "segundos_por_imagen": 249.02,
+    "imagenes_por_s": 0.004,
+    "resolucion": "1024x1024",
+    "motor": "comfyui",
+    "motor_version": "v0.46.0",
+    "estado_termico": {
+      "inicio": {
+        "nivel": "nominal",
+        "limite_cpu_pct": null
+      },
+      "fin": {
+        "nivel": "nominal",
+        "limite_cpu_pct": null
+      }
+    }
+  },
+  "efimero": true,
+  "guardada": null,
+  "efimera_huella": "sha256:c1f75445312c97681cc687def41d46d5c98fe9c5f9fe0239e5c8fb53e168b886",
+  "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": "local: sin red ni coste de API"
+  },
+  "lee_llavero": false,
+  "error": null,
+  "componentes": null
+}

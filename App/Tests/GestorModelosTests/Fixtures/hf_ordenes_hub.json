@@ -1,0 +1,627 @@
+{
+ "version_contrato": 1,
+ "proveedor": "hf",
+ "operacion": "buscar",
+ "consulta": "qwen",
+ "limite": 10,
+ "capturado": "2026-11-26T10:59:34+00:00",
+ "fuente": "modelos-control explorar + https://huggingface.co/api/models (misma captura)",
+ "nota": "Por orden: petición real enviada a modelos-control, URL pública del Hub y ambas listas de los 10 primeros con estado ok. Capturadas en la misma pasada; ninguna prueba usa la red.",
+ "ordenes": [
+  {
+   "sort": "trendingScore",
+   "peticion": {
+    "version_contrato": 1,
+    "proveedor": "hf",
+    "operacion": "buscar",
+    "consulta": "qwen",
+    "limite": 10,
+    "filtros_hf": {
+     "sort": "trendingScore",
+     "direction": -1
+    }
+   },
+   "api": "https://huggingface.co/api/models?search=qwen&sort=trendingScore&direction=-1&limit=10",
+   "hub": [
+    [
+     "harness-hub/Qwen3.8-27B-pi-adapted",
+     3844,
+     1120
+    ],
+    [
+     "Qwen/Qwen3.8-27B",
+     6047011,
+     21808
+    ],
+    [
+     "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+     14337,
+     163
+    ],
+    [
+     "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+     1873950,
+     4380
+    ],
+    [
+     "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+     515591,
+     962
+    ],
+    [
+     "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+     4628141,
+     2653
+    ],
+    [
+     "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+     2236527,
+     2190
+    ],
+    [
+     "unsloth/Qwen3.8-27B-GGUF",
+     8181570,
+     7119
+    ],
+    [
+     "harness-hub/Qwen3.8-27B-opencode-adapted",
+     1051,
+     323
+    ],
+    [
+     "Qwen/Qwen3.8-Flash-Next",
+     1658768,
+     7541
+    ]
+   ],
+   "respuesta": {
+    "estado": "ok",
+    "capturado": "2026-11-26T10:59:29+00:00",
+    "items": [
+     {
+      "id": "harness-hub/Qwen3.8-27B-pi-adapted",
+      "descargas": 3844,
+      "likes": 1120
+     },
+     {
+      "id": "Qwen/Qwen3.8-27B",
+      "descargas": 6047011,
+      "likes": 21808
+     },
+     {
+      "id": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+      "descargas": 14337,
+      "likes": 163
+     },
+     {
+      "id": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+      "descargas": 1873950,
+      "likes": 4380
+     },
+     {
+      "id": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+      "descargas": 515591,
+      "likes": 962
+     },
+     {
+      "id": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+      "descargas": 4628141,
+      "likes": 2653
+     },
+     {
+      "id": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+      "descargas": 2236527,
+      "likes": 2190
+     },
+     {
+      "id": "unsloth/Qwen3.8-27B-GGUF",
+      "descargas": 8181570,
+      "likes": 7119
+     },
+     {
+      "id": "harness-hub/Qwen3.8-27B-opencode-adapted",
+      "descargas": 1051,
+      "likes": 323
+     },
+     {
+      "id": "Qwen/Qwen3.8-Flash-Next",
+      "descargas": 1658768,
+      "likes": 7541
+     }
+    ]
+   }
+  },
+  {
+   "sort": "downloads",
+   "peticion": {
+    "version_contrato": 1,
+    "proveedor": "hf",
+    "operacion": "buscar",
+    "consulta": "qwen",
+    "limite": 10,
+    "filtros_hf": {
+     "sort": "downloads",
+     "direction": -1
+    }
+   },
+   "api": "https://huggingface.co/api/models?search=qwen&sort=downloads&direction=-1&limit=10",
+   "hub": [
+    [
+     "Qwen/Qwen3-0.6B",
+     14369571,
+     1941
+    ],
+    [
+     "Qwen/Qwen3-14B",
+     13352694,
+     557
+    ],
+    [
+     "Qwen/Qwen3-4B-Instruct-2507",
+     11357455,
+     1076
+    ],
+    [
+     "Comfy-Org/Qwen-Image-2.1",
+     8999407,
+     1370
+    ],
+    [
+     "unsloth/Qwen3.8-27B-GGUF",
+     8181570,
+     7119
+    ],
+    [
+     "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+     7683242,
+     1340
+    ],
+    [
+     "Qwen/Qwen3.8-27B-FP8",
+     7028433,
+     1025
+    ],
+    [
+     "Qwen/Qwen3-Embedding-0.6B",
+     6965667,
+     1361
+    ],
+    [
+     "Qwen/Qwen2.5-7B-Instruct",
+     6484444,
+     2510
+    ],
+    [
+     "Qwen/Qwen3.8-27B",
+     6047011,
+     21808
+    ]
+   ],
+   "respuesta": {
+    "estado": "ok",
+    "capturado": "2026-11-26T10:59:30+00:00",
+    "items": [
+     {
+      "id": "Qwen/Qwen3-0.6B",
+      "descargas": 14369571,
+      "likes": 1941
+     },
+     {
+      "id": "Qwen/Qwen3-14B",
+      "descargas": 13352694,
+      "likes": 557
+     },
+     {
+      "id": "Qwen/Qwen3-4B-Instruct-2507",
+      "descargas": 11357455,
+      "likes": 1076
+     },
+     {
+      "id": "Comfy-Org/Qwen-Image-2.1",
+      "descargas": 8999407,
+      "likes": 1370
+     },
+     {
+      "id": "unsloth/Qwen3.8-27B-GGUF",
+      "descargas": 8181570,
+      "likes": 7119
+     },
+     {
+      "id": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "descargas": 7683242,
+      "likes": 1340
+     },
+     {
+      "id": "Qwen/Qwen3.8-27B-FP8",
+      "descargas": 7028433,
+      "likes": 1025
+     },
+     {
+      "id": "Qwen/Qwen3-Embedding-0.6B",
+      "descargas": 6965667,
+      "likes": 1361
+     },
+     {
+      "id": "Qwen/Qwen2.5-7B-Instruct",
+      "descargas": 6484444,
+      "likes": 2510
+     },
+     {
+      "id": "Qwen/Qwen3.8-27B",
+      "descargas": 6047011,
+      "likes": 21808
+     }
+    ]
+   }
+  },
+  {
+   "sort": "likes",
+   "peticion": {
+    "version_contrato": 1,
+    "proveedor": "hf",
+    "operacion": "buscar",
+    "consulta": "qwen",
+    "limite": 10,
+    "filtros_hf": {
+     "sort": "likes",
+     "direction": -1
+    }
+   },
+   "api": "https://huggingface.co/api/models?search=qwen&sort=likes&direction=-1&limit=10",
+   "hub": [
+    [
+     "Qwen/Qwen3.8-27B",
+     6047011,
+     21808
+    ],
+    [
+     "Qwen/Qwen3.8-Flash-Next",
+     1658768,
+     7541
+    ],
+    [
+     "unsloth/Qwen3.8-27B-GGUF",
+     8181570,
+     7119
+    ],
+    [
+     "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+     46680,
+     6676
+    ],
+    [
+     "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+     280378,
+     5987
+    ],
+    [
+     "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+     1873950,
+     4380
+    ],
+    [
+     "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
+     1541919,
+     4246
+    ],
+    [
+     "Qwen/Qwen-Image-2.1",
+     283561,
+     3731
+    ],
+    [
+     "Qwen/Qwen3.6-35B-A3B",
+     3207136,
+     3185
+    ],
+    [
+     "Qwen/QwQ-32B",
+     28893,
+     2974
+    ]
+   ],
+   "respuesta": {
+    "estado": "ok",
+    "capturado": "2026-11-26T10:59:31+00:00",
+    "items": [
+     {
+      "id": "Qwen/Qwen3.8-27B",
+      "descargas": 6047011,
+      "likes": 21808
+     },
+     {
+      "id": "Qwen/Qwen3.8-Flash-Next",
+      "descargas": 1658768,
+      "likes": 7541
+     },
+     {
+      "id": "unsloth/Qwen3.8-27B-GGUF",
+      "descargas": 8181570,
+      "likes": 7119
+     },
+     {
+      "id": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+      "descargas": 46680,
+      "likes": 6676
+     },
+     {
+      "id": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "descargas": 280378,
+      "likes": 5987
+     },
+     {
+      "id": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+      "descargas": 1873950,
+      "likes": 4380
+     },
+     {
+      "id": "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
+      "descargas": 1541919,
+      "likes": 4246
+     },
+     {
+      "id": "Qwen/Qwen-Image-2.1",
+      "descargas": 283561,
+      "likes": 3731
+     },
+     {
+      "id": "Qwen/Qwen3.6-35B-A3B",
+      "descargas": 3207136,
+      "likes": 3185
+     },
+     {
+      "id": "Qwen/QwQ-32B",
+      "descargas": 28893,
+      "likes": 2974
+     }
+    ]
+   }
+  },
+  {
+   "sort": "createdAt",
+   "peticion": {
+    "version_contrato": 1,
+    "proveedor": "hf",
+    "operacion": "buscar",
+    "consulta": "qwen",
+    "limite": 10,
+    "filtros_hf": {
+     "sort": "createdAt",
+     "direction": -1
+    }
+   },
+   "api": "https://huggingface.co/api/models?search=qwen&sort=createdAt&direction=-1&limit=10",
+   "hub": [
+    [
+     "thkim0305-SNU/Safety_Tuning-Qwen3.5-4B-Base-GRPO-Mixture8-binary-lr1e-6-kl0.001-p15-k8-ep2-step1040",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-4b-pear-libero-opd-from-base",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-4b-pear-libero-opd",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-4b-pear-libero-sft",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-9b-pear-libero-sft",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-9b-pear-libero-opd-from-base",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-9b-pear-libero-opd",
+     0,
+     0
+    ],
+    [
+     "RunningHubAI/rh-qwen-lora-2029459077943791617",
+     0,
+     0
+    ],
+    [
+     "kmansei/qwen3.5-0.8b-rag-answer-sft",
+     0,
+     0
+    ],
+    [
+     "EvilScript/qwen2.5_7b_synth_docs_only_hallucinates_citations",
+     0,
+     0
+    ]
+   ],
+   "respuesta": {
+    "estado": "ok",
+    "capturado": "2026-11-26T10:59:32+00:00",
+    "items": [
+     {
+      "id": "thkim0305-SNU/Safety_Tuning-Qwen3.5-4B-Base-GRPO-Mixture8-binary-lr1e-6-kl0.001-p15-k8-ep2-step1040",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-4b-pear-libero-opd-from-base",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-4b-pear-libero-opd",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-4b-pear-libero-sft",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-9b-pear-libero-sft",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-9b-pear-libero-opd-from-base",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-9b-pear-libero-opd",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "RunningHubAI/rh-qwen-lora-2029459077943791617",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "kmansei/qwen3.5-0.8b-rag-answer-sft",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "EvilScript/qwen2.5_7b_synth_docs_only_hallucinates_citations",
+      "descargas": 0,
+      "likes": 0
+     }
+    ]
+   }
+  },
+  {
+   "sort": "lastModified",
+   "peticion": {
+    "version_contrato": 1,
+    "proveedor": "hf",
+    "operacion": "buscar",
+    "consulta": "qwen",
+    "limite": 10,
+    "filtros_hf": {
+     "sort": "lastModified",
+     "direction": -1
+    }
+   },
+   "api": "https://huggingface.co/api/models?search=qwen&sort=lastModified&direction=-1&limit=10",
+   "hub": [
+    [
+     "NanoCode365/Jev-Qwen3.5-4B-TriDecision-LoRA",
+     0,
+     0
+    ],
+    [
+     "thkim0305-SNU/Safety_Tuning-Qwen3.5-4B-Base-GRPO-Mixture8-binary-lr1e-6-kl0.001-p15-k8-ep2-step1040",
+     0,
+     0
+    ],
+    [
+     "aditya-walue/Walue-Qwen2.5-1.5B-Instruct-q4f16_1-MLC",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-4b-pear-libero-opd-from-base",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-4b-pear-libero-opd",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-9b-pear-libero-opd-from-base",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-4b-pear-libero-sft",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-9b-pear-libero-opd",
+     0,
+     0
+    ],
+    [
+     "eddykang06/qwen3.5-9b-pear-libero-sft",
+     0,
+     0
+    ],
+    [
+     "agentic-moral-alignment/qwen35-27b__ipd_str_tft__util__native_tool__r1__modal-ut-cal01",
+     0,
+     0
+    ]
+   ],
+   "respuesta": {
+    "estado": "ok",
+    "capturado": "2026-11-26T10:59:33+00:00",
+    "items": [
+     {
+      "id": "NanoCode365/Jev-Qwen3.5-4B-TriDecision-LoRA",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "thkim0305-SNU/Safety_Tuning-Qwen3.5-4B-Base-GRPO-Mixture8-binary-lr1e-6-kl0.001-p15-k8-ep2-step1040",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "aditya-walue/Walue-Qwen2.5-1.5B-Instruct-q4f16_1-MLC",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-4b-pear-libero-opd-from-base",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-4b-pear-libero-opd",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-9b-pear-libero-opd-from-base",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-4b-pear-libero-sft",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-9b-pear-libero-opd",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "eddykang06/qwen3.5-9b-pear-libero-sft",
+      "descargas": 0,
+      "likes": 0
+     },
+     {
+      "id": "agentic-moral-alignment/qwen35-27b__ipd_str_tft__util__native_tool__r1__modal-ut-cal01",
+      "descargas": 0,
+      "likes": 0
+     }
+    ]
+   }
+  }
+ ]
+}

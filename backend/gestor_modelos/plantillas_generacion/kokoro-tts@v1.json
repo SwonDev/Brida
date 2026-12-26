@@ -1,0 +1,47 @@
+{
+ "id": "kokoro-tts",
+ "version": 1,
+ "motor": "mlx-audio",
+ "tipo": "audio_voz",
+ "ejecutor": "voz",
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": true,
+ "carpeta_modelo": null,
+ "modo": "tts",
+ "familias": [
+  "kokoro"
+ ],
+ "requiere_prompt": true,
+ "entradas_requeridas": [],
+ "descripcion": "Kokoro 82M: texto a voz rápido (español, francés, italiano, portugués e hindi por espeak).",
+ "modelo_oficial": {
+  "nombre": "Kokoro 82M"
+ },
+ "parametros": {
+  "voz": {
+   "tipo": "del_modelo",
+   "lista": "voces",
+   "preferidos": [
+    "ef_dora",
+    "em_alex"
+   ]
+  },
+  "idioma": {
+   "tipo": "del_modelo",
+   "lista": "idiomas",
+   "preferidos": [
+    "e"
+   ]
+  },
+  "velocidad": {
+   "tipo": "real",
+   "min": 0.5,
+   "max": 2.0,
+   "defecto": 1.0
+  },
+  "seed": {
+   "tipo": "semilla"
+  }
+ }
+}

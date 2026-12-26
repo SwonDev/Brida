@@ -1,0 +1,71 @@
+#!/bin/sh
+# Lo dispara ai.gestor-modelos-app.modelos-autodetectar al cambiar <raíz>/models o los overrides:
+# un modelo nuevo (o borrado) llega solo al catálogo, a su servidor compartido, al panel
+# de la barra y a la configuración de todos los harnesses. Idempotente.
+PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+# -h, --help y help solo muestran la ayuda; una opción desconocida también y sale con 2.
+# Se comprueba antes de esperar, escanear o lanzar cualquier otro CLI.
+case "${1:-}" in
+  -h|--help|help)
+    printf '%s\n' \
+      "Uso: modelos-sincronizar        busca modelos nuevos o borrados y lo propaga a todo" \
+      "" \
+      "Lo dispara ai.gestor-modelos-app.modelos-autodetectar al cambiar <raíz>/models o los" \
+      "overrides. Con -h, --help o help muestra esta ayuda y no hace nada." \
+      "Sin argumentos hace la sincronización completa (idempotente)."
+    exit 0 ;;
+  "")
+    : ;;
+  *)
+    printf 'modelos-sincronizar: argumento desconocido «%s»\n' "$1" >&2
+    printf 'Uso: modelos-sincronizar | -h | --help | help\n' >&2
+    exit 2 ;;
+esac
+# Las demás órdenes, el paquete y el intérprete son los que viajan junto a esta. La biblioteca se añade
+# explícitamente porque -I ignora PYTHONPATH.
+RAIZ_BACKEND=$(dirname -- "$(dirname -- "$(/usr/bin/readlink -f "$0")")")
+ORDENES=${GESTOR_BIN:-$RAIZ_BACKEND/bin}
+export RAIZ_BACKEND
+raiz_modelos() {
+  "$RAIZ_BACKEND/python-control" -I -c "import os, sys
+for d in (os.environ.get('GESTOR_LIB'), os.environ['RAIZ_BACKEND']):
+    if d and os.path.isdir(os.path.join(d, 'gestor_modelos')):
+        sys.path.insert(0, d); break
+from gestor_modelos import rutas
+m = rutas.carpeta_models()
+from gestor_modelos.almacenamiento_config import almacen_conectado, inaccesible
+if inaccesible(m):
+    sys.exit(3)
+if not (os.path.isdir(m) or almacen_conectado(os.path.dirname(m))):
+    sys.exit(4)
+print(m)" 2>/dev/null
+}
+omitir() {
+  printf '%s omitido: %s\n' "$(date '+%F %T')" "$1"
+  exit 0
+}
+MODELOS="$(raiz_modelos)"
+estado_raiz=$?
+[ "$estado_raiz" -eq 3 ] && omitir "el almacenamiento de la raíz de modelos no responde"
+[ "$estado_raiz" -eq 4 ] && omitir "el almacén de modelos no está conectado; sin modelos que catalogar"
+[ -n "$MODELOS" ] || omitir "no se pudo resolver la raíz de modelos (falta el paquete de Brida junto a esta orden)"
+# Los modelos que descarga Brida no están en esta carpeta: sin ella se catalogan igual, sin nada que esperar.
+if [ -d "$MODELOS" ]; then
+  # Espera a que termine de copiarse/descargarse (tamaño estable 20 s).
+  a=$(du -sk "$MODELOS" 2>/dev/null | cut -f1); sleep 20
+  b=$(du -sk "$MODELOS" 2>/dev/null | cut -f1)
+  # Un `du` fallido (volumen caído durante la espera) deja ambos vacíos: no es «tamaño estable».
+  [ -n "$a" ] && [ "$a" = "$b" ] || omitir "el tamaño de $MODELOS no se pudo medir o sigue cambiando"
+fi
+# Se vuelve a comprobar tras la espera: el almacenamiento pudo dejar de responder o cambiar de raíz.
+[ "$(raiz_modelos)" = "$MODELOS" ] || omitir "la raíz de modelos cambió durante la espera"
+ls "$MODELOS"/*/.cache/huggingface/download/*.incomplete >/dev/null 2>&1 \
+  && omitir "hay descargas incompletas en $MODELOS; se catalogará en la próxima pasada"
+echo "$(date '+%F %T') sincronizando modelos"
+"$ORDENES/mcode-catalogo"
+"$ORDENES/modelos-servicios"
+for t in mcode-config omp-modelos gentle-shell-config programar-modelos modelos-harness-extra; do
+  "$ORDENES/$t" 2>&1 | sed "s/^/  [$t] /"
+done
+# El panel de la barra vigila el estado por eventos; la marca lo despierta al terminar.
+"$ORDENES/modelos-panel" modelos-sincronizar 2>/dev/null || true

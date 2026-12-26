@@ -1,0 +1,32 @@
+{
+  "version_contrato": 1,
+  "error": null,
+  "modo": "semantico",
+  "aviso": null,
+  "resultados": [
+    {
+      "id": "inkling-2-mini",
+      "ambito": "catalogo",
+      "titulo": "inkling-2-mini",
+      "puntuacion": 0.7386,
+      "procedencia": "/Users/usuario-prueba/.minimax/modelos-locales.json",
+      "fragmento": "modelo inkling-2-mini; motor mtplx; contexto 262144; visión sí; origen override; formato override; pesos 18.8 GiB"
+    },
+    {
+      "id": "inkling-2-mini-afinado",
+      "ambito": "catalogo",
+      "titulo": "inkling-2-mini-afinado",
+      "puntuacion": 0.7365,
+      "procedencia": "/Users/usuario-prueba/.minimax/modelos-locales.json",
+      "fragmento": "modelo inkling-2-mini-afinado; motor omlx; contexto 262144; visión sí; origen override; formato override; pesos 17.5 GiB"
+    },
+    {
+      "id": "qwen3.5-0.8b",
+      "ambito": "catalogo",
+      "titulo": "qwen3.5-0.8b",
+      "puntuacion": 0.7356,
+      "procedencia": "/Users/usuario-prueba/.minimax/modelos-locales.json",
+      "fragmento": "modelo qwen3.5-0.8b; motor omlx; contexto 262144; visión sí; origen override; formato override; pesos 1.6 GiB"
+    }
+  ]
+}

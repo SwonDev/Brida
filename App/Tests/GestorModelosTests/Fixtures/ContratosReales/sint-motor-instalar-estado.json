@@ -1,0 +1,58 @@
+{
+  "version_contrato": 1,
+  "job_id": "5d2f9c1e",
+  "motor": "sd-cpp",
+  "estado": "compilando",
+  "version": "master-1234",
+  "origen_oficial": "https://github.com/leejet/stable-diffusion.cpp",
+  "sha256_esperado": "abababababababababababababababababababababababababababababababab",
+  "sha256_verificado": false,
+  "paso": "compilando",
+  "cancelable": true,
+  "rollback": {
+    "disponible": false,
+    "estado": null
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "github"
+    ],
+    "peticiones_estimadas": 2,
+    "coste_conocido": null
+  },
+  "confirmacion": {
+    "requerida": true,
+    "huella": "sha256:abababababababababababababababababababababababababababababababab",
+    "confirmado": true
+  },
+  "destino": {
+    "ruta": "/Users/usuario-prueba/AI/runtimes/sd-cpp",
+    "staging_nvme": false
+  },
+  "compilacion": {
+    "max_jobs": 2,
+    "makeflags": "-j2",
+    "cmake_build_parallel_level": "2"
+  },
+  "prueba": {
+    "turno_separado": true,
+    "estado": null,
+    "detalle": null
+  },
+  "progreso": {
+    "fases": [
+      "descarga",
+      "compilación"
+    ],
+    "pasos": [
+      {
+        "nombre": "descarga",
+        "estado": "completado"
+      }
+    ]
+  },
+  "requiere_confirmacion": true,
+  "notas": null,
+  "error": null
+}

@@ -1,0 +1,2463 @@
+{
+  "fecha": "2026-11-25 11:59",
+  "chip": "Apple M5 Max",
+  "ram_gib": 128.0,
+  "techo_gib": 104.0,
+  "calibracion": {
+    "atomic": 0.15,
+    "megakernel": 0.3711,
+    "mlx-serve": 0.1729,
+    "mtplx": 0.2586,
+    "ollama": 0.15,
+    "omlx": 0.15
+  },
+  "candidatos": [
+    {
+      "repo": "rapid-mlx/Ling-3.0-tiny-MLX-4bit",
+      "formato": "mlx",
+      "vision": false,
+      "motor": "mlx-serve",
+      "bytes": 4459781150,
+      "cuantizacion": null,
+      "contexto": 131072,
+      "memoria_gib": 9.2,
+      "tok_s": 144.0,
+      "parametros": 7893392800,
+      "descargas": 488403,
+      "licencia": "mit",
+      "motivo": "cabe con 131072 tokens: 9.2 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 6.7,
+        "margen_gib": 93.0,
+        "cabe": true
+      },
+      "evaluaciones": null,
+      "tendencia_hf": {
+        "trending_score": 0,
+        "likes": 10,
+        "modificado": "2026-10-13T17:16:49.000Z"
+      },
+      "puntuacion": 0.854,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 0.0,
+          "modalidad": "texto",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/rapid-mlx/Ling-3.0-tiny-MLX-4bit",
+          "resumen": "trendingScore 0, 10 likes; repo modificado 2026-10-13"
+        },
+        {
+          "fuente": "release",
+          "peso": 0.985,
+          "modalidad": "texto",
+          "fecha": "2026-11-25T10:02:51+00:00",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "motores-descubrir (github: topic:mlx topic:inference)",
+          "enlace": "https://github.com/ddalcu/mlx-serve",
+          "resumen": "actividad del repo del motor mlx-serve: Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat"
+        }
+      ],
+      "por_que": "cabe a 32K con 6,7 GiB (margen 93,0 GiB) · ~144 tok/s · motor con release reciente (0,98)"
+    },
+    {
+      "repo": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "formato": "gguf",
+      "vision": true,
+      "motor": "llamacpp",
+      "bytes": 6877820077,
+      "cuantizacion": null,
+      "contexto": 262144,
+      "memoria_gib": 16.2,
+      "tok_s": 49.0,
+      "parametros": null,
+      "descargas": 1283338,
+      "licencia": "apache-2.0",
+      "motivo": "cabe con 262144 tokens: 16.2 GiB + wired base 4.3 ≤ techo 104.0 GiB (sin config.json: velocidad calculada suponiendo un modelo denso)",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 9.2,
+        "margen_gib": 90.5,
+        "cabe": true
+      },
+      "evaluaciones": {
+        "repo": "Qwen/Qwen3.8-27B",
+        "propio": false,
+        "resultados": [
+          {
+            "dataset": "harborframework/terminal-bench",
+            "tarea": "terminalbench_4",
+            "valor": 5.6,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench 4.0 leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "harborframework/terminal-bench-science",
+            "tarea": "terminalbenchscience_0_1",
+            "valor": 0.5,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench-Science leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "ScaleAI/SWE-bench_Pro",
+            "tarea": "SWE_Bench_Pro",
+            "valor": 61.7,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Evaluated with the Claude Code harness, temp=1.0, top_p=0.95, 256K context; baseline models re-evaluated on the same refined task set."
+          },
+          {
+            "dataset": "datacurve/deep-swe",
+            "tarea": "deep_swe",
+            "valor": 42.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "Idavidrein/gpqa",
+            "tarea": "diamond",
+            "valor": 89.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "cais/hle",
+            "tarea": "hle",
+            "valor": 30.8,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Judged by GPT-4o."
+          },
+          {
+            "dataset": "claw-eval/Claw-Eval",
+            "tarea": "multimodal",
+            "valor": 57.4,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Reported as ClawEval-MM. Pass@3, the benchmark's own Pass³ methodology; card also reports a secondary 56.9 'Average' metric, not included here."
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "overall",
+            "valor": 73.39,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "text",
+            "valor": 81.53,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "formatting",
+            "valor": 79.33,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "tables",
+            "valor": 76.75,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "charts",
+            "valor": 65.15,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "layout",
+            "valor": 67.86,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "forms",
+            "valor": 69.74,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-pass-rate",
+            "valor": 20.394736842105264,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-score",
+            "valor": 42.8847508157024,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-pass-rate",
+            "valor": 19.047619047619047,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-score",
+            "valor": 43.54068132927283,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-pass-rate",
+            "valor": 31.343283582089555,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-score",
+            "valor": 60.02555857554045,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          }
+        ],
+        "verificados": 0
+      },
+      "tendencia_hf": {
+        "trending_score": 43,
+        "likes": 3114,
+        "modificado": "2026-11-04T23:05:35.000Z"
+      },
+      "puntuacion": 0.801,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 0.216,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+          "resumen": "trendingScore 43, 3114 likes; repo modificado 2026-11-04"
+        },
+        {
+          "fuente": "x",
+          "peso": 0.823,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T00:19:43+00:00",
+          "edad_dias": 0.9,
+          "frescura": "fresca",
+          "procedencia": "novedades-x (agent-reach twitter search «Qwen new model release»)",
+          "enlace": "https://x.com/i/status/2125383897131163790",
+          "resumen": "2 menciones en 7 días; la más reciente: Qwen3.8-27B: Ternary Bonsai 2.5 Delivers Stronger Agentic Coding in Just 5.9GB Qwen3.8-27B is now the foundation for a new release of Ternary Bonsai, and this u"
+        },
+        {
+          "fuente": "leaderboard",
+          "peso": 0.1,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-16",
+          "edad_dias": 9.9,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, resultados autodeclarados (.eval_results), 0 de 20 verificados",
+          "enlace": "https://huggingface.co/Qwen/Qwen3.8-27B",
+          "resumen": "20 resultados sin benchmark compartido con otros candidatos; p. ej. terminal-bench 5,60 (de su modelo base Qwen/Qwen3.8-27B)"
+        }
+      ],
+      "por_que": "cabe a 32K con 9,2 GiB (margen 90,5 GiB) · ~49 tok/s · mencionado en X (0,82) · tendencia en HF (0,22)"
+    },
+    {
+      "repo": "Edge0/Edge0-8B-A1B-preview",
+      "formato": "mlx",
+      "vision": false,
+      "motor": "mlx-serve",
+      "bytes": 4576187583,
+      "cuantizacion": null,
+      "contexto": 131072,
+      "memoria_gib": 9.3,
+      "tok_s": 140.0,
+      "parametros": 7923998112,
+      "descargas": 2936,
+      "licencia": "apache-2.0",
+      "motivo": "cabe con 131072 tokens: 9.3 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 6.8,
+        "margen_gib": 92.9,
+        "cabe": true
+      },
+      "evaluaciones": null,
+      "tendencia_hf": {
+        "trending_score": 5,
+        "likes": 122,
+        "modificado": "2026-10-01T09:42:34.000Z"
+      },
+      "puntuacion": 0.7848,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 0.025,
+          "modalidad": "texto",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/Edge0/Edge0-8B-A1B-preview",
+          "resumen": "trendingScore 5, 122 likes; repo modificado 2026-10-01"
+        },
+        {
+          "fuente": "release",
+          "peso": 0.985,
+          "modalidad": "texto",
+          "fecha": "2026-11-25T10:02:51+00:00",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "motores-descubrir (github: topic:mlx topic:inference)",
+          "enlace": "https://github.com/ddalcu/mlx-serve",
+          "resumen": "actividad del repo del motor mlx-serve: Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat"
+        }
+      ],
+      "por_que": "cabe a 32K con 6,8 GiB (margen 92,9 GiB) · ~140 tok/s · motor con release reciente (0,98)"
+    },
+    {
+      "repo": "sevren-ai/Embla1-4bit",
+      "formato": "mlx",
+      "vision": false,
+      "motor": "mlx-serve",
+      "bytes": 5624263491,
+      "cuantizacion": null,
+      "contexto": 262144,
+      "memoria_gib": 8.2,
+      "tok_s": 123.0,
+      "parametros": 6967751584,
+      "descargas": 1813,
+      "licencia": "mit",
+      "motivo": "cabe con 262144 tokens: 8.2 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 7.2,
+        "margen_gib": 92.5,
+        "cabe": true
+      },
+      "evaluaciones": null,
+      "tendencia_hf": {
+        "trending_score": 7,
+        "likes": 28,
+        "modificado": "2026-11-13T12:00:21.000Z"
+      },
+      "puntuacion": 0.7758,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 0.035,
+          "modalidad": "texto",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/sevren-ai/Embla1-4bit",
+          "resumen": "trendingScore 7, 28 likes; repo modificado 2026-11-13"
+        },
+        {
+          "fuente": "release",
+          "peso": 0.985,
+          "modalidad": "texto",
+          "fecha": "2026-11-25T10:02:51+00:00",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "motores-descubrir (github: topic:mlx topic:inference)",
+          "enlace": "https://github.com/ddalcu/mlx-serve",
+          "resumen": "actividad del repo del motor mlx-serve: Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat"
+        }
+      ],
+      "por_que": "cabe a 32K con 7,2 GiB (margen 92,5 GiB) · ~123 tok/s · motor con release reciente (0,98)"
+    },
+    {
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "formato": "gguf",
+      "vision": true,
+      "motor": "llamacpp",
+      "bytes": 7172057057,
+      "cuantizacion": "Q4_K_M",
+      "contexto": 65536,
+      "memoria_gib": 10.5,
+      "tok_s": 47.0,
+      "parametros": null,
+      "descargas": 196058,
+      "licencia": "other",
+      "motivo": "cabe con 65536 tokens: 10.5 GiB + wired base 4.3 ≤ techo 104.0 GiB (sin config.json: velocidad calculada suponiendo un modelo denso)",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 9.5,
+        "margen_gib": 90.2,
+        "cabe": true
+      },
+      "evaluaciones": null,
+      "tendencia_hf": {
+        "trending_score": 70.5,
+        "likes": 1520,
+        "modificado": "2026-11-24T05:17:55.000Z"
+      },
+      "puntuacion": 0.7705,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 0.354,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+          "resumen": "trendingScore 70.5, 1520 likes; repo modificado 2026-11-24"
+        }
+      ],
+      "por_que": "cabe a 32K con 9,5 GiB (margen 90,2 GiB) · ~47 tok/s · tendencia en HF (0,35)"
+    },
+    {
+      "repo": "lmstudio-community/Qwen3.8-27B-MLX-4bit",
+      "formato": "mlx",
+      "vision": true,
+      "motor": "mlx-serve",
+      "bytes": 16081500407,
+      "cuantizacion": null,
+      "contexto": 262144,
+      "memoria_gib": 33.2,
+      "tok_s": 7.0,
+      "parametros": 27356728560,
+      "descargas": 2554128,
+      "licencia": "apache-2.0",
+      "motivo": "cabe con 262144 tokens: 33.2 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 19.2,
+        "margen_gib": 80.5,
+        "cabe": true
+      },
+      "evaluaciones": {
+        "repo": "Qwen/Qwen3.8-27B",
+        "propio": false,
+        "resultados": [
+          {
+            "dataset": "harborframework/terminal-bench",
+            "tarea": "terminalbench_4",
+            "valor": 5.6,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench 4.0 leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "harborframework/terminal-bench-science",
+            "tarea": "terminalbenchscience_0_1",
+            "valor": 0.5,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench-Science leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "ScaleAI/SWE-bench_Pro",
+            "tarea": "SWE_Bench_Pro",
+            "valor": 61.7,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Evaluated with the Claude Code harness, temp=1.0, top_p=0.95, 256K context; baseline models re-evaluated on the same refined task set."
+          },
+          {
+            "dataset": "datacurve/deep-swe",
+            "tarea": "deep_swe",
+            "valor": 42.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "Idavidrein/gpqa",
+            "tarea": "diamond",
+            "valor": 89.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "cais/hle",
+            "tarea": "hle",
+            "valor": 30.8,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Judged by GPT-4o."
+          },
+          {
+            "dataset": "claw-eval/Claw-Eval",
+            "tarea": "multimodal",
+            "valor": 57.4,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Reported as ClawEval-MM. Pass@3, the benchmark's own Pass³ methodology; card also reports a secondary 56.9 'Average' metric, not included here."
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "overall",
+            "valor": 73.39,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "text",
+            "valor": 81.53,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "formatting",
+            "valor": 79.33,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "tables",
+            "valor": 76.75,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "charts",
+            "valor": 65.15,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "layout",
+            "valor": 67.86,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "forms",
+            "valor": 69.74,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-pass-rate",
+            "valor": 20.394736842105264,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-score",
+            "valor": 42.8847508157024,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-pass-rate",
+            "valor": 19.047619047619047,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-score",
+            "valor": 43.54068132927283,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-pass-rate",
+            "valor": 31.343283582089555,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-score",
+            "valor": 60.02555857554045,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          }
+        ],
+        "verificados": 0
+      },
+      "tendencia_hf": {
+        "trending_score": 3,
+        "likes": 130,
+        "modificado": "2026-08-14T15:08:37.000Z"
+      },
+      "puntuacion": 0.7672,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 0.015,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/lmstudio-community/Qwen3.8-27B-MLX-4bit",
+          "resumen": "trendingScore 3, 130 likes; repo modificado 2026-08-14"
+        },
+        {
+          "fuente": "release",
+          "peso": 0.985,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T10:02:51+00:00",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "motores-descubrir (github: topic:mlx topic:inference)",
+          "enlace": "https://github.com/ddalcu/mlx-serve",
+          "resumen": "actividad del repo del motor mlx-serve: Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat"
+        },
+        {
+          "fuente": "x",
+          "peso": 0.998,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T06:00:00+00:00",
+          "edad_dias": 0.6,
+          "frescura": "fresca",
+          "procedencia": "novedades-x (agent-reach twitter search «Atomic local AI server»)",
+          "enlace": "https://x.com/i/status/2125469534131990581",
+          "resumen": "9 menciones en 7 días; la más reciente: 🛠️ Someone built a 128GB VRAM local AI server using a tiny refurbished Lenovo PC and 4x used NVIDIA Tesla V100 GPUs. And it can deliver 285 tps (8x) running Qwe"
+        },
+        {
+          "fuente": "leaderboard",
+          "peso": 0.1,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-16",
+          "edad_dias": 9.9,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, resultados autodeclarados (.eval_results), 0 de 20 verificados",
+          "enlace": "https://huggingface.co/Qwen/Qwen3.8-27B",
+          "resumen": "20 resultados sin benchmark compartido con otros candidatos; p. ej. terminal-bench 5,60 (de su modelo base Qwen/Qwen3.8-27B)"
+        }
+      ],
+      "por_que": "cabe a 32K con 19,2 GiB (margen 80,5 GiB) · ~7 tok/s · mencionado en X (1,00) · motor con release reciente (0,98)"
+    },
+    {
+      "repo": "lmstudio-community/Qwen3.8-27B-MLX-5bit",
+      "formato": "mlx",
+      "vision": true,
+      "motor": "mlx-serve",
+      "bytes": 19443169587,
+      "cuantizacion": null,
+      "contexto": 262144,
+      "memoria_gib": 36.5,
+      "tok_s": 6.0,
+      "parametros": 27356728560,
+      "descargas": 2370733,
+      "licencia": "apache-2.0",
+      "motivo": "cabe con 262144 tokens: 36.5 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 22.5,
+        "margen_gib": 77.2,
+        "cabe": true
+      },
+      "evaluaciones": {
+        "repo": "Qwen/Qwen3.8-27B",
+        "propio": false,
+        "resultados": [
+          {
+            "dataset": "harborframework/terminal-bench",
+            "tarea": "terminalbench_4",
+            "valor": 5.6,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench 4.0 leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "harborframework/terminal-bench-science",
+            "tarea": "terminalbenchscience_0_1",
+            "valor": 0.5,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench-Science leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "ScaleAI/SWE-bench_Pro",
+            "tarea": "SWE_Bench_Pro",
+            "valor": 61.7,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Evaluated with the Claude Code harness, temp=1.0, top_p=0.95, 256K context; baseline models re-evaluated on the same refined task set."
+          },
+          {
+            "dataset": "datacurve/deep-swe",
+            "tarea": "deep_swe",
+            "valor": 42.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "Idavidrein/gpqa",
+            "tarea": "diamond",
+            "valor": 89.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "cais/hle",
+            "tarea": "hle",
+            "valor": 30.8,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Judged by GPT-4o."
+          },
+          {
+            "dataset": "claw-eval/Claw-Eval",
+            "tarea": "multimodal",
+            "valor": 57.4,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Reported as ClawEval-MM. Pass@3, the benchmark's own Pass³ methodology; card also reports a secondary 56.9 'Average' metric, not included here."
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "overall",
+            "valor": 73.39,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "text",
+            "valor": 81.53,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "formatting",
+            "valor": 79.33,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "tables",
+            "valor": 76.75,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "charts",
+            "valor": 65.15,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "layout",
+            "valor": 67.86,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "forms",
+            "valor": 69.74,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-pass-rate",
+            "valor": 20.394736842105264,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-score",
+            "valor": 42.8847508157024,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-pass-rate",
+            "valor": 19.047619047619047,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-score",
+            "valor": 43.54068132927283,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-pass-rate",
+            "valor": 31.343283582089555,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-score",
+            "valor": 60.02555857554045,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          }
+        ],
+        "verificados": 0
+      },
+      "tendencia_hf": {
+        "trending_score": 0,
+        "likes": 20,
+        "modificado": "2026-08-14T15:11:40.000Z"
+      },
+      "puntuacion": 0.7637,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 0.0,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/lmstudio-community/Qwen3.8-27B-MLX-5bit",
+          "resumen": "trendingScore 0, 20 likes; repo modificado 2026-08-14"
+        },
+        {
+          "fuente": "release",
+          "peso": 0.985,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T10:02:51+00:00",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "motores-descubrir (github: topic:mlx topic:inference)",
+          "enlace": "https://github.com/ddalcu/mlx-serve",
+          "resumen": "actividad del repo del motor mlx-serve: Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat"
+        },
+        {
+          "fuente": "x",
+          "peso": 0.998,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T06:00:00+00:00",
+          "edad_dias": 0.6,
+          "frescura": "fresca",
+          "procedencia": "novedades-x (agent-reach twitter search «Atomic local AI server»)",
+          "enlace": "https://x.com/i/status/2125469534131990581",
+          "resumen": "9 menciones en 7 días; la más reciente: 🛠️ Someone built a 128GB VRAM local AI server using a tiny refurbished Lenovo PC and 4x used NVIDIA Tesla V100 GPUs. And it can deliver 285 tps (8x) running Qwe"
+        },
+        {
+          "fuente": "leaderboard",
+          "peso": 0.1,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-16",
+          "edad_dias": 9.9,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, resultados autodeclarados (.eval_results), 0 de 20 verificados",
+          "enlace": "https://huggingface.co/Qwen/Qwen3.8-27B",
+          "resumen": "20 resultados sin benchmark compartido con otros candidatos; p. ej. terminal-bench 5,60 (de su modelo base Qwen/Qwen3.8-27B)"
+        }
+      ],
+      "por_que": "cabe a 32K con 22,5 GiB (margen 77,2 GiB) · ~6 tok/s · mencionado en X (1,00) · motor con release reciente (0,98)"
+    },
+    {
+      "repo": "lmstudio-community/Qwen3.8-27B-MLX-6bit",
+      "formato": "mlx",
+      "vision": true,
+      "motor": "mlx-serve",
+      "bytes": 22804838573,
+      "cuantizacion": null,
+      "contexto": 262144,
+      "memoria_gib": 39.8,
+      "tok_s": 5.0,
+      "parametros": 27356728560,
+      "descargas": 2399515,
+      "licencia": "apache-2.0",
+      "motivo": "cabe con 262144 tokens: 39.8 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 25.8,
+        "margen_gib": 73.9,
+        "cabe": true
+      },
+      "evaluaciones": {
+        "repo": "Qwen/Qwen3.8-27B",
+        "propio": false,
+        "resultados": [
+          {
+            "dataset": "harborframework/terminal-bench",
+            "tarea": "terminalbench_4",
+            "valor": 5.6,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench 4.0 leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "harborframework/terminal-bench-science",
+            "tarea": "terminalbenchscience_0_1",
+            "valor": 0.5,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench-Science leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "ScaleAI/SWE-bench_Pro",
+            "tarea": "SWE_Bench_Pro",
+            "valor": 61.7,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Evaluated with the Claude Code harness, temp=1.0, top_p=0.95, 256K context; baseline models re-evaluated on the same refined task set."
+          },
+          {
+            "dataset": "datacurve/deep-swe",
+            "tarea": "deep_swe",
+            "valor": 42.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "Idavidrein/gpqa",
+            "tarea": "diamond",
+            "valor": 89.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "cais/hle",
+            "tarea": "hle",
+            "valor": 30.8,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Judged by GPT-4o."
+          },
+          {
+            "dataset": "claw-eval/Claw-Eval",
+            "tarea": "multimodal",
+            "valor": 57.4,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Reported as ClawEval-MM. Pass@3, the benchmark's own Pass³ methodology; card also reports a secondary 56.9 'Average' metric, not included here."
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "overall",
+            "valor": 73.39,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "text",
+            "valor": 81.53,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "formatting",
+            "valor": 79.33,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "tables",
+            "valor": 76.75,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "charts",
+            "valor": 65.15,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "layout",
+            "valor": 67.86,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "forms",
+            "valor": 69.74,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-pass-rate",
+            "valor": 20.394736842105264,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-score",
+            "valor": 42.8847508157024,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-pass-rate",
+            "valor": 19.047619047619047,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-score",
+            "valor": 43.54068132927283,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-pass-rate",
+            "valor": 31.343283582089555,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-score",
+            "valor": 60.02555857554045,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          }
+        ],
+        "verificados": 0
+      },
+      "tendencia_hf": {
+        "trending_score": 0,
+        "likes": 44,
+        "modificado": "2026-08-14T15:16:45.000Z"
+      },
+      "puntuacion": 0.7614,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 0.0,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/lmstudio-community/Qwen3.8-27B-MLX-6bit",
+          "resumen": "trendingScore 0, 44 likes; repo modificado 2026-08-14"
+        },
+        {
+          "fuente": "release",
+          "peso": 0.985,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T10:02:51+00:00",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "motores-descubrir (github: topic:mlx topic:inference)",
+          "enlace": "https://github.com/ddalcu/mlx-serve",
+          "resumen": "actividad del repo del motor mlx-serve: Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat"
+        },
+        {
+          "fuente": "x",
+          "peso": 0.998,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T06:00:00+00:00",
+          "edad_dias": 0.6,
+          "frescura": "fresca",
+          "procedencia": "novedades-x (agent-reach twitter search «Atomic local AI server»)",
+          "enlace": "https://x.com/i/status/2125469534131990581",
+          "resumen": "9 menciones en 7 días; la más reciente: 🛠️ Someone built a 128GB VRAM local AI server using a tiny refurbished Lenovo PC and 4x used NVIDIA Tesla V100 GPUs. And it can deliver 285 tps (8x) running Qwe"
+        },
+        {
+          "fuente": "leaderboard",
+          "peso": 0.1,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-16",
+          "edad_dias": 9.9,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, resultados autodeclarados (.eval_results), 0 de 20 verificados",
+          "enlace": "https://huggingface.co/Qwen/Qwen3.8-27B",
+          "resumen": "20 resultados sin benchmark compartido con otros candidatos; p. ej. terminal-bench 5,60 (de su modelo base Qwen/Qwen3.8-27B)"
+        }
+      ],
+      "por_que": "cabe a 32K con 25,8 GiB (margen 73,9 GiB) · ~5 tok/s · mencionado en X (1,00) · motor con release reciente (0,98)"
+    },
+    {
+      "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "formato": "gguf",
+      "vision": true,
+      "motor": "llamacpp",
+      "bytes": 6925044883,
+      "cuantizacion": null,
+      "contexto": 262144,
+      "memoria_gib": 16.3,
+      "tok_s": 49.0,
+      "parametros": null,
+      "descargas": 59366,
+      "licencia": "apache-2.0",
+      "motivo": "cabe con 262144 tokens: 16.3 GiB + wired base 4.3 ≤ techo 104.0 GiB (sin config.json: velocidad calculada suponiendo un modelo denso)",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 9.3,
+        "margen_gib": 90.4,
+        "cabe": true
+      },
+      "evaluaciones": {
+        "repo": "Qwen/Qwen3.8-27B",
+        "propio": false,
+        "resultados": [
+          {
+            "dataset": "harborframework/terminal-bench",
+            "tarea": "terminalbench_4",
+            "valor": 5.6,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench 4.0 leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "harborframework/terminal-bench-science",
+            "tarea": "terminalbenchscience_0_1",
+            "valor": 0.5,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench-Science leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "ScaleAI/SWE-bench_Pro",
+            "tarea": "SWE_Bench_Pro",
+            "valor": 61.7,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Evaluated with the Claude Code harness, temp=1.0, top_p=0.95, 256K context; baseline models re-evaluated on the same refined task set."
+          },
+          {
+            "dataset": "datacurve/deep-swe",
+            "tarea": "deep_swe",
+            "valor": 42.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "Idavidrein/gpqa",
+            "tarea": "diamond",
+            "valor": 89.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "cais/hle",
+            "tarea": "hle",
+            "valor": 30.8,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Judged by GPT-4o."
+          },
+          {
+            "dataset": "claw-eval/Claw-Eval",
+            "tarea": "multimodal",
+            "valor": 57.4,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Reported as ClawEval-MM. Pass@3, the benchmark's own Pass³ methodology; card also reports a secondary 56.9 'Average' metric, not included here."
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "overall",
+            "valor": 73.39,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "text",
+            "valor": 81.53,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "formatting",
+            "valor": 79.33,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "tables",
+            "valor": 76.75,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "charts",
+            "valor": 65.15,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "layout",
+            "valor": 67.86,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "forms",
+            "valor": 69.74,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-pass-rate",
+            "valor": 20.394736842105264,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-score",
+            "valor": 42.8847508157024,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-pass-rate",
+            "valor": 19.047619047619047,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-score",
+            "valor": 43.54068132927283,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-pass-rate",
+            "valor": 31.343283582089555,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-score",
+            "valor": 60.02555857554045,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          }
+        ],
+        "verificados": 0
+      },
+      "tendencia_hf": {
+        "trending_score": 199,
+        "likes": 209,
+        "modificado": "2026-11-24T21:12:50.000Z"
+      },
+      "puntuacion": 0.7593,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 1.0,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "resumen": "trendingScore 199, 209 likes; repo modificado 2026-11-24"
+        },
+        {
+          "fuente": "x",
+          "peso": 0.823,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T00:19:43+00:00",
+          "edad_dias": 0.9,
+          "frescura": "fresca",
+          "procedencia": "novedades-x (agent-reach twitter search «Qwen new model release»)",
+          "enlace": "https://x.com/i/status/2125383897131163790",
+          "resumen": "2 menciones en 7 días; la más reciente: Qwen3.8-27B: Ternary Bonsai 2.5 Delivers Stronger Agentic Coding in Just 5.9GB Qwen3.8-27B is now the foundation for a new release of Ternary Bonsai, and this u"
+        },
+        {
+          "fuente": "leaderboard",
+          "peso": 0.1,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-16",
+          "edad_dias": 9.9,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, resultados autodeclarados (.eval_results), 0 de 20 verificados",
+          "enlace": "https://huggingface.co/Qwen/Qwen3.8-27B",
+          "resumen": "20 resultados sin benchmark compartido con otros candidatos; p. ej. terminal-bench 5,60 (de su modelo base Qwen/Qwen3.8-27B)"
+        }
+      ],
+      "por_que": "cabe a 32K con 9,3 GiB (margen 90,4 GiB) · ~49 tok/s · tendencia en HF (1,00) · mencionado en X (0,82)"
+    },
+    {
+      "repo": "lmstudio-community/Qwen3.8-27B-MLX-8bit",
+      "formato": "mlx",
+      "vision": true,
+      "motor": "mlx-serve",
+      "bytes": 29528177069,
+      "cuantizacion": null,
+      "contexto": 262144,
+      "memoria_gib": 46.4,
+      "tok_s": 4.0,
+      "parametros": 27356728560,
+      "descargas": 2401990,
+      "licencia": "apache-2.0",
+      "motivo": "cabe con 262144 tokens: 46.3 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 32.4,
+        "margen_gib": 67.3,
+        "cabe": true
+      },
+      "evaluaciones": {
+        "repo": "Qwen/Qwen3.8-27B",
+        "propio": false,
+        "resultados": [
+          {
+            "dataset": "harborframework/terminal-bench",
+            "tarea": "terminalbench_4",
+            "valor": 5.6,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench 4.0 leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "harborframework/terminal-bench-science",
+            "tarea": "terminalbenchscience_0_1",
+            "valor": 0.5,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench-Science leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "ScaleAI/SWE-bench_Pro",
+            "tarea": "SWE_Bench_Pro",
+            "valor": 61.7,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Evaluated with the Claude Code harness, temp=1.0, top_p=0.95, 256K context; baseline models re-evaluated on the same refined task set."
+          },
+          {
+            "dataset": "datacurve/deep-swe",
+            "tarea": "deep_swe",
+            "valor": 42.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "Idavidrein/gpqa",
+            "tarea": "diamond",
+            "valor": 89.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "cais/hle",
+            "tarea": "hle",
+            "valor": 30.8,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Judged by GPT-4o."
+          },
+          {
+            "dataset": "claw-eval/Claw-Eval",
+            "tarea": "multimodal",
+            "valor": 57.4,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Reported as ClawEval-MM. Pass@3, the benchmark's own Pass³ methodology; card also reports a secondary 56.9 'Average' metric, not included here."
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "overall",
+            "valor": 73.39,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "text",
+            "valor": 81.53,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "formatting",
+            "valor": 79.33,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "tables",
+            "valor": 76.75,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "charts",
+            "valor": 65.15,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "layout",
+            "valor": 67.86,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "forms",
+            "valor": 69.74,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-pass-rate",
+            "valor": 20.394736842105264,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-score",
+            "valor": 42.8847508157024,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-pass-rate",
+            "valor": 19.047619047619047,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-score",
+            "valor": 43.54068132927283,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-pass-rate",
+            "valor": 31.343283582089555,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-score",
+            "valor": 60.02555857554045,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          }
+        ],
+        "verificados": 0
+      },
+      "tendencia_hf": {
+        "trending_score": 0,
+        "likes": 61,
+        "modificado": "2026-08-14T15:20:07.000Z"
+      },
+      "puntuacion": 0.7589,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 0.0,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/lmstudio-community/Qwen3.8-27B-MLX-8bit",
+          "resumen": "trendingScore 0, 61 likes; repo modificado 2026-08-14"
+        },
+        {
+          "fuente": "release",
+          "peso": 0.985,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T10:02:51+00:00",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "motores-descubrir (github: topic:mlx topic:inference)",
+          "enlace": "https://github.com/ddalcu/mlx-serve",
+          "resumen": "actividad del repo del motor mlx-serve: Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat"
+        },
+        {
+          "fuente": "x",
+          "peso": 0.998,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T06:00:00+00:00",
+          "edad_dias": 0.6,
+          "frescura": "fresca",
+          "procedencia": "novedades-x (agent-reach twitter search «Atomic local AI server»)",
+          "enlace": "https://x.com/i/status/2125469534131990581",
+          "resumen": "9 menciones en 7 días; la más reciente: 🛠️ Someone built a 128GB VRAM local AI server using a tiny refurbished Lenovo PC and 4x used NVIDIA Tesla V100 GPUs. And it can deliver 285 tps (8x) running Qwe"
+        },
+        {
+          "fuente": "leaderboard",
+          "peso": 0.1,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-16",
+          "edad_dias": 9.9,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, resultados autodeclarados (.eval_results), 0 de 20 verificados",
+          "enlace": "https://huggingface.co/Qwen/Qwen3.8-27B",
+          "resumen": "20 resultados sin benchmark compartido con otros candidatos; p. ej. terminal-bench 5,60 (de su modelo base Qwen/Qwen3.8-27B)"
+        }
+      ],
+      "por_que": "cabe a 32K con 32,4 GiB (margen 67,3 GiB) · ~4 tok/s · mencionado en X (1,00) · motor con release reciente (0,98)"
+    },
+    {
+      "repo": "OBLITERATUS/Qwen3.8-27B-OBLITERATED",
+      "formato": "gguf",
+      "vision": true,
+      "motor": "llamacpp",
+      "bytes": 30001252288,
+      "cuantizacion": "Q8_0",
+      "contexto": 262144,
+      "memoria_gib": 38.8,
+      "tok_s": 11.0,
+      "parametros": 27781427952,
+      "descargas": 632256,
+      "licencia": "apache-2.0",
+      "motivo": "cabe con 262144 tokens: 38.8 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 31.8,
+        "margen_gib": 67.9,
+        "cabe": true
+      },
+      "evaluaciones": {
+        "repo": "Qwen/Qwen3.8-27B",
+        "propio": false,
+        "resultados": [
+          {
+            "dataset": "harborframework/terminal-bench",
+            "tarea": "terminalbench_4",
+            "valor": 5.6,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench 4.0 leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "harborframework/terminal-bench-science",
+            "tarea": "terminalbenchscience_0_1",
+            "valor": 0.5,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench-Science leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "ScaleAI/SWE-bench_Pro",
+            "tarea": "SWE_Bench_Pro",
+            "valor": 61.7,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Evaluated with the Claude Code harness, temp=1.0, top_p=0.95, 256K context; baseline models re-evaluated on the same refined task set."
+          },
+          {
+            "dataset": "datacurve/deep-swe",
+            "tarea": "deep_swe",
+            "valor": 42.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "Idavidrein/gpqa",
+            "tarea": "diamond",
+            "valor": 89.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "cais/hle",
+            "tarea": "hle",
+            "valor": 30.8,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Judged by GPT-4o."
+          },
+          {
+            "dataset": "claw-eval/Claw-Eval",
+            "tarea": "multimodal",
+            "valor": 57.4,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Reported as ClawEval-MM. Pass@3, the benchmark's own Pass³ methodology; card also reports a secondary 56.9 'Average' metric, not included here."
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "overall",
+            "valor": 73.39,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "text",
+            "valor": 81.53,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "formatting",
+            "valor": 79.33,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "tables",
+            "valor": 76.75,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "charts",
+            "valor": 65.15,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "layout",
+            "valor": 67.86,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "forms",
+            "valor": 69.74,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-pass-rate",
+            "valor": 20.394736842105264,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-score",
+            "valor": 42.8847508157024,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-pass-rate",
+            "valor": 19.047619047619047,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-score",
+            "valor": 43.54068132927283,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-pass-rate",
+            "valor": 31.343283582089555,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-score",
+            "valor": 60.02555857554045,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          }
+        ],
+        "verificados": 0
+      },
+      "tendencia_hf": {
+        "trending_score": 16.099999999999998,
+        "likes": 1747,
+        "modificado": "2026-08-24T17:47:52.000Z"
+      },
+      "puntuacion": 0.7586,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 0.081,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED",
+          "resumen": "trendingScore 16.099999999999998, 1747 likes; repo modificado 2026-08-24"
+        },
+        {
+          "fuente": "x",
+          "peso": 0.998,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T06:00:00+00:00",
+          "edad_dias": 0.6,
+          "frescura": "fresca",
+          "procedencia": "novedades-x (agent-reach twitter search «Atomic local AI server»)",
+          "enlace": "https://x.com/i/status/2125469534131990581",
+          "resumen": "9 menciones en 7 días; la más reciente: 🛠️ Someone built a 128GB VRAM local AI server using a tiny refurbished Lenovo PC and 4x used NVIDIA Tesla V100 GPUs. And it can deliver 285 tps (8x) running Qwe"
+        },
+        {
+          "fuente": "leaderboard",
+          "peso": 0.1,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-16",
+          "edad_dias": 9.9,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, resultados autodeclarados (.eval_results), 0 de 20 verificados",
+          "enlace": "https://huggingface.co/Qwen/Qwen3.8-27B",
+          "resumen": "20 resultados sin benchmark compartido con otros candidatos; p. ej. terminal-bench 5,60 (de su modelo base Qwen/Qwen3.8-27B)"
+        }
+      ],
+      "por_que": "cabe a 32K con 31,8 GiB (margen 67,9 GiB) · ~11 tok/s · mencionado en X (1,00)"
+    },
+    {
+      "repo": "orcarouter/Qwen3.8-27B-Uncensored-MLX",
+      "formato": "mlx",
+      "vision": true,
+      "motor": "mlx-serve",
+      "bytes": 94723135840,
+      "cuantizacion": null,
+      "contexto": 65536,
+      "memoria_gib": 98.0,
+      "tok_s": 1.0,
+      "parametros": 27356728560,
+      "descargas": 54233,
+      "licencia": "apache-2.0",
+      "motivo": "cabe con 65536 tokens: 98.0 GiB + wired base 4.3 ≤ techo 104.0 GiB",
+      "a_32k": {
+        "contexto": 32768,
+        "memoria_gib": 96.0,
+        "margen_gib": 3.7,
+        "cabe": true
+      },
+      "evaluaciones": {
+        "repo": "Qwen/Qwen3.8-27B",
+        "propio": false,
+        "resultados": [
+          {
+            "dataset": "harborframework/terminal-bench",
+            "tarea": "terminalbench_4",
+            "valor": 5.6,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench 4.0 leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "harborframework/terminal-bench-science",
+            "tarea": "terminalbenchscience_0_1",
+            "valor": 0.5,
+            "verificado": false,
+            "fecha": "2026-10-30T08:37:58.000Z",
+            "fuente_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+            "fuente_nombre": "Artificial Analysis Terminal-Bench-Science leaderboard",
+            "notas": "Qwen3.8 27B (Xhigh); mini-swe-agent harness, pass@1 averaged over three repeats."
+          },
+          {
+            "dataset": "ScaleAI/SWE-bench_Pro",
+            "tarea": "SWE_Bench_Pro",
+            "valor": 61.7,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Evaluated with the Claude Code harness, temp=1.0, top_p=0.95, 256K context; baseline models re-evaluated on the same refined task set."
+          },
+          {
+            "dataset": "datacurve/deep-swe",
+            "tarea": "deep_swe",
+            "valor": 42.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "Idavidrein/gpqa",
+            "tarea": "diamond",
+            "valor": 89.2,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": null
+          },
+          {
+            "dataset": "cais/hle",
+            "tarea": "hle",
+            "valor": 30.8,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Judged by GPT-4o."
+          },
+          {
+            "dataset": "claw-eval/Claw-Eval",
+            "tarea": "multimodal",
+            "valor": 57.4,
+            "verificado": false,
+            "fecha": "2026-08-14",
+            "fuente_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "fuente_nombre": "Qwen3.8-27B model card",
+            "notas": "Reported as ClawEval-MM. Pass@3, the benchmark's own Pass³ methodology; card also reports a secondary 56.9 'Average' metric, not included here."
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "overall",
+            "valor": 73.39,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "text",
+            "valor": 81.53,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "formatting",
+            "valor": 79.33,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "tables",
+            "valor": 76.75,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "charts",
+            "valor": 65.15,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "layout",
+            "valor": 67.86,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "llamaindex/ParseBench-2",
+            "tarea": "forms",
+            "valor": 69.74,
+            "verificado": false,
+            "fecha": "2026-11-16",
+            "fuente_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+            "fuente_nombre": "ParseBench-2",
+            "notas": "Pipeline name: qwen3_8_27b_thinking_parse_with_layout. Results: https://huggingface.co/datasets/llamaindex/ParseBench-2-results/tree/21ecc920c6969f69353d4be51d27a4346979f645/results/qwen3_8_27b_thinki"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-pass-rate",
+            "valor": 20.394736842105264,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "overall-score",
+            "valor": 42.8847508157024,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=148/152; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-pass-rate",
+            "valor": 19.047619047619047,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "ale-cli-score",
+            "valor": 43.54068132927283,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=104/105; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempt"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-pass-rate",
+            "valor": 31.343283582089555,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          },
+          {
+            "dataset": "agents-last-exam/agents-last-exam",
+            "tarea": "near-term-score",
+            "valor": 60.02555857554045,
+            "verificado": false,
+            "fecha": "2026-10-01T20:43:40.000Z",
+            "fuente_url": "https://agents-last-exam.org/leaderboard",
+            "fuente_nombre": "ALE official leaderboard",
+            "notas": "harness=claude_code; harness_variant=reasoning-max; attempted=66/67; official leaderboard snapshot=2026-10-01T20:39:17.826877+00:00; values are percentages (0-100); equal-task aggregation; unattempted"
+          }
+        ],
+        "verificados": 0
+      },
+      "tendencia_hf": {
+        "trending_score": 9.1,
+        "likes": 1687,
+        "modificado": "2026-10-27T06:56:47.000Z"
+      },
+      "puntuacion": 0.7,
+      "senales": [
+        {
+          "fuente": "hf",
+          "peso": 0.046,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25 11:59",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, refresco de recomendaciones del 2026-12-03 10:59",
+          "enlace": "https://huggingface.co/orcarouter/Qwen3.8-27B-Uncensored-MLX",
+          "resumen": "trendingScore 9.1, 1687 likes; repo modificado 2026-10-27"
+        },
+        {
+          "fuente": "release",
+          "peso": 0.985,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T10:02:51+00:00",
+          "edad_dias": 0.4,
+          "frescura": "fresca",
+          "procedencia": "motores-descubrir (github: topic:mlx topic:inference)",
+          "enlace": "https://github.com/ddalcu/mlx-serve",
+          "resumen": "actividad del repo del motor mlx-serve: Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat"
+        },
+        {
+          "fuente": "x",
+          "peso": 0.998,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-25T06:00:00+00:00",
+          "edad_dias": 0.6,
+          "frescura": "fresca",
+          "procedencia": "novedades-x (agent-reach twitter search «Atomic local AI server»)",
+          "enlace": "https://x.com/i/status/2125469534131990581",
+          "resumen": "9 menciones en 7 días; la más reciente: 🛠️ Someone built a 128GB VRAM local AI server using a tiny refurbished Lenovo PC and 4x used NVIDIA Tesla V100 GPUs. And it can deliver 285 tps (8x) running Qwe"
+        },
+        {
+          "fuente": "leaderboard",
+          "peso": 0.1,
+          "modalidad": "multimodal",
+          "fecha": "2026-11-16",
+          "edad_dias": 9.9,
+          "frescura": "fresca",
+          "procedencia": "Hugging Face, resultados autodeclarados (.eval_results), 0 de 20 verificados",
+          "enlace": "https://huggingface.co/Qwen/Qwen3.8-27B",
+          "resumen": "20 resultados sin benchmark compartido con otros candidatos; p. ej. terminal-bench 5,60 (de su modelo base Qwen/Qwen3.8-27B)"
+        }
+      ],
+      "por_que": "cabe a 32K con 96,0 GiB (margen 3,7 GiB) · ~1 tok/s · mencionado en X (1,00) · motor con release reciente (0,98)"
+    }
+  ],
+  "evaluados": 25,
+  "descartes": {
+    "shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-8.9GB": "el grueso de los pesos no es safetensors (p. ej., capas .npz o .npy empaquetadas)",
+    "shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB": "el grueso de los pesos no es safetensors (p. ej., capas .npz o .npy empaquetadas)",
+    "shinmegamiboson/Qwen3.8-27B-LookAtMyQuant-7.2GB": "el grueso de los pesos no es safetensors (p. ej., capas .npz o .npy empaquetadas)",
+    "Sadanie/Inkling-2-Mini-Half": "el grueso de los pesos no es safetensors (p. ej., capas .npz o .npy empaquetadas)",
+    "PocketAiHub/DeepSeek-V4.1-Flash-1017-obliterated-MLX-oQ2.5e": "no cabe ni con 32768 tokens: 331.7 GiB + wired base 4.3 > techo 104.0 GiB",
+    "Jundot/Qwen3.8-Flash-Next-oQ4e-mtp": "no cabe ni con 32768 tokens: 107.5 GiB + wired base 4.3 > techo 104.0 GiB"
+  },
+  "con_token": true,
+  "frescura": {
+    "hf": {
+      "capturado": "2026-12-03 10:59",
+      "edad_h": 8.8
+    },
+    "release": {
+      "capturado": "2026-12-04T16:37:57+00:00",
+      "edad_h": 0.1
+    },
+    "x": {
+      "capturado": "2026-12-04T10:25:50+00:00",
+      "edad_h": 6.3
+    }
+  },
+  "pesos_regla": {
+    "hf": "trendingScore del candidato entre el máximo de los candidatos del mismo refresco (0-1); sin trendingScore, 0,5 × likes/máximo de likes",
+    "release": "última actividad (push) del repo del motor del candidato en motores-descubrir: 1 el mismo día, decae linealmente hasta 0 a los 30 días; sin entrada del motor, no se emite",
+    "x": "menciones en novedades-x del modelo (su familia o un prefijo de su nombre de al menos dos segmentos y 8 letras): cada una vale 1 − edad/7 días y el peso es 1 − e^(−suma): satura, no es un recuento",
+    "leaderboard": "resultados autodeclarados en el Hub (.eval_results del repo o de su modelo base; `verified` dice si el Hub los verificó). Por cada benchmark y tarea que comparte con otros candidatos del mismo refresco (por repo evaluado distinto: las cuantizaciones de un mismo base cuentan una vez): (n − puesto) / (n − 1), con el mayor valor primero; el peso es la media. Sin benchmark compartido, peso fijo 0,1 (solo indica que hay resultados). Sin resultados, no se emite",
+    "frescura": "una señal con fecha de hace más de 30 días es «antigua»; sin fecha, «sin_dato»"
+  }
+}

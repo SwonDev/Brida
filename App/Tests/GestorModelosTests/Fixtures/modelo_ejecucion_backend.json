@@ -1,0 +1,288 @@
+{
+ "listar": {
+  "version_contrato": 1,
+  "modelos": [
+   {
+    "repo": "org/apartado",
+    "nombre": "apartado",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tarea": "text-classification",
+    "modalidad": "decision",
+    "ejecutable": false,
+    "estado": "cuarentena",
+    "motor": {
+     "id": "transformers",
+     "nombre": "Transformers",
+     "instalado": true
+    },
+    "motivo": "Está en cuarentena: en una ejecución intentó salir de su carpeta",
+    "prueba": "cuarentena"
+   },
+   {
+    "repo": "org/codigo",
+    "nombre": "codigo",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tarea": "text-classification",
+    "modalidad": "decision",
+    "ejecutable": false,
+    "estado": "falta_autorizacion",
+    "motor": {
+     "id": "transformers",
+     "nombre": "Transformers",
+     "instalado": true
+    },
+    "motivo": "Trae código propio. Revísalo y autorízalo para poder ejecutarlo",
+    "prueba": null
+   },
+   {
+    "repo": "org/modelo",
+    "nombre": "modelo",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tarea": "text-classification",
+    "modalidad": "decision",
+    "ejecutable": true,
+    "estado": "lista",
+    "motor": {
+     "id": "transformers",
+     "nombre": "Transformers",
+     "instalado": true
+    },
+    "motivo": null,
+    "prueba": null
+   },
+   {
+    "repo": "org/raro",
+    "nombre": "raro",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tarea": "text-classification",
+    "modalidad": "decision",
+    "ejecutable": true,
+    "estado": "lista",
+    "motor": {
+     "id": "transformers",
+     "nombre": "Transformers",
+     "instalado": true
+    },
+    "motivo": null,
+    "prueba": null
+   }
+  ],
+  "danadas": [],
+  "error": null
+ },
+ "ver_lista": {
+  "version_contrato": 1,
+  "modelo": {
+   "repo": "org/modelo",
+   "nombre": "modelo",
+   "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "tarea": "text-classification",
+   "modalidad": "decision",
+   "ejecutable": true,
+   "estado": "lista",
+   "motor": {
+    "id": "transformers",
+    "nombre": "Transformers",
+    "instalado": true
+   },
+   "motivo": null,
+   "prueba": null,
+   "entradas": [
+    {
+     "nombre": "texto",
+     "tipo": "texto",
+     "obligatoria": true,
+     "maximo": 20000,
+     "formatos": []
+    }
+   ],
+   "resultado": "etiquetas",
+   "licencia": "mit",
+   "licencia_motor": "Apache-2.0",
+   "memoria_gib": 1.0,
+   "codigo": null
+  },
+  "error": null,
+  "trabajo": null
+ },
+ "ver_codigo": {
+  "version_contrato": 1,
+  "modelo": {
+   "repo": "org/codigo",
+   "nombre": "codigo",
+   "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "tarea": "text-classification",
+   "modalidad": "decision",
+   "ejecutable": false,
+   "estado": "falta_autorizacion",
+   "motor": {
+    "id": "transformers",
+    "nombre": "Transformers",
+    "instalado": true
+   },
+   "motivo": "Trae código propio. Revísalo y autorízalo para poder ejecutarlo",
+   "prueba": null,
+   "entradas": [
+    {
+     "nombre": "texto",
+     "tipo": "texto",
+     "obligatoria": true,
+     "maximo": 20000,
+     "formatos": []
+    }
+   ],
+   "resultado": "etiquetas",
+   "licencia": "mit",
+   "licencia_motor": "Apache-2.0",
+   "memoria_gib": 1.0,
+   "codigo": {
+    "archivos": [
+     {
+      "ruta": "modeling_x.py",
+      "sha256": "1acd80b8cb2b59b4d6e3fbc25327bca3252043839f8a3b93431a1813e477db37",
+      "bytes": 10
+     }
+    ],
+    "cerrados": [
+     "nucleo.so"
+    ],
+    "carpeta": "/modelos/hub/models--org--codigo/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "huella": "9e3610bbf7f0324dc708648d37dbe104fd9b71d30311c635eb74eefa8b730a42",
+    "autorizado": false
+   }
+  },
+  "error": null,
+  "trabajo": null
+ },
+ "ver_cuarentena": {
+  "version_contrato": 1,
+  "modelo": {
+   "repo": "org/apartado",
+   "nombre": "apartado",
+   "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "tarea": "text-classification",
+   "modalidad": "decision",
+   "ejecutable": false,
+   "estado": "cuarentena",
+   "motor": {
+    "id": "transformers",
+    "nombre": "Transformers",
+    "instalado": true
+   },
+   "motivo": "Está en cuarentena: en una ejecución intentó salir de su carpeta",
+   "prueba": "cuarentena",
+   "entradas": [
+    {
+     "nombre": "texto",
+     "tipo": "texto",
+     "obligatoria": true,
+     "maximo": 20000,
+     "formatos": []
+    }
+   ],
+   "resultado": "etiquetas",
+   "licencia": "mit",
+   "licencia_motor": "Apache-2.0",
+   "memoria_gib": 1.0,
+   "codigo": {
+    "archivos": [],
+    "cerrados": [],
+    "carpeta": "/modelos/hub/models--org--apartado/snapshots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "huella": "7cabd8ee654da4fae43c308c32e4ae7626a143364880c68125e2b3d5c5f8b478",
+    "autorizado": false
+   }
+  },
+  "error": null,
+  "trabajo": null
+ },
+ "entrada_mala": {
+  "version_contrato": 1,
+  "trabajo": null,
+  "error": {
+   "codigo": "entrada",
+   "mensaje": "«texto» necesita un texto de hasta 20000 caracteres"
+  }
+ },
+ "estado": {
+  "version_contrato": 1,
+  "error": null,
+  "trabajo": {
+   "id": "8a81a607",
+   "repo": "org/modelo",
+   "nombre": "modelo",
+   "tarea": "text-classification",
+   "estado": "completado",
+   "fase": "ejecutando",
+   "mensaje": null,
+   "dispositivo": "mps",
+   "segundos": 0.0,
+   "memoria_gib": 3.0,
+   "creado": 1798023217.4158661,
+   "resultado": {
+    "tipo": "etiquetas",
+    "elementos": [
+     {
+      "etiqueta": "positivo",
+      "puntuacion": 0.9
+     }
+    ]
+   }
+  }
+ },
+ "ver_con_resultado": {
+  "version_contrato": 1,
+  "modelo": {
+   "repo": "org/modelo",
+   "nombre": "modelo",
+   "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "tarea": "text-classification",
+   "modalidad": "decision",
+   "ejecutable": true,
+   "estado": "lista",
+   "motor": {
+    "id": "transformers",
+    "nombre": "Transformers",
+    "instalado": true
+   },
+   "motivo": null,
+   "prueba": "verificada",
+   "entradas": [
+    {
+     "nombre": "texto",
+     "tipo": "texto",
+     "obligatoria": true,
+     "maximo": 20000,
+     "formatos": []
+    }
+   ],
+   "resultado": "etiquetas",
+   "licencia": "mit",
+   "licencia_motor": "Apache-2.0",
+   "memoria_gib": 1.0,
+   "codigo": null
+  },
+  "error": null,
+  "trabajo": {
+   "id": "8a81a607",
+   "repo": "org/modelo",
+   "nombre": "modelo",
+   "tarea": "text-classification",
+   "estado": "completado",
+   "fase": "ejecutando",
+   "mensaje": null,
+   "dispositivo": "mps",
+   "segundos": 0.0,
+   "memoria_gib": 3.0,
+   "creado": 1798023217.4158661,
+   "resultado": {
+    "tipo": "etiquetas",
+    "elementos": [
+     {
+      "etiqueta": "positivo",
+      "puntuacion": 0.9
+     }
+    ]
+   }
+  }
+ }
+}

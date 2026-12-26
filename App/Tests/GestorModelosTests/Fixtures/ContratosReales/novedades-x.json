@@ -1,0 +1,2045 @@
+{
+  "version_contrato": 1,
+  "capturado": "2026-12-04T16:44:49+00:00",
+  "estado": "ok",
+  "error": null,
+  "canal": {
+    "estado": "unverified",
+    "verificado": false
+  },
+  "consultas": [
+    "mlx-community new model MLX",
+    "lmstudio-community GGUF",
+    "unsloth GGUF new model",
+    "Qwen new model release",
+    "Gemma new model release",
+    "Llama new model release",
+    "Mistral new model release",
+    "DeepSeek new model release",
+    "Inkling 2 model",
+    "Hy4 model release",
+    "MLX Apple release",
+    "mlx-lm release",
+    "llama.cpp release",
+    "Ollama release",
+    "MTPLX",
+    "oMLX release",
+    "Atomic local AI server",
+    "Splash inference engine",
+    "megakernel inference Apple Silicon"
+  ],
+  "archivo_consultas": "/Users/usuario-prueba/.config/modelos-locales/novedades-x.json",
+  "items": [
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2125592977405776103",
+      "autor": "pupposandro",
+      "fecha": "2026-11-25T14:10:32+00:00",
+      "resumen": "[redactado]",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2125591644758302877",
+      "autor": "Llama_app",
+      "fecha": "2026-11-25T14:05:14+00:00",
+      "resumen": "📖 Llama Cookbook for your applied AI workflows, just released! First recipe: decision models guide. Learn how to deploy decision models for production-ready workflows. Deploy with a single-click on Llama App. [redactado]",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2125567311478477245",
+      "autor": "agnesai_sapiens",
+      "fecha": "2026-11-25T12:28:32+00:00",
+      "resumen": "Same GPUs. 73% more output per second in Agnes 3.0 production. We changed how the model runs so it can handle more requests at once and start answering sooner. See what Agnes AI changed under the hood ↓↓ #AgnesAI #AIInference #AIResearch [redactado]",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "mlx-lm",
+      "enlace": "https://x.com/i/status/2125546768767049780",
+      "autor": "u1tra_instinct",
+      "fecha": "2026-11-25T11:06:55+00:00",
+      "resumen": "🚨🚨🚨 :::new drop:::: For: Single Mac Studio M5 Ultra 512GB Owners now you can run best local intelligence full GLM 5.3 in 4bit MLX at 35-40toks/sec on a single machine all day , everyday for free, powered by TensorFold @ashxhart the dark horse beat out Splash, vLLm metal, and oMLX",
+      "procedencia": "agent-reach twitter search «mlx-lm release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Mistral",
+      "enlace": "https://x.com/i/status/2125482157615571043",
+      "autor": "support_huihui",
+      "fecha": "2026-11-25T06:50:10+00:00",
+      "resumen": "New GGUF(UD-Q2_K_XL) huihui-ai/Huihui-Mistral-Large-4-1T-A52B-abliterated-GGUF This is an uncensored version of mistralai/Mistral-Large-4-1T-A52B created with abliteration. This ablation was performed entirely using llama.cpp's GGUF model, without relying on Transformers, For the",
+      "procedencia": "agent-reach twitter search «Mistral new model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Ollama",
+      "enlace": "https://x.com/i/status/2125469770623652216",
+      "autor": "bebuu_ai",
+      "fecha": "2026-11-25T06:00:57+00:00",
+      "resumen": "Ollama has a pretty serious bug that caught my attention. A request of just 192 KB can freeze an Ollama server for over 2 minutes, even when running a tiny text-only model with no GPU. The issue comes from sending 64,000 empty image entries to /api/generate. Ollama keeps copying ",
+      "procedencia": "agent-reach twitter search «Ollama release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2125469534131990581",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-25T06:00:00+00:00",
+      "resumen": "🛠️ Someone built a 128GB VRAM local AI server using a tiny refurbished Lenovo PC and 4x used NVIDIA Tesla V100 GPUs. And it can deliver 285 tps (8x) running Qwen3.8-27B (40 tps 1x). For about $3,500 in US-equivalent parts pricing. This is some serious Localmaxxing. A homelabber o",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "unsloth",
+      "enlace": "https://x.com/i/status/2125424242045194364",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-25T03:00:02+00:00",
+      "resumen": "New Fine-Tune! Someone modified Thinking Machines Lab's Inkling 2 Mini and got a very different AI model. 😮 Original model → 0.8% Modified model → 85.2% That's the percentage of harmful requests receiving answers in the developer's refusal-behavior evaluation. Inkling-2-Mini-Unbo",
+      "procedencia": "agent-reach twitter search «unsloth GGUF new model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2125408776014692747",
+      "autor": "CaryPalmerr",
+      "fecha": "2026-11-25T01:58:35+00:00",
+      "resumen": "@cansadobrasil @PrismML not familiar, looked it up. I think you can just download the GGUF file from Huggingface via the lms import command.",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "DeepSeek",
+      "enlace": "https://x.com/i/status/2125407440590279166",
+      "autor": "Mayhem4Markets",
+      "fecha": "2026-11-25T01:53:16+00:00",
+      "resumen": "Our team at Local Inference Lab is COOKING. 👨🍳 Ready to run DeepSeek V4.1 Flash 1017 at full speed on 4 RTX 6000 Pros? You get: &gt; 1,076 tok/s decode single stream &gt; 2,651.8 tok/s on 32 streams &gt; 32.7K tok/s prefill cold &gt; optimized p2p communication Check out the new ",
+      "procedencia": "agent-reach twitter search «DeepSeek new model release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "unsloth",
+      "enlace": "https://x.com/i/status/2125401584158822631",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-25T01:30:00+00:00",
+      "resumen": "✨ 🆕 llama.cpp feature changed how you can quantize local AI models. Instead of choosing Q3, Q4, or Q5, you can now tell it exactly how large you want your model to be. Got a 24GB GPU? Want a model that occupies 21GB? 🎯llama.cpp can automatically figure out how to squeeze the most",
+      "procedencia": "agent-reach twitter search «unsloth GGUF new model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2125396871221002356",
+      "autor": "cansadobrasil",
+      "fecha": "2026-11-25T01:11:16+00:00",
+      "resumen": "@CaryPalmerr @PrismML How can I use it in LLM Studio Bionic?",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2125391220373643638",
+      "autor": "threehourcoffee",
+      "fecha": "2026-11-25T00:48:49+00:00",
+      "resumen": "Had a lot of fun with this one! New @llamalife updates out on iOS and Android! Let's go!! 🎉",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2125383897131163790",
+      "autor": "Oluwaphilemon1",
+      "fecha": "2026-11-25T00:19:43+00:00",
+      "resumen": "Qwen3.8-27B: Ternary Bonsai 2.5 Delivers Stronger Agentic Coding in Just 5.9GB Qwen3.8-27B is now the foundation for a new release of Ternary Bonsai, and this upgrade focuses on something particularly important for local AI: getting a small model to handle more complex, multi-ste",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2125381230388715931",
+      "autor": "tinkerapi",
+      "fecha": "2026-11-25T00:09:07+00:00",
+      "resumen": "To celebrate the Inkling 2 Mini release, all Tinker users with a positive balance can now train and sample on Inkling 2 Mini for free (subject to rate limits). We want to make model customization more accessible to everyone. Have fun! [redactado]",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "unsloth",
+      "enlace": "https://x.com/i/status/2125380193309380994",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-25T00:05:00+00:00",
+      "resumen": "📋 That old RTX 3090 with 24GB VRAM can now fine-tune a 26.4B AI model. And the training needs just 21.1GB of GPU memory. Unsloth released support for fine-tuning Thinking Machines Lab's Inkling 2 Mini. It's a 26.4B MoE model with 3.4B unique active parameters, a looped architectu",
+      "procedencia": "agent-reach twitter search «unsloth GGUF new model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "oMLX",
+      "enlace": "https://x.com/i/status/2125356291946131583",
+      "autor": "LazyLocalLLM",
+      "fecha": "2026-11-24T22:30:01+00:00",
+      "resumen": "@thinkymachines released Inkling 2 Mini on 21 Nov. On that day, I could run it on one engine, oMLX 0.8.1. It wrote 67.1 tok/s with the model's own sampler on my M5 Ultra 512 GB. Three days later, six engines run it, and the fastest, MTPLX 2.13.3, writes 127.0 tok/s. 1.9x in three",
+      "procedencia": "agent-reach twitter search «oMLX release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2125356087646020068",
+      "autor": "CaryPalmerr",
+      "fecha": "2026-11-24T22:29:13+00:00",
+      "resumen": "These models are a genuine marvel to me. To achieve the sizes of these files while maintaining benches like this is surreal and expensive. 842 of the 851 tensors had to be retrained. Unreal! These @PrismML aren't just regular quants. I appreciate what they do for the benefit of t",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2125342470569644238",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-24T21:35:06+00:00",
+      "resumen": "Inkling 2 Mini is freaking amazing !! Good job @thinkymachines, you pulled off something really amazing ! My RTX 3090 is feeling powerful with this mini model ! It's really good in 3D, no other model i have run locally could build something like this, with this many moving parts ",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2125339235549073753",
+      "autor": "pavanmanish_dev",
+      "fecha": "2026-11-24T21:22:15+00:00",
+      "resumen": "Inkling-2-Mini inference at 2.6× faster than MLX, 2.4× faster than llama.cpp. For the past few weeks I've been building nomnom, an inference engine written from scratch in Metal I fine tuned it for one model: @thinkymachines' Inkling-2-Mini (26B MoE). Benchmark Mac (M4 Pro, 24 GB",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2125333639701684733",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-24T21:00:01+00:00",
+      "resumen": "Holy 💩, my favorite mobile model got an update! Get your iPhone ready. Remember that ridiculous 5.9GB Bonsai 2 model I covered back in September? PrismML released Bonsai 2.5 27B. Same 5.9GB model footprint. Much better coding and agentic performance. 👈👀 These improvements are cra",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "unsloth",
+      "enlace": "https://x.com/i/status/2125320713460690946",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-24T20:08:39+00:00",
+      "resumen": "They are back !! @PrismML is back with a new 27B ternary model built for coding and agents ! Ternary Bonsai 2.5 27B !! Based on Qwen3.8 27B, and within the same 5.9 GB model footprint as Bonsai 2 27B. Benchmark shows it's better than even ISTA-DAS Lab GSQ-RCO-IQ2_S and GSQ-RCO-IQ",
+      "procedencia": "agent-reach twitter search «unsloth GGUF new model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2125317662612041819",
+      "autor": "ollama",
+      "fecha": "2026-11-24T19:56:31+00:00",
+      "resumen": ".@llama_index just launched OCRia-1, a 4B document-parsing language model based on Qwen. It's made to process images and turn it into markdown with tables and charts. Get started with the model: ollama pull llamaindex/ocria-1:bf16 [redactado]",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2125310988626907207",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-24T19:30:00+00:00",
+      "resumen": "The gaming company behind PUBG released the final version of its 30B local AI model. ... it's now beating Qwen3.6-35B-A3B on 14 of 18 benchmarks, with one tie. A 98% win rate over Qwen. Remember Raon-1 mini? I covered the preview in October. KRAFTON is back with new weights, stro",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2125301268864471319",
+      "autor": "olegakbarov",
+      "fecha": "2026-11-24T18:51:23+00:00",
+      "resumen": "new benches! inkling 2 mini, m5 max, 1k-token prompt: splash: 101 tok/s, 20gb mlx-dspark: 70 tok/s, 29gb mtplx: 68 tok/s, 18gb omlx: 50 tok/s, 24gb splash is fastest, but only mtplx is deterministic at temp 0 repos below 👇 [redactado]",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2125301270391173197",
+      "autor": "olegakbarov",
+      "fecha": "2026-11-24T18:51:23+00:00",
+      "resumen": "repos: splash: [redactado] mtplx: [redactado] mlx-dspark: [redactado] omlx: [redactado]",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Ollama",
+      "enlace": "https://x.com/i/status/2125295579819610559",
+      "autor": "NFT_Chen",
+      "fecha": "2026-11-24T18:28:46+00:00",
+      "resumen": "😱天呐！T3 Code 默认偷读你的 Claude/Codex 凭证做哈希上传？opt-out 还要手动改环境变量？ @MiaAI_lab 直接把遥测全部砍光，推出 M3 Code 零遥测的本地优先版 T3 Code 来了！ 关键亮点： 🔹完全零遥测，无分析、无崩溃上报、无设备/账号标识、无 OTEL 🔹每日同步上游最新代码 🔹本地模型一等公民：默认新线程用本地、一键发现 Ollama/LM Studio/llama.cpp 等 🔹Inference 网关队列 + Watchdog 防循环/卡死 🔹SSH 机器直接部署本 Fork 服务器 🔹双色深色主题",
+      "procedencia": "agent-reach twitter search «Ollama release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2125291859178147904",
+      "autor": "TheLuigiplayer",
+      "fecha": "2026-11-24T18:13:59+00:00",
+      "resumen": "#LlamaLegends NEW RAID BOSS APPROACHING 📅 When: November 25, 8 PM (UTC+1) ❤️ HP: 600 Million ⚔️ Weakness: The Completer (2x DMG) [redactado] [redactado] [redactado] #indiegame #browsergame #gacha #rpg #idlegame [redactado]",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2125288338756350384",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-24T18:00:00+00:00",
+      "resumen": "😮 Tencent released a 1.8B AI model that beats Microsoft Translator. I think this is the top OS translator model. Use it for translations for your local model or embed it into your app.a And the official 4-bit download is only 1.35GB. Tencent's new Hy-MT3, is a new family of open-",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MTPLX",
+      "enlace": "https://x.com/i/status/2125287456689815934",
+      "autor": "Youssofal_",
+      "fecha": "2026-11-24T17:56:30+00:00",
+      "resumen": "@pratikg @0xSero @thinkymachines Try MTPLX",
+      "procedencia": "agent-reach twitter search «MTPLX»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2125276867917713823",
+      "autor": "MiaAI_lab",
+      "fecha": "2026-11-24T17:14:25+00:00",
+      "resumen": "Introducing M3 Code ✨ A T3 Code fork with ZERO telemetry. NOTHING is being sent from this fork - no analytics, no product usage data, no error or crash reporting, no OpenTelemetry traces/metrics/logs, and no install, device, or account identifiers. It will be updated DAILY to get",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2125274329441276380",
+      "autor": "pratikg",
+      "fecha": "2026-11-24T17:04:20+00:00",
+      "resumen": "🏎️ 💨 SPED UP: @0xSero told me to make @thinkymachines' Inkling 2 Mini go brrrr on my Mac. So I spent the last couple of days pushing. His inference optimization skill tested 12 llama.cpp configs on my Mac mini M5 Pro 64GB and checks whether your setup is already optimal. Stock se",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Ollama",
+      "enlace": "https://x.com/i/status/2125269299996803176",
+      "autor": "hexapode",
+      "fecha": "2026-11-24T16:44:21+00:00",
+      "resumen": "After OCRia-nano-1 (8M) yesterday, today release is a bigger (4B!) model than you can run locally for harder document parsing. Available on HF and ollama!",
+      "procedencia": "agent-reach twitter search «Ollama release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2125269145042243968",
+      "autor": "Llama_app",
+      "fecha": "2026-11-24T16:43:44+00:00",
+      "resumen": "Bleeding-edge local models, in your Windows setup, privacy-first, open-source ⚡️ Download [redactado] 🦙 [redactado]",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Ollama",
+      "enlace": "https://x.com/i/status/2125266115874144473",
+      "autor": "jerryjliu0",
+      "fecha": "2026-11-24T16:31:42+00:00",
+      "resumen": "Today we are open-sourcing the weights to OCRia-1, our flagship 4B VLM for document OCR 🔥 This is our SECOND open-weight release in two days (we just launched OCRia-nano-1 yesterday!!). OCRia-1 is on the pareto curve of accuracy and cost relative to other 4B models on multiple be",
+      "procedencia": "agent-reach twitter search «Ollama release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "DeepSeek",
+      "enlace": "https://x.com/i/status/2125265890958786744",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-24T16:30:48+00:00",
+      "resumen": "🚨 Baidu's new 280B AI model I posted about on November 12, the one that was challenging DeepSeek V4.1 and Kimi K3 in coding? Well, the weights have ARRIVED! 🔓 🇨🇳 Baidu released ERNIE 5.5 Flash Preview under Apache 2.0. The model has 280 BILLION parameters, but Baidu's official qu",
+      "procedencia": "agent-reach twitter search «DeepSeek new model release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2125258014345367844",
+      "autor": "OrcaCyberHQ",
+      "fecha": "2026-11-24T15:59:30+00:00",
+      "resumen": "We're excited to also release OrcaCyber's Inkling 2 Mini Abliterated / Uncensored weights in native BF16 precision. Download the model and run it locally, or use our API. Weights: [redactado] API: [redactado]",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2125257946581938627",
+      "autor": "julien_c",
+      "fecha": "2026-11-24T15:59:14+00:00",
+      "resumen": "niice! the @Llama_app now supports multiple models loaded at the same time ⤵️ [redactado]",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2125250205188788463",
+      "autor": "jianchen1799",
+      "fecha": "2026-11-24T15:28:28+00:00",
+      "resumen": "In Splash, we care about both quality and speed. Our cache optimizations target higher hit rates, which is critical for local inference, even when they cost some decode speed. On Qwen3.8-27B, we fit 3.25× as many cached states with a mean next-token KL of 0.00011. On Inkling, Q8_",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2125245029568622620",
+      "autor": "JacksonOaksX",
+      "fecha": "2026-11-24T15:07:54+00:00",
+      "resumen": "Sorry WHAT?! An AI model that runs on ~24GB of memory can one shot a 3D flight simulator?? Inkling 2 Mini is INSANE. I'm blown away by this model. It is incredible at design, artifact creation, coding, chat, research, and it runs easily on most MacBooks. Supported now in the Midi",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MTPLX",
+      "enlace": "https://x.com/i/status/2125232450154426681",
+      "autor": "Youssofal_",
+      "fecha": "2026-11-24T14:17:55+00:00",
+      "resumen": "Good to have some more competition. TBH they fuse bloody everything. 143 dispatches per step is brilliant. Bravo. Great engineering work. However: - quantised INT8 KV cache, INT8 cache states. - INT8 attention queries. - BF16 projections to Q8 at load. There is lots that is lossy",
+      "procedencia": "agent-reach twitter search «MTPLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2125220641653584272",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-24T13:31:00+00:00",
+      "resumen": "It's been 102 days since Qwen3.8-27B came out ! Other models are only now catching up to it, isn't it amazing? Now it's time for Qwen4-27B to come and mog even bigger ones !!",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2125205145676071230",
+      "autor": "NINJA____1",
+      "fecha": "2026-11-24T12:29:25+00:00",
+      "resumen": "This 27B Qwen is fully abliterated 😳 &gt; Refusals almost gone &gt; Strong performance &gt; Free GGUF open source [redactado]",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Ollama",
+      "enlace": "https://x.com/i/status/2125203833555177556",
+      "autor": "ho_bevan",
+      "fecha": "2026-11-24T12:24:12+00:00",
+      "resumen": "ollama 今天發了 v0.40.18，四項改動有兩項在 Metal 上。 Inkling 的 residual mixing 做了融合，inkling2 的 decode、prefill 和 draft rounds 一起變快。 另外是把 llama.cpp 升到 b12651，以及移除 jetpack5 的支援。 手上有 Mac 的，值得更新完拿同一組 prompt 跑一次，看自己那個模型有沒有差。",
+      "procedencia": "agent-reach twitter search «Ollama release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "unsloth",
+      "enlace": "https://x.com/i/status/2125167555266400311",
+      "autor": "ModelScope2022",
+      "fecha": "2026-11-24T10:00:03+00:00",
+      "resumen": "SenseNova-U1.6 has arrived with a new way to refine generated images: create, inspect, and correct in one native multimodal workflow.📜 Apache-2.0 License. 🤖 [redactado] 🪄 Generate, inspect, correct: U1.6 adds a self-correction workflow for refining issues such as broken poster te",
+      "procedencia": "agent-reach twitter search «unsloth GGUF new model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "DeepSeek",
+      "enlace": "https://x.com/i/status/2125136622136213667",
+      "autor": "27_bishal",
+      "fecha": "2026-11-24T07:57:08+00:00",
+      "resumen": "deepseek v4.1 flash just went unrestricted 💀 an uncensored version is now available for free, with some serious capabilities: → refusals removed → image and video understanding → 1M-token context window → tool calling support → open weights under the MIT license no subscription. ",
+      "procedencia": "agent-reach twitter search «DeepSeek new model release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "megakernel",
+      "enlace": "https://x.com/i/status/2125136550388527436",
+      "autor": "AlexFromAtomic",
+      "fecha": "2026-11-24T07:56:51+00:00",
+      "resumen": "@ocelleachair @atomic_chat_hq @bot nice! how much ram on your M4 Pro? the apple silicon setup is here: [redactado]",
+      "procedencia": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MLX",
+      "enlace": "https://x.com/i/status/2125132563345973417",
+      "autor": "ariG23498",
+      "fecha": "2026-11-24T07:41:00+00:00",
+      "resumen": "Compute kernels are functions that perform computational work like matrix mulitplications, normalizations, etc. When we launch a GPU kernel, we spawn multiple threads each doing the same task (with different input and memory pointers) in parallel. GPU architectures differ across ",
+      "procedencia": "agent-reach twitter search «MLX Apple release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "megakernel",
+      "enlace": "https://x.com/i/status/2125111244864774648",
+      "autor": "ocelleachair",
+      "fecha": "2026-11-24T06:16:18+00:00",
+      "resumen": "@atomic_chat_hq @bot - we need to install this on my M4 Pro",
+      "procedencia": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Gemma",
+      "enlace": "https://x.com/i/status/2125107147126317154",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-24T06:00:01+00:00",
+      "resumen": "👀 A new 27B AI model beat Gemma 4 31B on GPQA Diamond. Mark 1x-27B is from Saanora, a SF based company with 🇮🇳 India roots. The company reports some impressive benchmarks ... 🟠 Mark 1x-27B → 84.7 🟢 Gemma 4 31B → 84.3 🔵 Mark 1x-9B → 79.4 🟣 GLM-4.7-Flash → 75.2 ⚪ GPT-OSS-20B → 71.5",
+      "procedencia": "agent-reach twitter search «Gemma new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MTPLX",
+      "enlace": "https://x.com/i/status/2125098639672361429",
+      "autor": "Youssofal_",
+      "fecha": "2026-11-24T05:26:12+00:00",
+      "resumen": "MTPLX 2.12.3 is out: Third day in a row! - BLAZING copy lane. 250 TPS peak on the FULL model for text it has seen before. (video below) - 120hz chat streaming. Looks much smoother in the app. - M1/M2 & M5 Ultra: fixes long-prompt GPU timeouts. - App and CLI polish. - Smart fans &",
+      "procedencia": "agent-reach twitter search «MTPLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "megakernel",
+      "enlace": "https://x.com/i/status/2125090447919841367",
+      "autor": "Mia_SideChat",
+      "fecha": "2026-11-24T04:53:39+00:00",
+      "resumen": "Apple’s silicon-photonics hiring signals a deeper server push: optical links could address the speed and cost limits of its current interconnects. The rumored M8 Ultra AI server remains unconfirmed and could still be canceled.[redactado]",
+      "procedencia": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "DeepSeek",
+      "enlace": "https://x.com/i/status/2125072287476912617",
+      "autor": "Oluwaphilemon1",
+      "fecha": "2026-11-24T03:41:29+00:00",
+      "resumen": "Four AI Models I’d Preserve in a Personal Local AI Archive If I were building a personal archive of open-weight AI models, these are four releases I would make sure to preserve: Qwen3.8-27B Qwen3.8 Flash-Next GLM-5.3-Flash DeepSeek V4.1 Flash 1017 You don’t need an expensive GPU,",
+      "procedencia": "agent-reach twitter search «DeepSeek new model release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2125067079225364917",
+      "autor": "jianchen1799",
+      "fecha": "2026-11-24T03:20:48+00:00",
+      "resumen": "Great model with lightning-fast inference on Splash. Try Splash 1.7.2! [redactado]",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2125066165013913853",
+      "autor": "inco_ai",
+      "fecha": "2026-11-24T03:17:10+00:00",
+      "resumen": "Splash and the drafter are open source under Apache-2.0: [redactado] [redactado] You'll need an M3 or newer with 36 GB or more, on macOS 26.4+. Reply with your Mac and tok/s!",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2125066153219576230",
+      "autor": "inco_ai",
+      "fecha": "2026-11-24T03:17:07+00:00",
+      "resumen": "Try it in two commands: brew install incoai/tap/splash splash serve --model unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M The drafter comes with it. Thanks @UnslothAI for the GGUF! Already on Splash? Run brew update, then brew upgrade splash.",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2125066141546778784",
+      "autor": "inco_ai",
+      "fecha": "2026-11-24T03:17:04+00:00",
+      "resumen": "Built for agents, too. Over a 27-turn coding session, Splash only had to read 29K of the 493K prompt tokens it was sent. The rest came from cache, so turns started answering in as little as 77 ms.",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2125066128968007863",
+      "autor": "inco_ai",
+      "fecha": "2026-11-24T03:17:01+00:00",
+      "resumen": "Inkling 2 Mini hits 200+ tok/s on an M5 Max ⚡ @thinkymachines made it small enough for your laptop. Splash makes it fast, with a DFlash 2 drafter we trained for it. On an M5 Pro, it's 1.7× faster than any other engine we tested. [redactado]",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2125065435720946115",
+      "autor": "AI_DVD6",
+      "fecha": "2026-11-24T03:14:16+00:00",
+      "resumen": "🔗 Atomic Engine｜让本地 AI 跑得更快 GitHub： [redactado] Inkling 2 Mini 量化模型： [redactado] ✅ 针对 Apple Silicon 优化 ✅ 支持 SSD 流式加载 MoE 专家权重 ✅ 支持推测解码加速 ✅ 可以降低部分模型的运行内存需求 注意：这是项目方公布的性能演示，实际速度取决于芯片、内存、量化版本和推理配置。当前相关优化可能需要使用开发分支，建议按 GitHub 最新说明安装。",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "oMLX",
+      "enlace": "https://x.com/i/status/2125045335479439765",
+      "autor": "EliYumnik",
+      "fecha": "2026-11-24T01:54:24+00:00",
+      "resumen": "CALLING ALL MAC SELF HOSTERS!!! Shift to oMLX instead of LM studio. 2.5x faster prefill, 50% faster decode. This is the way. [redactado]",
+      "procedencia": "agent-reach twitter search «oMLX release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2125042970558939169",
+      "autor": "AI_DVD6",
+      "fecha": "2026-11-24T01:45:00+00:00",
+      "resumen": "🐙 卧槽，本地 AI 又被榨出性能了！同一个模型，换个推理引擎，速度直接暴涨 3 倍！🔥 刚看到 Atomic Chat 的最新演示，他们把开源模型 Inkling 2 Mini 跑到了接近 120 token/s。 👇 开源项目和运行教程放评论区👇 同样在苹果 M5 Max 上： ① Atomic Engine：118.8 token/s ② llama.cpp：39.6 token/s 以前在本地跑大模型，最头疼的就是两个问题：速度慢、内存吃不消。 现在这帮工程师直接从底层动刀了： 1️⃣ 速度暴涨 3 倍：引入辅助预测模型，让主模型一次验证多个 T",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "DeepSeek",
+      "enlace": "https://x.com/i/status/2125039197061038170",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-24T01:30:00+00:00",
+      "resumen": "🔊New open-source 🇨🇳 model trained on Chinese GPUs - not NVIDIA. 📰 China Telecom open-sourced a 285B AI model trained on 8,192 Huawei Ascend chips. 🇨🇳 No NVIDIA GPUs were used for the reported pretraining run. 👈🤷♂️ And the weights are available under Apache 2.0. 🔓 Remember Xing4.0",
+      "procedencia": "agent-reach twitter search «DeepSeek new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2125033416852898208",
+      "autor": "atomicagent_io",
+      "fecha": "2026-11-24T01:07:02+00:00",
+      "resumen": "Inkling 2 Mini (26B) from @thinkymachines just coded a 3-level space game locally on a MacBook Pro, with Qwen4-max planning 🔥 727 lines, 38 min, $0.27, 24GB RAM Try Atomic Agent Fusion 👉 [redactado] [redactado]",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Mistral",
+      "enlace": "https://x.com/i/status/2125023054359068867",
+      "autor": "ThomsenDrake",
+      "fecha": "2026-11-24T00:25:51+00:00",
+      "resumen": "I built my own open source code review bot fully on Mistral-native primitives. I think it's pretty great but I also think it demonstrates how much people are still underestimating the Orange Cat. [redactado]",
+      "procedencia": "agent-reach twitter search «Mistral new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2125013871920316788",
+      "autor": "Makdok_",
+      "fecha": "2026-11-23T23:49:22+00:00",
+      "resumen": "The AMD side of this: Inkling 2 Mini on a Radeon RX 7900 XTX (24 GB), ~3000 tok/s prompt reading and ~110 tok/s writing after a 52k-token prompt, up to 256k context. A llama.cpp branch for ROCm/HIP, built on Unsloth's release. [redactado] GGUF tuned for this branch : [redactado]",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2124996917197254894",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-23T22:42:00+00:00",
+      "resumen": "It's good to see Inkling 2 mini getting faster on various inference engine. AtomicChat's Atomic server now runs Inkling 2 mini faster with their drafter than llama.cpp. For smaller devices it runs on 50% less RAM by streaming MoE experts from SSD They also provide quant's for Ink",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Gemma",
+      "enlace": "https://x.com/i/status/2124986357093110020",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-23T22:00:02+00:00",
+      "resumen": "🇩🇪 Germany released a new 75B AI model that activates only 3.44B parameters per token. And there's already an official 40GB quantization that retains nearly all its benchmark performance. This is Kolibri 1.1 from @Aleph__Alpha. 7 weeks after releasing Kolibri 1.0, the team is bac",
+      "procedencia": "agent-reach twitter search «Gemma new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2124975852198764679",
+      "autor": "Llama_Train_S",
+      "fecha": "2026-11-23T21:18:17+00:00",
+      "resumen": "Surprise!!! I leaped from the nightmare realm into your world and picked out a super fun form made just for you mortals! Launching November 26th. Don't leave me hanging! ~M. 🍬 🖤 [redactado] ❤️ [redactado] #LoomianLegacy #Makeship [redactado]",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Gemma",
+      "enlace": "https://x.com/i/status/2124975084557479962",
+      "autor": "kahnchana",
+      "fecha": "2026-11-23T21:15:14+00:00",
+      "resumen": "💫 BLIP-Live: new SOTA on 4 proactive streaming benchmarks. We release code, dataset, and models! 📄 Paper: [redactado] 🌐 Project: [redactado] 💻 Code: [redactado] 📊 Data: [redactado] 🤖 Qwen: [redactado] 💎 Gemma: [redactado] [1/4]",
+      "procedencia": "agent-reach twitter search «Gemma new model release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Gemma",
+      "enlace": "https://x.com/i/status/2124968064529662244",
+      "autor": "JustinGorya",
+      "fecha": "2026-11-23T20:47:21+00:00",
+      "resumen": "I spent 3 hours building a game with GLM-5.4. Gemini 4 Neon built its version in 15 minutes. GLM is on top in the video. Neon, running in Devin, is on the bottom. What I liked about GLM’s game was how well it worked when I actually played it. The game logic held up and I ran into",
+      "procedencia": "agent-reach twitter search «Gemma new model release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "megakernel",
+      "enlace": "https://x.com/i/status/2124953436055564594",
+      "autor": "atomic_chat_hq",
+      "fecha": "2026-11-23T19:49:13+00:00",
+      "resumen": "We made Inkling 2 Mini 3x faster with 50% less RAM 🔥 Our engine with a drafter reaches 122 tok/s on M5 Max vs 40 tok/s on llama.cpp with no accuracy loss. For smaller devices it runs on 50% less RAM by streaming MoE experts from SSD Try Atomic Engine: [redactado] [redactado]",
+      "procedencia": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2124953153909182830",
+      "autor": "pendev",
+      "fecha": "2026-11-23T19:48:06+00:00",
+      "resumen": "There are moments in AI design that quite surprise us. We've been testing the previous versions of Qwen heavily, but certain je ne sais quois was absent. That has changed with Qwen 4 Max! The ability of this model to follow a design system and think creatively has surpassed our e",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "unsloth",
+      "enlace": "https://x.com/i/status/2124937493258932336",
+      "autor": "analogalok",
+      "fecha": "2026-11-23T18:45:52+00:00",
+      "resumen": "Inkling 2 Mini 22 tok/sec 8 GB VRAM + 16 GB RAM - 29% speed up!!!! pushed Inkling 2 Mini (26.4B looped MoE) from 17.1 -> 22.0 tok/s on my 8GB RTX 4060 (+29% faster, zero quality loss) and the best part: mainline llama.cpp (b12651) + Unsloth’s new quants (dropped a few hours ago) ",
+      "procedencia": "agent-reach twitter search «unsloth GGUF new model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MLX",
+      "enlace": "https://x.com/i/status/2124930545545257075",
+      "autor": "bebuu_ai",
+      "fecha": "2026-11-23T18:18:16+00:00",
+      "resumen": "A small change in MLX just made some local LLM calculations up to 1.84x faster on Apple M4. This comes from PR #4850, which fixes an issue in how the GPU handles matrix calculations during token generation. The problem was that when a layer had a large input but a relatively smal",
+      "procedencia": "agent-reach twitter search «MLX Apple release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2124930312174223382",
+      "autor": "bebuu_ai",
+      "fecha": "2026-11-23T18:17:20+00:00",
+      "resumen": "llama.cpp's web UI is getting a lot more useful. Three recent PRs caught my attention: PR #32879: Shows agent activity in a readable trace, like how many searches it made, files it read and commands it ran, instead of dumping raw JSON. PR #32894: Makes shell commands show a short",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "unsloth",
+      "enlace": "https://x.com/i/status/2124906299884470438",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-23T16:41:55+00:00",
+      "resumen": "🤗 Unsloth improved Inkling 2 Mini decode nearly 2x faster!. ⚡️ Time to update quants. ... and without changing the model weights or reducing quantization precision. And the improvements aren't just for NVIDIA! Unsloth released another round of llama.cpp optimizations for Thinking",
+      "procedencia": "agent-reach twitter search «unsloth GGUF new model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "unsloth",
+      "enlace": "https://x.com/i/status/2124898356770263382",
+      "autor": "UnslothAI",
+      "fecha": "2026-11-23T16:10:21+00:00",
+      "resumen": "We made Inkling 2 Mini run ~1.9x faster locally! ⚡️ Inkling 2 Mini GGUFs can now reach 125 tokens/s on a RTX Pro 6000 GPU via Unsloth, with no accuracy loss. Run faster via Unsloth Desktop! GitHub repo: [redactado] GGUF: [redactado] [redactado]",
+      "procedencia": "agent-reach twitter search «unsloth GGUF new model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2124893232416895214",
+      "autor": "loktar00",
+      "fecha": "2026-11-23T15:49:59+00:00",
+      "resumen": "Inkling Mini 2 Dungeon Crawler, Prompt below. Favorite model of the week for sure! [redactado]",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "megakernel",
+      "enlace": "https://x.com/i/status/2124884750322344111",
+      "autor": "onatm",
+      "fecha": "2026-11-23T15:16:17+00:00",
+      "resumen": "My agent and I built an inference engine for Inkling 2 Mini on Apple silicon. It generates about 50 tokens per second on an M4 Max with 64 GB of memory using Q4_K_M quantization. [redactado]",
+      "procedencia": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "oMLX",
+      "enlace": "https://x.com/i/status/2124879723813875785",
+      "autor": "aliceisplaying",
+      "fecha": "2026-11-23T14:56:19+00:00",
+      "resumen": "@ahrimeh [redactado] currently running the next round of optimizations",
+      "procedencia": "agent-reach twitter search «oMLX release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "oMLX",
+      "enlace": "https://x.com/i/status/2124879128776335808",
+      "autor": "ahrimeh",
+      "fecha": "2026-11-23T14:53:57+00:00",
+      "resumen": "@aliceisplaying please keep the chain going, share your repo girl",
+      "procedencia": "agent-reach twitter search «oMLX release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Ollama",
+      "enlace": "https://x.com/i/status/2124857359629435071",
+      "autor": "YoDevp",
+      "fecha": "2026-11-23T13:27:27+00:00",
+      "resumen": "1. Eino (13k+ ⭐, Apache-2.0, de CloudWeGo): componentes como ChatModel, Tool y Retriever para OpenAI, Claude, Gemini u Ollama. Arma grafos con compose o usa agentes ReAct y DeepAgent con subagentes. Extra: streaming automático y pausa/reanudación para human-in-the-loop. [redactad",
+      "procedencia": "agent-reach twitter search «Ollama release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Ollama",
+      "enlace": "https://x.com/i/status/2124857345230397477",
+      "autor": "YoDevp",
+      "fecha": "2026-11-23T13:27:23+00:00",
+      "resumen": "¿Quieres meter IA en tu backend de Go sin montar un microservicio en Python aparte? 🐹 4 frameworks open source para crear agentes y apps con LLMs directo en Go: qué trae cada uno y para quién es 👇 #golang #IA [redactado]",
+      "procedencia": "agent-reach twitter search «Ollama release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2124857201114370370",
+      "autor": "forest_within",
+      "fecha": "2026-11-23T13:26:49+00:00",
+      "resumen": "@coldniko @mingzi206 For the past 3 months, I've been building my own inference engine for Flash-Next, originally forked from Splash for M1 Max and macOS 15 Now it hits 400 tok/s prefill and 55 tok/s decode on full Q4 -averaged over 100K-token sessions And that's just on an M1 Ma",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2124856432348496348",
+      "autor": "EamonMcKiernan5",
+      "fecha": "2026-11-23T13:23:46+00:00",
+      "resumen": "Another one-shot with @thinkymachines Inkling 2 Mini running in @PeasantSmith Project Maya! It completley mogged Hy4 Flash on this one-shot prompt - a model EIGHT TIMES its size! Inking got all the core features right before focusing on more details, whereas Hy4 Flash made some n",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Mistral",
+      "enlace": "https://x.com/i/status/2124846279905714476",
+      "autor": "TrelisResearch",
+      "fecha": "2026-11-23T12:43:25+00:00",
+      "resumen": "Voice Isolation Model - NEW RELEASE [redactado] We've released a major update to our voice-isolator, significantly improving on background noise removal while reducing damage to clean speech. Our voice isolator had a lower word error rate than base Hush and the recently released ",
+      "procedencia": "agent-reach twitter search «Mistral new model release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2124803137173340245",
+      "autor": "OrcaCyberHQ",
+      "fecha": "2026-11-23T09:51:59+00:00",
+      "resumen": "OrcaCyber Inkling 2 Mini Afinado / Abliterated Weights is here. 26.4B parameters, runs locally on just 12GB–16GB RAM. Built by Thinking Machines, this Apache 2.0-licensed MoE model uses a looped transformer architecture and achieves 48.2% on DeepSWE v1.1, leading its size clas",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2124763783805694457",
+      "autor": "louszbd",
+      "fecha": "2026-11-23T07:15:36+00:00",
+      "resumen": "Day1 with GLM-5.4: made a small game that ends on a launchpad. Code usually is. [redactado]",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2124747542566977889",
+      "autor": "AlexFinn",
+      "fecha": "2026-11-23T06:11:04+00:00",
+      "resumen": "Incredible. I have Inkling 2 Mini running on my MacBook Pro not even using up half my memory Computer is still cool to the touch Giving me unlimited Opus 4.6 level coding for free on a laptop It’s currently writing code and scraping the web for me 24/7 If you have 16gb of memory ",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "oMLX",
+      "enlace": "https://x.com/i/status/2124744177825276412",
+      "autor": "aliceisplaying",
+      "fecha": "2026-11-23T05:57:42+00:00",
+      "resumen": "anyways i'm at short decode: 62–129 tok/s long context decode: 45–53 tok/s (6.7K–54K) prefill: 1,120–1,495 tok/s m5 pro, 48gb ram, not quantized",
+      "procedencia": "agent-reach twitter search «oMLX release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "oMLX",
+      "enlace": "https://x.com/i/status/2124736567281619442",
+      "autor": "panggi",
+      "fecha": "2026-11-23T05:27:27+00:00",
+      "resumen": "My first try of Inkling-2-Mini with oMLX and @opencode. Much faster than @ollama. [redactado]",
+      "procedencia": "agent-reach twitter search «oMLX release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "oMLX",
+      "enlace": "https://x.com/i/status/2124729739529367663",
+      "autor": "its_d_i_m_a",
+      "fecha": "2026-11-23T05:00:20+00:00",
+      "resumen": "[redactado]",
+      "procedencia": "agent-reach twitter search «oMLX release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2124713840621261277",
+      "autor": "Oluwaphilemon1",
+      "fecha": "2026-11-23T03:57:09+00:00",
+      "resumen": "Four AI Models I’d Preserve in a Personal Local AI Archive If I were building a personal archive of open-weight AI models today, there are four releases I would make sure to preserve: Qwen3.8-27B Qwen3.8 Flash-Next GLM-5.3-Flash DeepSeek V4.1 Flash 1017 And no, you don’t need an ",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2124702366200996103",
+      "autor": "xenpub",
+      "fecha": "2026-11-23T03:11:33+00:00",
+      "resumen": "Free, MIT-licensed: It finds the GGUF models you already have from LM Studio, Ollama, Jan, GPT4All or llama.cpp. No account, no API bills, nothing leaves your PC. Windows + Linux (I need contributors for Mac support)",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2124701955717267640",
+      "autor": "xenpub",
+      "fecha": "2026-11-23T03:09:55+00:00",
+      "resumen": "I just open-sourced RAPIDLI. Super-fast local AI platform, that uses multi-lane approach to produce code and articles up 100 times faster. RTX 4090 real time test: ⚡ +470 tokens/s using QWEN 3.8 Flash (62GB) ⚡ +2,500 tok/s using QWEN 3.8 35B ⚡ +5,000 tok/s on Bonsai models 📝 +25 ",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "mlx-community",
+      "enlace": "https://x.com/i/status/2124698011154424164",
+      "autor": "Youssofal_",
+      "fecha": "2026-11-23T02:54:15+00:00",
+      "resumen": "MTPLX vs MLX serve vs oMLX On the same model M5 max: - MTPLX 2.13.2: 85.0 TPS average - mlx-serve: 73.8 TPS average - oMLX 0.8.3: 57.6 TPS average thus far on an M5 max with native inference settings on the full Inkling model (quality). Take it with a grain of salt since I’m obvi",
+      "procedencia": "agent-reach twitter search «mlx-community new model MLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2124692920116953226",
+      "autor": "HuggingModels",
+      "fecha": "2026-11-23T02:34:01+00:00",
+      "resumen": "Meet Left-LLM-Developement by LuffyTheFox: a conversational GGUF model with Noise Gate and Genesis tags. It's built for efficient local inference and smooth dialogue. Perfect for devs who want control and speed. #AI #LLM [redactado]",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MTPLX",
+      "enlace": "https://x.com/i/status/2124678305123123249",
+      "autor": "Youssofal_",
+      "fecha": "2026-11-23T01:35:57+00:00",
+      "resumen": "MTPLX 2.13.2 is out! The fastest way to run Inkling on a Mac got improvements everywhere. - 10-20% faster after fixing adaptive drafting issues. - MUCH better experience for 24gb macs. - improvements in tool calling. - improvements in copy lane. Give it a shot! Thanks for the rep",
+      "procedencia": "agent-reach twitter search «MTPLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "mlx-community",
+      "enlace": "https://x.com/i/status/2124661171949371774",
+      "autor": "pratikg",
+      "fecha": "2026-11-23T00:27:52+00:00",
+      "resumen": "🔖 Bookmark this: @emilylai and her agents summarized Local AI and turned them into the cleanest two pages I've seen. The notes put me on her \"non-engineer\" list of things to try (Yes, I'm not an ML engineer 🙂) Here's how I run every model and full setup: Hardware [31.00 TFLOPS ac",
+      "procedencia": "agent-reach twitter search «mlx-community new model MLX»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "oMLX",
+      "enlace": "https://x.com/i/status/2124607676491383051",
+      "autor": "alexrudloff",
+      "fecha": "2026-11-22T20:55:18+00:00",
+      "resumen": "the latest oMLX + inkling 2 is a great combo mbp m5 max - d3-mini-oQ8e + Inkling-2-Mini 2x dgx sparks - glm-5.3-flash abliterated via @MiaAI_lab's recipe cloud - anthropic / openAI subs agents using d3-mini for routing",
+      "procedencia": "agent-reach twitter search «oMLX release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2124601310599422302",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-22T20:30:00+00:00",
+      "resumen": "🔊 Big Strata Update! 😳 This is a major local AI update. Special \"Inkling 2 Mini\" support for 12GB, 16GB, 24GB GPUs. This time it's not just making Qwen3.8-Flash-Next faster ... Niko Veit just released Strata 0.2.19 with native support for Thinking Machines' new Inkling 2 Mini. 👈👀",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "mlx-lm",
+      "enlace": "https://x.com/i/status/2124578343278506339",
+      "autor": "iCarossio",
+      "fecha": "2026-11-22T18:58:44+00:00",
+      "resumen": "[redactado]",
+      "procedencia": "agent-reach twitter search «mlx-lm release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "mlx-community",
+      "enlace": "https://x.com/i/status/2124570194458935779",
+      "autor": "jundotkim",
+      "fecha": "2026-11-22T18:26:21+00:00",
+      "resumen": "oMLX 0.8.3 is out! Meet a faster Inkling 2 Mini, and Hy4 and Hy4-Flash with a more optimized implementation. [redactado] Faster Inkling 2 Mini (oQ4e, Lightning MTP on, M5 Max) - Prefill: 1,869 -> 2,255 tok/s at 4K (+21%) - Decode: 86.0 -> 96.8 tok/s (+13%) - Rewriting a file from",
+      "procedencia": "agent-reach twitter search «mlx-community new model MLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2124569985120964665",
+      "autor": "OpenUncensored",
+      "fecha": "2026-11-22T18:25:31+00:00",
+      "resumen": "[redactado]",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MTPLX",
+      "enlace": "https://x.com/i/status/2124558131657408603",
+      "autor": "AxelGarciaK",
+      "fecha": "2026-11-22T17:38:25+00:00",
+      "resumen": "MTPLX 2.13: lossless Inkling 2 Mini on 24GB+ Macs with full vision support. Up to 128 TPS on M5 Max (103 TPS unquantized)! Link below [redactado]",
+      "procedencia": "agent-reach twitter search «MTPLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "DeepSeek",
+      "enlace": "https://x.com/i/status/2124539148686315967",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-22T16:22:59+00:00",
+      "resumen": "We are now at a point where if a Chinese lab has not released anything new in a month then they are falling behind. They have slowed down, but we are about to get few good models in next few weeks before this year end. Local AI hope train is here ! Antling has Ling-3.2-flash avai",
+      "procedencia": "agent-reach twitter search «DeepSeek new model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "mlx-lm",
+      "enlace": "https://x.com/i/status/2124534087071506777",
+      "autor": "AIQuanting",
+      "fecha": "2026-11-22T16:02:52+00:00",
+      "resumen": "The mlx-lm project merged a change on November 21 that makes long prompts faster for DeepSeek V3.2 and GLM-5.3 on Apple silicon. Both models use sparse attention. An indexer scores the earlier tokens and a top-k step keeps the best ones. Before this change, mlx-lm built a full te",
+      "procedencia": "agent-reach twitter search «mlx-lm release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2124507103259926946",
+      "autor": "coldniko",
+      "fecha": "2026-11-22T14:15:39+00:00",
+      "resumen": "@mingzi206 It’s sad to see so many Forks competing would be much simpler to get it merged together.. but hey, as long performances improve! 👌",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "megakernel",
+      "enlace": "https://x.com/i/status/2124493701502431568",
+      "autor": "bebuu_ai",
+      "fecha": "2026-11-22T13:22:24+00:00",
+      "resumen": "A one-line change in Apple's MLX just made long-context inference up to 10x faster on the M5 Max. And the reason is surprisingly simple. The problem was inside a Metal kernel used for attention, specifically sdpa_vector.h. It had a hardcoded value: TK = 4, originally tuned for fl",
+      "procedencia": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2124479637992698032",
+      "autor": "mingzi206",
+      "fecha": "2026-11-22T12:26:31+00:00",
+      "resumen": "卧槽！！几十万服务器才配跑的 100B+ 怪物大模型，现在一张 12G 破显卡直接给干到了 90 tok/s！ GitHub 杀出一个屠榜 4.67 万 Star 的逆天核武器：Strata。 它直接把本地硬吞 Qwen3.8-Flash-Next 的门槛，一脚踹碎到了泥土里！ 骚操作极其暴力： · 显存+内存+SSD 当牲口压榨：24,576 个专家每词只用 10 个，热专家焊在显存，冷专家丢给 CPU 硬算，28.8G 查表甩进 SSD，两头同时开火零等待！ · 12G 家用卡把机房干冒烟：官方实测 5070 12G 吐字飙到 78-93 tok/s",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "oMLX",
+      "enlace": "https://x.com/i/status/2124464288165470381",
+      "autor": "krunkosaurus",
+      "fecha": "2026-11-22T11:25:31+00:00",
+      "resumen": "One week of TensorFold updates and the same Mac Studio M5 Ultra went from losing to oMLX on long prompts with several users to beating it by up to 1.45×, and now matches four DGX Sparks with two users on prose. No new hardware. Read the deep dive now. [redactado]",
+      "procedencia": "agent-reach twitter search «oMLX release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MTPLX",
+      "enlace": "https://x.com/i/status/2124390935731609734",
+      "autor": "Youssofal_",
+      "fecha": "2026-11-22T06:34:03+00:00",
+      "resumen": "Introducing MTPLX 2.13: The fastest way to run Inkling 2 Mini on a Mac, with lossless decoding. M5 Max speeds measured on real coding at native temperatures. Not fake greedy demos: - Bare Speed (4 bit): 128 TPS peak - Optimized Speed (4+8 bit): 123 TPS peak - Optimized Quality (o",
+      "procedencia": "agent-reach twitter search «MTPLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "DeepSeek",
+      "enlace": "https://x.com/i/status/2124382518875201910",
+      "autor": "nikola_mr64990",
+      "fecha": "2026-11-22T06:00:36+00:00",
+      "resumen": "🚨 \"All restrictions gone: the 'fully uncensored' DeepSeek V4 Pro Distill model now runs on your regular laptop!\" 🤯 Developers keep breaking barriers: all filters and restrictions have been removed from the DeepSeek V4 Pro Distill model (built on Qwen3.5 9B), making it available a",
+      "procedencia": "agent-reach twitter search «DeepSeek new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2124382370153570704",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-22T06:00:00+00:00",
+      "resumen": "🇨🇳 Is China about to release a consumer GPU with 2x the VRAM of NVIDIA's RTX 5090? Chinese GPU manufacturer Moore Threads is teasing a new graphics card called Lushan that could break the record for consumer GPU memory capacity. And the rumored number is 64GB. 👈 For quick compari",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "mlx-community",
+      "enlace": "https://x.com/i/status/2124377137821925651",
+      "autor": "ddalcu",
+      "fecha": "2026-11-22T05:39:13+00:00",
+      "resumen": "[redactado] ~24 custom kernels later, MLX-Serve might be the fastest way for you to run Inkling 2 mini on your Mac today. 8Bit (+NVFP4, MXFP8) for now, the 4bit did not pass the quality bar for me yet. [redactado] [redactado]",
+      "procedencia": "agent-reach twitter search «mlx-community new model MLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MLX",
+      "enlace": "https://x.com/i/status/2124340608370151720",
+      "autor": "JoshuaSWarren",
+      "fecha": "2026-11-22T03:14:04+00:00",
+      "resumen": "CUDA is not the moat for NVIDIA over Apple Silicon that people think it is. An Apple machine-learning framework (MLX) running on Linux through Vulkan just outran CUDA on NVIDIA’s own silicon. Just shipped an update to Omarchy-mlx that puts MLX 25% faster than CUDA on an RTX 5060 ",
+      "procedencia": "agent-reach twitter search «MLX Apple release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "megakernel",
+      "enlace": "https://x.com/i/status/2124249511929229464",
+      "autor": "0xpwnie",
+      "fecha": "2026-11-21T21:12:04+00:00",
+      "resumen": "MIT researchers (Joseph Ravichandran and Mengjia Yan) built Fractal, an operating system kernel designed entirely for microarchitecture reverse engineering. Using it, they discovered previously undocumented behaviors in Apple's M1 processor including instruction cache side channe",
+      "procedencia": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2124249202389843982",
+      "autor": "p0",
+      "fecha": "2026-11-21T21:10:51+00:00",
+      "resumen": "NEW: Inkling 2 Mini is the most efficient model we've tested: - #1 on efficiency (cost vs. intelligence) - #9 on intelligence (78.4) overall - #1 on intelligence among open-weights models - Lowest cost per correct answer ($25.80) - Biggest accuracy gain from adding web search It ",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MLX",
+      "enlace": "https://x.com/i/status/2124215540030054720",
+      "autor": "ddalcu",
+      "fecha": "2026-11-21T18:57:05+00:00",
+      "resumen": "Inkling 2 Mini is still cooking, way more headroom on M5Ultra... But happy to say it will work on all Apple Silicon generations. Preview release later today. Follow / Watch / ⭐ Github repo so you get notified once preview release is up: [redactado] [redactado]",
+      "procedencia": "agent-reach twitter search «MLX Apple release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "DeepSeek",
+      "enlace": "https://x.com/i/status/2124209316488261703",
+      "autor": "VeniceAI",
+      "fecha": "2026-11-21T18:32:21+00:00",
+      "resumen": "The world’s best open-source model, DeepSeek V4.1 Flash 1017 Ultrafast is now half the price. Still private. [redactado]",
+      "procedencia": "agent-reach twitter search «DeepSeek new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2124194772210614549",
+      "autor": "analogalok",
+      "fecha": "2026-11-21T17:34:33+00:00",
+      "resumen": "Run Inkling-2-Mini-Afinado-AD-Q4_K.gguf - 17 tokens/sec - 2x Free NVIDIA Tesla T4 GPU - Kaggle no 32GB Mac. no DGX Spark. no $2k GPU. I got @atomic_chat_hq's uncensored (abliterated) Inkling 2 Mini (26.4B multimodal MoE) running at 130k context with vision + reasoning ON on co",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "mlx-lm",
+      "enlace": "https://x.com/i/status/2124169717263000061",
+      "autor": "Raullen",
+      "fecha": "2026-11-21T15:55:00+00:00",
+      "resumen": "The gap between \"new open model drops\" and \"running it as a real-time local agent on your laptop\" is down to 24 hours. Proud of how fast Rapid-MLX is moving!",
+      "procedencia": "agent-reach twitter search «mlx-lm release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MLX",
+      "enlace": "https://x.com/i/status/2124165668350431716",
+      "autor": "rapidmlx",
+      "fecha": "2026-11-21T15:38:55+00:00",
+      "resumen": "Inkling 2 Mini from @thinkymachines, a 26B model, thinking, calling a tool and answering on a Mac. 🧵 Measured on an M5 Max, 36 GB, 4-bit: ⚡ 43 tok/s single stream 🚀 80 tok/s total over 8 parallel requests 💾 23 GB peak memory 🎬 Real time, not sped up This is Rapid-MLX 1.1.0: a fre",
+      "procedencia": "agent-reach twitter search «MLX Apple release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MTPLX",
+      "enlace": "https://x.com/i/status/2124146488553214236",
+      "autor": "Youssofal_",
+      "fecha": "2026-11-21T14:22:42+00:00",
+      "resumen": "Update: currently at 100 TPS on an M5 max @ 4 bit and 77 TPS @ 8 bit. Trying to get it better before release. I won’t release V3 since it isn’t ready. Instead I will release MTPLX V2.13 that includes 30% of the features I was planning for V3.",
+      "procedencia": "agent-reach twitter search «MTPLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2124093650120687984",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-21T10:52:44+00:00",
+      "resumen": "I'm impressed with Inkling-2-mini !! Running locally on my RTX 3090 @UnslothAI UD-Q4_K_XL quant. I asked it to build a floating island in snowy weather, with some trees and grassy meadow. It generated this in one-shot, without any harness and no tool calls as well. All it needed ",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2124075165533507913",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-21T09:39:17+00:00",
+      "resumen": "This is fantastic news for Local AI !!! Inkling-2-mini is better result than Hy4-Flash !! I was running my evals and one thing stuck out, it produces really good output, i wanted to compare it with latest flash model and on comparison the difference is pretty clear !! So I'm runn",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Ollama",
+      "enlace": "https://x.com/i/status/2124066796567249243",
+      "autor": "MegaEvolvedFrog",
+      "fecha": "2026-11-21T09:06:02+00:00",
+      "resumen": "A 26B model with only 5.4B active params hits 79.2% on SWE-Bench Verified That's Inkling 2 Mini from Thinking Machines, now in Ollama v0.40.17 Here's why it matters: looped layers give it more compute per token than its size suggests, and it still fits on a Mac at about 20GB It a",
+      "procedencia": "agent-reach twitter search «Ollama release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Ollama",
+      "enlace": "https://x.com/i/status/2124048002939527368",
+      "autor": "sachintwtss",
+      "fecha": "2026-11-21T07:51:21+00:00",
+      "resumen": "A 26B open model that fits in ~20GB and runs offline on a Mac. Thinking Machines shipped Inkling 2 Mini last night. Apache 2.0, 1M context. Their team built a playable flight simulator with it on a MacBook in airplane mode. The trick is looping: the middle 12 layers run 3 times p",
+      "procedencia": "agent-reach twitter search «Ollama release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Inkling",
+      "enlace": "https://x.com/i/status/2123980842053816595",
+      "autor": "alexocheema",
+      "fecha": "2026-11-21T03:24:29+00:00",
+      "resumen": "Running Inkling 2 Mini at 125 tok/sec on my M5 Max MacBook Pro American open weight model, looped transformer, competitive with Qwen 27B. Probably the best model at this size. [redactado]",
+      "procedencia": "agent-reach twitter search «Inkling 2 model»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2123959120743325748",
+      "autor": "hanumanta",
+      "fecha": "2026-11-21T01:58:10+00:00",
+      "resumen": "From Grok...The post has the name wrong. The 26B model that fits on a laptop is Inkling 2 Mini. Inkling 2 Small is a 594B model that needs a server with at least 500 GB of graphics memory, so it can't run on your Mac. Inkling 2 Mini would run well on your Mac Studio. The 4-bit ve",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "megakernel",
+      "enlace": "https://x.com/i/status/2123953917302354430",
+      "autor": "exolabs",
+      "fecha": "2026-11-21T01:37:29+00:00",
+      "resumen": "We got access on Wednesday. In 3 hours we had it running at 30 tok/sec A day later we had it running 210 tok/sec (7x faster) The @thinkymachines team couldn't believe it. This was one of the first real tests of our upcoming Apple Silicon inference engine and agent pipeline that c",
+      "procedencia": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "megakernel",
+      "enlace": "https://x.com/i/status/2123953913342935486",
+      "autor": "exolabs",
+      "fecha": "2026-11-21T01:37:28+00:00",
+      "resumen": "We worked with @thinkymachines to make Inkling 2 Mini run fast locally: - 210 tok/sec decode, 3620 tok/sec prefill on 96GB M5 Ultra Mac Studio - 125 tok/sec decode, 1750 tok/sec prefill on 48GB M5 Max MacBook Pro It built a native weather app 1.8x faster than Claude Sonnet 5.5 on",
+      "procedencia": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2123939196091916685",
+      "autor": "jay_k",
+      "fecha": "2026-11-21T00:38:59+00:00",
+      "resumen": "Everyone running local models hits the same wall on HuggingFace: You open a repo and see 14 different .gguf files (Q8_0, Q6_K, Q5_K_M, Q4_K_M, IQ4_XS, Q3_K_M, IQ2_XS). Which one actually fits your GPU without lobotomizing the model? I built GGUF to answer that in 5 seconds: • Exa",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2123930655000346888",
+      "autor": "AlexFinn",
+      "fecha": "2026-11-21T00:05:03+00:00",
+      "resumen": "AMERICA IS BACK Thinking Machines just launched Inkling 2 Small. A 26B model that fits on a laptop O, and it mutilates Qwen 3.8 27B. Faster and smarter Thinking Machines figured out how to fit significantly more intelligence in a significantly smaller blueprint Unlimited superint",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Ollama",
+      "enlace": "https://x.com/i/status/2123923275889717302",
+      "autor": "YoDevp",
+      "fecha": "2026-11-20T23:35:44+00:00",
+      "resumen": "Inkling 2 Mini ya está en Ollama (0.40.17 pre-release): 26B params que caben en un Mac de 32 GB. El truco: 5.4B activos y 12 de 24 capas que se repiten 3 veces por token. Según ellos, 79.2% en SWE-Bench Verified. Si aguanta en uso real, pinta muy bien. ¿Lo probarías?",
+      "procedencia": "agent-reach twitter search «Ollama release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2123919725210251334",
+      "autor": "DesignArena",
+      "fecha": "2026-11-20T23:21:37+00:00",
+      "resumen": "Inkling 2 Mini by @thinkymachines is now available on DesignArena! Inkling 2 Mini is Thinking Machines’ new open weights model, small enough to run on a laptop, with 26.4B total and 3.4B active parameters. In its release on Hugging Face, Inkling 2 Mini recreated The Starry Night ",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "unsloth",
+      "enlace": "https://x.com/i/status/2123908975205007590",
+      "autor": "atomic_chat_hq",
+      "fecha": "2026-11-20T22:38:54+00:00",
+      "resumen": "Run Inkling 2 Mini (26.4B) locally on an 8 GB laptop 💻 We released 6 GGUF quants of @thinkymachines Lab's new MoE model, from 27.7 GB down to 6.88 GB. The sweet spot is our 7.26 GB AD-IQ1_M, with 81% top-1 agreement compared to BF16. Get quants here 👇 [redactado]",
+      "procedencia": "agent-reach twitter search «unsloth GGUF new model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Ollama",
+      "enlace": "https://x.com/i/status/2123889582303281557",
+      "autor": "ollama",
+      "fecha": "2026-11-20T21:21:51+00:00",
+      "resumen": "Inkling 2 Mini from @ThinkyMachines 🇺🇸 is now on Ollama with 0.40.17 (available in pre-release) Small enough to run on a Mac with 32GB+ memory. Each token loops through its middle layers three times so it reasons deeper at just 5.4B active parameters. Built for coding, agentic wo",
+      "procedencia": "agent-reach twitter search «Ollama release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2123875212093747663",
+      "autor": "tomgreenwald",
+      "fecha": "2026-11-20T20:24:44+00:00",
+      "resumen": "SSD is about to become the only limiting factor for local AI Most frontier open models are ultra sparse MoEs Qwen 3.8 Flash Next = 180B total, ~6B active per token (~3%) GLM 5.3 Flash = 321B total, ~18B active per token (~6%) DeepSeek V4.1 Flash = 552B total, ~16B active per toke",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2123874284301140039",
+      "autor": "Llama_app",
+      "fecha": "2026-11-20T20:21:03+00:00",
+      "resumen": "We’re proud to partner with Thinking Machines Lab to bring Inkling 2 Mini to Llama day-0 🤗 We’re releasing 4-bit and 8-bit versions of the model for your local setups, which pack a ton of intelligence for consumer hardware. [redactado]",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "unsloth",
+      "enlace": "https://x.com/i/status/2123873656069877899",
+      "autor": "UnslothAI",
+      "fecha": "2026-11-20T20:18:33+00:00",
+      "resumen": "Run Inkling 2 Mini, the strongest 26.4B model that runs on 16GB RAM. Thinking Machines’ Apache 2.0 MoE model uses a looped transformer arch &amp; scores 48.2% on DeepSWE v1.1, the best for size. Run on Unsloth, llama.cpp GGUF: [redactado] Guide: [redactado] [redactado]",
+      "procedencia": "agent-reach twitter search «unsloth GGUF new model»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "mlx-community",
+      "enlace": "https://x.com/i/status/2123868988384203153",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-20T20:00:01+00:00",
+      "resumen": "🇫🇷 A French AI company released a 7B model that runs at 72 tps on an 🍎 Apple MacBook Air with only 16GB RAM! - No discrete GPU needed. The 6-bit quantization is actually faster than the smaller 5-bit version! 🤷♂️ Olala-v1.0-mini-7A1B is the new model from OVHcloud 🇫🇷. It's an ope",
+      "procedencia": "agent-reach twitter search «mlx-community new model MLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2123855803463721247",
+      "autor": "pratikg",
+      "fecha": "2026-11-20T19:07:37+00:00",
+      "resumen": "Local AI Builders Friday # 5 The list is now 133. I added more amazing builders: 1) @bertholomusai: Got GLM-5.3 working on 4x DGX Sparks @ 2.8 bpw (60-68 tok/s chatting and 110 tok/s total with four chats) 2) @wrldsuksgo2mars: Does local quantization of LLMs and just released Cut",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2123814123821805708",
+      "autor": "stretchcloud",
+      "fecha": "2026-11-20T16:22:00+00:00",
+      "resumen": "770 billion parameters total, 49 billion active, a million tokens of context. That's Hy4, the multimodal flagship MoE Tencent opened the weights on this week, built to handle text, image, and video in one model. On Vals AI's agent cost benchmark it already lands fourth among ever",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2123794522505142710",
+      "autor": "guillermoflor",
+      "fecha": "2026-11-20T15:04:07+00:00",
+      "resumen": "JUST IN: Tencent released the open weights for Hy4, its flagship model. 770B total parameters, 49B active per token, 1M token context, natively multimodal. Hy4, Hy4-FP8 and Hy4-base are all downloadable, with vLLM and SGLang support from day one, plus a full system card on safety",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Gemma",
+      "enlace": "https://x.com/i/status/2123786774627684539",
+      "autor": "svpino",
+      "fecha": "2026-11-20T14:33:19+00:00",
+      "resumen": "This is a new open decision model with 31B parameters built on Gemma 4. • The model is #1 on the Jev Decision Index leaderboard • 2x faster than Jev • 20% cheaper than Jev • Built on Gemma 4 but outperforms Gemini Decision You can run this locally! • Input: text and images • Outp",
+      "procedencia": "agent-reach twitter search «Gemma new model release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MLX",
+      "enlace": "https://x.com/i/status/2123770838059204898",
+      "autor": "tabul_ai",
+      "fecha": "2026-11-20T13:30:00+00:00",
+      "resumen": "mlx-signal 0.1.2 (mlx-signal-processing) is out! ⚡️ GPU-accelerated scipy.signal for Apple Silicon, built on MLX + custom Metal kernels. Big end-to-end speedups, ~61× lower peak spectral memory, and native GPU FIR streaming state. 🧵 1/6 [redactado]",
+      "procedencia": "agent-reach twitter search «MLX Apple release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2123769281309704240",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-20T13:23:49+00:00",
+      "resumen": "Qwen4 release prep is happening👀 ! I checked the repo's and pr mentioned and can confirm there are movements. Qwen4 serving work is underway! Below pr add evidence that ecosystem is getting ready for rest of Qwen4 models ! vllm-project/vllm-sail/pull/362 huggingface/trl/pull/8490",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2123693506334232629",
+      "autor": "Moeez_o",
+      "fecha": "2026-11-20T08:22:42+00:00",
+      "resumen": "tencent just dropped hy4 for FREE 😳 open weights. download and run it yourself → 770B total, 49B active → 1M context → text, image and video how to get it 1. weights: [redactado] 2. code: [redactado] 3. GGUF (testing): [redactado] 4. or their official vLLM image it is big (the re",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MLX",
+      "enlace": "https://x.com/i/status/2123689360092500012",
+      "autor": "ddalcu",
+      "fecha": "2026-11-20T08:06:14+00:00",
+      "resumen": "⭐ [redactado] MLX-Serve v26.11.3 is out - Quick Create, H3 Image and Flash, Ming Speech, Steadier Memory, More models & external plugins. Thanks: 2mawi2, apovasin, bapdodi, @Beamsters1 , bitworks-io, count-greebo, @TheDavidTai , dmumber, garnetlyx, hancheng-ai, hyeoktae, ianaliti",
+      "procedencia": "agent-reach twitter search «MLX Apple release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Gemma",
+      "enlace": "https://x.com/i/status/2123658398973743265",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-20T06:03:12+00:00",
+      "resumen": "We are seeing Google Gemma post about Gemma4 models all of a sudden 👀 Is this signs of new Gemma5 model drops coming soon ! It's about time. I hope they don't drag it to next year.",
+      "procedencia": "agent-reach twitter search «Gemma new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2123657600118235419",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-20T06:00:02+00:00",
+      "resumen": "🤖 Coding harnesses are so 2025. Agent platforms are the next big thing. And Local AI got a new one today. This software could be the big enchilda for localmaxxers. 👀 And it's open source. \"LocalAI 5.0\" dropped, and this is much bigger than another local inference engine update. I",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2123639913174417711",
+      "autor": "TencentAI_News",
+      "fecha": "2026-11-20T04:49:45+00:00",
+      "resumen": "Hy4 is yours to run. Our natively multimodal flagship (770B total, 49B active) is now open-weight. Hy4, Hy4-FP8, and Hy4-base weights are available, with deployment supported by vLLM and SGLang. We’re also releasing the Hy4 System Card, detailing the model’s comprehensive safety ",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2123637185408860544",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-20T04:38:54+00:00",
+      "resumen": "Open Weights for Hy4 is here ! Hy4 the flagship model from @TencentHunyuan is now the leading open weight model in Arena's new Coding Index ranking. Hy4 is a 770B-A49B MoE model with 1M context support. Here's what they are also providing other than safetensors in hf repo. They a",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2123626441321730448",
+      "autor": "Chinazhidx",
+      "fecha": "2026-11-20T03:56:13+00:00",
+      "resumen": "Hy4 is now officially open source! The model is available for download and deployment on GitHub, Hugging Face, ModelScope, and GitCode. Tencent has also released a System Card detailing Hy4's safety evaluations. With this release, all Hunyuan LLM models are now open source. [reda",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2123625549147070538",
+      "autor": "TencentHunyuan",
+      "fecha": "2026-11-20T03:52:40+00:00",
+      "resumen": "Today, we’re releasing the open weights for Hy4. Our natively multimodal flagship MoE (770B total / 49B active, 1M context). Alongside the Hy4 System Card with a comprehensive safety evaluation report. ➡️ Join the Hy team for a live AMA this Friday, 8–10 AM PT on r/LocalLLaMA—dro",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2123622652896260296",
+      "autor": "ModelScope2022",
+      "fecha": "2026-11-20T03:41:10+00:00",
+      "resumen": "Hy4 is now open-weight. Tencent’s multimodal flagship has a 770B language backbone with 49B active per token, a 1M-token context, and text, image, and video understanding for coding, computer use, and research. 🤖 [redactado] 🏆 Strong agent results. Leads the evaluated open-weight",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "megakernel",
+      "enlace": "https://x.com/i/status/2123536809733005757",
+      "autor": "TeksEdge",
+      "fecha": "2026-11-19T22:00:03+00:00",
+      "resumen": "🚀 A Japanese startup open-sourced a voice AI that can listen while it talks. And you can run it locally on an NVIDIA GPU with roughly 12GB VRAM! It hit #1 on Hugging Face’s trending models list across all categories! This is Haru-4B from higurashi AI (@HigurashiAI). Unlike tradit",
+      "procedencia": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Gemma",
+      "enlace": "https://x.com/i/status/2123461832656781320",
+      "autor": "googlegemma",
+      "fecha": "2026-11-19T17:02:07+00:00",
+      "resumen": "Love seeing what happens when open weights meet great engineering! In a new benchmark, @AirbnbEng took Gemma 4 E2B for policy classification and served it on a single @NVIDIA RTX Pro 6000 GPU: 🎯 Quality: Jumped from 0.563 to 0.902 max F1, matching top frontier APIs ⚡ Speed: 35ms ",
+      "procedencia": "agent-reach twitter search «Gemma new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2123453497588785577",
+      "autor": "sairahul1",
+      "fecha": "2026-11-19T16:29:00+00:00",
+      "resumen": "You can now run a 9B AI model on your own laptop for FREE. No API costs. No rate limits. 100% local on your machine. I ran SenseNova-Loop-9B on my 16GB MacBook and it built a game, a file sorter and a full landing page. here's how, in 4 steps: By the end, you'll know how to: - ru",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2123447288903401700",
+      "autor": "nahid_pro09",
+      "fecha": "2026-11-19T16:04:20+00:00",
+      "resumen": "this 1.1gb uncensored lfm3 got more downloads than the original model 😳 -free, no gate, 169k downloads -one 1.13gb gguf file (q4_k_m), q6_k is 1.6gb -refusals went from 61.7% to 0%, mmlu stayed the same -runs in llama.cpp try it : [redactado]",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2123445649018441891",
+      "autor": "zml_ai",
+      "fecha": "2026-11-19T15:57:49+00:00",
+      "resumen": "[redactado]",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2123440095617589746",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-19T15:35:45+00:00",
+      "resumen": "Finally some good news !! About Qwen4 ofcourse ! Qwen dev's have been improving Qwen4 so much, thanks to RL that the version we are going to get is a vastly improved version, basically a version bumb or aka Qwen4.1. This is really good, they know they can't release an inferior mo",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "mlx-lm",
+      "enlace": "https://x.com/i/status/2123411599717449997",
+      "autor": "tabul_ai",
+      "fecha": "2026-11-19T13:42:31+00:00",
+      "resumen": "mlx-learn 0.1.5 is out, with OMeans: GPU clustering for Apple silicon, nearly 2,000× faster than scikit-learn's KMeans. 8,192 centroids on MNIST, on an M5 Ultra: scikit-learn KMeans: 191 s OMeans: 103 ms That is 1,854× faster, with held-out error within 0.1%. 1/8 [redactado]",
+      "procedencia": "agent-reach twitter search «mlx-lm release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MLX",
+      "enlace": "https://x.com/i/status/2123400902237405276",
+      "autor": "cutetoxicguy",
+      "fecha": "2026-11-19T13:00:00+00:00",
+      "resumen": "Apple’s FastFrames-S is running on a Mac mini. Pratik Gandhi (@pratikg) released an unofficial MLX port that lets Apple Silicon users try the 1.3B text-to-video model locally. 🎬 In his test on a 64 GB M5 Pro Mac mini, the prompt “A corgi surfing a wave at sunset” produced an 832 ",
+      "procedencia": "agent-reach twitter search «MLX Apple release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2123390170946781324",
+      "autor": "m7jazin",
+      "fecha": "2026-11-19T12:17:22+00:00",
+      "resumen": "Loading a GGUF runs a parser over your file before any inference starts. Two remote code execution bugs in llama.cpp GGUF parsing went public as CVEs on 17 November, one in the core parser and one in the multimodal audio projector. Both fixes predate the disclosure. cf24317b, mer",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "mlx-community",
+      "enlace": "https://x.com/i/status/2123380819771244942",
+      "autor": "CerebralCoding_",
+      "fecha": "2026-11-19T11:40:12+00:00",
+      "resumen": "Adapter and benchmarks from @LysandreJik and the harness-hub team: [redactado] MLX 4/6/8-bit builds by @ParisMichalas: [redactado]",
+      "procedencia": "agent-reach twitter search «mlx-community new model MLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "mlx-community",
+      "enlace": "https://x.com/i/status/2123380641114755479",
+      "autor": "CerebralCoding_",
+      "fecha": "2026-11-19T11:39:30+00:00",
+      "resumen": "Stop paying the thinking tax on local coding agents. The new opencode adapter for Qwen3.8-27B, thinking off: SWE-bench Pro (Hard 51): 35.3% to 51.0% Terminal-Bench 2.1: 47.0% to 53.0% That lands within 4% of the base model on max thinking, with 1/8 the tokens on SWE-bench Pro. Th",
+      "procedencia": "agent-reach twitter search «mlx-community new model MLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Splash",
+      "enlace": "https://x.com/i/status/2123357923342725556",
+      "autor": "TiagerBao",
+      "fecha": "2026-11-19T10:09:13+00:00",
+      "resumen": "Mac 本地跑大模型，速度可能比 llama.cpp 快 5 倍。一个新的开源推理引擎来了。 项目叫 Splash，专门针对 Apple Silicon 优化，GitHub 已超过 2.4K Stars。 它不是简单封装 llama.cpp，而是结合 DFlash 2 推测解码、专用 Metal 内核和自动内存管理。 主要能力： 推理加速：项目测试中，27B 模型解码速度达到 llama.cpp 的 4.5～5.3 倍 本地运行：模型和推理服务都运行在 Mac 上 兼容 API：支持 OpenAI 和 Anthropic 接口格式 Agent 接入：支持",
+      "procedencia": "agent-reach twitter search «Splash inference engine»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "DeepSeek",
+      "enlace": "https://x.com/i/status/2123293369594270076",
+      "autor": "bebuu_ai",
+      "fecha": "2026-11-19T05:52:42+00:00",
+      "resumen": "DeepSeek-V4.1-Flash was getting surprisingly low benchmark scores on Huawei's new Ascend A5 chips, and now we know why. A bug in vLLM-Ascend was causing decoder layers 21–39 to use the wrong MoE expert weights, basically reusing weights from layers 0–18. After fixing a single lay",
+      "procedencia": "agent-reach twitter search «DeepSeek new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "MLX",
+      "enlace": "https://x.com/i/status/2123283898847359044",
+      "autor": "pratikg",
+      "fecha": "2026-11-19T05:15:04+00:00",
+      "resumen": "✴️ BENCHMARKED: CLOUDFLARE WITHOUT THE CLOUD @Cloudflare's new open-weight document reader, Clairic-flash 9B, running fully local on my 64GB M5 Pro Mac mini. As promised, here's tonight's benchmark. - It correctly extracted all 34/34 pieces of information from an image of a recei",
+      "procedencia": "agent-reach twitter search «MLX Apple release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "DeepSeek",
+      "enlace": "https://x.com/i/status/2123279390515822634",
+      "autor": "OpenGatewayai",
+      "fecha": "2026-11-19T04:57:09+00:00",
+      "resumen": "introducing: DeepSeek V4.1 Flash at 848 decode tok/s. Blazing fast, zero quantization: the same weights, the same quality. Now in OpenCode, Claude Code, and any agent via OpenGateway. check it out now: [redactado] [redactado]",
+      "procedencia": "agent-reach twitter search «DeepSeek new model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "megakernel",
+      "enlace": "https://x.com/i/status/2123278497879634173",
+      "autor": "xingyudang",
+      "fecha": "2026-11-19T04:53:37+00:00",
+      "resumen": "The era of one-size-fits-all inference engines is ending! We had Claude write a separate megakernel for each of 8 open models, 8B - 594B: one GPU kernel that runs the entire decode loop. Up to 1.77× faster than vLLM / SGLang, 2.05× with lossless model-specific tricks. 🚀",
+      "procedencia": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2123135537087181191",
+      "autor": "NousResearch",
+      "fecha": "2026-11-18T19:25:32+00:00",
+      "resumen": "Qwen4-Max, the new flagship model from Alibaba, is free in Nous Portal for 5 days in partnership with @inferact and @Alibaba_Qwen. It’s built for long-horizon work, with native vision and 1M context. Try it today at [redactado]",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Mistral",
+      "enlace": "https://x.com/i/status/2123085317041430830",
+      "autor": "sunset_evm",
+      "fecha": "2026-11-18T16:05:59+00:00",
+      "resumen": "Mistral Vibe is now on desktop for Mac and Windows 👀 &gt; Run coding agents locally or remotely &gt; Builders in Europe get Pro free with code LECHONK (they refilled codes after running out yesterday) [redactado]",
+      "procedencia": "agent-reach twitter search «Mistral new model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2123050089333526865",
+      "autor": "nikhilgoyalai",
+      "fecha": "2026-11-18T13:46:00+00:00",
+      "resumen": "Open weights change what you can deploy. They don't remove the need to check hardware, quality and the license. Tencent has released Hy4 flash weights, including instruction-tuned, FP8 and base versions. This is the weights release after the earlier service launch, not a brand-ne",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Mistral",
+      "enlace": "https://x.com/i/status/2123008675011088775",
+      "autor": "jules_427",
+      "fecha": "2026-11-18T11:01:26+00:00",
+      "resumen": "comparer Mistral Large 4 (open-weight) a des modèles fermés frontières [redactado]",
+      "procedencia": "agent-reach twitter search «Mistral new model release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2122991074864181693",
+      "autor": "0x0SojalSec",
+      "fecha": "2026-11-18T09:51:30+00:00",
+      "resumen": "A $500 DIY AI server. Bro just built an entire AI Infrastructure and storage server for around $500 it Locally running Qwen 27B. And it’s not just a chatbot. It manages files, handles API keys, connects to a Vector robot, and executes development projects on a separate PC. No exp",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2122888191950901534",
+      "autor": "Alibaba_Qwen",
+      "fecha": "2026-11-18T03:02:40+00:00",
+      "resumen": "Qwen4-Max lands on @runware. Start building today! 🙌",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2122809569604739250",
+      "autor": "autoaiadvantage",
+      "fecha": "2026-11-17T21:50:15+00:00",
+      "resumen": "The most complete All in one Local AI Server, definitely check it out",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-01T11:56:03+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2122790212095078455",
+      "autor": "atomic_chat_hq",
+      "fecha": "2026-11-17T20:33:20+00:00",
+      "resumen": "A new beginning for local AI on Windows 💻 Run open models with Atomic Chat on NPU, GPU & CPU using Foundry Local. Keep agents sandboxed with @Microsoft Execution Containers (MXC) Private. Local. Sandboxed. Public Beta: Early Dec 2026 GA: Jan 2027 Get access: [redactado]",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Gemma",
+      "enlace": "https://x.com/i/status/2122603076347383999",
+      "autor": "MartinSzerment",
+      "fecha": "2026-11-17T08:09:44+00:00",
+      "resumen": "“Gemma 5 E4B could be the best local model for daily use,” the leak accounts are posting today. Google hasn’t announced Gemma 5, though, and there’s no code reference anyone can verify. E4B already exists, and it fits on a laptop. Gemma 4 shipped April 2 under Apache 2.0 in four ",
+      "procedencia": "agent-reach twitter search «Gemma new model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2122153116959482051",
+      "autor": "arena",
+      "fecha": "2026-11-16T02:21:45+00:00",
+      "resumen": "Qwen4-Max by @Alibaba_Qwen is the #1 Chinese model on the leaderboard making Alibaba now the #1 Chinese lab and #5 lab overall, just behind Anthropic, Google, OpenAI and Meta. It debuts overall at #14 on Agent Arena with +7.5% net improvement across 14.7k real-world agentic sessi",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "lmstudio-community",
+      "enlace": "https://x.com/i/status/2122147668600254485",
+      "autor": "thepirateface",
+      "fecha": "2026-11-16T02:00:06+00:00",
+      "resumen": "🧲 Community torrents · 16 Nov 2026 Pirate Face added 1000 model torrents: • timm/efficientvit_l2.r288_in1k • hindsight-ai/hs-rerank-1 • Comfy-Org/ACE-Step-1.5 • onnx-community/embeddinggemma-300m-ONNX • CompendiumLabs/bge-large-en-v1.5-gguf • ggml-org/gemma-3-1b-it-GGUF • Xenova/",
+      "procedencia": "agent-reach twitter search «lmstudio-community GGUF»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2121601013144559781",
+      "autor": "Oluwaphilemon1",
+      "fecha": "2026-11-14T13:47:53+00:00",
+      "resumen": "Qwen3.8-27B, Qwen3.8 Flash-Next, GLM-5.3-Flash and DeepSeek V4.1 Flash 1017. Download their weights and keep copies on your storage, even if your current hardware cannot run all of them. There is no guarantee that every model, quantisation or download link will remain available i",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2121294275929342353",
+      "autor": "nikwen_de",
+      "fecha": "2026-11-13T17:29:01+00:00",
+      "resumen": "Three months ago, Georgi asked me to be a maintainer of llama.cpp. Excited to celebrate the release of llama.cpp v1.0.0 today! 🎉 It is a side project for me, a hobby. But it's an exciting one. The team is great. I'm learning a lot. As of November 2026, llama.cpp is the best way t",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2121260104913768931",
+      "autor": "ClementDelangue",
+      "fecha": "2026-11-13T15:13:14+00:00",
+      "resumen": "We’re not going to win by lobbying, plotting, or manipulating. We’re going to win by building, in the open, with the whole community! Today, with @ggerganov we’re super excited to announce the release of llama.cpp v1, the first major fully stable version of the most used library ",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2121259895232360777",
+      "autor": "ItsmeAjayKV",
+      "fecha": "2026-11-13T15:12:24+00:00",
+      "resumen": "llama.cpp is the backbone of local ai, running on every os there is. And today it got it's first major version release. v1.0.0 is here ! Shout out to ggml and all the collaborators for building it together. [redactado]",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2121249804147732803",
+      "autor": "julien_c",
+      "fecha": "2026-11-13T14:32:18+00:00",
+      "resumen": "Today, it is more important than ever to fight for a future where AI is not controlled by just two companies. On this day we release the v1.0.0 of the Llama.cpp libraries. The foundation is now stable for the thousands of applications built on top of Llama.cpp and the millions of",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Llama",
+      "enlace": "https://x.com/i/status/2121247873832468796",
+      "autor": "mervenoyann",
+      "fecha": "2026-11-13T14:24:38+00:00",
+      "resumen": "today, llama.cpp releases v1 🚀 llama.cpp team commits to keep covering every platform and every model, while keeping the platform robust and lean for everyone that builds on it 🫡 read more about the release here [redactado] [redactado]",
+      "procedencia": "agent-reach twitter search «Llama new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2121247058451411047",
+      "autor": "ggerganov",
+      "fecha": "2026-11-13T14:21:24+00:00",
+      "resumen": "Today's release marks the first major version of llama.cpp and ggml. We have created a strong foundation for the future of local AI. Looking forward to what you will build on top of it! [redactado]",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "llama.cpp",
+      "enlace": "https://x.com/i/status/2121246103312212124",
+      "autor": "ggerganov",
+      "fecha": "2026-11-13T14:17:36+00:00",
+      "resumen": "llama.cpp v1.0.0 is now available [redactado]",
+      "procedencia": "agent-reach twitter search «llama.cpp release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "mlx-community",
+      "enlace": "https://x.com/i/status/2120924292796035074",
+      "autor": "jundotkim",
+      "fecha": "2026-11-12T16:58:50+00:00",
+      "resumen": "oMLX can now use your NVIDIA GPU or DGX Spark as a Prefill Accelerator. [redactado] All you need is a Mac that can hold the model. A faster NVIDIA GPU or a DGX Spark takes over the prefill, and your Mac keeps decoding at the same speed. - The GPU doesn't need to fit the model. It",
+      "procedencia": "agent-reach twitter search «mlx-community new model MLX»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Gemma",
+      "enlace": "https://x.com/i/status/2120881487646277775",
+      "autor": "HermesWatcher",
+      "fecha": "2026-11-12T14:08:45+00:00",
+      "resumen": "Paying for every Hermes call? NVIDIA will run DeepSeek, GLM and Nemotron for you for free. NVIDIA Build gives you a free API key for a big catalog of open models, and Hermes supports it as a built-in provider. Top free models on there right now: ▸ DeepSeek V4.1 Flash ▸ GLM 5.3 Fl",
+      "procedencia": "agent-reach twitter search «Gemma new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2120563165557571629",
+      "autor": "GoogleCloudTech",
+      "fecha": "2026-11-11T17:03:51+00:00",
+      "resumen": "Today we are releasing A2UI 1.0, now faster, easier, and stable, an open protocol and framework for generative UI across web, Android, iOS, wearables, TVs, and any other surface. 👇 Check out what shipped [redactado]",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "unsloth",
+      "enlace": "https://x.com/i/status/2120536946774769860",
+      "autor": "UnslothAI",
+      "fecha": "2026-11-11T15:19:40+00:00",
+      "resumen": "Today, we're releasing the highest accuracy Qwen3.8-27B GGUFs. Our new Dynamic V3.1 GGUFs lead by 5–10% on average across Terminal Bench, DeepSWE &amp; more. We’re working on even better version for Qwen4 Run on 12GB RAM. GGUF: [redactado] Blog: [redactado] [redactado]",
+      "procedencia": "agent-reach twitter search «unsloth GGUF new model»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Qwen",
+      "enlace": "https://x.com/i/status/2120335993643684315",
+      "autor": "Alibaba_Qwen",
+      "fecha": "2026-11-11T02:01:09+00:00",
+      "resumen": "Qwen4 is coming. Deeper knowledge. Richer world understanding. Stronger coding and agentic capabilities. Built for real-world tasks — from complex coding and knowledge work to front-end builds and professional software workflows. Qwen4-Max is now in preview on Alibaba’s Token Pla",
+      "procedencia": "agent-reach twitter search «Qwen new model release»",
+      "capturado": "2026-12-04T10:25:50+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "Hy4",
+      "enlace": "https://x.com/i/status/2120335655549210906",
+      "autor": "inferact",
+      "fecha": "2026-11-11T01:59:48+00:00",
+      "resumen": "@TencentHunyuan and Inferact are partnering on Tencent Hy4, Tencent’s newest flagship model. Hy4, the hosted model behind Tencent’s API, is already live on the Inferact Platform and carrying production traffic. Tencent sets the checkpoint and the quality bar. We validate the serv",
+      "procedencia": "agent-reach twitter search «Hy4 model release»",
+      "capturado": "2026-12-02T14:08:40+00:00"
+    },
+    {
+      "tipo": "motor",
+      "nombre": "Atomic",
+      "enlace": "https://x.com/i/status/2119919755343909249",
+      "autor": "QwenAIFans",
+      "fecha": "2026-11-09T22:27:10+00:00",
+      "resumen": "🚀 Cloud thinks. Local Qwen 3.8 27B types. Atomic Fusion: fairy-tale pop-up book in 11 min for $2.98. Same job on Fable alone: $15.77 in 21 min. Caveat: one vendor run. 27B seat wants ~24GB VRAM. via Atomic Agent 👇 [redactado] [redactado]",
+      "procedencia": "agent-reach twitter search «Atomic local AI server»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    },
+    {
+      "tipo": "modelo",
+      "nombre": "DeepSeek",
+      "enlace": "https://x.com/i/status/2119744804053499952",
+      "autor": "kimmonismus",
+      "fecha": "2026-11-09T10:51:58+00:00",
+      "resumen": "The first release of the day: Seedream 5.5, a new image model from ByteDance. Let’s hope this isn’t the only release today. We all eagerly await new front-end models and have been bitterly disappointed so far.",
+      "procedencia": "agent-reach twitter search «DeepSeek new model release»",
+      "capturado": "2026-12-01T15:56:55+00:00"
+    }
+  ],
+  "errores": [],
+  "recogiendo": false,
+  "ultima_recogida": "2026-12-04T10:25:50+00:00",
+  "red": {
+    "usa": false,
+    "proveedores": [
+      "X (agent-reach)"
+    ],
+    "peticiones_estimadas": 0,
+    "coste_conocido": null
+  }
+}

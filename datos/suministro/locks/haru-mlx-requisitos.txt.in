@@ -1,0 +1,7 @@
+mlx>=0.32
+tokenizers>=0.21,<1
+huggingface-hub>=0.26
+numpy>=1.26
+scipy>=1.13
+soundfile>=0.13
+websockets>=14

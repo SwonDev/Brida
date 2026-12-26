@@ -1,0 +1,1497 @@
+[
+  {
+    "id": "2a35a308",
+    "entrada": {
+      "origen": "civitai",
+      "modelo": "112902",
+      "version": "354657",
+      "archivo": "282807"
+    },
+    "resumen": {
+      "que": "112902",
+      "bytes": 6939220250
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado en DiscoTrabajo/AI/imagen/checkpoints/SDXL Lightning (estructura de carpetas de ComfyUI)",
+    "bytes_total": 6939220250,
+    "bytes_hechos": 6939220250,
+    "creado": 1796132578.8680089,
+    "actualizado": 1796133018.611337,
+    "pid": 28153,
+    "inicio": 7397713729618,
+    "archivo_destino": "/Volumes/DiscoTrabajo/AI/imagen/checkpoints/SDXL Lightning/DreamShaperXL_Turbo-Lightning.safetensors",
+    "ident": null
+  },
+  {
+    "id": "dc30953c",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mflux-community/flux2-klein-4b-mflux-q4",
+      "revision": "794cd159538149ad9830848508c31f0ea7088e58"
+    },
+    "resumen": {
+      "que": "mflux-community/flux2-klein-4b-mflux-q4",
+      "bytes": 4619702626
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/checkpoints/huggingface",
+    "bytes_total": 4619702626,
+    "bytes_hechos": 4619702626,
+    "creado": 1796132829.975081,
+    "actualizado": 1796133289.17645,
+    "pid": 28153,
+    "inicio": 7397713729618,
+    "ident": null
+  },
+  {
+    "id": "1cbbf98b",
+    "entrada": {
+      "origen": "civitai",
+      "modelo": "147759",
+      "version": "164821",
+      "archivo": "2037845"
+    },
+    "resumen": {
+      "que": "147759",
+      "bytes": 66864028
+    },
+    "estado": "fallido",
+    "mensaje": "Civitai rechazó la credencial o exige una (401) (Unauthorized)",
+    "bytes_total": 66864028,
+    "bytes_hechos": 0,
+    "creado": 1796209078.681047,
+    "actualizado": 1796209079.145914,
+    "pid": 43858,
+    "inicio": 8024105738572,
+    "archivo_destino": "/Volumes/DiscoTrabajo/AI/imagen/upscale_models/Upscaler/4x_foolhardy_Remacri.safetensors"
+  },
+  {
+    "id": "3c779942",
+    "entrada": {
+      "origen": "civitai",
+      "modelo": "229213",
+      "version": "383563",
+      "archivo": "307897"
+    },
+    "resumen": {
+      "que": "229213",
+      "bytes": 12223744
+    },
+    "estado": "fallido",
+    "mensaje": "Civitai rechazó la credencial o exige una (401) (Unauthorized)",
+    "bytes_total": 12223744,
+    "bytes_hechos": 0,
+    "creado": 1796209079.186815,
+    "actualizado": 1796209079.85232,
+    "pid": 58886,
+    "inicio": 8024117817305,
+    "archivo_destino": "/Volumes/DiscoTrabajo/AI/imagen/loras/SDXL 1.0/detailed_notrigger.safetensors"
+  },
+  {
+    "id": "44f0220b",
+    "entrada": {
+      "origen": "civitai",
+      "modelo": "2341949",
+      "version": "2634279",
+      "archivo": "2522213"
+    },
+    "resumen": {
+      "que": "2341949",
+      "bytes": 17888780
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado en DiscoTrabajo/AI/imagen/upscale_models/Upscaler (estructura de carpetas de ComfyUI)",
+    "bytes_total": 17888780,
+    "bytes_hechos": 17888780,
+    "creado": 1796209226.038786,
+    "actualizado": 1796209229.33808,
+    "pid": 34688,
+    "inicio": 8027642245028,
+    "archivo_destino": "/Volumes/DiscoTrabajo/AI/imagen/upscale_models/Upscaler/RealESRGAN_x4plus_anime_6B.safetensors",
+    "ident": null
+  },
+  {
+    "id": "ad2514de",
+    "entrada": {
+      "origen": "civitai",
+      "modelo": "122359",
+      "version": "135867",
+      "archivo": "99264"
+    },
+    "resumen": {
+      "que": "122359",
+      "bytes": 228452344
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado en DiscoTrabajo/AI/imagen/loras/SDXL 1.0 (estructura de carpetas de ComfyUI)",
+    "bytes_total": 228452344,
+    "bytes_hechos": 228452344,
+    "creado": 1796209226.858811,
+    "actualizado": 1796209242.03741,
+    "pid": 34688,
+    "inicio": 8027642245028,
+    "archivo_destino": "/Volumes/DiscoTrabajo/AI/imagen/loras/SDXL 1.0/add-detail-xl.safetensors",
+    "ident": null
+  },
+  {
+    "id": "53b825c7",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "4b53a35191437de05370da548e59aeabe2a5a09a",
+      "archivo": "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+    },
+    "resumen": {
+      "que": "Comfy-Org/MiniMax-H3",
+      "bytes": 20970379616
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/diffusion_models/huggingface",
+    "bytes_total": 20970379616,
+    "bytes_hechos": 20970379616,
+    "creado": 1796210810.9651132,
+    "actualizado": 1796211967.605022,
+    "pid": 25512,
+    "inicio": 8065680275915,
+    "ident": null
+  },
+  {
+    "id": "c924f771",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "4b53a35191437de05370da548e59aeabe2a5a09a",
+      "archivo": "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
+    },
+    "resumen": {
+      "que": "Comfy-Org/MiniMax-H3",
+      "bytes": 27141342152
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/text_encoders/huggingface",
+    "bytes_total": 27141342152,
+    "bytes_hechos": 27141342152,
+    "creado": 1796210811.4456162,
+    "actualizado": 1796213593.268814,
+    "pid": 25512,
+    "inicio": 8065680275915,
+    "ident": null
+  },
+  {
+    "id": "a2a6c2f2",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "4b53a35191437de05370da548e59aeabe2a5a09a",
+      "archivo": "vae/minimax_h3_video_vae_fp16.safetensors"
+    },
+    "resumen": {
+      "que": "Comfy-Org/MiniMax-H3",
+      "bytes": 5207808496
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/vae/huggingface",
+    "bytes_total": 5207808496,
+    "bytes_hechos": 5207808496,
+    "creado": 1796210811.9770691,
+    "actualizado": 1796213936.587955,
+    "pid": 25512,
+    "inicio": 8065680275915,
+    "ident": null
+  },
+  {
+    "id": "3b8c6f8c",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "4b53a35191437de05370da548e59aeabe2a5a09a",
+      "archivo": "vae/minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "resumen": {
+      "que": "Comfy-Org/MiniMax-H3",
+      "bytes": 605254808
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/vae/huggingface",
+    "bytes_total": 605254808,
+    "bytes_hechos": 605254808,
+    "creado": 1796210812.698842,
+    "actualizado": 1796214032.4705138,
+    "pid": 25512,
+    "inicio": 8065680275915,
+    "ident": null
+  },
+  {
+    "id": "fcba4f3e",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "4b53a35191437de05370da548e59aeabe2a5a09a",
+      "archivo": "loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+    },
+    "resumen": {
+      "que": "Comfy-Org/MiniMax-H3",
+      "bytes": 1956193000
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/loras/huggingface",
+    "bytes_total": 1956193000,
+    "bytes_hechos": 1956193000,
+    "creado": 1796210813.235163,
+    "actualizado": 1796214197.6385002,
+    "pid": 25512,
+    "inicio": 8065680275915,
+    "ident": null
+  },
+  {
+    "id": "cbe270a6",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Sentinel7/h3",
+      "revision": "1ee7a8cc20b86cfc15bda5817b4ce218ad171b74",
+      "archivo": "2840146/3228867/H3_Motion_BoosterV2.safetensors"
+    },
+    "resumen": {
+      "que": "Sentinel7/h3",
+      "bytes": 155110272
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/loras/huggingface; ficha de Civitai 2840146/3228867 (MiniMax H3)",
+    "bytes_total": 155110272,
+    "bytes_hechos": 155110272,
+    "creado": 1796210818.489496,
+    "actualizado": 1796214211.785386,
+    "pid": 25512,
+    "inicio": 8065680275915,
+    "ident": null
+  },
+  {
+    "id": "21ea7c93",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mlx-community/Kokoro-82M-bf16",
+      "revision": "a71e4d38b236d968966a2002c4c895dbd12b1c3c"
+    },
+    "resumen": {
+      "que": "mlx-community/Kokoro-82M-bf16",
+      "bytes": 355323319
+    },
+    "estado": "fallido",
+    "mensaje": "mlx-community/Kokoro-82M-bf16 no es un modelo de chat ni de imagen (es de voz)",
+    "bytes_total": 355323319,
+    "bytes_hechos": 0,
+    "creado": 1796213835.35645,
+    "actualizado": 1796214212.355419,
+    "pid": 25512,
+    "inicio": 8065680275915
+  },
+  {
+    "id": "0e0c83c0",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16",
+      "revision": "52f4770fd9726457eae3d3b6aa92047a25a10776"
+    },
+    "resumen": {
+      "que": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16",
+      "bytes": 4520194094
+    },
+    "estado": "fallido",
+    "mensaje": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16 no es un modelo de chat ni de imagen (es de voz)",
+    "bytes_total": 4520194094,
+    "bytes_hechos": 0,
+    "creado": 1796213836.198715,
+    "actualizado": 1796214212.949776,
+    "pid": 25512,
+    "inicio": 8065680275915
+  },
+  {
+    "id": "5f28aaee",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48"
+    },
+    "resumen": {
+      "que": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+      "bytes": 4544211220
+    },
+    "estado": "fallido",
+    "mensaje": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16 no es un modelo de chat ni de imagen (es de voz)",
+    "bytes_total": 4544211220,
+    "bytes_hechos": 0,
+    "creado": 1796213837.883745,
+    "actualizado": 1796214213.534772,
+    "pid": 25512,
+    "inicio": 8065680275915
+  },
+  {
+    "id": "573201db",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16",
+      "revision": "9977a0f5c0fce8472083af92957497118adc412b"
+    },
+    "resumen": {
+      "que": "mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16",
+      "bytes": 8885523434
+    },
+    "estado": "fallido",
+    "mensaje": "mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16 no es un modelo de chat ni de imagen (es de voz)",
+    "bytes_total": 8885523434,
+    "bytes_hechos": 0,
+    "creado": 1796213839.684093,
+    "actualizado": 1796214214.147259,
+    "pid": 25512,
+    "inicio": 8065680275915
+  },
+  {
+    "id": "c884fcbd",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mlx-community/whisper-large-v3-turbo",
+      "revision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb"
+    },
+    "resumen": {
+      "que": "mlx-community/whisper-large-v3-turbo",
+      "bytes": 1613978239
+    },
+    "estado": "fallido",
+    "mensaje": "mlx-community/whisper-large-v3-turbo no es un modelo de chat ni de imagen (es de voz)",
+    "bytes_total": 1613978239,
+    "bytes_hechos": 0,
+    "creado": 1796213841.9642508,
+    "actualizado": 1796214214.718441,
+    "pid": 25512,
+    "inicio": 8065680275915
+  },
+  {
+    "id": "197a09c0",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Plachta/Seed-VC",
+      "revision": "257283f9f41585055e8f858fba4fd044e5caed6e",
+      "para_motor": "seed-vc"
+    },
+    "resumen": {
+      "que": "Plachta/Seed-VC",
+      "bytes": 440312082
+    },
+    "estado": "fallido",
+    "mensaje": "faltan los patrones de archivos a descargar",
+    "bytes_total": 440312082,
+    "bytes_hechos": 0,
+    "creado": 1796214816.140673,
+    "actualizado": 1796214816.486895,
+    "pid": 50030,
+    "inicio": 8161804213740
+  },
+  {
+    "id": "f74d282d",
+    "entrada": {
+      "origen": "hf",
+      "repo": "funasr/campplus",
+      "revision": "e4b6ede7ce16997aff4ae69fbca1f0175e2afede",
+      "para_motor": "seed-vc"
+    },
+    "resumen": {
+      "que": "funasr/campplus",
+      "bytes": 28036335
+    },
+    "estado": "fallido",
+    "mensaje": "faltan los patrones de archivos a descargar",
+    "bytes_total": 28036335,
+    "bytes_hechos": 0,
+    "creado": 1796214816.606853,
+    "actualizado": 1796214816.9542022,
+    "pid": 46790,
+    "inicio": 8161815397997
+  },
+  {
+    "id": "8a275795",
+    "entrada": {
+      "origen": "hf",
+      "repo": "nvidia/bigvgan_v2_22khz_80band_256x",
+      "revision": "633ff708ed5b74903e86ff1298cf4a98e921c513",
+      "para_motor": "seed-vc"
+    },
+    "resumen": {
+      "que": "nvidia/bigvgan_v2_22khz_80band_256x",
+      "bytes": 449229576
+    },
+    "estado": "completado",
+    "mensaje": "pesos de seed-vc guardados y verificados (sha256) en la caché de HF de DiscoTrabajo",
+    "bytes_total": 449229576,
+    "bytes_hechos": 449229576,
+    "creado": 1796214817.090324,
+    "actualizado": 1796214844.741139,
+    "pid": 51469,
+    "inicio": 8161827001182,
+    "ident": null
+  },
+  {
+    "id": "0078a3b2",
+    "entrada": {
+      "origen": "hf",
+      "repo": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "para_motor": "seed-vc"
+    },
+    "resumen": {
+      "que": "openai/whisper-small",
+      "bytes": 971367937
+    },
+    "estado": "completado",
+    "mensaje": "pesos de seed-vc guardados y verificados (sha256) en la caché de HF de DiscoTrabajo",
+    "bytes_total": 971367937,
+    "bytes_hechos": 971367937,
+    "creado": 1796214817.570009,
+    "actualizado": 1796214903.204482,
+    "pid": 51469,
+    "inicio": 8161827001182,
+    "ident": null
+  },
+  {
+    "id": "091551d7",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mlx-community/MiniMax-Music3-mxfp8",
+      "revision": "d00a12c3c7f80eb66379dd02dd0f30ed0ce2d96e"
+    },
+    "resumen": {
+      "que": "mlx-community/MiniMax-Music3-mxfp8",
+      "bytes": 13868667908
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para mlx-audio en la caché de HF de DiscoTrabajo",
+    "bytes_total": 13868667908,
+    "bytes_hechos": 13868667908,
+    "creado": 1796215037.241942,
+    "actualizado": 1796215884.5687711,
+    "pid": 52345,
+    "inicio": 8167110635222,
+    "ident": null
+  },
+  {
+    "id": "353178c9",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mlx-community/Kokoro-82M-bf16",
+      "revision": "a71e4d38b236d968966a2002c4c895dbd12b1c3c"
+    },
+    "resumen": {
+      "que": "mlx-community/Kokoro-82M-bf16",
+      "bytes": 355323319
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para mlx-audio en la caché de HF de DiscoTrabajo",
+    "bytes_total": 355323319,
+    "bytes_hechos": 355323319,
+    "creado": 1796215485.345689,
+    "actualizado": 1796215921.686381,
+    "pid": 52345,
+    "inicio": 8167110635222,
+    "ident": null
+  },
+  {
+    "id": "bfb64510",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16",
+      "revision": "52f4770fd9726457eae3d3b6aa92047a25a10776"
+    },
+    "resumen": {
+      "que": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16",
+      "bytes": 4520194094
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para mlx-audio en la caché de HF de DiscoTrabajo",
+    "bytes_total": 4520194094,
+    "bytes_hechos": 4520194094,
+    "creado": 1796215486.2242649,
+    "actualizado": 1796216179.078061,
+    "pid": 52345,
+    "inicio": 8167110635222,
+    "ident": null
+  },
+  {
+    "id": "1ff3f513",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48"
+    },
+    "resumen": {
+      "que": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+      "bytes": 4544211220
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para mlx-audio en la caché de HF de DiscoTrabajo",
+    "bytes_total": 4544211220,
+    "bytes_hechos": 4544211220,
+    "creado": 1796215488.144115,
+    "actualizado": 1796216441.255278,
+    "pid": 52345,
+    "inicio": 8167110635222,
+    "ident": null
+  },
+  {
+    "id": "728b6df2",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16",
+      "revision": "9977a0f5c0fce8472083af92957497118adc412b"
+    },
+    "resumen": {
+      "que": "mlx-community/Voxtral-Mini-4B-Realtime-2602-fp16",
+      "bytes": 8885523434
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para mlx-audio en la caché de HF de DiscoTrabajo",
+    "bytes_total": 8885523434,
+    "bytes_hechos": 8885523434,
+    "creado": 1796215490.203716,
+    "actualizado": 1796216938.816973,
+    "pid": 52345,
+    "inicio": 8167110635222,
+    "ident": null
+  },
+  {
+    "id": "907d957d",
+    "entrada": {
+      "origen": "hf",
+      "repo": "mlx-community/whisper-large-v3-turbo",
+      "revision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb"
+    },
+    "resumen": {
+      "que": "mlx-community/whisper-large-v3-turbo",
+      "bytes": 1613978239
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para mlx-audio en la caché de HF de DiscoTrabajo",
+    "bytes_total": 1613978239,
+    "bytes_hechos": 1613978239,
+    "creado": 1796215492.1000462,
+    "actualizado": 1796216941.702076,
+    "pid": 52345,
+    "inicio": 8167110635222,
+    "ident": null
+  },
+  {
+    "id": "5662376f",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Plachta/Seed-VC",
+      "revision": "257283f9f41585055e8f858fba4fd044e5caed6e",
+      "para_motor": "seed-vc"
+    },
+    "resumen": {
+      "que": "Plachta/Seed-VC",
+      "bytes": 440312082
+    },
+    "estado": "completado",
+    "mensaje": "pesos de seed-vc guardados y verificados (sha256) en la caché de HF de DiscoTrabajo",
+    "bytes_total": 440312082,
+    "bytes_hechos": 440312082,
+    "creado": 1796216976.946899,
+    "actualizado": 1796217004.344668,
+    "pid": 59772,
+    "inicio": 8213663289647,
+    "ident": null
+  },
+  {
+    "id": "7ab6ee77",
+    "entrada": {
+      "origen": "hf",
+      "repo": "funasr/campplus",
+      "revision": "e4b6ede7ce16997aff4ae69fbca1f0175e2afede",
+      "para_motor": "seed-vc"
+    },
+    "resumen": {
+      "que": "funasr/campplus",
+      "bytes": 28036335
+    },
+    "estado": "completado",
+    "mensaje": "pesos de seed-vc guardados y verificados (sha256) en la caché de HF de DiscoTrabajo",
+    "bytes_total": 28036335,
+    "bytes_hechos": 28036335,
+    "creado": 1796216977.4554722,
+    "actualizado": 1796217006.8412108,
+    "pid": 59772,
+    "inicio": 8213663289647,
+    "ident": null
+  },
+  {
+    "id": "203224ae",
+    "entrada": {
+      "origen": "hf",
+      "repo": "speridlabs/idol",
+      "revision": "2731c2291fc65a797c5cb627a5e5526fc1490902",
+      "para_motor": "idol-sdk"
+    },
+    "resumen": {
+      "que": "speridlabs/idol",
+      "bytes": 3078981231
+    },
+    "estado": "completado",
+    "mensaje": "pesos de idol-sdk guardados y verificados (sha256) en la caché de HF de DiscoTrabajo",
+    "bytes_total": 3078981231,
+    "bytes_hechos": 3078981231,
+    "creado": 1796217330.618745,
+    "actualizado": 1796217520.168454,
+    "pid": 53726,
+    "inicio": 8222151385917,
+    "ident": null
+  },
+  {
+    "id": "fcc9e4ed",
+    "entrada": {
+      "origen": "hf",
+      "repo": "facebook/dinov3-vith16plus-pretrain-lvd1689m",
+      "revision": "c807c9eeea853df70aec4069e6f56b28ddc82acc",
+      "para_motor": "idol-sdk"
+    },
+    "resumen": {
+      "que": "facebook/dinov3-vith16plus-pretrain-lvd1689m",
+      "bytes": 3362434129
+    },
+    "estado": "completado",
+    "mensaje": "pesos de idol-sdk guardados y verificados (sha256) en la caché de HF de DiscoTrabajo",
+    "bytes_total": 3362434129,
+    "bytes_hechos": 3362434129,
+    "creado": 1796217331.1040902,
+    "actualizado": 1796217708.458896,
+    "pid": 53726,
+    "inicio": 8222151385917,
+    "ident": null
+  },
+  {
+    "id": "7535f169",
+    "entrada": {
+      "origen": "hf",
+      "repo": "black-forest-labs/FLUX.2-klein-4B",
+      "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+      "para_motor": "idol-sdk"
+    },
+    "resumen": {
+      "que": "black-forest-labs/FLUX.2-klein-4B",
+      "bytes": 168121699
+    },
+    "estado": "completado",
+    "mensaje": "pesos de idol-sdk guardados y verificados (sha256) en la caché de HF de DiscoTrabajo",
+    "bytes_total": 168121699,
+    "bytes_hechos": 168121699,
+    "creado": 1796217331.6637561,
+    "actualizado": 1796217720.810652,
+    "pid": 53726,
+    "inicio": 8222151385917,
+    "ident": null
+  },
+  {
+    "id": "ced2a414",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/YuE2",
+      "revision": "2f76ca75e6ee094169de899cc7fc99d6887e2196",
+      "archivo": "checkpoints/yue2_3b_int8_convrot.safetensors"
+    },
+    "resumen": {
+      "que": "Comfy-Org/YuE2",
+      "bytes": 3960938800
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/checkpoints/huggingface",
+    "bytes_total": 3960938800,
+    "bytes_hechos": 3960938800,
+    "creado": 1796217714.237762,
+    "actualizado": 1796217943.206602,
+    "pid": 53726,
+    "inicio": 8222151385917,
+    "ident": null
+  },
+  {
+    "id": "bb7abdb7",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/YuE2",
+      "revision": "2f76ca75e6ee094169de899cc7fc99d6887e2196",
+      "archivo": "audio_encoders/sheetsage2_bf16.safetensors"
+    },
+    "resumen": {
+      "que": "Comfy-Org/YuE2",
+      "bytes": 1386868122
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/audio_encoders/huggingface",
+    "bytes_total": 1386868122,
+    "bytes_hechos": 1386868122,
+    "creado": 1796217715.224084,
+    "actualizado": 1796218024.0472488,
+    "pid": 53726,
+    "inicio": 8222151385917,
+    "ident": null
+  },
+  {
+    "id": "b64af3cc",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/ACE-Step-1.5",
+      "revision": "371bb1680f8c88d8c1083f6ffb6330d3d55bff76",
+      "archivo": "checkpoints/ace_step_1.5_turbo_aio.safetensors"
+    },
+    "resumen": {
+      "que": "Comfy-Org/ACE-Step-1.5",
+      "bytes": 10025478736
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/checkpoints/huggingface",
+    "bytes_total": 10025478736,
+    "bytes_hechos": 10025478736,
+    "creado": 1796217716.264072,
+    "actualizado": 1796218593.026102,
+    "pid": 53726,
+    "inicio": 8222151385917,
+    "ident": null
+  },
+  {
+    "id": "6b0188ac",
+    "entrada": {
+      "origen": "hf",
+      "repo": "higurashi-ai/Haru-4B",
+      "revision": "8d6e83bcd3701a76fc27a764965665da1df7da78",
+      "para_motor": "haru-mlx"
+    },
+    "resumen": {
+      "que": "higurashi-ai/Haru-4B",
+      "bytes": 10560106066
+    },
+    "estado": "completado",
+    "mensaje": "pesos de haru-mlx guardados y verificados (sha256) en la caché de HF de DiscoTrabajo",
+    "bytes_total": 10560106066,
+    "bytes_hechos": 10560106066,
+    "creado": 1796218266.305378,
+    "actualizado": 1796219188.1298728,
+    "pid": 53726,
+    "inicio": 8222151385917,
+    "ident": null
+  },
+  {
+    "id": "946b72fe",
+    "entrada": {
+      "origen": "hf",
+      "repo": "bartowski/SmolLM2-135M-Instruct-GGUF",
+      "revision": "09816acd5d99df7be770d85ea30822623dab342c"
+    },
+    "resumen": {
+      "que": "bartowski/SmolLM2-135M-Instruct-GGUF",
+      "bytes": 144821399
+    },
+    "estado": "completado",
+    "mensaje": "smollm2-135m-instruct dado de alta con llamacpp (162.5 tok/s)",
+    "bytes_total": 144821399,
+    "bytes_hechos": 144821399,
+    "creado": 1796382421.2275252,
+    "actualizado": 1796383595.839843,
+    "pid": 42209,
+    "inicio": 8901122370481,
+    "ident": "smollm2-135m-instruct",
+    "revertido": false,
+    "anterior": null
+  },
+  {
+    "id": "9786e9c1",
+    "entrada": {
+      "origen": "civitai",
+      "modelo": "122359",
+      "version": "135867",
+      "archivo": "99264"
+    },
+    "resumen": {
+      "que": "122359",
+      "bytes": 228452344
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado en DiscoTrabajo/AI/imagen/loras/SDXL 1.0 (estructura de carpetas de ComfyUI)",
+    "bytes_total": 228452344,
+    "bytes_hechos": 228452344,
+    "creado": 1796382735.1139,
+    "actualizado": 1796382735.892462,
+    "pid": 35992,
+    "inicio": 8908655619856,
+    "archivo_destino": "/Volumes/DiscoTrabajo/AI/imagen/loras/SDXL 1.0/add-detail-xl.safetensors",
+    "ident": null
+  },
+  {
+    "id": "4a55404a",
+    "entrada": {
+      "origen": "civitai",
+      "modelo": "120723",
+      "version": "145907",
+      "archivo": "108044"
+    },
+    "resumen": {
+      "que": "120723",
+      "bytes": 93151000
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado en DiscoTrabajo/AI/imagen/loras/SDXL 1.0 (estructura de carpetas de ComfyUI)",
+    "bytes_total": 93151000,
+    "bytes_hechos": 93151000,
+    "creado": 1796382769.5221188,
+    "actualizado": 1796382776.642821,
+    "pid": 22118,
+    "inicio": 8909481399274,
+    "archivo_destino": "/Volumes/DiscoTrabajo/AI/imagen/loras/SDXL 1.0/DetailedEyes_V3.safetensors",
+    "ident": null
+  },
+  {
+    "id": "6053279a",
+    "entrada": {
+      "origen": "hf",
+      "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+      "para_motor": "llamacpp-prism"
+    },
+    "resumen": {
+      "que": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "bytes": 5993834848
+    },
+    "estado": "completado",
+    "mensaje": "pesos de llamacpp-prism guardados y verificados (sha256) en la caché de HF de DiscoTrabajo",
+    "bytes_total": 5993834848,
+    "bytes_hechos": 5993834848,
+    "creado": 1796384843.691149,
+    "actualizado": 1796385086.1686132,
+    "pid": 54060,
+    "inicio": 8959261253519,
+    "ident": null
+  },
+  {
+    "id": "98d5f014",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+      "archivo": "diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Qwen-Image-2.1",
+      "bytes": 7256783064
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/diffusion_models/huggingface",
+    "bytes_total": 7256783064,
+    "bytes_hechos": 7256783064,
+    "creado": 1796388711.3182878,
+    "actualizado": 1796389007.89049,
+    "pid": 41068,
+    "inicio": 9052083927667,
+    "ident": null
+  },
+  {
+    "id": "7d8e6e5a",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Qwen3-VL",
+      "revision": "02f0d3eefb59528799653d16735818801177ef1f",
+      "archivo": "text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+      "componente_comfyui": "text_encoders"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Qwen3-VL",
+      "bytes": 9350798360
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/text_encoders/huggingface",
+    "bytes_total": 9350798360,
+    "bytes_hechos": 9350798360,
+    "creado": 1796389053.2702699,
+    "actualizado": 1796389470.818101,
+    "pid": 22337,
+    "inicio": 9060290650624,
+    "ident": null
+  },
+  {
+    "id": "08ed63a9",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+      "archivo": "vae/qwen_image_2.1_vae_bf16.safetensors",
+      "componente_comfyui": "vae"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Qwen-Image-2.1",
+      "bytes": 675509688
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/vae/huggingface",
+    "bytes_total": 675509688,
+    "bytes_hechos": 675509688,
+    "creado": 1796389053.274683,
+    "actualizado": 1796389514.925844,
+    "pid": 22337,
+    "inicio": 9060290650624,
+    "ident": null
+  },
+  {
+    "id": "5e7e2c10",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+      "archivo": "loras/p_q_image_2.1_8_steps_v0.1_comfyui_bf16.safetensors",
+      "componente_comfyui": "loras"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Qwen-Image-2.1",
+      "bytes": 335621112
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/loras/huggingface",
+    "bytes_total": 335621112,
+    "bytes_hechos": 335621112,
+    "creado": 1796390977.353995,
+    "actualizado": 1796391009.281047,
+    "pid": 24381,
+    "inicio": 9106468508015,
+    "ident": null
+  },
+  {
+    "id": "10336692",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Krea-2",
+      "revision": "588feaf955b08b9ac4723eeb751752ab045dba71",
+      "archivo": "diffusion_models/krea2_turbo_int8_convrot.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Krea-2",
+      "bytes": 13492686496
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/diffusion_models/huggingface",
+    "bytes_total": 13492686496,
+    "bytes_hechos": 13492686496,
+    "creado": 1796391795.207597,
+    "actualizado": 1796392500.959331,
+    "pid": 43031,
+    "inicio": 9126096893975,
+    "ident": null
+  },
+  {
+    "id": "16dd9910",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Z-Image-Turbo",
+      "revision": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+      "archivo": "split_files/diffusion_models/z_image_turbo_bf16.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "Comfy-Org/z_image_turbo",
+      "bytes": 12309866400
+    },
+    "estado": "cancelado",
+    "mensaje": "cancelada (lo descargado se reaprovecha si la repites)",
+    "bytes_total": 12309866400,
+    "bytes_hechos": 0,
+    "creado": 1796391795.818623,
+    "actualizado": 1796392042.6400251
+  },
+  {
+    "id": "b18becf7",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Wan-2.2",
+      "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+      "archivo": "split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "bytes": 9999658848
+    },
+    "estado": "cancelado",
+    "mensaje": "cancelada (lo descargado se reaprovecha si la repites)",
+    "bytes_total": 9999658848,
+    "bytes_hechos": 0,
+    "creado": 1796391796.501591,
+    "actualizado": 1796392042.7131798
+  },
+  {
+    "id": "15a33cfb",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Wan-2.2",
+      "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+      "archivo": "split_files/diffusion_models/wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "bytes": 14293923632
+    },
+    "estado": "cancelado",
+    "mensaje": "cancelada (lo descargado se reaprovecha si la repites)",
+    "bytes_total": 14293923632,
+    "bytes_hechos": 0,
+    "creado": 1796391797.5569952,
+    "actualizado": 1796392042.786291
+  },
+  {
+    "id": "09b00024",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Flux-1-Krea-Dev",
+      "revision": "d9d7c421e64d3a80b16a79c0fdc9989bfdaa6f01",
+      "archivo": "split_files/diffusion_models/flux1-krea-dev_fp8_scaled.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "Comfy-Org/FLUX.1-Krea-dev_ComfyUI",
+      "bytes": 11904639672
+    },
+    "estado": "cancelado",
+    "mensaje": "cancelada (lo descargado se reaprovecha si la repites)",
+    "bytes_total": 11904639672,
+    "bytes_hechos": 0,
+    "creado": 1796391798.749398,
+    "actualizado": 1796392042.857288
+  },
+  {
+    "id": "3dde9c59",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Krea-2",
+      "revision": "588feaf955b08b9ac4723eeb751752ab045dba71",
+      "archivo": "text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+      "componente_comfyui": "text_encoders"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Krea-2",
+      "bytes": 5242467968
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/text_encoders/huggingface",
+    "bytes_total": 5242467968,
+    "bytes_hechos": 5242467968,
+    "creado": 1796392513.981995,
+    "actualizado": 1796392832.4946282,
+    "pid": 36822,
+    "inicio": 9143347307570,
+    "ident": null
+  },
+  {
+    "id": "9c253f55",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "archivo": "split_files/vae/qwen_image_vae.safetensors",
+      "componente_comfyui": "vae"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Qwen-Image_ComfyUI",
+      "bytes": 253806246
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/vae/huggingface",
+    "bytes_total": 253806246,
+    "bytes_hechos": 253806246,
+    "creado": 1796392513.9862862,
+    "actualizado": 1796392844.6011431,
+    "pid": 36822,
+    "inicio": 9143347307570,
+    "ident": null
+  },
+  {
+    "id": "3230bb93",
+    "entrada": {
+      "origen": "hf",
+      "repo": "black-forest-labs/flux-3-image-klein-comfy",
+      "revision": "09192d1abae1e57e1a2fcbc5b701cd1d9e2abd51",
+      "archivo": "diffusion_models/flux3-image-klein-base-int8-convrot.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "black-forest-labs/flux-3-image-klein-comfy",
+      "bytes": 5807427339
+    },
+    "estado": "fallido",
+    "mensaje": "Hugging Face deniega el acceso (403): puede ser un modelo restringido que exige aceptar sus condiciones con la cuenta vinculada",
+    "bytes_total": 5807427339,
+    "bytes_hechos": 0,
+    "creado": 1796392858.54272,
+    "actualizado": 1796392862.588512,
+    "pid": 42495,
+    "inicio": 9151616699715
+  },
+  {
+    "id": "cea64caa",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Z-Image-Turbo",
+      "revision": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+      "archivo": "split_files/diffusion_models/z_image_turbo_bf16.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "Comfy-Org/z_image_turbo",
+      "bytes": 12309866400
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/diffusion_models/huggingface",
+    "bytes_total": 12309866400,
+    "bytes_hechos": 12309866400,
+    "creado": 1796392874.271921,
+    "actualizado": 1796393703.39026,
+    "pid": 22960,
+    "inicio": 9151994198638,
+    "ident": null
+  },
+  {
+    "id": "d476462c",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Z-Image-Turbo",
+      "revision": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+      "archivo": "split_files/text_encoders/qwen_3_4b.safetensors",
+      "componente_comfyui": "text_encoders"
+    },
+    "resumen": {
+      "que": "Comfy-Org/z_image_turbo",
+      "bytes": 8044982048
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/text_encoders/huggingface",
+    "bytes_total": 8044982048,
+    "bytes_hechos": 8044982048,
+    "creado": 1796396029.841194,
+    "actualizado": 1796396402.702427,
+    "pid": 28974,
+    "inicio": 9227727693885,
+    "ident": null
+  },
+  {
+    "id": "b323ef68",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Z-Image-Turbo",
+      "revision": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+      "archivo": "split_files/vae/ae.safetensors",
+      "componente_comfyui": "vae"
+    },
+    "resumen": {
+      "que": "Comfy-Org/z_image_turbo",
+      "bytes": 335304388
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/vae/huggingface",
+    "bytes_total": 335304388,
+    "bytes_hechos": 335304388,
+    "creado": 1796396029.846686,
+    "actualizado": 1796396428.309674,
+    "pid": 28974,
+    "inicio": 9227727693885,
+    "ident": null
+  },
+  {
+    "id": "d7afacb0",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Wan-2.2",
+      "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+      "archivo": "split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "bytes": 9999658848
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/diffusion_models/huggingface",
+    "bytes_total": 9999658848,
+    "bytes_hechos": 9999658848,
+    "creado": 1796396441.442842,
+    "actualizado": 1796396944.06773,
+    "pid": 21578,
+    "inicio": 9237606079640,
+    "ident": null
+  },
+  {
+    "id": "fa5537d2",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Wan-2.1",
+      "revision": "d6258323e18f14c60d37899da97ca555f3118259",
+      "archivo": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "componente_comfyui": "text_encoders"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "bytes": 6735906897
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/text_encoders/huggingface",
+    "bytes_total": 6735906897,
+    "bytes_hechos": 6735906897,
+    "creado": 1796396966.471435,
+    "actualizado": 1796397253.653188,
+    "pid": 52810,
+    "inicio": 9250206793954,
+    "ident": null
+  },
+  {
+    "id": "2a6154f1",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Wan-2.2",
+      "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+      "archivo": "split_files/vae/wan2.2_vae.safetensors",
+      "componente_comfyui": "vae"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "bytes": 1409400960
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/vae/huggingface",
+    "bytes_total": 1409400960,
+    "bytes_hechos": 1409400960,
+    "creado": 1796396966.47559,
+    "actualizado": 1796397322.432429,
+    "pid": 52810,
+    "inicio": 9250206793954,
+    "ident": null
+  },
+  {
+    "id": "82efeab6",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Wan-2.2",
+      "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+      "archivo": "split_files/diffusion_models/wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "bytes": 14293923632
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/diffusion_models/huggingface",
+    "bytes_total": 14293923632,
+    "bytes_hechos": 14293923632,
+    "creado": 1796397332.1760151,
+    "actualizado": 1796397966.408702,
+    "pid": 32687,
+    "inicio": 9258983673253,
+    "ident": null
+  },
+  {
+    "id": "58593f7b",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Wan-2.2",
+      "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+      "archivo": "split_files/diffusion_models/wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "bytes": 14293923632
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/diffusion_models/huggingface",
+    "bytes_total": 14293923632,
+    "bytes_hechos": 14293923632,
+    "creado": 1796397992.211432,
+    "actualizado": 1796398627.8025842,
+    "pid": 36819,
+    "inicio": 9274824548261,
+    "ident": null
+  },
+  {
+    "id": "a6b61bbe",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Wan-2.1",
+      "revision": "d6258323e18f14c60d37899da97ca555f3118259",
+      "archivo": "split_files/vae/wan_2.1_vae.safetensors",
+      "componente_comfyui": "vae"
+    },
+    "resumen": {
+      "que": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "bytes": 253815318
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/vae/huggingface",
+    "bytes_total": 253815318,
+    "bytes_hechos": 253815318,
+    "creado": 1796397992.216508,
+    "actualizado": 1796398650.95004,
+    "pid": 36819,
+    "inicio": 9274824548261,
+    "ident": null
+  },
+  {
+    "id": "07c1bfcc",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Flux-1-Krea-Dev",
+      "revision": "d9d7c421e64d3a80b16a79c0fdc9989bfdaa6f01",
+      "archivo": "split_files/diffusion_models/flux1-krea-dev_fp8_scaled.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "Comfy-Org/FLUX.1-Krea-dev_ComfyUI",
+      "bytes": 11904639672
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/diffusion_models/huggingface",
+    "bytes_total": 11904639672,
+    "bytes_hechos": 11904639672,
+    "creado": 1796398662.648727,
+    "actualizado": 1796399288.041742,
+    "pid": 55479,
+    "inicio": 9290914920181,
+    "ident": null
+  },
+  {
+    "id": "78d88d43",
+    "entrada": {
+      "origen": "hf",
+      "repo": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "archivo": "clip_l.safetensors",
+      "componente_comfyui": "text_encoders"
+    },
+    "resumen": {
+      "que": "comfyanonymous/flux_text_encoders",
+      "bytes": 246144152
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/text_encoders/huggingface",
+    "bytes_total": 246144152,
+    "bytes_hechos": 246144152,
+    "creado": 1796399305.598454,
+    "actualizado": 1796399320.375205,
+    "pid": 26116,
+    "inicio": 9306345758202,
+    "ident": null
+  },
+  {
+    "id": "bcd948aa",
+    "entrada": {
+      "origen": "hf",
+      "repo": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "archivo": "t5xxl_fp16.safetensors",
+      "componente_comfyui": "text_encoders"
+    },
+    "resumen": {
+      "que": "comfyanonymous/flux_text_encoders",
+      "bytes": 9787841024
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/text_encoders/huggingface",
+    "bytes_total": 9787841024,
+    "bytes_hechos": 9787841024,
+    "creado": 1796399305.602852,
+    "actualizado": 1796399858.282469,
+    "pid": 26116,
+    "inicio": 9306345758202,
+    "ident": null
+  },
+  {
+    "id": "8d43270f",
+    "entrada": {
+      "origen": "hf",
+      "repo": "black-forest-labs/flux-3-image-klein-comfy",
+      "revision": "09192d1abae1e57e1a2fcbc5b701cd1d9e2abd51",
+      "archivo": "diffusion_models/flux3-image-klein-base-int8-convrot.safetensors",
+      "componente_comfyui": "diffusion_models"
+    },
+    "resumen": {
+      "que": "black-forest-labs/flux-3-image-klein-comfy",
+      "bytes": 5807427339
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/diffusion_models/huggingface",
+    "bytes_total": 5807427339,
+    "bytes_hechos": 5807427339,
+    "creado": 1796399814.812323,
+    "actualizado": 1796400116.400081,
+    "pid": 26116,
+    "inicio": 9306345758202,
+    "ident": null
+  },
+  {
+    "id": "b45a6726",
+    "entrada": {
+      "origen": "hf",
+      "repo": "black-forest-labs/flux-3-image-klein-comfy",
+      "revision": "09192d1abae1e57e1a2fcbc5b701cd1d9e2abd51",
+      "archivo": "text_encoders/qwen3vl_4b_int8_convrot.safetensors",
+      "componente_comfyui": "text_encoders"
+    },
+    "resumen": {
+      "que": "black-forest-labs/flux-3-image-klein-comfy",
+      "bytes": 4858559240
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/text_encoders/huggingface",
+    "bytes_total": 4858559240,
+    "bytes_hechos": 4858559240,
+    "creado": 1796400123.1920698,
+    "actualizado": 1796400584.132139,
+    "pid": 58759,
+    "inicio": 9325967782588,
+    "ident": null
+  },
+  {
+    "id": "0ba774ed",
+    "entrada": {
+      "origen": "hf",
+      "repo": "Comfy-Org/Flux-2-Dev",
+      "revision": "9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7",
+      "archivo": "split_files/vae/flux2-vae.safetensors",
+      "componente_comfyui": "vae"
+    },
+    "resumen": {
+      "que": "Comfy-Org/flux2-dev",
+      "bytes": 336213556
+    },
+    "estado": "completado",
+    "mensaje": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/vae/huggingface",
+    "bytes_total": 336213556,
+    "bytes_hechos": 336213556,
+    "creado": 1796400123.1959748,
+    "actualizado": 1796400615.535041,
+    "pid": 58759,
+    "inicio": 9325967782588,
+    "ident": null
+  },
+  {
+    "id": "92a21b32",
+    "entrada": {
+      "origen": "hf",
+      "repo": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09"
+    },
+    "resumen": {
+      "que": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "bytes": 84526050327
+    },
+    "estado": "descargando",
+    "mensaje": "descargando ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "bytes_total": 84526050327,
+    "bytes_hechos": 12482248704,
+    "creado": 1796402074.1287339,
+    "actualizado": 1796402676.3824582,
+    "pid": 36075,
+    "inicio": 9372789990471
+  }
+]

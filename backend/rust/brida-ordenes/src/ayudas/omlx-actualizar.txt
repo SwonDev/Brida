@@ -1,0 +1,11 @@
+oMLX: el actualizador legado queda retirado. La vía real es motores-registro-actualizar, que gestiona la rueda del
+registro (canal «última estable verificada»: sha256 publicado, instalación por etapas, prueba de humo y avance de la
+verificada solo si pasa; sin descargar la app). Este script solo delega:
+  --estado    muestra la versión activa del registro (solo lectura);
+  --verificar comprueba, sin cambiar nada, que la versión activa existe y es ejecutable; informa su última prueba
+              anotada y si hay una versión nueva publicada. Sale con 0 si la instalación es válida, o con 1;
+  --volver    prepara la vuelta atrás con el flujo: se confirma en la app, nada cambia por sí solo;
+  sin opciones: delega en motores-registro-actualizar, que actualiza todos los motores del registro.
+El árbol del actualizador antiguo (<almacenamiento>/runtimes/omlx) no se toca desde aquí: se retira cuando su línea de
+harness-mantenimiento desaparezca, y el registro usa su propia carpeta (<almacenamiento>/runtimes/omlx-registro).
+Uso: omlx-actualizar [--estado | --volver | --verificar]

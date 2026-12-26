@@ -1,0 +1,2075 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Control sencillo de TODOS los modelos locales de este Mac (lo usa el menú de la barra).
+
+  modelos-control estado              JSON: cada modelo del catálogo, su estado y su RAM
+  modelos-control cargar <modelo>     enciende un modelo con servidor propio (motor «externo»)
+  modelos-control cargar <modelo> --apagando <otro>…   apaga antes esos, si hacen falta para que quepa
+  modelos-control descargar <modelo>  lo suelta de todos los gestores o apaga su servidor
+  modelos-control cerrar <pid>        cierra un servidor de modelos suelto (residuo)
+  modelos-control soltar <instancia>  un harness se cierra: suelta lo suyo y apaga lo que nadie use
+  modelos-control liberar --todos     suelta todos los modelos y cierra los residuos (explícito)
+  modelos-control reposo [min]        apaga los servidores propios sin uso en <min> min (def. 30)
+  modelos-control motor <modelo> <m>  cambia el motor de un modelo con varios (p. ej. Hy4: omlx o llamacpp)
+  modelos-control puerto <modelo> <puerto|auto> fija o libera el puerto compartido
+  modelos-control puerto rango <inicio> <fin> cambia el rango automático de puertos
+  modelos-control activar <repo>      da de alta un modelo detectado en la caché de HF (p. ej. org/nombre)
+  modelos-control ignorar <repo>      no vuelve a proponer ese modelo detectado
+  modelos-control sincronizar         busca modelos nuevos o borrados ahora y lo propaga a todo
+  modelos-control reparar             la pasada del vigilante ahora (cuelgues, huérfanos, catálogo…)
+  modelos-control reparar-rutas --json            diagnostica y repara las rutas muertas de runtimes y datos
+  modelos-control reparar-rutas --solo-diagnostico --json   solo diagnostica; no escribe nada
+  modelos-control actualizar-motores  busca e instala ya versiones nuevas de los motores (en segundo plano)
+  modelos-control motores-reconciliar estado --json  deseados y estado de cada motor (solo lectura, sin red)
+  modelos-control actualizar-verificable <motor> [--si] [--raiz <ruta>]  plan o ciclo verificable; con --si ejecuta y exige la raíz resuelta
+  modelos-control cua-driver estado|instalar|actualizar|reparar|retirar --json  componente Cua Driver (copia propia de Brida)
+  modelos-control traduccion listar --json          catálogo de paquetes de traducción y su estado
+  modelos-control traduccion instalar <id> --json   plan con licencias, bytes, hash y pivote (sin descargar)
+  modelos-control traduccion instalar <id> --json-stdin  instala con {"consentimiento":true}
+  modelos-control traduccion reparar <id> --json-stdin   reintenta la misma revisión
+  modelos-control traduccion cancelar <id> --json         limpia solo el staging
+  modelos-control traduccion traducir --json-stdin        traduce un texto con el paquete activo
+  modelos-control listas-bloqueo estado --json        estado de las listas de bloqueo del navegador (solo lectura)
+  modelos-control listas-bloqueo actualizar --json    descarga, verifica y convierte las listas fijadas ahora
+  modelos-control listas-bloqueo activar <id> <versión> --compilada <identificador> --json  activa la candidata que la app compiló con WebKit
+  modelos-control inkling on|off      atajo de compatibilidad para Inkling 2 Mini
+  modelos-control describir-imagen <ruta> --json  describe una imagen con mlx-vlm (sin red, offline)
+
+Lo que hay en el menú sale del catálogo (~/.minimax/modelos-locales.json, lo genera
+mcode-catalogo escaneando la raíz de datos): un modelo nuevo aparece solo. El motor y los
+puertos los decide el catálogo/gestor; aquí no se fija nada a mano.
+- Motor «externo» (p. ej. Inkling con oMLX): servidor dedicado y compartido, LaunchAgent
+  `servicio`, se carga/descarga desde el menú o bajo demanda.
+- llama.cpp / MLX: cada harness lo carga en su instancia de mcode-servidor al usarlo y lo
+  suelta al quedar inactivo; desde el menú se puede descargar.
+
+Con -h, --help o help se muestra esta ayuda sin ejecutar nada; una opción desconocida
+también la muestra y sale con 2. `liberar` exige --todos: nunca libera todo por defecto.
+"""
+from __future__ import annotations
+
+import contextlib
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import time
+
+sys.dont_write_bytecode = True   # un .pyc dentro de Brida.app invalida su firma
+
+H = os.path.expanduser("~")
+# Arranque ligero: urllib.request (12,8 ms) y plistlib (3,2 ms) se importan solo en las funciones que
+# los usan, y las cifras del sistema salen de libproc/sysctl sin procesos.
+
+
+def _biblioteca() -> str:
+    """El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+    `GESTOR_LIB` manda: borradores y pruebas aíslan el paquete con ella."""
+    propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.environ.get("GESTOR_LIB"):
+        return os.environ["GESTOR_LIB"]
+    return propia if os.path.isdir(os.path.join(propia, "gestor_modelos")) else f"{H}/.local/lib"
+
+
+LIB = _biblioteca()
+sys.path.insert(0, LIB)
+try:
+    from gestor_modelos import procesos as _proc
+except Exception:   # sin el paquete, el comportamiento de antes
+    _proc = None
+# Estado del menú y ayudantes del catálogo: viven en el paquete para compartirlos con el resto de órdenes
+# y con las pruebas. Mismos nombres, así `mc.catalogo()` etc. siguen funcionando.
+from gestor_modelos import rutas as _rutas  # noqa: E402
+from gestor_modelos import cantidades, modalidades, panel, registro_puertos, servicio_launchd  # noqa: E402
+from gestor_modelos import util as _util  # noqa: E402
+from gestor_modelos.tabla_procesos import ruta_lsof, salida_ps  # noqa: E402
+from gestor_modelos.argumentos import puerta_rust, revisar  # noqa: E402
+from gestor_modelos.estado import (  # noqa: E402
+    ETIQUETAS_RAZONAMIENTO, PIDS_MENU, TAMANOS, VIGILANTE_JSON, _json_local, _pids_de, catalogo,
+    estado_menu, instancias, niveles_razonamiento, nombre_bonito, nombre_dicho, nombre_harness, nombre_visible, opciones_contexto)
+UID = os.getuid()
+CATALOGO = f"{H}/.minimax/modelos-locales.json"
+# Procesos que son servidores de modelos (por nombre de proceso o línea de órdenes).
+PATRON_SERVIDOR = re.compile(r"(llama-server|omlx-server|omlx serve|mlx_lm\.server|mlx_vlm\.server|"
+                             r"mlx-server-wrapper|mlx-serve|qwg serve|strata serve|mtplx serve|mtplx\.server|"
+                             r"sd-server|adaptador_ollama\.py|adaptador_generico\.py|mkserve|lanzador_megakernel\.py|adaptador_nanoattention\.py|nano session|mirai-aarch64-apple-darwin server)")
+
+
+
+
+
+
+
+
+def get(url: str, timeout: float = 2.0, *, tarda: bool = False):
+    """El JSON de esa dirección, o None. Con `tarda`, el que escucha y no contesta a tiempo lanza `TimeoutError`."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as r:
+            return json.load(r)
+    except Exception as error:
+        if tarda and _util.tarda(error):
+            raise TimeoutError(url) from error
+        return None
+
+
+def post(url: str, timeout: float = 60.0):
+    import urllib.request
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=b"", headers={"Content-Type": "application/json"},
+                                                           method="POST"), timeout=timeout) as r:
+            return json.load(r)
+    except Exception as e:
+        return {"error": str(e)}
+
+
+def wired_gib() -> float:
+    if _proc and (w := _proc.wired_gib()) is not None:
+        return w
+    out = subprocess.run(["vm_stat"], capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"}).stdout
+    pag = int(re.search(r"page size of (\d+)", out).group(1))
+    return round(int(re.search(r"Pages wired down:\s+(\d+)", out).group(1)) * pag / 1024**3, 1)
+
+
+def ram_total_gib() -> int:
+    if _proc and _proc.ram_total_gib():
+        return _proc.ram_total_gib()
+    return int(int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout) / 1024**3)
+
+
+def huella_gib(pid: int) -> float | None:
+    """Memoria física real (incluye los buffers de Metal, que el RSS no cuenta)."""
+    if _proc and (g := _proc.huella_gib(pid)) is not None:
+        return g
+    try:
+        out = subprocess.run(["footprint", "-p", str(pid)], capture_output=True, text=True, timeout=5).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    m = re.search(r"phys_footprint:\s+([\d.]+)\s*(KB|MB|GB)", out)
+    if not m:
+        return None
+    return round(float(m.group(1)) / {"KB": 1024**2, "MB": 1024, "GB": 1}[m.group(2)], 1)
+
+
+# Órdenes que solo MENCIONAN un motor (una terminal con un bucle, `tail -f mlx-serve.log`, un
+# `python -c` de prueba): no son servidores aunque el patrón coincida.
+NO_SERVIDORES = {"zsh", "bash", "sh", "fish", "tail", "less", "more", "cat", "grep", "rg", "tg", "awk",
+                 "sed", "vim", "nvim", "nano", "login", "sudo", "timeout", "nice", "caffeinate"}
+
+
+def no_es_servidor(orden: str) -> bool:
+    partes = orden.split()
+    if os.path.basename(partes[0]).lstrip("-") in NO_SERVIDORES:
+        return True
+    return re.match(r"\S*python[\d.]*$", os.path.basename(partes[0]), re.I) is not None and "-c" in partes[1:3]
+
+
+def servidores() -> list[dict]:
+    """Todos los procesos que sirven modelos, con su RAM y sus puertos."""
+    ps = salida_ps(["ps", "-axo", "pid=,rss=,command="])
+    procs = {}
+    for linea in ps.splitlines():
+        c = linea.strip().split(None, 2)
+        if len(c) == 3 and PATRON_SERVIDOR.search(c[2]) and "modelos-control" not in c[2] \
+                and not no_es_servidor(c[2]):
+            procs[int(c[0])] = {"pid": int(c[0]), "ram_gib": round(int(c[1]) / 1024**2, 1),
+                                "orden": c[2][:160], "puertos": []}
+    for pr in procs.values():
+        h = huella_gib(pr["pid"])
+        if h is not None:
+            pr["ram_gib"] = max(pr["ram_gib"], h)
+    if procs:
+        ls = salida_ps([ruta_lsof(), "-nP", "-a", "-p", ",".join(map(str, procs)), "-iTCP", "-sTCP:LISTEN"])
+        for linea in ls.splitlines()[1:]:
+            c = linea.split()
+            m = re.search(r":(\d+)$", c[8]) if len(c) > 8 else None
+            if m and int(c[1]) in procs:
+                procs[int(c[1])]["puertos"].append(int(m.group(1)))
+    return list(procs.values())
+
+
+def servicio_activo(spec: dict) -> bool:
+    ruta = modalidades.ruta_salud(spec.get("motor"))   # uzu no tiene /health
+    return bool(spec.get("puerto")) and get(f"http://127.0.0.1:{spec['puerto']}{ruta}") is not None
+
+
+def ocupado(spec: dict) -> bool:
+    """Si algún hueco de `/slots` está procesando, o no se sabe porque no contesta a tiempo."""
+    try:
+        slots = get(f"http://127.0.0.1:{spec['puerto']}/slots", tarda=True) if spec.get("puerto") else None
+    except TimeoutError:
+        return True
+    return isinstance(slots, list) and any(isinstance(s, dict) and s.get("is_processing") for s in slots)
+
+
+def dedicado_en_vuelo(ident: str) -> bool:
+    """Si alguna instancia tiene un chat en curso hacia `ident` por su servidor dedicado.
+
+    Ese chat no cambia el modelo de la instancia ni ocupa necesariamente una ranura que `/slots`
+    vea a tiempo, así que el reposo y `soltar` lo miran en el `"dedicados_en_vuelo"` de `/health`.
+    Sin registro de instancias legible no hay gestor que pueda tenerlo: cuenta como que no. Una que no contesta a tiempo
+    puede tenerlo."""
+    try:
+        puertos = [p for p, _ in instancias().values()]
+    except Exception:   # noqa: BLE001 — el reposo de antes no leía el registro y no debe caerse por él
+        return False
+    try:
+        return any(_util.en_vuelo_dedicado(get(f"http://127.0.0.1:{p}/health", tarda=True), ident) for p in puertos)
+    except TimeoutError:
+        return True
+
+
+def estado() -> dict:
+    cat, inst, srv = catalogo(), instancias(), servidores()
+    por_puerto = {p: s for s in srv for p in s["puertos"]}
+    salud = {n: get(f"http://127.0.0.1:{p}/health") for n, (p, _) in inst.items()}
+    modelos, conocidos = [], set()
+    from gestor_modelos.estado import _motores_bloqueados
+    _BLOQUEADOS = _motores_bloqueados()
+    for ident, spec in sorted(cat.items(), key=lambda kv: kv[0]):
+        usuarios = [nombre_harness(n) for n, h in salud.items() if h and h.get("modelo") == ident]
+        dedicado = any(_util.en_vuelo_dedicado(h, ident) for h in salud.values())
+        if spec.get("propio"):
+            activo = servicio_activo(spec)
+            s = por_puerto.get(spec.get("puerto"))
+            ram = s["ram_gib"] if s else None
+            if s:
+                conocidos.add(s["pid"])
+            trabajando = activo and (ocupado(spec) or dedicado or any(h and h.get("modelo") == ident
+                                                                      and h.get("en_vuelo") for h in salud.values()))
+        else:
+            ram, trabajando = 0.0, False
+            for n, h in salud.items():
+                if h and h.get("modelo") == ident:
+                    s = por_puerto.get(inst[n][1])
+                    if s:
+                        ram += s["ram_gib"]
+                        conocidos.add(s["pid"])
+                    trabajando = trabajando or bool(h.get("en_vuelo"))
+            trabajando = trabajando or dedicado
+            activo = bool(usuarios)
+            ram = ram or None
+        modelos.append({"id": ident, "nombre": nombre_bonito(ident), "motor": spec.get("motor"),
+                        "servidor_propio": spec.get("propio"), "activo": activo,
+                        "trabajando": trabajando, "ram_gib": ram, "usuarios": usuarios,
+                        "contexto": spec.get("contexto"), "vision": bool(spec.get("vision")),
+                        "opciones_contexto": opciones_contexto(spec),
+                        "razonamiento": spec.get("razonamiento_defecto") or "auto",
+                        "razonamiento_forzar": bool(spec.get("razonamiento_forzar")),
+                        "niveles_razonamiento": niveles_razonamiento(spec),
+                        "motores": sorted(spec.get("motores") or {}),
+                        "motor_elegido": spec.get("motor_elegido"),
+                        # Añadido: motores visibles pero no seleccionables todavía (Splash, #735).
+                        "motores_bloqueados": {k: v for k, v in _BLOQUEADOS.items() if k in (spec.get("motores") or {})}})
+    # Los servicios de imagen (catálogo aparte, gestor v2) no son residuos aunque no estén en el de chat.
+    try:
+        from gestor_modelos import imagen as _imagen
+        for p in _imagen.puertos():
+            if p in por_puerto:
+                conocidos.add(por_puerto[p]["pid"])
+    except Exception:
+        pass
+    sueltos = [s for s in srv if s["pid"] not in conocidos]
+    return {"wired_gib": wired_gib(), "ram_total_gib": ram_total_gib(), "modelos": modelos, "sueltos": sueltos}
+
+
+def cerrar_suelto(pid: int) -> bool:
+    """«Cerrar este proceso» del menú: la lista del menú puede tener hasta un minuto y un PID se puede
+    reutilizar, así que solo se cierra si AHORA sigue siendo un servidor de modelos suelto. Dice si lo cerró."""
+    if pid not in {s["pid"] for s in estado()["sueltos"]}:
+        _di("Ese proceso ya no es un servidor de modelos suelto: no lo cierro")
+        return False
+    cerrar(pid)
+    _di("Proceso cerrado")
+    return True
+
+
+def corriendo(servicio: str) -> bool:
+    """Si launchd tiene su proceso en marcha. Si no contesta, puede tenerlo."""
+    return registro_puertos.puede_seguir(servicio)
+
+
+def kickstart(servicio: str) -> None:
+    # Si se está cerrando (descargar seguido de cargar), se espera a que termine: un
+    # kickstart sobre un servicio que aún corre no lo relanza y la carga no llegaría.
+    for _ in range(60):
+        if not corriendo(servicio):
+            break
+        time.sleep(0.5)
+    codigo, motivo = servicio_launchd.encender(servicio)
+    if codigo == 0:
+        # Todo arranque pedido por el usuario olvida la parada deliberada.
+        _rutas.olvidar_parada_deliberada(servicio)
+    else:
+        _di(f"No se pudo encender {servicio}: {motivo}", file=sys.stderr)
+
+
+def parar_servicio(servicio: str, puerto: int | None, marcar: bool = False, motor: str | None = None) -> bool:
+    """Apaga un servicio y avisa a la app y a la barra de que su modelo ya no está."""
+    try:
+        return _parar_servicio(servicio, puerto, marcar, motor)
+    finally:
+        panel.avisar("modelo-descargado")
+
+
+def _parar_servicio(servicio: str, puerto: int | None, marcar: bool, motor: str | None) -> bool:
+    if marcar:
+        # Parada deliberada del usuario: descargar apaga su servidor propio a propósito y la
+        # parada queda marcada, como la parada explícita del gestor; se marca antes de matar
+        # para que ni el sincronizador ni la autorreparación vuelvan a cargar un servicio que
+        # el usuario descargó, aunque el apagado quede incompleto. soltar y reposo son
+        # automáticos: no marcan (llaman sin `marcar`).
+        try:
+            _rutas.marcar_parada_deliberada(servicio)
+        except _rutas.MarcasIlegibles as fallo:
+            _di(f"no se descargó {servicio}: las marcas de parada son ilegibles: {fallo}", file=sys.stderr)
+            return False
+    subprocess.run(["launchctl", "kill", "TERM", f"gui/{UID}/{servicio}"], capture_output=True)
+    for _ in range(40):
+        if not puerto or get(f"http://127.0.0.1:{puerto}{modalidades.ruta_salud(motor)}", 1) is None:
+            break
+        time.sleep(0.5)
+    # Sin residuos: si algo sigue escuchando en su puerto, se cierra.
+    try:
+        restos = [s["pid"] for s in servidores() if puerto in s["puertos"]]
+    except (OSError, subprocess.SubprocessError):
+        restos = []   # lo que quede del servicio se cierra abajo
+    for pid in restos:
+        cerrar(pid)
+    # Un apagado atascado (p. ej. oMLX esperando a que acabe una generación larga) deja
+    # el proceso vivo sin puerto: se cierra el árbol del servicio entero.
+    for _ in range(20):
+        if not corriendo(servicio):
+            return True
+        time.sleep(0.5)
+    lanzador = registro_puertos.pid_con_calma(servicio)
+    if lanzador == registro_puertos._SIN_RESPUESTA:   # puede seguir en marcha: no se dice que se ha apagado
+        _di("macOS no contesta y no se sabe si el modelo se ha apagado; vuelve a intentarlo en un momento", file=sys.stderr)
+        return False
+    if lanzador:
+        hijos = [p for p, (padre, *_resto) in _proc.procesos_bsd().items() if padre == lanzador]
+        for pid in [*hijos, lanzador]:
+            cerrar(pid)
+    return True
+
+
+def _esperar_activo(ident: str, spec: dict, desde: float) -> str | None:
+    """Espera a que el servicio responda tras el arranque (la carga de un modelo): None si responde y, si no, por qué. Lo
+    dice en cuanto se sabe: el servicio publica su motivo antes de salir, y `desde` es cuándo se empezó a encender. Si al
+    arrancar cambia de puerto, `spec` queda con el nuevo."""
+    from gestor_modelos import convivencia, idioma
+
+    arranque = registro_puertos.Arranque(spec["servicio"])
+    for _ in range(int(spec.get("espera_s") or 240)):
+        spec["puerto"] = registro_puertos.puerto_vigente(ident, spec["puerto"])
+        if servicio_activo(spec):
+            return None
+        cerrado = arranque.cerrado()
+        if motivo := convivencia.espera_desde(ident, desde):
+            return motivo
+        if cerrado:
+            return idioma.texto("modelo_se_cierra", modelo=ident)
+        time.sleep(1)
+    return f"{nombre_dicho(ident)} no respondió a tiempo"
+
+
+def cargar(ident: str) -> None:
+    spec = catalogo().get(ident)
+    if not spec:
+        _di(f"«{ident}» no está en el catálogo")
+        return
+    if not spec.get("propio"):
+        _di(f"{nombre_dicho(ident)} se carga solo cuando un programa lo usa")
+        return
+    desde, motivo = time.time(), None
+    if not servicio_activo(spec):
+        try:
+            # El cerrojo del servicio cubre el arranque y la espera a que responda: el
+            # sincronizador no le hace bootout mientras está arrancando.
+            with _rutas.cerrojo_servicio(spec["servicio"], plazo=_rutas.CERROJO_ARRANQUE_S):
+                # El que ya está en marcha y tarda en contestar no se enciende: se le espera.
+                pid = registro_puertos._pid_del_servicio(spec["servicio"])
+                if not (pid and pid > 0 and _proc.escucha_el_proceso(spec["puerto"], pid)):
+                    kickstart(spec["servicio"])
+                motivo = _esperar_activo(ident, spec, desde)
+                if motivo and _con_el_motor_anterior(ident, spec, desde):
+                    motivo = None
+        except _rutas.ServicioEnCurso:
+            # Otro arranque o una recarga están en curso: se espera su respuesta.
+            _di(f"{nombre_dicho(ident)}: otro arranque o recarga en curso; espero su respuesta")
+            motivo = _esperar_activo(ident, spec, desde)
+    if motivo is None:
+        calentar(ident, spec)
+        panel.avisar("modelo-cargado")
+        _di(f"{nombre_dicho(ident)} encendido")
+        return
+    from gestor_modelos import motivos_encendido
+
+    _di(motivos_encendido.con_nombres(motivo, nombre_visible))
+
+
+def _con_el_motor_anterior(ident: str, spec: dict, desde: float) -> bool:
+    """Si su motor siempre va con la última versión y no arranca, lo intenta con la anterior. No si lo que falta es sitio."""
+    from gestor_modelos import convivencia, motores as mm, splash_automatico
+    if spec.get("motor") not in mm.SIN_FRENOS or convivencia.espera_desde(ident, desde):
+        return False
+
+    def encender() -> bool:
+        ahora = time.time()
+        return servicio_launchd.encender(spec["servicio"], reiniciar=True)[0] == 0 \
+            and _esperar_activo(ident, spec, ahora) is None
+
+    return splash_automatico.recuperar(spec.get("motor"), encender)
+
+
+def calentar(ident: str, spec: dict) -> None:
+    """Una petición mínima para que el modelo quede de verdad en memoria (oMLX y MLX lo
+    cargan con la primera petición, no al encender el servidor)."""
+    import urllib.request
+    modelo = "default_model" if spec.get("motor") == "mlx" else ident
+    cuerpo = json.dumps({"model": modelo, "messages": [{"role": "user", "content": "."}],
+                         "max_tokens": 1}).encode()
+    try:
+        urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{spec['puerto']}/v1/chat/completions",
+                                                      cuerpo, {"Content-Type": "application/json"}), timeout=600)
+    except Exception:
+        pass
+
+
+def descargar(ident: str) -> bool:
+    spec = catalogo().get(ident) or {}
+    for n, (p, _) in instancias().items():
+        h = get(f"http://127.0.0.1:{p}/health")
+        if h and h.get("modelo") == ident:
+            post(f"http://127.0.0.1:{p}/descargar")
+    # Se devuelve si de verdad se liberó; `fijar_motor` no cambia el pin si no se pudo liberar.
+    if spec.get("propio") and not parar_servicio(spec["servicio"], spec.get("puerto"), marcar=True, motor=spec.get("motor")):
+        return False
+    _di(f"{nombre_dicho(ident)} descargado")
+    return True
+
+
+def soltar(instancia: str) -> None:
+    """Un harness se cierra (p. ej. Hermes Desktop): su instancia suelta lo que tenga y se
+    apagan los servidores compartidos que ya no use ninguna otra instancia."""
+    inst = instancias()
+    if instancia in inst:
+        post(f"http://127.0.0.1:{inst[instancia][0]}/descargar")
+    en_uso = set()
+    for n, (p, _) in inst.items():
+        try:
+            h = get(f"http://127.0.0.1:{p}/health", tarda=True)
+        except TimeoutError:   # puede estar usando cualquiera: ya los apagará el reposo
+            return
+        if n != instancia and h and h.get("modelo"):
+            en_uso.add(h["modelo"])
+        if isinstance(h, dict) and isinstance(h.get("dedicados_en_vuelo"), dict):
+            # Un chat en curso por el servidor dedicado sigue aunque su instancia suelte el modelo.
+            en_uso.update(i for i in h["dedicados_en_vuelo"] if _util.en_vuelo_dedicado(h, i))
+    for ident, spec in catalogo().items():
+        if spec.get("propio") and ident not in en_uso and servicio_activo(spec) and not ocupado(spec):
+            parar_servicio(spec["servicio"], spec.get("puerto"), motor=spec.get("motor"))
+            _di(f"{nombre_dicho(ident)} descargado (ya nadie lo usa)")
+
+
+def cerrar(pid: int) -> None:
+    for sig, espera in ((signal.SIGTERM, 6), (signal.SIGKILL, 2)):
+        try:
+            os.kill(pid, sig)
+        except OSError:
+            return
+        for _ in range(espera * 4):
+            try:
+                os.kill(pid, 0)
+            except OSError:
+                return
+            time.sleep(0.25)
+
+
+def liberar() -> None:
+    for ident in catalogo():
+        descargar(ident)
+    try:   # los modelos de imagen del gestor v2 también se liberan
+        from gestor_modelos import imagen
+        for m in imagen.estado_menu():
+            if m["activo"]:
+                imagen.descargar(m["id"])
+    except Exception:
+        pass
+    for s in estado()["sueltos"]:
+        cerrar(s["pid"])
+    _di("Memoria liberada: no queda ningún modelo cargado")
+
+
+def log_de(servicio: str) -> str | None:
+    import plistlib
+    try:
+        with open(f"{H}/Library/LaunchAgents/{servicio}.plist", "rb") as f:
+            return plistlib.load(f).get("StandardOutPath")
+    except Exception:
+        return None
+
+
+def sesiones_abiertas(ident: str) -> list[int]:
+    """Procesos vivos que han usado `ident` (lo registra mcode-servidor). Limpia los muertos."""
+    from gestor_modelos import retencion
+    ruta = f"{H}/.config/modelos-locales/uso/{ident}.json"
+    try:
+        with _util.cerrojo(ruta) as cerrojo:
+            with os.fdopen(cerrojo.descriptor, "r+", encoding="utf-8", closefd=False) as f:
+                try:
+                    datos = json.loads(f.read() or "{}")
+                except ValueError:
+                    datos = {}
+                vivos = {}
+                for pid in datos:
+                    try:
+                        os.kill(int(pid), 0)
+                        if retencion.es_el_mismo(int(pid), datos[pid]):
+                            vivos[pid] = datos[pid]
+                    except (OSError, ValueError):
+                        pass
+                if vivos != datos:
+                    f.seek(0)
+                    f.truncate()
+                    f.write(json.dumps(vivos))
+                return [int(p) for p in vivos]
+    except OSError:
+        return []
+
+
+def reposo(minutos: float) -> None:
+    from gestor_modelos import retencion
+    for ident, spec in catalogo().items():
+        if not spec.get("propio") or not servicio_activo(spec) or ocupado(spec):
+            continue
+        r = retencion.de(ident)   # sin ajustes del usuario, los `minutos` de siempre
+        if r.get("mantener"):
+            continue
+        limite = r["ttl_s"] / 60 if r.get("ttl_s") else minutos
+        if sesiones_abiertas(ident) or dedicado_en_vuelo(ident):
+            continue
+        log = log_de(spec["servicio"])
+        try:
+            quieto = time.time() - os.path.getmtime(log) if log else 0
+        except OSError:
+            continue
+        # reloj: sin saber cuánto lleva sin usarse no se apaga
+        if quieto >= limite * 60:
+            parar_servicio(spec["servicio"], spec.get("puerto"), motor=spec.get("motor"))
+
+OVERRIDES = _rutas.OVERRIDES
+OMLX_MODELOS = f"{H}/.omlx/model_settings.json"
+
+
+@contextlib.contextmanager
+def _cambiar_ajustes_de_modelos():
+    """Los ajustes por modelo, para cambiarlos: se guardan al salir y, si algo falla antes, quedan como estaban.
+
+    Usa el mismo cerrojo que el alta automática (`gestor_modelos/alta.py`): sin él, un cambio de contexto y un alta a
+    la vez podían perder uno de los dos. En un Mac nuevo el archivo todavía no existe."""
+    with _util.cerrojo(OVERRIDES + ".lock"):
+        ajustes = {}
+        if os.path.exists(OVERRIDES):
+            with open(OVERRIDES, encoding="utf-8") as archivo:
+                ajustes = json.load(archivo)
+        yield ajustes
+        tmp = OVERRIDES + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as archivo:
+            json.dump(ajustes, archivo, indent=2, ensure_ascii=False)
+        os.replace(tmp, OVERRIDES)
+
+
+def _hermes_contexto(ident: str, tokens: int) -> None:
+    """Hermes guarda el contexto de cada modelo en su config y en la de cada perfil."""
+    import glob
+    for f in [f"{H}/.hermes/config.yaml", *glob.glob(f"{H}/.hermes/profiles/*/config.yaml")]:
+        try:
+            s = open(f, encoding="utf-8").read()
+        except OSError:
+            continue
+        o = s
+        s = re.sub(rf'("{re.escape(ident)}": {{context_length: )\d+', rf"\g<1>{tokens}", s)
+        s = re.sub(rf"(\n\s+{re.escape(ident)}:\n\s+context_length: )\d+", rf"\g<1>{tokens}", s)
+        s = re.sub(rf"(model:\n  default: {re.escape(ident)}\n(?:  .*\n)*?  context_length: )\d+", rf"\g<1>{tokens}", s)
+        if s != o:
+            open(f, "w", encoding="utf-8").write(s)
+
+
+@contextlib.contextmanager
+def _parado_para_cambiarlo(ident: str, spec: dict, espera_s: int = 30):
+    """Si está encendido, lo apaga mientras se le cambia un ajuste y lo vuelve a encender, también si el cambio falla.
+
+    Cambiar un ajuste no es pedir que se pare: si sigue contestando pasada la espera, no lo apaga ni cambia nada. La espera
+    corta deja tiempo para lo demás a quien da la orden desde la app, que la abandona a los dos minutos."""
+    from gestor_modelos import carga
+    estaba = servicio_activo(spec)
+    if estaba:
+        for _ in range(espera_s):
+            if not carga.contestando(ident):
+                break
+            time.sleep(1)
+        else:
+            raise SystemExit(f"{nombre_dicho(ident)} sigue respondiendo y no se ha cambiado nada, para no cortar la respuesta. "
+                             "Vuelve a intentarlo cuando acabe.")
+        # Si el modelo no se libera, no se cambia nada (salimos con código distinto de 0).
+        if not descargar(ident):
+            raise SystemExit(f"{nombre_dicho(ident)}: el modelo no se pudo liberar y no se ha cambiado nada")
+    try:
+        yield
+    finally:
+        if estaba:
+            cargar(ident)
+
+
+def fijar_contexto(ident: str, tokens: int, origen: str = "usuario") -> None:
+    """Cambia el contexto de un modelo en el servidor y en todos los harnesses, y lo recarga si
+    estaba cargado. Los harnesses compactan al 75 %. `origen` es «auto» si lo cambia Brida por su cuenta."""
+    from gestor_modelos import perfil_rendimiento
+    spec = catalogo().get(ident)
+    if not spec:
+        raise SystemExit(f"modelo desconocido: {ident}")
+    if tokens not in opciones_contexto(spec):
+        raise SystemExit(f"{ident} no admite {tokens} tokens en este Mac")
+    with _parado_para_cambiarlo(ident, spec):
+        with _cambiar_ajustes_de_modelos() as d:
+            entrada = d.setdefault(ident, {})
+            entrada.update(contexto=tokens, ventana_harness=tokens, compactar_en=tokens * 3 // 4)
+            perfil_rendimiento.anotar_origen(
+                entrada, "contexto", perfil_rendimiento.BRIDA if origen == "auto" else perfil_rendimiento.PERSONA)
+        if spec.get("motor") == "omlx":
+            try:
+                m = json.load(open(OMLX_MODELOS, encoding="utf-8"))
+                m.get("models", m).setdefault(ident, {})["max_context_window"] = tokens
+                json.dump(m, open(OMLX_MODELOS, "w", encoding="utf-8"), indent=2)
+            except (OSError, ValueError):
+                pass
+        _hermes_contexto(ident, tokens)
+        script = _rutas.orden_propia("modelos-sincronizar")
+        sinc = [ACCESO, script] if os.path.isfile(ACCESO) else [script]
+        subprocess.run(sinc, capture_output=True, timeout=600)
+    _di(f"{nombre_dicho(ident)}: contexto {tokens // 1024}K")
+
+
+def _preparar_splash() -> None:
+    """Splash necesita una versión activa. Si no la hay, la pone."""
+    from gestor_modelos import motores as mm, splash_automatico
+    from gestor_modelos.almacenamiento_config import inaccesible, nombre_visible
+    if inaccesible(os.path.join(splash_automatico.RAIZ, "actual"), seguir_final=False):
+        raise SystemExit(f"No se puede cambiar a Splash: {nombre_visible('frase')} no responde")
+    if not splash_automatico.enlace("actual"):
+        try:
+            splash_automatico.reinstalar()
+        except mm.SinMotor as error:
+            raise SystemExit(f"No se puede cambiar a Splash: {error}") from error
+
+
+def fijar_motor(ident: str, motor: str, *, esperado: str | None = None, origen: str | None = None) -> None:
+    """Cambia el motor de un modelo que tiene varios. El id, el servicio y el puerto no cambian;
+    si estaba cargado, espera a que no tenga peticiones en curso, lo apaga, regenera catálogos
+    y servicios, y lo vuelve a encender con el motor nuevo.
+
+    `esperado` es el motor que había al diagnosticar (compare-and-swap); si el pin vigente cambió
+    (lo fijó el usuario), no se pisa. `origen` («usuario» o «auto») marca quién fijó el pin: el
+    fallback no sobrescribe un pin de origen «usuario»."""
+    spec = catalogo().get(ident)
+    if not spec:
+        raise SystemExit(f"modelo desconocido: {ident}")
+    motores = spec.get("motores") or {}
+    if motor not in motores:
+        raise SystemExit(f"{ident} no tiene el motor «{motor}» (tiene: {', '.join(sorted(motores)) or 'uno solo'})")
+    if motor == "splash":
+        _preparar_splash()
+    if motor == "megakernel" and not os.path.islink(f"{H}/AI/runtimes/megakernel-zoo/actual"):
+        # Sin enlace no hay versión probada, o la bloquearon síntomas de watchdog/IOGPU.
+        raise SystemExit("megakernel no está activo: sin probar todavía o bloqueado (megakernel-actualizar --estado)")
+    if spec.get("motor_elegido") == motor:
+        _di(f"{nombre_dicho(ident)} ya usa {motor}")
+        return
+    # El compare-and-swap y la marca de origen se comprueban ANTES de descargar, para que una
+    # negativa no deje el modelo descargado (efecto secundario) y salga con código distinto de 0.
+    # Un pin heredado sin `origen_motor` se trata como «usuario»: es lo prudente.
+    previo = _util.leer_json(OVERRIDES, {}) or {}
+    entrada_previa = previo.get(ident) if isinstance(previo.get(ident), dict) else None
+    vigente = str((entrada_previa or {}).get("motor_elegido") or spec.get("motor_elegido") or spec.get("motor") or "")
+    if esperado is not None and vigente and str(esperado) != vigente:
+        raise SystemExit(f"{nombre_dicho(ident)}: el motor vigente ({vigente}) cambió desde el diagnóstico; no piso el pin")
+    # Un pin es un override con `motor_elegido`; un override de solo contexto no es pin (origen «auto»).
+    origen_actual = "auto" if entrada_previa is None or "motor_elegido" not in entrada_previa else str(entrada_previa.get("origen_motor") or "usuario")
+    if origen == "auto" and origen_actual == "usuario":
+        raise SystemExit(f"{nombre_dicho(ident)}: el motor lo fijó el usuario; la degradación no lo sobrescribe")
+    # Lo que Brida cambia por su cuenta no tiene prisa.
+    with _parado_para_cambiarlo(ident, spec, 300 if origen == "auto" else 30):
+        with _cambiar_ajustes_de_modelos() as d:
+            entrada_anterior = d.get(ident) if isinstance(d.get(ident), dict) else None
+            entrada = d.setdefault(ident, {})
+            # Revalidación atómica bajo el cerrojo: cierra la ventana entre la comprobación previa y la escritura.
+            vigente = str(entrada.get("motor_elegido") or spec.get("motor_elegido") or spec.get("motor") or "")
+            if esperado is not None and vigente and str(esperado) != vigente:
+                raise SystemExit(f"{nombre_dicho(ident)}: el motor vigente ({vigente}) cambió desde el diagnóstico; no piso el pin")
+            origen_actual = "auto" if entrada_anterior is None or "motor_elegido" not in entrada_anterior else str(entrada_anterior.get("origen_motor") or "usuario")
+            if origen == "auto" and origen_actual == "usuario":
+                raise SystemExit(f"{nombre_dicho(ident)}: el motor lo fijó el usuario; la degradación no lo sobrescribe")
+            entrada["motor_elegido"] = motor
+            if origen:
+                entrada["origen_motor"] = origen
+        script = _rutas.orden_propia("modelos-sincronizar")
+        sinc = [ACCESO, script] if os.path.isfile(ACCESO) else [script]
+        subprocess.run(sinc, capture_output=True, timeout=600)
+    # Al fijar el motor a mano (origen «usuario») el aviso «fallback:» ya no tiene sentido y se
+    # retira. El origen «auto» (el fallback y sus reversiones) no lo toca: es quien lo añadió.
+    if origen == "usuario":
+        _retirar_aviso_vigilante(f"fallback:{ident}")
+    _di(f"{nombre_dicho(ident)}: motor {motor}")
+    from gestor_modelos import prueba_vision
+    if origen != "auto" and not prueba_vision.elegible(ident, spec, motor):
+        _di(prueba_vision.motivo(motor, prueba_vision.resultado(ident, spec, motor)))
+
+
+
+
+
+
+CAMPOS_DE_CARGA = {"flash_attn": ("flash", ("on", "off", "auto")), "n_gpu_layers": ("capas", range(0, 1000))}
+
+
+def fijar_carga(ident: str, campo: str, valor) -> None:
+    """Valor por defecto de carga de un modelo de llama.cpp (Flash Attention o capas en la GPU).
+
+    Solo el lanzador de llama.cpp lee estas claves: en cualquier otro motor se rechaza para no guardar un
+    ajuste que no tendría efecto. Si el modelo está cargado se recarga para que el cambio se aplique ya."""
+    spec = catalogo().get(ident)
+    if not spec:
+        raise SystemExit(f"modelo desconocido: {ident}")
+    if spec.get("motor") != "llamacpp":
+        raise SystemExit(f"{ident} no usa llama.cpp: este ajuste de carga no tendría efecto")
+    nombre, validos = CAMPOS_DE_CARGA[campo]
+    if valor not in validos:
+        raise SystemExit(f"valor no válido para {nombre}: {valor}")
+    with _parado_para_cambiarlo(ident, spec):
+        with _cambiar_ajustes_de_modelos() as d:
+            d.setdefault(ident, {})[campo] = valor
+        script = _rutas.orden_propia("modelos-sincronizar")
+        sinc = [ACCESO, script] if os.path.isfile(ACCESO) else [script]
+        subprocess.run(sinc, capture_output=True, timeout=600)
+    _di(f"{nombre_dicho(ident)}: {nombre} {valor}")
+
+
+def fijar_razonamiento(ident: str, nivel: str | None = None, forzar: bool | None = None) -> None:
+    """Nivel de razonamiento por defecto del modelo (o «auto»: lo decide cada programa) y si se
+    impone a lo que pidan los programas. El gestor relee el catálogo en caliente."""
+    spec = catalogo().get(ident)
+    if not spec:
+        raise SystemExit(f"modelo desconocido: {ident}")
+    with _cambiar_ajustes_de_modelos() as d:
+        o = d.setdefault(ident, {})
+        if nivel is not None:
+            if nivel == "auto":
+                o.pop("razonamiento_defecto", None)
+                o.pop("razonamiento_forzar", None)
+            elif nivel in dict(niveles_razonamiento(spec)):
+                o["razonamiento_defecto"] = nivel
+            else:
+                raise SystemExit(f"{ident} no tiene el nivel {nivel}")
+        if forzar is not None:
+            o["razonamiento_forzar"] = forzar
+    script = _rutas.orden_propia("mcode-catalogo")
+    cat = [ACCESO, script] if os.path.isfile(ACCESO) else [script]
+    subprocess.run(cat, capture_output=True, timeout=120)
+    _di(f"{nombre_dicho(ident)}: razonamiento {o.get('razonamiento_defecto', 'auto')}"
+          f"{' (impuesto)' if o.get('razonamiento_forzar') else ''}")
+
+
+ESTADO_MOTORES = _rutas.ESTADO   # el que resuelve rutas (raices.json o el estado que ya existe), no una ruta literal
+# El panel de la barra no tiene acceso al volumen de datos ni el PATH de la terminal: lo que lo necesita
+# pasa por el lanzador con Acceso total al disco, como los servicios de los modelos. Su ruta la resuelve
+# el paquete (`rutas.ACCESO`): aquí no se fija ningún nombre de aplicación ni de volumen.
+ACCESO = _rutas.ACCESO
+PATH_COMPLETO = f"{H}/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+
+
+def _lanzador_acceso() -> list[str]:
+    """Prefijo del lanzador con Acceso total al disco para las órdenes que tocan la raíz de datos.
+
+    Si la instalación no lo tiene, la orden para con un error claro en vez de ejecutarse sin los permisos que
+    necesita; en las pruebas aisladas se omite (su HOME de prueba no instala aplicaciones).
+    """
+    if os.path.isfile(ACCESO):
+        return [ACCESO]
+    if _rutas.aislado() or os.path.isfile(_rutas.acceso()):   # el de otra Brida no abre las órdenes de esta
+        return []
+    raise SystemExit("Falta el auxiliar con Acceso total al disco que usa Brida: "
+                     "reinstálalo desde la app y vuelve a intentarlo.")
+
+
+def _vigilante_ahora() -> str:
+    orden = [*_lanzador_acceso(), _rutas.orden_propia("modelos-vigilante"), "--ahora"]
+    r = subprocess.run(orden, capture_output=True, text=True, timeout=300, cwd=_rutas.cwd_seguro(),
+                       env={**os.environ, "PATH": PATH_COMPLETO})
+    return r.stdout.strip()
+IGNORADOS = f"{H}/.config/modelos-locales/detectados-ignorados.json"
+
+
+def _sincronizar() -> None:
+    script = _rutas.orden_propia("modelos-sincronizar")
+    sinc = [ACCESO, script] if os.path.isfile(ACCESO) else [script]
+    subprocess.run(sinc, capture_output=True, timeout=900)
+
+
+def activar_detectado(repo: str) -> None:
+    """Da de alta en el menú y en todos los programas un modelo que el vigilante encontró en la caché de Hugging Face
+    de la raíz de datos. Lo decide el usuario con un clic: nunca es automático (lo que baja el propio gestor sí se
+    da de alta solo). Desde el gestor v2 usa la misma cadena que una descarga: lo prueba SIN publicarlo con cada
+    motor instalado que sirve su formato y se queda con los que funcionan, eligiendo el más rápido medido. Lo hace
+    el trabajador de descargas, que puede leer el volumen de datos."""
+    from gestor_modelos import indice_instalados
+    try:
+        d = next(x for x in indice_instalados.detectados() or [] if x.get("repo") == repo)
+    except StopIteration:
+        raise SystemExit(f"«{repo}» no está entre los modelos detectados")
+    from gestor_modelos import descargas
+    from gestor_modelos.almacenamiento_config import nombre_visible
+    t = descargas.encolar({"origen": "local", "repo": repo, "ruta": d["ruta"], "formato": d.get("formato"),
+                           "vision": bool(d.get("vision"))},
+                          {"que": f"{repo} (ya {nombre_visible('en')})", "bytes": 0,
+                           "destino": f"la caché de HF {nombre_visible('en')}"})
+    descargas.lanzar_trabajador()
+    _di(f"Probando {repo} con los motores instalados ({t['id']}); aparecerá en el menú y en los programas al terminar")
+
+
+def ignorar_detectado(repo: str) -> None:
+    try:
+        lista = json.load(open(IGNORADOS, encoding="utf-8"))
+    except (OSError, ValueError):
+        lista = []
+    if repo not in lista:
+        lista.append(repo)
+    os.makedirs(os.path.dirname(IGNORADOS), exist_ok=True)
+    json.dump(lista, open(IGNORADOS, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    _vigilante_ahora()
+    _di(f"{repo} no se volverá a proponer")
+
+
+def _retirar_aviso_vigilante(clave: str) -> None:
+    ruta = f"{ESTADO_MOTORES}/vigilante.json"
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            estado = json.load(f)
+    except (OSError, ValueError):
+        return
+    avisos = estado.get("avisos") or {}
+    if clave not in avisos:
+        return
+    avisos.pop(clave, None)
+    temporal = f"{ruta}.{os.getpid()}.tmp"
+    with open(temporal, "w", encoding="utf-8") as f:
+        json.dump(estado, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(temporal, ruta)
+
+
+def reparar() -> None:
+    """Lo que hace el vigilante cada minuto, ahora, más los enlaces de los runtimes."""
+    resultado = subprocess.run([_rutas.orden_propia("runtimes-locales"), "--reparar"], capture_output=True,
+                               text=True, timeout=300, env={**os.environ, "PATH": PATH_COMPLETO})
+    salida = _vigilante_ahora()
+    try:
+        with open(f"{ESTADO_MOTORES}/vigilante.json", encoding="utf-8") as f:
+            activos = json.load(f).get("avisos") or {}
+    except (OSError, ValueError):
+        activos = {}
+    pendientes = [aviso for aviso in activos.values() if isinstance(aviso, dict)
+                  and aviso.get("severidad") in ("aviso", "error")]
+    if resultado.returncode:
+        detalle = (resultado.stderr or resultado.stdout or "runtimes-locales terminó con error").strip()
+        _di(f"No se completó la reparación de runtimes: {detalle}")
+    elif pendientes:
+        _di("Reparación terminada; siguen pendientes:")
+        for aviso in pendientes:
+            texto = str(aviso.get("texto") or "aviso sin detalle").strip()
+            accion_aviso = aviso.get("accion")
+            if accion_aviso and str(accion_aviso).startswith("reintentar:"):
+                texto += f". Usa modelos-control avisos reintentar {str(accion_aviso).removeprefix('reintentar:')}"
+            elif accion_aviso and str(accion_aviso).startswith("recargar:"):
+                texto += f". Usa el menú «Recargar {str(accion_aviso).removeprefix('recargar:')}»"
+            else:
+                texto += ". Revisa la causa indicada; se quitará al resolverse."
+            _di(f"- {texto}")
+    else:
+        _di(salida or "Reparación terminada; avisos resueltos y aplazados reprogramados para ventana ociosa")
+
+
+ACTUALIZADORES = [("oMLX", "omlx-actualizar"), ("Qwegn", "qwegn-actualizar --manual"),
+                  ("Strata", "strata-actualizar --manual"),
+                  ("Splash", "splash-actualizar"),
+                  ("Ollama (motor)", "ollama-actualizar"),
+                  ("megakernel-zoo (experimental)", "megakernel-actualizar --manual"),
+                  ("Magnitude (experimental)", "magnitude-actualizar --instalar"),
+                  ("mlx-serve y llama.cpp", "runtimes-locales --forzar --solo mlx-serve,llamacpp")]
+
+
+def actualizar_motores_ahora(marca: str) -> None:
+    """La pasada de `actualizar_motores`, ya en su propio proceso: un fallo no impide actualizar los demás."""
+    # La marca `actualizando` vive en el directorio que vigila el panel, así que su alta y su retirada
+    # ya lo despiertan; `modelos-panel` deja además el aviso explícito al terminar los actualizadores.
+    try:
+        with open(marca, "w", encoding="utf-8"), \
+                open(f"{H}/.minimax/motores-actualizar.log", "a", encoding="utf-8") as registro:
+            for nombre, orden in ACTUALIZADORES:
+                actualizador, *argumentos = orden.split()
+                try:
+                    subprocess.run([_rutas.orden_propia(actualizador), *argumentos], stdin=subprocess.DEVNULL,
+                                   stdout=registro, stderr=registro, env={**os.environ, "PATH": PATH_COMPLETO})
+                except OSError as error:
+                    print(f"{nombre}: {error}", file=registro, flush=True)
+    finally:
+        with contextlib.suppress(OSError):
+            os.unlink(marca)
+    subprocess.run([_rutas.orden_propia("modelos-panel"), "actualizar-motores"])
+
+
+def actualizar_motores() -> None:
+    """Busca e instala ya las versiones nuevas de los motores, en segundo plano. Lo mismo hace sola la pasada de Brida;
+    como aquí lo pide la persona, `--manual` incluye también las versiones que lo automático tiene vetadas."""
+    os.makedirs(ESTADO_MOTORES, exist_ok=True)
+    marca = f"{ESTADO_MOTORES}/actualizando"
+    if os.path.exists(marca) and _util.reciente(os.path.getmtime(marca), 7200):
+        _di("Ya se están actualizando")
+        return
+    _lanzar_detached([_rutas.orden_propia("modelos-control"), "actualizar-motores", "--ahora"])
+    _di("Buscando versiones nuevas de los motores")
+
+
+# ── Gestor: cuentas, descargas, recomendaciones, imagen ──────
+AYUDA_V2 = """
+  modelos-control cuenta vincular|desvincular hf|civitai   clave en el Llavero (diálogo con respuesta oculta)
+  modelos-control cuentas                    JSON: qué cuentas están vinculadas (sin claves)
+  modelos-control cuenta comprobar hf|civitai --json   valida la clave guardada sin cambiarla ni mostrarla
+  modelos-control descargar-modelo [texto] [--si]   HF (org/nombre o enlace) o Civitai (enlace o civitai:VERSIÓN):
+                                             descarga a la raíz de datos y lo da de alta solo (sin texto, lo pide)
+  modelos-control descargas                  JSON: la cola de descargas y su progreso
+  modelos-control descargas --con-restos     lo mismo, con lo que otras descargas dejaron a medias en el disco
+  modelos-control trabajo pausar|reanudar <id> --json   pausa o reanuda una descarga sin perder los tramos
+  modelos-control trabajo quitar <id> --json   saca de la lista una descarga terminada o fallida, sin borrar archivos
+  modelos-control descargas-ajustes --json|--json-stdin  lee o guarda espejo, proxy y límite de caudal
+      --json-stdin acepta "confirmar_espejo":true para enviar la clave HF al espejo (confirmación de Ajustes)
+  modelos-control cancelar-descarga <id>     cancela una descarga (lo bajado se reaprovecha)
+  modelos-control probar-pendientes [--concurrente <id>]   reintenta las altas que esperaban memoria libre
+  modelos-control avisos reintentar|descartar <caso>       gestiona una prueba pesada agotada
+  modelos-control avisos recargar <chat>                   comprueba de nuevo un chat conocido
+  modelos-control avisos depurar --json                    retira los avisos cuya causa ya no existe
+  modelos-control recomendaciones [--refrescar]   modelos que caben en este Mac (estilo llmfit)
+  modelos-control imagen cargar|descargar <id>    servicio de un modelo de imagen
+  modelos-control verificar <id>             integridad de un modelo de HF frente a los SHA-256 del Hub
+  modelos-control motor-desinstalar <motor>  cuánto libera, qué modelos lo usan y con cuál seguirían; se confirma en Brida
+  modelos-control liberar-espacio [<número>…]   lo que se puede liberar, de más a menos; con números, lo que pasaría al liberarlas
+  modelos-control logs <servidor> [--lineas N] --json   últimas líneas redactadas (solo lectura)
+  modelos-control operaciones --json             catálogo de operaciones del backend con su contrato (solo lectura)
+  modelos-control generar proponer --json-stdin  modelo, receta y destino de una generación, sin lanzarla
+  modelos-control generar entradas --json-stdin  imágenes y audios que sirven de partida, con su id
+  modelos-control x-guardados consultar --json-stdin   lo que la persona guardó de X, por texto y fecha (solo lectura)
+  modelos-control autoaprovision disparar --motivo abrir-estudio|pestana|ocio|reintento --ventana <id> --ocioso si|no --json
+  modelos-control autoaprovision observar --desde <n> --json   espera la siguiente publicación de la revisión
+  modelos-control autoaprovision plan --json --capacidades <a,b> [--rechazadas <x,y>] [--ligeras <a>]   qué falta, cuánto ocupa y qué licencias pide (no descarga)
+  modelos-control autoaprovision confirmar --json-stdin   guarda el sí a ese plan y lo instala en segundo plano
+  modelos-control autoaprovision estado|seguir|continuar|parar --json   cómo va, retomar lo pasajero, reintentar todo o quitar lo que falta
+
+Órdenes de terminal del operador (la app no las emite: exigen la firma de la clave de operador, que solo produce
+~/.local/libexec/gestor-modelos/operador). Entrada por stdin: un objeto JSON con version_contrato 1 y estos campos;
+confirmacion es {"confirmado":true,"huella":…,"firma":<salida del operador>}.
+  modelos-control firma brida revocar --json-stdin      revoca una clave «Brida Pruebas»
+      huella_clave, confirmacion (huella: la de la clave; firma: operador firmar-brida)
+  modelos-control firma brida alcance asignar --json-stdin   acciones, ámbito y caducidad de una «Brida Pruebas»
+      huella_clave, ambito, acciones, caduca_el, confirmacion, sello (firma: operador firmar-brida)
+      confirmacion.huella: «sha256:» y los 32 primeros hex del SHA-256 del JSON de huella_clave, ambito, acciones
+      (ordenadas) y caduca_el, con las claves ordenadas y sin espacios. Sin sello no escribe: responde
+      sello_requerido, que se firma con operador firmar-registro.
+  modelos-control firma brida recuperar --json-stdin    única salida de un registro de claves dañado
+      clave_publica (la de Brida instalada), confirmacion (huella: sha256 del archivo dañado;
+      firma: operador firmar-reparacion)
+  modelos-control firma nonces reparar --json-stdin     ledger de nonces dañado
+      confirmacion (huella: sha256 del archivo dañado; firma: operador firmar-reparacion)
+"""
+
+
+# ── Allowlist única de órdenes app↔CLI ─────────────────────────────────────────────── Una fila
+# por forma que la app puede emitir: la forma completa (argv tras «modelos-control») y su contrato
+# de frontera. Los tokens entre <…> son valores que valida app_api; no son literales. La puerta de
+# `main()` y esta ayuda se comprueban contra esta tabla, y la prueba
+# `pruebas/test_app_ordenes_cli.py` la contrasta con la tabla Swift productora, con la puerta y
+# con `app_api`. Dar de alta o cambiar una orden de la app exige tocar esta tabla: la prueba falla
+# ante cualquier deriva. Las órdenes que exigen la firma del operador no entran aquí: la app no
+# puede firmarlas y se documentan como órdenes de terminal en AYUDA_V2. Contratos:
+#   json         respuesta JSON con sobre común; sin stdin
+#   json-stdin   respuesta JSON con sobre común y entrada JSON por stdin (forma --json-stdin)
+#   json+stdin   respuesta JSON con sobre común; la app envía el cuerpo por stdin con --json
+#   json-directo respuesta JSON sin sobre común; sin stdin
+#   texto        respuesta humana de una línea
+# Las órdenes que crean trabajos pueden recibir `operacion_id` (16 hex) en stdin. La respuesta lo
+# devuelve y las órdenes posteriores de la misma cadena lo reenvían; los trabajos lo conservan en
+# sus metadatos.
+# `planificar <entrada> --json` emite el id en su respuesta; `plan ejecutar` lo acepta en `plan
+# ejecutar` por stdin. `autopiloto` admite el mismo campo en diagnóstico, plan y ejecución para
+# enlazar diagnóstico → plan → resultado. En éxito, el sobre incluye `version_contrato`, `error:
+# null` y `operacion_id`.
+ORDENES_APP_TEXTO = """
+navegador-licencias abrir <proveedor> <repo> --json | json
+listas-bloqueo estado --json | json
+listas-bloqueo actualizar --json | json
+estado-app --json | json
+agentes estado --json | json
+agentes asegurar --json | json
+agentes reponer --json | json
+agentes activar --json | json
+agentes retirar --json | json
+agentes retirar --confirmado --json | json
+agentes desinstalar --json | json
+agentes desinstalar --confirmado --json | json
+base estado --json | json
+base estado-version <componente> <version> --json | json
+base piezas --json | json
+base instalar <pieza> --json | json
+base preparar <pieza> --json | json
+logs <servidor> --lineas <n> --json | json
+medidas --json | json-directo
+benchmark-multimedia --json | json
+recomendaciones --json | json-directo
+catalogo-recomendados --json | json-directo
+magnitude-preflight <id> --json | json
+gguf-locales --json | json-directo
+uso --json | json
+uso --json --dias <días> | json
+uso --json --dias <días> --modelo <modelo> | json
+uso --json --dias <días> --motor <motor> | json
+uso --json --dias <días> --modelo <modelo> --motor <motor> | json
+peticiones | json
+abortar-peticion <instancia> <id> | json
+primera-ejecucion detectar --json-stdin | json-stdin
+primera-ejecucion guardar --json-stdin | json-stdin
+salud estado --json-stdin | json-stdin
+salud comprobar --json-stdin | json-stdin
+salud exportar --json-stdin | json-stdin
+buscar-semantico --json-stdin | json-stdin
+busqueda-web --json-stdin | json-stdin
+mejora-prompt --json-stdin | json-stdin
+texto-estudio --json-stdin | json-stdin
+describir-imagen <ruta> --json | json
+perfiles --json | json
+perfiles parametros --json-stdin | json-stdin
+perfiles guardar --json-stdin | json-stdin
+perfiles preset --json-stdin | json-stdin
+perfiles activar --json-stdin | json-stdin
+perfiles restablecer --json-stdin | json-stdin
+retencion --json | json
+prometheus | json
+prometheus archivo on | json
+prometheus archivo off | json
+retencion <id> <campo> <valor> | json
+descargas | json-directo
+trabajo pausar <id> --json | json
+trabajo reanudar <id> --json | json
+trabajo quitar <id> --json | json
+descargas-ajustes --json | json
+descargas-ajustes --json-stdin | json-stdin
+perfil-rendimiento --json | json
+perfil-rendimiento --json-stdin | json-stdin
+cancelar-descarga <id> | texto
+almacenamiento --json | json
+cuentas | json-directo
+motores --json | json
+harnesses --json | json
+actividad --json | json
+avisos reintentar <id> | json-directo
+avisos descartar <id> | json-directo
+avisos recargar <id> | json-directo
+reparar-rutas --json | json-directo
+sistema motores --json | json
+sistema harnesses --json | json
+sistema actividad --json | json
+sistema cuentas | json
+explorar --json-stdin | json-stdin
+asistir --json-stdin | json-stdin
+prever-memoria --json-stdin | json-stdin
+capacidad --json | json
+capacidad --json-stdin | json-stdin
+memoria calibrar --json-stdin | json-stdin
+planificar <entrada> --json | json
+licencia-modelo aceptar <repo> --json-stdin | json-stdin
+modelo-ejecucion listar --json | json
+modelo-ejecucion ver --json-stdin | json-stdin
+modelo-ejecucion iniciar --json-stdin | json-stdin
+modelo-ejecucion estado <id> --json | json
+modelo-ejecucion cancelar <id> --json | json
+modelo-ejecucion autorizar --json-stdin | json-stdin
+modelo-ejecucion revocar --json-stdin | json-stdin
+mac-control estado --json | json
+mac-control instalar --json | json
+mac-control cerrar --json | json
+mac-control app --json-stdin | json-stdin
+mac-control abrir --json-stdin | json-stdin
+mac-control ver --json-stdin | json-stdin
+mac-control previa --json-stdin | json-stdin
+mac-control actuar --json-stdin | json-stdin
+mac-control confirmar --json-stdin | json-stdin
+cuenta vincular --json-stdin | json-stdin
+cuenta desvincular <proveedor> --json | json
+cuenta comprobar <proveedor> --json | json
+modelo cargar <id> --json | json
+modelo cargar <id> --json-stdin | json-stdin
+modelo liberar <id> --json-stdin | json-stdin
+modelo reiniciar <id> --json | json
+modelo reiniciar <id> --json-stdin | json-stdin
+modelo estado --json | json
+modelo descargar <id> --json | json
+modelo liberar <id> --json | json
+modelo cancelar-descarga <id> --json | json
+puerto <id> <puerto> --json | json
+plan ejecutar <id> --json | json+stdin
+ejecutar-plan <id> --json | json
+trabajo estado <id> --json | json
+trabajo cancelar <id> --json | json
+trabajo iniciar --json-stdin | json-stdin
+mantenimiento iniciar --json-stdin | json-stdin
+motor-instalar <id> --json | json
+motor-instalar <id> <versión> --json | json
+motor-instalar confirmar --json-stdin | json-stdin
+motor-instalar estado <id> --json | json
+motor-instalar cancelar <id> --json | json
+motor-instalar deshacer <motor> <versión> --json | json
+motor-desinstalar <id> --json | json
+motor-desinstalar --json-stdin | json-stdin
+motor-desinstalar cancelar <id> --json | json
+motores-descubrir --json | json
+motores-integrados --json | json
+motores-integrados activar <id> --json-stdin | json-stdin
+motores-integrados retirar <id> --json | json
+motores-integrados automatica si --json | json
+motores-integrados automatica no --json | json
+novedades-x --json | json
+actualizaciones --json | json
+actualizaciones-elemento elementos --json | json
+actualizaciones-elemento comprobar --json-stdin | json-stdin
+actualizaciones-elemento politica --json | json
+actualizaciones-elemento politica --json-stdin | json-stdin
+actualizaciones-elemento preparar --json-stdin | json-stdin
+actualizaciones-elemento aplicar --json-stdin | json-stdin
+actualizaciones-elemento canal --json-stdin | json-stdin
+actualizaciones-elemento historial --json-stdin | json-stdin
+actualizaciones-elemento progreso --json-stdin | json-stdin
+actualizaciones-elemento cancelar --json-stdin | json-stdin
+inventario-manifiesto --json | json
+unificada estado --json | json
+unificada iniciar --json | json
+unificada parar --json | json
+unificada arranque --json-stdin | json-stdin
+puertos --json | json
+puertos rango <inicio> <fin> --json | json
+puertos rango auto --json | json
+red-local estado --json | json
+red-local abrir --json-stdin | json-stdin
+red-local cerrar --json | json
+red-local clave | texto
+servidor-motor estado --json | json
+servidor-motor preparar <accion> <instancia> --json | json
+servidor-motor confirmar --json-stdin | json-stdin
+servidor-motor ficha <instancia> --json | json
+servidor-motor conmutar <instancia> <id> --json | json
+servidor-motor conmutar-confirmar --json-stdin | json-stdin
+servidor-motor ajustes-guardar --json-stdin | json-stdin
+servidor-motor auto-guardar --json-stdin | json-stdin
+servidor-motor vigilar --json | json
+servidor-motor logs <instancia> --lineas <n> --json | json
+aceleracion-applesilicon estado --json | json
+aceleracion-applesilicon preparar --json-stdin | json-stdin
+aceleracion-applesilicon aplicar --json-stdin | json-stdin
+entrenamiento-lora estado --json | json
+entrenamiento-lora planificar --json-stdin | json-stdin
+entrenamiento-lora lanzar --json-stdin | json-stdin
+entrenamiento-lora pausar <id> --json | json
+entrenamiento-lora reanudar <id> --json | json
+entrenamiento-lora cancelar <id> --json | json
+documentos listar --json | json
+documentos crear --json-stdin | json-stdin
+documentos estado <id> --json | json
+documentos vigilar <id> --json | json
+documentos consultar <id> --json-stdin | json-stdin
+documentos borrar <id> --json | json
+artefactos estado --json | json
+artefactos consultar --json-stdin | json-stdin
+grafo consultar --json-stdin | json-stdin
+artefactos indexar --json-stdin | json-stdin
+artefactos raices listar --json | json
+artefactos raices añadir --json-stdin | json-stdin
+artefactos raices quitar --json-stdin | json-stdin
+artefactos borrar --json | json
+imagenes-similares --json-stdin | json-stdin
+comfyui-lista-curada --json | json
+comfyui-flujos --json | json
+comfyui-flujos analizar --json-stdin | json-stdin
+comfyui-flujos importar --json-stdin | json-stdin
+comfyui-flujos quitar --json-stdin | json-stdin
+comfyui-guardar-plantilla --json-stdin | json-stdin
+modelo-probar --json-stdin | json-stdin
+limpieza preparar --json-stdin | json-stdin
+limpieza ejecutar --json-stdin | json-stdin
+actualizar-modelo --json-stdin | json-stdin
+actualizar-modelo borrar-anterior --json-stdin | json-stdin
+mejora-modelo --json-stdin | json-stdin
+motor-revertir --json-stdin | json-stdin
+actualizar-modelo revertir --json-stdin | json-stdin
+limpieza restaurar --json-stdin | json-stdin
+conversaciones --json | json
+conversaciones limite <n> --json | json
+espacio-retenido --json | json
+generaciones restaurar --json-stdin | json-stdin
+generaciones listar --json-stdin | json-stdin
+generaciones borrar --json-stdin | json-stdin
+benchmark-ejecutar --json-stdin | json-stdin
+benchmark-historial --json | json
+benchmark-multimedia ejecutar --json-stdin | json-stdin
+historial-operaciones --json | json
+generar --json-stdin | json-stdin
+generar-recursos --json | json
+generar componentes --json-stdin | json-stdin
+generar guardar --json-stdin | json-stdin
+generar descartar --json-stdin | json-stdin
+generar sitio --json-stdin | json-stdin
+generar quedarse --json-stdin | json-stdin
+generar version --json-stdin | json-stdin
+generar exportar --json-stdin | json-stdin
+voz-servicio elegir --json-stdin | json-stdin
+voz-servicio estado --json | json
+voz-servicio iniciar --json | json
+voz-servicio iniciar-tts --json | json
+voz-servicio medir --json-stdin | json-stdin
+voz-servicio opciones --json | json
+voz-servicio parar --json | json
+haru-servicio estado --json | json
+haru-servicio parar --json | json
+haru-servicio iniciar --json-stdin | json-stdin
+vlm-servicio estado --json | json
+vlm-servicio iniciar --json-stdin | json-stdin
+vlm-servicio parar --json | json
+gestion <operación> --json-stdin | json-stdin
+autopiloto estado --json | json
+autopiloto diagnosticar --json-stdin | json-stdin
+autopiloto plan --json-stdin | json-stdin
+autopiloto reintentar --json-stdin | json-stdin
+autopiloto reparar --json-stdin | json-stdin
+autopiloto leer-logs-acotados --json-stdin | json-stdin
+autopiloto ejecutar --json-stdin | json-stdin
+autopiloto ensayar --json-stdin | json-stdin
+autopiloto revertir --json-stdin | json-stdin
+firma estado --json | json
+firma registrar --json-stdin | json-stdin
+firma pruebas registrar --json-stdin | json-stdin
+firma operador registrar --json-stdin | json-stdin
+firma operador revocar --json-stdin | json-stdin
+identificar --json-stdin | json-stdin
+identificar importar --json-stdin | json-stdin
+ajuste contexto <id> <n> --json-stdin | json-stdin
+ajuste contexto <id> <n> --json | json
+ajuste razonamiento <id> <nivel> --json-stdin | json-stdin
+ajuste razonamiento <id> <nivel> --json | json
+ajuste motor <id> <motor> --json-stdin | json-stdin
+ajuste motor <id> <motor> --json | json
+ajuste imponer <id> on --json-stdin | json-stdin
+ajuste imponer <id> on --json | json
+ajuste imponer <id> off --json-stdin | json-stdin
+ajuste imponer <id> off --json | json
+ajuste activar <repo> --json-stdin | json-stdin
+ajuste activar <repo> --json | json
+ajuste flash <id> <valor> --json-stdin | json-stdin
+ajuste flash <id> <valor> --json | json
+ajuste capas <id> <n> --json-stdin | json-stdin
+ajuste capas <id> <n> --json | json
+diagnosticar --json | json
+diagnosticar <id> --json | json
+plan-reparacion <id> --json-stdin | json-stdin
+aplicar-reparacion <id> --json-stdin | json-stdin
+autoaprovision disparar --motivo <motivo> --ventana <id> --ocioso <valor> --json | json
+autoaprovision observar --desde <n> --json | json
+autoaprovision plan --json --capacidades <capacidades> | json
+autoaprovision plan --json --capacidades <capacidades> --rechazadas <licencias> | json
+autoaprovision plan --json --capacidades <capacidades> --ligeras <capacidades> | json
+autoaprovision plan --json --capacidades <capacidades> --rechazadas <licencias> --ligeras <capacidades> | json
+autoaprovision confirmar --json-stdin | json-stdin
+autoaprovision estado --json | json
+autoaprovision seguir --json | json
+autoaprovision continuar --json | json
+autoaprovision parar --json | json
+listas-bloqueo activar <id> <versión> --compilada <identificador> --json | json
+"""
+
+CONTRATOS_ORDENES_APP = frozenset({"json", "json-stdin", "json+stdin", "json-directo", "texto"})
+
+
+def _leer_ordenes_app(texto: str) -> tuple[tuple[tuple[str, ...], str], ...]:
+    """Parsea la tabla canónica; una línea mal formada o un contrato desconocido son un fallo."""
+    filas = []
+    for numero, linea in enumerate(texto.splitlines(), 1):
+        linea = linea.strip()
+        if not linea:
+            continue
+        partes = linea.split(" | ")
+        if len(partes) != 2:
+            raise ValueError(f"ORDENES_APP línea {numero}: se esperaba «forma | contrato»")
+        forma = tuple(partes[0].split())
+        if not forma or partes[1] not in CONTRATOS_ORDENES_APP:
+            raise ValueError(f"ORDENES_APP línea {numero}: forma o contrato no válidos")
+        filas.append((forma, partes[1]))
+    return tuple(filas)
+
+
+ORDENES_APP = _leer_ordenes_app(ORDENES_APP_TEXTO)
+
+
+def ayuda_ordenes_app(tabla=ORDENES_APP) -> str:
+    """Bloque de ayuda generado de la tabla; nunca una lista de formas mantenida aparte."""
+    lineas = ["", "Órdenes de la app (allowlist única; generada de ORDENES_APP):"]
+    lineas.extend(f"  modelos-control {' '.join(forma)}" for forma, _ in tabla)
+    return "\n".join(lineas)
+
+
+# Se congela al importar: `main()` no llama a una función que los dobles de la guarda de
+# contrato puedan interceptar antes de validar la orden, y la ayuda sigue saliendo de la tabla.
+AYUDA_ORDENES_APP = ayuda_ordenes_app()
+
+
+def _error_interno(a: list[str], error: Exception, version_contrato: int = 1) -> dict:
+    from gestor_modelos import errores_internos
+    return errores_internos.respuesta(a, error, version_contrato)
+
+
+def _despachar_asistente_app(a: list[str], stdin) -> dict:
+    """Las tres órdenes del Asistente llegan a `app_api` por esta puerta.
+
+    La guarda de contrato de la app sustituye las funciones del CLI para medir
+    aceptación sin efectos; esta puerta permite que las tres formas se simulen
+    como el resto de ramas, sin dejar de compartir el despachador real.
+    """
+    from gestor_modelos import app_api
+    return app_api.despachar(a, stdin)
+
+
+def _lanzar_detached(orden: list[str]) -> None:
+    lanzador = _lanzador_acceso()
+    subprocess.Popen([*lanzador, *orden], start_new_session=True, stdin=subprocess.DEVNULL,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=_rutas.cwd_seguro(),
+                     env={**os.environ, "PATH": PATH_COMPLETO})
+
+
+def _seguro(texto: str) -> str:
+    """Ninguna salida del CLI muestra usuario:clave de una URL (proxy, espejo o redirección)."""
+    from gestor_modelos import hf as _hf
+
+    return _hf.ocultar_credenciales(texto)
+
+
+def _di(texto, **a_donde) -> None:
+    """Lo que la orden dice en texto, que la barra enseña tal cual, en el idioma de la persona."""
+    from gestor_modelos import idioma_frases
+
+    print(idioma_frases.dicho(str(texto)), **a_donde)
+
+
+def _json(datos) -> str:
+    """La respuesta de una orden, con lo que lee la persona en su idioma."""
+    from gestor_modelos import idioma, idioma_frases
+
+    return json.dumps(idioma_frases.respuesta(datos, idioma.de_la_orden()), ensure_ascii=False)
+
+
+def _gib(b) -> str:
+    return cantidades.disco(b)
+
+
+def descargar_modelo(texto: str | None, sin_preguntar: bool = False) -> None:
+    from gestor_modelos import descargas, dialogos, hf
+    if not texto:
+        texto = dialogos.pedir_texto("Pega el enlace o el nombre del modelo.\n\nHugging Face: org/nombre o su enlace.\n"
+                                     "Civitai: el enlace del modelo o civitai:VERSIÓN.", boton="Siguiente")
+        if not texto:
+            _di("Cancelado")
+            return
+    try:
+        entrada = hf.parsear_entrada(texto)
+        plan = descargas.preparar(entrada)
+    except Exception as e:
+        _di(f"No se puede descargar: {e}")
+        if not sin_preguntar:
+            dialogos.avisar(f"No se puede descargar: {e}")
+        return
+    if plan["origen"] == "hf":
+        que, destino, despues = descargas.resumen_hf(plan)
+    else:
+        que = f"{plan['nombre']} · {plan['tipo']} · {plan.get('base') or ''}"
+        destino = descargas.ruta_visible(os.path.dirname(plan["destino"]))
+        despues = "Se guardará verificado en la estructura de carpetas de ComfyUI (para Pixel Spirit Studio)."
+    resumen = {"que": que, "bytes": plan["bytes"], "destino": destino}
+    if not sin_preguntar and not dialogos.confirmar(
+            f"Descargar {que}\n\n{_gib(plan['bytes'])} a {destino}.\n{despues}", "Descargar"):
+        _di("Cancelado")
+        return
+    try:
+        t = descargas.encolar(entrada, resumen)
+    except _rutas.VolumenCaido as e:
+        _di(f"No se puede descargar: {e}")
+        if not sin_preguntar:
+            dialogos.avisar(f"No se puede descargar: {e}")
+        return
+    descargas.lanzar_trabajador()
+    _di(f"Descarga en cola ({t['id']}): {que}, {_gib(plan['bytes'])}")
+
+
+def _gestores() -> dict:
+    from gestor_modelos import util
+    return {k: v.get("puerto") for k, v in (util.leer_json(f"{H}/.config/modelos-locales/instancias.json", {}) or {}).items()
+            if isinstance(v, dict) and v.get("puerto")}
+
+
+def peticiones_en_curso() -> dict:
+    """Las peticiones en curso de todos los gestores (sin texto) con un progreso de prefill ESTIMADO: tokens ≈ bytes de la
+    petición / 3,3 y velocidad de prefill medida (barrido de prefill o uso real) para ese motor. Aparte, las `esperas`:
+    las que aún no han llegado al motor porque esperan turno o a que se encienda el modelo."""
+    from gestor_modelos import medidas
+    rep, uso = medidas.representativas(), medidas.uso_real()
+    res, esperas = [], []
+    for nombre, puerto in _gestores().items():
+        d = get(f"http://127.0.0.1:{puerto}/actividad")
+        esperas += (d or {}).get("esperas") or []
+        for p in (d or {}).get("peticiones") or []:
+            p["prompt_tokens_estimados"] = round(p.get("bytes_peticion", 0) / 3.3)
+            if p.get("fase") == "prefill":
+                m = (rep.get(p.get("modelo")) or {}).get(p.get("motor")) or {}
+                resumen = (m.get("prefill") or {}).get("resumen") or {}
+                velocidades = [v.get("prefill_frio_tok_s") for v in resumen.values() if v.get("prefill_frio_tok_s")]
+                u = ((uso.get(p.get("modelo")) or {}).get(p.get("motor")) or {})
+                vel = min(velocidades) if velocidades else None
+                if vel and p["prompt_tokens_estimados"]:
+                    p["prefill_pct_estimado"] = min(99, round(100 * p["transcurrido_s"] * vel / p["prompt_tokens_estimados"]))
+                    p["prefill_fuente"] = "barrido de prefill en frío (sin caché: cota baja)"
+                elif u.get("prefill_p50_s"):
+                    p["prefill_p50_s_uso_real"] = u["prefill_p50_s"]
+            res.append(p)
+    return {"version_contrato": 1, "error": None, "peticiones": res, "esperas": esperas}
+
+
+def abortar_peticion(instancia: str, pid: str) -> dict:
+    import urllib.error
+    import urllib.request
+    puerto = _gestores().get(instancia)
+    if not puerto or not re.fullmatch(r"[0-9a-f]{12}", pid or ""):
+        return {"version_contrato": 1, "error": {"codigo": "orden", "mensaje": "instancia o id no válidos"}}
+    try:
+        req = urllib.request.Request(f"http://127.0.0.1:{puerto}/abortar", data=json.dumps({"id": pid}).encode(),
+                                     headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return {"version_contrato": 1, "error": None, **json.load(r)}
+    except urllib.error.HTTPError as e:
+        return {"version_contrato": 1, "error": {"codigo": "no-encontrada" if e.code == 404 else "gestor",
+                                                 "mensaje": "esa petición ya no está en curso" if e.code == 404 else str(e)}}
+    except Exception as e:
+        return {"version_contrato": 1, "error": {"codigo": "gestor", "mensaje": f"el gestor no responde ({e})"}}
+
+
+def orden_retencion(a: list[str]) -> dict:
+    """retencion [--json] | retencion <id> ttl <segundos|off> | mantener on|off | precarga HH:MM|off"""
+    from gestor_modelos import retencion
+    if not a or a == ["--json"]:
+        # Contrato `uso`: todos los modelos que el gestor conoce, no solo los que ya tienen
+        # un cambio. La app necesita una fila para poder crear el primero.
+        ids = sorted(set(catalogo()) | set(retencion.leer()))
+        return {"version_contrato": 1, "error": None, "por_defecto": dict(retencion.POR_DEFECTO),
+                "modelos": retencion.listado(ids)}
+    conocidos = set(catalogo()) | set(retencion.leer())
+    if len(a) != 3 or a[1] not in ("ttl", "mantener", "precarga") or a[0] not in conocidos:
+        return {"version_contrato": 1, "error": {"codigo": "orden", "mensaje": "uso: retencion <id> ttl <s|off> | "
+                                                 "mantener on|off | precarga HH:MM|off"}}
+    try:
+        if a[1] == "ttl":
+            r = retencion.cambiar(a[0], ttl_s=None if a[2] == "off" else int(a[2]))
+        elif a[1] == "mantener":
+            r = retencion.cambiar(a[0], mantener=a[2] == "on")
+        else:
+            r = retencion.cambiar(a[0], precarga=None if a[2] == "off" else a[2])
+    except ValueError as e:
+        return {"version_contrato": 1, "error": {"codigo": "valor", "mensaje": str(e)}}
+    return {"version_contrato": 1, "error": None, "modelo": a[0], "retencion": retencion.efectivo(a[0])}
+
+
+def orden_prometheus(a: list[str]) -> dict:
+    """prometheus [estado] | prometheus archivo|http on|off — desactivado por defecto; /metrics solo en loopback."""
+    from gestor_modelos import rutas, util
+    actual = util.leer_json(rutas.AJUSTES, {}) or {}
+    if len(a) == 2 and a[0] in ("archivo", "http") and a[1] in ("on", "off"):
+        actual[f"prometheus_{a[0]}"] = a[1] == "on"
+        if a[0] == "http" and a[1] == "on":
+            actual["prometheus_archivo"] = True   # /metrics sirve el archivo que escribe el vigilante
+        os.makedirs(os.path.dirname(rutas.AJUSTES), exist_ok=True)
+        tmp = rutas.AJUSTES + ".tmp"
+        with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as f:
+            json.dump(actual, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, rutas.AJUSTES)
+    elif a not in ([], ["estado"]):
+        return {"version_contrato": 1, "error": {"codigo": "orden", "mensaje": "uso: prometheus [archivo|http on|off]"}}
+    return {"version_contrato": 1, "error": None, "archivo": bool(rutas.ajuste("prometheus_archivo")),
+            "http": bool(rutas.ajuste("prometheus_http")), "ruta": rutas.estado("metricas.prom"),
+            "endpoint": "http://127.0.0.1:<puerto del gestor>/metrics (solo con http on)"}
+
+
+def ordenes_v2(a: list[str]) -> int | None:
+    """Órdenes del gestor v2. Devuelve con qué código se sale, o None si `a` no es una de ellas."""
+    if a[0] == "cuenta" and len(a) > 2 and a[1] in ("vincular", "desvincular"):
+        from gestor_modelos import credenciales, civitai, dialogos, hf
+        try:
+            if a[1] == "vincular":
+                comprobar = (lambda t: hf.whoami(t).get("usuario")) if a[2] == "hf" else \
+                            (lambda t: civitai.me(t).get("usuario"))
+                msg = credenciales.vincular(a[2], comprobar)
+            else:
+                msg = credenciales.desvincular(a[2])
+        except Exception as e:
+            msg = f"No se ha vinculado: {e}"
+            dialogos.avisar(msg)
+        _di(msg)
+    elif a[0] == "cuentas":
+        # CRED-AVISO: espejo sanitizado (origen de la clave, nunca su valor) sin sobre de
+        # contrato: la forma heredada sigue siendo «sin sobre» para el humo y el menú.
+        from gestor_modelos import estado_sistema
+        datos = estado_sistema.cuentas()
+        datos.pop("error", None)
+        print(_json(datos))
+    elif a[0] == "descargar-modelo":
+        resto = [x for x in a[1:] if x != "--si"]
+        descargar_modelo(" ".join(resto) or None, "--si" in a)
+    elif a[0] == "descargas":
+        from gestor_modelos import descargas
+        try:
+            datos = descargas.con_restos() if a[1:] == ["--con-restos"] else descargas.cola_contrato()
+        except _rutas.VolumenCaido as error:   # la app enseña la causa en vez de una cola vacía
+            datos = {"estado": "error", "error": {"codigo": "volumen", "mensaje": str(error)}}
+        print(_seguro(_json(datos)))
+    elif a[0] == "cancelar-descarga" and len(a) > 1:
+        from gestor_modelos import descargas
+        try:
+            _di(descargas.cancelar(a[1]))
+            if any(t["estado"] == "en cola" for t in descargas.cola()):
+                descargas.lanzar_trabajador()
+        except _rutas.VolumenCaido as error:
+            raise SystemExit(str(error)) from None
+    elif a == ["cuadre", "--json"]:   # lo mismo que mira el vigilante cada media hora
+        from gestor_modelos import cuadre
+        print(_json(cuadre.comprobar()))
+    elif a in (["cuadre", "deteccion", "--json"], ["cuadre", "deteccion", "--corregir", "--json"]):
+        # Lo que Brida dice que hay, contra lo que hay. Con `--corregir`, lo que lanza el vigilante.
+        from gestor_modelos import cuadre_deteccion
+        print(_json(cuadre_deteccion.pasada() if "--corregir" in a else cuadre_deteccion.comprobar()))
+    elif a[0] == "medidas":
+        # Medidas representativas (benchmarks) por modelo y motor; las pruebas de humo no cuentan.
+        from gestor_modelos import medidas
+        rep = medidas.representativas()
+        for modelo, por_motor in medidas.uso_real().items():   # del registro por petición del proxy
+            for motor, perfil in por_motor.items():
+                rep.setdefault(modelo, {}).setdefault(motor, {})["uso-real"] = perfil
+        print(_json(rep))
+    elif a[0] == "uso":
+        # Historial agregado por hora o día (SQLite, sin texto), caché de prompts y regresiones.
+        from gestor_modelos import historial
+        op = {a[i]: a[i + 1] for i in range(1, len(a) - 1) if a[i].startswith("--")}
+        try:
+            dias = min(3650.0, max(0.01, float(op.get("--dias", 7))))
+        except ValueError:
+            dias = 7.0
+        historial.ingerir()
+        print(_json({"version_contrato": 1, "error": None, "dias": dias,
+                     # Aditivo: antes de esta hora puede haber peticiones contadas dos veces; null si todo es seguro.
+                     "exacto_desde": historial.exacto_desde(),
+                     "filas": historial.consultar(dias, op.get("--modelo"), op.get("--motor"),
+                                                  "dia" if op.get("--por") == "dia" else "hora"),
+                     "cache": historial.cache(max(dias, 30)), "regresiones": historial.regresiones()}))
+    elif a[0] == "peticiones":
+        print(_json(peticiones_en_curso()))
+    elif a[0] == "abortar-peticion" and len(a) > 2:
+        print(_json(abortar_peticion(a[1], a[2])))
+    elif a[0] == "retencion":
+        print(_json(orden_retencion(a[1:])))
+    elif a[0] == "prometheus":
+        print(_json(orden_prometheus(a[1:])))
+    elif a[0] == "medir" and len(a) > 2:
+        from gestor_modelos import util
+        cat = util.leer_json(f"{H}/.minimax/modelos-locales.json", {}) or {}
+        spec = (cat.get("modelos", cat) or {}).get(a[1]) or {}
+        if a[2] not in (spec.get("motores") or {}) and spec.get("motor") != a[2]:
+            _di(f"«{a[1]}» no tiene el motor «{a[2]}»")
+            return 0
+        version = (util.leer_json(f"{ESTADO_MOTORES}/versiones.json", {}) or {}).get(a[2])
+        argv = [a[1], a[2]] + ([str(version)] if version else [])
+        _lanzar_detached(_rutas.orden_python("gestor_modelos.medidas", *argv))
+        _di(f"Midiendo {a[1]} con {a[2]} en segundo plano (solo si nadie usa los modelos; ~5-20 min)")
+    elif a[0] == "probar-pendientes":
+        extra = []
+        if len(a) == 3 and a[1] == "--concurrente" and re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,99}", a[2]):
+            extra = ["--concurrente", a[2]]   # medida con carga concurrente de ese alta
+        elif len(a) != 1:
+            print("uso: modelos-control probar-pendientes [--concurrente <modelo>]", file=sys.stderr)
+            sys.exit(2)
+        _lanzar_detached([_rutas.orden_propia("modelos-descargas"), "--pendientes", *extra])
+        _di("Probando los modelos pendientes en segundo plano"
+              + (f" ({a[2]}, aunque otro modelo esté respondiendo)" if extra else ""))
+    elif a[0] == "recomendaciones":
+        from gestor_modelos import recomendaciones
+        if "--refrescar" in a:
+            _lanzar_detached([_rutas.orden_propia("modelos-recomendar")])
+            _di("Buscando modelos para este Mac en segundo plano")
+        else:
+            print(_json(recomendaciones.leer_con_senales()))   # Aditivo
+    elif a[0] == "imagen" and len(a) > 2 and a[1] in ("cargar", "descargar"):
+        from gestor_modelos import imagen
+        hecho, mensaje = (imagen.cargar if a[1] == "cargar" else imagen.descargar)(a[2])
+        _di(mensaje)
+        if not hecho:
+            return 1
+    elif a[0] == "verificar" and len(a) > 1:
+        from gestor_modelos import bibliotecas, credenciales, hf
+        spec = catalogo().get(a[1]) or {}
+        o = spec.get("origen_descarga") or {}
+        if o.get("fuente") != "huggingface":
+            _di(f"{a[1]} no se descargó de Hugging Face con el gestor: no hay hashes del Hub con los que compararlo")
+            return 0
+        token = credenciales.leer("hf")
+        malos = hf.verificar(bibliotecas.hub_de(o["repo"], o["commit"]), o["repo"], o["commit"],
+                             hf.info_modelo(o["repo"], o["commit"], token),
+                             esperados=o.get("archivos"))
+        _di("Correcto: todos los archivos coinciden con el Hub" if not malos else "No coinciden: " + ", ".join(malos))
+    else:
+        return None
+    return 0
+
+
+def _puerta() -> str | None:
+    """La puerta Rust (`brida`) a la que corta esta orden, o None para seguir en Python."""
+    return puerta_rust(__file__)
+
+
+def main() -> int:
+    # La puerta marca así al original que deriva. Se lee y se quita antes de nada: este proceso no
+    # vuelve a delegar, pero lo que lance (otro modelos-control, un servicio) sí pasa por la puerta.
+    derivado = os.environ.pop("BRIDA_DERIVADO", None) is not None
+    a = sys.argv[1:] or ["estado"]
+    ayuda = __doc__ + AYUDA_V2 + AYUDA_ORDENES_APP
+
+    def mal_uso(motivo: str) -> int:
+        _di(f"modelos-control: {motivo}", file=sys.stderr)
+        print(ayuda)
+        return 2
+
+    # Antes de leer el catálogo o tocar nada: ayuda explícita y opciones que no existen.
+    r = revisar("modelos-control", a, ayuda, {
+        "--json", "--json-stdin", "--refrescar", "--si", "--dias", "--modelo", "--motor", "--por",
+        "--concurrente", "--limite", "--contexto", "--todos", "--lineas", "--solo-diagnostico",
+        "--motivo", "--ventana", "--ocioso", "--desde", "--compilada", "--raiz",
+        "--capacidades", "--rechazadas", "--ligeras", "--confirmado", "--apagando", "--corregir"})
+    if r is not None:
+        return r
+
+    # Tras la ayuda y las opciones, la orden pasa por la puerta: responde lo que tiene y deriva el
+    # resto aquí mismo, con la marca. Se sustituye el proceso, así el PID que lanzó la App es el de la
+    # orden.
+    puerta = None if derivado else _puerta()
+    if puerta is not None:
+        try:
+            os.execv(puerta, [puerta, "modelos-control", *a])
+        except OSError:
+            pass   # la puerta no arranca: sigue el camino Python de siempre
+    from gestor_modelos import idioma
+    idioma.atender_orden()
+
+    if a[0] == "puerto":
+        try:
+            def sincronizar() -> bool:
+                return subprocess.run([_rutas.orden_propia("modelos-servicios")],
+                                      capture_output=True, text=True, timeout=300).returncode == 0
+            if len(a) == 4 and a[1] != "rango" and a[3] == "--json":
+                print(_json(registro_puertos.orden_json(a[1], a[2], sincronizar=sincronizar)))
+                return 0
+            if len(a) == 4 and a[1] == "rango":
+                cambio = registro_puertos.configurar_rango(int(a[2]), int(a[3]))
+                mensaje = f"Rango automático: {cambio[0]}–{cambio[1]}"
+            elif len(a) == 3 and a[1] != "rango":
+                cambio = registro_puertos.fijar(a[1], None if a[2] == "auto" else int(a[2]))
+                estado_pin = "fijado" if cambio["puerto_fijo"] else "automático"
+                mensaje = f"«{a[1]}» usa :{cambio['puerto']} ({estado_pin})"
+            else:
+                print("uso: puerto <modelo> <puerto|auto> [--json] | puerto rango <inicio> <fin>", file=sys.stderr)
+                return 2
+            if not sincronizar():
+                _di("se guardó el ajuste, pero no se pudo sincronizar el catálogo y el servicio", file=sys.stderr)
+                return 1
+            _di(mensaje)
+            return 0
+        except (ValueError, OSError, subprocess.SubprocessError) as error:
+            _di(str(error), file=sys.stderr)
+            return 2
+
+    if a[0] == "estado" and len(a) == 1:
+        print(_json(estado()))
+    elif a[0] == "cargar" and len(a) == 2 and not a[1].startswith("-"):
+        cargar(a[1])
+    elif a[0] == "cargar" and len(a) > 3 and a[2] == "--apagando" and not any(x.startswith("-") for x in (a[1], *a[3:])):
+        from gestor_modelos import carga
+        spec = catalogo().get(a[1]) or {}
+        impide, apagados = carga.apagar_para_encender(a[1], a[3:]) if spec.get("propio") else (None, [])
+        try:
+            if not impide:
+                cargar(a[1])
+        finally:
+            if spec.get("propio"):   # al arrancar puede haber cambiado de puerto
+                spec["puerto"] = registro_puertos.puerto_vigente(a[1], spec["puerto"])
+            encendido = not impide and (not spec.get("propio") or servicio_activo(spec))
+            vuelven = [] if encendido else carga.volver_a_encender(None if impide else a[1], apagados)
+        for frase in filter(None, (impide, *vuelven)):
+            _di(frase)
+        return int(not encendido)
+    elif a[0] == "descargar" and len(a) == 2 and not a[1].startswith("-"):
+        descargar(a[1])
+    elif a[0] == "descargar" and len(a) == 3 and a[2] == "--json-stdin" and not a[1].startswith("-"):
+        # «Quitar de la memoria» en la barra: `modelo liberar`, con el mismo permiso y sin la firma, que es de la app.
+        from gestor_modelos import carga
+        try:
+            datos = json.loads(sys.stdin.read(65_536) or "null")
+        except ValueError:
+            datos = None
+        salida = carga.parar_desde_la_barra(a[1], datos.get("confirmacion") if isinstance(datos, dict) else None)
+        print(_seguro(_json(salida)))
+        return int(salida.get("error") is not None)
+    elif a[0] == "soltar" and len(a) == 2 and not a[1].startswith("-"):
+        soltar(a[1])
+    elif a[0] == "cerrar" and len(a) == 2:
+        try:
+            pid = int(a[1])
+        except ValueError:
+            return mal_uso("cerrar necesita el PID numérico del servidor suelto")
+        if not cerrar_suelto(pid):
+            return 1
+    elif a[0] == "liberar":
+        # Nunca por defecto: soltar TODOS los modelos exige decirlo.
+        if a != ["liberar", "--todos"]:
+            return mal_uso("liberar exige --todos; para un modelo concreto, "
+                           "«modelo liberar <id>»")
+        liberar()
+    elif a[0] == "reposo" and len(a) <= 2:
+        try:
+            minutos = float(a[1]) if len(a) > 1 else 30.0
+        except ValueError:
+            return mal_uso("reposo necesita los minutos sin uso (número)")
+        if minutos < 0:
+            return mal_uso("los minutos de reposo no pueden ser negativos")
+        reposo(minutos)
+        try:   # los servicios de imagen del gestor v2 siguen la misma regla
+            from gestor_modelos import imagen
+            imagen.reposo(minutos)
+        except Exception:
+            pass
+    elif a[0] == "razonamiento" and len(a) == 3:
+        fijar_razonamiento(a[1], nivel=a[2])
+    elif a[0] == "imponer" and len(a) == 3 and a[2] in ("on", "off"):
+        fijar_razonamiento(a[1], forzar=a[2] == "on")
+    elif a[0] == "contexto" and (len(a) == 3 or len(a) == 4 and a[3] == "auto"):
+        try:
+            tokens = int(a[2])
+        except ValueError:
+            return mal_uso("contexto necesita el número de tokens")
+        fijar_contexto(a[1], tokens, a[3] if len(a) == 4 else "usuario")
+    elif a[0] == "motor" and len(a) in (3, 5):
+        # El fallback llama con `[motor, ident, motor, esperado, origen]`; a mano, con `[motor, ident, motor]`.
+        fijar_motor(a[1], a[2],
+                    esperado=a[3] if len(a) == 5 else None,
+                    origen=a[4] if len(a) == 5 else "usuario")
+    elif a[0] == "flash" and len(a) == 3:
+        fijar_carga(a[1], "flash_attn", a[2])
+    elif a[0] == "capas" and len(a) == 3:
+        try:
+            capas = int(a[2])
+        except ValueError:
+            return mal_uso("capas necesita el número de capas en la GPU")
+        fijar_carga(a[1], "n_gpu_layers", capas)
+    elif a[0] == "activar" and len(a) == 2 and not a[1].startswith("-"):
+        activar_detectado(a[1])
+    elif a[0] == "ignorar" and len(a) == 2 and not a[1].startswith("-"):
+        ignorar_detectado(a[1])
+    elif a[0] == "sincronizar" and len(a) == 1:
+        _sincronizar()
+        _vigilante_ahora()
+        _di("Modelos buscados de nuevo")
+    elif a[0] == "reparar" and len(a) == 1:
+        reparar()
+    elif a[0] == "reparar-rutas":
+        # La única operación de backend; `--solo-diagnostico` no escribe nada.
+        from gestor_modelos import reparar_rutas
+        salida = reparar_rutas.despachar(a, sys.stdin)
+        print(_seguro(_json(salida)))
+        return 0 if salida.get("error") is None else 1
+    elif a == ["operaciones", "--json"]:
+        # El catálogo de operaciones del backend (VISION §6.1), solo lectura.
+        from gestor_modelos import catalogo_operaciones
+        print(json.dumps(catalogo_operaciones.catalogo_a_json(), ensure_ascii=False))
+        return 0
+    elif a == ["avisos", "depurar", "--json"]:
+        from gestor_modelos import avisos as ciclo
+        print(_json({"version_contrato": 1, "retirados": ciclo.depurar_guardados()}))
+    elif a[0] == "avisos" and len(a) == 3 and a[1] in ("reintentar", "descartar", "recargar"):
+        from gestor_modelos import pruebas_pesadas as pp
+        # También vale el id con que `actividad` enseña el aviso.
+        a[2] = a[2].removeprefix("pruebas_pesadas:recarga:" if a[1] == "recargar" else "pruebas_pesadas:agotado:")
+        if a[1] in ("reintentar", "descartar"):
+            metodo = pp.reintentar if a[1] == "reintentar" else pp.descartar
+            if not metodo(a[2]):
+                _di(f"No se pudo {a[1]} «{a[2]}»: comprueba que sea un caso agotado", file=sys.stderr)
+                return 1
+            if a[2].startswith("comparativa:"):
+                from gestor_modelos import comparativa_motores as cm
+                if a[1] == "descartar":
+                    cm.descartar_caso(a[2])
+                else:
+                    cm.reintentar_caso(a[2])
+            _retirar_aviso_vigilante(f"pruebas_pesadas:agotado:{a[2]}")
+            _di("Caso rearmado para la próxima ventana ociosa" if a[1] == "reintentar"
+                  else "Caso descartado; su historial se conserva")
+        else:
+            resultado = pp.recargar_chat(a[2])
+            if resultado.get("ok"):
+                pp.confirmar_aviso(f"recarga:{a[2]}")
+                _retirar_aviso_vigilante(f"pruebas_pesadas:recarga:{a[2]}")
+                _di(f"El chat {a[2]} volvió a responder")
+            else:
+                _di(f"El chat {a[2]} sigue sin responder: {resultado.get('motivo') or 'revisa el motor'}")
+    elif a[0] == "actualizar-motores" and len(a) == 1:
+        actualizar_motores()
+    elif a == ["actualizar-motores", "--ahora"]:   # la pasada que lanza la orden anterior
+        actualizar_motores_ahora(f"{ESTADO_MOTORES}/actualizando")
+    elif a[0] == "inkling" and len(a) == 2 and a[1] in ("on", "off"):
+        (cargar if a[1] == "on" else descargar)("inkling-2-mini")
+    elif a[0] == "traduccion" or (a[0] == "perfil-rendimiento" and a[1:] in (["--json"], ["--json-stdin"])):
+        # `traduccion` (la UI llega) comparte el despacho y no entra en la allowlist app↔CLI. Perfiles de
+        # rendimiento. Lectura con --json; aplicar o revertir con --json-stdin.
+        try:
+            from gestor_modelos import app_api
+            salida = app_api.despachar(a, sys.stdin)
+        except Exception as exc:
+            salida = _error_interno(a, exc)
+        print(_seguro(_json(salida)))
+        return 0 if salida.get("error") is None else 1
+    elif a[0] == "actualizar-verificable":
+        # Consumidor de producción del ciclo verificable. Sin --si fija el plan (rec.preparar, no
+        # ejecuta); con --si ejecuta el ciclo real (rec.aplicar) y exige la raíz resuelta del
+        # registro (--raiz), que se compara para no borrar fuera del árbol del motor.
+        resto = a[1:]
+        ejecuta = "--si" in resto
+        raiz_arg = None
+        posicionales = []
+        i = 0
+        while i < len(resto):
+            x = resto[i]
+            if x == "--si":
+                i += 1
+            elif x == "--raiz":
+                if i + 1 >= len(resto) or resto[i + 1].startswith("--"):
+                    print("uso: modelos-control actualizar-verificable <motor> [--si] [--raiz <ruta>]",
+                          file=sys.stderr)
+                    return 2
+                raiz_arg = resto[i + 1]
+                i += 2
+            elif x.startswith("--"):
+                print(f"uso: opción desconocida «{x}»", file=sys.stderr)
+                return 2
+            else:
+                posicionales.append(x)
+                i += 1
+        if len(posicionales) != 1:
+            print("uso: modelos-control actualizar-verificable <motor> [--si] [--raiz <ruta>]",
+                  file=sys.stderr)
+            return 2
+        motor = posicionales[0]
+        from gestor_modelos import motores, actualizador_verificable as av, motores_reconciliar
+        contrato = motores_reconciliar.VERSION_CONTRATO
+        try:
+            reg = motores.registro()
+            if ejecuta:
+                if raiz_arg is None:
+                    print("uso: actualizar-verificable --si exige --raiz <ruta> (la raíz resuelta del plan)",
+                          file=sys.stderr)
+                    return 2
+                resuelta = av.raiz_de(motor, reg)
+                if not resuelta or os.path.realpath(raiz_arg) != os.path.realpath(resuelta):
+                    print(_seguro(_json({"version_contrato": contrato, "estado": "error", "error": {
+                        "codigo": "raiz_distinta",
+                        "mensaje": f"la raíz {raiz_arg} no coincide con la raíz resuelta del registro "
+                                   f"({resuelta}); no se aplica"}})))
+                    return 1
+                salida = motores_reconciliar.aplicar({"motor": motor}, registro=reg,
+                                                     verificables={"raiz": resuelta})
+            else:
+                salida = motores_reconciliar.preparar({"motor": motor}, registro=reg)
+        except Exception as exc:
+            salida = _error_interno(a, exc, contrato)
+        estado_final = str(salida.get("estado") or "")
+        if estado_final == "en_marcha":
+            salida = {**salida, "error": {"codigo": "en_marcha",
+                                          "mensaje": "ya hay una actualización en marcha de este motor"}}
+            print(_seguro(_json(salida)))
+            return 75
+        if estado_final in ("fallido", "roto", "identidad_distinta") and salida.get("error") is None:
+            salida = {**salida, "error": {"codigo": estado_final,
+                                           "mensaje": salida.get("motivo") or "el ciclo no terminó bien"}}
+        print(_seguro(_json(salida)))
+        return 0 if salida.get("error") is None else 1
+    elif a[0] == "listas-bloqueo":
+        # Listas de bloqueo del navegador: `estado` y `actualizar` son del CLI/Asistente/MCP, y
+        # `activar` entra en la allowlist app↔CLI (ORDENES_APP): la App la emite solo después de
+        # compilar la candidata con WebKit, pasando el identificador que obtuvo al compilar.
+        try:
+            from gestor_modelos import app_api
+            salida = app_api.despachar(a, sys.stdin)
+        except Exception as exc:
+            salida = _error_interno(a, exc)
+        print(_seguro(_json(salida)))
+        return 0 if salida.get("error") is None else 1
+    elif a[0] == "navegador-licencias":
+        # La App y el Asistente usan el mismo resolvedor de destinos canónicos por ID.
+        try:
+            from gestor_modelos import app_api
+            salida = app_api.despachar(a, sys.stdin)
+        except Exception as exc:
+            salida = _error_interno(a, exc)
+            salida["error"]["mensaje"] = "no se pudo preparar la página de licencia"
+        print(_seguro(_json(salida)))
+        return 0 if salida.get("error") is None else 1
+    elif a[0] == "motores-reconciliar" and len(a) == 3 and a[2] in ("--json", "--json-stdin"):
+        # Estado es de solo lectura y no toca la red; preparar, aplicar, rehabilitar y probar reciben
+        # su objeto por --json-stdin (lectura limitada a 1 MiB).
+        version_contrato = 1
+        try:
+            from gestor_modelos import motores_reconciliar
+            version_contrato = motores_reconciliar.VERSION_CONTRATO
+            sub = a[1]
+            if sub == "estado":
+                if a[2] != "--json":
+                    raise ValueError("motores-reconciliar estado solo admite --json")
+                salida = motores_reconciliar.estado()
+            elif sub in ("preparar", "aplicar", "rehabilitar", "probar"):
+                if a[2] != "--json-stdin":
+                    raise ValueError(f"motores-reconciliar {sub} solo admite --json-stdin")
+                texto = sys.stdin.read((1 << 20) + 1)
+                if len(texto) > (1 << 20):
+                    raise ValueError("entrada demasiado grande")
+                salida = getattr(motores_reconciliar, sub)(json.loads(texto or "{}"))
+            else:
+                raise ValueError("subverbo de motores-reconciliar desconocido")
+        except ValueError as exc:
+            salida = {"version_contrato": version_contrato, "estado": "error",
+                      "error": {"codigo": "entrada", "mensaje": str(exc)[:200]}}
+        except Exception as exc:
+            salida = _error_interno(a, exc, version_contrato)
+        print(_seguro(_json(salida)))
+        return 0 if salida.get("error") is None else 1
+    elif a[0] == "cua-driver" and len(a) >= 2:
+        # Componente Cua Driver (copia propia de Brida). `estado` es de solo lectura; el resto
+        # actúa sobre la copia propia, nunca sobre la del usuario. No entra en la allowlist
+        # app↔CLI: la app lo consume por su cuenta.
+        from gestor_modelos import cua_driver as cd
+        acciones = {"estado": cd.estado, "instalar": cd.instalar, "actualizar": cd.actualizar,
+                    "reparar": cd.reparar, "retirar": cd.retirar}
+        if a[1] not in acciones or a[2:] not in ([], ["--json"]):
+            return mal_uso("cua-driver admite estado|instalar|actualizar|reparar|retirar (--json)")
+        try:
+            salida = acciones[a[1]]()
+        except cd.ErrorCua as error:
+            _di(f"modelos-control: {error}", file=sys.stderr)
+            return 1
+        except Exception:
+            _di("modelos-control: error interno del componente Cua Driver", file=sys.stderr)
+            return 1
+        print(_seguro(_json(salida)))
+        return 0 if salida.get("error") is None else 1
+    elif len(a) == 3 and a[:2] == ["unificada", "credencial"] and a[2].isdecimal():
+        from gestor_modelos import unificada_control
+        token, motivo = unificada_control.credencial(int(a[2]))
+        if token is None:
+            _di(f"modelos-control: {motivo}", file=sys.stderr)
+            return 1
+        print(token)
+    elif a == ["red-local", "clave"]:
+        from gestor_modelos import red_local
+        clave = red_local.clave()
+        if clave is None:
+            _di("modelos-control: la red local está cerrada", file=sys.stderr)
+            return 1
+        print(clave)
+    elif a[0] == "motor-desinstalar" and len(a) == 2 and not a[1].startswith("-"):
+        from gestor_modelos import espacio_terminal
+        return espacio_terminal.desinstalar(a[1])
+    elif a[0] == "liberar-espacio":
+        from gestor_modelos import espacio_terminal
+        return espacio_terminal.liberar(a[1:])
+    elif (
+        # Verbos del bloque único. `test_app_ordenes_cli` los valida en ambos sentidos contra
+        # ORDENES_APP; solo quedan fuera de la tabla `sondear` y `playground` (contratos de
+        # sondas.py, documentados para la app y aún no emitidos por OrdenBackend).
+        a[0] in (
+            "estado-app", "explorar", "planificar", "asistir", "logs",
+            "diagnosticar", "plan-reparacion", "aplicar-reparacion",
+            "plan", "ejecutar-plan", "modelo", "motor-instalar", "trabajo", "descargas-ajustes",
+            "sistema", "motores", "harnesses", "actividad", "mantenimiento", "ajuste", "perfiles",
+            "buscar-semantico", "busqueda-web", "mejora-prompt", "texto-estudio", "prever-memoria", "sondear", "playground", "almacenamiento",
+            "catalogo-recomendados", "magnitude-preflight", "gguf-locales", "gestion",
+            "benchmark-ejecutar", "motores-descubrir", "novedades-x", "actualizaciones", "actualizar-modelo", "mejora-modelo", "limpieza",
+            "generar", "generar-recursos", "benchmark-historial", "modelo-probar", "voz-servicio", "autopiloto", "identificar", "haru-servicio", "historial-operaciones", "firma", "motor-revertir", "benchmark-multimedia", "inventario-manifiesto", "imagenes-similares", "comfyui-lista-curada", "comfyui-guardar-plantilla", "comfyui-flujos", "vlm-servicio", "generaciones", "capacidad", "memoria", "unificada", "puertos", "red-local", "documentos", "artefactos",
+            "actualizaciones-elemento", "servidor-motor", "primera-ejecucion", "describir-imagen", "grafo", "salud",
+            "aceleracion-applesilicon", "motores-integrados", "autoaprovision", "base", "agentes", "entrenamiento-lora",
+            "licencia-modelo", "modelo-ejecucion", "mac-control", "motor-desinstalar", "conversaciones",
+            "espacio-retenido", "x-guardados")
+        or a == ["cuenta", "vincular", "--json-stdin"]
+        or (len(a) == 4 and a[:2] == ["cuenta", "desvincular"]
+            and a[2] in ("hf", "civitai") and a[3] == "--json")
+        or (len(a) == 4 and a[:2] == ["cuenta", "comprobar"]
+            and a[2] in ("hf", "civitai") and a[3] == "--json")
+    ):
+        # Único bloque nuevo. Las dos formas JSON de cuenta son fijas; el resto sigue en
+        # sus ramas.
+        try:
+            from gestor_modelos import app_api
+            if a[0] == "cuenta":
+                salida = app_api.cuenta_json(a, sys.stdin)
+            elif a[0] in ("diagnosticar", "plan-reparacion", "aplicar-reparacion"):
+                salida = _despachar_asistente_app(a, sys.stdin)
+            elif a[0] == "servidor-motor":   # Arrancar, parar y reiniciar por instancia
+                from gestor_modelos import servidor_motor_control
+                salida = servidor_motor_control.despachar(a, sys.stdin)
+            else:
+                salida = app_api.despachar(a, sys.stdin)
+        except Exception as exc:
+            salida = _error_interno(a, exc)
+        if isinstance(salida, str):  # `salud exportar` entrega el JSON ya serializado y saneado por
+                                     # `diagnostico_exportable`
+            sys.stdout.write(_seguro(salida if idioma.de_la_orden() == "es" else _json(json.loads(salida)) + "\n"))
+            return 0
+        print(_seguro(_json(salida)))
+        return 0 if salida.get("error") is None else 1
+    elif (codigo := ordenes_v2(a)) is None:
+        print(__doc__ + AYUDA_V2)
+        return 2
+    else:
+        return codigo
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except SystemExit as fin:
+        if not isinstance(fin.code, str):
+            raise
+        _di(fin.code, file=sys.stderr)
+        sys.exit(1)

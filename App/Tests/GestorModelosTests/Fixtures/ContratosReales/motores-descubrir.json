@@ -1,0 +1,4291 @@
+{
+  "version_contrato": 1,
+  "capturado": "2026-12-04T16:37:57+00:00",
+  "estado": "ok",
+  "error": null,
+  "fuentes": [
+    "GitHub: topic:llm-inference topic:apple-silicon",
+    "GitHub: topic:mlx topic:inference",
+    "GitHub: topic:mlx topic:llm",
+    "GitHub: topic:llama-cpp topic:macos",
+    "GitHub: topic:inference-server topic:apple-silicon",
+    "GitHub: topic:mlx topic:stable-diffusion",
+    "GitHub: topic:mlx topic:whisper",
+    "GitHub: topic:mlx topic:text-to-speech",
+    "caché de novedades-x (tipo motor)"
+  ],
+  "novedades": [
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125591644758302877",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-25T14:05:14+00:00",
+      "actualizado": null,
+      "resumen": "📖 Llama Cookbook for your applied AI workflows, just released! First recipe: decision models guide. Learn how to deploy decision models for production-ready workflows. Deploy with a single-click on Llama App. [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125567311478477245",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-25T12:28:32+00:00",
+      "actualizado": null,
+      "resumen": "Same GPUs. 73% more output per second in Agnes 3.0 production. We changed how the model runs so it can handle more requests at once and start answering sooner. See what Agnes AI changed under the hood ↓↓ #AgnesAI #AIInference #AIResearch [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "mlx-lm",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125546768767049780",
+      "fuente": "agent-reach twitter search «mlx-lm release»",
+      "fecha": "2026-11-25T11:06:55+00:00",
+      "actualizado": null,
+      "resumen": "🚨🚨🚨 :::new drop:::: For: Single Mac Studio M5 Ultra 512GB Owners now you can run best local intelligence full GLM 5.3 in 4bit MLX at 35-40toks/sec on a single machine all day , everyday for free, powered by TensorFold @ashxhart the dark horse beat out Splash, vLLm metal, and oMLX",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «mlx-lm»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Ollama",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125469770623652216",
+      "fuente": "agent-reach twitter search «Ollama release»",
+      "fecha": "2026-11-25T06:00:57+00:00",
+      "actualizado": null,
+      "resumen": "Ollama has a pretty serious bug that caught my attention. A request of just 192 KB can freeze an Ollama server for over 2 minutes, even when running a tiny text-only model with no GPU. The issue comes from sending 64,000 empty image entries to /api/generate. Ollama keeps copying ",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Ollama»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125469534131990581",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-25T06:00:00+00:00",
+      "actualizado": null,
+      "resumen": "🛠️ Someone built a 128GB VRAM local AI server using a tiny refurbished Lenovo PC and 4x used NVIDIA Tesla V100 GPUs. And it can deliver 285 tps (8x) running Qwen3.8-27B (40 tps 1x). For about $3,500 in US-equivalent parts pricing. This is some serious Localmaxxing. A homelabber o",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "oMLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125356291946131583",
+      "fuente": "agent-reach twitter search «oMLX release»",
+      "fecha": "2026-11-24T22:30:01+00:00",
+      "actualizado": null,
+      "resumen": "@thinkymachines released Inkling 2 Mini on 21 Nov. On that day, I could run it on one engine, oMLX 0.8.1. It wrote 67.1 tok/s with the model's own sampler on my M5 Ultra 512 GB. Three days later, six engines run it, and the fastest, MTPLX 2.13.3, writes 127.0 tok/s. 1.9x in three",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «oMLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125339235549073753",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-24T21:22:15+00:00",
+      "actualizado": null,
+      "resumen": "Inkling-2-Mini inference at 2.6× faster than MLX, 2.4× faster than llama.cpp. For the past few weeks I've been building nomnom, an inference engine written from scratch in Metal I fine tuned it for one model: @thinkymachines' Inkling-2-Mini (26B MoE). Benchmark Mac (M4 Pro, 24 GB",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125317662612041819",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-24T19:56:31+00:00",
+      "actualizado": null,
+      "resumen": ".@llama_index just launched OCRia-1, a 4B document-parsing language model based on Qwen. It's made to process images and turn it into markdown with tables and charts. Get started with the model: ollama pull llamaindex/ocria-1:bf16 [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125301268864471319",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-24T18:51:23+00:00",
+      "actualizado": null,
+      "resumen": "new benches! inkling 2 mini, m5 max, 1k-token prompt: splash: 101 tok/s, 20gb mlx-dspark: 70 tok/s, 29gb mtplx: 68 tok/s, 18gb omlx: 50 tok/s, 24gb splash is fastest, but only mtplx is deterministic at temp 0 repos below 👇 [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125301270391173197",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-24T18:51:23+00:00",
+      "actualizado": null,
+      "resumen": "repos: splash: [redactado] mtplx: [redactado] mlx-dspark: [redactado] omlx: [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Ollama",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125295579819610559",
+      "fuente": "agent-reach twitter search «Ollama release»",
+      "fecha": "2026-11-24T18:28:46+00:00",
+      "actualizado": null,
+      "resumen": "😱天呐！T3 Code 默认偷读你的 Claude/Codex 凭证做哈希上传？opt-out 还要手动改环境变量？ @MiaAI_lab 直接把遥测全部砍光，推出 M3 Code 零遥测的本地优先版 T3 Code 来了！ 关键亮点： 🔹完全零遥测，无分析、无崩溃上报、无设备/账号标识、无 OTEL 🔹每日同步上游最新代码 🔹本地模型一等公民：默认新线程用本地、一键发现 Ollama/LM Studio/llama.cpp 等 🔹Inference 网关队列 + Watchdog 防循环/卡死 🔹SSH 机器直接部署本 Fork 服务器 🔹双色深色主题",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Ollama»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MTPLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125287456689815934",
+      "fuente": "agent-reach twitter search «MTPLX»",
+      "fecha": "2026-11-24T17:56:30+00:00",
+      "actualizado": null,
+      "resumen": "@pratikg @0xSero @thinkymachines Try MTPLX",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MTPLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125276867917713823",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-24T17:14:25+00:00",
+      "actualizado": null,
+      "resumen": "Introducing M3 Code ✨ A T3 Code fork with ZERO telemetry. NOTHING is being sent from this fork - no analytics, no product usage data, no error or crash reporting, no OpenTelemetry traces/metrics/logs, and no install, device, or account identifiers. It will be updated DAILY to get",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Ollama",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125269299996803176",
+      "fuente": "agent-reach twitter search «Ollama release»",
+      "fecha": "2026-11-24T16:44:21+00:00",
+      "actualizado": null,
+      "resumen": "After OCRia-nano-1 (8M) yesterday, today release is a bigger (4B!) model than you can run locally for harder document parsing. Available on HF and ollama!",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Ollama»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Ollama",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125266115874144473",
+      "fuente": "agent-reach twitter search «Ollama release»",
+      "fecha": "2026-11-24T16:31:42+00:00",
+      "actualizado": null,
+      "resumen": "Today we are open-sourcing the weights to OCRia-1, our flagship 4B VLM for document OCR 🔥 This is our SECOND open-weight release in two days (we just launched OCRia-nano-1 yesterday!!). OCRia-1 is on the pareto curve of accuracy and cost relative to other 4B models on multiple be",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Ollama»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125250205188788463",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-24T15:28:28+00:00",
+      "actualizado": null,
+      "resumen": "In Splash, we care about both quality and speed. Our cache optimizations target higher hit rates, which is critical for local inference, even when they cost some decode speed. On Qwen3.8-27B, we fit 3.25× as many cached states with a mean next-token KL of 0.00011. On Inkling, Q8_",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MTPLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125232450154426681",
+      "fuente": "agent-reach twitter search «MTPLX»",
+      "fecha": "2026-11-24T14:17:55+00:00",
+      "actualizado": null,
+      "resumen": "Good to have some more competition. TBH they fuse bloody everything. 143 dispatches per step is brilliant. Bravo. Great engineering work. However: - quantised INT8 KV cache, INT8 cache states. - INT8 attention queries. - BF16 projections to Q8 at load. There is lots that is lossy",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MTPLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Ollama",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125203833555177556",
+      "fuente": "agent-reach twitter search «Ollama release»",
+      "fecha": "2026-11-24T12:24:12+00:00",
+      "actualizado": null,
+      "resumen": "ollama 今天發了 v0.40.18，四項改動有兩項在 Metal 上。 Inkling 的 residual mixing 做了融合，inkling2 的 decode、prefill 和 draft rounds 一起變快。 另外是把 llama.cpp 升到 b12651，以及移除 jetpack5 的支援。 手上有 Mac 的，值得更新完拿同一組 prompt 跑一次，看自己那個模型有沒有差。",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Ollama»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "megakernel",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125136550388527436",
+      "fuente": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "fecha": "2026-11-24T07:56:51+00:00",
+      "actualizado": null,
+      "resumen": "@ocelleachair @atomic_chat_hq @bot nice! how much ram on your M4 Pro? the apple silicon setup is here: [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «megakernel»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125132563345973417",
+      "fuente": "agent-reach twitter search «MLX Apple release»",
+      "fecha": "2026-11-24T07:41:00+00:00",
+      "actualizado": null,
+      "resumen": "Compute kernels are functions that perform computational work like matrix mulitplications, normalizations, etc. When we launch a GPU kernel, we spawn multiple threads each doing the same task (with different input and memory pointers) in parallel. GPU architectures differ across ",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "megakernel",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125111244864774648",
+      "fuente": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "fecha": "2026-11-24T06:16:18+00:00",
+      "actualizado": null,
+      "resumen": "@atomic_chat_hq @bot - we need to install this on my M4 Pro",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «megakernel»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MTPLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125098639672361429",
+      "fuente": "agent-reach twitter search «MTPLX»",
+      "fecha": "2026-11-24T05:26:12+00:00",
+      "actualizado": null,
+      "resumen": "MTPLX 2.12.3 is out: Third day in a row! - BLAZING copy lane. 250 TPS peak on the FULL model for text it has seen before. (video below) - 120hz chat streaming. Looks much smoother in the app. - M1/M2 & M5 Ultra: fixes long-prompt GPU timeouts. - App and CLI polish. - Smart fans &",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MTPLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "megakernel",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125090447919841367",
+      "fuente": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "fecha": "2026-11-24T04:53:39+00:00",
+      "actualizado": null,
+      "resumen": "Apple’s silicon-photonics hiring signals a deeper server push: optical links could address the speed and cost limits of its current interconnects. The rumored M8 Ultra AI server remains unconfirmed and could still be canceled.[redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «megakernel»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125067079225364917",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-24T03:20:48+00:00",
+      "actualizado": null,
+      "resumen": "Great model with lightning-fast inference on Splash. Try Splash 1.7.2! [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125066165013913853",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-24T03:17:10+00:00",
+      "actualizado": null,
+      "resumen": "Splash and the drafter are open source under Apache-2.0: [redactado] [redactado] You'll need an M3 or newer with 36 GB or more, on macOS 26.4+. Reply with your Mac and tok/s!",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125066153219576230",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-24T03:17:07+00:00",
+      "actualizado": null,
+      "resumen": "Try it in two commands: brew install incoai/tap/splash splash serve --model unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M The drafter comes with it. Thanks @UnslothAI for the GGUF! Already on Splash? Run brew update, then brew upgrade splash.",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125066141546778784",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-24T03:17:04+00:00",
+      "actualizado": null,
+      "resumen": "Built for agents, too. Over a 27-turn coding session, Splash only had to read 29K of the 493K prompt tokens it was sent. The rest came from cache, so turns started answering in as little as 77 ms.",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125066128968007863",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-24T03:17:01+00:00",
+      "actualizado": null,
+      "resumen": "Inkling 2 Mini hits 200+ tok/s on an M5 Max ⚡ @thinkymachines made it small enough for your laptop. Splash makes it fast, with a DFlash 2 drafter we trained for it. On an M5 Pro, it's 1.7× faster than any other engine we tested. [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125065435720946115",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-24T03:14:16+00:00",
+      "actualizado": null,
+      "resumen": "🔗 Atomic Engine｜让本地 AI 跑得更快 GitHub： [redactado] Inkling 2 Mini 量化模型： [redactado] ✅ 针对 Apple Silicon 优化 ✅ 支持 SSD 流式加载 MoE 专家权重 ✅ 支持推测解码加速 ✅ 可以降低部分模型的运行内存需求 注意：这是项目方公布的性能演示，实际速度取决于芯片、内存、量化版本和推理配置。当前相关优化可能需要使用开发分支，建议按 GitHub 最新说明安装。",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "oMLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125045335479439765",
+      "fuente": "agent-reach twitter search «oMLX release»",
+      "fecha": "2026-11-24T01:54:24+00:00",
+      "actualizado": null,
+      "resumen": "CALLING ALL MAC SELF HOSTERS!!! Shift to oMLX instead of LM studio. 2.5x faster prefill, 50% faster decode. This is the way. [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «oMLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125042970558939169",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-24T01:45:00+00:00",
+      "actualizado": null,
+      "resumen": "🐙 卧槽，本地 AI 又被榨出性能了！同一个模型，换个推理引擎，速度直接暴涨 3 倍！🔥 刚看到 Atomic Chat 的最新演示，他们把开源模型 Inkling 2 Mini 跑到了接近 120 token/s。 👇 开源项目和运行教程放评论区👇 同样在苹果 M5 Max 上： ① Atomic Engine：118.8 token/s ② llama.cpp：39.6 token/s 以前在本地跑大模型，最头疼的就是两个问题：速度慢、内存吃不消。 现在这帮工程师直接从底层动刀了： 1️⃣ 速度暴涨 3 倍：引入辅助预测模型，让主模型一次验证多个 T",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125033416852898208",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-24T01:07:02+00:00",
+      "actualizado": null,
+      "resumen": "Inkling 2 Mini (26B) from @thinkymachines just coded a 3-level space game locally on a MacBook Pro, with Qwen4-max planning 🔥 727 lines, 38 min, $0.27, 24GB RAM Try Atomic Agent Fusion 👉 [redactado] [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2125013871920316788",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-23T23:49:22+00:00",
+      "actualizado": null,
+      "resumen": "The AMD side of this: Inkling 2 Mini on a Radeon RX 7900 XTX (24 GB), ~3000 tok/s prompt reading and ~110 tok/s writing after a 52k-token prompt, up to 256k context. A llama.cpp branch for ROCm/HIP, built on Unsloth's release. [redactado] GGUF tuned for this branch : [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124996917197254894",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-23T22:42:00+00:00",
+      "actualizado": null,
+      "resumen": "It's good to see Inkling 2 mini getting faster on various inference engine. AtomicChat's Atomic server now runs Inkling 2 mini faster with their drafter than llama.cpp. For smaller devices it runs on 50% less RAM by streaming MoE experts from SSD They also provide quant's for Ink",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "megakernel",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124953436055564594",
+      "fuente": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "fecha": "2026-11-23T19:49:13+00:00",
+      "actualizado": null,
+      "resumen": "We made Inkling 2 Mini 3x faster with 50% less RAM 🔥 Our engine with a drafter reaches 122 tok/s on M5 Max vs 40 tok/s on llama.cpp with no accuracy loss. For smaller devices it runs on 50% less RAM by streaming MoE experts from SSD Try Atomic Engine: [redactado] [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «megakernel»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124930545545257075",
+      "fuente": "agent-reach twitter search «MLX Apple release»",
+      "fecha": "2026-11-23T18:18:16+00:00",
+      "actualizado": null,
+      "resumen": "A small change in MLX just made some local LLM calculations up to 1.84x faster on Apple M4. This comes from PR #4850, which fixes an issue in how the GPU handles matrix calculations during token generation. The problem was that when a layer had a large input but a relatively smal",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124930312174223382",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-23T18:17:20+00:00",
+      "actualizado": null,
+      "resumen": "llama.cpp's web UI is getting a lot more useful. Three recent PRs caught my attention: PR #32879: Shows agent activity in a readable trace, like how many searches it made, files it read and commands it ran, instead of dumping raw JSON. PR #32894: Makes shell commands show a short",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "megakernel",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124884750322344111",
+      "fuente": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "fecha": "2026-11-23T15:16:17+00:00",
+      "actualizado": null,
+      "resumen": "My agent and I built an inference engine for Inkling 2 Mini on Apple silicon. It generates about 50 tokens per second on an M4 Max with 64 GB of memory using Q4_K_M quantization. [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «megakernel»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "oMLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124879723813875785",
+      "fuente": "agent-reach twitter search «oMLX release»",
+      "fecha": "2026-11-23T14:56:19+00:00",
+      "actualizado": null,
+      "resumen": "@ahrimeh [redactado] currently running the next round of optimizations",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «oMLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "oMLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124879128776335808",
+      "fuente": "agent-reach twitter search «oMLX release»",
+      "fecha": "2026-11-23T14:53:57+00:00",
+      "actualizado": null,
+      "resumen": "@aliceisplaying please keep the chain going, share your repo girl",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «oMLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Ollama",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124857359629435071",
+      "fuente": "agent-reach twitter search «Ollama release»",
+      "fecha": "2026-11-23T13:27:27+00:00",
+      "actualizado": null,
+      "resumen": "1. Eino (13k+ ⭐, Apache-2.0, de CloudWeGo): componentes como ChatModel, Tool y Retriever para OpenAI, Claude, Gemini u Ollama. Arma grafos con compose o usa agentes ReAct y DeepAgent con subagentes. Extra: streaming automático y pausa/reanudación para human-in-the-loop. [redactad",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Ollama»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Ollama",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124857345230397477",
+      "fuente": "agent-reach twitter search «Ollama release»",
+      "fecha": "2026-11-23T13:27:23+00:00",
+      "actualizado": null,
+      "resumen": "¿Quieres meter IA en tu backend de Go sin montar un microservicio en Python aparte? 🐹 4 frameworks open source para crear agentes y apps con LLMs directo en Go: qué trae cada uno y para quién es 👇 #golang #IA [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Ollama»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124857201114370370",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-23T13:26:49+00:00",
+      "actualizado": null,
+      "resumen": "@coldniko @mingzi206 For the past 3 months, I've been building my own inference engine for Flash-Next, originally forked from Splash for M1 Max and macOS 15 Now it hits 400 tok/s prefill and 55 tok/s decode on full Q4 -averaged over 100K-token sessions And that's just on an M1 Ma",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "oMLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124744177825276412",
+      "fuente": "agent-reach twitter search «oMLX release»",
+      "fecha": "2026-11-23T05:57:42+00:00",
+      "actualizado": null,
+      "resumen": "anyways i'm at short decode: 62–129 tok/s long context decode: 45–53 tok/s (6.7K–54K) prefill: 1,120–1,495 tok/s m5 pro, 48gb ram, not quantized",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «oMLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "oMLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124736567281619442",
+      "fuente": "agent-reach twitter search «oMLX release»",
+      "fecha": "2026-11-23T05:27:27+00:00",
+      "actualizado": null,
+      "resumen": "My first try of Inkling-2-Mini with oMLX and @opencode. Much faster than @ollama. [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «oMLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "oMLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124729739529367663",
+      "fuente": "agent-reach twitter search «oMLX release»",
+      "fecha": "2026-11-23T05:00:20+00:00",
+      "actualizado": null,
+      "resumen": "[redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «oMLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MTPLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124678305123123249",
+      "fuente": "agent-reach twitter search «MTPLX»",
+      "fecha": "2026-11-23T01:35:57+00:00",
+      "actualizado": null,
+      "resumen": "MTPLX 2.13.2 is out! The fastest way to run Inkling on a Mac got improvements everywhere. - 10-20% faster after fixing adaptive drafting issues. - MUCH better experience for 24gb macs. - improvements in tool calling. - improvements in copy lane. Give it a shot! Thanks for the rep",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MTPLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "oMLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124607676491383051",
+      "fuente": "agent-reach twitter search «oMLX release»",
+      "fecha": "2026-11-22T20:55:18+00:00",
+      "actualizado": null,
+      "resumen": "the latest oMLX + inkling 2 is a great combo mbp m5 max - d3-mini-oQ8e + Inkling-2-Mini 2x dgx sparks - glm-5.3-flash abliterated via @MiaAI_lab's recipe cloud - anthropic / openAI subs agents using d3-mini for routing",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «oMLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "mlx-lm",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124578343278506339",
+      "fuente": "agent-reach twitter search «mlx-lm release»",
+      "fecha": "2026-11-22T18:58:44+00:00",
+      "actualizado": null,
+      "resumen": "[redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «mlx-lm»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MTPLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124558131657408603",
+      "fuente": "agent-reach twitter search «MTPLX»",
+      "fecha": "2026-11-22T17:38:25+00:00",
+      "actualizado": null,
+      "resumen": "MTPLX 2.13: lossless Inkling 2 Mini on 24GB+ Macs with full vision support. Up to 128 TPS on M5 Max (103 TPS unquantized)! Link below [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MTPLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "mlx-lm",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124534087071506777",
+      "fuente": "agent-reach twitter search «mlx-lm release»",
+      "fecha": "2026-11-22T16:02:52+00:00",
+      "actualizado": null,
+      "resumen": "The mlx-lm project merged a change on November 21 that makes long prompts faster for DeepSeek V3.2 and GLM-5.3 on Apple silicon. Both models use sparse attention. An indexer scores the earlier tokens and a top-k step keeps the best ones. Before this change, mlx-lm built a full te",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «mlx-lm»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124507103259926946",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-22T14:15:39+00:00",
+      "actualizado": null,
+      "resumen": "@mingzi206 It’s sad to see so many Forks competing would be much simpler to get it merged together.. but hey, as long performances improve! 👌",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "megakernel",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124493701502431568",
+      "fuente": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "fecha": "2026-11-22T13:22:24+00:00",
+      "actualizado": null,
+      "resumen": "A one-line change in Apple's MLX just made long-context inference up to 10x faster on the M5 Max. And the reason is surprisingly simple. The problem was inside a Metal kernel used for attention, specifically sdpa_vector.h. It had a hardcoded value: TK = 4, originally tuned for fl",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «megakernel»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124479637992698032",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-22T12:26:31+00:00",
+      "actualizado": null,
+      "resumen": "卧槽！！几十万服务器才配跑的 100B+ 怪物大模型，现在一张 12G 破显卡直接给干到了 90 tok/s！ GitHub 杀出一个屠榜 4.67 万 Star 的逆天核武器：Strata。 它直接把本地硬吞 Qwen3.8-Flash-Next 的门槛，一脚踹碎到了泥土里！ 骚操作极其暴力： · 显存+内存+SSD 当牲口压榨：24,576 个专家每词只用 10 个，热专家焊在显存，冷专家丢给 CPU 硬算，28.8G 查表甩进 SSD，两头同时开火零等待！ · 12G 家用卡把机房干冒烟：官方实测 5070 12G 吐字飙到 78-93 tok/s",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "oMLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124464288165470381",
+      "fuente": "agent-reach twitter search «oMLX release»",
+      "fecha": "2026-11-22T11:25:31+00:00",
+      "actualizado": null,
+      "resumen": "One week of TensorFold updates and the same Mac Studio M5 Ultra went from losing to oMLX on long prompts with several users to beating it by up to 1.45×, and now matches four DGX Sparks with two users on prose. No new hardware. Read the deep dive now. [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «oMLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MTPLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124390935731609734",
+      "fuente": "agent-reach twitter search «MTPLX»",
+      "fecha": "2026-11-22T06:34:03+00:00",
+      "actualizado": null,
+      "resumen": "Introducing MTPLX 2.13: The fastest way to run Inkling 2 Mini on a Mac, with lossless decoding. M5 Max speeds measured on real coding at native temperatures. Not fake greedy demos: - Bare Speed (4 bit): 128 TPS peak - Optimized Speed (4+8 bit): 123 TPS peak - Optimized Quality (o",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MTPLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124382370153570704",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-22T06:00:00+00:00",
+      "actualizado": null,
+      "resumen": "🇨🇳 Is China about to release a consumer GPU with 2x the VRAM of NVIDIA's RTX 5090? Chinese GPU manufacturer Moore Threads is teasing a new graphics card called Lushan that could break the record for consumer GPU memory capacity. And the rumored number is 64GB. 👈 For quick compari",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124340608370151720",
+      "fuente": "agent-reach twitter search «MLX Apple release»",
+      "fecha": "2026-11-22T03:14:04+00:00",
+      "actualizado": null,
+      "resumen": "CUDA is not the moat for NVIDIA over Apple Silicon that people think it is. An Apple machine-learning framework (MLX) running on Linux through Vulkan just outran CUDA on NVIDIA’s own silicon. Just shipped an update to Omarchy-mlx that puts MLX 25% faster than CUDA on an RTX 5060 ",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "megakernel",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124249511929229464",
+      "fuente": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "fecha": "2026-11-21T21:12:04+00:00",
+      "actualizado": null,
+      "resumen": "MIT researchers (Joseph Ravichandran and Mengjia Yan) built Fractal, an operating system kernel designed entirely for microarchitecture reverse engineering. Using it, they discovered previously undocumented behaviors in Apple's M1 processor including instruction cache side channe",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «megakernel»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124215540030054720",
+      "fuente": "agent-reach twitter search «MLX Apple release»",
+      "fecha": "2026-11-21T18:57:05+00:00",
+      "actualizado": null,
+      "resumen": "Inkling 2 Mini is still cooking, way more headroom on M5Ultra... But happy to say it will work on all Apple Silicon generations. Preview release later today. Follow / Watch / ⭐ Github repo so you get notified once preview release is up: [redactado] [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124194772210614549",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-21T17:34:33+00:00",
+      "actualizado": null,
+      "resumen": "Run Inkling-2-Mini-Afinado-AD-Q4_K.gguf - 17 tokens/sec - 2x Free NVIDIA Tesla T4 GPU - Kaggle no 32GB Mac. no DGX Spark. no $2k GPU. I got @atomic_chat_hq's uncensored (abliterated) Inkling 2 Mini (26.4B multimodal MoE) running at 130k context with vision + reasoning ON on co",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "mlx-lm",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124169717263000061",
+      "fuente": "agent-reach twitter search «mlx-lm release»",
+      "fecha": "2026-11-21T15:55:00+00:00",
+      "actualizado": null,
+      "resumen": "The gap between \"new open model drops\" and \"running it as a real-time local agent on your laptop\" is down to 24 hours. Proud of how fast Rapid-MLX is moving!",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «mlx-lm»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124165668350431716",
+      "fuente": "agent-reach twitter search «MLX Apple release»",
+      "fecha": "2026-11-21T15:38:55+00:00",
+      "actualizado": null,
+      "resumen": "Inkling 2 Mini from @thinkymachines, a 26B model, thinking, calling a tool and answering on a Mac. 🧵 Measured on an M5 Max, 36 GB, 4-bit: ⚡ 43 tok/s single stream 🚀 80 tok/s total over 8 parallel requests 💾 23 GB peak memory 🎬 Real time, not sped up This is Rapid-MLX 1.1.0: a fre",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MTPLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124146488553214236",
+      "fuente": "agent-reach twitter search «MTPLX»",
+      "fecha": "2026-11-21T14:22:42+00:00",
+      "actualizado": null,
+      "resumen": "Update: currently at 100 TPS on an M5 max @ 4 bit and 77 TPS @ 8 bit. Trying to get it better before release. I won’t release V3 since it isn’t ready. Instead I will release MTPLX V2.13 that includes 30% of the features I was planning for V3.",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MTPLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Ollama",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124066796567249243",
+      "fuente": "agent-reach twitter search «Ollama release»",
+      "fecha": "2026-11-21T09:06:02+00:00",
+      "actualizado": null,
+      "resumen": "A 26B model with only 5.4B active params hits 79.2% on SWE-Bench Verified That's Inkling 2 Mini from Thinking Machines, now in Ollama v0.40.17 Here's why it matters: looped layers give it more compute per token than its size suggests, and it still fits on a Mac at about 20GB It a",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Ollama»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Ollama",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2124048002939527368",
+      "fuente": "agent-reach twitter search «Ollama release»",
+      "fecha": "2026-11-21T07:51:21+00:00",
+      "actualizado": null,
+      "resumen": "A 26B open model that fits in ~20GB and runs offline on a Mac. Thinking Machines shipped Inkling 2 Mini last night. Apache 2.0, 1M context. Their team built a playable flight simulator with it on a MacBook in airplane mode. The trick is looping: the middle 12 layers run 3 times p",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Ollama»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "megakernel",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123953917302354430",
+      "fuente": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "fecha": "2026-11-21T01:37:29+00:00",
+      "actualizado": null,
+      "resumen": "We got access on Wednesday. In 3 hours we had it running at 30 tok/sec A day later we had it running 210 tok/sec (7x faster) The @thinkymachines team couldn't believe it. This was one of the first real tests of our upcoming Apple Silicon inference engine and agent pipeline that c",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «megakernel»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "megakernel",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123953913342935486",
+      "fuente": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "fecha": "2026-11-21T01:37:28+00:00",
+      "actualizado": null,
+      "resumen": "We worked with @thinkymachines to make Inkling 2 Mini run fast locally: - 210 tok/sec decode, 3620 tok/sec prefill on 96GB M5 Ultra Mac Studio - 125 tok/sec decode, 1750 tok/sec prefill on 48GB M5 Max MacBook Pro It built a native weather app 1.8x faster than Claude Sonnet 5.5 on",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «megakernel»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Ollama",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123923275889717302",
+      "fuente": "agent-reach twitter search «Ollama release»",
+      "fecha": "2026-11-20T23:35:44+00:00",
+      "actualizado": null,
+      "resumen": "Inkling 2 Mini ya está en Ollama (0.40.17 pre-release): 26B params que caben en un Mac de 32 GB. El truco: 5.4B activos y 12 de 24 capas que se repiten 3 veces por token. Según ellos, 79.2% en SWE-Bench Verified. Si aguanta en uso real, pinta muy bien. ¿Lo probarías?",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Ollama»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Ollama",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123889582303281557",
+      "fuente": "agent-reach twitter search «Ollama release»",
+      "fecha": "2026-11-20T21:21:51+00:00",
+      "actualizado": null,
+      "resumen": "Inkling 2 Mini from @ThinkyMachines 🇺🇸 is now on Ollama with 0.40.17 (available in pre-release) Small enough to run on a Mac with 32GB+ memory. Each token loops through its middle layers three times so it reasons deeper at just 5.4B active parameters. Built for coding, agentic wo",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Ollama»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123770838059204898",
+      "fuente": "agent-reach twitter search «MLX Apple release»",
+      "fecha": "2026-11-20T13:30:00+00:00",
+      "actualizado": null,
+      "resumen": "mlx-signal 0.1.2 (mlx-signal-processing) is out! ⚡️ GPU-accelerated scipy.signal for Apple Silicon, built on MLX + custom Metal kernels. Big end-to-end speedups, ~61× lower peak spectral memory, and native GPU FIR streaming state. 🧵 1/6 [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "songe",
+      "repo": "sous-labs/songe",
+      "enlace": "https://github.com/sous-labs/songe",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2026-11-20T11:01:20+00:00",
+      "actualizado": "2026-11-25T20:30:26+00:00",
+      "resumen": "A training engine for your local model, using your idle compute",
+      "estrellas": 845,
+      "topics": [
+        "coding-agents",
+        "distillation",
+        "fine-tuning",
+        "llm",
+        "local-llm",
+        "lora",
+        "mlx"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: engine (pese a: uso_final); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "MLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123689360092500012",
+      "fuente": "agent-reach twitter search «MLX Apple release»",
+      "fecha": "2026-11-20T08:06:14+00:00",
+      "actualizado": null,
+      "resumen": "⭐ [redactado] MLX-Serve v26.11.3 is out - Quick Create, H3 Image and Flash, Ming Speech, Steadier Memory, More models & external plugins. Thanks: 2mawi2, apovasin, bapdodi, @Beamsters1 , bitworks-io, count-greebo, @TheDavidTai , dmumber, garnetlyx, hancheng-ai, hyeoktae, ianaliti",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123657600118235419",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-20T06:00:02+00:00",
+      "actualizado": null,
+      "resumen": "🤖 Coding harnesses are so 2025. Agent platforms are the next big thing. And Local AI got a new one today. This software could be the big enchilda for localmaxxers. 👀 And it's open source. \"LocalAI 5.0\" dropped, and this is much bigger than another local inference engine update. I",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "megakernel",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123536809733005757",
+      "fuente": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "fecha": "2026-11-19T22:00:03+00:00",
+      "actualizado": null,
+      "resumen": "🚀 A Japanese startup open-sourced a voice AI that can listen while it talks. And you can run it locally on an NVIDIA GPU with roughly 12GB VRAM! It hit #1 on Hugging Face’s trending models list across all categories! This is Haru-4B from higurashi AI (@HigurashiAI). Unlike tradit",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «megakernel»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123453497588785577",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-19T16:29:00+00:00",
+      "actualizado": null,
+      "resumen": "You can now run a 9B AI model on your own laptop for FREE. No API costs. No rate limits. 100% local on your machine. I ran SenseNova-Loop-9B on my 16GB MacBook and it built a game, a file sorter and a full landing page. here's how, in 4 steps: By the end, you'll know how to: - ru",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "mlx-lm",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123411599717449997",
+      "fuente": "agent-reach twitter search «mlx-lm release»",
+      "fecha": "2026-11-19T13:42:31+00:00",
+      "actualizado": null,
+      "resumen": "mlx-learn 0.1.5 is out, with OMeans: GPU clustering for Apple silicon, nearly 2,000× faster than scikit-learn's KMeans. 8,192 centroids on MNIST, on an M5 Ultra: scikit-learn KMeans: 191 s OMeans: 103 ms That is 1,854× faster, with held-out error within 0.1%. 1/8 [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «mlx-lm»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123400902237405276",
+      "fuente": "agent-reach twitter search «MLX Apple release»",
+      "fecha": "2026-11-19T13:00:00+00:00",
+      "actualizado": null,
+      "resumen": "Apple’s FastFrames-S is running on a Mac mini. Pratik Gandhi (@pratikg) released an unofficial MLX port that lets Apple Silicon users try the 1.3B text-to-video model locally. 🎬 In his test on a 64 GB M5 Pro Mac mini, the prompt “A corgi surfing a wave at sunset” produced an 832 ",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Splash",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123357923342725556",
+      "fuente": "agent-reach twitter search «Splash inference engine»",
+      "fecha": "2026-11-19T10:09:13+00:00",
+      "actualizado": null,
+      "resumen": "Mac 本地跑大模型，速度可能比 llama.cpp 快 5 倍。一个新的开源推理引擎来了。 项目叫 Splash，专门针对 Apple Silicon 优化，GitHub 已超过 2.4K Stars。 它不是简单封装 llama.cpp，而是结合 DFlash 2 推测解码、专用 Metal 内核和自动内存管理。 主要能力： 推理加速：项目测试中，27B 模型解码速度达到 llama.cpp 的 4.5～5.3 倍 本地运行：模型和推理服务都运行在 Mac 上 兼容 API：支持 OpenAI 和 Anthropic 接口格式 Agent 接入：支持",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Splash»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "MLX",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123283898847359044",
+      "fuente": "agent-reach twitter search «MLX Apple release»",
+      "fecha": "2026-11-19T05:15:04+00:00",
+      "actualizado": null,
+      "resumen": "✴️ BENCHMARKED: CLOUDFLARE WITHOUT THE CLOUD @Cloudflare's new open-weight document reader, Clairic-flash 9B, running fully local on my 64GB M5 Pro Mac mini. As promised, here's tonight's benchmark. - It correctly extracted all 34/34 pieces of information from an image of a recei",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «MLX»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "megakernel",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2123278497879634173",
+      "fuente": "agent-reach twitter search «megakernel inference Apple Silicon»",
+      "fecha": "2026-11-19T04:53:37+00:00",
+      "actualizado": null,
+      "resumen": "The era of one-size-fits-all inference engines is ending! We had Claude write a separate megakernel for each of 8 open models, 8B - 594B: one GPU kernel that runs the entire decode loop. Up to 1.77× faster than vLLM / SGLang, 2.05× with lossless model-specific tricks. 🚀",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «megakernel»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2122991074864181693",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-18T09:51:30+00:00",
+      "actualizado": null,
+      "resumen": "A $500 DIY AI server. Bro just built an entire AI Infrastructure and storage server for around $500 it Locally running Qwen 27B. And it’s not just a chatbot. It manages files, handles API keys, connects to a Vector robot, and executes development projects on a separate PC. No exp",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2122809569604739250",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-17T21:50:15+00:00",
+      "actualizado": null,
+      "resumen": "The most complete All in one Local AI Server, definitely check it out",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2122790212095078455",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-17T20:33:20+00:00",
+      "actualizado": null,
+      "resumen": "A new beginning for local AI on Windows 💻 Run open models with Atomic Chat on NPU, GPU & CPU using Foundry Local. Keep agents sandboxed with @Microsoft Execution Containers (MXC) Private. Local. Sandboxed. Public Beta: Early Dec 2026 GA: Jan 2027 Get access: [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2121294275929342353",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-13T17:29:01+00:00",
+      "actualizado": null,
+      "resumen": "Three months ago, Georgi asked me to be a maintainer of llama.cpp. Excited to celebrate the release of llama.cpp v1.0.0 today! 🎉 It is a side project for me, a hobby. But it's an exciting one. The team is great. I'm learning a lot. As of November 2026, llama.cpp is the best way t",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2121260104913768931",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-13T15:13:14+00:00",
+      "actualizado": null,
+      "resumen": "We’re not going to win by lobbying, plotting, or manipulating. We’re going to win by building, in the open, with the whole community! Today, with @ggerganov we’re super excited to announce the release of llama.cpp v1, the first major fully stable version of the most used library ",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2121259895232360777",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-13T15:12:24+00:00",
+      "actualizado": null,
+      "resumen": "llama.cpp is the backbone of local ai, running on every os there is. And today it got it's first major version release. v1.0.0 is here ! Shout out to ggml and all the collaborators for building it together. [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2121249804147732803",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-13T14:32:18+00:00",
+      "actualizado": null,
+      "resumen": "Today, it is more important than ever to fight for a future where AI is not controlled by just two companies. On this day we release the v1.0.0 of the Llama.cpp libraries. The foundation is now stable for the thousands of applications built on top of Llama.cpp and the millions of",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2121247058451411047",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-13T14:21:24+00:00",
+      "actualizado": null,
+      "resumen": "Today's release marks the first major version of llama.cpp and ggml. We have created a strong foundation for the future of local AI. Looking forward to what you will build on top of it! [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "llama.cpp",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2121246103312212124",
+      "fuente": "agent-reach twitter search «llama.cpp release»",
+      "fecha": "2026-11-13T14:17:36+00:00",
+      "actualizado": null,
+      "resumen": "llama.cpp v1.0.0 is now available [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «llama.cpp»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2120563165557571629",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-11T17:03:51+00:00",
+      "actualizado": null,
+      "resumen": "Today we are releasing A2UI 1.0, now faster, easier, and stable, an open protocol and framework for generative UI across web, Android, iOS, wearables, TVs, and any other surface. 👇 Check out what shipped [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "Atomic",
+      "repo": null,
+      "enlace": "https://x.com/i/status/2119919755343909249",
+      "fuente": "agent-reach twitter search «Atomic local AI server»",
+      "fecha": "2026-11-09T22:27:10+00:00",
+      "actualizado": null,
+      "resumen": "🚀 Cloud thinks. Local Qwen 3.8 27B types. Atomic Fusion: fairy-tale pop-up book in 11 min for $2.98. Same job on Fable alone: $15.77 in 21 min. Caveat: one vendor run. 27B seat wants ~24GB VRAM. via Atomic Agent 👇 [redactado] [redactado]",
+      "estrellas": null,
+      "ya_gestionado": null,
+      "topics": [],
+      "categoria": "motor_texto",
+      "categoria_motivo": "consulta de motores de X: tema «Atomic»",
+      "modalidades": [
+        "motor_texto"
+      ]
+    },
+    {
+      "nombre": "ZONOS3-Mini",
+      "repo": "Zyphra/ZONOS3-Mini",
+      "enlace": "https://github.com/Zyphra/ZONOS3-Mini",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2026-10-29T21:26:11+00:00",
+      "actualizado": "2026-11-19T05:18:50+00:00",
+      "resumen": "compact zero-shot voice-cloning TTS with state-of-the-art performance, leading voice control, real-time on-device.",
+      "estrellas": 293,
+      "topics": [
+        "ggml",
+        "local-ai",
+        "mlx",
+        "on-device",
+        "on-device-ai",
+        "pytorch",
+        "sglang",
+        "text-to-speech"
+      ],
+      "categoria": "motor_audio",
+      "categoria_motivo": "biblioteca de audio sobre MLX/Metal/Core ML",
+      "modalidades": [
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "inferssd",
+      "repo": "wici-ai/inferssd",
+      "enlace": "https://github.com/wici-ai/inferssd",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-10-22T10:40:45+00:00",
+      "actualizado": "2026-11-25T15:06:05+00:00",
+      "resumen": "Run models larger than your RAM or VRAM by streaming MoE experts from SSD. Built on llama.cpp.",
+      "estrellas": 1306,
+      "topics": [
+        "cuda",
+        "gguf",
+        "linux",
+        "llama-cpp",
+        "llm",
+        "llm-inference",
+        "local-llm",
+        "macos",
+        "metal",
+        "mixture-of-experts",
+        "moe",
+        "offloading",
+        "rocm",
+        "ssd",
+        "vulkan",
+        "windows"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "moeshift",
+      "repo": "davide-troiani/moeshift",
+      "enlace": "https://github.com/davide-troiani/moeshift",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-10-21T15:20:34+00:00",
+      "actualizado": "2026-11-24T12:10:09+00:00",
+      "resumen": "Memory efficient and high performance Mixture-of-Experts inference for Apple Silicon",
+      "estrellas": 136,
+      "topics": [
+        "apple-silicon",
+        "llama-cpp",
+        "llm-inference",
+        "local-llm",
+        "memory-optimization",
+        "mixture-of-experts",
+        "moe"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "kapitsa",
+      "repo": "nace-ai/kapitsa",
+      "enlace": "https://github.com/nace-ai/kapitsa",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-10-16T00:41:59+00:00",
+      "actualizado": "2026-11-25T09:00:10+00:00",
+      "resumen": "Blazing fast Apple Silicon inference engine optimized for Qwen & Nemotron. OpenAI + Anthropic API compatible. Built by folks from nace.ai",
+      "estrellas": 892,
+      "topics": [
+        "apple-silicon",
+        "clover",
+        "coding-agents",
+        "decision-models",
+        "drex",
+        "drex-max",
+        "fast-local-inference",
+        "flint",
+        "llama-cpp",
+        "llm-inference",
+        "local-llm",
+        "macos",
+        "metal",
+        "mlx",
+        "nemotron",
+        "ollama",
+        "openai-api",
+        "qwen",
+        "slm",
+        "speculative-decoding"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, engine, openai (pese a: uso_final); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "AudioSmith",
+      "repo": "hehehai/AudioSmith",
+      "enlace": "https://github.com/hehehai/AudioSmith",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2026-10-13T14:23:48+00:00",
+      "actualizado": "2026-11-23T18:32:27+00:00",
+      "resumen": "Speech, voices, stories, audiobooks, dubbing and transcription, made on your Mac. Free and open source.",
+      "estrellas": 262,
+      "topics": [
+        "apple-silicon",
+        "audiobook",
+        "dubbing",
+        "local-ai",
+        "macos",
+        "mcp-server",
+        "mlx",
+        "offline",
+        "speaker-diarization",
+        "speech-synthesis",
+        "speech-to-text",
+        "text-to-speech",
+        "transcription",
+        "tts",
+        "voice-cloning",
+        "voice-design"
+      ],
+      "categoria": "motor_audio",
+      "categoria_motivo": "motor: servidor; modalidad: audio",
+      "modalidades": [
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "kyojin",
+      "repo": "Yamz-Labs/kyojin",
+      "enlace": "https://github.com/Yamz-Labs/kyojin",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-10-02T20:45:48+00:00",
+      "actualizado": "2026-11-23T15:55:50+00:00",
+      "resumen": "Kyojin: open-source engine that runs 100 GB-class open models (GLM-5.3, Qwen3.8, DeepSeek V4.1) on one desktop machine. AMD Strix Halo, NVIDIA RTX and Apple Mac. OpenAI API, built on ExLlamaV3.",
+      "estrellas": 246,
+      "topics": [
+        "amd",
+        "apple-silicon",
+        "cuda",
+        "deepseek",
+        "exl3",
+        "exllamav3",
+        "glm",
+        "inference",
+        "llm",
+        "llm-inference",
+        "local-llm",
+        "nvidia",
+        "openai-api",
+        "quantization",
+        "qwen",
+        "rocm",
+        "strix-halo"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, engine, openai (pese a: app); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "tqllm",
+      "repo": "turbo-tan/tqllm",
+      "enlace": "https://github.com/turbo-tan/tqllm",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-10-02T09:18:53+00:00",
+      "actualizado": "2026-11-25T20:16:23+00:00",
+      "resumen": "Fast C++ LLM inference engine for NVIDIA GPUs (CUDA) and Apple Silicon (Metal): Qwen, Inkling-2-Mini, MiniMax and GLM with TurboQuant weights, exact speculative decoding and an OpenAI-compatible server",
+      "estrellas": 139,
+      "topics": [
+        "apple-silicon",
+        "cuda",
+        "dgx-spark",
+        "gguf",
+        "llm-inference",
+        "metal",
+        "openai-compatible",
+        "quantization",
+        "qwen",
+        "speculative-decoding"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, servidor, engine, openai; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "StartLux-Decision",
+      "repo": "StartLuxLabs/StartLux-Decision",
+      "enlace": "https://github.com/StartLuxLabs/StartLux-Decision",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2026-09-29T11:53:37+00:00",
+      "actualizado": "2026-10-23T06:42:24+00:00",
+      "resumen": "Open decision models from 0.8B to 27B: a calibrated probability for every option in one pass, and a short thought only when unsure. Engine for vLLM, llama.cpp and MLX.",
+      "estrellas": 1793,
+      "topics": [
+        "agents",
+        "calibration",
+        "classification",
+        "decision-making",
+        "gguf",
+        "inference",
+        "llama-cpp",
+        "llm",
+        "mlx",
+        "open-weights",
+        "reasoning",
+        "vllm"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, engine (pese a: uso_final); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "laya-mlx",
+      "repo": "mizorewww/laya-mlx",
+      "enlace": "https://github.com/mizorewww/laya-mlx",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2026-09-19T13:50:26+00:00",
+      "actualizado": "2026-11-25T13:49:12+00:00",
+      "resumen": "Native MLX runtime for Laya typed decision models — 7–14 ms short decisions on M3 Max. No text generation, PyTorch, or cloud API.",
+      "estrellas": 7126,
+      "topics": [
+        "apple-silicon",
+        "decision-model",
+        "inference",
+        "laya",
+        "local-ai",
+        "machine-learning",
+        "mlx",
+        "modernbert",
+        "system-one",
+        "typed-decisions"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, runtime; modalidad: texto (sin señal: se supone texto)",
+      "modalidades": [],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "splash",
+      "repo": "incoai/splash",
+      "enlace": "https://github.com/incoai/splash",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-09-18T20:01:48+00:00",
+      "actualizado": "2026-11-25T12:11:17+00:00",
+      "resumen": "A local inference engine for Apple silicon, built around the model.",
+      "estrellas": 2785,
+      "topics": [
+        "apple-silicon",
+        "coding-agents",
+        "llm-inference",
+        "macos",
+        "metal",
+        "speculative-decoding"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, engine (pese a: uso_final); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": true
+    },
+    {
+      "nombre": "pd-bridge",
+      "repo": "chadhurley25075-png/pd-bridge",
+      "enlace": "https://github.com/chadhurley25075-png/pd-bridge",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-09-06T19:07:06+00:00",
+      "actualizado": "2026-10-16T18:07:31+00:00",
+      "resumen": "Heterogeneous prefill/decode for DeepSeek-V4-Flash: CUDA prefill (DGX Spark, vLLM) -> Metal decode (Mac Studio, oMLX) over plain 10GbE",
+      "estrellas": 152,
+      "topics": [
+        "apple-silicon",
+        "deepseek",
+        "dgx-spark",
+        "heterogeneous-inference",
+        "kv-cache",
+        "llm-inference",
+        "mlx",
+        "omlx",
+        "prefill-decode",
+        "vllm"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "paddock",
+      "repo": "truespar/paddock",
+      "enlace": "https://github.com/truespar/paddock",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2026-09-03T19:52:35+00:00",
+      "actualizado": "2026-11-23T06:43:13+00:00",
+      "resumen": "Native Rust inference server for open models on NVIDIA and Apple Silicon. OpenAI- and Anthropic-compatible APIs, GGUF + safetensors + MLX, FP8/NVFP4/MXFP4/Q8/Q4, built-in Studio",
+      "estrellas": 169,
+      "topics": [
+        "ai",
+        "aimodels",
+        "blackwell",
+        "cuda",
+        "inference",
+        "inference-engine",
+        "inference-optimization",
+        "macos",
+        "metal",
+        "mlx",
+        "model-serving",
+        "nvidia",
+        "rust"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, servidor, serving, engine; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "slotstream",
+      "repo": "carloslfu/slotstream",
+      "enlace": "https://github.com/carloslfu/slotstream",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-08-28T06:42:21+00:00",
+      "actualizado": "2026-11-17T17:33:59+00:00",
+      "resumen": "Run a 105 GB AI model on a Mac that can't hold it. Qwen3.8-Flash-Next 4-bit, streamed from SSD on 16–64 GB Apple Silicon Macs. Fully native Swift, MLX and Metal. Offline, no Python. CLI, Swift library, and Ollama/OpenAI/Anthropic APIs. Works with Claude Code and Codex.",
+      "estrellas": 678,
+      "topics": [
+        "apple-silicon",
+        "claude-code",
+        "inference-engine",
+        "llm",
+        "llm-inference",
+        "local-ai",
+        "local-llm",
+        "macos",
+        "metal",
+        "mixture-of-experts",
+        "mlx",
+        "moe",
+        "ollama",
+        "on-device-ai",
+        "openai-api",
+        "qwen",
+        "qwen3",
+        "swift"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, engine, cli, openai; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "Whallm",
+      "repo": "yanun0323/Whallm",
+      "enlace": "https://github.com/yanun0323/Whallm",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-08-07T05:51:47+00:00",
+      "actualizado": "2026-10-28T02:09:41+00:00",
+      "resumen": "DeepSeek-V4-Flash-0731 284B inference in ~25 GB of RAM / Qwen3.8-Next-Flash inference in ~15 GB of RAM on any M-series MacBook",
+      "estrellas": 151,
+      "topics": [
+        "apple-silicon",
+        "deepseek-v4-flash",
+        "llm",
+        "llm-inference",
+        "local-ai",
+        "macos",
+        "metal",
+        "on-device-ai",
+        "on-device-llm",
+        "qwen",
+        "ssd-streaming",
+        "swift"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "Mference",
+      "repo": "NeelM0906/Mference",
+      "enlace": "https://github.com/NeelM0906/Mference",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-07-31T20:20:09+00:00",
+      "actualizado": "2026-11-25T20:11:00+00:00",
+      "resumen": "Private AI that runs entirely on your Mac: a native SwiftUI app on its own Swift + Metal inference engine. Streams MoE experts from SSD (Qwen 3.6 35B-A3B in ~1.5 GB), runs GGUF through in-process llama.cpp, and serves an OpenAI-compatible local API.",
+      "estrellas": 123,
+      "topics": [
+        "apple-silicon",
+        "llama-cpp",
+        "llm-inference",
+        "macos",
+        "metal",
+        "mixture-of-experts",
+        "on-device-ai",
+        "qwen",
+        "swift",
+        "swiftui"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, engine, openai (pese a: app); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "TyloQuant",
+      "repo": "Tylogi/TyloQuant",
+      "enlace": "https://github.com/Tylogi/TyloQuant",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-07-24T16:57:46+00:00",
+      "actualizado": "2026-11-05T11:14:46+00:00",
+      "resumen": "Get more intelligence from every bit. Better quantization formats and smarter calibration let larger, stronger models run smoothly on the hardware you already own.",
+      "estrellas": 96,
+      "topics": [
+        "apple-silicon",
+        "cuda",
+        "deepseek",
+        "gemma",
+        "gguf",
+        "llm",
+        "llm-inference",
+        "llm-quantization",
+        "local-llm",
+        "low-bit",
+        "metal",
+        "minicpm",
+        "mixed-precision",
+        "mixture-of-experts",
+        "mlx",
+        "moe",
+        "openai-api",
+        "quantization",
+        "qwen",
+        "vector-quantization"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, openai; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "gmlx",
+      "repo": "asher/gmlx",
+      "enlace": "https://github.com/asher/gmlx",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2026-07-19T20:13:08+00:00",
+      "actualizado": "2026-11-25T17:59:16+00:00",
+      "resumen": "Local inference platform for K/IQ-quant GGUF models on Apple Silicon",
+      "estrellas": 50,
+      "topics": [
+        "anthropic-api",
+        "apple-silicon",
+        "gguf",
+        "gguf-model-support",
+        "gguf-runner",
+        "inference",
+        "inference-engine",
+        "llm",
+        "llm-inference",
+        "lora",
+        "metal",
+        "mlx",
+        "mtp",
+        "openai-api",
+        "quantization",
+        "speculative-decoding",
+        "voice-ai",
+        "voice-assistant",
+        "voice-chat"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, engine, openai (pese a: uso_final); modalidad: texto",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "turbo-fieldfare",
+      "repo": "drumih/turbo-fieldfare",
+      "enlace": "https://github.com/drumih/turbo-fieldfare",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-07-17T15:57:54+00:00",
+      "actualizado": "2026-11-24T08:47:59+00:00",
+      "resumen": "Gemma 4 26B-A4B inference in ~2 GB of RAM on any M-series MacBook",
+      "estrellas": 7450,
+      "topics": [
+        "apple-silicon",
+        "gemma",
+        "gemma4",
+        "gemma4-26b-a4b",
+        "gpgpu",
+        "llm",
+        "llm-inference",
+        "local-ai",
+        "macos",
+        "metal",
+        "on-device-ai",
+        "on-device-llm",
+        "swift"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "zeraix",
+      "repo": "zeraix/zeraix",
+      "enlace": "https://github.com/zeraix/zeraix",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-07-14T03:12:28+00:00",
+      "actualizado": "2026-10-19T02:24:41+00:00",
+      "resumen": "Open-source local AI workspace — advancing on-device inference.",
+      "estrellas": 405,
+      "topics": [
+        "ai-runtime",
+        "apple-silicon",
+        "desktop",
+        "llm",
+        "llm-inference",
+        "local-ai",
+        "metal",
+        "moe",
+        "offline-ai",
+        "on-device-ai"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, runtime (pese a: app); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "libratory",
+      "repo": "subev/libratory",
+      "enlace": "https://github.com/subev/libratory",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2026-07-05T15:38:21+00:00",
+      "actualizado": "2026-11-06T22:54:44+00:00",
+      "resumen": "Your free book and audiobook laboratory. Turn the PDFs you own into chapter-marked M4B audiobooks, read-along books and bilingual editions, on your own machine. Local TTS, AI cleanup and translations, an assistant that runs the library, chat with cited sources. Apple Silicon Mac,",
+      "estrellas": 148,
+      "topics": [
+        "audiobook",
+        "audiobooks",
+        "docker",
+        "epub",
+        "kokoro",
+        "llm",
+        "local-first",
+        "mlx",
+        "pdf",
+        "rag",
+        "read-along",
+        "self-hosted",
+        "text-to-speech",
+        "tts"
+      ],
+      "categoria": "motor_audio",
+      "categoria_motivo": "motor: servidor (pese a: uso_final); modalidad: audio",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "mlx-dspark",
+      "repo": "ARahim3/mlx-dspark",
+      "enlace": "https://github.com/ARahim3/mlx-dspark",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-06-29T20:57:35+00:00",
+      "actualizado": "2026-11-24T22:09:57+00:00",
+      "resumen": "Up to 4× faster LLM decoding on Apple Silicon, lossless. Native MLX port of DeepSeek's DSpark & z-lab's DFlash speculative decoding — Gemma-4, Qwen3.8, Muse-Glimmer, Nemotron, LFM2.5, Ornith-1.0, ternary Bonsai-27B.",
+      "estrellas": 802,
+      "topics": [
+        "apple-silicon",
+        "claude-code",
+        "codex",
+        "dflash2",
+        "dspark",
+        "inference-engine",
+        "llm-inference",
+        "local-llm",
+        "macos",
+        "metal",
+        "mlx",
+        "pi",
+        "qwen3-8",
+        "speculative-decoding"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, engine; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "autonomous-grid",
+      "repo": "autonomous-ai/autonomous-grid",
+      "enlace": "https://github.com/autonomous-ai/autonomous-grid",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2026-06-17T03:56:36+00:00",
+      "actualizado": "2026-11-12T08:22:02+00:00",
+      "resumen": "Your AI intranet: network the computers you already own for inference and training.",
+      "estrellas": 279,
+      "topics": [
+        "ai",
+        "distributed",
+        "fine-tuning",
+        "grpo",
+        "homelab",
+        "inference",
+        "llm",
+        "local-ai",
+        "local-llm",
+        "lora",
+        "mlx",
+        "openai-compatible",
+        "orchestration",
+        "python",
+        "reinforcement-learning",
+        "self-hosted",
+        "training",
+        "vllm"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, openai; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "SiliconScope",
+      "repo": "kennss/SiliconScope",
+      "enlace": "https://github.com/kennss/SiliconScope",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2026-06-08T17:19:50+00:00",
+      "actualizado": "2026-11-23T06:56:28+00:00",
+      "resumen": "Sudoless Apple Silicon system monitor (native SwiftUI GUI) with ANE / Media Engine / memory-bandwidth tracking",
+      "estrellas": 1042,
+      "topics": [
+        "apple-silicon",
+        "gpu",
+        "llama-cpp",
+        "llm",
+        "lm-studio",
+        "local-llm",
+        "macos",
+        "menubar",
+        "mlx",
+        "neural-engine",
+        "ollama",
+        "on-device-ai",
+        "performance-monitoring",
+        "swiftui",
+        "system-monitor"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: engine (pese a: app, chat-ui); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "MTPLX",
+      "repo": "youssofal/MTPLX",
+      "enlace": "https://github.com/youssofal/MTPLX",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-05-02T00:59:09+00:00",
+      "actualizado": "2026-11-24T05:10:21+00:00",
+      "resumen": "The fastest way to run Inkling 2 Mini, Qwen 3.8 and Ternary Bonsai 2 27B on a Mac: Inkling 2 Mini at up to 128.8 tok/s and Flash Next at 125 tok/s in OpenCode on an M5 Max, and a 27B model on 16 GB Macs. Native MTP speculative decoding on Apple Silicon, exact at any temperature. ",
+      "estrellas": 2830,
+      "topics": [
+        "anthropic-compatible",
+        "apple-silicon",
+        "claude-code",
+        "flash-next",
+        "inference-engine",
+        "inkling",
+        "inkling-2-mini",
+        "llm-inference",
+        "local-ai",
+        "local-llm",
+        "macos",
+        "metal",
+        "mlx",
+        "mtp",
+        "mtplx",
+        "openai-compatible",
+        "qwen",
+        "qwen3-8",
+        "qwen3-8-flash-next",
+        "speculative-decoding"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, servidor, engine, openai; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": true
+    },
+    {
+      "nombre": "mlx-speech",
+      "repo": "appautomaton/mlx-speech",
+      "enlace": "https://github.com/appautomaton/mlx-speech",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2026-03-31T13:54:27+00:00",
+      "actualizado": "2026-11-23T07:19:14+00:00",
+      "resumen": "Pure-MLX speech synthesis, voice cloning, dialogue, sound-effects, and ASR for Apple Silicon: Fish S2 Pro, VibeVoice, LongCat, MOSS, Step-Audio, Cohere ASR.",
+      "estrellas": 69,
+      "topics": [
+        "apple-mlx",
+        "apple-silicon",
+        "asr",
+        "mlx",
+        "on-device-ai",
+        "speech-recognition",
+        "speech-synthesis",
+        "text-to-speech",
+        "tts",
+        "voice-cloning"
+      ],
+      "categoria": "motor_audio",
+      "categoria_motivo": "biblioteca de audio sobre MLX/Metal/Core ML",
+      "modalidades": [
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "Atomic-Chat",
+      "repo": "AtomicBot-ai/Atomic-Chat",
+      "enlace": "https://github.com/AtomicBot-ai/Atomic-Chat",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-03-31T08:03:09+00:00",
+      "actualizado": "2026-11-25T14:42:24+00:00",
+      "resumen": "Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer. Join our Discord: [redactado]",
+      "estrellas": 2095,
+      "topics": [
+        "ai-chat",
+        "ai-tools",
+        "apple-silicon",
+        "chatgpt",
+        "deepseek",
+        "desktop-app",
+        "gemma",
+        "gguf",
+        "gpt-oss",
+        "llamacpp",
+        "llm",
+        "llm-inference",
+        "local-ai",
+        "local-first",
+        "local-llm",
+        "mcp",
+        "mlx",
+        "open-source",
+        "qwen",
+        "self-hosted"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, engine (pese a: app, uso_final); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "SwiftLM",
+      "repo": "SharpAI/SwiftLM",
+      "enlace": "https://github.com/SharpAI/SwiftLM",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2026-03-21T06:48:49+00:00",
+      "actualizado": "2026-11-19T23:28:42+00:00",
+      "resumen": "⚡ Native MLX Swift LLM inference server for Apple Silicon. OpenAI-compatible API, SSD streaming for 100B+ MoE models, TurboQuant KV cache compression, MACOS + iOS iPhone app.",
+      "estrellas": 803,
+      "topics": [
+        "apple-sili",
+        "inference",
+        "ios",
+        "llm",
+        "metal",
+        "mlx",
+        "moe",
+        "on-device-ai",
+        "openai-api",
+        "swift"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, servidor, openai (pese a: app); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "mlxstudio",
+      "repo": "jjang-ai/mlxstudio",
+      "enlace": "https://github.com/jjang-ai/mlxstudio",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2026-03-05T17:17:53+00:00",
+      "actualizado": "2026-11-23T13:43:46+00:00",
+      "resumen": "MLX Studio - Easiest way to run LLM's on your Mac. All in one engine.",
+      "estrellas": 993,
+      "topics": [
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "anthropic-api",
+        "apple-silicon",
+        "inference",
+        "inference-engine",
+        "llm",
+        "lmstudio",
+        "macbook",
+        "macstudio",
+        "mlx",
+        "mlxllm",
+        "mlxstudio",
+        "omlx",
+        "omlx-alternative",
+        "openai-api"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, engine, openai (pese a: uso_final); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "Rapid-MLX",
+      "repo": "raullenchai/Rapid-MLX",
+      "enlace": "https://github.com/raullenchai/Rapid-MLX",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-02-25T00:41:44+00:00",
+      "actualizado": "2026-11-25T20:28:30+00:00",
+      "resumen": "Rapid-MLX is an open-source (Apache 2.0) OpenAI- and Anthropic-compatible LLM inference server for Apple Silicon, built on MLX, focused on reliable tool calling for coding agents. Up to 4× faster than Apple's MLX (mlx-lm) on the same weights.",
+      "estrellas": 4187,
+      "topics": [
+        "anthropic-api",
+        "apple-silicon",
+        "claude-code",
+        "coding-agents",
+        "continuous-batching",
+        "inference-server",
+        "llm-inference",
+        "llm-server",
+        "lm-studio-alternative",
+        "local-ai",
+        "local-llm",
+        "macos",
+        "mcp",
+        "mlx",
+        "mlx-lm",
+        "ollama-alternative",
+        "omlx-alternative",
+        "openai-compatible",
+        "speculative-decoding",
+        "tool-calling"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, servidor, openai (pese a: uso_final); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "Vocello",
+      "repo": "PowerBeef/Vocello",
+      "enlace": "https://github.com/PowerBeef/Vocello",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2026-02-21T20:22:38+00:00",
+      "actualizado": "2026-11-25T19:37:34+00:00",
+      "resumen": "Vocello: a private voice studio for Apple Silicon. Write a script, pick or describe a voice, and generate speech locally on your Mac and iPhone. Native Swift and MLX, no Python, no cloud. Mac app and command line out now, iPhone beta on TestFlight. (Formerly QwenVoice.)",
+      "estrellas": 391,
+      "topics": [
+        "apple-silicon",
+        "ios",
+        "iphone",
+        "macos",
+        "mlx",
+        "offline",
+        "qwen",
+        "qwenvoice",
+        "swiftui",
+        "text-to-speech",
+        "tts",
+        "vocello",
+        "voice-cloning",
+        "voice-synthesis"
+      ],
+      "categoria": "motor_audio",
+      "categoria_motivo": "motor: cli (pese a: app); modalidad: audio",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "vmlx",
+      "repo": "jjang-ai/vmlx",
+      "enlace": "https://github.com/jjang-ai/vmlx",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2026-02-18T06:11:55+00:00",
+      "actualizado": "2026-11-24T12:06:31+00:00",
+      "resumen": "vMLX - Use MLX models easily - JANGQ (GGUF for MLX) - Not dependant on mlx_vlm",
+      "estrellas": 928,
+      "topics": [
+        "anthropic-api",
+        "kvcache-compression",
+        "kvcache-optimization",
+        "kvcache-reuse",
+        "llm",
+        "lmstudio",
+        "macbook",
+        "mcp-server",
+        "mlx",
+        "mlxllm",
+        "mlxstudio",
+        "omlx",
+        "omlx-alternative",
+        "openai-api",
+        "openclaw",
+        "openclaw-agent",
+        "persistent-memory",
+        "prefix-cache",
+        "vmlx"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: servidor, openai (pese a: uso_final); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "mlx-serve",
+      "repo": "ddalcu/mlx-serve",
+      "enlace": "https://github.com/ddalcu/mlx-serve",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2026-02-17T01:55:20+00:00",
+      "actualizado": "2026-11-25T10:02:51+00:00",
+      "resumen": "Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat, music, voice, video generation.",
+      "estrellas": 2603,
+      "topics": [
+        "agent",
+        "anthropic-api",
+        "apple-silicon",
+        "claude-code",
+        "deepseek-v4",
+        "diffusion",
+        "gguf",
+        "image-generation",
+        "inference",
+        "llm",
+        "local-llm",
+        "macos",
+        "macos-app",
+        "mlx",
+        "openai-api",
+        "tool-calling",
+        "video-generation",
+        "voice-agent",
+        "voice-cloning",
+        "zig"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, servidor, openai (pese a: app, chat-ui, uso_final); modalidad: texto",
+      "modalidades": [
+        "motor_texto",
+        "motor_imagen",
+        "motor_audio",
+        "motor_video"
+      ],
+      "ya_gestionado": true
+    },
+    {
+      "nombre": "omlx",
+      "repo": "jundot/omlx",
+      "enlace": "https://github.com/jundot/omlx",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2026-02-13T14:13:27+00:00",
+      "actualizado": "2026-11-25T15:41:15+00:00",
+      "resumen": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
+      "estrellas": 23952,
+      "topics": [
+        "apple-silicon",
+        "inference-server",
+        "llm",
+        "macos",
+        "mlx",
+        "openai-api"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, servidor, openai (pese a: app); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": true
+    },
+    {
+      "nombre": "speech-swift",
+      "repo": "soniqo/speech-swift",
+      "enlace": "https://github.com/soniqo/speech-swift",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2026-02-04T00:52:46+00:00",
+      "actualizado": "2026-11-24T13:43:48+00:00",
+      "resumen": "AI speech toolkit for Apple Silicon — ASR, TTS, speech-to-speech, VAD, and diarization powered by MLX and CoreML",
+      "estrellas": 1287,
+      "topics": [
+        "apple-silicon",
+        "asr",
+        "coreml",
+        "ios",
+        "macos",
+        "mlx",
+        "neural-engine",
+        "on-device",
+        "speaker-diarization",
+        "speech-enhancement",
+        "speech-recognition",
+        "speech-to-speech",
+        "swift",
+        "text-to-speech",
+        "tts",
+        "voice-activity-detection"
+      ],
+      "categoria": "motor_audio",
+      "categoria_motivo": "motor: engine (pese a: app); modalidad: audio",
+      "modalidades": [
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "voicebox",
+      "repo": "jamiepine/voicebox",
+      "enlace": "https://github.com/jamiepine/voicebox",
+      "fuente": "github: topic:mlx topic:whisper",
+      "fecha": "2026-01-25T12:27:03+00:00",
+      "actualizado": "2026-11-25T07:07:17+00:00",
+      "resumen": "The open-source AI voice studio. Clone, dictate, create.",
+      "estrellas": 61313,
+      "topics": [
+        "ai",
+        "cuda",
+        "mlx",
+        "qwen3-tts",
+        "qwen3-tts-ui",
+        "voice-ai",
+        "voice-clone",
+        "whisper"
+      ],
+      "categoria": "motor_audio",
+      "categoria_motivo": "biblioteca de audio sobre MLX/Metal/Core ML",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "pmetal",
+      "repo": "Epistates/pmetal",
+      "enlace": "https://github.com/Epistates/pmetal",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-01-12T17:27:23+00:00",
+      "actualizado": "2026-11-24T05:22:25+00:00",
+      "resumen": "PMetal: high-performance Apple Silicon framework for local LLM inference, LoRA/QLoRA fine-tuning, serving, quantization, and MLX/Metal acceleration.",
+      "estrellas": 333,
+      "topics": [
+        "ai",
+        "ane",
+        "apple-silicon",
+        "deep-learning",
+        "distillation",
+        "fine-tuning",
+        "gguf",
+        "inference-server",
+        "llm",
+        "llm-inference",
+        "llm-training",
+        "lora",
+        "machine-learning",
+        "macos",
+        "metal",
+        "mlx",
+        "qlora",
+        "quantization",
+        "transformers",
+        "tui"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, servidor, serving; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "llama-cpp-tigerleopard",
+      "repo": "Scottcjn/llama-cpp-tigerleopard",
+      "enlace": "https://github.com/Scottcjn/llama-cpp-tigerleopard",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2025-12-24T19:12:08+00:00",
+      "actualizado": "2026-11-23T17:47:54+00:00",
+      "resumen": "llama.cpp port for Mac OS X Tiger and Leopard on PowerPC G4/G5",
+      "estrellas": 68,
+      "topics": [
+        "g4",
+        "g5",
+        "leopard",
+        "llama-cpp",
+        "llm",
+        "llm-inference",
+        "macos",
+        "powerpc",
+        "retrocomputing",
+        "tiger",
+        "transformer",
+        "vintage-computing"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "vllm-mlx",
+      "repo": "waybarrios/vllm-mlx",
+      "enlace": "https://github.com/waybarrios/vllm-mlx",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2025-12-06T18:26:08+00:00",
+      "actualizado": "2026-11-07T16:20:52+00:00",
+      "resumen": "High-performance OpenAI and Anthropic compatible LLM inference server for Apple Silicon. Native MLX, continuous batching, multimodal models, MCP tool calling, and Claude Code support.",
+      "estrellas": 1661,
+      "topics": [
+        "anthropic",
+        "anthropic-api",
+        "apple-silicon",
+        "claude-code",
+        "continuous-batching",
+        "inference-server",
+        "llm",
+        "local-llm",
+        "macos",
+        "mcp",
+        "mlx",
+        "multimodal-ai",
+        "openai",
+        "openai-api",
+        "openai-compatible",
+        "speech-to-text",
+        "text-to-speech",
+        "tool-calling",
+        "vision-language-model",
+        "vllm"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, servidor, openai; modalidad: texto",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "mlx-audio-swift",
+      "repo": "Neywa-Labs/mlx-audio-swift",
+      "enlace": "https://github.com/Neywa-Labs/mlx-audio-swift",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2025-12-03T10:03:32+00:00",
+      "actualizado": "2026-11-20T17:53:36+00:00",
+      "resumen": "A modular Swift SDK for audio processing with MLX on Apple Silicon",
+      "estrellas": 822,
+      "topics": [
+        "mlx",
+        "mlx-audio",
+        "mlx-audio-swift",
+        "mlx-swift-audio",
+        "speech-to-speech",
+        "speech-to-text",
+        "stt",
+        "text-to-speech",
+        "tts"
+      ],
+      "categoria": "motor_audio",
+      "categoria_motivo": "biblioteca de audio sobre MLX/Metal/Core ML",
+      "modalidades": [
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "LLMKube",
+      "repo": "defilantech/LLMKube",
+      "enlace": "https://github.com/defilantech/LLMKube",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2025-11-12T22:53:23+00:00",
+      "actualizado": "2026-11-24T08:49:15+00:00",
+      "resumen": "Kubernetes operator for self-hosted LLM inference across a heterogeneous GPU fleet: NVIDIA CUDA, AMD Vulkan, and Apple Silicon Metal. Runtimes: llama.cpp, vLLM, TGI, mlx-server. Multi-GPU sharding, model caching, OpenAI-compatible endpoints. Apache-2.0, run across homelab and on-",
+      "estrellas": 268,
+      "topics": [
+        "ai",
+        "apple-silicon",
+        "autoscaling",
+        "edge-computing",
+        "gguf",
+        "gpu",
+        "homelab",
+        "inference",
+        "kubernetes",
+        "kubernetes-operator",
+        "llama-cpp",
+        "llm",
+        "local-llm",
+        "metal",
+        "mlx",
+        "multi-gpu",
+        "nvidia",
+        "self-hosted",
+        "tgi",
+        "vllm"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, servidor, openai; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "osaurus",
+      "repo": "osaurus-ai/osaurus",
+      "enlace": "https://github.com/osaurus-ai/osaurus",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2025-08-17T15:05:39+00:00",
+      "actualizado": "2026-11-25T20:22:37+00:00",
+      "resumen": "Own your AI. The open-source agent harness for macOS. Run local or cloud models with persistent memory, skills, tools, and autonomous execution. Built in Swift.",
+      "estrellas": 8210,
+      "topics": [
+        "anthropic",
+        "apple-foundation-models",
+        "apple-intelligence",
+        "apple-neural-engine",
+        "llm",
+        "mcp",
+        "mcp-server",
+        "mlx",
+        "openai",
+        "swift"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: servidor, engine (pese a: uso_final); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "mlx-openai-server",
+      "repo": "cubist38/mlx-openai-server",
+      "enlace": "https://github.com/cubist38/mlx-openai-server",
+      "fuente": "github: topic:mlx topic:whisper",
+      "fecha": "2025-03-28T02:44:17+00:00",
+      "actualizado": "2026-11-23T18:29:40+00:00",
+      "resumen": "A high-performance API server that provides OpenAI-compatible endpoints for MLX models. Developed using Python and powered by the FastAPI framework, it provides an efficient, scalable, and user-friendly solution for running MLX-based vision and language models locally with an Ope",
+      "estrellas": 362,
+      "topics": [
+        "apple-silicon",
+        "continuous-batching",
+        "fastapi",
+        "flux",
+        "image-generation",
+        "mlx",
+        "mlx-lm",
+        "mlx-vlm",
+        "multi-models",
+        "openai-compatible",
+        "queue",
+        "speech-recognition",
+        "structured-outputs",
+        "tool-calling",
+        "vision-api",
+        "whisper"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: servidor, openai (pese a: chat-ui); modalidad: texto",
+      "modalidades": [
+        "motor_texto",
+        "motor_imagen",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "Glosik",
+      "repo": "rudrankriyam/Glosik",
+      "enlace": "https://github.com/rudrankriyam/Glosik",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2024-11-28T19:56:14+00:00",
+      "actualizado": "2026-08-31T17:29:59+00:00",
+      "resumen": "Sample project for F5-TTS using MLX Swift",
+      "estrellas": 55,
+      "topics": [
+        "mlx",
+        "mlx-swift",
+        "swift",
+        "text-to-speech",
+        "tts"
+      ],
+      "categoria": "motor_audio",
+      "categoria_motivo": "biblioteca de audio sobre MLX/Metal/Core ML",
+      "modalidades": [
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "mlx-audio",
+      "repo": "Neywa-Labs/mlx-audio",
+      "enlace": "https://github.com/Neywa-Labs/mlx-audio",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2024-11-27T21:14:34+00:00",
+      "actualizado": "2026-11-25T02:34:53+00:00",
+      "resumen": "A text-to-speech (TTS), speech-to-text (STT) and speech-to-speech (STS) library built on Apple's MLX framework, providing efficient speech analysis on Apple Silicon.",
+      "estrellas": 8333,
+      "topics": [
+        "apple-silicon",
+        "audio-processing",
+        "mlx",
+        "multimodal",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-to-text",
+        "text-to-speech",
+        "transformers"
+      ],
+      "categoria": "motor_audio",
+      "categoria_motivo": "biblioteca de audio sobre MLX/Metal/Core ML",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": true
+    },
+    {
+      "nombre": "mlx-vlm",
+      "repo": "Neywa-Labs/mlx-vlm",
+      "enlace": "https://github.com/Neywa-Labs/mlx-vlm",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2024-04-16T15:10:12+00:00",
+      "actualizado": "2026-11-24T20:36:03+00:00",
+      "resumen": "MLX-VLM is a package for inference and fine-tuning of Vision Language Models (VLMs) on your Mac using MLX.",
+      "estrellas": 5934,
+      "topics": [
+        "apple-silicon",
+        "florence2",
+        "idefics",
+        "llava",
+        "llm",
+        "local-ai",
+        "mlx",
+        "molmo",
+        "paligemma",
+        "pixtral",
+        "vision-framework",
+        "vision-language-model",
+        "vision-transformer"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference; modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": true
+    },
+    {
+      "nombre": "inference",
+      "repo": "xorbitsai/inference",
+      "enlace": "https://github.com/xorbitsai/inference",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2023-06-14T07:05:04+00:00",
+      "actualizado": "2026-11-25T02:42:07+00:00",
+      "resumen": "Open-source inference platform for language, vision, embedding, reranking, image, audio, and video models. Deploy with multiple engines across heterogeneous hardware, from a laptop to a distributed cluster. Serve models through OpenAI-compatible APIs.",
+      "estrellas": 9670,
+      "topics": [
+        "artificial-intelligence",
+        "diffusers",
+        "gemma",
+        "glm",
+        "glm-5-3",
+        "inference",
+        "kimi",
+        "kimi-k3",
+        "llama-cpp",
+        "llamacpp",
+        "llm",
+        "machine-learning",
+        "mlx",
+        "openai-api",
+        "pytorch",
+        "qwen",
+        "sglang",
+        "transformers",
+        "vllm",
+        "whisper"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, openai; modalidad: texto",
+      "modalidades": [
+        "motor_texto",
+        "motor_imagen",
+        "motor_audio",
+        "motor_video"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "flama",
+      "repo": "vortico/flama",
+      "enlace": "https://github.com/vortico/flama",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2018-09-27T15:29:54+00:00",
+      "actualizado": "2026-11-24T13:57:40+00:00",
+      "resumen": "The production framework for Predictive and Generative AI. Serve any model as an API in one line, with OpenAI/Anthropic/Ollama-compatible endpoints, a built-in chat UI, and native MCP.",
+      "estrellas": 306,
+      "topics": [
+        "anthropic",
+        "asgi",
+        "chatbot",
+        "domain-driven-design",
+        "generative-ai",
+        "inference",
+        "llm",
+        "llm-serving",
+        "machine-learning",
+        "mcp",
+        "mlops",
+        "mlx",
+        "model-context-protocol",
+        "model-serving",
+        "ollama",
+        "openai-api",
+        "python",
+        "rust",
+        "vllm",
+        "web-framework"
+      ],
+      "categoria": "motor_texto",
+      "categoria_motivo": "motor: inference, serving, openai (pese a: chat-ui); modalidad: texto",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "yogurt",
+      "repo": "FrigadeHQ/yogurt",
+      "enlace": "https://github.com/FrigadeHQ/yogurt",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-11-10T20:01:01+00:00",
+      "actualizado": "2026-11-25T20:01:26+00:00",
+      "resumen": "Private AI meeting notes that stay on your computer. No meeting bot. Free and open source for Mac, Windows and Linux. An alternative to Granola, Otter and Fireflies.",
+      "estrellas": 3511,
+      "topics": [
+        "ai-meeting-assistant",
+        "ai-notetaker",
+        "electron",
+        "granola-alternative",
+        "linux",
+        "llama-cpp",
+        "local-ai",
+        "local-first",
+        "macos",
+        "mcp",
+        "meeting-minutes",
+        "meeting-notes",
+        "offline-first",
+        "open-source",
+        "privacy",
+        "speech-to-text",
+        "transcription",
+        "whisper",
+        "whisper-cpp",
+        "windows"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app, uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "overlaysubs",
+      "repo": "sp-yduck/overlaysubs",
+      "enlace": "https://github.com/sp-yduck/overlaysubs",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-11-05T15:05:30+00:00",
+      "actualizado": "2026-11-25T15:36:52+00:00",
+      "resumen": "A desktop app that transcribes and translates any audio playing on your PC in real time and shows the result as an overlay of subtitles.",
+      "estrellas": 79,
+      "topics": [
+        "desktop-app",
+        "japanese",
+        "llama-cpp",
+        "macos",
+        "overlay",
+        "plamo",
+        "realtime-translation",
+        "rust",
+        "speech-recognition",
+        "subtitles",
+        "tauri",
+        "whisper-cpp",
+        "windows"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app, uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "PaperDuet",
+      "repo": "KalenHwei/PaperDuet",
+      "enlace": "https://github.com/KalenHwei/PaperDuet",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-10-23T05:00:27+00:00",
+      "actualizado": "2026-11-25T02:56:13+00:00",
+      "resumen": "Mirror your translation! A lightweight AI paper translator for Mac and Windows. The original PDF and its translation sit side by side, page for page, with formulas, figures and tables in place. Translates into eight languages with a local model: no sign-in, no fees, and papers st",
+      "estrellas": 79,
+      "topics": [
+        "academic-papers",
+        "apple-silicon",
+        "bilingual",
+        "chinese",
+        "llama-cpp",
+        "local-llm",
+        "macos",
+        "pdf-reader",
+        "translation",
+        "windows"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "pivis-video-dubbing-agent-kit",
+      "repo": "PivisYYY/pivis-video-dubbing-agent-kit",
+      "enlace": "https://github.com/PivisYYY/pivis-video-dubbing-agent-kit",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2026-10-23T03:30:41+00:00",
+      "actualizado": "2026-11-04T16:00:09+00:00",
+      "resumen": "Agent-ready video dubbing toolkit for Apple Silicon: local Chinese speech and bilingual subtitles. Single-speaker preview; human review required.",
+      "estrellas": 101,
+      "topics": [
+        "ai-agent",
+        "apple-silicon",
+        "local-first",
+        "mlx",
+        "python",
+        "speech-recognition",
+        "subtitles",
+        "text-to-speech",
+        "video-dubbing"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_audio",
+        "motor_video"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "local-code-community",
+      "repo": "drawthingsai/local-code-community",
+      "enlace": "https://github.com/drawthingsai/local-code-community",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-10-21T18:58:08+00:00",
+      "actualizado": "2026-11-25T06:23:44+00:00",
+      "resumen": "Source code of Local Code, a private AI agent for Mac, iPad and iPhone. Runs DeepSeek 4.1 on device, with Python, Node.js and a shell built into the app.",
+      "estrellas": 178,
+      "topics": [
+        "ai",
+        "ai-agent",
+        "apple-silicon",
+        "artificial-intelligence",
+        "coding-agent",
+        "deepseek",
+        "ios",
+        "llm",
+        "llm-agent",
+        "llm-inference",
+        "local-llm",
+        "macos",
+        "metal",
+        "on-device-ai",
+        "qwen",
+        "swift"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app, uso_final; sin servidor ni CLI (solo: inference)",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "hob",
+      "repo": "FrigadeHQ/hob",
+      "enlace": "https://github.com/FrigadeHQ/hob",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-10-14T22:11:20+00:00",
+      "actualizado": "2026-10-30T18:23:49+00:00",
+      "resumen": "An easier way to use AI on your own computer. A free, open-source alternative to Claude and ChatGPT that runs open-weight models like Gemma and gpt-oss locally on Mac, Windows and Linux. Private, and works offline.",
+      "estrellas": 566,
+      "topics": [
+        "ai-agent",
+        "ai-assistant",
+        "chatgpt-alternative",
+        "claude-alternative",
+        "desktop-app",
+        "electron",
+        "gemma",
+        "gpt-oss",
+        "linux",
+        "llama-cpp",
+        "llm",
+        "local-ai",
+        "local-llm",
+        "macos",
+        "mcp",
+        "offline-ai",
+        "open-source",
+        "privacy",
+        "private-ai",
+        "windows"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app, uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "DigUp",
+      "repo": "ARahim3/DigUp",
+      "enlace": "https://github.com/ARahim3/DigUp",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-10-08T20:37:51+00:00",
+      "actualizado": "2026-10-26T20:44:04+00:00",
+      "resumen": "Search your computer by what's in your files: photos, PDFs, documents, recordings, videos and code. On-device on Mac, Windows and Linux, built on Google DeepMind's EmbeddingGemma 2.",
+      "estrellas": 6541,
+      "topics": [
+        "embeddinggemma",
+        "embeddings",
+        "file-search",
+        "linux",
+        "llama-cpp",
+        "local-first",
+        "macos",
+        "menubar-app",
+        "multimodal",
+        "on-device",
+        "semantic-search",
+        "swift",
+        "tauri",
+        "windows"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app; sin señales de motor",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "backburner",
+      "repo": "StayLameBro/backburner",
+      "enlace": "https://github.com/StayLameBro/backburner",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-10-01T20:59:56+00:00",
+      "actualizado": "2026-11-07T01:50:51+00:00",
+      "resumen": "Your iPhone helps your Mac run a 27B model: faster prompt reading and more context over a USB-C cable",
+      "estrellas": 1200,
+      "topics": [
+        "apple-silicon",
+        "ios",
+        "iphone",
+        "llama-cpp",
+        "llm-inference",
+        "local-llm",
+        "macos",
+        "metal",
+        "qwen",
+        "sme2",
+        "speculative-decoding"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app; sin servidor ni CLI (solo: inference)",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "macuda",
+      "repo": "Davinchy/macuda",
+      "enlace": "https://github.com/Davinchy/macuda",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-09-16T01:26:53+00:00",
+      "actualizado": "2026-10-18T02:36:21+00:00",
+      "resumen": "CUDA on an Apple Silicon Mac over Thunderbolt with no NVIDIA driver: a C userspace NVIDIA driver (libtinynv) plus cudart/cublas shims running unmodified llama.cpp and stable-diffusion.cpp on an RTX 5090 eGPU",
+      "estrellas": 75,
+      "topics": [
+        "apple-silicon",
+        "cuda",
+        "egpu",
+        "gpu-driver",
+        "llama-cpp",
+        "macos",
+        "nvidia",
+        "thunderbolt",
+        "tinygrad"
+      ],
+      "categoria": "otro",
+      "categoria_motivo": "sin señales de motor ni de cliente",
+      "modalidades": [
+        "motor_texto",
+        "motor_imagen"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "Spark-X2.6",
+      "repo": "XHToken/Spark-X2.6",
+      "enlace": "https://github.com/XHToken/Spark-X2.6",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2026-08-24T06:36:40+00:00",
+      "actualizado": "2026-11-25T09:35:11+00:00",
+      "resumen": "Spark-x2.6 open model series. Pushing the Limits of Agentic Capabilities in On-Device Models",
+      "estrellas": 942,
+      "topics": [
+        "agent",
+        "ai",
+        "ai-agent",
+        "ai-coding",
+        "ai-model",
+        "huggingface",
+        "llamacpp",
+        "llm",
+        "llms",
+        "mlx",
+        "mlx-lm",
+        "modelscope",
+        "ollama",
+        "sglang",
+        "spark",
+        "sparkllm",
+        "transformer",
+        "vllm"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "giga-pisar",
+      "repo": "moznoazachem/giga-pisar",
+      "enlace": "https://github.com/moznoazachem/giga-pisar",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-08-18T15:50:29+00:00",
+      "actualizado": "2026-11-21T15:43:29+00:00",
+      "resumen": "Гига Писарь: бесплатная локальная русская диктовка для macOS на GigaAM v3. Зажал правый ⌘, сказал, отпустил. Giga Pisar: offline Russian dictation for Mac",
+      "estrellas": 127,
+      "topics": [
+        "dictation",
+        "gigaam",
+        "llama-cpp",
+        "macos",
+        "onnx",
+        "russian",
+        "speech-recognition",
+        "speech-to-text",
+        "swift",
+        "whisper-alternative"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "nativ",
+      "repo": "Neywa-Labs/nativ",
+      "enlace": "https://github.com/Neywa-Labs/nativ",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2026-07-20T15:37:29+00:00",
+      "actualizado": "2026-11-25T08:40:05+00:00",
+      "resumen": "Nativ is an open-source local AI app for Mac. It runs open AI models on Apple Silicon, and nothing leaves your Mac.",
+      "estrellas": 1618,
+      "topics": [
+        "apple-silicon",
+        "llm",
+        "local-ai",
+        "macos",
+        "mlx",
+        "offline-ai",
+        "on-device-ai",
+        "swiftui"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app; sin señales de motor",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "oliv",
+      "repo": "chayapats/oliv",
+      "enlace": "https://github.com/chayapats/oliv",
+      "fuente": "github: topic:mlx topic:whisper",
+      "fecha": "2026-07-11T04:40:28+00:00",
+      "actualizado": "2026-11-04T14:44:20+00:00",
+      "resumen": "Thai + English voice typing for Mac. Offline speech-to-text that types Thai-spoken tech words in English. Push-to-talk dictation on Apple Silicon (Whisper + MLX), free & open-source Wispr Flow alternative · พิมพ์ด้วยเสียงภาษาไทย",
+      "estrellas": 97,
+      "topics": [
+        "apple-silicon",
+        "code-switching",
+        "dictation",
+        "local-ai",
+        "macos",
+        "mlx",
+        "offline",
+        "on-device-ai",
+        "privacy",
+        "push-to-talk",
+        "rust",
+        "speech-recognition",
+        "speech-to-text",
+        "swift",
+        "thai",
+        "thai-nlp",
+        "voice-to-text",
+        "voice-typing",
+        "whisper",
+        "wispr-flow-alternative"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "toshllm",
+      "repo": "engeldlgado/toshllm",
+      "enlace": "https://github.com/engeldlgado/toshllm",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-06-14T10:00:57+00:00",
+      "actualizado": "2026-11-25T02:54:56+00:00",
+      "resumen": "Run large language models locally on Intel Macs with AMD GPUs - native macOS app with Metal acceleration",
+      "estrellas": 278,
+      "topics": [
+        "amd-gpu",
+        "hackintosh",
+        "intel-mac",
+        "llama-cpp",
+        "llm",
+        "local-ai",
+        "macos",
+        "metal",
+        "swiftui"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app; sin señales de motor",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "Chaty",
+      "repo": "Fangyuan025/Chaty",
+      "enlace": "https://github.com/Fangyuan025/Chaty",
+      "fuente": "github: topic:mlx topic:stable-diffusion",
+      "fecha": "2026-06-04T20:07:22+00:00",
+      "actualizado": "2026-11-22T03:32:18+00:00",
+      "resumen": "The models on your disk, put to work. A private desktop app for open models — chat, a coding agent built for small models, text-to-image, text-to-music, answers from your own documents, and voice. GGUF on llama.cpp, MLX on Apple Silicon. macOS, Windows, Linux. No account, no clou",
+      "estrellas": 58,
+      "topics": [
+        "ai-agent",
+        "apple-silicon",
+        "coding-agent",
+        "desktop-app",
+        "gguf",
+        "huggingface",
+        "llama-cpp",
+        "llm",
+        "local-llm",
+        "mcp",
+        "mlx",
+        "offline",
+        "privacy",
+        "qwen",
+        "rag",
+        "rust",
+        "stable-diffusion",
+        "tauri",
+        "text-to-image",
+        "text-to-music"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app, uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto",
+        "motor_imagen",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "apple-silicon-llm-bench",
+      "repo": "john-rocky/apple-silicon-llm-bench",
+      "enlace": "https://github.com/john-rocky/apple-silicon-llm-bench",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-05-02T07:18:41+00:00",
+      "actualizado": "2026-11-16T02:44:59+00:00",
+      "resumen": "Reproducible on-device LLM benchmarks for Apple Silicon (iPhone 17 Pro, M4 Max): Apple Core AI, MLX, llama.cpp, LiteRT-LM and Core ML on the same model and harness, every number with its quantization and capture session; hybrid Mamba-2 models (Nemotron-3 Nano, Granite-4.0-H, Falc",
+      "estrellas": 76,
+      "topics": [
+        "apple-core-ai",
+        "apple-silicon",
+        "benchmark",
+        "core-ai",
+        "coreai",
+        "coreml",
+        "granite",
+        "hybrid-mamba",
+        "ios",
+        "ios-27",
+        "iphone-17-pro",
+        "llama-cpp",
+        "llm",
+        "llm-inference",
+        "m4-max",
+        "macos",
+        "mlx",
+        "nemotron",
+        "on-device-ai",
+        "tokens-per-second"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app; sin servidor ni CLI (solo: inference)",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "VoiceStudio",
+      "repo": "debpalash/VoiceStudio",
+      "enlace": "https://github.com/debpalash/VoiceStudio",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2026-04-09T21:40:26+00:00",
+      "actualizado": "2026-11-25T19:44:39+00:00",
+      "resumen": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "estrellas": 118321,
+      "topics": [
+        "ai",
+        "audiobook",
+        "cuda",
+        "dubbing",
+        "elevenlabs-alternative",
+        "huggingface",
+        "local-first",
+        "mlx",
+        "omnivoice-studio",
+        "speech-to-text",
+        "text-to-speech",
+        "transcription",
+        "translate",
+        "tts",
+        "voice-ai",
+        "voice-cloning",
+        "voice-generation",
+        "voicestudio",
+        "workflow"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_audio",
+        "motor_video"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "parlor",
+      "repo": "fikrikarim/parlor",
+      "enlace": "https://github.com/fikrikarim/parlor",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2026-04-05T17:33:55+00:00",
+      "actualizado": "2026-08-03T18:06:56+00:00",
+      "resumen": "On-device, real-time multimodal AI with features similar to GPT-Live",
+      "estrellas": 2115,
+      "topics": [
+        "apple-silicon",
+        "gemma",
+        "kokoro",
+        "litert-lm",
+        "local-llm",
+        "mlx",
+        "multimodal",
+        "on-device-ai",
+        "python",
+        "real-time",
+        "speech-recognition",
+        "text-to-speech",
+        "voice-assistant"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "taOS",
+      "repo": "jaylfc/taOS",
+      "enlace": "https://github.com/jaylfc/taOS",
+      "fuente": "github: topic:llm-inference topic:apple-silicon",
+      "fecha": "2026-04-05T15:33:40+00:00",
+      "actualizado": "2026-11-25T20:37:35+00:00",
+      "resumen": "Self-hosted AI agent OS. Your memory, chat, agents, and files stay on hardware you own, offline by default, cloud by choice. Offline AI memory (taOSmd), self-hosted multi-framework group chat, a full web desktop + app store, and auto-clustering across the consumer hardware you al",
+      "estrellas": 615,
+      "topics": [
+        "agent-framework",
+        "ai-agents",
+        "ai-platform",
+        "apple-silicon",
+        "data-sovereignty",
+        "distributed-computing",
+        "kv-cache-quantization",
+        "llm",
+        "llm-inference",
+        "local-first",
+        "local-llm",
+        "offline-first",
+        "orange-pi",
+        "privacy",
+        "raspberry-pi",
+        "rockchip-npu",
+        "self-hosted",
+        "turboquant",
+        "vllm"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app, uso_final; sin servidor ni CLI (solo: inference)",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "cotabby",
+      "repo": "FuJacob/cotabby",
+      "enlace": "https://github.com/FuJacob/cotabby",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-04-04T20:11:50+00:00",
+      "actualizado": "2026-11-23T04:41:24+00:00",
+      "resumen": "Cotabby is local AI autocomplete for your entire Mac. Open source. On device. Everywhere you type.",
+      "estrellas": 1127,
+      "topics": [
+        "ai",
+        "autocomplete",
+        "cotabby",
+        "cotypist",
+        "llama",
+        "llama-cpp",
+        "local-ai",
+        "macos",
+        "menu-bar",
+        "productivity",
+        "writing-assistant"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "claude-code-local",
+      "repo": "nicedreamzapp/claude-code-local",
+      "enlace": "https://github.com/nicedreamzapp/claude-code-local",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-03-26T06:43:30+00:00",
+      "actualizado": "2026-11-25T17:07:02+00:00",
+      "resumen": "Hit your Claude Code usage limit? Keep going free and offline on a local model: Qwen 3.8, Gemma 4, and Qwen 4 the day it ships. Runs on Apple Silicon Macs (MLX), Linux and Windows (llama.cpp) with no API key. Your code stays home.",
+      "estrellas": 3536,
+      "topics": [
+        "ai-privacy",
+        "anthropic",
+        "apple-silicon",
+        "claude-code",
+        "claude-code-alternative",
+        "claude-code-local",
+        "claude-code-offline",
+        "claude-code-usage-limit",
+        "claude-rate-limit",
+        "llama-cpp",
+        "local-ai",
+        "local-llm",
+        "macos",
+        "mlx",
+        "offline-ai",
+        "on-device-ai",
+        "private-ai",
+        "qwen",
+        "qwen-4",
+        "qwen4"
+      ],
+      "categoria": "otro",
+      "categoria_motivo": "sin señales de motor ni de cliente",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "Bonsai-demo",
+      "repo": "PrismML-Eng/Bonsai-demo",
+      "enlace": "https://github.com/PrismML-Eng/Bonsai-demo",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2026-03-25T19:25:09+00:00",
+      "actualizado": "2026-11-25T20:05:58+00:00",
+      "resumen": "Bonsai Demo",
+      "estrellas": 3587,
+      "topics": [
+        "bonsai",
+        "llamacpp",
+        "llm",
+        "mlx",
+        "prism-ml",
+        "small-models"
+      ],
+      "categoria": "otro",
+      "categoria_motivo": "sin señales de motor ni de cliente",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "VoxtMini",
+      "repo": "hehehai/VoxtMini",
+      "enlace": "https://github.com/hehehai/VoxtMini",
+      "fuente": "github: topic:mlx topic:whisper",
+      "fecha": "2026-02-26T02:45:43+00:00",
+      "actualizado": "2026-11-23T18:32:31+00:00",
+      "resumen": "Voice input for macOS on local models: transcribe, translate and rewrite in any app. The successor of Voxt.",
+      "estrellas": 924,
+      "topics": [
+        "apple-silicon",
+        "asr",
+        "dictation",
+        "go",
+        "local-llm",
+        "macos",
+        "mlx",
+        "privacy",
+        "qwen3-asr",
+        "speech-to-text",
+        "translation",
+        "voice-input",
+        "voice-typing",
+        "whisper"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app, uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "llmfit",
+      "repo": "AlexsJones/llmfit",
+      "enlace": "https://github.com/AlexsJones/llmfit",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2026-02-15T16:11:31+00:00",
+      "actualizado": "2026-11-25T07:16:39+00:00",
+      "resumen": "Hundreds of models & providers. One command to find what runs on your hardware.",
+      "estrellas": 39311,
+      "topics": [
+        "gguf",
+        "llm",
+        "localai",
+        "mlx",
+        "skill",
+        "unsloth"
+      ],
+      "categoria": "otro",
+      "categoria_motivo": "sin señales de motor ni de cliente",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "OpenVision",
+      "repo": "rayl15/OpenVision",
+      "enlace": "https://github.com/rayl15/OpenVision",
+      "fuente": "github: topic:mlx topic:text-to-speech",
+      "fecha": "2026-02-09T12:34:33+00:00",
+      "actualizado": "2026-11-19T19:23:07+00:00",
+      "resumen": "Open-source iOS app connecting Meta Ray-Ban smart glasses to AI — 5 backends (on-device MLX models, Apple Intelligence, OpenAI, Gemini Live, OpenClaw), on-device neural voice, face recognition & live web search. Private and offline-capable.",
+      "estrellas": 223,
+      "topics": [
+        "ai-assistant",
+        "apple-intelligence",
+        "face-recognition",
+        "gemini",
+        "gemma",
+        "ios",
+        "llm",
+        "meta-glasses",
+        "mlx",
+        "offline-ai",
+        "on-device-ai",
+        "openclaw",
+        "privacy",
+        "qwen",
+        "ray-ban",
+        "smart-glasses",
+        "swift",
+        "text-to-speech",
+        "voice-assistant",
+        "wearables"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app, uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "anubis-oss",
+      "repo": "uncSoft/anubis-oss",
+      "enlace": "https://github.com/uncSoft/anubis-oss",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2026-02-07T23:09:03+00:00",
+      "actualizado": "2026-09-05T00:10:19+00:00",
+      "resumen": "Local LLM Testing & Benchmarking for Apple Silicon",
+      "estrellas": 219,
+      "topics": [
+        "apple-silicon",
+        "benchmarking",
+        "gpu",
+        "inference",
+        "llm",
+        "local-llm",
+        "macos",
+        "mlx",
+        "native",
+        "ollama",
+        "performance",
+        "swiftui"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app; sin servidor ni CLI (solo: inference)",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "OGAM",
+      "repo": "off-grid-ai/OGAM",
+      "enlace": "https://github.com/off-grid-ai/OGAM",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2026-01-29T11:00:58+00:00",
+      "actualizado": "2026-11-25T16:47:55+00:00",
+      "resumen": "The Swiss Army Knife of Offline AI. Chat, see, speak, and generate images on your phone or Mac — GGUF LLMs, vision, Whisper speech-to-text, Stable Diffusion, tool calling, and local-network servers. Runs on your CPU, GPU, or NPU. No account, no API key, zero data leaves your devi",
+      "estrellas": 3595,
+      "topics": [
+        "android",
+        "edge-ai",
+        "gguf",
+        "ios",
+        "llama-cpp",
+        "local-ai",
+        "macos",
+        "mcp",
+        "mobile-ai",
+        "offline-ai",
+        "offline-llm",
+        "ondevice",
+        "ondevice-ai",
+        "privacy-first",
+        "react-native",
+        "stable-diffusion-android",
+        "tool-calling",
+        "vision-language-model",
+        "whisper-android",
+        "whisper-cpp"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app; sin señales de motor",
+      "modalidades": [
+        "motor_texto",
+        "motor_imagen",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "OpenToys",
+      "repo": "akdeb/OpenToys",
+      "enlace": "https://github.com/akdeb/OpenToys",
+      "fuente": "github: topic:mlx topic:whisper",
+      "fecha": "2026-01-24T08:46:07+00:00",
+      "actualizado": "2026-10-27T21:57:58+00:00",
+      "resumen": "Make Local AI Toys, Robots, Devices that work with a MacBook and an Arduino ESP32",
+      "estrellas": 176,
+      "topics": [
+        "ai-agents",
+        "ai-companion",
+        "ai-storytelling",
+        "ai-toys",
+        "aitoys",
+        "arduino",
+        "esp32",
+        "mistral",
+        "mlx",
+        "qwen3-5",
+        "qwen3-tts",
+        "robots",
+        "voice-cloning",
+        "websockets",
+        "whisper"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto",
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "SAM",
+      "repo": "SyntheticAutonomicMind/SAM",
+      "enlace": "https://github.com/SyntheticAutonomicMind/SAM",
+      "fuente": "github: topic:mlx topic:stable-diffusion",
+      "fecha": "2025-12-20T15:01:37+00:00",
+      "actualizado": "2026-11-20T12:38:42+00:00",
+      "resumen": "Synthetic Autonomic Mind - An AI assistant for everyone.",
+      "estrellas": 133,
+      "topics": [
+        "ai-assistant",
+        "ai-assistants",
+        "ai-tools",
+        "apple",
+        "apple-silicon",
+        "artificial-intelligence",
+        "copilot-enabled",
+        "llamacpp",
+        "llm",
+        "local-llm",
+        "macos",
+        "mlx",
+        "openai",
+        "oss",
+        "stable-diffusion",
+        "swift"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto",
+        "motor_imagen"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "vllm-metal",
+      "repo": "vllm-project/vllm-metal",
+      "enlace": "https://github.com/vllm-project/vllm-metal",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2025-12-12T20:37:25+00:00",
+      "actualizado": "2026-11-25T19:48:03+00:00",
+      "resumen": "Community maintained hardware plugin for vLLM on Apple Silicon",
+      "estrellas": 2021,
+      "topics": [
+        "apple-silicon",
+        "llm",
+        "macos",
+        "metal",
+        "mlx",
+        "vllm"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "openmed",
+      "repo": "maziyarpanahi/openmed",
+      "enlace": "https://github.com/maziyarpanahi/openmed",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2025-10-04T15:13:34+00:00",
+      "actualizado": "2026-11-23T11:20:14+00:00",
+      "resumen": "Local-first healthcare AI: clinical NER and HIPAA PII de-identification on hardware you control. 2,200+ medical models, 35 model-backed PII languages, and Python, MLX, Android and browser runtimes. Apache-2.0 SDK.",
+      "estrellas": 5846,
+      "topics": [
+        "android",
+        "clinical-nlp",
+        "healthcare",
+        "hipaa",
+        "ios",
+        "javascript",
+        "llm",
+        "local-llm",
+        "mlx",
+        "ner",
+        "nlp",
+        "on-device",
+        "on-premise",
+        "pii",
+        "pii-detection",
+        "python",
+        "skills",
+        "sovereign-ai",
+        "swift",
+        "swiftui"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app; sin señales de motor",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "FluidVoice",
+      "repo": "altic-dev/FluidVoice",
+      "enlace": "https://github.com/altic-dev/FluidVoice",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2025-09-21T17:35:02+00:00",
+      "actualizado": "2026-11-25T05:13:24+00:00",
+      "resumen": "Fastest and only macOS Dictation app with on-device STT and custom trained AI enhancement model. Windows, iOS testflight! Android, Linux waitlist open! A local Wispr Flow alternative. Follow [redactado] for more",
+      "estrellas": 13282,
+      "topics": [
+        "ai",
+        "dictation",
+        "ios",
+        "llama-cpp",
+        "macos",
+        "swift"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app, uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "web3-ai-trading-agent",
+      "repo": "chainstacklabs/web3-ai-trading-agent",
+      "enlace": "https://github.com/chainstacklabs/web3-ai-trading-agent",
+      "fuente": "github: topic:mlx topic:inference",
+      "fecha": "2025-07-02T06:24:31+00:00",
+      "actualizado": "2026-11-24T13:17:12+00:00",
+      "resumen": "Build an Autonomous Web3 AI Trading Agent (BASE + Uniswap V4 example)",
+      "estrellas": 70,
+      "topics": [
+        "base-blockchain",
+        "chain-of-draft",
+        "chain-of-thought",
+        "distillation-model",
+        "financial-data",
+        "finetuning",
+        "gans",
+        "grok4",
+        "inference",
+        "llm",
+        "lora",
+        "mlx",
+        "mlx-lm",
+        "ollama",
+        "openrouter",
+        "synthetic-data",
+        "synthetic-dataset-generation",
+        "trading",
+        "uniswap-v4",
+        "web3"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: uso_final; sin servidor ni CLI (solo: inference)",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "Llama-macOS",
+      "repo": "ggml-org/Llama-macOS",
+      "enlace": "https://github.com/ggml-org/Llama-macOS",
+      "fuente": "github: topic:llama-cpp topic:macos",
+      "fecha": "2025-06-30T11:05:34+00:00",
+      "actualizado": "2026-11-24T09:57:00+00:00",
+      "resumen": "A cosy home for your LLMs.",
+      "estrellas": 1874,
+      "topics": [
+        "ai",
+        "llama-cpp",
+        "llms",
+        "macos",
+        "swift"
+      ],
+      "categoria": "otro",
+      "categoria_motivo": "sin señales de motor ni de cliente",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "TranscriptionSuite",
+      "repo": "homelab-00/TranscriptionSuite",
+      "enlace": "https://github.com/homelab-00/TranscriptionSuite",
+      "fuente": "github: topic:mlx topic:whisper",
+      "fecha": "2025-04-25T04:58:25+00:00",
+      "actualizado": "2026-10-04T07:18:13+00:00",
+      "resumen": "A fully local and private Speech-To-Text app, offering multiple model backends, diarization & calendar mode - Available for Windows, macOS & Linux",
+      "estrellas": 819,
+      "topics": [
+        "cuda",
+        "diarization",
+        "dictation-tool",
+        "linux-app",
+        "local-first",
+        "macos-app",
+        "mlx",
+        "nemo",
+        "open-source-project",
+        "speech-to-text-transcription",
+        "speech-to-text-translation",
+        "vulkan",
+        "whisper",
+        "windows-app"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app, uso_final; sin señales de motor",
+      "modalidades": [
+        "motor_audio"
+      ],
+      "ya_gestionado": false
+    },
+    {
+      "nombre": "Klee",
+      "repo": "signerlabs/Klee",
+      "enlace": "https://github.com/signerlabs/Klee",
+      "fuente": "github: topic:mlx topic:llm",
+      "fecha": "2025-02-27T03:34:31+00:00",
+      "actualizado": "2026-11-25T14:44:27+00:00",
+      "resumen": "A native macOS AI chat app powered by MLX. 100% local inference on Apple Silicon, no cloud required. Built with ShipSwift.",
+      "estrellas": 1796,
+      "topics": [
+        "app",
+        "apple-silicon",
+        "klee",
+        "llm",
+        "mcp",
+        "mlx",
+        "self-hosted",
+        "swift",
+        "swiftui"
+      ],
+      "categoria": "cliente",
+      "categoria_motivo": "cliente: app; sin servidor ni CLI (solo: inference)",
+      "modalidades": [
+        "motor_texto"
+      ],
+      "ya_gestionado": false
+    }
+  ],
+  "errores": [],
+  "desde_cache": true,
+  "por_categoria": {
+    "motor_texto": 129,
+    "motor_imagen": 0,
+    "motor_audio": 10,
+    "motor_video": 0,
+    "cliente": 31,
+    "otro": 5
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "GitHub"
+    ],
+    "peticiones_estimadas": 8,
+    "coste_conocido": "API pública de GitHub sin token (cupo de búsqueda: 10 por minuto)"
+  },
+  "instala": false
+}

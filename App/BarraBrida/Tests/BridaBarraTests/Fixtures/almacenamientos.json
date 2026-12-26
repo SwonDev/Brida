@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "fecha": "2026-12-07T12:00:00+01:00",
+  "almacenamientos": [
+    {"id": "red:smbfs://192.0.2.10/DatosPrueba", "nombre": "DatosPrueba", "tipo": "red",
+     "detalle": "192.0.2.10", "ruta": "__RUTA_TEMPORAL_UUID_GENERADA_POR_LA_PRUEBA__", "papeles": ["troncal", "biblioteca:imagen"],
+     "libre_bytes": 25769803776, "total_bytes": 1980000000000},
+    {"id": "interno", "nombre": "Disco del Mac", "tipo": "interno", "detalle": null, "ruta": "/",
+     "papeles": ["modelos_mac", "papel_futuro"], "libre_bytes": 870000000000, "total_bytes": 2000000000000},
+    {"id": "roto", "nombre": "Sin espacio", "tipo": "interno", "ruta": "__RUTA_ROTA_TEMPORAL_UUID__", "papeles": []},
+    {"id": "raro", "nombre": "Tipo futuro", "tipo": "nube", "ruta": "__RUTA_FUTURA_TEMPORAL_UUID__",
+     "libre_bytes": 1, "total_bytes": 2}
+  ],
+  "modelos": {"qwen4-35b-a3b": {"almacenamiento": "interno", "ruta": "/Users/prueba/AI/modelos-mac/qwen4"},
+              "remoto": {"almacenamiento": "red:smbfs://192.0.2.10/datosprueba", "ruta": "__RUTA_RED_TEMPORAL_UUID__/AI/x"}},
+  "motores": {"splash": {"almacenamiento": "interno", "ruta": "/Users/prueba/AI/runtimes/splash/actual"}}
+}

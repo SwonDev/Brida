@@ -1,0 +1,17 @@
+{
+  "version_contrato": 1,
+  "job_id": "gen-91",
+  "tipo": "generar",
+  "estado": "ejecutando",
+  "progreso": { "hechos": 10, "total": 20, "unidad": "pasos" },
+  "vista_previa": {
+    "ruta": "DiscoTrabajo/AI/generaciones/imagen/2026-11-24/gen-91/previas/p10.png",
+    "mime": "image/png",
+    "bytes": 20480,
+    "paso": "10"
+  },
+  "salidas": [],
+  "aplazado": null,
+  "cancelable": true,
+  "error": null
+}

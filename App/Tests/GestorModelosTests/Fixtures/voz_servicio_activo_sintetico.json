@@ -1,0 +1,13 @@
+{
+  "version_contrato": 1,
+  "estado": "activo",
+  "url_tiempo_real": "ws://127.0.0.1:8741/v1/realtime",
+  "url_http": "http://127.0.0.1:8741",
+  "cabecera_token": "X-Gestor-Token",
+  "token": "token-efimero-de-prueba",
+  "modelo": "voxtral-realtime",
+  "pid": 46909,
+  "reposo_s": 600,
+  "aplazado": null,
+  "error": null
+}

@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "conversor": {
+  "id": "safari-converterlib",
+  "nombre": "SafariConverterLib",
+  "version": "4.3.4",
+  "licencia": "GPL-3.0",
+  "licencia_fuente": "https://github.com/AdguardTeam/SafariConverterLib/blob/v4.3.4/LICENSE",
+  "atribucion": "AdguardTeam/SafariConverterLib",
+  "url": "https://github.com/AdguardTeam/SafariConverterLib/releases/download/v4.3.4/ConverterTool",
+  "bytes": 2243488,
+  "sha256": "035ae7414743dedb81f1d598152abec7290444eee2b0cf50662f48625e088506",
+  "safari_version": "26.0",
+  "max_json_bytes": 67108864
+ },
+ "listas": [
+  {
+   "id": "easylist",
+   "nombre": "EasyList",
+   "tipo": "anuncios",
+   "repo": "easylist/easylist",
+   "commit": "2508038d30aba93e0618cf444bc071f33f2dfe2a",
+   "ruta": "easylist/easylist_general_block.txt",
+   "blob": "a649d20b4a939119f105cef2dc4a7f83ccc32b8b",
+   "url": "https://raw.githubusercontent.com/easylist/easylist/2508038d30aba93e0618cf444bc071f33f2dfe2a/easylist/easylist_general_block.txt",
+   "bytes": 31087,
+   "sha256": "a3ea084536d912107cbb75e0887a72a4ab477def59857115ddbaffc1bed497fd",
+   "licencia": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+   "licencia_fuente": "https://easylist.to/pages/licence.html",
+   "atribucion": "The EasyList authors (https://easylist.to/)"
+  },
+  {
+   "id": "easyprivacy",
+   "nombre": "EasyPrivacy",
+   "tipo": "rastreadores",
+   "repo": "easylist/easylist",
+   "commit": "2508038d30aba93e0618cf444bc071f33f2dfe2a",
+   "ruta": "easyprivacy/easyprivacy_general.txt",
+   "blob": "e5e89b979467be2a7dbf4be654a42eea09400d1b",
+   "url": "https://raw.githubusercontent.com/easylist/easylist/2508038d30aba93e0618cf444bc071f33f2dfe2a/easyprivacy/easyprivacy_general.txt",
+   "bytes": 59934,
+   "sha256": "afc2a6c73ed95e94d552d4930248ba7e2b8875d704b0b4540c0fa59bd9141390",
+   "licencia": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+   "licencia_fuente": "https://easylist.to/pages/licence.html",
+   "atribucion": "The EasyList authors (https://easylist.to/)"
+  }
+ ]
+}

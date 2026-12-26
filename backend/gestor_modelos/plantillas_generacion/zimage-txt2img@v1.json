@@ -1,0 +1,191 @@
+{
+ "id": "zimage-txt2img",
+ "version": 1,
+ "motor": "comfyui",
+ "carpeta_modelo": "diffusion_models",
+ "requiere_modelo": true,
+ "requiere_prompt": true,
+ "admite_loras": true,
+ "lora_clase": "LoraLoaderModelOnly",
+ "nodo_checkpoint": "1",
+ "entradas_requeridas": [],
+ "tipo": "imagen",
+ "modo": "txt2img",
+ "familias": [
+  "zimage"
+ ],
+ "descripcion": "Z-Image (Turbo por defecto: 8 pasos): texto a imagen con Qwen3 4B y el VAE de Flux, como el flujo oficial image_z_image_turbo de ComfyUI.",
+ "admite_negativo": false,
+ "componentes": {
+  "codificador": {
+   "carpeta": "text_encoders",
+   "oficiales": [
+    "qwen_3_4b.safetensors",
+    "qwen_3_4b_fp8_mixed.safetensors"
+   ],
+   "te_modelo": "QWEN3_4B"
+  },
+  "vae": {
+   "carpeta": "vae",
+   "oficiales": [
+    "ae.safetensors"
+   ],
+   "firma_forma": "41e7408375e68ac4532c5ec4"
+  }
+ },
+ "modelo_oficial": {
+  "nombre": "Z-Image Turbo"
+ },
+ "medida": {
+  "modelo": "z_image_turbo_bf16.safetensors",
+  "chip": "Apple M5 Max",
+  "nucleos_gpu": 40,
+  "carga_s": 28.86,
+  "generacion_s": 13.51,
+  "pasos": 8,
+  "ancho": 1024,
+  "alto": 1024
+ },
+ "parametros": {
+  "ancho": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "alto": {
+   "tipo": "entero",
+   "min": 256,
+   "max": 2048,
+   "multiplo": 16,
+   "defecto": 1024
+  },
+  "pasos": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 50,
+   "defecto": 8
+  },
+  "seed": {
+   "tipo": "semilla"
+  },
+  "lote": {
+   "tipo": "entero",
+   "min": 1,
+   "max": 4,
+   "defecto": 1
+  }
+ },
+ "grafo": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "$modelo",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "ModelSamplingAuraFlow",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "shift": 3.0
+   }
+  },
+  "3": {
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "$codificador",
+    "type": "lumina2",
+    "device": "default"
+   }
+  },
+  "4": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "$vae"
+   }
+  },
+  "5": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "$prompt",
+    "clip": [
+     "3",
+     0
+    ]
+   }
+  },
+  "6": {
+   "class_type": "ConditioningZeroOut",
+   "inputs": {
+    "conditioning": [
+     "5",
+     0
+    ]
+   }
+  },
+  "7": {
+   "class_type": "EmptySD3LatentImage",
+   "inputs": {
+    "width": "$ancho",
+    "height": "$alto",
+    "batch_size": "$lote"
+   }
+  },
+  "8": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "2",
+     0
+    ],
+    "positive": [
+     "5",
+     0
+    ],
+    "negative": [
+     "6",
+     0
+    ],
+    "latent_image": [
+     "7",
+     0
+    ],
+    "seed": "$seed",
+    "steps": "$pasos",
+    "cfg": 1.0,
+    "sampler_name": "res_multistep",
+    "scheduler": "simple",
+    "denoise": 1.0
+   }
+  },
+  "9": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "8",
+     0
+    ],
+    "vae": [
+     "4",
+     0
+    ]
+   }
+  },
+  "10": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "9",
+     0
+    ],
+    "filename_prefix": "$prefijo"
+   }
+  }
+ },
+ "flujo_oficial": "image_z_image_turbo"
+}

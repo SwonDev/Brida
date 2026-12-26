@@ -1,0 +1,353 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Gestor de modelos locales para MiniMax Code: levanta y tumba el backend solo.
+
+Qué problema resuelve: hasta ahora, usar un modelo local en mcode obligaba a
+depender de otra app (Hermes sirviendo en :8770, Bionic en :1234). Esto lo corta:
+mcode habla con este gestor, y el gestor arranca el llama.cpp (o el mlx_lm) que
+haga falta cuando le llega la primera petición, y lo para cuando cierras mcode.
+
+Cómo se usa desde mcode: hay UN proveedor apuntando a `127.0.0.1:8790`. Todo pasa
+por aquí. El backend real vive en `127.0.0.1:8791`, un puerto conocido a propósito: es el
+discriminante con el que el vigilante de huérfanos reconoce el proceso. Si otro programa
+ocupa alguno de los dos, el gestor se muda y publica los nuevos (`puertos_gestores`).
+
+Decisiones que no son obvias y por las que están así:
+
+  · **Relay de bytes, no proxy de aplicación.** El cuerpo solo se parsea para leer
+    `model` y `stream`; la respuesta se bombea tal cual. Re-serializar un contexto
+    de agente con esquemas de tools y 100k tokens es la clase de bug más cara.
+
+  · **Un modelo a la vez.** Son 24 GB y ha habido cuatro kernel panics por wired a
+    22,4 GiB. Antes de arrancar otro, se para el que hubiera y se ESPERA a que baje
+    la memoria: el wired no se libera de forma síncrona con la muerte del proceso.
+
+  · **Guardia de arranque.** Si hay otro llama-server vivo que no sea nuestro (el
+    Bonsai a mano, Hermes, Bionic), nos negamos a arrancar en vez de competir por
+    la RAM. Es la misma guardia que ya tiene hermes-llm.sh, y no es opcional.
+
+  · **Sesión por socket Unix.** El wrapper mantiene una conexión abierta mientras
+    mcode vive. El kernel la cierra cuando el proceso muere — da igual cómo muera:
+    `exit`, Ctrl-C, `kill -9`, caída de la terminal. Un `trap` no cubre todo eso.
+
+  · **Una instancia por harness** (cada harness levanta sus propios servicios y no usa los
+    de otro). mcode, omp y gentle-shell tienen cada uno su gestor, su puerto, su
+    llama-server, su socket de sesión y su registro (tabla INSTANCIAS). Mismo código para
+    todos; lo único compartido es el catálogo de modelos y las medidas de memoria de cada
+    modelo, que son datos. Y la regla de los 24 GB vale para el Mac entero: antes de
+    cargar, una instancia pide a las demás que suelten su modelo (si están generando, no
+    se les corta: se avisa) y la carga va bajo un cerrojo del sistema, así que nunca hay
+    dos a la vez.
+
+  · **Las peticiones simultáneas tienen que caber juntas en la caché KV**. Las ranuras
+    comparten una sola caché de `contexto` tokens; si lo que está en curso suma más,
+    llama-server tumba TODAS las peticiones a la vez. El gestor admite cada petición solo
+    si cabe junto a las demás (estimación por lo alto); si no, espera su turno con latido
+    SSE. Ver PresupuestoKV.
+
+  · **Siempre vivo**. Su LaunchAgent usa KeepAlive {SuccessfulExit: false}: launchd solo
+    relanza una salida NO limpia. Por eso una señal de parada ajena sale con 128+señal
+    (143 en TERM) y solo `--parar` —que deja su marca antes del TERM— sale con 0. El un
+    TERM ajeno (un `pkill` ancho) salió con 0 y el gestor quedó apagado 21 minutos,
+    dejando sin pasarela a los workers de OMP.
+
+Uso:
+    mcode-servidor [--instancia mcode|omp|gentle-shell]   arranca en primer plano
+    mcode-servidor [--instancia X] --estado     qué hay cargado ahora mismo
+    mcode-servidor [--instancia X] --parar      para ese gestor y su backend
+    mcode-servidor [--instancia X] --descargar  suelta su modelo ya
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import signal
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+
+sys.dont_write_bytecode = True   # un .pyc dentro de Brida.app invalida su firma
+
+
+AYUDA = """mcode-servidor — gestor de modelos locales de una instancia (una por harness).
+
+  mcode-servidor                                  levanta el gestor de la instancia (demonio)
+  mcode-servidor --instancia <nombre>             elige la instancia (mcode, omp, gentle-shell…)
+  mcode-servidor --estado | --parar | --descargar estado, parada o descarga de su gestor
+  mcode-servidor --prever <modelo> [--motor m] [--contextos a,b]
+                                                  solo lectura: qué memoria pide y si cabe
+  mcode-servidor --servir-modelo <id> --puerto <p> [--motor m] [--binario ruta]
+                                                  sirve un modelo con su motor (LaunchAgent)
+  mcode-servidor --servir-imagen <id> --puerto <p> sirve un modelo de imagen
+  mcode-servidor --probar-spec <id> --puerto <p>  prueba una spec sin publicarla
+  mcode-servidor --motor-simulado --puerto <p>    motor de prueba (solo con GESTOR_PRUEBA)
+  mcode-servidor --conversion <orden>            planificar, ejecutar, estado, cancelar, revertir o trabajar
+                                                  (convierte y cuantiza sin borrar el original)
+
+Con -h, --help o help se muestra esta ayuda sin levantar nada; una opción desconocida
+también la muestra y sale con 2.
+"""
+
+
+if __name__ == "__main__":
+    _propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    _lib = os.environ["GESTOR_LIB"] if os.environ.get("GESTOR_LIB") else (
+        _propia if os.path.isdir(os.path.join(_propia, "gestor_modelos")) else os.path.expanduser("~/.local/lib"))
+    sys.path.insert(0, _lib)
+    from gestor_modelos.argumentos import revisar as _revisar  # noqa: E402
+
+    _r = _revisar("mcode-servidor", sys.argv[1:], AYUDA,
+                  {"--instancia", "--prever", "--contextos", "--motor", "--servir-imagen", "--probar-spec",
+                   "--puerto", "--servir-modelo", "--binario", "--estado", "--parar", "--descargar",
+                   "--motor-simulado", "--conversion"},
+                  {"--instancia", "--prever", "--contextos", "--motor", "--servir-imagen", "--probar-spec",
+                   "--puerto", "--servir-modelo", "--binario", "--conversion"})
+    if _r is not None:
+        raise SystemExit(_r)
+
+    # La puerta marca así al original que deriva: se quita antes de nada, para que no llegue a lo que lance.
+    _derivado = os.environ.pop("BRIDA_DERIVADO", None) is not None
+    # Sin orden, este proceso es el gestor (el del LaunchAgent): corta a la puerta Rust, que lo levanta o
+    # deriva aquí mismo sustituyendo el proceso, así el PID que vigila launchd sigue siendo el del
+    # gestor. Las órdenes siguen en Python: un `--servir-modelo` derivado con `spawn` no sería el PID de
+    # su LaunchAgent.
+    if not _derivado and not any(o in sys.argv[1:] for o in (
+            "--conversion", "--prever", "--servir-imagen", "--motor-simulado", "--probar-spec",
+            "--servir-modelo", "--estado", "--parar", "--descargar")):
+        from gestor_modelos.argumentos import puerta_rust as _puerta_rust  # noqa: E402
+
+        _puerta = _puerta_rust(__file__)
+        if _puerta is not None:
+            try:
+                os.execv(_puerta, [_puerta, "mcode-servidor", *sys.argv[1:]])
+            except OSError:
+                pass   # la puerta no arranca: sigue el gestor Python de siempre
+
+
+from gestor_modelos import modalidades, procesos, puertos_gestores, registro_puertos, rutas, servicio_launchd, util  # noqa: E402
+
+
+if __name__ == "__main__" and (_ajeno := rutas.argumento_ajeno(sys.argv[1:])):
+    print(f"mcode-servidor: {_ajeno}: no es de Brida", file=sys.stderr)
+    raise SystemExit(77)
+
+
+# Cada carga de esta orden lleva su propio estado: quien la abre como módulo más de una vez en el mismo proceso
+# (`humo_real`, las pruebas) no comparte catálogo, puertos ni cerrojos con la anterior.
+for _clave in tuple(sys.modules):
+    if _clave == "gestor_modelos.servidor" or _clave.startswith("gestor_modelos.servidor."):
+        del sys.modules[_clave]
+if hasattr(sys.modules["gestor_modelos"], "servidor"):
+    delattr(sys.modules["gestor_modelos"], "servidor")
+
+
+from gestor_modelos.servidor import contexto
+from gestor_modelos.servidor import memoria
+from gestor_modelos.servidor import peticiones
+from gestor_modelos.servidor import procesos_motor
+from gestor_modelos.servidor import liberacion
+from gestor_modelos.servidor import lanzamiento
+from gestor_modelos.servidor import ordenes_motor
+from gestor_modelos.servidor import carga_motor
+from gestor_modelos.servidor import gestor as _gestor_base
+from gestor_modelos.servidor import handler
+from gestor_modelos.servidor import arranque
+_contexto = contexto
+
+
+from gestor_modelos.servidor.contexto import (
+    H,
+    INSTANCIA,
+    PIDFILE,
+    INICIOFILE,
+    PARADA,
+    LOG_BACKEND,
+    cerrojo_global,
+    con_plazo_duro,
+    configurar_programas,
+    contexto_y_slots_que_caben,
+)
+from gestor_modelos.servidor.memoria import (
+    Ocupado,
+    _REPARTOS,
+    _pide_mas_que_el_catalogo,
+    anotar_fallo_de_arranque,
+    motivo_no_cabe,
+    motivo_ocupado,
+)
+from gestor_modelos.servidor.peticiones import (
+    ACTIVAS,
+    PresupuestoKV,
+    Turno,
+    USO_DIR,
+    registrar_peticion,
+    registrar_uso,
+    volcar_peticion,
+)
+from gestor_modelos.servidor.procesos_motor import (
+    nombre_visible,
+    otros_llama_servers,
+    pids_de,
+    pids_mtplx,
+    pids_sushi,
+    pids_uzu,
+    recuperar_compartido,
+    soltar_hermano,
+)
+from gestor_modelos.servidor.liberacion import (
+    _cancelar_prueba_de_motor,
+    _en_vuelo_de,
+    _liberar_para,
+)
+from gestor_modelos.servidor.lanzamiento import (
+    _puertos_prueba,
+    entorno_backend,
+    motor_simulado,
+    prever,
+    probar_spec,
+    rechazar_si_no_responde,
+    servir_imagen,
+    servir_modelo,
+    spec_con_motor,
+)
+from gestor_modelos.servidor.gestor import Gestor
+from gestor_modelos.servidor.handler import PLAZO_ESCRITURA_CLIENTE_S, ServidorGestor, Handler
+from gestor_modelos.servidor.arranque import (
+    _SOLO_CLIENTE,
+    _parar_con_plazo,
+    abrir_gestor,
+    codigo_de_parada,
+    instalar_senales_parada,
+    pedir_parada,
+    recoger_backend_huerfano,
+)
+
+
+# La orden de conversión no lee el catálogo: no se instancia el gestor para que su arranque no escriba en stdout y
+# la respuesta JSON quede limpia (contrato app↔backend). Las órdenes cliente (`--estado`, `--parar`, `--descargar`)
+# solo hablan con el gestor vivo: construir uno aquí leía el catálogo y escribía en su registro sin motivo. Las
+# demás órdenes se miran antes que ellas en `main`.
+
+
+gestor = None if "--conversion" in sys.argv or _SOLO_CLIENTE else Gestor()
+
+for _modulo in (contexto, memoria, peticiones, procesos_motor, liberacion, lanzamiento, handler, arranque,):
+    if hasattr(_modulo, "gestor"):
+        _modulo.gestor = gestor
+
+
+def main() -> int:
+    def uso(motivo: str) -> int:
+        print(f"mcode-servidor: {motivo}", file=sys.stderr)
+        print(AYUDA)
+        return 2
+
+    if "--conversion" in sys.argv:   # Una sola puerta para las seis órdenes
+        from gestor_modelos import conversion_modelos as _conv
+
+        i = sys.argv.index("--conversion")
+        if i + 1 >= len(sys.argv) or sys.argv[i + 1].startswith("-"):
+            return uso("--conversion necesita una orden")
+        return _conv.cli([sys.argv[i + 1]] + [x for j, x in enumerate(sys.argv) if j > i + 1])
+
+    if "--prever" in sys.argv:   # Solo lectura, salida JSON
+        opcion = lambda f: sys.argv[sys.argv.index(f) + 1] if f in sys.argv else None
+        try:
+            contextos = [int(x) for x in opcion("--contextos").split(",")] if opcion("--contextos") else None
+            res = prever(sys.argv[sys.argv.index("--prever") + 1], opcion("--motor"), contextos)
+        except (ValueError, IndexError):
+            res = {"error": {"codigo": "orden", "mensaje": "uso: --prever <id> [--motor m] [--contextos a,b]"}}
+        print(json.dumps(res, ensure_ascii=False))
+        return 0 if res.get("error") is None else 2
+    if "--servir-imagen" in sys.argv:
+        if "--puerto" not in sys.argv:
+            return uso("--servir-imagen necesita --puerto")
+        i = sys.argv.index("--servir-imagen")
+        return servir_imagen(sys.argv[i + 1], int(sys.argv[sys.argv.index("--puerto") + 1]))
+    if "--motor-simulado" in sys.argv:
+        if "--puerto" not in sys.argv:
+            return uso("--motor-simulado necesita --puerto")
+        return motor_simulado(int(sys.argv[sys.argv.index("--puerto") + 1]))
+    if "--probar-spec" in sys.argv:
+        if "--puerto" not in sys.argv:
+            return uso("--probar-spec necesita --puerto")
+        i = sys.argv.index("--probar-spec")
+        return probar_spec(sys.argv[i + 1], int(sys.argv[sys.argv.index("--puerto") + 1]))
+    if "--servir-modelo" in sys.argv:
+        if "--puerto" not in sys.argv:
+            return uso("--servir-modelo necesita --puerto")
+        i = sys.argv.index("--servir-modelo")
+        puerto = int(sys.argv[sys.argv.index("--puerto") + 1])
+        opcion = lambda f: sys.argv[sys.argv.index(f) + 1] if f in sys.argv else None
+        ident, motor, binario = sys.argv[i + 1], opcion("--motor"), opcion("--binario")
+        if not motor and not binario:
+            from gestor_modelos import registro_puertos
+            try:
+                puerto = registro_puertos.preparar_arranque(ident, puerto)
+            except (ValueError, OSError, subprocess.SubprocessError) as error:
+                print(str(error), file=sys.stderr)
+                return 75
+        return servir_modelo(ident, puerto, motor, binario)
+    if "--estado" in sys.argv:
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{_contexto.PUERTO}/health", timeout=3) as r:
+                print(" ", r.read().decode())
+        except Exception:
+            print("  el gestor no está levantado")
+        return 0
+
+    if "--parar" in sys.argv:
+        if pedir_parada(PIDFILE, PARADA):
+            print("  parado")
+        else:
+            print("  no estaba levantado")
+        try:
+            os.unlink(PIDFILE)
+        except OSError:
+            pass
+        try:
+            os.unlink(INICIOFILE)
+        except OSError:
+            pass
+        return 0
+
+    if "--descargar" in sys.argv:
+        try:
+            req = urllib.request.Request(f"http://127.0.0.1:{_contexto.PUERTO}/descargar", data=b"",
+                                         headers={"Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=40) as r:
+                print(" ", r.read().decode())
+        except Exception:
+            print("  el gestor no está levantado: no hay nada cargado por él")
+        return 0
+
+    # La marca de parada es de una vida anterior: un `--parar` que no llegó a nada no
+    # puede convertir en intencionado el primer TERM de este gestor. Va antes del
+    # guardia de «ya hay uno» para que también se limpie si este proceso se retira.
+    try:
+        os.unlink(PARADA)
+    except OSError:
+        pass
+
+    # El puerto ya no impide por sí solo un segundo gestor, porque puede mudarse: launchd y un lanzador a la vez van por
+    # turnos hasta que el primero publica dónde está.
+    with util.cerrojo(f"{PIDFILE}.turno"):
+        srv = abrir_gestor()
+    if not isinstance(srv, ServidorGestor):
+        return srv
+    if _contexto.MUDADO or _contexto.PUERTO != puertos_gestores.FABRICA[INSTANCIA][0]:
+        threading.Thread(target=configurar_programas, name="configurar-programas", daemon=True).start()
+    apagar = instalar_senales_parada(srv)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        apagar(signal.SIGINT)
+    finally:
+        srv.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

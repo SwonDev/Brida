@@ -1,0 +1,29 @@
+{
+  "version_contrato": 1,
+  "job_id": "5d2f9c1e",
+  "tipo": "probar_modelo",
+  "estado": "aceptado",
+  "paso": "en cola",
+  "cancelable": true,
+  "progreso": {
+    "hechos": null,
+    "total": null,
+    "unidad": "casos"
+  },
+  "vista_previa": null,
+  "salidas": [],
+  "aplazado": null,
+  "prueba": {
+    "modelo": "embeddinggemma-2",
+    "tipo": "embeddings"
+  },
+  "resultado": null,
+  "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": "local: sin red ni coste de API"
+  },
+  "lee_llavero": false,
+  "error": null
+}

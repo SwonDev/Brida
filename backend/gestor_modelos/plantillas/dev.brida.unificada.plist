@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Plantilla del LaunchAgent «Arrancar al iniciar sesión» de la API local unificada.
+  La instala o la retira el verbo «unificada arranque» (gestor_modelos/unificada_control.py),
+  solo tras el consentimiento explícito de la persona. Los marcadores __…__ los rellena el backend (los argumentos salen de _argv_api, igual que el arranque manual);
+  nunca se escribe aquí una clave ni un token.
+  - RunAtLoad true: la API arranca al iniciar sesión (solo escucha en 127.0.0.1).
+  - Sin KeepAlive: si el proceso se cierra, launchd no lo relanza en bucle.
+  - Inactividad 0 (sin cierre por inactividad): el arranque al iniciar sesión queda abierto.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>__ETIQUETA__</string>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>ProgramArguments</key>
+	<array>
+__PROGRAM_ARGUMENTS__
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>__HOME__</string>
+		<key>PATH</key>
+		<string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<__RUN_AT_LOAD__/>
+	<key>StandardOutPath</key>
+	<string>__LOG__</string>
+	<key>StandardErrorPath</key>
+	<string>__LOG__</string>
+</dict>
+</plist>

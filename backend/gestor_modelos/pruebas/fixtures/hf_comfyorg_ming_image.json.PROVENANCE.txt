@@ -1,0 +1,23 @@
+Fixture del repo Comfy-Org/Ming-Image — registro de catálogo (revisión inmutable, hashes y tamaños).
+
+Qué es: la respuesta de la API del Hub para este repo, recortada a las mismas claves que los demás
+fixtures hf_*.json (id, sha, siblings, tags, pipeline_tag, library_name, gated, downloads, likes,
+lastModified, cardData, config).
+
+De dónde sale: `GET https://huggingface.co/api/models/Comfy-Org/Ming-Image?blobs=true` grabada el
+13-12-2026 (UTC) con un User-Agent genérico (`bridada-investigacion/1.0`), sin token ni datos privados.
+
+Qué fija:
+- sha 6d403d8d73dcad7de33d60c856ceeb1e6a90e591 — revisión inmutable del repo (última modificación
+  2026-12-02T19:05:08Z).
+- licencia: cardData.license = "mit" (la de los pesos; la del motor ComfyUI es GPL-3.0 y vive en el
+  registro de motores, aparte).
+- Los tres componentes del flujo oficial image_ming_image_01_design_t2i, con su carpeta, tamaño y
+  sha256 LFS:
+  diffusion_models/ming_image_0.2_design_int8_convrot.safetensors  6175239953 bytes
+    sha256 40732a86d99e47df8decc99acdee45ee42fd5d7ea6d3c70d5b6d40ec999a55a1
+  text_encoders/ming_image_0.2_ling_mini_2.0_int8_convrot.safetensors  19507670525 bytes
+    sha256 ea4403f8b20a46585273e277ea3ce505e0b96469e0b6ff3e9884654691fd9310
+  vae/ming_image_vae_bf16.safetensors  253816696 bytes
+    sha256 7f5bed402dc8c77dc2e0ab1929a85d4df433b7cf7b599dfa8c353da98db0b90a
+  Total: 25936727174 bytes (24,16 GiB).

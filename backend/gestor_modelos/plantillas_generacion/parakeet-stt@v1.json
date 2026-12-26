@@ -1,0 +1,25 @@
+{
+ "id": "parakeet-stt",
+ "version": 1,
+ "motor": "parakeet-mlx",
+ "nombre": "Parakeet MLX",
+ "tipo": "audio_voz",
+ "ejecutor": "voz",
+ "admite_negativo": false,
+ "admite_loras": false,
+ "requiere_modelo": true,
+ "carpeta_modelo": null,
+ "modo": "stt",
+ "familias": [
+  "parakeet"
+ ],
+ "requiere_prompt": false,
+ "entradas_requeridas": [
+  "audio"
+ ],
+ "descripcion": "Parakeet TDT 0.6B v3 (MLX, Apple Silicon): voz a texto por lotes, con marcas de tiempo. Alternativa local a Whisper (MLX); no hace diarización.",
+ "modelo_oficial": {
+  "nombre": "Parakeet TDT 0.6B v3"
+ },
+ "parametros": {}
+}

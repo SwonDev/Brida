@@ -1,0 +1,842 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Mantiene al día los runtimes de modelos locales, sin romper nunca el que funciona.
+
+Qué runtimes y por qué (todos los binarios que usan omp y mcode fuera de npm):
+
+  · **mlx-serve** (ddalcu/mlx-serve) — uno de los motores elegibles de Inkling 2 Mini en el menú. Se retiró
+    con el Bonsai y vuelve porque sirve el checkpoint oficial de Inkling. El soporte de Inkling solo existe en
+    la pre-release 26.11.4, así que se admiten pre-releases; si una falla, `anterior` sigue.
+  · **llama.cpp oficial** (ggml-org/llama.cpp) — LFM, Ornith y Qwen en el gestor. La
+    de Homebrew se quedaba semanas atrás (0.3.0 = build 10621 con la b11157 fuera) y
+    no se puede volver atrás; aquí sí. La de Homebrew queda como último respaldo.
+  · **github-mcp-server** (github/github-mcp-server) — el MCP oficial de GitHub para
+    mcode; el paquete npm `@modelcontextprotocol/server-github` está retirado.
+    Solo se mantiene al día si ya está: Brida no lo instala.
+  · **bun** (oven-sh/bun) — el motor con el que corre omp.
+  · **Node 26** (nodejs.org) y **uv** (astral-sh/uv) — motores compartidos por
+    los CLI y los entornos Python; se conservan las versiones anteriores.
+
+La regla de oro: **la versión nueva sólo sustituye a la buena después de pasar las
+pruebas**. Cada runtime vive en `~/AI/runtimes/<nombre>/<versión>/` y el resto del
+sistema apunta a dos enlaces:
+
+    actual   → la versión en uso (la que arranca el gestor de modelos)
+    anterior → la previa; el gestor vuelve a ella SOLO si la actual no arranca
+
+  · **MLX** (entornos Python: oMLX, mtplx, mflux, mlx-vlm…). No es un binario: `gestor_modelos.mlx_entornos`
+    decide la última versión compatible con los pines de cada entorno, la prueba en una sombra (SDPA y, con
+    mlx-lm, tokens greedy), la cambia solo si es apta y ningún proceso la usa, y vuelve sola si falla. Solo en
+    ventana ociosa (sin generaciones ni agentes trabajando). Nunca reinicia un servicio.
+
+Garantías, en el orden en que se comprueban:
+
+  1. **Edad mínima de 24 h** desde la publicación. Es la misma protección contra
+     ataques de cadena de suministro que ya aplica pnpm (`minimumReleaseAge`): una
+     release comprometida suele retirarse en horas.
+  2. **SHA-256** del tarball contra el `digest` de GitHub o el SHASUMS de Node.
+  3. **Firma**: mlx-serve tiene que venir firmado con el Developer ID de su autor
+     (David Dalcu, S77TW432YG) y pasar `codesign --verify --strict`. El fork de
+     PrismML publica binarios con firma ad hoc: ahí manda el SHA-256.
+  4. **Arranque en seco**: `--version` tiene que responder y declarar la versión
+     esperada. Un binario que no arranca nunca llega a `actual`.
+  5. Nunca se borra una versión que esté en uso por un proceso vivo, ni `actual`
+     ni `anterior`. Se conservan como mucho las 3 más recientes.
+
+Uso:
+    runtimes-locales             comprueba y actualiza lo que toque (idempotente)
+    runtimes-locales --estado    qué versión hay en cada enlace
+    runtimes-locales --forzar    ignora el intervalo de 6 h entre comprobaciones
+    runtimes-locales --solo mlx  solo MLX de los entornos Python (sin los runtimes binarios)
+    runtimes-locales --solo mlx --aplicar  aplica los cambios de MLX verificados (seco por defecto)
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import urllib.request
+from datetime import datetime, timezone
+
+sys.dont_write_bytecode = True   # un .pyc dentro de Brida.app invalida su firma
+
+
+def _biblioteca() -> str:
+    """El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+    `GESTOR_LIB` manda: borradores y pruebas aíslan el paquete con ella."""
+    propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.environ.get("GESTOR_LIB"):
+        return os.environ["GESTOR_LIB"]
+    return propia if os.path.isdir(os.path.join(propia, "gestor_modelos")) else os.path.expanduser("~/.local/lib")
+
+
+LIB = _biblioteca()
+sys.path.insert(0, LIB)
+from harness_mantenimiento import edad_actualizaciones_h, intervalo_actualizaciones_s
+from harness_mantenimiento import politica_actualizaciones
+from gestor_modelos.argumentos import revisar
+from gestor_modelos import cantidades
+from gestor_modelos import motores as catalogo_motores
+from gestor_modelos import motores_desinstalados, procedencia, rutas
+from gestor_modelos.motores import etiqueta_estable
+from gestor_modelos.util import reciente
+
+H = os.path.expanduser("~")
+RAIZ = rutas.RUNTIMES_LOCALES
+ESTADO = rutas.REGISTRO_RUNTIMES_LOCALES
+LOG = f"{H}/.minimax/runtimes-locales.log"
+# Versiones que no arrancaron con el gestor (las escribe mcode-servidor) o que no pasaron aquí su prueba.
+VETOS = f"{H}/.minimax/runtimes-vetados.json"
+INTERVALO = intervalo_actualizaciones_s()
+EDAD_MINIMA_H = edad_actualizaciones_h()
+CONSERVAR = 3
+EX_TEMPFAIL = 75
+
+
+class Aplazada(RuntimeError):
+    """Hay una versión nueva, pero ahora no se puede probar: se intenta en otra pasada."""
+
+
+class NoApta(RuntimeError):
+    """La versión nueva no pasó su prueba: queda vetada y sigue la que había."""
+
+
+def vetadas_de(nombre: str) -> set[str]:
+    """Las versiones que no se instalan solas: las que fallaron aquí y, si es un motor, las vetadas en Brida."""
+    try:
+        with open(VETOS, encoding="utf-8") as fh:
+            propias = set(json.load(fh).get(nombre, []))
+    except (OSError, ValueError, AttributeError, TypeError):
+        propias = set()
+    return propias | (set(catalogo_motores.vetos(nombre)) if nombre in catalogo_motores.registro() else set())
+
+
+def vetar(nombre: str, carpeta: str) -> None:
+    """Sin el veto, cada pasada volvería a descargar y a probar la misma versión."""
+    from gestor_modelos import util
+    with util.cerrojo(VETOS + ".lock"):
+        vetos = util.leer_json(VETOS, {})
+        vetos = vetos if isinstance(vetos, dict) else {}
+        vetos[nombre] = sorted({*(vetos.get(nombre) or []), carpeta})
+        util.guardar_json(VETOS, vetos)
+
+def _mcp_stdio(cmd: list[str], entorno: dict | None = None, espera: int = 45) -> tuple[bool, str]:
+    """Arranca un servidor MCP por stdio y exige que liste sus herramientas."""
+    import select
+    try:
+        p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                             stderr=subprocess.DEVNULL, text=True, env={**os.environ, **(entorno or {})})
+    except Exception as e:
+        return False, f"no arranca: {e}"
+    try:
+        def enviar(o):
+            p.stdin.write(json.dumps(o) + "\n")
+            p.stdin.flush()
+
+        def leer(id_):
+            fin = time.time() + espera
+            while time.time() < fin:
+                r, _, _ = select.select([p.stdout], [], [], 1)
+                if r:
+                    linea = p.stdout.readline()
+                    if not linea:
+                        return None
+                    try:
+                        d = json.loads(linea)
+                    except Exception:
+                        continue
+                    if d.get("id") == id_:
+                        return d
+            return None
+        enviar({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                "params": {"protocolVersion": "2024-11-05", "capabilities": {},
+                           "clientInfo": {"name": "runtimes-locales", "version": "1"}}})
+        if not leer(1):
+            return False, "no responde a initialize"
+        enviar({"jsonrpc": "2.0", "method": "notifications/initialized"})
+        enviar({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+        d = leer(2)
+        n = len(((d or {}).get("result") or {}).get("tools") or [])
+        return (n > 0), f"{n} herramientas"
+    finally:
+        p.kill()
+
+
+def verificar_llama(directorio: str) -> tuple[bool, str]:
+    """El backend Metal tiene que cargar: sin él, llama.cpp cae a CPU sin avisar."""
+    r = subprocess.run([f"{directorio}/llama-server", "--list-devices"], capture_output=True,
+                       text=True, timeout=60)
+    linea = next((l.strip() for l in (r.stdout + r.stderr).splitlines() if l.strip().startswith("MTL")), "")
+    return bool(linea), linea or "no aparece ningún dispositivo Metal"
+
+
+def verificar_github(directorio: str) -> tuple[bool, str]:
+    return _mcp_stdio([f"{directorio}/github-mcp-server", "stdio"])
+
+
+def verificar_bun(directorio: str) -> tuple[bool, str]:
+    """omp tiene que arrancar con este bun (su binario es `#!/usr/bin/env bun`)."""
+    omp = f"{H}/.bun/bin/omp"
+    if not os.path.isfile(omp):
+        return True, "omp no instalado; nada que comprobar"
+    entorno = {**os.environ, "PATH": f"{directorio}:{os.environ.get('PATH', '')}"}
+    r = subprocess.run([omp, "--version"], capture_output=True, text=True, timeout=60,
+                       stdin=subprocess.DEVNULL, env=entorno)
+    version = (r.stdout + r.stderr).strip()
+    if "omp/" not in version:
+        return False, f"omp no arranca con este bun: {version[:120]!r}"
+    # `models list` carga la configuración, los proveedores y models.yml: ejercita
+    # mucho más código que `--version`. Qué modelos salgan depende de cada Mac.
+    m = subprocess.run([omp, "models", "list"], capture_output=True, text=True, timeout=120,
+                       stdin=subprocess.DEVNULL, env=entorno)
+    if m.returncode != 0:
+        return False, f"`omp models list` falla con este bun: {(m.stdout + m.stderr)[-160:]!r}"
+    return True, version[:60]
+
+
+def verificar_mlx_serve(directorio: str) -> tuple[bool, str]:
+    """Prueba de humo con un modelo real del catálogo (motores_prueba). Con otro modelo cargado no se puede probar sin
+    desplazarlo: una actualización espera. La primera instalación, o un Mac sin modelos para este motor, se queda con
+    las comprobaciones de siempre (firma y `--version`) y se dice."""
+    from gestor_modelos.motores_prueba import anotar_estado, modelos_con_motor, probar as probar_motor
+    estado, detalle = probar_motor("mlx-serve", f"{directorio}/mlx-serve")
+    if estado == "aplazada" and enlace("mlx-serve", "actual") and modelos_con_motor("mlx-serve"):
+        raise Aplazada(detalle)
+    anotar_estado("mlx-serve", prueba=detalle, resultado="probado con un modelo real" if estado == "ok"
+                  else "instalado sin probar con modelo" if estado == "aplazada" else "falló la prueba; no se activa")
+    if estado == "aplazada":
+        return True, f"sin prueba con modelo ({detalle})"
+    return estado == "ok", detalle
+
+
+def verificar_node(directorio: str) -> tuple[bool, str]:
+    """Los CLI JavaScript deben arrancar antes de activar el nuevo motor."""
+    entorno = {**os.environ, "PATH": f"{directorio}:{os.environ.get('PATH', '')}"}
+    for nombre in ("gentle-shell", "qwen", "kimi", "claude"):
+        ejecutable = shutil.which(nombre)
+        if not ejecutable:
+            continue
+        r = subprocess.run([ejecutable, "--version"], capture_output=True, text=True,
+                           stdin=subprocess.DEVNULL, timeout=90, env=entorno)
+        if r.returncode:
+            return False, f"{nombre}: salida {r.returncode}"
+    return True, "GentleShell, Qwen, Kimi y Claude arrancan"
+
+
+def verificar_uv(directorio: str) -> tuple[bool, str]:
+    r = subprocess.run([f"{directorio}/uv", "tool", "list"], capture_output=True,
+                       text=True, timeout=60)
+    return r.returncode == 0, "inventario de entornos conservado" if not r.returncode else "tool list falla"
+
+
+def verificar_node_compat(directorio: str) -> tuple[bool, str]:
+    codigo = (
+        "const a=require('node:assert/strict'),z=require('node:zlib'),c=require('node:crypto');"
+        "const b=Buffer.from('Node compatible');"
+        "a.deepEqual(z.brotliDecompressSync(z.brotliCompressSync(b)),b);"
+        "a.equal(c.randomBytes(16).length,16)"
+    )
+    r = subprocess.run([f"{directorio}/node", "-e", codigo], capture_output=True,
+                       text=True, timeout=30)
+    return r.returncode == 0, "Brotli y crypto comprobados" if not r.returncode else "falla la prueba de Node"
+
+
+RUNTIMES = {
+    "node": {
+        # Node publica los binarios y SHASUMS en nodejs.org, no en GitHub Releases.
+        # Se conserva la major 26; otra major necesita una migración explícita.
+        "fuente": "node", "major": 26,
+        "asset": lambda tag: f"node-{tag}-darwin-arm64.tar.gz",
+        "binario": "node", "version_esperada": lambda tag: tag,
+        "firma": None, "carpeta": lambda tag: tag,
+        "verificar": verificar_node, "enlace_bin": f"{H}/.local/bin/node",
+    },
+    "uv": {
+        "repo": "astral-sh/uv", "asset": lambda tag: "uv-aarch64-apple-darwin.tar.gz",
+        "binario": "uv", "version_esperada": lambda tag: tag,
+        "firma": None, "carpeta": lambda tag: f"v{tag}",
+        "verificar": verificar_uv, "enlace_bin": f"{H}/.local/bin/uv",
+    },
+    "llamacpp": {
+        "repo": "ggml-org/llama.cpp",
+        # Las compilaciones bNNNN se publican como pre-release (comprobado): la release estable (v1.1.1)
+        # solo publica `nightly-tag.txt`. El catálogo declara en motores.json una excepción solo para este
+        # motor (canal_estable_excepcional): avanza a la última bNNNN con digest publicado, humo Metal y
+        # vuelta atrás probada; sin excepción o sin rollback probado, conserva la instalada.
+        "asset": lambda tag: f"llama-{tag}-bin-macos-arm64.tar.gz",
+        "binario": "llama-server",
+        "version_esperada": lambda tag: "build " + tag.lstrip("b"),
+        "firma": None,
+        "carpeta": lambda tag: tag,
+        "verificar": verificar_llama,
+        "por_pagina": 60,
+    },
+    "github-mcp-server": {
+        "solo_si_esta": True,
+        "repo": "github/github-mcp-server",
+        "asset": lambda tag: "github-mcp-server_Darwin_arm64.tar.gz",
+        "binario": "github-mcp-server",
+        "version_esperada": lambda tag: tag.lstrip("v"),
+        "firma": None,
+        "carpeta": lambda tag: tag,
+        "verificar": verificar_github,
+    },
+    "bun": {
+        "repo": "oven-sh/bun",
+        "asset": lambda tag: "bun-darwin-aarch64.zip",
+        "binario": "bun",
+        "version_esperada": lambda tag: tag.removeprefix("bun-v"),
+        "firma": None,
+        "carpeta": lambda tag: tag.removeprefix("bun-"),
+        "verificar": verificar_bun,
+    },
+    "mlx-serve": {
+        "repo": "ddalcu/mlx-serve",
+        "asset": lambda tag: "mlx-serve-bin-macos-arm64.tar.gz",
+        "binario": "mlx-serve",
+        # `--version` imprime «mlx-serve <versión> (fast)».
+        "version_esperada": lambda tag: tag.lstrip("v"),
+        "firma": "Developer ID Application: David Dalcu (S77TW432YG)",
+        "carpeta": lambda tag: tag.lstrip("v"),
+        "verificar": verificar_mlx_serve,
+        "prueba_con_modelo": True,
+    },
+}
+
+RUNTIMES["node24"] = {
+    **RUNTIMES["node"],
+    "major": 24,
+    "fijar_major": True,
+    "verificar": verificar_node_compat,
+    "enlace_bin": None,
+}
+
+
+def nombre_de(cfg: dict) -> str:
+    return next(n for n, c in RUNTIMES.items() if c is cfg)
+
+
+def _excepcion_canal_estable(nombre: str, cfg: dict) -> dict | None:
+    """Devuelve la excepción del catálogo solo si el motor, updater y humo corresponden a llama.cpp."""
+    if nombre != "llamacpp" or cfg.get("repo") != "ggml-org/llama.cpp" or cfg.get("verificar") is not verificar_llama:
+        return None
+    try:
+        return catalogo_motores.canal_estable_excepcional(nombre)
+    except catalogo_motores.SinMotor:
+        return None
+
+
+def _elegir_build_llamacpp(cfg: dict, declaracion: dict, vetadas: set[str]) -> tuple[dict, dict] | None:
+    """Elige la bNNNN más nueva del canal declarado con asset SHA-256 publicado y edad mínima."""
+    esperando: list[str] = []
+    mejor = None
+    digest_publicado = re.compile(r"sha256:[0-9a-f]{64}\Z")
+    for rel in api(f"repos/{cfg['repo']}/releases?per_page={cfg.get('por_pagina', 15)}"):
+        tag = str(rel.get("tag_name") or "")
+        if rel.get("draft") or not re.fullmatch(declaracion["patron"], tag):
+            continue
+        if tag in vetadas:
+            continue
+        asset = next((a for a in rel.get("assets", []) if a.get("name") == cfg["asset"](tag)), None)
+        if not asset or not digest_publicado.fullmatch(str(asset.get("digest") or "")):
+            continue
+        edad = publicada_hace_h(rel["published_at"])
+        if edad < EDAD_MINIMA_H:
+            esperando.append(f"{tag} ({edad:.0f} h)")
+            continue
+        numero = int(tag[1:])
+        if mejor is None or numero > mejor[0]:
+            mejor = (numero, rel, asset)
+    if esperando:
+        log(f"  builds llama.cpp esperando a las {EDAD_MINIMA_H} h: {', '.join(esperando[:3])}"
+            + (" …" if len(esperando) > 3 else ""))
+    return (mejor[1], mejor[2]) if mejor else None
+
+
+def log(msg: str) -> None:
+    linea = f"[{time.strftime('%F %T')}] {msg}"
+    print(linea, flush=True)
+    try:
+        with open(LOG, "a", encoding="utf-8") as fh:
+            fh.write(linea + "\n")
+    except Exception:
+        pass
+
+
+def api(ruta: str):
+    from gestor_modelos import cliente_github
+    return cliente_github.obtener(f"{cliente_github.API_GITHUB}{ruta}", plazo=30)
+
+
+def descargar(url: str, destino: str) -> None:
+    req = urllib.request.Request(url, headers={"User-Agent": "runtimes-locales"})
+    with urllib.request.urlopen(req, timeout=600) as r, open(destino, "wb") as fh:
+        shutil.copyfileobj(r, fh, 1 << 20)
+
+
+def sha256(ruta: str) -> str:
+    h = hashlib.sha256()
+    with open(ruta, "rb") as fh:
+        for trozo in iter(lambda: fh.read(1 << 20), b""):
+            h.update(trozo)
+    return h.hexdigest()
+
+
+def numeros(texto: str) -> tuple:
+    import re as _re
+    return tuple(int(x) for x in _re.findall(r"\d+", texto))
+
+
+def enlace(nombre: str, cual: str) -> str | None:
+    ruta = f"{RAIZ}/{nombre}/{cual}"
+    return os.path.basename(os.readlink(ruta)) if os.path.islink(ruta) else None
+
+
+def destino(nombre: str, cual: str) -> str | None:
+    """Adónde apunta el enlace, tal cual: lo de la persona puede estar en cualquier carpeta."""
+    ruta = f"{RAIZ}/{nombre}/{cual}"
+    return os.readlink(ruta) if os.path.islink(ruta) else None
+
+
+def suya(nombre: str) -> str | None:
+    """Por qué no se toca la versión activa: la puso la persona y no ha pedido cambiar justo esta."""
+    return procedencia.motivo(nombre, f"{RAIZ}/{nombre}")
+
+
+def apuntar(nombre: str, cual: str, carpeta: str) -> None:
+    """Cambia el enlace de forma atómica: crea uno temporal y lo renombra encima."""
+    base = f"{RAIZ}/{nombre}"
+    tmp = f"{base}/.{cual}.tmp"
+    try:
+        os.unlink(tmp)
+    except FileNotFoundError:
+        pass
+    os.symlink(carpeta, tmp)
+    try:
+        os.replace(tmp, f"{base}/{cual}")
+    except OSError:
+        try:
+            os.unlink(tmp)
+        except FileNotFoundError:
+            pass
+        raise
+
+
+def version_de(binario: str) -> str:
+    try:
+        r = subprocess.run([binario, "--version"], capture_output=True, text=True, timeout=60)
+        return (r.stdout + r.stderr).strip()
+    except Exception as e:
+        return f"ERROR {e}"
+
+
+def en_uso() -> str:
+    """Las líneas de comando de todos los procesos, para no borrar nada que se use. Exacta: se compara con rutas."""
+    from gestor_modelos.tabla_procesos import salida_ps
+    try:
+        return salida_ps(["ps", "-axo", "command="], exacta=True, timeout=15)
+    except Exception:
+        return ""
+
+
+def publicada_hace_h(fecha: str) -> float:
+    t = datetime.strptime(fecha, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc) - t).total_seconds() / 3600
+
+
+def elegir_release(cfg: dict) -> tuple[dict, dict] | None:
+    """La release más reciente que tenga el asset de macOS y la edad mínima.
+
+    El fork de PrismML publica a veces releases solo con binarios de Windows (la
+    b10687, por ejemplo): se saltan en vez de dar error.
+    """
+    nombre = nombre_de(cfg)
+    vetadas = vetadas_de(nombre)
+    if cfg.get("fuente") == "node":
+        with urllib.request.urlopen("https://nodejs.org/dist/index.json", timeout=30) as r:
+            versiones = json.load(r)
+        for version in versiones:
+            tag = version["version"]
+            if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+                continue   # alfas, betas y rc de nodejs.org no son estables
+            otra_major = not tag.startswith(f"v{cfg['major']}.")
+            mayores = politica_actualizaciones().get('versiones_mayores_autorizadas', False)
+            if (otra_major and (cfg.get("fijar_major") or not mayores)) or "osx-arm64-tar" not in version["files"]:
+                continue
+            if cfg["carpeta"](tag) in vetadas:
+                continue
+            fecha = version["date"] + "T00:00:00Z"
+            if publicada_hace_h(fecha) < EDAD_MINIMA_H:
+                continue
+            archivo = cfg["asset"](tag)
+            base = f"https://nodejs.org/dist/{tag}"
+            with urllib.request.urlopen(f"{base}/SHASUMS256.txt", timeout=30) as r:
+                sumas = r.read().decode()
+            digest = next(linea.split()[0] for linea in sumas.splitlines()
+                          if linea.split()[-1] == archivo)
+            return ({"tag_name": tag, "published_at": fecha},
+                    {"name": archivo, "size": 0, "digest": f"sha256:{digest}",
+                     "browser_download_url": f"{base}/{archivo}"})
+        return None
+    excepcion = _excepcion_canal_estable(nombre, cfg)
+    if excepcion:
+        return _elegir_build_llamacpp(cfg, excepcion, vetadas)
+    esperando: list[str] = []
+    for rel in api(f"repos/{cfg['repo']}/releases?per_page={cfg.get('por_pagina', 15)}"):
+        tag = rel["tag_name"]
+        if rel.get("draft") or rel.get("prerelease"):
+            continue
+        # El booleano del feed no basta; `carpeta` quita el prefijo del producto (`bun-v1.4.5` → `v1.4.5`).
+        if not (etiqueta_estable(tag) and etiqueta_estable(cfg["carpeta"](tag))):
+            continue
+        if cfg["carpeta"](tag) in vetadas:
+            # Se probó y falló en este Mac: se salta hasta que salga una más nueva.
+            continue
+        asset = next((a for a in rel.get("assets", []) if a["name"] == cfg["asset"](tag)), None)
+        if not asset:
+            continue
+        edad = publicada_hace_h(rel["published_at"])
+        if edad < EDAD_MINIMA_H:
+            esperando.append(f"{tag} ({edad:.0f} h)")
+            continue
+        break
+    else:
+        rel = asset = None
+    if esperando:
+        log(f"  {len(esperando)} más nueva(s) esperando a las {EDAD_MINIMA_H} h: {', '.join(esperando[:3])}"
+            + (" …" if len(esperando) > 3 else ""))
+    return (rel, asset) if rel else None
+
+
+def borrar_descargas_cortadas(base: str, antiguedad_s: int = 6 * 3600) -> None:
+    """Borra las carpetas temporales que dejó una instalación interrumpida; las recientes pueden estar en uso."""
+    for d in os.listdir(base):
+        ruta = f"{base}/{d}"
+        if (d.startswith("tmp") and len(d) == 11 and os.path.isdir(ruta) and not os.path.islink(ruta)
+                # reloj: sin saber su edad no se borra
+                and time.time() - os.path.getmtime(ruta) > antiguedad_s):
+            shutil.rmtree(ruta, ignore_errors=True)
+
+
+def instalar(nombre: str, cfg: dict, rel: dict, asset: dict) -> str | None:
+    """Descarga, verifica y deja la versión en su carpeta. Devuelve la carpeta o None."""
+    tag = rel["tag_name"]
+    carpeta = cfg["carpeta"](tag)
+    destino = f"{RAIZ}/{nombre}/{carpeta}"
+    if procedencia.puesta_por_brida(destino):
+        return carpeta
+
+    digest = (asset.get("digest") or "").removeprefix("sha256:")
+    if not digest:
+        log(f"  {tag}: GitHub no publica el SHA-256 de {asset['name']}; no lo instalo")
+        return None
+
+    borrar_descargas_cortadas(f"{RAIZ}/{nombre}")
+    with tempfile.TemporaryDirectory(dir=f"{RAIZ}/{nombre}") as tmp:
+        tar = f"{tmp}/{asset['name']}"
+        log(f"  descargando {asset['name']} ({cantidades.disco(asset['size'])})")
+        descargar(asset["browser_download_url"], tar)
+        if sha256(tar) != digest:
+            log(f"  ⛔ {tag}: el SHA-256 NO coincide con el publicado; descartado")
+            return None
+        extraido = f"{tmp}/x"
+        if asset["name"].endswith(".zip"):
+            import zipfile
+            with zipfile.ZipFile(tar) as z:
+                z.extractall(extraido)
+            # zipfile no conserva el bit de ejecución
+            for d, _, fs in os.walk(extraido):
+                if cfg["binario"] in fs:
+                    os.chmod(f"{d}/{cfg['binario']}", 0o755)
+        else:
+            with tarfile.open(tar) as t:
+                t.extractall(extraido, filter="data")
+        # El binario puede venir en la raíz o dentro de una carpeta: se busca.
+        origen = None
+        for d, _, fs in os.walk(extraido):
+            if cfg["binario"] in fs:
+                origen = d
+                break
+        if not origen:
+            log(f"  ⛔ {tag}: no encuentro {cfg['binario']} dentro del tarball")
+            return None
+        binario = f"{origen}/{cfg['binario']}"
+        subprocess.run(["xattr", "-dr", "com.apple.quarantine", origen],
+                       capture_output=True)
+        if cfg["firma"]:
+            v = subprocess.run(["codesign", "--verify", "--strict", binario],
+                               capture_output=True, text=True)
+            d = subprocess.run(["codesign", "-dv", "--verbose=2", binario],
+                               capture_output=True, text=True)
+            if v.returncode != 0 or f"Authority={cfg['firma']}" not in d.stderr:
+                log(f"  ⛔ {tag}: la firma no es la esperada ({cfg['firma']}); descartado")
+                return None
+        salida = version_de(binario)
+        if cfg["version_esperada"](tag) not in salida:
+            log(f"  ⛔ {tag}: `--version` no arranca o no cuadra: {salida[:160]!r}")
+            return None
+        if cfg.get("verificar"):
+            ok, detalle = cfg["verificar"](origen)
+            if not ok:
+                vetar(nombre, carpeta)
+                raise NoApta(f"{tag} no pasa la prueba ({detalle})")
+            log(f"  prueba de humo de {tag}: {detalle}")
+        # Procedencia: la lee `motores --json` para la app (origen y hash verificado), como el ORIGEN.txt que
+        # dejan los demás mantenedores. Solo datos públicos de la release.
+        with open(f"{origen}/ORIGEN.txt", "w", encoding="utf-8") as f:
+            f.write(f"{nombre} {tag} ({cfg.get('repo') or 'nodejs.org'}), asset oficial {asset['name']} sha256 {digest} (digest de "
+                    f"la API de GitHub), verificado e instalado el {_dt_hoy()}.\n")
+        os.replace(origen, destino)
+    log(f"  ✔ {tag} verificada e instalada en {destino.replace(H, '~')}")
+    return carpeta
+
+
+def anotar_pasada(*, ultima: float | None = None, comprobado: str | None = None) -> None:
+    """Cuándo se miró todo por última vez y cada uno por separado: así nadie repite lo que otro acaba de mirar."""
+    from gestor_modelos import util
+    with util.cerrojo(ESTADO + ".lock"):
+        datos = util.leer_json(ESTADO, {})
+        datos = datos if isinstance(datos, dict) else {}
+        if ultima is not None:
+            datos["ultima"] = ultima
+        if comprobado is not None:
+            vistos = datos.get("comprobados")
+            datos["comprobados"] = {**(vistos if isinstance(vistos, dict) else {}), comprobado: time.time()}
+        util.guardar_json(ESTADO, datos)
+
+
+def _dt_hoy() -> str:
+    import datetime
+    return datetime.date.today().isoformat()
+
+
+def limpiar(nombre: str) -> None:
+    base = f"{RAIZ}/{nombre}"
+    protegidas = {enlace(nombre, "actual"), enlace(nombre, "anterior")}
+    procesos = en_uso()
+    versiones = sorted(
+        (d for d in os.listdir(base) if os.path.isdir(f"{base}/{d}") and not os.path.islink(f"{base}/{d}")
+         and not d.startswith(".") and not d.startswith("tmp") and procedencia.puesta_por_brida(f"{base}/{d}")),
+        key=lambda d: os.path.getmtime(f"{base}/{d}"), reverse=True,
+    )
+    for d in versiones[CONSERVAR:]:
+        if d in protegidas or f"{base}/{d}/" in procesos:
+            continue
+        shutil.rmtree(f"{base}/{d}", ignore_errors=True)
+        log(f"  borrada la versión vieja {nombre}/{d}")
+
+
+def importar_existente(nombre: str, cfg: dict) -> None:
+    """Adopta el binario que ya había (p. ej. `~/.local/bin/node`) como versión `actual`.
+
+    Así la primera actualización deja la vieja como `anterior` en vez de perderla.
+    """
+    import re as _re
+    origen = cfg.get("enlace_bin")
+    if (not origen or os.path.lexists(f"{RAIZ}/{nombre}/actual") or os.path.islink(origen)
+            or not os.path.isfile(origen)):
+        return
+    m = _re.search(r"\d+\.\d+\.\d+", version_de(origen))
+    if not m:
+        return
+    carpeta = f"v{m.group(0)}"
+    copia = f"{RAIZ}/{nombre}/{carpeta}"
+    if motivo := procedencia.motivo_carpeta(nombre, copia):
+        log(motivo)
+        return
+    if not os.path.lexists(copia):
+        os.makedirs(copia)
+        shutil.copy2(origen, f"{copia}/{cfg['binario']}")
+        with open(f"{copia}/{procedencia.ORIGEN}", "w", encoding="utf-8") as f:
+            f.write(f"{nombre} {carpeta}, copiado por Brida de {origen.replace(H, '~')} el {_dt_hoy()}.\n")
+    apuntar(nombre, "actual", carpeta)
+    log(f"{nombre}: adoptada la {carpeta} que ya estaba instalada como `actual`")
+
+
+def ausente(nombre: str, cfg: dict) -> bool:
+    """Una pieza que Brida mantiene pero no instala, en un Mac que no la tiene."""
+    return bool(cfg.get("solo_si_esta")) and not any(
+        os.path.lexists(ruta) for ruta in (f"{RAIZ}/{nombre}/actual", cfg.get("enlace_bin")) if ruta)
+
+
+def actualizar(nombre: str, cfg: dict) -> None:
+    if ausente(nombre, cfg):
+        return
+    if motivo := suya(nombre):
+        log(motivo)
+        return
+    os.makedirs(f"{RAIZ}/{nombre}", exist_ok=True)
+    importar_existente(nombre, cfg)
+    ajena = procedencia.es_suya(f"{RAIZ}/{nombre}")   # la persona ha pedido pasar a la de Brida, sea más nueva o no
+    elegida = elegir_release(cfg)
+    if not elegida:
+        if nombre == "llamacpp":
+            log(f"{nombre}: ninguna release utilizable; solo avanza con una bNNNN verificada y declarada en "
+                "motores.json (digest publicado, humo Metal y vuelta atrás probada)")
+        else:
+            log(f"{nombre}: ninguna release utilizable")
+        return
+    rel, asset = elegida
+    actual = enlace(nombre, "actual")
+    if actual and not ajena and numeros(cfg["carpeta"](rel["tag_name"])) < numeros(actual):
+        # Nunca hacia atrás: la instalada es más nueva que la última con 24 h.
+        log(f"{nombre}: {actual} es más nueva que {rel['tag_name']}; la mantengo")
+        return
+    if carpeta_suya := procedencia.motivo_carpeta(nombre, f"{RAIZ}/{nombre}/{cfg['carpeta'](rel['tag_name'])}"):
+        log(carpeta_suya)
+        return
+    if (cfg.get("prueba_con_modelo") and actual and actual != cfg["carpeta"](rel["tag_name"])
+            and not os.path.isdir(f"{RAIZ}/{nombre}/{cfg['carpeta'](rel['tag_name'])}")):
+        from gestor_modelos.motores_prueba import memoria_libre
+        libre, motivo = memoria_libre()   # antes de descargar: si no, cada pasada la bajaría para nada
+        if not libre:
+            raise Aplazada(f"{rel['tag_name']} espera ({motivo})")
+    carpeta = instalar(nombre, cfg, rel, asset)
+    if not carpeta:
+        raise NoApta(f"{rel['tag_name']} no se instaló")
+    procedencia.como_enlace(f"{RAIZ}/{nombre}")   # la carpeta real de la persona pasa a enlace y queda en `anterior`
+    actual = destino(nombre, "actual")
+    if actual == carpeta:
+        log(f"{nombre}: al día ({rel['tag_name']})")
+    else:
+        if cfg.get("antes_de_activar"):
+            cfg["antes_de_activar"](f"{RAIZ}/{nombre}/{carpeta}")
+        if actual:
+            apuntar(nombre, "anterior", actual)
+        apuntar(nombre, "actual", carpeta)
+        log(f"{nombre}: {actual or '—'} → {carpeta} (la anterior queda de respaldo)")
+    asegurar_enlace_bin(nombre, cfg)
+    if cfg.get("tras_activar"):
+        cfg["tras_activar"](f"{RAIZ}/{nombre}/actual")
+    limpiar(nombre)
+
+
+def asegurar_enlace_bin(nombre: str, cfg: dict) -> None:
+    """Deja el binario público (`enlace_bin`) apuntando a `actual`."""
+    destino = cfg.get("enlace_bin")
+    if not destino or not enlace(nombre, "actual"):
+        return
+    objetivo = f"{RAIZ}/{nombre}/actual/{cfg['binario']}"
+    if os.path.islink(destino) and os.readlink(destino) == objetivo:
+        return
+    tmp = destino + ".tmp"
+    if os.path.lexists(tmp):
+        os.unlink(tmp)
+    os.symlink(objetivo, tmp)
+    os.replace(tmp, destino)
+    log(f"  {destino.replace(H, '~')} → {nombre}/actual")
+
+
+def reparar() -> None:
+    """Barato y en cada ejecución: enlaces rotos y binarios públicos en su sitio.
+
+    Si `actual` apunta a una carpeta que ya no existe (borrada a mano, disco…) y la
+    `anterior` sigue bien, se vuelve a ella en vez de dejar al gestor sin runtime.
+    """
+    for nombre, cfg in RUNTIMES.items():
+        base = f"{RAIZ}/{nombre}"
+        if not os.path.isdir(base):
+            continue
+        bin_actual = f"{base}/actual/{cfg['binario']}"
+        bin_anterior = f"{base}/anterior/{cfg['binario']}"
+        if (os.path.islink(f"{base}/actual") and not os.path.isfile(bin_actual) and os.path.isfile(bin_anterior)
+                and not procedencia.es_suya(base)):
+            apuntar(nombre, "actual", destino(nombre, "anterior"))
+            log(f"{nombre}: `actual` estaba roto; vuelvo a {enlace(nombre, 'actual')}")
+        asegurar_enlace_bin(nombre, cfg)
+
+
+def _pasada_mlx(aplicar: bool = False) -> None:
+    """MLX de cada entorno Python: sombra, prueba y cambio solo si es apto y en ventana ociosa.
+
+    Seco por defecto (mide y decide); `--aplicar` aplica lo verificado, nunca los entornos
+    protegidos de la configuración.
+    """
+    try:
+        from gestor_modelos import mlx_entornos
+        mlx_entornos.pasada(log, en_seco=not aplicar)
+    except Exception as error:   # sin red o sin PyPI: se sigue con lo que hay
+        log(f"MLX: no pude completar la pasada ({type(error).__name__}: {error}); sigo con lo que hay.")
+
+
+def estado() -> int:
+    for nombre, cfg in RUNTIMES.items():
+        a, p = enlace(nombre, "actual"), enlace(nombre, "anterior")
+        v = [l for l in version_de(f"{RAIZ}/{nombre}/actual/{cfg['binario']}").splitlines()
+             if l.strip() and "Update available" not in l and "To update" not in l]
+        linea = next((l for l in v if "version" in l.lower() or "build" in l.lower()), v[0] if v else "?")
+        print(f"  {nombre:<18} actual={a or '—':<12} anterior={p or '—':<12} ·  {linea.strip()[:60]}")
+    try:
+        from gestor_modelos import mlx_entornos
+        print(mlx_entornos.estado_legible(mlx_entornos.leer_estado()))
+    except Exception as error:   # sin mlx_entornos utilizable (p. ej. sin packaging): se sigue
+        print(f"  MLX: estado no legible ({type(error).__name__})")
+    return 0
+
+
+def main() -> int:
+    r = revisar("runtimes-locales", sys.argv[1:], __doc__,
+                {"--estado", "--reparar", "--forzar", "--solo", "--aplicar"}, {"--solo"})
+    if r is not None:
+        return r
+    if "--estado" in sys.argv:
+        return estado()
+    reparar()
+    if "--reparar" in sys.argv:   # solo los enlaces (lo usa «Reparar ahora» del menú)
+        return 0
+    if not toca():
+        return 0
+    # Una pasada a la vez: la de Brida, el botón del menú y los lanzadores de omp y mcode descargan en la misma carpeta.
+    from gestor_modelos.util import candado
+    with candado("runtimes-locales"):
+        return pasada() if toca() else 0   # mientras esperaba, otra pudo hacerla entera
+
+
+def toca() -> bool:
+    try:
+        ultimo = json.load(open(ESTADO)).get("ultima", 0)
+    except Exception:
+        ultimo = 0
+    return "--forzar" in sys.argv or not reciente(ultimo, INTERVALO)
+
+
+def pasada() -> int:
+    if "--solo" not in sys.argv:   # una pasada parcial (la de Brida, el botón del menú) no aplaza la completa
+        anotar_pasada(ultima=time.time())
+    solo = set(sys.argv[sys.argv.index("--solo") + 1].split(",")) if "--solo" in sys.argv else None
+    if solo is not None and "mlx" in solo:
+        _pasada_mlx(aplicar="--aplicar" in sys.argv)
+    codigo = 0
+    procedencia.reconocer_antiguas(RUNTIMES)
+    for nombre, cfg in RUNTIMES.items():
+        if solo and nombre not in solo:
+            continue
+        if motivo := motores_desinstalados.frenado(nombre):
+            log(motivo)
+            continue
+        try:
+            actualizar(nombre, cfg)
+            anotar_pasada(comprobado=nombre)
+        except Aplazada as e:
+            log(f"{nombre}: {e}; sigo con {enlace(nombre, 'actual')}")
+            codigo = codigo or EX_TEMPFAIL
+        except NoApta as e:
+            anotar_pasada(comprobado=nombre)
+            log(f"{nombre}: ⛔ {e}; sigo con {enlace(nombre, 'actual')}")
+            codigo = 1
+        except Exception as e:   # se sigue con lo que hay
+            from gestor_modelos import cliente_github
+            log(f"{nombre}: no pude comprobar ({e}); sigo con {enlace(nombre, 'actual')}")
+            codigo = (codigo or EX_TEMPFAIL) if cliente_github.es_pasajero(e) else 1
+    return codigo if solo else 0   # quien pide uno en concreto necesita saber si falló
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

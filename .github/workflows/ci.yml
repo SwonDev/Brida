@@ -1,0 +1,173 @@
+# Comprueba cada cambio en un macOS 27 limpio. Todo lo que se descarga va fijado: las
+# acciones por su commit, las herramientas por versión y las dependencias por el hash de su
+# archivo de bloqueo. Lo vigila scripts/pruebas/test_flujos.py.
+name: Comprobaciones
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Un aviso de seguridad puede aparecer sin que cambie el código.
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERSION_RUST: "1.100.1"
+  VERSION_UV: "0.14.0"
+  VERSION_CARGO_DENY: "0.22.3"
+
+jobs:
+  suministro:
+    name: Suministro y portabilidad
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: |
+          rustup toolchain install "$VERSION_RUST" --profile minimal
+          rustup default "$VERSION_RUST"
+      - name: Crates del archivo de bloqueo
+        run: cargo fetch --locked --manifest-path backend/rust/Cargo.toml
+      - name: Licencias de todo lo que viaja en la app
+        run: CARGO="$(rustup which cargo)" bash scripts/ci-pasos.sh licencias .
+      - name: Avisos de seguridad de Rust, Python y Swift
+        run: bash scripts/ci-pasos.sh avisos .
+      - name: Sin rutas personales ni credenciales
+        run: bash scripts/ci-pasos.sh portabilidad .
+      - name: Contratos entre la app y el backend
+        run: bash scripts/ci-pasos.sh contratos .
+      - name: Guiones de publicación
+        run: |
+          for prueba in avisos documentos entrega flujos guarda_motores guarda_relojes guarda_unidades licencias stack_al_dia terminal_al_dia; do
+            python3 -B "scripts/pruebas/test_$prueba.py"
+          done
+          sh App/scripts/test-firma-bundle.sh
+
+  rust:
+    name: Backend en Rust
+    runs-on: xcode-27
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: backend/rust
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: |
+          rustup toolchain install "$VERSION_RUST" --profile minimal --component clippy,rustfmt
+          rustup default "$VERSION_RUST"
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: Pruebas
+        run: |
+          mkdir -p "$RUNNER_TEMP/brida"
+          BRIDA_TMP="$(cd "$RUNNER_TEMP/brida" && pwd -P)" cargo test --locked
+      - name: Dependencias
+        run: |
+          cargo install cargo-deny --version "$VERSION_CARGO_DENY" --locked
+          cargo deny check
+
+  python:
+    name: Backend en Python
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.VERSION_UV }}
+      - run: uv sync --frozen
+      - name: Errores de código que rompen en ejecución
+        run: bash scripts/ci-pasos.sh codigo .
+      - name: Pruebas
+        run: |
+          mkdir -p "$RUNNER_TEMP/brida/tmp"
+          export BRIDA_DATA_ROOT="$RUNNER_TEMP/brida" BRIDA_TMP="$RUNNER_TEMP/brida/tmp"
+          sh App/python/preparar.sh "$RUNNER_TEMP/python-brida"
+          export BRIDA_PYTHON_DESARROLLO="$RUNNER_TEMP/python-brida/bin/python3"
+          backend/python-control backend/gestor_modelos/suite_pruebas.py
+
+  app:
+    name: App en Swift
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compilar
+        run: swift build --package-path App --only-use-versions-from-resolved-file
+      - name: Pruebas
+        run: |
+          mkdir -p "$RUNNER_TEMP/brida/tmp" "$RUNNER_TEMP/brida/builds"
+          export BRIDA_DATA_ROOT="$RUNNER_TEMP/brida" BRIDA_TMP="$RUNNER_TEMP/brida/tmp" BRIDA_BUILDS="$RUNNER_TEMP/brida/builds"
+          swift test --package-path App --only-use-versions-from-resolved-file
+
+  terminal:
+    name: Terminal
+    runs-on: xcode-27
+    timeout-minutes: 120
+    env:
+      GIT_AUTHOR_NAME: Brida
+      GIT_AUTHOR_EMAIL: brida@example.invalid
+      GIT_COMMITTER_NAME: Brida
+      GIT_COMMITTER_EMAIL: brida@example.invalid
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Su Rust, que es otro, lo fija y lo instala `compilar.sh`. Al final pasa la prueba de humo con lo que irá en la app.
+      - run: backend/terminal/compilar.sh cargo clippy --locked --release --workspace --all-targets -- -D warnings
+      - run: backend/terminal/compilar.sh cargo test --locked --release --workspace
+      - run: backend/terminal/compilar.sh
+      - name: Si hay otra versión de Tern, decir si sirve o qué rompe
+        if: github.event_name == 'schedule'
+        run: |
+          backend/terminal/al-dia.sh
+          # Aquí no puede entrar sola, así que se avisa.
+          test -z "$(git branch --list 'terminal/tern-*')"
+
+  paquete:
+    name: Brida.app sin identidad
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: |
+          rustup toolchain install "$VERSION_RUST" --profile minimal
+          rustup default "$VERSION_RUST"
+      - name: Empaquetar
+        run: |
+          export BRIDA_DATA_ROOT="$RUNNER_TEMP/brida" BRIDA_BUILDS="$RUNNER_TEMP/brida/builds" BRIDA_TMP="$RUNNER_TEMP/brida/tmp"
+          # Clave de un solo uso: este paquete es un ensayo y no se publica.
+          CLAVE="$RUNNER_TEMP/clave-de-ensayo"
+          PUBLICA="$(swift App/scripts/firma-publicacion.swift crear "$CLAVE")"
+          CONFIG=release FIRMA=adhoc BUNDLE_ID=dev.swon.brida \
+            BRIDA_PUBLICACION_REPOSITORIO="$GITHUB_REPOSITORY" BRIDA_PUBLICACION_CLAVE="$PUBLICA" sh App/empaquetar.sh
+          App/scripts/entrega.sh crear --app "$BRIDA_BUILDS/Brida.app" --salida "$RUNNER_TEMP/entrega"
+          App/scripts/entrega.sh sellar --salida "$RUNNER_TEMP/entrega" --clave-privada "$CLAVE" --primera
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Brida-sin-identidad
+          path: ${{ runner.temp }}/entrega
+          if-no-files-found: error
+          retention-days: 7

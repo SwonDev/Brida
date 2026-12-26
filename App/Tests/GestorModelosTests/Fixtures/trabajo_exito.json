@@ -1,0 +1,33 @@
+{
+  "version_contrato": 1,
+  "job_id": "37d4b22e",
+  "tipo": "verificar_modelo",
+  "estado": "completado",
+  "progreso": {
+    "hechos": 15,
+    "total": 15,
+    "unidad": "bytes"
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "huggingface"
+    ],
+    "peticiones_estimadas": 1,
+    "coste_conocido": "1 petición de metadatos; sin coste de API"
+  },
+  "lee_llavero": true,
+  "propagacion": {
+    "automatizacion": null,
+    "estado": "no_aplica",
+    "destinos": [],
+    "iniciada_por_app": false
+  },
+  "cancelable": false,
+  "error": null,
+  "verificacion": {
+    "archivos": 1,
+    "verificados": 1,
+    "bytes_leidos": 15
+  }
+}

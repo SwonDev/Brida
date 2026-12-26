@@ -1,0 +1,22 @@
+{
+  "version_contrato": 1,
+  "proveedor": "civitai",
+  "vinculada": true,
+  "usuario": "ana",
+  "fecha": "2026-11-24T10:30:00+00:00",
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "civitai"
+    ],
+    "peticiones_estimadas": 1,
+    "coste_conocido": null
+  },
+  "comprobacion": {
+    "estado": "caducada_o_invalida",
+    "usuario": null,
+    "alcance": null,
+    "comprobado": "2026-11-30 16:00:00"
+  },
+  "error": null
+}

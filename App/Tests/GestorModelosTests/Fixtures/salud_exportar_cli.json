@@ -1,0 +1,79 @@
+{
+ "version_contrato": 1,
+ "tipo": "diagnostico_salud",
+ "error": null,
+ "generado": "2026-12-08T12:23:26Z",
+ "aplicacion": {
+  "sistema": "macOS 27.2.1",
+  "arquitectura": "arm64"
+ },
+ "resumen": {
+  "estado": "critico",
+  "puntuacion": 39,
+  "cobertura": 0.7,
+  "capturado": "2026-12-08T10:00:00Z",
+  "proxima_comprobacion": "2026-12-08T10:15:00Z"
+ },
+ "pesos": {
+  "motores": 30,
+  "almacenamiento": 25,
+  "espacio": 20,
+  "backend": 15,
+  "modelos": 10
+ },
+ "comprobaciones": [
+  {
+   "id": "raiz:modelos",
+   "categoria": "almacenamiento",
+   "estado": "critico",
+   "peso": 25,
+   "causa": {
+    "codigo": "volumen_inaccesible",
+    "resumen": "El almacenamiento no responde."
+   },
+   "reparable": true,
+   "evidencias": []
+  },
+  {
+   "id": "backend:contrato",
+   "categoria": "backend",
+   "estado": "aviso",
+   "peso": 15,
+   "causa": {
+    "codigo": "otro",
+    "resumen": "El Centro de salud informa de una causa."
+   },
+   "reparable": false,
+   "evidencias": []
+  },
+  {
+   "id": "servicio:datos",
+   "categoria": "espacio",
+   "estado": "aviso",
+   "peso": 20,
+   "causa": {
+    "codigo": "espacio_bajo",
+    "resumen": "El Centro de salud informa de una causa."
+   },
+   "reparable": false,
+   "evidencias": []
+  },
+  {
+   "id": "modelos:modelos",
+   "categoria": "modelos",
+   "estado": "correcto",
+   "peso": 10,
+   "reparable": false,
+   "evidencias": []
+  }
+ ],
+ "errores": [],
+ "capacidades": {},
+ "truncado": false,
+ "omitidos": [
+  {
+   "campo": "causa",
+   "razon": "fuera_de_lista"
+  }
+ ]
+}

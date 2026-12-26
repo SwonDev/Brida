@@ -1,0 +1,61 @@
+{
+  "version_contrato": 1,
+  "job_id": "1ab0b3ee",
+  "motor": "llamacpp-prism",
+  "estado": "completado",
+  "version": "prism-b12178-03ec600",
+  "origen_oficial": null,
+  "sha256_esperado": "94d791a4ad9d6ea0c9884929830352397af8274ca107afab497b1de0147bf99b",
+  "sha256_verificado": true,
+  "paso": "promoviendo versión verificada",
+  "cancelable": false,
+  "rollback": {
+    "disponible": false,
+    "estado": null
+  },
+  "red": {
+    "usa": true,
+    "proveedores": [
+      "github"
+    ],
+    "peticiones_estimadas": 2,
+    "coste_conocido": null
+  },
+  "confirmacion": {
+    "requerida": true,
+    "huella": null,
+    "confirmado": false
+  },
+  "destino": {
+    "ruta": null,
+    "staging_nvme": false
+  },
+  "compilacion": {
+    "max_jobs": 2,
+    "makeflags": "-j2",
+    "cmake_build_parallel_level": "2"
+  },
+  "prueba": {
+    "turno_separado": true,
+    "estado": "ok",
+    "detalle": "llama-server de PrismML build 12178 (commit 03ec60072) arranca y trae LoRA, KV cuantizada, FA, clave por archivo y sin interfaz web; sin modelo"
+  },
+  "progreso": {
+    "fases": [
+      "descargando",
+      "probando",
+      "promoviendo",
+      "completado"
+    ],
+    "pasos": [
+      "descargando llama.cpp de PrismML prism-b12178-03ec600",
+      "probando llama.cpp de PrismML (arranque y nodos, sin modelo)",
+      "probando en turno separado",
+      "promoviendo versión verificada",
+      "completado"
+    ]
+  },
+  "requiere_confirmacion": true,
+  "notas": null,
+  "error": null
+}

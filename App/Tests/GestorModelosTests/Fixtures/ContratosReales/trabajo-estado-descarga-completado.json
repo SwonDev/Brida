@@ -1,0 +1,52 @@
+{
+  "version_contrato": 1,
+  "plan_id": "ZQfAVhHSgSUxNZSCvqqtSQhVm8tGF2zK",
+  "job_id": "0ba774ed",
+  "estado": "completado",
+  "paso": "guardado y verificado; visible para ComfyUI en DiscoTrabajo/AI/imagen/vae/huggingface",
+  "archivos": [
+    {
+      "nombre": "split_files/vae/flux2-vae.safetensors",
+      "bytes_total": 336213556,
+      "bytes_hechos": 336213556,
+      "sha256_esperado": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5",
+      "sha256_verificado": true,
+      "reanudable": true,
+      "trozo_bytes": 67108864,
+      "transferencia": "rangos"
+    }
+  ],
+  "efectos": [
+    "Descargar hf"
+  ],
+  "propagacion": {
+    "automatizacion": "ai.gestor-modelos-app.modelos-autodetectar → modelos-sincronizar",
+    "estado": "desconocido",
+    "destinos": [
+      "harnesses locales"
+    ],
+    "iniciada_por_app": false
+  },
+  "cancelable": false,
+  "rollback": {
+    "disponible": false,
+    "estado": null
+  },
+  "red": {
+    "coste_conocido": null,
+    "peticiones_estimadas": null,
+    "proveedores": [
+      "hf"
+    ],
+    "usa": true
+  },
+  "lee_llavero": true,
+  "aplazado": null,
+  "requiere_confirmacion": true,
+  "confirmacion": {
+    "requerida": true,
+    "huella": null,
+    "confirmado": false
+  },
+  "error": null
+}

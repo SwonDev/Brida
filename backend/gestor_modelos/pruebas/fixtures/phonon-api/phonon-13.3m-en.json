@@ -1,0 +1,171 @@
+{
+  "_id": "6b202170d865331261fa01f8",
+  "id": "gradium/phonon-13.3m-en",
+  "private": false,
+  "pipeline_tag": "text-to-speech",
+  "library_name": "transformers",
+  "tags": [
+    "transformers",
+    "safetensors",
+    "gguf",
+    "gradium_phonon_tts",
+    "text-to-audio",
+    "text-to-speech",
+    "tts",
+    "streaming",
+    "on-device",
+    "phonon",
+    "en",
+    "license:cc-by-nc-4.0",
+    "endpoints_compatible",
+    "region:us"
+  ],
+  "downloads": 475,
+  "likes": 20,
+  "modelId": "gradium/phonon-13.3m-en",
+  "author": "gradium",
+  "sha": "69ad221909af44d07c33103d381fa853b632d3d7",
+  "lastModified": "2026-12-15T12:09:34.000Z",
+  "gated": "auto",
+  "disabled": false,
+  "model-index": null,
+  "config": {
+    "architectures": [
+      "GradiumPhononTTSForConditionalGeneration"
+    ],
+    "model_type": "gradium_phonon_tts",
+    "tokenizer_config": {
+      "bos_token": "<s>",
+      "eos_token": "</s>",
+      "unk_token": "<unk>",
+      "pad_token": "<pad>"
+    },
+    "chat_template_jinja": "{%- set training = messages | length == 2 -%}\n{%- if messages | length > 2 or messages[0]['role'] != 'user' or (training and messages[1]['role'] != 'assistant') -%}\n    {{- raise_exception('Gradium Phonon TTS takes one `user` message per conversation, followed by the `assistant` target audio to train on.') -}}\n{%- endif -%}\n{%- if training -%}\n    {%- set target = messages[1]['content'] -%}\n    {%- if target is string or target | length != 1 or target[0]['type'] != 'audio' -%}\n        {{- raise_exception('The `assistant` turn holds one `audio` item, the target.') -}}\n    {%- endif -%}\n{%- endif -%}\n{%- set content = messages[0]['content'] -%}\n{%- if content is string -%}\n    {%- set texts = [content] -%}\n    {%- set num_audio = 0 -%}\n{%- else -%}\n    {%- set texts = content | selectattr('type', 'equalto', 'text') | map(attribute='text') | list -%}\n    {%- set num_audio = content | selectattr('type', 'equalto', 'audio') | list | length -%}\n{%- endif -%}\n{%- if texts | length > 1 or (texts | length == 0 and not training) or num_audio > 1 -%}\n    {{- raise_exception('The `user` turn holds one `text` item and at most one `audio` item (the voice).') -}}\n{%- endif -%}\n{%- set voice = '<|audio_prompt|>' if num_audio else '' -%}\n{%- set text = (texts[0] if texts else '') | trim -%}\n{%- if training -%}\n    {{- voice ~ text ~ '<|audio_bos|><|audio_prompt|>' -}}\n{%- else -%}\n    {{- voice ~ text -}}\n    {%- if add_generation_prompt -%}\n        {{- '<|audio_bos|>' -}}\n    {%- endif -%}\n{%- endif -%}\n"
+  },
+  "cardData": {
+    "license": "cc-by-nc-4.0",
+    "language": [
+      "en"
+    ],
+    "pipeline_tag": "text-to-speech",
+    "library_name": "transformers",
+    "tags": [
+      "text-to-speech",
+      "tts",
+      "streaming",
+      "on-device",
+      "phonon"
+    ]
+  },
+  "transformersInfo": {
+    "auto_model": "AutoModelForTextToWaveform",
+    "pipeline_tag": "text-to-audio",
+    "processor": "AutoProcessor"
+  },
+  "gguf": {
+    "total": 16040466,
+    "totalFileSize": 22149792
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "7b3792619d2fd1bc281d6c7f72f59e05abe544e1",
+      "size": 1569
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "cb919180900782e34b9bf9775d7fbdb59ff93a2c",
+      "size": 10826
+    },
+    {
+      "rfilename": "chat_template.jinja",
+      "blobId": "39eb3a9fe332cfedb49e17a50e5ae53deb294de4",
+      "size": 1513
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "d0c48f0aa2af1b483a26f0f00528fd0b2e51c2ea",
+      "size": 4342
+    },
+    {
+      "rfilename": "default-voice.safetensors",
+      "blobId": "9784463faefd5e32d1af3cb390b22a11c4d7e6c6",
+      "size": 256136,
+      "lfs": {
+        "sha256": "6b3da6e2d796a20c51af892c482bd6509fb88267a221aff83c870843dee2a123",
+        "size": 256136,
+        "pointerSize": 131
+      }
+    },
+    {
+      "rfilename": "generation_config.json",
+      "blobId": "059ec7be38582f56a2975d72b50b9d77203a5b6b",
+      "size": 220
+    },
+    {
+      "rfilename": "model.q8.gguf",
+      "blobId": "36a5145a3c9e8d5514cdd4beefe133866c0af6a5",
+      "size": 22149792,
+      "lfs": {
+        "sha256": "76451f2ac8c4657c77ecb6001ac8679e36fb1c3b443081edda525a59c9be0923",
+        "size": 22149792,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "model.safetensors",
+      "blobId": "07c16fb778e6de24e4825246bfa06e3e423ec183",
+      "size": 39332286,
+      "lfs": {
+        "sha256": "2535753d906087b53e3aa73557785140c3809affc1bbc51795b7990332b0472e",
+        "size": 39332286,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "processor_config.json",
+      "blobId": "fcb8fa7b3a121d9f60d16be0edfe96c60fd6bb93",
+      "size": 756
+    },
+    {
+      "rfilename": "tokenizer.5.0.0.json",
+      "blobId": "2e2a9011c3e6e9c00d1b1b79d63d1544b7e1f3b4",
+      "size": 300467
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "d7b767c0524c9d18622e04e5c860917e74d3dbaf",
+      "size": 275519
+    },
+    {
+      "rfilename": "tokenizer.model",
+      "blobId": "7c92e14fe6f48a8b8395249919677657efbeb2e0",
+      "size": 65045,
+      "lfs": {
+        "sha256": "82e4572006d64d483317074c22c368e87779640b6f3a9dcd07b7caae32b030ce",
+        "size": 65045,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "cd74adf9500d80abe17469bce5ac0567fcf3b4e6",
+      "size": 551
+    }
+  ],
+  "spaces": [
+    "hf-audio/open_tts_leaderboard",
+    "andito/phonon-webgpu"
+  ],
+  "createdAt": "2026-12-14T17:03:44.000Z",
+  "safetensors": {
+    "parameters": {
+      "F32": 3610545,
+      "BF16": 12429921
+    },
+    "total": 16040466
+  },
+  "usedStorage": 231100695,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

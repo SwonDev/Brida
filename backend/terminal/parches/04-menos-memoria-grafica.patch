@@ -1,0 +1,120 @@
+Gastar menos memoria gráfica: aquí hay un panel dentro de una app, no la ventana entera de un editor.
+
+Las texturas libres que se guardan para reutilizarlas bajan de 64 a 8 MB, y las de cada capa se redondean a octavos en vez de a
+cuartos. A cambio, al cambiar de tamaño se crean más.
+
+`release_unseen` suelta también las texturas libres de los lienzos que se ven. Tern las caduca contando fotogramas, así que un panel
+quieto las guardaba para siempre: con OMP abierto, más de 130 MB.
+
+`Surface::release_free` suelta las superficies de pantalla que no se ven: son hasta cinco, de la ventana entera cada una, y en reposo
+basta con la que se está viendo.
+
+diff --git a/lib/gfx/src/canvas.rs b/lib/gfx/src/canvas.rs
+index ed89faa8d..286213e5b 100644
+--- a/lib/gfx/src/canvas.rs
++++ b/lib/gfx/src/canvas.rs
+@@ -949,7 +949,7 @@ impl Shared {
+ 	/// more memory meanwhile than they save. Each is a `bucket` size too, so
+ 	/// a frame let go still serves other targets.
+ 	fn frame_bucket(&self, extent: [u32; 2]) -> [u32; 2] {
+-		self.size_class(extent, 4)
++		self.size_class(extent, 8)
+ 	}
+ 
+ 	/// `extent` rounded up to `1/steps` of its next power of two, at least
+@@ -978,7 +978,7 @@ const POOL_FRAMES: u64 = 30;
+ const STREAM_IDLE_FRAMES: u64 = 300;
+ /// Most texel bytes of free targets the [`Recycler`] keeps (the oldest
+ /// arrivals are dropped beyond it).
+-const RECYCLE_BYTES: u64 = 64 << 20;
++const RECYCLE_BYTES: u64 = 8 << 20;
+ /// Frames a target stays in the [`Recycler`] at most.
+ const RECYCLE_FRAMES: u64 = 300;
+ 
+@@ -1479,6 +1479,14 @@ impl Canvas {
+ 		}
+ 	}
+ 
++	/// Lets go of every target kept only for reuse, however recent: the free
++	/// pool targets and the spare frame. What the canvas shows and its caches
++	/// stay. Between frames.
++	pub(crate) fn release_free(&mut self, sh: &Shared) {
++		self.age_pool(sh, u64::MAX);
++		self.targets.frame_spare = None;
++	}
++
+ 	/// Hands every target of this canvas (frame, pool, layer cache,
+ 	/// backdrop atlases) to `recycler`, leaving it as new (the next plan
+ 	/// redraws in full). For a canvas about to be dropped, between frames.
+diff --git a/lib/gfx/src/renderer.rs b/lib/gfx/src/renderer.rs
+index 0c6be2d2d..14ab6b845 100644
+--- a/lib/gfx/src/renderer.rs
++++ b/lib/gfx/src/renderer.rs
+@@ -3795,6 +3795,10 @@ impl Renderer {
+ 		// old pages. The atlas epoch prevents replaying stale glyph slots.
+ 		for canvas in self.fragments.canvases_mut() {
+ 			canvas.shrink_frame_data();
++			canvas.release_free(&self.sh);
++		}
++		if self.drawn.is_none() {
++			self.root.release_free(&self.sh);
+ 		}
+ 		let sh = shared_mut(&mut self.sh);
+ 		sh.recycler.clear();
+diff --git a/lib/gfx/src/surface.rs b/lib/gfx/src/surface.rs
+index 9b928e25f..4bf211a14 100644
+--- a/lib/gfx/src/surface.rs
++++ b/lib/gfx/src/surface.rs
+@@ -423,6 +423,13 @@ impl Surface {
+ 		self.inner.reset_backing();
+ 	}
+ 
++	/// Lets go of the buffers neither on screen nor held by a frame, for a
++	/// window at rest.
++	#[cfg(target_os = "macos")]
++	pub fn release_free(&self) {
++		self.inner.release_free();
++	}
++
+ 	/// Whether to start drawing a frame now. A full drawable pool or swap
+ 	/// queue costs a refresh rather than uploads and passes for an unshown
+ 	/// frame.
+diff --git a/lib/gfx/src/gpu/metal/surface.rs b/lib/gfx/src/gpu/metal/surface.rs
+index 4523a4c04..9eb5d9553 100644
+--- a/lib/gfx/src/gpu/metal/surface.rs
++++ b/lib/gfx/src/gpu/metal/surface.rs
+@@ -124,6 +124,11 @@ impl crate::gpu::Surface<Metal> {
+ 		self.raw.layer.pool.reset_backing();
+ 	}
+ 
++	#[cfg(target_os = "macos")]
++	pub(crate) fn release_free(&self) {
++		self.raw.layer.pool.release_free();
++	}
++
+ 	/// The window's presentation measurements.
+ 	#[cfg(target_os = "macos")]
+ 	pub(crate) fn display_monitor(&self) -> DisplayMonitor {
+diff --git a/lib/gfx/src/gpu/metal/pool.rs b/lib/gfx/src/gpu/metal/pool.rs
+index acd701bca..510309e4e 100644
+--- a/lib/gfx/src/gpu/metal/pool.rs
++++ b/lib/gfx/src/gpu/metal/pool.rs
+@@ -217,6 +217,18 @@ impl Pool {
+ 		published.retire(&mut state);
+ 	}
+ 
++	/// Lets go of the surfaces neither on screen nor held by a frame: a
++	/// window at rest needs only the one it shows. The next frames make them
++	/// again.
++	pub(super) fn release_free(&self) {
++		let mut state = self.state.lock();
++		let State { slots, front, .. } = &mut *state;
++		slots.retain(|slot| {
++			slot.leased.load(Ordering::Acquire)
++				|| front.as_ref().is_some_and(|front| Arc::ptr_eq(front, slot))
++		});
++	}
++
+ 	/// Keep the old contents at their old scale until the replacement pixels,
+ 	/// bounds and scale can be installed together in one CA transaction.
+ 	pub(super) fn configure(&self, config: &SurfaceConfig, parent: &CAMetalLayer) {

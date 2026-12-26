@@ -1,0 +1,30 @@
+# Compilación y dependencias locales
+.build/
+App/.build/
+DerivedData/
+.swiftpm/
+xcuserdata/
+__pycache__/
+*.pyc
+.ruff_cache/
+.venv/
+
+# Registros
+*.log
+
+# Sistema y editores
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Secretos y configuración local: nunca se versionan
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+# Compilaciones y temporales de los guiones
+builds/
+tmp/

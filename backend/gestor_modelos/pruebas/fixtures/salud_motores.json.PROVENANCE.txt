@@ -1,0 +1,9 @@
+Lo que contestan de verdad los motores de texto a `/health`, `/v1/models` y `/slots` (23-12-2026). `{modelo}` es el nombre
+del modelo; de las fichas de `/v1/models` se quitan los campos que aquí no se leen.
+
+- mlx-serve 26.12.6: leído de un servidor en marcha con un modelo cargado.
+- llama.cpp b13638 y oMLX 0.8.8: leídos de sus servidores arrancados sin ningún modelo y sin red. La entrada del modelo en
+  la lista, las ranuras, `engine_pool` con uno cargado y las respuestas de `arrancando` siguen su código.
+- Splash 1.9.1: de su código (`server/server.py`, `_get_health` y `_get_models`), sin arrancarlo.
+- uzu: no leído de un servidor. Que no tiene `/health` y sí `/v1/models` lo dicen `modalidades.ruta_salud` y
+  `mcode-servidor`; la ficha del modelo lleva solo lo común a los demás.

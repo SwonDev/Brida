@@ -1,0 +1,218 @@
+[
+  {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "clave": "https://x.com/usuario-prueba/status/101",
+    "coleccion": "Guardados",
+    "raiz": {
+      "usuario": "usuario-prueba",
+      "identificador": "101",
+      "urlCanonica": "https://x.com/usuario-prueba/status/101",
+      "texto": "Notas de lo que probé esta semana",
+      "fecha": 1796893200,
+      "medios": [],
+      "enlaces": []
+    },
+    "respuestas": [],
+    "procedencia": {
+      "origen": "botonBrida",
+      "capturadaEn": 1797238800,
+      "paginaOrigen": "https://x.com/usuario-prueba/status/101",
+      "versionSelectores": "x-dom-1"
+    }
+  },
+  {
+    "id": "22222222-2222-4222-8222-222222222222",
+    "clave": "https://x.com/usuario-prueba/status/102",
+    "coleccion": "Guardados",
+    "raiz": {
+      "usuario": "usuario-prueba",
+      "identificador": "102",
+      "urlCanonica": "https://x.com/usuario-prueba/status/102",
+      "texto": "La herramienta de prueba ayuda a preparar vídeos",
+      "fecha": 1796893200,
+      "medios": [],
+      "enlaces": []
+    },
+    "respuestas": [],
+    "procedencia": {
+      "origen": "botonBrida",
+      "capturadaEn": 1797238800,
+      "paginaOrigen": "https://x.com/usuario-prueba/status/102",
+      "versionSelectores": "x-dom-1"
+    },
+    "marcador": {
+      "etiquetas": ["vídeo"],
+      "creado": 1797238800,
+      "actualizado": 1797238800,
+      "investigacion": "parcial",
+      "integracion": "no_propuesta",
+      "entidades": [
+        {
+          "tipo": "herramienta",
+          "nombre": "Herramienta de prueba",
+          "canonicalId": "coleccion-prueba/herramienta-prueba",
+          "urlsFuente": ["https://github.com/coleccion-prueba/herramienta-prueba"],
+          "evidencia": [
+            {"texto": "La herramienta de prueba ayuda a preparar vídeos", "url": "https://x.com/usuario-prueba/status/102"}
+          ],
+          "confianza": 0.55,
+          "investigacion": {
+            "repositorio": {"instante": "2026-12-14T09:00:00Z", "valor": "coleccion-prueba/herramienta-prueba", "fuente": null},
+            "licenciaSpdx": {"instante": "2026-12-14T09:00:00Z", "valor": "NOASSERTION", "fuente": null},
+            "bytes": {"valor": null, "fuente": null},
+            "requisitos": [],
+            "appleSilicon": {"mlx": "desconocido", "llamaCpp": "desconocido"},
+            "vigencia": {"estado": "incierto", "evidencia": []}
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "33333333-3333-4333-8333-333333333333",
+    "clave": "https://x.com/usuario-prueba/status/103",
+    "coleccion": "Guardados",
+    "raiz": {
+      "usuario": "usuario-prueba",
+      "identificador": "103",
+      "urlCanonica": "https://x.com/usuario-prueba/status/103",
+      "texto": "El modelo de prueba ya está disponible",
+      "fecha": 1796893200,
+      "medios": [],
+      "enlaces": [
+        {"url": "https://huggingface.co/coleccion-prueba/modelo-prueba", "acortado": false},
+        {"url": "https://t.co/abc123", "acortado": true}
+      ]
+    },
+    "respuestas": [],
+    "procedencia": {
+      "origen": "botonBrida",
+      "capturadaEn": 1797238800,
+      "paginaOrigen": "https://x.com/usuario-prueba/status/103",
+      "versionSelectores": "x-dom-1"
+    },
+    "marcador": {
+      "etiquetas": ["modelo"],
+      "creado": 1797238800,
+      "actualizado": 1797238800,
+      "investigacion": "completa",
+      "integracion": "lista",
+      "entidades": [
+        {
+          "tipo": "modelo",
+          "nombre": "Modelo de prueba",
+          "canonicalId": "coleccion-prueba/modelo-prueba",
+          "urlsFuente": ["https://huggingface.co/coleccion-prueba/modelo-prueba"],
+          "evidencia": [
+            {"texto": "El modelo de prueba ya está disponible", "url": "https://x.com/usuario-prueba/status/103"}
+          ],
+          "confianza": 0.9,
+          "investigacion": {
+            "repositorio": {"instante": "2026-12-14T09:00:00Z", "valor": "coleccion-prueba/modelo-prueba", "fuente": "https://github.com/coleccion-prueba/modelo-prueba"},
+            "licenciaSpdx": {"instante": "2026-12-14T09:00:00Z", "valor": "MIT", "fuente": "https://github.com/coleccion-prueba/modelo-prueba/blob/main/LICENSE"},
+            "bytes": {"valor": 4294967296, "fuente": "https://huggingface.co/coleccion-prueba/modelo-prueba"},
+            "requisitos": ["Python 3.12", "MLX"],
+            "appleSilicon": {"mlx": "si", "llamaCpp": "si"},
+            "vigencia": {"estado": "actual", "evidencia": [{"texto": "Última publicación hace 3 días", "url": "https://huggingface.co/coleccion-prueba/modelo-prueba"}]}
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "44444444-4444-4444-8444-444444444444",
+    "clave": "https://x.com/usuario-prueba/status/104",
+    "coleccion": "Guardados",
+    "raiz": {
+      "usuario": "usuario-prueba",
+      "identificador": "104",
+      "urlCanonica": "https://x.com/usuario-prueba/status/104",
+      "texto": "Probando el modelo de prueba en mi Mac",
+      "fecha": 1796893200,
+      "medios": [],
+      "enlaces": []
+    },
+    "respuestas": [],
+    "procedencia": {
+      "origen": "botonBrida",
+      "capturadaEn": 1797238800,
+      "paginaOrigen": "https://x.com/usuario-prueba/status/104",
+      "versionSelectores": "x-dom-1"
+    },
+    "marcador": {
+      "etiquetas": ["modelo"],
+      "creado": 1797238800,
+      "actualizado": 1797238800,
+      "investigacion": "completa",
+      "integracion": "descargando",
+      "entidades": [
+        {
+          "tipo": "modelo",
+          "nombre": "Modelo de prueba",
+          "canonicalId": "coleccion-prueba/modelo-prueba",
+          "urlsFuente": ["https://huggingface.co/coleccion-prueba/modelo-prueba"],
+          "evidencia": [
+            {"texto": "El modelo de prueba ya está disponible", "url": "https://x.com/usuario-prueba/status/104"}
+          ],
+          "confianza": 0.9,
+          "investigacion": {
+            "repositorio": {"instante": "2026-12-14T09:00:00Z", "valor": "coleccion-prueba/modelo-prueba", "fuente": "https://github.com/coleccion-prueba/modelo-prueba"},
+            "licenciaSpdx": {"instante": "2026-12-14T09:00:00Z", "valor": "MIT", "fuente": "https://github.com/coleccion-prueba/modelo-prueba/blob/main/LICENSE"},
+            "bytes": {"valor": 4294967296, "fuente": "https://huggingface.co/coleccion-prueba/modelo-prueba"},
+            "requisitos": ["Python 3.12", "MLX"],
+            "appleSilicon": {"mlx": "si", "llamaCpp": "si"},
+            "vigencia": {"estado": "actual", "evidencia": [{"texto": "Última publicación hace 3 días", "url": "https://huggingface.co/coleccion-prueba/modelo-prueba"}]}
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "55555555-5555-4555-8555-555555555555",
+    "clave": "https://x.com/usuario-prueba/status/105",
+    "coleccion": "Guardados",
+    "raiz": {
+      "usuario": "usuario-prueba",
+      "identificador": "105",
+      "urlCanonica": "https://x.com/usuario-prueba/status/105",
+      "texto": "Actualización del modelo de prueba",
+      "fecha": 1796893200,
+      "medios": [],
+      "enlaces": []
+    },
+    "respuestas": [],
+    "procedencia": {
+      "origen": "botonBrida",
+      "capturadaEn": 1797238800,
+      "paginaOrigen": "https://x.com/usuario-prueba/status/105",
+      "versionSelectores": "x-dom-1"
+    },
+    "marcador": {
+      "etiquetas": ["modelo"],
+      "creado": 1797238800,
+      "actualizado": 1797238800,
+      "investigacion": "completa",
+      "integracion": "rollback",
+      "entidades": [
+        {
+          "tipo": "modelo",
+          "nombre": "Modelo de prueba",
+          "canonicalId": "coleccion-prueba/modelo-prueba",
+          "urlsFuente": ["https://huggingface.co/coleccion-prueba/modelo-prueba"],
+          "evidencia": [
+            {"texto": "El modelo de prueba ya está disponible", "url": "https://x.com/usuario-prueba/status/105"}
+          ],
+          "confianza": 0.9,
+          "investigacion": {
+            "repositorio": {"instante": "2026-12-14T09:00:00Z", "valor": "coleccion-prueba/modelo-prueba", "fuente": "https://github.com/coleccion-prueba/modelo-prueba"},
+            "licenciaSpdx": {"instante": "2026-12-14T09:00:00Z", "valor": "MIT", "fuente": "https://github.com/coleccion-prueba/modelo-prueba/blob/main/LICENSE"},
+            "bytes": {"valor": 4294967296, "fuente": "https://huggingface.co/coleccion-prueba/modelo-prueba"},
+            "requisitos": ["Python 3.12", "MLX"],
+            "appleSilicon": {"mlx": "si", "llamaCpp": "si"},
+            "vigencia": {"estado": "actual", "evidencia": [{"texto": "Última publicación hace 3 días", "url": "https://huggingface.co/coleccion-prueba/modelo-prueba"}]}
+          }
+        }
+      ]
+    }
+  }
+]

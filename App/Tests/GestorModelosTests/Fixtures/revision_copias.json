@@ -1,0 +1,40 @@
+{
+ "version_contrato": 1,
+ "estado": "ok",
+ "error": null,
+ "copias": [
+  {
+   "id": "7ed503be8d81",
+   "titulo": "Traducir la web al inglés",
+   "estado": "activa",
+   "carpeta": "/tmp/tienda",
+   "subcarpeta": "",
+   "rama": "main",
+   "arbol": "/tmp/estado/agentes/proyectos/59e0bf51365a/copias/7ed503be8d81/arbol",
+   "casa": "/tmp/estado/agentes/proyectos/59e0bf51365a/copias/7ed503be8d81/casa",
+   "creada": 1798219221,
+   "descartada": null,
+   "guardados": [
+    {
+     "n": 0,
+     "cuando": 1798219221,
+     "motivo": "inicio",
+     "titulo": null,
+     "con_repositorio": []
+    }
+   ],
+   "llevadas": [],
+   "por_unir": [],
+   "interrumpida": false,
+   "ocupa": 282624,
+   "en_uso": false
+  }
+ ],
+ "almacenes": [
+  {
+   "almacen": "/tmp/estado/agentes/proyectos/59e0bf51365a",
+   "carpeta": "/tmp/tienda",
+   "ocupa": 208896
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+  "version_contrato": 1,
+  "job_id": "7f1f5176",
+  "tipo": "benchmark",
+  "estado": "completado",
+  "progreso": {
+    "hechos": 4,
+    "total": 4,
+    "unidad": "medidas"
+  },
+  "red": {
+    "usa": false,
+    "proveedores": [],
+    "peticiones_estimadas": 0,
+    "coste_conocido": "local: sin red ni coste de API"
+  },
+  "lee_llavero": false,
+  "propagacion": {
+    "automatizacion": null,
+    "estado": "no_aplica",
+    "destinos": [],
+    "iniciada_por_app": false
+  },
+  "cancelable": false,
+  "error": null,
+  "benchmark": {
+    "modelo": "ternary-bonsai-2.5-27b",
+    "motor": "llamacpp-prism",
+    "medidas": [
+      "ttft",
+      "prefill",
+      "decode",
+      "memoria"
+    ],
+    "perfil": "rapido",
+    "longitudes_prompt": [
+      1024,
+      8192,
+      32768,
+      131072
+    ],
+    "profundidades_generacion": [
+      0,
+      131072,
+      245760
+    ],
+    "concurrente": true
+  },
+  "resultado": {
+    "ttft_s": null,
+    "prefill_tok_s": 279.6,
+    "prefill_por_longitud": {
+      "1024": 589.2,
+      "8192": 559.9,
+      "32768": 473.7,
+      "131072": 279.6
+    },
+    "decode_tok_s": 31.61,
+    "memoria_gib": 16.6,
+    "carga_s": 2.0
+  },
+  "medidas_registradas": [
+    "benchmark",
+    "prefill",
+    "decode-profundidad",
+    "memoria"
+  ],
+  "confirmacion": {
+    "requerida": true,
+    "huella": "50d07a229e759049fb9a680bf99c2f21797cbad5c6f8b59010f74cf9abc3b964",
+    "confirmado": true
+  },
+  "efectos": [
+    "carga temporal del modelo en un puerto de prueba; se descarga al terminar",
+    "se aplaza si hay modelos en uso, si no cabe sin desplazar a otro o (Ollama, Atomic, megakernel) si hay algo cargado",
+    "registro local de la medida en medidas.jsonl"
+  ],
+  "prevision": {
+    "duracion_estimada_s": null,
+    "memoria_estimada_gib": 15.9,
+    "necesita_carga": true,
+    "procedencia": {
+      "duracion": null,
+      "memoria": "guardia de memoria (prever, estimado)",
+      "carga": "arranca su propio servidor en un puerto de prueba"
+    }
+  },
+  "aplazado": null
+}

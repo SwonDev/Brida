@@ -1,0 +1,1 @@
+{"version_contrato": 1, "ambito": "papelera", "elementos": [], "total": 0, "siguiente_cursor": null, "facetas": {"tipos": {}, "motores": {}, "modelos": [], "loras": [], "fechas": {"desde": null, "hasta": null}}, "papelera_disponible": true, "red": {"usa": false}, "lee_llavero": false, "error": null}

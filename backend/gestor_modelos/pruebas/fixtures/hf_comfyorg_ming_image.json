@@ -1,0 +1,232 @@
+{
+ "id": "Comfy-Org/Ming-Image",
+ "sha": "6d403d8d73dcad7de33d60c856ceeb1e6a90e591",
+ "siblings": [
+  {
+   "rfilename": ".gitattributes",
+   "blobId": "20e4361b624c0d1647b538235602ee4ac9c820b2",
+   "size": 1610
+  },
+  {
+   "rfilename": "README.md",
+   "blobId": "11bc22844a355a0d124c0cdff8c324be08879ed7",
+   "size": 3530
+  },
+  {
+   "rfilename": "diffusion_models/ming_image_0.1_design_bf16.safetensors",
+   "blobId": "d72bd533eab82675ba4b10ce5501ed00b4e4d387",
+   "size": 12309858664,
+   "lfs": {
+    "sha256": "8781c6fc679f1812ad318cc7fd84c4d05a23b3571b9a7efeff73a92054ef4659",
+    "size": 12309858664,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "diffusion_models/ming_image_0.1_design_int8_convrot.safetensors",
+   "blobId": "15954698487991628828691f3c2557ffc04663f2",
+   "size": 6175239953,
+   "lfs": {
+    "sha256": "0d3f5bcc6d2cb830578ea6d0925b30b9fb66058bcb651cc8633e60760dceb1d0",
+    "size": 6175239953,
+    "pointerSize": 135
+   }
+  },
+  {
+   "rfilename": "diffusion_models/ming_image_0.1_design_layer_bf16.safetensors",
+   "blobId": "bd32820deb38e4232929bf6ddae58945d88c3e8b",
+   "size": 12309874192,
+   "lfs": {
+    "sha256": "31c588e279f0dd461d3366ae7e21b4a0f6926fbc8b5a1f6580ab899a761be34a",
+    "size": 12309874192,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "diffusion_models/ming_image_0.1_design_layer_int8_convrot.safetensors",
+   "blobId": "5aa1c6d712e39b51d14d12a8cda3c0da8148dfa1",
+   "size": 6175255481,
+   "lfs": {
+    "sha256": "ef3f306c7981ac477f1fc28693144338ea35fb3f17cb0954c570553f53727a92",
+    "size": 6175255481,
+    "pointerSize": 135
+   }
+  },
+  {
+   "rfilename": "diffusion_models/ming_image_0.2_design_bf16.safetensors",
+   "blobId": "7c638774fa2046eb6e00a8f31e5dc17abf68a53d",
+   "size": 12309858664,
+   "lfs": {
+    "sha256": "a1c168101f77348673a22106e81c5e3247a14035c1ce4f90a166af394fcabb03",
+    "size": 12309858664,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "diffusion_models/ming_image_0.2_design_int8_convrot.safetensors",
+   "blobId": "05d23cdb04ed7027b0f3f81f88722b156a814e6e",
+   "size": 6175239953,
+   "lfs": {
+    "sha256": "40732a86d99e47df8decc99acdee45ee42fd5d7ea6d3c70d5b6d40ec999a55a1",
+    "size": 6175239953,
+    "pointerSize": 135
+   }
+  },
+  {
+   "rfilename": "diffusion_models/ming_image_0.2_design_layer_bf16.safetensors",
+   "blobId": "88c1063f8369731f548d23a3eea00463d729df98",
+   "size": 12309874192,
+   "lfs": {
+    "sha256": "bc34dde58843b8c43e2969b79ce6178a4c21472494a05db6912dfc252b381113",
+    "size": 12309874192,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "diffusion_models/ming_image_0.2_design_layer_int8_convrot.safetensors",
+   "blobId": "3bff9a42c009e38d8c846a497004f26bf83aeeab",
+   "size": 6175255481,
+   "lfs": {
+    "sha256": "b5fab38660e0350634a199a04f39b019ec5fe0d134b60934a3541bf28dd5b86f",
+    "size": 6175255481,
+    "pointerSize": 135
+   }
+  },
+  {
+   "rfilename": "text_encoders/ming_image_0.1_ling_mini_2.0_bf16.safetensors",
+   "blobId": "af7582031e8223f2c441958200770be918d70bc2",
+   "size": 36677768245,
+   "lfs": {
+    "sha256": "7eccad21934f2e6d9103b5c589a448082e89f7b5b73a6b9c6d0332be7de26c1e",
+    "size": 36677768245,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "text_encoders/ming_image_0.1_ling_mini_2.0_int8_convrot.safetensors",
+   "blobId": "f3ee4d9bd58dc49a8353ddba2dee2731032ef1b1",
+   "size": 19507670525,
+   "lfs": {
+    "sha256": "9d9f31cfce37c24ae1589287f5c33bd9dda80e14ddf773b5e17a0bb69c8cc4b1",
+    "size": 19507670525,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "text_encoders/ming_image_0.1_ling_mini_2.0_layer_bf16.safetensors",
+   "blobId": "1ee86a784994171e95542ffbee3f253bd017ee11",
+   "size": 36677768245,
+   "lfs": {
+    "sha256": "09c1474738712b275fc0ed4e77f534196fe6ed676655428c865b552b48cf157a",
+    "size": 36677768245,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "text_encoders/ming_image_0.1_ling_mini_2.0_layer_int8_convrot.safetensors",
+   "blobId": "6efde6169c1a60c3731f84f60ee48fdcfcb9ca9a",
+   "size": 19507670525,
+   "lfs": {
+    "sha256": "086324b766a04844dc918866e48e40b5cede499d869ac3fa05ceaa87ad7c6850",
+    "size": 19507670525,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "text_encoders/ming_image_0.1_ling_mini_2.0_w4a8.safetensors",
+   "blobId": "fd61d7e0104bdbe89cd0824e5203202f2fce7d46",
+   "size": 12813574339,
+   "lfs": {
+    "sha256": "91de4cd0718bec1452b74ff3b0df0dfde280493dab384f0eb4007c18bf932ccd",
+    "size": 12813574339,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "text_encoders/ming_image_0.2_ling_mini_2.0_int8_convrot.safetensors",
+   "blobId": "7f05967a4c6a3a35c2428d652e24795a52acb915",
+   "size": 19507670525,
+   "lfs": {
+    "sha256": "ea4403f8b20a46585273e277ea3ce505e0b96469e0b6ff3e9884654691fd9310",
+    "size": 19507670525,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "text_encoders/ming_image_0.2_ling_mini_2.0_layer_bf16.safetensors",
+   "blobId": "91c6c51f0dc12d49664f95d97fa04aa209214ac1",
+   "size": 36677768245,
+   "lfs": {
+    "sha256": "8abba0b3525ee78c01cd04c9158f2d0266128ca13e1830d0c4e3f56e7d1c8559",
+    "size": 36677768245,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "text_encoders/ming_image_0.2_ling_mini_2.0_layer_int8_convrot.safetensors",
+   "blobId": "707fc1053048094ce4acf60621abb36b3a1c64b6",
+   "size": 19507670525,
+   "lfs": {
+    "sha256": "7fa50b3b2eafc0013a0d5eeade692007f841218c751893c0944f9f318253edca",
+    "size": 19507670525,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "text_encoders/ming_image_0.2_ling_mini_2.0_layer_w4a8.safetensors",
+   "blobId": "626f977fd1de59e1af580159da6d98ed5dada5de",
+   "size": 12813574339,
+   "lfs": {
+    "sha256": "9a150919e3066f65d6612a46c501980c7c248e80f1c08859030fec9092e436f6",
+    "size": 12813574339,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "text_encoders/ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+   "blobId": "17d21eb5d8f11f5aafa668e03db89199cba6b68c",
+   "size": 12813574339,
+   "lfs": {
+    "sha256": "568f398909e5333877f8eae6167f97550541b6b568cf130da7b6900083c20cb0",
+    "size": 12813574339,
+    "pointerSize": 136
+   }
+  },
+  {
+   "rfilename": "vae/ming_image_vae_bf16.safetensors",
+   "blobId": "fd856311c3ff1d3296ca9fd7cba66779b5a6b047",
+   "size": 253816696,
+   "lfs": {
+    "sha256": "7f5bed402dc8c77dc2e0ab1929a85d4df433b7cf7b599dfa8c353da98db0b90a",
+    "size": 253816696,
+    "pointerSize": 134
+   }
+  }
+ ],
+ "tags": [
+  "diffusion-single-file",
+  "comfyui",
+  "base_model:inclusionAI/Ming-Image-0.1-Design",
+  "base_model:finetune:inclusionAI/Ming-Image-0.1-Design",
+  "license:mit",
+  "region:us"
+ ],
+ "pipeline_tag": null,
+ "library_name": "diffusion-single-file",
+ "gated": false,
+ "downloads": 503344,
+ "likes": 129,
+ "lastModified": "2026-12-02T19:05:08.000Z",
+ "cardData": {
+  "license": "mit",
+  "tags": [
+   "comfyui",
+   "diffusion-single-file"
+  ],
+  "base_model": [
+   "inclusionAI/Ming-Image-0.1-Design",
+   "inclusionAI/Ming-Image-0.1-Design-Layer"
+  ]
+ },
+ "config": {}
+}

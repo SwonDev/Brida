@@ -1,0 +1,28 @@
+{
+  "version_contrato": 1,
+  "estado": "preparado",
+  "tipo": "calibrar_memoria",
+  "job_id": null,
+  "modelo": "qwen2.5-0.5b-instruct",
+  "motor": "mlx-serve",
+  "contextos": [
+    8192,
+    16384,
+    32768
+  ],
+  "efectos": [
+    "carga qwen2.5-0.5b-instruct temporalmente en un servidor de prueba, una vez por contexto (8192, 16384, 32768); hasta ~3,0 GiB",
+    "nunca desplaza ni corta a nadie: si un contexto no cabe, se omite",
+    "mide la huella del proceso tras cargar y su pico al generar 256 tokens con un relleno de hasta 4096 tokens"
+  ],
+  "confirmacion": {
+    "requerida": true,
+    "huella": "sha256:77c8cce0998b3ba552923c0019e040323ae8e9dcaeb6fa221a633b40bd5845cb",
+    "confirmado": false
+  },
+  "red": {
+    "usa": false
+  },
+  "lee_llavero": false,
+  "error": null
+}

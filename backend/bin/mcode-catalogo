@@ -1,0 +1,1231 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Genera el catálogo de modelos locales que mcode-servidor sabe arrancar.
+
+Por qué existe: mcode tiene que poder ofrecer «todos los modelos del Mac, los de
+ahora y los que vengan» sin depender de Hermes ni de Bionic. Ese catálogo no se
+puede adivinar desde los nombres de fichero — hay que saber qué GGUF es el modelo,
+cuál es su proyector de visión, cuál es un borrador, y con qué binario arranca
+cada uno. Esa información ya está medida y escrita en tres sitios:
+
+  1. `~/.hermes/models.d/*.json`  — los perfiles ya calibrados en este Mac
+     (contexto, sampling, `spec_draft_n_max: 2` para el DSpark…). **Leerlos no es
+     depender de Hermes**: no se ejecuta nada suyo, se leen ficheros.
+  2. `<biblioteca>/models/`      — el escaneo, para lo que no tenga perfil (la raíz la resuelve
+                                    `gestor_modelos.rutas.carpeta_models()`, única fuente).
+  3. Overrides a mano            — gana siempre.
+
+Lo que NO es un modelo de chat, y por qué se descarta:
+
+  · bajo `dspark/`, o con `dspark`/`draft` en el nombre  → es un borrador
+  · con `mmproj` en el nombre                            → proyector de visión
+  · `flux*`, `ideogram*`, `*TTS*`, `loras`               → difusión o voz
+  · `embed`, `encoder`                                   → embeddings
+  · un directorio sin pesos utilizables                   → nada que arrancar
+
+Uso:
+    mcode-catalogo              regenera ~/.minimax/modelos-locales.json
+    mcode-catalogo --ver        lo enseña sin escribir
+"""
+
+from __future__ import annotations
+
+import copy
+import functools
+import json
+import os
+import re
+import sys
+
+sys.dont_write_bytecode = True   # un .pyc dentro de Brida.app invalida su firma
+
+H = os.path.expanduser("~")
+
+
+def _biblioteca() -> str:
+    """El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+    `GESTOR_LIB` manda: borradores y pruebas aíslan el paquete con ella."""
+    propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.environ.get("GESTOR_LIB"):
+        return os.environ["GESTOR_LIB"]
+    return propia if os.path.isdir(os.path.join(propia, "gestor_modelos")) else os.path.expanduser("~/.local/lib")
+
+
+LIB = _biblioteca()
+sys.path.insert(0, LIB)
+from gestor_modelos.argumentos import revisar  # noqa: E402
+from gestor_modelos import motores as registro_motores  # noqa: E402
+from gestor_modelos import bibliotecas  # noqa: E402
+from gestor_modelos import rutas as rutas_gestor  # noqa: E402
+from gestor_modelos import hardware as hardware_gestor  # noqa: E402
+from gestor_modelos import lanzador_mtplx  # noqa: E402
+from gestor_modelos import motores_desinstalados, pesos_estado, prueba_vision  # noqa: E402
+try:  # Motor externo de última prioridad (opcional en copias antiguas)
+    from gestor_modelos import lmstudio as lmstudio_externo  # noqa: E402
+except ImportError:  # pragma: no cover - instalación anterior a la unidad
+    lmstudio_externo = None
+
+
+def _raiz_de_modelos() -> str:
+    """Carpeta `models/` de la biblioteca: la resuelve SOLO `rutas.carpeta_models()`.
+
+    `MODELOS_LOCALES`, si viene del entorno de launchd, se acepta solo cuando coincide con esa raíz; así
+    un entorno heredado de una biblioteca anterior no hace que el catálogo escanee otro sitio.
+    """
+    raiz = rutas_gestor.carpeta_models()
+    del_entorno = os.environ.get("MODELOS_LOCALES")
+    if del_entorno and os.path.abspath(os.path.expanduser(del_entorno)) != os.path.abspath(raiz):
+        print(f"mcode-catalogo: aviso: MODELOS_LOCALES ({del_entorno}) no es la raíz de la biblioteca "
+              f"({raiz}); se usa la de la biblioteca", file=sys.stderr)
+    return raiz
+
+
+MODELOS = _raiz_de_modelos()
+# Rutas que no respondieron (almacenamiento de red caído o colgado) en esta pasada. De sus modelos no se sabe nada nuevo:
+# conservan la entrada y el nombre que tenían (`entradas_sin_respuesta`) y el resto del catálogo se rehace.
+SIN_RESPUESTA: list[str] = []
+
+
+def no_responde(ruta: str) -> bool:
+    """¿Mirar `ruta` obligaría a tocar un almacenamiento que no responde? Lo anota en SIN_RESPUESTA."""
+    try:
+        from gestor_modelos.almacenamiento_config import inaccesible
+    except ImportError:   # copia anterior del backend: sin la primitiva, la comprobación de siempre
+        return False
+    if inaccesible(ruta):
+        SIN_RESPUESTA.append(ruta)
+        return True
+    return False
+PERFILES = f"{H}/.hermes/models.d"
+# Las pruebas del gestor (GESTOR_PRUEBA, ver ~/.local/lib/gestor_modelos/rutas.py) generan un catálogo
+# aislado: escribir el overrides real dispararía la sincronización con todos los harnesses y el segundo equipo.
+SALIDA = os.environ.get("MODELOS_CATALOGO_SALIDA") or f"{H}/.minimax/modelos-locales.json"
+OVERRIDES = os.environ.get("MODELOS_OVERRIDES") or rutas_gestor.OVERRIDES
+SERVICIOS = os.environ.get("MODELOS_SERVICIOS") or f"{H}/.config/modelos-locales/servicios.json"
+
+# El Bonsai es el único que no arranca con el llama.cpp de Homebrew: sus pesos usan
+# el enum de tensor 142 y `prism.hadamard.*`, que el estándar rechaza con un error
+# opaco. Se marca `requiere_fork` y el gestor se niega a arrancarlo con el otro.
+#
+# Rutas por el enlace `actual`, nunca por versión: `runtimes-locales` lo mueve a la
+# versión nueva sólo cuando ha pasado sus comprobaciones, y deja `anterior` para que
+# el gestor vuelva a ella si la nueva no arrancara.
+FORK_PRISM = f"{H}/AI/runtimes/llamacpp-prism/actual/llama-server"
+# El resto de GGUF van con el llama.cpp oficial que mantiene `runtimes-locales`
+# (builds de ggml-org, al día y con `anterior`). La de Homebrew se quedaba semanas
+# atrás y no permite volver a la previa: queda como ÚLTIMO respaldo. Hermes sigue
+# usando la de Homebrew por su cuenta; no se toca.
+LLAMA_OFICIAL = f"{H}/AI/runtimes/llamacpp/actual/llama-server"
+LLAMA_HOMEBREW = "/opt/homebrew/bin/llama-server"
+
+# El runtime preferido para el Bonsai 2 27B es su pack MLX servido con mlx-serve.
+# Medido en este Mac con el mismo prompt agéntico: prefill 304 frente a ~203 tok/s,
+# decode 31 frente a ~14 tok/s a 28k de contexto, y el segundo turno en <1 s por su
+# caché de prefijo en SSD. El GGUF sobre el fork queda de RESPALDO: el gestor lo usa
+# solo si mlx-serve no arranca.
+MLX_SERVE = f"{H}/AI/runtimes/mlx-serve/actual/mlx-serve"
+# mlx-serve toma el id del modelo del NOMBRE de la carpeta que recibe. Un enlace con
+# el id del catálogo hace que sirva `bonsai2-27b` tal cual, sin reescribir peticiones.
+ENLACES_MLX = f"{H}/.minimax/modelos-mlx"
+
+# Contexto de la variante MLX del Bonsai (`bonsai2-27b-mlx`). Su KV va en bf16 (64 KiB/token: 16 capas con KV,
+# 4 kv-heads, head_dim 256) y crece con la conversación: a 65.536 son 4 GiB, que con
+# los 8,3 GiB de pesos+MTP y el andamiaje dejan el wired total en ~17 GiB con el
+# contexto lleno. A 131.072 serían 8 GiB de KV y ~21 GiB: demasiado cerca de los
+# 22,4 GiB de los cuatro kernel panics. La KV en 8 bits no compensa: medido, el
+# decode baja de 32 a 15,6 tok/s.
+CONTEXTO_MLX_SERVE = 65536
+KV_KIB_MLX_SERVE = 64
+# El GGUF reserva TODA su KV al arrancar (q4_0). Medido, de uno en uno:
+#   PQ2_0  a 131.072 → pico de wired 13,96 GiB · decode 20,8 tok/s (13,8 a 28k de contexto)
+#   PTQ1_0 a 131.072 → pico 13,40 GiB · decode 16,3 tok/s  (mismos pesos, otro empaquetado)
+#   PQ2_0  a 262.144 → 17,1 GiB en reposo y, con apps abiertas, swap y la mitad de velocidad
+# 131.072 con PQ2_0 es el equilibrio: holgado frente al techo de 19,5 GiB del gestor y
+# a 8 GiB de los 22,4 de los kernel panics.
+CONTEXTO_MAX_GGUF = {"bonsai2-27b": 131072}
+
+# Argumentos que recomienda el fabricante y que no vienen en el perfil de Hermes.
+# Bonsai 2 27B: `--image-min-tokens 1024` es el arreglo que da PrismML a los malos
+# resultados de «señalar el objeto» con imágenes pequeñas (KNOWN_ISSUES, Vision).
+ARGS_EXTRA_GGUF = {"bonsai2-27b": ["--image-min-tokens", "1024"]}
+
+# Valores del perfil de Hermes que no sirven al gestor. `--cache-ram` es la caché de
+# prompts en RAM (memoria normal, NO wired): con una sola ranura, cualquier petición
+# corta (el título de la sesión en omp) desaloja el prompt del turno, y el siguiente
+# turno tiene que volver a procesarlo entero. En el Bonsai cada entrada cuesta al
+# menos ~450 MiB (arquitectura híbrida: guarda estado recurrente) y el prompt de omp
+# (~29k tokens) ocupa 1,26 GiB: con 1536 MiB no caben los dos y el siguiente mensaje
+# tardaba 130 s en vez de segundos (medido).
+OCULTOS = {"lfm2.5-8b-a1b-mlx"}
+
+# Tope de RAZONAMIENTO por respuesta (no de salida): una red de seguridad para todos los harness
+# que usan el gestor. El MiMo entró en bucle razonando («I've been going back and forth…») y, con
+# la salida máxima igual al contexto (262k), podía pasarse horas. Al agotarse, llama-server cierra
+# el bloque de razonamiento con el mensaje y el modelo pasa a responder: el espacio para la
+# respuesta (ficheros grandes) no se toca. 16.384 cubre de sobra el `xhigh` del Bonsai (~10k en el
+# peor caso medido). Un harness puede pedir menos por petición (`thinking_budget_tokens`); hoy
+# ninguno lo hace: todos usan este.
+PRESUPUESTO_RAZONAMIENTO = "16384"
+
+# Cuándo compactan los harness (mcode, omp, gentle-shell) con un modelo local, y con qué
+# ventana trabajan. Decisión: el mismo punto en los tres y para todos los locales. Motivo
+# medido: en una sesión larga de gentle-shell, MiMo (262k) llegó a 211k sin compactar y
+# desde ~145k confundía ficheros e inventaba texto. 98.304 es donde mcode ya compactaba
+# los modelos de 131k, queda muy por debajo de ese punto y deja ~60k de trabajo sobre los
+# prompts base (23-35k). El SERVIDOR sigue sirviendo el contexto completo del modelo
+# (`contexto`): esto solo decide lo que usa cada harness.
+COMPACTAR_EN = 98304
+VENTANA_HARNESS = 131072
+MENSAJE_PRESUPUESTO = "I have reasoned enough. Now I will act on what I have: answer or call the next tool."
+
+ARGS_VALOR_GGUF = {ident: {"--cache-ram": "4096",
+                           "--reasoning-budget": PRESUPUESTO_RAZONAMIENTO,
+                           "--reasoning-budget-message": MENSAJE_PRESUPUESTO} for ident in
+                   ("bonsai2-27b", "ornith-1.5-9b", "mimo-v2.6-9b", "qwen3.6-35b-a3b-uncensored", "lfm2.5-8b-a1b")}
+
+# Ranuras con la KV UNIFICADA: una sola reserva de `contexto` tokens que comparten
+# todas (no se parte el contexto, que es por lo que antes se forzaba 1 ranura). Con
+# una sola ranura, cada petición auxiliar de omp (título, resumen de una búsqueda
+# web…) machacaba el contexto del turno y el paso siguiente del agente reprocesaba
+# ~40k tokens (2-3 min por paso, medido). Con 3, lo auxiliar va a otra ranura y el
+# contexto principal se queda donde está. Coste: el estado recurrente de las capas
+# lineales del modelo híbrido por ranura (decenas de MiB).
+RANURAS_GGUF = {"bonsai2-27b": 3, "ornith-1.5-9b": 3, "mimo-v2.6-9b": 3,
+                "qwen3.6-35b-a3b-uncensored": 3, "lfm2.5-8b-a1b": 3}
+# Lo que se pasa siempre a mlx-serve. La caché en SSD es lo que hace útil el modelo
+# en un harness: sin ella, en 24 GB la caché de RAM se recorta a 0-335 MB y cada turno
+# reprocesa el prompt entero (38-51 s a 12k tokens, medido).
+#
+# La reserva para macOS se deja en SU valor por defecto (un octavo de la RAM, 3 GiB
+# aquí). Se probó a subirla a 4 y mlx-serve empezó a rechazar prompts de ~19k tokens
+# con Brave y ChatGPT abiertos («requires ~3300MB … only ~2493MB available»). Su
+# admisión ya es conservadora por diseño: planifica sobre la RAM libre de verdad y
+# rechaza antes que desbordar. Cuando rechaza por memoria, el gestor pasa solo al
+# GGUF de respaldo y reintenta, así que el harness no ve el error.
+ARGS_MLX_SERVE = ["--prefix-cache-disk", "8GB"]
+
+# Directorios que no son modelos de chat. Se comparan en minúsculas contra el
+# nombre de la carpeta.
+NO_SON_CHAT = ("flux", "ideogram", "tts", "whisper", "loras", "embed")
+
+# Familias con ventana de contexto conocida, para cuando no hay perfil. El orden
+# importa: se aplica la primera que encaje.
+CONTEXTOS_CONOCIDOS = {
+    "lfm2.5-8b-a1b": 128000,
+    "bonsai": 262144,
+    "qwen3.6-35b": 131072,
+    "ornith": 131072,
+    "mimo-v2.6": 262144,
+}
+CONTEXTO_POR_DEFECTO = 32768
+
+# KiB de caché KV por token. **No es un dato de ficha: está medido en este Mac.**
+# Sale de las capas que guardan KV de verdad, que en los modelos híbridos son unas
+# pocas: el LFM2.5 tiene 18 convolucionales y solo 6 con atención, y los Qwen3.x
+# llevan `full_attention_interval: 4` (una de cada cuatro). Suponer que todas las
+# capas guardan KV da cifras absurdas — 192 KiB/token en el LFM — y llevaría a
+# recortar contextos que caben de sobra.
+#
+# El gestor los usa para saber cuánta RAM pedirá un modelo ANTES de arrancarlo y
+# negarse si no cabe, en vez de descubrirlo con un kernel panic.
+KV_KIB_POR_TOKEN = {
+    "lfm2.5": 12,
+    "ornith": 17,   # con la KV en q8_0 (AJUSTES_GGUF_FORZADOS); en f16 eran 32
+    "qwen3.6": 20,
+    "bonsai": 21,
+    # MiMo V2.6 9B con KV q8_0: 8 capas de atención × 2 × 4 cabezas × 256 × ~1,06 B.
+    "mimo-v2.6": 17,
+}
+KV_KIB_POR_DEFECTO = 32   # conservador para un modelo desconocido
+
+# Arquitecturas GGUF cuyo metadato de intervalo de atención conocemos.
+_ARQ_ATENCION = ("block_count", "attention.head_count", "attention.head_count_kv",
+                 "attention.key_length", "attention.value_length",
+                 "full_attention_interval", "attention.sliding_window",
+                 "embedding_length")
+
+
+def _cabecera_gguf(ruta: str) -> dict:
+    """Los metadatos de un GGUF, sin dependencias.
+
+    Solo hace falta la cabecera: se lee el bloque de clave-valor y se para. En un
+    fichero de 9 GB son unos milisegundos, así que se puede hacer en cada arranque.
+    """
+    import struct
+
+    def cadena(fh):
+        n = struct.unpack("<Q", fh.read(8))[0]
+        return fh.read(n).decode("utf-8", "replace")
+
+    def valor(fh, t):
+        # Tipos de valor de la especificación GGUF (ggml/docs/gguf.md): 10 UINT64, 11 INT64 y 12 FLOAT64. Hasta aquí 10
+        # era un «mapa» (no existe en GGUF): con una clave UINT64 la lectura se desalineaba y fallaba con un tipo
+        # absurdo (Qwen3.8-Flash-Next-GSQ-RCO de ISTA-DASLab, «tipo GGUF desconocido: 3943618441»).
+        simples = {0: "<B", 1: "<b", 2: "<H", 3: "<h", 4: "<I", 5: "<i",
+                   6: "<f", 7: "<?", 10: "<Q", 11: "<q", 12: "<d"}
+        if t in simples:
+            return struct.unpack(simples[t], fh.read(struct.calcsize(simples[t])))[0]
+        if t == 8:
+            return cadena(fh)
+        if t == 9:
+            et, n = struct.unpack("<IQ", fh.read(12))
+            return [valor(fh, et) for _ in range(n)]
+        raise ValueError(f"tipo GGUF desconocido: {t}")
+
+    with open(ruta, "rb") as fh:
+        if fh.read(4) != b"GGUF":
+            return {}
+        _, _, n_kv = struct.unpack("<IQQ", fh.read(20))
+        meta = {}
+        for _ in range(n_kv):
+            clave = cadena(fh)
+            meta[clave] = valor(fh, struct.unpack("<I", fh.read(4))[0])
+    return meta
+
+
+def _escalar(v, defecto=None):
+    """Los metadatos pueden venir por capa (lista); interesa el mayor."""
+    if isinstance(v, list):
+        return max(v) if v else defecto
+    return defecto if v is None else v
+
+
+def kv_por_token_de(ident: str, pesos: str | None) -> tuple[int, str]:
+    """KiB de caché KV por token, y de dónde sale el número.
+
+    Tres fuentes, de más fiable a menos:
+
+      1. La tabla de arriba — **medida en este Mac**, es la que manda.
+      2. La cabecera del GGUF — para modelos nuevos, que es cuando más falta hace:
+         la guardia tiene que saberlo ANTES del primer arranque, porque si el
+         primero es el que no cabe, la medición no llega a tiempo. Calcula con KV
+         f16, así que es una **cota superior**: sobreestimar niega un arranque que
+         cabría (molesto), subestimar provoca un kernel panic (grave).
+      3. El defecto, si nada de lo anterior funciona.
+
+    Ojo con las arquitecturas híbridas: `full_attention_interval: 4` significa que
+    solo una de cada cuatro capas guarda KV. Suponer que lo hacen todas — que es el
+    error que tiene apuntado una nota vieja para el Qwen3.6, 80 KiB/token en vez de
+    20 — da cifras que no caben en ningún Mac.
+    """
+    for clave, valor in KV_KIB_POR_TOKEN.items():
+        if clave in ident:
+            return valor, "tabla"
+    if not pesos or not os.path.isfile(pesos):
+        return KV_KIB_POR_DEFECTO, "defecto"
+    try:
+        meta = _cabecera_gguf(pesos)
+        arq = meta.get("general.architecture", "")
+        pre = f"{arq}."
+        capas = _escalar(meta.get(pre + "block_count"), 0)
+        heads = _escalar(meta.get(pre + "attention.head_count"), 1)
+        kv_heads = _escalar(meta.get(pre + "attention.head_count_kv"), heads)
+        klen = (_escalar(meta.get(pre + "attention.key_length"))
+                or _escalar(meta.get(pre + "embedding_length"), 0) // max(heads, 1))
+        vlen = _escalar(meta.get(pre + "attention.value_length"), klen)
+        intervalo = _escalar(meta.get(pre + "full_attention_interval"))
+        if intervalo and intervalo > 1:
+            con_kv = sum(1 for i in range(capas) if (i + 1) % intervalo == 0)
+        else:
+            con_kv = capas      # cota superior: aquí no se sabe si hay conv o SSM
+        if not con_kv or not kv_heads or not klen:
+            return KV_KIB_POR_DEFECTO, "defecto"
+        kib = 2 * con_kv * kv_heads * ((klen + vlen) / 2) * 2 / 1024   # K+V, f16
+        return round(kib), "cabecera"
+    except Exception:
+        return KV_KIB_POR_DEFECTO, "defecto"
+
+# Sampling para modelos que no tienen perfil de Hermes. Sale de la ficha del
+# fabricante; mcode es un asistente de código, así que se usa la receta de coding
+# cuando el modelo trae varias (el Ornith trae una general y una de código).
+SAMPLING_CONOCIDO = {
+    "ornith": {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0,
+               "presence_penalty": 0.0, "repetition_penalty": 1.0},
+    # generation_config.json oficial de XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B.
+    "mimo": {"temperature": 0.6, "top_p": 0.95, "top_k": 20},
+}
+
+# GGUF sin perfil de Hermes que necesitan caché KV cuantizada para su contexto
+# completo. MiMo V2.6 9B (Qwen3.5 híbrido: 8 capas de atención completa × 4 cabezas
+# KV × 256): a 262.144 tokens la KV en f16 serían 8 GiB; en q8_0, ~4,25 GiB. La V
+# cuantizada exige flash attention.
+AJUSTES_GGUF = {
+    "mimo-v2.6-9b": {"cache_type_k": "q8_0", "cache_type_v": "q8_0", "flash_attn": "on"},
+}
+# Ajustes que MANDAN sobre el perfil de Hermes (el perfil sigue igual para Hermes).
+# Ornith 1.5 9B: con la KV en f16 cargaba en 17,5 GiB de wired total, el que menos
+# margen dejaba; en q8_0 la KV pasa de 4 a ~2,1 GiB sin pérdida apreciable.
+AJUSTES_GGUF_FORZADOS = {
+    "ornith-1.5-9b": {"cache_type_k": "q8_0", "cache_type_v": "q8_0", "flash_attn": "on"},
+}
+
+# Nombres que el usuario ya conoce, para no renombrarle los modelos. Sin esto, el
+# Bonsai saldría como `ternary-bonsai-2-27b` cuando su script y su alias llevan
+# `bonsai2-27b` desde siempre.
+IDS_CONOCIDOS = {
+    "ternary-bonsai-2-27b-guf": "bonsai2-27b",
+    "ternary-bonsai-2-27b": "bonsai2-27b",
+    "qwen3.6-35b-a3b-uncensored": "qwen3.6-35b-a3b-uncensored",
+    "mimo-v2.6-distill-qwen-9b": "mimo-v2.6-9b",
+}
+
+# Cuantización preferida por modelo, cuando hay varias y no hay perfil que decida.
+# Sale de los lanzadores ya escritos: `bonsai2-server.sh` usa pq2 por defecto
+# («más rápido, mejor prefill»), y el ptq1 queda como alternativa a mano.
+CUANT_PREFERIDA = {
+    "bonsai": "PQ2_0",
+}
+
+
+def es_borrador(nombre: str, ruta: str) -> bool:
+    return "dspark" in nombre.lower() or "draft" in nombre.lower() or "/dspark/" in ruta
+
+
+def es_mmproj(nombre: str) -> bool:
+    return "mmproj" in nombre.lower()
+
+
+def no_es_chat(nombre: str) -> bool:
+    n = nombre.lower()
+    return any(x in n for x in NO_SON_CHAT)
+
+
+def leer_perfiles() -> dict:
+    """id → perfil, de los JSON que Hermes ya tiene calibrados."""
+    salida = {}
+    for f in sorted(os.listdir(PERFILES)) if os.path.isdir(PERFILES) else []:
+        if not f.endswith(".json") or f.endswith(".bak"):
+            continue
+        try:
+            d = json.load(open(f"{PERFILES}/{f}", encoding="utf-8"))
+        except Exception:
+            continue
+        if d.get("id"):
+            salida[d["id"]] = d
+    return salida
+
+
+def contexto_de(ident: str, perfil: dict | None) -> int:
+    """El contexto COMPLETO del modelo, no el reparto de Hermes.
+
+    Los perfiles de `~/.hermes/models.d/` traen `parallel_slots: 2`, así que su
+    `hermes_context_length` es la mitad de la ventana. Hermes sirve a varios
+    clientes a la vez (gateway, Telegram, panel); **mcode sirve a uno**: tú
+    escribiendo. Por eso aquí se usa `context_length` entero y el gestor arranca
+    con un solo slot — partir la ventana en dos no daría ninguna ventaja y te
+    dejaría la mitad del contexto sin usar.
+
+    Ojo: esto NO toca los perfiles de Hermes, que siguen con sus 2 slots. Son
+    casos de uso distintos y cada uno lleva su cuenta.
+    """
+    if perfil and perfil.get("context_length"):
+        return perfil["context_length"]
+    n = ident.lower()
+    for clave, valor in CONTEXTOS_CONOCIDOS.items():
+        if clave in n:
+            return valor
+    return CONTEXTO_POR_DEFECTO
+
+
+def con_enlaces_sin_respuesta(carpeta: str) -> bool:
+    """¿Algo de `carpeta` es un enlace a un almacenamiento que no responde? Se mira antes de abrir nada: leer uno solo
+    de sus archivos dejaría la pasada esperando."""
+    for raiz, subcarpetas, ficheros in os.walk(carpeta):
+        for nombre in (*subcarpetas, *ficheros):
+            ruta = os.path.join(raiz, nombre)
+            if os.path.islink(ruta) and no_responde(ruta):
+                return True
+    return False
+
+
+def entradas_de_models() -> list[tuple[str, str]]:
+    """(nombre, carpeta) de lo que se puede mirar en `models/`: el de la biblioteca y el de las que se quedaron en otro
+    disco. Con el mismo nombre en dos vale la primera, aunque no responda: su entrada del catálogo se conserva. Quedan
+    fuera las que son un enlace a un almacenamiento que no responde o tienen alguno dentro."""
+    vistas, entradas = set(), []
+    for raiz in (MODELOS, *(b.models for b in bibliotecas.anteriores())):
+        if no_responde(raiz) or not os.path.isdir(raiz):
+            continue
+        for entrada in sorted(os.listdir(raiz)):
+            carpeta = f"{raiz}/{entrada}"
+            if entrada in vistas:
+                continue
+            vistas.add(entrada)
+            if not (os.path.islink(carpeta) and no_responde(carpeta)) and not con_enlaces_sin_respuesta(carpeta):
+                entradas.append((entrada, carpeta))
+    return entradas
+
+
+def publicable(ruta: str) -> bool:
+    """Si el escaneo anuncia ese modelo: entero, o en un sitio que ahora no se deja leer. Uno que ya estaba publicado sigue aunque
+    le falte algo o se haya dañado: quitarlo sin más escondería lo que ha pasado, y su ficha ofrece repararlo."""
+    return pesos_estado.modelo(ruta) in (pesos_estado.INSTALADO, pesos_estado.NO_SE_SABE) or ruta in _publicados()
+
+
+@functools.cache
+def _publicados() -> frozenset[str]:
+    return frozenset(e[c] for e in catalogo_anterior()[0].values() for c in ("pesos", "ruta") if isinstance(e.get(c), str))
+
+
+def escanear_gguf(carpetas: list[tuple[str, str]] | None = None) -> dict:
+    """directorio → {pesos, mmproj, borradores[]} de los GGUF sueltos en disco."""
+    encontrados: dict[str, dict] = {}
+    for entrada, carpeta in entradas_de_models() if carpetas is None else carpetas:
+        if not os.path.isdir(carpeta) or no_es_chat(entrada):
+            continue
+        pesos, mmproj, borradores = [], None, []
+        for raiz, _, ficheros in os.walk(carpeta):
+            for f in sorted(ficheros):
+                if not f.endswith(".gguf"):
+                    continue
+                ruta = f"{raiz}/{f}"
+                if es_borrador(f, ruta):
+                    borradores.append(ruta)
+                elif es_mmproj(f):
+                    mmproj = mmproj or ruta
+                elif no_responde(ruta) or pesos_estado.es_modelo(ruta):
+                    pesos.append(ruta)
+        pesos = [p for p in pesos if publicable(p)]
+        if pesos or mmproj:
+            encontrados[entrada] = {"pesos": pesos, "mmproj": mmproj, "borradores": borradores}
+    return encontrados
+
+
+def escanear_mlx(carpetas: list[tuple[str, str]] | None = None) -> dict:
+    """directorio → ruta, para los modelos en formato MLX (safetensors + config)."""
+    encontrados = {}
+    for entrada, carpeta in entradas_de_models() if carpetas is None else carpetas:
+        cfg = f"{carpeta}/config.json"
+        if not os.path.isdir(carpeta) or no_es_chat(entrada) or not os.path.isfile(cfg):
+            continue
+        try:
+            c = json.load(open(cfg, encoding="utf-8"))
+        except Exception:
+            continue
+        # Un MLX lleva `quantization`; los pesos originales de PyTorch no.
+        if "quantization" not in c:
+            continue
+        if os.path.isfile(f"{carpeta}/MTPLX_PACK_MANIFEST.json"):
+            continue   # lo sirve MTPLX, no mlx_lm ni mlx-serve (ver escanear_mtplx)
+        if any(f.endswith(".safetensors") for f in os.listdir(carpeta)) and publicable(carpeta):
+            encontrados[entrada] = {"ruta": carpeta, "prism": es_pack_prism(c)}
+    return encontrados
+
+
+# ─── oMLX ───────────────────────────────────────────────────────────────────
+# Checkpoints en formato Hugging Face (safetensors con `quantization_config`, p. ej.
+# NVFP4/MXFP8/FP8, o sin cuantizar) que no son MLX: los sirve oMLX, que los carga tal
+# cual (Inkling 2 Mini, Hy4…). Medido con Inkling: 50 tok/s y prefill de 1.488 tok/s,
+# con caché de prompts en RAM y SSD (mejor que llama.cpp y MLX-VLM).
+
+
+def escanear_omlx(carpetas: list[tuple[str, str]] | None = None) -> dict:
+    encontrados = {}
+    # El binario es el de la versión activa del registro de motores (legado solo sin ella).
+    binario = registro_motores.binario_activo("omlx")
+    if not binario or not os.path.isfile(binario):
+        return encontrados
+    for entrada, carpeta in entradas_de_models() if carpetas is None else carpetas:
+        cfg = f"{carpeta}/config.json"
+        if not os.path.isdir(carpeta) or no_es_chat(entrada) or not os.path.isfile(cfg):
+            continue
+        try:
+            c = json.load(open(cfg, encoding="utf-8"))
+        except Exception:
+            continue
+        if "quantization" in c or not any(f.endswith(".safetensors") for f in os.listdir(carpeta)):
+            continue   # MLX (lo trata escanear_mlx) o sin pesos
+        if not publicable(carpeta):
+            continue
+        texto = c.get("text_config") or c
+        ctx = int(texto.get("max_position_embeddings") or c.get("max_position_embeddings") or 131072)
+        vision = bool(c.get("vision_config")) or os.path.isfile(f"{carpeta}/processor_config.json")
+        encontrados[entrada] = {"ruta": carpeta, "contexto": min(ctx, 1048576), "vision": vision}
+    return encontrados
+
+
+# ─── Qwegn ──────────────────────────────────────────────────────────────────
+# Packs de Qwegn (github.com/qwegnai/qwegn, compilado desde el código fuente en
+# ~/AI/runtimes/qwegn-0.28.2-src): `model.qwp` + `assets/manifest.json`. Con SenseNova
+# Loop 9B publica 58 tok/s normales y 166 especulativos frente a 8,6 de mlx_lm.server.
+QWEGN_BIN = f"{H}/AI/runtimes/qwegn/actual/qwg"   # enlace que mueve qwegn-actualizar
+
+
+def escanear_qwegn(carpetas: list[tuple[str, str]] | None = None) -> dict:
+    encontrados = {}
+    if not os.path.isfile(QWEGN_BIN):
+        return encontrados
+    for entrada, carpeta in entradas_de_models() if carpetas is None else carpetas:
+        if not (os.path.isfile(f"{carpeta}/model.qwp") and os.path.isfile(f"{carpeta}/assets/manifest.json")
+                and publicable(f"{carpeta}/model.qwp")):
+            continue
+        try:
+            c = json.load(open(f"{carpeta}/assets/config.json", encoding="utf-8"))
+        except Exception:
+            c = {}
+        texto = c.get("text_config") or c
+        ctx = int(texto.get("max_position_embeddings") or c.get("max_position_embeddings") or 131072)
+        rope = texto.get("rope_scaling") or c.get("rope_scaling") or {}
+        if rope.get("factor"):
+            ctx = int(ctx * float(rope["factor"])) if ctx <= 262144 else ctx
+        encontrados[entrada] = {"ruta": carpeta, "contexto": min(ctx, 1048576),
+                                "vision": os.path.isfile(f"{carpeta}/assets/preprocessor_config.json"),
+                                "pesos_gib": round(os.path.getsize(f"{carpeta}/model.qwp") / 1073741824, 1)}
+    return encontrados
+
+
+# ─── MTPLX ──────────────────────────────────────────────────────────────────
+# Packs de youssofal/MTPLX (MLX + decodificación especulativa MTP exacta y kernels
+# compilados). Se reconocen por su `MTPLX_PACK_MANIFEST.json` y los sirve el binario
+# activo del registro de motores; el registro conserva temporalmente la ruta uv-tools antigua.
+IDS_MTPLX: dict[str, str] = {
+    "qwen4-35b-a3b-mtplx-bare-speed": "qwen4-35b-a3b-bare-speed",
+    "qwen4-35b-a3b-mtplx-optimized-speed": "qwen4-35b-a3b-optimized-speed",
+    "qwen4-35b-a3b-mtplx-optimized-quality": "qwen4-35b-a3b-optimized-quality",
+    "qwen4-35b-a3b-mtplx-bare-speed-fp16": "qwen4-35b-a3b-bare-speed-fp16",
+    "qwen4-35b-a3b-mtplx-optimized-speed-fp16": "qwen4-35b-a3b-optimized-speed-fp16",
+    "qwen4-35b-a3b-mtplx-optimized-quality-fp16": "qwen4-35b-a3b-optimized-quality-fp16",
+}
+# Prefijo de organización con el que Brida descarga estos packs: `hf.py::_carpeta_repo` nombra la
+# carpeta `models--<repo con "/" convertido en "--">` y los packs Qwen4-MTPLX son de `Youssofal`
+# (`recomendaciones.py::_PACKS_QWEN4_MTPLX`). Una carpeta con este prefijo delante del slug oficial
+# sigue siendo el pack oficial; fuera de él, la coincidencia es exacta.
+PREFIJO_ORG_MTPLX = "models--youssofal--"
+
+
+def identificador_mtplx(nombre: str) -> str | None:
+    """Identificador oficial de una carpeta de pack MTPLX, o None si no corresponde a ninguno.
+
+    Normaliza `nombre` con `casefold()`. Solo casan el slug oficial exacto y su forma con el
+    prefijo de organización de descarga; nada de subcadenas, para que una carpeta suplante
+    (`x-<slug>-y`) reciba un identificador propio en vez de suplantar al pack oficial.
+    """
+    nombre = nombre.casefold()
+    for slug, valor in IDS_MTPLX.items():
+        if nombre == slug or nombre == PREFIJO_ORG_MTPLX + slug:
+            return valor
+    return None
+
+
+# Contexto y caché KV por modelo. La KV de MTPLX crece con la petición (no se reserva
+# entera al cargar), pero la guardia del gestor tiene que contar con el contexto
+# lleno: en fp16 el Bonsai gasta 64 KiB/token (16 capas de atención completa × 4
+# cabezas KV × 256), 8 GiB a 131k — demasiado con 24 GB. En q8, la mitad.
+AJUSTES_MTPLX = {
+    # MTPLX se probó en este Mac y se retiró. El Bonsai 27B se hunde por encima de
+    # 30k (3,7 tok/s a 61k) y MiMo 9B a su contexto completo llevó el wired a 19,26
+    # GiB y no reutilizó la caché a 120k. MiMo va en GGUF (llama.cpp).
+}
+# Límites de memoria de MTPLX. Por defecto se reserva el 75 % de la RAM como
+# presupuesto de asignación y el 60 % como memoria fija: en este Mac, ~18 GB. Medido
+# con el Bonsai y un prompt de 26k tokens: el wired TOTAL llegó a 18,92 GiB, a un
+# paso de la zona de los kernel panics (22,4). Con estos topes el modelo cabe igual
+# (8,2 GiB de pesos + la KV en q8) y un prompt que no quepa se rechaza con 507 en
+# vez de apretar la memoria del sistema.
+ENTORNO_MTPLX = {
+    "MTPLX_MEMORY_LIMIT_BYTES": "14G",
+    "MTPLX_WIRED_LIMIT_BYTES": "13G",
+    "MTPLX_MLX_CACHE_LIMIT": "1G",
+    # Banco de sesiones en RAM (prefijos calientes): por defecto hasta 2,8 GiB que
+    # le quita a la KV. Las sesiones frías siguen en el SSD.
+    "MTPLX_SESSION_BANK_MAX_BYTES": "1536M",
+}
+
+
+def binario_mtplx() -> str | None:
+    """Binario de la versión MTPLX activa, con el legado solo como fallback seguro del registro."""
+    return registro_motores.binario_activo("mtplx") or registro_motores.binario("mtplx")
+
+
+def escanear_mtplx(carpetas: list[tuple[str, str]] | None = None) -> dict:
+    """carpeta → (ruta, runtime) de los packs MTPLX de ~/AI/models."""
+    encontrados = {}
+    binario = binario_mtplx()
+    if not binario or not os.path.isfile(binario):
+        return encontrados
+    for entrada, carpeta in entradas_de_models() if carpetas is None else carpetas:
+        if not any(os.path.isfile(f"{carpeta}/{nombre}")
+                   for nombre in ("mtplx-pack.json", "MTPLX_PACK_MANIFEST.json")):
+            continue
+        try:
+            with open(f"{carpeta}/mtplx_runtime.json", encoding="utf-8") as archivo:
+                runtime = json.load(archivo)
+            with open(f"{carpeta}/config.json", encoding="utf-8") as archivo:
+                config = json.load(archivo)
+        except Exception:
+            continue
+        if not publicable(carpeta):
+            continue
+        encontrados[entrada] = {"ruta": carpeta, "runtime": runtime, "config": config, "binario": binario}
+    return encontrados
+
+
+def kv_kib_por_token_de(config: dict, bits: int) -> float:
+    """KV por token según la arquitectura (solo las capas de atención completa)."""
+    tc = config.get("text_config", config)
+    tipos = tc.get("layer_types") or []
+    completas = sum(1 for x in tipos if "full" in x) if tipos else tc.get("num_hidden_layers", 0)
+    return completas * 2 * tc.get("num_key_value_heads", 8) * tc.get("head_dim", 128) * (bits / 8) / 1024
+
+
+def entrada_mtplx(carpeta: str, datos: dict) -> tuple[str, dict]:
+    ruta = datos["ruta"]
+    nombre = os.path.basename(carpeta).casefold()
+    ident = identificador_mtplx(nombre)
+    if ident is None:
+        # Carpeta que no es ningún pack oficial: identificador propio, nunca igual a uno oficial.
+        ident = re.sub(r"-mtplx-optimized-.*$", "", nombre) + "-mtplx"
+    ajustes = AJUSTES_MTPLX.get(ident, {"contexto": 65536, "kv": "off"})
+    kv = ajustes["kv"]
+    bits = {"q8": 8, "q4": 4}.get(kv, 16)
+    safetensors = [(f, os.path.getsize(f"{ruta}/{f}")) for f in os.listdir(ruta)
+                   if f.endswith(".safetensors")]
+    pesos = sum(tamano for _, tamano in safetensors)
+    entorno_motor = {"DO_NOT_TRACK": "1", "HF_HUB_DISABLE_TELEMETRY": "1",
+                     **(ajustes.get("entorno") or {}), **ENTORNO_MTPLX}
+    if ident.startswith("qwen4-35b-a3b-"):
+        ram_gib = hardware_gestor._ram_gib()
+        plan = lanzador_mtplx.plan_memoria_qwen4(
+            lanzador_mtplx.bytes_pesos_residentes_qwen4(safetensors), int(round(ram_gib * 1024**3)))
+        if plan is not None:
+            # El límite de asignación incluye el mínimo residente y la reserva que MTPLX 3.0.0 deja al sistema.
+            # Los demás packs conservan ENTORNO_MTPLX; aquí la cota varía con los pesos y la RAM del Mac.
+            tope = str(plan["tope_bytes"])
+            entorno_motor.update({"MTPLX_MEMORY_LIMIT_BYTES": tope, "MTPLX_WIRED_LIMIT_BYTES": tope})
+    runtime = datos["runtime"]
+    entrada = {
+        "motor": "mtplx",
+        "requiere_fork": False,
+        "binario": datos.get("binario") or binario_mtplx(),
+        "ruta": ruta,
+        "contexto": ajustes["contexto"],
+        # Algunos packs (MiMo) no declaran `capabilities`: manda que el config
+        # tenga `vision_config` y el pack traiga los pesos de la torre de visión.
+        "vision": bool((runtime.get("capabilities") or {}).get("vision")) or (
+            "vision_config" in datos["config"]
+            and any("vision" in f or f == "model.safetensors" for f in os.listdir(ruta)
+                    if f.endswith(".safetensors"))),
+        "origen": "escaneo",
+        "pesos_gib": round(pesos / 1073741824, 2),
+        # DFlash2 pesa 790 MB en el repo oficial actual; la reserva redondeada evita infraestimar sus pesos en Metal.
+        "reserva_memoria_gib": 1.0 if ident.startswith("qwen4-35b-a3b-") else 0.0,
+        "kv_kib_por_token": round(kv_kib_por_token_de(datos["config"], bits), 1),
+        "kv_fuente": "config",
+        "sampling": runtime.get("sampler") or {},
+        # La KV crece con la conversación: lo que sube el wired al cargar no es lo
+        # que ocupará con el contexto lleno. Se usa la estimación, no la medida.
+        "medir": False,
+        "entorno": entorno_motor,
+        "extra_args": ["--kv-quant", kv] if kv != "off" else [],
+    }
+    return ident, entrada
+
+
+def anadir_entradas_mtplx(catalogo: dict, carpetas: list[tuple[str, str]] | None = None) -> None:
+    """Añade los packs escaneados al catálogo que consume mcode-servidor.
+
+    No pisa una entrada existente, venga de MTPLX o de otro motor: la primera en orden conserva el
+    identificador y las siguientes reciben un sufijo estable que se registra. El orden es el de las
+    carpetas (`sorted`), así que el resultado no depende del orden del disco.
+    """
+    for carpeta, datos in sorted(escanear_mtplx(carpetas).items()):
+        ident, entrada = entrada_mtplx(carpeta, datos)
+        if ident in catalogo:
+            base, sufijo = ident, 2
+            while ident in catalogo:
+                ident = f"{base}-{sufijo}"
+                sufijo += 1
+            print(f"  ⚠ identificador MTPLX «{base}» ya existe; la carpeta «{os.path.basename(carpeta)}» "
+                  f"se registra como «{ident}»", file=sys.stderr)
+        catalogo[ident] = entrada
+
+
+def es_pack_prism(config: dict) -> bool:
+    """Un pack de PrismML con rotaciones Hadamard (el Bonsai 2 en MLX).
+
+    `mlx_lm` NO lo puede servir: su `model_type` es `prism_hadamard_qwen35` y, aunque
+    se forzara, daría salida incorrecta en silencio porque no aplica la transformada
+    a las activaciones. Solo mlx-serve implementa ese kernel.
+    """
+    return (config.get("model_type", "").startswith("prism_hadamard")
+            or "hadamard_config" in config)
+
+
+def entrada_mlx_serve(ident: str, ruta: str) -> dict | None:
+    """La entrada de un pack PrismML servido con mlx-serve, o None si no se puede."""
+    if not os.path.isfile(MLX_SERVE):
+        return None
+    try:
+        c = json.load(open(f"{ruta}/config.json", encoding="utf-8"))
+    except Exception:
+        return None
+    os.makedirs(ENLACES_MLX, exist_ok=True)
+    enlace = f"{ENLACES_MLX}/{ident}"
+    if os.path.realpath(enlace) != os.path.realpath(ruta):
+        tmp = f"{enlace}.tmp"
+        if os.path.lexists(tmp):
+            os.unlink(tmp)
+        os.symlink(ruta, tmp)
+        os.replace(tmp, enlace)
+    # Pesos + la cabeza MTP que mlx-serve injerta la primera vez (mtp.safetensors).
+    pesos = sum(os.path.getsize(f"{ruta}/{f}") for f in os.listdir(ruta)
+                if f.endswith(".safetensors"))
+    muestreo = {}
+    try:
+        g = json.load(open(f"{ruta}/generation_config.json", encoding="utf-8"))
+        muestreo = {k: g[k] for k in ("temperature", "top_p", "top_k") if k in g}
+    except Exception:
+        pass
+    return {
+        "motor": "mlx-serve",
+        "requiere_fork": False,
+        "binario": MLX_SERVE,
+        "ruta": enlace,
+        "contexto": CONTEXTO_MLX_SERVE,
+        # El config trae `vision_config`, pero PrismML documenta que el build MLX
+        # del 27B NO tiene visión (KNOWN_ISSUES del repo GGUF: «use the GGUF with
+        # the mmproj file»). Con False, omp manda las imágenes al rol `vision`.
+        "vision": False,
+        "origen": "escaneo",
+        "pesos_gib": round(pesos / 1073741824, 2),
+        "kv_kib_por_token": KV_KIB_MLX_SERVE,
+        "kv_fuente": "tabla",
+        "sampling": muestreo,
+        # La KV de mlx-serve crece con la conversación: lo que el wired sube al
+        # cargar NO es lo que ocupará con el contexto lleno. Apuntarlo como medida
+        # dejaría la guardia con un número demasiado bajo; se usa la estimación.
+        "medir": False,
+        "extra_args": list(ARGS_MLX_SERVE),
+    }
+
+
+def id_desde_carpeta(carpeta: str) -> str:
+    """Nombre legible y estable: LFM2.5-8B-A1B-GGUF → lfm2.5-8b-a1b."""
+    n = carpeta
+    for sufijo in ("-GGUF", "-gguf", "-MLX-8bit", "-MLX-4bit", "-MLX-2bit", "-MLX", "-unsloth"):
+        if n.endswith(sufijo):
+            n = n[: -len(sufijo)]
+    n = re.sub(r"-Q\d+_K_[MSL]$", "", n, flags=re.I)
+    n = n.lower()
+    return IDS_CONOCIDOS.get(n, n)
+
+
+def elige_pesos(pesos: list[str], perfil: dict | None, carpeta: str) -> tuple[str | None, bool]:
+    """Los pesos a usar, y si la elección fue ambigua.
+
+    Con perfil manda el perfil. Sin perfil y un solo GGUF, ese. Sin perfil y varios,
+    se prueba la cuantización preferida del modelo; si tampoco, NO se elige por
+    tamaño — el más grande lleva a OOM y el más pequeño degrada la calidad en
+    silencio, así que se marca ambiguo y exige un override a mano.
+    """
+    if perfil and perfil.get("gguf"):
+        return os.path.expanduser(perfil["gguf"]), False
+    # Un GGUF dividido (-00001-of-0000N) es UN modelo: llama.cpp carga el resto
+    # de fragmentos a partir del primero, así que los demás no son candidatos.
+    pesos = [p for p in pesos
+             if not (m := re.search(r"-(\d{5})-of-\d{5}\.gguf$", p)) or m.group(1) == "00001"]
+    if len(pesos) == 1:
+        return pesos[0], False
+    if not pesos:
+        return None, False
+
+    n = carpeta.lower()
+    for clave, marca in CUANT_PREFERIDA.items():
+        if clave in n:
+            elegidos = [p for p in pesos if marca in os.path.basename(p)]
+            if len(elegidos) == 1:
+                return elegidos[0], False
+
+    # Preferencia genérica y conservadora: Q8_0 es el punto dulce conocido aquí.
+    q8 = [p for p in pesos if "Q8_0" in os.path.basename(p)]
+    if len(q8) == 1:
+        return q8[0], False
+    return None, True
+
+
+class CatalogoAnteriorIlegible(Exception):
+    """Hay modelos en un almacenamiento que no responde y el catálogo que tiene sus entradas no se puede leer."""
+
+
+def _pesos_sin_respuesta(entrada: dict) -> bool:
+    candidatos = entrada.get("candidatos") or [None]
+    ruta = entrada.get("pesos") or entrada.get("ruta") or candidatos[0]
+    if not isinstance(ruta, str):
+        return False
+    ruta = os.path.expanduser(ruta)
+    return no_responde(ruta) or (os.path.isdir(ruta) and con_enlaces_sin_respuesta(ruta))
+
+
+def catalogo_anterior() -> tuple[dict, str | None]:
+    """Las entradas del catálogo que hay y, si existe pero no se puede leer, por qué."""
+    try:
+        with open(SALIDA, encoding="utf-8") as archivo:
+            anterior = json.load(archivo)
+        return {i: e for i, e in anterior.get("modelos", anterior).items() if isinstance(e, dict)}, None
+    except FileNotFoundError:
+        return {}, None
+    except (OSError, ValueError, AttributeError) as error:
+        return {}, str(error)
+
+
+def entradas_sin_respuesta(anteriores: dict, ajustados: set[str]) -> dict:
+    """Las entradas anteriores de los modelos cuyo almacenamiento no responde. Un ajuste que ya no existe no vuelve."""
+    return {ident: entrada for ident, entrada in anteriores.items()
+            if not entrada.get("proxy_externo") and (entrada.get("origen") != "override" or ident in ajustados)
+            and _pesos_sin_respuesta(entrada)}
+
+
+def entradas_sin_motor(anteriores: dict) -> dict:
+    """Las entradas de los modelos encontrados al escanear cuyo motor desinstaló la persona. Sin él el escaneo no los
+    vería y desaparecerían de Brida; siguen aquí, y su ficha ofrece instalarlo."""
+    quitados = set(motores_desinstalados.todos())
+    return {ident: entrada for ident, entrada in anteriores.items()
+            if entrada.get("motor") in quitados and entrada.get("origen") == "escaneo"
+            and os.path.exists(os.path.expanduser(str(entrada.get("pesos") or entrada.get("ruta") or "")))} if quitados else {}
+
+
+def _ajustados() -> set[str]:
+    try:
+        with open(OVERRIDES, encoding="utf-8") as archivo:
+            return set(json.load(archivo))
+    except (OSError, ValueError, TypeError):
+        return set()
+
+
+def construir() -> dict:
+    perfiles = leer_perfiles()
+    carpetas = entradas_de_models()
+    gguf = escanear_gguf(carpetas)
+    mlx = escanear_mlx(carpetas)
+    anteriores, ilegible = catalogo_anterior()
+    # Ocupan su nombre desde el principio: si no, una copia del modelo en otro disco se quedaría con él.
+    sin_respuesta = entradas_sin_respuesta(anteriores, _ajustados())
+    catalogo: dict[str, dict] = copy.deepcopy(sin_respuesta)
+
+    # Índice inverso: ruta de pesos → perfil, para casar perfil con carpeta.
+    por_ruta = {}
+    for pid, p in perfiles.items():
+        if p.get("gguf"):
+            por_ruta[os.path.expanduser(p["gguf"])] = (pid, p)
+
+    for carpeta, datos in sorted(gguf.items()):
+        ident = id_desde_carpeta(carpeta)
+        perfil = perfiles.get(ident)
+        pesos, ambiguo = elige_pesos(
+            [os.path.expanduser(p) for p in datos["pesos"]], perfil, carpeta
+        )
+        if not pesos and not ambiguo:
+            continue
+        if pesos and no_responde(pesos):
+            continue   # un enlace a otro almacenamiento: ni se mide ni se lee su cabecera
+
+        es_bonsai = "bonsai" in carpeta.lower()
+        entrada = {
+            "motor": "llamacpp",
+            "requiere_fork": es_bonsai,
+            "binario": FORK_PRISM if es_bonsai else (LLAMA_OFICIAL if os.path.isfile(LLAMA_OFICIAL) else LLAMA_HOMEBREW),
+            "contexto": contexto_de(ident, perfil),
+            "vision": bool(datos["mmproj"] or (perfil or {}).get("mmproj")),
+            "origen": "perfil" if perfil else "escaneo",
+        }
+        if pesos:
+            entrada["pesos"] = pesos
+            # `pesos` es UNA ruta (o ninguna): `elige_pesos` devuelve un solo fichero,
+            # no una lista. Un GGUF repartido se carga por el primero, pero ocupa lo que suman todos.
+            rutas = pesos_estado.trozos(pesos)
+            # Lo que ocupará en RAM: los pesos son exactos (tamaño en disco) y el KV
+            # sale del contexto por la tabla de arriba. El gestor suma esto al wired
+            # que ya hay para decidir si arranca.
+            entrada["pesos_gib"] = round(
+                sum(os.path.getsize(p) for p in rutas if os.path.exists(p)) / 1073741824, 2
+            )
+            entrada["kv_kib_por_token"], fuente = kv_por_token_de(ident, rutas[0] if rutas else None)
+            entrada["kv_fuente"] = fuente
+        if ambiguo:
+            entrada["ambiguo"] = True
+            entrada["candidatos"] = datos["pesos"]
+        mm = (perfil or {}).get("mmproj") or datos["mmproj"]
+        if mm:
+            entrada["mmproj"] = os.path.expanduser(mm)
+
+        # Bloques que solo aparecen si el perfil los trae: sin ellos, la línea de
+        # arranque es exactamente la de antes (mismo criterio que hermes-llm.sh).
+        # Un solo slot SIEMPRE: es un cliente, no un servidor multiusuario. Sin esto
+        # heredaría el `parallel_slots: 2` de Hermes y serviría la mitad de contexto.
+        # `parallel_slots` NO está en la lista de claves que se copian del perfil, a
+        # propósito: si estuviera, el bucle de abajo volvería a poner el 2 de Hermes.
+        entrada["parallel_slots"] = 1
+
+        if perfil:
+            for clave in ("draft_gguf", "spec_type", "spec_draft_n_max", "spec_draft_n_min",
+                          "draft_cache_type_k", "draft_cache_type_v", "draft_n_gpu_layers",
+                          "sampling", "n_gpu_layers", "threads",
+                          "cache_type_k", "cache_type_v", "flash_attn", "extra_args"):
+                if perfil.get(clave) is not None:
+                    v = perfil[clave]
+                    entrada[clave] = os.path.expanduser(v) if clave == "draft_gguf" else v
+        elif datos["borradores"]:
+            entrada["borradores_disponibles"] = datos["borradores"]
+
+        # Sin perfil no hay sampling: sin esto llama.cpp usaría sus defaults, que
+        # no son los que recomienda el fabricante.
+        if not perfil:
+            for clave, receta in SAMPLING_CONOCIDO.items():
+                if clave in ident:
+                    entrada["sampling"] = receta
+                    break
+            for clave, valor in (AJUSTES_GGUF.get(ident) or {}).items():
+                entrada.setdefault(clave, valor)
+        for clave, valor in (AJUSTES_GGUF_FORZADOS.get(ident) or {}).items():
+            entrada[clave] = valor
+
+        if entrada["binario"] == LLAMA_OFICIAL and os.path.isfile(LLAMA_HOMEBREW):
+            # Si ni la build `actual` ni la `anterior` arrancan, el gestor cae aquí.
+            entrada["respaldo"] = {**entrada, "binario": LLAMA_HOMEBREW}
+
+        catalogo[ident] = entrada
+
+    # Techo de contexto para los GGUF que reservan toda su KV al arrancar.
+    for ident, techo in CONTEXTO_MAX_GGUF.items():
+        if ident in catalogo and catalogo[ident].get("contexto", 0) > techo:
+            catalogo[ident]["contexto"] = techo
+    for ident, valores in ARGS_VALOR_GGUF.items():
+        extra = list((catalogo.get(ident) or {}).get("extra_args") or [])
+        for flag, valor in valores.items():
+            if flag in extra and extra.index(flag) + 1 < len(extra):
+                extra[extra.index(flag) + 1] = valor
+            else:
+                extra += [flag, valor]
+        if ident in catalogo:
+            catalogo[ident]["extra_args"] = extra
+            # El respaldo (llama.cpp de Homebrew) se copió antes: que lleve lo mismo.
+            if isinstance(catalogo[ident].get("respaldo"), dict):
+                catalogo[ident]["respaldo"]["extra_args"] = list(extra)
+    for ident, n in RANURAS_GGUF.items():
+        if ident in catalogo:
+            catalogo[ident]["parallel_slots"] = n
+            extra = list(catalogo[ident].get("extra_args") or [])
+            if "--kv-unified" not in extra and "-kvu" not in extra:
+                catalogo[ident]["extra_args"] = extra + ["--kv-unified"]
+    for ident, args in ARGS_EXTRA_GGUF.items():
+        if ident in catalogo and catalogo[ident].get("vision"):
+            extra = list(catalogo[ident].get("extra_args") or [])
+            if args[0] not in extra:
+                catalogo[ident]["extra_args"] = extra + args
+
+    anadir_entradas_mtplx(catalogo, carpetas)
+
+    for carpeta, datos in sorted(mlx.items()):
+        ident = id_desde_carpeta(carpeta)
+        if datos.get("prism"):
+            # Pack PrismML servido con mlx-serve: es la variante RÁPIDA (`<id>-mlx`),
+            # no la principal. Decisión tras medirlo: el Bonsai tiene que dar 131.072
+            # de contexto, y mlx-serve reserva la KV sobre la marcha y planifica
+            # contra la RAM que no usan las demás apps; con ChatGPT/Codex/ Claude
+            # abiertos rechazaba prompts de 20-28k incluso con la KV en 4 bits. El
+            # GGUF sobre el fork reserva su KV al cargar (pico medido 13,96 GiB a
+            # 131k) y no rechaza nunca a mitad de sesión, así que se queda con el id
+            # principal. La variante MLX va a 65.536 y, si mlx-serve rechaza, el
+            # gestor cae al mismo GGUF sin que el harness lo note. Nunca `mlx_lm`.
+            principal = ident
+            ident = ident + "-mlx"
+            entrada = entrada_mlx_serve(ident, datos["ruta"])
+            if not entrada:
+                continue
+            if principal in catalogo:
+                entrada["respaldo"] = {k: v for k, v in catalogo[principal].items() if k != "compartido"}
+                # El harness compacta a la ventana de la variante (65.536): el GGUF de
+                # respaldo reserva TODA su KV al arrancar, así que darle más contexto
+                # solo gastaría wired que nadie va a usar.
+                entrada["respaldo"]["contexto"] = min(entrada["respaldo"].get("contexto", entrada["contexto"]),
+                                                      entrada["contexto"])
+                entrada["origen"] = catalogo[principal].get("origen", "escaneo")
+            catalogo[ident] = entrada
+            continue
+        if ident in catalogo:
+            ident += "-mlx"
+        catalogo[ident] = {
+            "motor": "mlx",
+            "ruta": datos["ruta"],
+            "contexto": contexto_de(ident, perfiles.get(ident)),
+            "vision": False,
+            "origen": "escaneo",
+        }
+
+    for carpeta, datos in sorted(escanear_omlx(carpetas).items()):
+        ident = id_desde_carpeta(carpeta)
+        catalogo[ident] = {
+            "motor": "omlx", "binario": registro_motores.binario_activo("omlx"), "ruta": datos["ruta"],
+            "contexto": datos["contexto"], "vision": datos["vision"], "origen": "escaneo",
+            "pesos_gib": round(sum(os.path.getsize(f"{datos['ruta']}/{f}") for f in os.listdir(datos["ruta"])
+                                   if f.endswith(".safetensors")) / 1073741824, 1),
+        }
+
+    for carpeta, datos in sorted(escanear_qwegn(carpetas).items()):
+        # El id quita la etiqueta de cuantización de Qwegn: SenseNova-Loop-9B-hq4g32 → sensenova-loop-9b
+        ident = re.sub(r"-(s?hq|vq|shvq)\d+g\d+.*$", "", id_desde_carpeta(carpeta))
+        catalogo[ident] = {"motor": "qwegn", "binario": QWEGN_BIN, "ruta": datos["ruta"],
+                           "contexto": datos["contexto"], "vision": datos["vision"],
+                           "pesos_gib": datos["pesos_gib"], "origen": "escaneo"}
+
+    # Fuera del selector de los harness (el usuario fija sus modelos principales:
+    # Bonsai 27B GGUF, Ornith 1.5 9B, MiMo V2.6 9B, Qwen3.6 A3B y LFM2.5 8B A1B).
+    # La copia MLX de LFM la sigue usando Bionic (LM Studio): no se borra, solo se oculta.
+    for ident in OCULTOS:
+        catalogo.pop(ident, None)
+
+    # LM Studio (Bionic) es el último motor en prioridad. Solo se publican sus modelos si
+    # su servidor YA está en marcha y el id no existe en un motor gestionado: el local
+    # (llama.cpp, MLX…) siempre gana. No se instala ni se arranca nada; si está apagado,
+    # el catálogo queda como estaba.
+    if lmstudio_externo is not None:
+        try:
+            externos = lmstudio_externo.entradas_catalogo(catalogo=catalogo)
+        except Exception as error:  # noqa: BLE001 — el catálogo no depende de LM Studio
+            print(f"  ⚠ LM Studio no se pudo leer ({error}); lo ignoro", file=sys.stderr)
+            externos = {}
+        for ident, entrada in externos.items():
+            catalogo.setdefault(ident, entrada)
+
+    for entrada in catalogo.values():
+        entrada["compactar_en"] = COMPACTAR_EN
+        entrada["ventana_harness"] = min(int(entrada.get("contexto", 32768)), VENTANA_HARNESS)
+
+    for ident, entrada in entradas_sin_motor(anteriores).items():
+        catalogo.setdefault(ident, copy.deepcopy(entrada))
+
+    # De los que no responden no se sabe nada nuevo: su entrada es la que tenían, tal cual.
+    catalogo.update(copy.deepcopy(sin_respuesta))
+
+    # Los overrides mandan siempre.
+    if os.path.isfile(OVERRIDES):
+        try:
+            for ident, cambios in json.load(open(OVERRIDES, encoding="utf-8")).items():
+                entrada = dict(catalogo.get(ident, {}))
+                entrada.update(cambios)
+                # Varios motores para un mismo modelo (p. ej. Hy4: GGUF en llama.cpp u oQ4h en
+                # oMLX). «motores» guarda lo propio de cada uno y «motor_elegido» elige; el id,
+                # el servicio y el puerto no cambian, así que los harnesses no notan el cambio.
+                motores = entrada.get("motores")
+                if isinstance(motores, dict) and motores:
+                    elegido = entrada.get("motor_elegido") or entrada.get("motor")
+                    if elegido not in motores:
+                        elegido = min(motores, key=lambda m: prueba_vision.orden(ident, entrada, m))
+                    entrada.update(motores[elegido])
+                    entrada["motor_elegido"] = elegido
+                # Un override sin pesos en ESTE Mac (p. ej. heredado del otro Mac) no se
+                # publica: el modelo aparecería en /v1/models y fallaría al cargarlo.
+                pesos = os.path.expanduser(entrada.get("pesos") or entrada.get("ruta") or "")
+                if pesos and no_responde(pesos):
+                    print(f"  ⚠ override «{ident}»: su almacenamiento no responde", file=sys.stderr)
+                    if ident in anteriores:   # la del ajuste manda sobre la que encuentre el escaneo en otro sitio
+                        sin_respuesta[ident] = anteriores[ident]
+                        catalogo[ident] = copy.deepcopy(anteriores[ident])
+                    continue
+                if not pesos or not os.path.exists(pesos):
+                    catalogo.pop(ident, None)
+                    print(f"  · override «{ident}» sin pesos en este Mac; no se publica",
+                          file=sys.stderr)
+                    continue
+                entrada["origen"] = "override"
+                # Un modelo con binario propio (fork, p. ej. Hy4-Flash) no puede caer al
+                # llama.cpp genérico: ese respaldo nunca arrancaría su arquitectura.
+                if entrada.get("requiere_fork") or entrada.get("motor") != "llamacpp":
+                    entrada.pop("respaldo", None)
+                # También con overrides (que pueden traer un `binario` legado), el binario de oMLX es el de la
+                # versión activa del registro, en la entrada y en su motor oMLX dentro de «motores»; así el humo, la
+                # comparativa y el estado leen la misma ruta. Sin ruta del registro no se pisa nada.
+                ruta_omlx = registro_motores.binario_activo("omlx")
+                if ruta_omlx:
+                    if entrada.get("motor") == "omlx":
+                        entrada["binario"] = ruta_omlx
+                    motores_entrada = entrada.get("motores")
+                    sub_omlx = motores_entrada.get("omlx") if isinstance(motores_entrada, dict) else None
+                    if isinstance(sub_omlx, dict):
+                        sub_omlx["binario"] = ruta_omlx
+                catalogo[ident] = entrada
+        except Exception as e:
+            print(f"  ⚠ overrides ilegibles ({e}); los ignoro", file=sys.stderr)
+
+    # Tope global de razonamiento: un override (o su motor elegido) trae su propio `extra_args` y
+    # pisa el que puso ARGS_VALOR_GGUF, así que un modelo nuevo de llama.cpp lo perdía en silencio
+    # (el tope de razonamiento, en todos los modelos). Aquí, ya con los overrides
+    # aplicados, todo GGUF no ambiguo lo lleva, y el respaldo (llama.cpp de Homebrew) comparte
+    # exactamente los mismos argumentos que su entrada principal (plantilla Jinja incluida).
+    for ident, entrada in catalogo.items():
+        if ident in sin_respuesta or entrada.get("motor") != "llamacpp" or entrada.get("ambiguo"):
+            continue
+        extra = list(entrada.get("extra_args") or [])
+        if "--reasoning-budget" not in extra:
+            extra += ["--reasoning-budget", PRESUPUESTO_RAZONAMIENTO]
+        if "--reasoning-budget-message" not in extra:
+            extra += ["--reasoning-budget-message", MENSAJE_PRESUPUESTO]
+        entrada["extra_args"] = extra
+        if isinstance(entrada.get("respaldo"), dict) and entrada["respaldo"].get("motor") == "llamacpp":
+            entrada["respaldo"]["extra_args"] = list(extra)
+
+    if SIN_RESPUESTA and ilegible:
+        raise CatalogoAnteriorIlegible(ilegible)
+
+    # Servidores compartidos (los genera modelos-servicios): cada modelo tiene su
+    # LaunchAgent y su puerto; todos los gestores le reenvían en vez de cargar una copia.
+    servicios = SERVICIOS
+    if os.path.isfile(servicios):
+        try:
+            for ident, srv in json.load(open(servicios, encoding="utf-8")).items():
+                if ident in catalogo:
+                    catalogo[ident]["compartido"] = srv
+        except Exception as e:
+            print(f"  ⚠ servicios ilegibles ({e}); los ignoro", file=sys.stderr)
+
+    return catalogo
+
+
+def main() -> int:
+    r = revisar("mcode-catalogo", sys.argv[1:], __doc__, {"--ver"})
+    if r is not None:
+        return r
+    solo_ver = "--ver" in sys.argv
+    try:
+        cat = construir()
+    except CatalogoAnteriorIlegible as error:
+        print(f"  ⚠ hay modelos en un almacenamiento que no responde y el catálogo anterior no se puede leer ({error}); "
+              "no lo reescribo", file=sys.stderr)
+        return 0
+    if SIN_RESPUESTA and not solo_ver:
+        print(f"  ⚠ {len(set(SIN_RESPUESTA))} ruta(s) en un almacenamiento que no responde; sus modelos se quedan como "
+              "estaban hasta que vuelva", file=sys.stderr)
+
+    if solo_ver or not cat:
+        ancho = max((len(k) for k in cat), default=10)
+        for ident, d in sorted(cat.items()):
+            aviso = " ⚠ AMBIGUO" if d.get("ambiguo") else ""
+            extra = " [fork]" if d.get("requiere_fork") else ""
+            print(f"  {ident:<{ancho}}  {d['motor']:<9} ctx={d['contexto']:<7}"
+                  f" {'visión' if d.get('vision') else '      '}  ({d['origen']}){extra}{aviso}")
+        print(f"\n  {len(cat)} modelos")
+        if any(d.get("ambiguo") for d in cat.values()):
+            print("  ⚠ hay modelos ambiguos: elige los pesos en "
+                  f"{OVERRIDES.replace(H, '~')}")
+            return 0
+        return 0
+
+    os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
+    texto = json.dumps(cat, indent=2, ensure_ascii=False) + "\n"
+    # Solo se reescribe si cambia: el gestor recarga el catálogo cuando cambia su
+    # fecha, y reescribirlo idéntico en cada arranque de un harness lo recargaba
+    # para nada.
+    try:
+        if open(SALIDA, encoding="utf-8").read() == texto:
+            return 0
+    except FileNotFoundError:
+        pass
+    with open(SALIDA + ".tmp", "w", encoding="utf-8") as fh:
+        fh.write(texto)
+    os.chmod(SALIDA + ".tmp", 0o600)
+    os.replace(SALIDA + ".tmp", SALIDA)
+    print(f"  catálogo escrito: {SALIDA.replace(H, '~')} · {len(cat)} modelos")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

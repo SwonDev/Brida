@@ -1,0 +1,10 @@
+{
+  "version_contrato": 1,
+  "job_id": "5d2f9c1e",
+  "estado": "aceptado",
+  "tipo": "autopiloto",
+  "cancelable": true,
+  "plan_id": "3f2a9c0d11aa22bb",
+  "huella": "sha256:abababababababababababababababababababababababababababababababab",
+  "error": null
+}

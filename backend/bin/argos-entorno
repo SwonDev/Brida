@@ -1,0 +1,106 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}"$0"${IFS}"$@"
+"""Entorno dedicado de Argos Translate para Brida.
+
+El adaptador del gestor (`gestor_modelos/traduccion_argos.py`) ejecuta Argos en un
+subproceso con sus paquetes y sus datos DENTRO de la raíz de traducción de Brida, y
+espera su intérprete en `<runtimes>/argos/bin/python3` (o en `BRIDA_ARGOS_PYTHON`).
+
+Uso:
+  argos-entorno instalar [--runtimes <carpeta>]
+      Crea el entorno con `uv` desde `argos_requisitos.lock`: Argos 1.11.0 y todas sus
+      dependencias fijadas con SHA-256 (`--require-hashes`, solo ruedas). Las cachés de uv
+      van dentro del entorno, nada bajo `~`.
+  argos-entorno comprobar <raiz> [paquete]
+      Instala el paquete con el gestor y el adaptador reales, con la RED DENEGADA por el
+      sistema (`sandbox-exec`) también en el humo de activación: si Argos o Stanza intentan
+      descargar algo, el paquete no se activa. Luego traduce, altera un byte y confirma que
+      el activo anterior sigue en pie. Todo bajo `<raiz>`; la descarga del paquete sí usa red.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+
+sys.dont_write_bytecode = True   # un .pyc dentro de Brida.app invalida su firma
+
+
+def _biblioteca() -> str:
+    """El paquete que viaja con esta orden (Brida.app, el repositorio) o, si no trae ninguno, el de ~/.local/lib.
+    `GESTOR_LIB` manda: borradores y pruebas aíslan el paquete con ella."""
+    propia = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    if os.environ.get("GESTOR_LIB"):
+        return os.environ["GESTOR_LIB"]
+    return propia if os.path.isdir(os.path.join(propia, "gestor_modelos")) else os.path.expanduser("~/.local/lib")
+
+
+LIB = _biblioteca()
+sys.path.insert(0, LIB)
+
+from gestor_modelos import motores, motores_entorno, rutas, traduccion, traduccion_argos  # noqa: E402
+
+LOCK = os.path.join(LIB, "gestor_modelos", "argos_requisitos.lock")
+PYTHON_BASE = os.environ.get("PYTHON") or motores.PYTHON_ENTORNOS
+
+
+def instalar(runtimes: str | None) -> int:
+    destino = os.path.join(os.path.abspath(runtimes) if runtimes else rutas.RUNTIMES_DEDICADOS, "argos")
+    python = os.path.join(destino, "bin", "python3")
+    print(f"destino: {destino}\nlock:    {LOCK}")
+    motores_entorno._RAIZ_CACHE = os.path.join(destino, ".cache")  # uv, HOME y temporales dentro del entorno
+    uv = motores._uv()
+    if rutas.permiso_ruta(python, os.X_OK, archivo=True) != rutas.SI:
+        motores._correr([uv, "venv", "--quiet", "--allow-existing", "--python", PYTHON_BASE, destino], timeout=300)
+    motores._correr([uv, "pip", "install", "--quiet", "--python", python, "--require-hashes", "--only-binary", ":all:",
+                     "--no-deps", "-r", LOCK])
+    print("Argos listo en", destino)
+    return 0
+
+
+def comprobar(raiz: str, ident: str) -> int:
+    raiz = os.path.abspath(raiz)
+    os.makedirs(raiz, exist_ok=True)
+    motor = traduccion_argos.Adaptador(traduccion_argos.interprete_sin_red(traduccion_argos.Adaptador().interprete(), raiz))
+    args, estado = {"raiz": raiz, "runtime": motor}, os.path.join(raiz, "estado.json")
+    r = traduccion.instalar(ident, {"consentimiento": True}, estado_path=estado, **args)
+    print("INSTALAR ", r["estado"], r.get("error"))
+    fila = next((p for p in traduccion.listar()["paquetes"] if p["id"] == ident), None)
+    if r["estado"] != "ok" or fila is None:
+        return 1
+    frase, origen, destino = traduccion.FRASES[fila["origen"]], fila["origen"], fila["destino"]
+    t = traduccion.traducir(frase, origen, destino, **args)
+    print("TRADUCIR ", t["estado"], "→", t.get("texto"), t.get("error"))
+    if t["estado"] != "ok":
+        return 1
+    # Un byte cambiado en el origen no puede colarse: el activo y el estado siguen como estaban.
+    antes = open(estado, encoding="utf-8").read()
+    d = traduccion.instalar(ident, {"consentimiento": True}, estado_path=estado, **args,
+                            descargar=lambda url, dest, n, sha: open(dest, "wb").write(b"x"))
+    print("DANADO   ", d["estado"], d["error"]["codigo"])
+    t2 = traduccion.traducir(frase, origen, destino, **args)
+    print("SIGUE    ", t2["estado"], open(estado, encoding="utf-8").read() == antes)
+    return 0 if t2["estado"] == "ok" and d["error"]["codigo"] == "hash-distinto" else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    analizador = argparse.ArgumentParser(prog="argos-entorno", description=__doc__.splitlines()[0])
+    ordenes = analizador.add_subparsers(dest="orden", required=True)
+    p_inst = ordenes.add_parser("instalar", help="crea el entorno dedicado de Argos")
+    p_inst.add_argument("--runtimes", help="carpeta de runtimes (por defecto la de rutas.py)")
+    p_comp = ordenes.add_parser("comprobar", help="prueba real con el gestor y un paquete, sin red en el humo")
+    p_comp.add_argument("raiz", help="carpeta de traducción donde probar (bajo un scratch)")
+    p_comp.add_argument("paquete", nargs="?", default="pt_en-1_9")
+    args = analizador.parse_args(argv)
+    if args.orden == "comprobar":
+        return comprobar(args.raiz, args.paquete)
+    try:
+        return instalar(args.runtimes)
+    except motores.SinMotor as e:
+        # Un fallo de uv es la causa, no una traza: la misma línea que da la versión en Rust.
+        print(f"argos-entorno: {e}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

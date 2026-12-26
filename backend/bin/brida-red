@@ -1,0 +1,339 @@
+#!/bin/sh -c f=$0;test${IFS}-L${IFS}"$f"&&f=$(/usr/bin/readlink${IFS}-f${IFS}"$f");exec${IFS}"${f%/*}/../python-control"${IFS}-I${IFS}"$0"${IFS}"$@"
+"""Mantiene montados los volúmenes de red que el usuario eligió en Brida.
+
+Lee `~/.config/brida/almacenamiento.json` (o `BRIDA_ALMACENAMIENTO_CONFIG`) y toma el troncal y los volúmenes
+adicionales cuyo identificador es `red:<tipo>://<host>/<recurso>`. No hay ningún anfitrión fijo en el código: lo
+que el usuario elija en Ajustes › Almacenamiento es lo que se mantiene conectado.
+
+En cada pasada, por cada volumen de red configurado:
+  1. Si ya está montado (según la tabla de montajes del sistema), no hace nada.
+  2. Si no lo está, comprueba por TCP que el anfitrión responde (1 s). Si no responde (cable desconectado,
+     un Mac dormido), lo anota y espera a la siguiente pasada sin intentar montar.
+  3. Si responde pero esta no es una red en la que ya estuvo montado, no hace nada: en otra red, ese nombre o esa
+     dirección puede ser de otro equipo, y al montarlo recibiría la contraseña. La red se reconoce por la dirección
+     física del anfitrión o del router, o por el túnel que lleva hasta él, y se aprende al verlo montado: la primera vez
+     lo monta la persona.
+  4. Si es una red conocida, lo monta con `mount volume` de AppleScript, que usa la contraseña guardada en el llavero y no
+     pide nada cuando ya está guardada. Plazo: 30 s.
+  5. Si el montaje falla, espera 1 y 5 min antes de reintentar; tras el tercer fallo deja de intentarlo para no
+     repetir diálogos. Cuando el anfitrión deja de responder y vuelve (cable reconectado), empieza de cero.
+
+Una sola pasada a la vez (candado `flock`): launchd la lanza cada 15 s y una pasada con montaje puede durar más.
+Un identificador con usuario, contraseña o caracteres raros se descarta sin escribirlo en el registro.
+
+No lee ni escribe dentro de los volúmenes: un montaje de red colgado no bloquea este agente. Su estado vive en el
+disco del Mac (`~/.local/state/brida-red/estado.json`), nunca en el volumen vigilado.
+
+Uso: brida-red [--seco]   (--seco: informa de lo que haría sin montar nada)
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+
+sys.dont_write_bytecode = True   # un .pyc dentro de Brida.app invalida su firma
+
+_RAIZ_BACKEND = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+for _ruta in (os.path.expanduser("~/.local/lib"), _RAIZ_BACKEND, os.environ.get("GESTOR_LIB")):   # manda la última
+    if _ruta:
+        sys.path[:] = [_ruta, *(r for r in sys.path if r != _ruta)]
+from gestor_modelos import util  # noqa: E402
+
+AYUDA = """uso: brida-red [--seco]
+
+Mantiene montados los volúmenes de red configurados en Brida.
+Con --seco informa de lo que haría sin montar nada ni escribir estado."""
+
+CONFIG = os.path.expanduser(os.environ.get("BRIDA_ALMACENAMIENTO_CONFIG") or "~/.config/brida/almacenamiento.json")
+CARPETA_ESTADO = os.path.expanduser(os.environ.get("BRIDA_RED_ESTADO") or "~/.local/state/brida-red")
+ESTADO = os.path.join(CARPETA_ESTADO, "estado.json")
+REGISTRO = os.path.join(CARPETA_ESTADO, "brida-red.log")
+REGISTRO_MAX = 512 * 1024
+
+# Esquema de `mount volume` y puerto que debe responder, por tipo de sistema de archivos.
+# WebDAV no se monta solo: su URL (http o https, puerto, ruta) no se puede reconstruir desde el identificador.
+TIPOS = {"smbfs": ("smb", 445), "afpfs": ("afp", 548), "nfs": ("nfs", 2049)}
+ESPERAS_S = (60, 300)
+MAX_FALLOS = 3
+CANDADO = os.path.join(CARPETA_ESTADO, "candado")
+PLAZO_MONTAJE_S = 30
+PLAZO_SONDA_S = 1.0
+# Host sin credenciales (solo letras, dígitos, punto y guion; puerto opcional) y recurso sin «@», «:» ni espacios.
+IDENTIFICADOR = re.compile(r"^red:(?P<tipo>smbfs|afpfs|nfs|webdav)://(?P<host>[A-Za-z0-9.-]+)(?::(?P<puerto>[0-9]{1,5}))?"
+                           r"/(?P<recurso>[^@:\s\x00-\x1f]+)$")
+MAX_REDES = 12
+TUNELES = ("utun", "ipsec", "ppp", "lo")   # interfaces sin dirección física: cuenta la propia dentro del túnel
+IPV4 = r"\d{1,3}(?:\.\d{1,3}){3}"
+RUTA = re.compile(rf"^\s*(?:gateway: (?P<salto>{IPV4})|interface: (?P<interfaz>[a-z0-9]+))$", re.M)
+FISICA = re.compile(r" at ([0-9a-f]{1,2}(?::[0-9a-f]{1,2}){5}) on ")
+LINEA_MOUNT = re.compile(r"^(?P<de>.+?) on (?P<en>/.*?) \((?P<tipo>[a-z0-9]+)[,)]")
+
+
+def registrar(texto: str) -> None:
+    linea = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {texto}\n"
+    try:
+        os.makedirs(CARPETA_ESTADO, mode=0o700, exist_ok=True)
+        if os.path.exists(REGISTRO) and os.path.getsize(REGISTRO) > REGISTRO_MAX:
+            os.replace(REGISTRO, REGISTRO + ".1")
+        with open(REGISTRO, "a", encoding="utf-8") as fh:
+            fh.write(linea)
+    except OSError:
+        sys.stderr.write(linea)
+
+
+def volumenes_de_red(config: dict) -> list[dict]:
+    """Troncal y adicionales con identificador `red:`, sin repetir."""
+    candidatos = [config.get("troncal")]
+    candidatos += [a.get("volumen") for a in config.get("adicionales", []) if isinstance(a, dict)]
+    vistos, salida = set(), []
+    for c in candidatos:
+        if not isinstance(c, dict):
+            continue
+        ident = c.get("uuid")
+        if not isinstance(ident, str) or not ident.startswith("red:"):
+            continue
+        m = IDENTIFICADOR.match(ident)
+        puerto = int(m["puerto"]) if m and m["puerto"] else None
+        if not m or (puerto is not None and not 1 <= puerto <= 65535):
+            registrar("identificador de red no válido en la configuración; se omite")
+            continue
+        if ident.lower() in vistos:
+            continue
+        vistos.add(ident.lower())
+        salida.append({"id": ident, "tipo": m["tipo"], "host": m["host"].lower(), "puerto": puerto,
+                       "recurso": m["recurso"], "ruta": c.get("ruta") if isinstance(c.get("ruta"), str) else None})
+    return salida
+
+
+def montajes_de_red() -> list[dict]:
+    """Montajes de red actuales: tipo, host, recurso y punto de montaje. No toca los volúmenes."""
+    try:
+        texto = subprocess.run(["/sbin/mount"], capture_output=True, text=True, timeout=10,
+                               stdin=subprocess.DEVNULL).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    salida = []
+    for linea in texto.splitlines():
+        m = LINEA_MOUNT.match(linea)
+        if not m or m["tipo"] not in TIPOS and m["tipo"] != "webdav":
+            continue
+        fuente = m["de"][2:] if m["de"].startswith("//") else m["de"]
+        if m["tipo"] == "nfs":  # nfs: host:/ruta
+            host, _, recurso = fuente.partition(":")
+            recurso = recurso.lstrip("/")
+        else:
+            autoridad, _, recurso = fuente.partition("/")
+            host = autoridad.rsplit("@", 1)[-1].split(";", 1)[0]
+        salida.append({"tipo": m["tipo"], "host": host.lower(), "recurso": recurso, "en": m["en"]})
+    return salida
+
+
+def montado(vol: dict, montajes: list[dict]) -> dict | None:
+    # Los recursos SMB y AFP no distinguen mayúsculas; NFS sí.
+    igual = (lambda a, b: a == b) if vol["tipo"] == "nfs" else (lambda a, b: a.lower() == b.lower())
+    for m in montajes:
+        if m["tipo"] == vol["tipo"] and m["host"] == vol["host"] and igual(m["recurso"], vol["recurso"]):
+            return m
+    return None
+
+
+def _salida(*orden: str) -> str:
+    try:
+        return subprocess.run(orden, capture_output=True, text=True, timeout=5, stdin=subprocess.DEVNULL).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def _camino(destino: str) -> tuple[str | None, str]:
+    """El router por el que se llega a `destino` (ninguno si está en la misma red) y la interfaz."""
+    datos = {k: v for m in RUTA.finditer(_salida("/sbin/route", "-n", "get", destino)) for k, v in m.groupdict().items() if v}
+    return datos.get("salto"), datos.get("interfaz", "")
+
+
+def redes_hasta(remota: str | None, propia: str) -> list[str]:
+    """Con qué se reconoce la red desde la que se llega a `remota` (`None` si no es IPv4), en huellas."""
+    marcas = []
+    salto, interfaz = _camino(remota) if remota else (None, "")
+    if interfaz.startswith(TUNELES):
+        marcas.append(f"tunel {propia}")
+    else:
+        for equipo in filter(None, (salto or remota, _camino("default")[0])):
+            marcas += FISICA.findall(_salida("/usr/sbin/arp", "-n", equipo))
+    return list(dict.fromkeys(hashlib.sha256(m.encode()).hexdigest()[:16] for m in marcas))
+
+
+def alcanzar(host: str, puerto: int) -> list[str] | None:
+    """Las huellas de la red desde la que responde `host`, o `None` si no responde."""
+    try:
+        direcciones = socket.getaddrinfo(host, puerto, type=socket.SOCK_STREAM)
+    except OSError:
+        return None
+    for familia, *_, direccion in sorted(direcciones, key=lambda d: d[0] != socket.AF_INET):
+        try:
+            with socket.create_connection(direccion[:2], timeout=PLAZO_SONDA_S) as conexion:
+                propia = conexion.getsockname()[0]
+        except OSError:
+            continue
+        return redes_hasta(direccion[0] if familia == socket.AF_INET else None, propia)
+    return None
+
+
+def montar(vol: dict) -> tuple[bool, str]:
+    esquema, _ = TIPOS[vol["tipo"]]
+    recurso = vol["recurso"] if vol["tipo"] != "nfs" else "/" + vol["recurso"]
+    # macOS nombra el punto de montaje con el recurso tal como se escribe en la URL. El identificador puede ir
+    # en minúsculas; si la ruta guardada es el mismo recurso con otras mayúsculas, se usa su forma.
+    nombre = os.path.basename(vol["ruta"] or "")
+    if vol["tipo"] != "nfs" and "/" not in recurso and nombre.lower() == recurso.lower():
+        recurso = nombre
+    autoridad = vol["host"] + (f":{vol['puerto']}" if vol.get("puerto") else "")
+    url = f"{esquema}://{autoridad}/{recurso.lstrip('/')}" if vol["tipo"] != "nfs" else f"nfs://{autoridad}{recurso}"
+    # La URL va como argumento del guion, nunca interpolada en el código AppleScript.
+    guion = "on run argv\nmount volume (item 1 of argv)\nend run"
+    try:
+        r = subprocess.run(["/usr/bin/osascript", "-e", guion, url], capture_output=True, text=True,
+                           timeout=PLAZO_MONTAJE_S, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return False, f"sin respuesta en {PLAZO_MONTAJE_S} s"
+    except OSError as e:
+        return False, str(e)
+    if r.returncode != 0:
+        return False, (r.stderr or r.stdout).strip()[:300] or f"código {r.returncode}"
+    return True, (r.stdout or "").strip()
+
+
+def cargar_json(ruta: str) -> dict:
+    try:
+        with open(ruta, encoding="utf-8") as fh:
+            datos = json.load(fh)
+        return datos if isinstance(datos, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def guardar_estado(estado: dict) -> None:
+    os.makedirs(CARPETA_ESTADO, mode=0o700, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=CARPETA_ESTADO, prefix=".estado-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(estado, fh, ensure_ascii=False, indent=1)
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, ESTADO)
+    except OSError:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+
+
+def aprender(vol: dict, previo: dict) -> list[str]:
+    """Las redes en las que se monta solo: las que ya tenía y, si acaba de aparecer montado, esta."""
+    redes = redes_conocidas(previo)
+    if redes and previo.get("situacion") == "montado" or vol["tipo"] not in TIPOS:
+        return redes
+    esta = alcanzar(vol["host"], vol.get("puerto") or TIPOS[vol["tipo"]][1]) or []
+    return [*(r for r in redes if r not in esta), *esta][-MAX_REDES:]
+
+
+def redes_conocidas(previo: dict) -> list[str]:
+    redes = previo.get("redes")
+    return [r for r in redes if isinstance(r, str)] if isinstance(redes, list) else []
+
+
+def conectado(vol: dict, hallado: dict) -> dict:
+    """Estado de un volumen montado. Si está en otra ruta, solo se avisa: desmontarlo es decisión del usuario."""
+    estado = {"situacion": "montado", "en": hallado["en"], "fallos": 0, "proximo": 0}
+    if vol["ruta"] and os.path.normpath(hallado["en"]) != os.path.normpath(vol["ruta"]):
+        estado["aviso"] = f"montado en {hallado['en']}, Brida lo espera en {vol['ruta']}"
+    return estado
+
+
+def pasada(seco: bool) -> int:
+    config = cargar_json(CONFIG)
+    if config.get("version") != 1:
+        return 0  # sin configuración de Brida no hay nada que mantener
+    volumenes = volumenes_de_red(config)
+    anterior = cargar_json(ESTADO).get("volumenes", {})
+    nuevo, ahora = {}, time.time()
+    montajes = montajes_de_red() if volumenes else []
+    for vol in volumenes:
+        previo = anterior.get(vol["id"], {}) if isinstance(anterior.get(vol["id"]), dict) else {}
+        reg = {"fallos": int(previo.get("fallos", 0) or 0), "proximo": float(previo.get("proximo", 0) or 0)}
+        hallado = montado(vol, montajes)
+        if hallado:
+            if previo.get("situacion") != "montado":
+                registrar(f"{vol['id']} conectado en {hallado['en']}")
+            nuevo[vol["id"]] = {**conectado(vol, hallado), "redes": aprender(vol, previo)}
+            continue
+        if vol["tipo"] not in TIPOS:
+            nuevo[vol["id"]] = {"situacion": "sin_montaje_automatico", "fallos": 0, "proximo": 0}
+            continue
+        redes = redes_conocidas(previo)
+        esta = alcanzar(vol["host"], vol.get("puerto") or TIPOS[vol["tipo"]][1])
+        if esta is None:
+            if previo.get("situacion") not in ("sin_respuesta",):
+                registrar(f"{vol['id']}: el anfitrión no responde; se reintenta cuando vuelva")
+            # Al volver el anfitrión (cable reconectado) se monta sin esperar.
+            nuevo[vol["id"]] = {"situacion": "sin_respuesta", "fallos": 0, "proximo": 0, "redes": redes}
+            continue
+        if not set(esta) & set(redes):
+            if previo.get("situacion") != "otra_red":
+                registrar(f"{vol['id']}: no se monta solo porque en esta red aún no se ha conectado; hazlo una vez desde el Finder")
+            nuevo[vol["id"]] = {"situacion": "otra_red", "fallos": 0, "proximo": 0, "redes": redes}
+            continue
+        if reg["fallos"] >= MAX_FALLOS:
+            if previo.get("situacion") != "pausado":
+                registrar(f"{vol['id']}: {MAX_FALLOS} fallos seguidos; no se reintenta hasta reconectar el anfitrión")
+            nuevo[vol["id"]] = {**previo, "situacion": "pausado"}
+            continue
+        if ahora < reg["proximo"]:
+            nuevo[vol["id"]] = {**previo, "situacion": "esperando"}
+            continue
+        if seco:
+            print(f"montaría {vol['id']}")
+            nuevo[vol["id"]] = previo
+            continue
+        ok, detalle = montar(vol)
+        hallado = montado(vol, montajes_de_red()) if ok else None
+        if hallado:
+            registrar(f"{vol['id']} montado ({detalle or 'sin detalle'})")
+            nuevo[vol["id"]] = {**conectado(vol, hallado), "redes": redes}
+        else:
+            fallos = reg["fallos"] + 1
+            espera = ESPERAS_S[min(fallos, len(ESPERAS_S)) - 1]
+            siguiente = f"siguiente intento en {espera // 60} min" if fallos < MAX_FALLOS else "no se reintenta más"
+            registrar(f"{vol['id']}: no se pudo montar ({detalle}); {siguiente}")
+            nuevo[vol["id"]] = {"situacion": "error", "error": detalle, "fallos": fallos, "proximo": ahora + espera,
+                                "redes": redes}
+    if not seco:
+        guardar_estado({"version": 1, "fecha": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "volumenes": nuevo})
+    return 0
+
+
+def principal(argv: list[str]) -> int:
+    seco = False
+    for arg in argv:
+        if arg in ("-h", "--help"):
+            print(AYUDA)
+            return 0
+        if arg == "--seco":
+            seco = True
+        else:
+            print(f"brida-red: argumento no reconocido: {arg}", file=sys.stderr)
+            return 2
+    os.makedirs(CARPETA_ESTADO, mode=0o700, exist_ok=True)
+    with util.cerrojo(CANDADO, no_bloqueante=True, plazo_s=0.05) as candado:
+        if not candado.adquirido:
+            return 0  # otra pasada sigue en marcha
+        return pasada(seco)
+
+
+if __name__ == "__main__":
+    sys.exit(principal(sys.argv[1:]))

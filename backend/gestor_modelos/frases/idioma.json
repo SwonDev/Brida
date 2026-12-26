@@ -1,0 +1,3786 @@
+{
+ "El proyecto no publica versiones ni etiquetas. Brida usa la última revisión de su rama principal que ha comprobado.": [
+  "The project publishes no versions or tags. Brida uses the latest revision of its main branch that it has checked.",
+  "该项目不发布版本或标签。Brida 使用其主分支中已验证的最新修订版。"
+ ],
+ "TTS local en inglés con nueve voces integradas para asistentes y lectura. Idiomas: inglés. Licencia CC BY-NC 4.0: solo uso no comercial; el usuario descarga desde Hugging Face y Brida no redistribuye los pesos.": [
+  "Lightweight local English text-to-speech with nine built-in voices for assistants and read-aloud. Languages: English. License CC BY-NC 4.0; non-commercial use only. You download it from Hugging Face; Brida doesn’t redistribute the weights.",
+  "本地英语文本转语音，内置九种声音，适用于助手播报和朗读。语言：英语。许可证：CC BY-NC 4.0，仅限非商业用途；由用户从 Hugging Face 下载，Brida 不再分发模型权重。"
+ ],
+ "TTS local ligero de 13,3 M en inglés, con voz predeterminada integrada. Idiomas: inglés. Licencia CC BY-NC 4.0: solo uso no comercial; el usuario descarga desde Hugging Face y Brida no redistribuye los pesos.": [
+  "Lightweight local 13.3M English text-to-speech with a bundled default voice. Languages: English. License CC BY-NC 4.0; non-commercial use only. You download it from Hugging Face; Brida doesn’t redistribute the weights.",
+  "本地轻量级 13.3M 英语文本转语音，内置默认声音。语言：英语。许可证：CC BY-NC 4.0，仅限非商业用途；由用户从 Hugging Face 下载，Brida 不再分发模型权重。"
+ ],
+ "TTS local en español para asistentes, aplicaciones y lectura. Idiomas: español. Licencia CC BY-NC 4.0: solo uso no comercial; el usuario descarga desde Hugging Face y Brida no redistribuye los pesos.": [
+  "Local Spanish text-to-speech for assistants, apps, and read-aloud. Languages: Spanish. License CC BY-NC 4.0; non-commercial use only. You download it from Hugging Face; Brida doesn’t redistribute the weights.",
+  "本地西班牙语文本转语音，适用于助手、应用和朗读。语言：西班牙语。许可证：CC BY-NC 4.0，仅限非商业用途；由用户从 Hugging Face 下载，Brida 不再分发模型权重。"
+ ],
+ "TTS local multilingüe para asistentes, aplicaciones y lectura. Idiomas: inglés, francés, alemán, español y portugués. Licencia CC BY-NC 4.0: solo uso no comercial; el usuario descarga desde Hugging Face y Brida no redistribuye los pesos.": [
+  "Local multilingual text-to-speech for assistants, apps, and read-aloud. Languages: English, French, German, Spanish, and Portuguese. License CC BY-NC 4.0; non-commercial use only. You download it from Hugging Face; Brida doesn’t redistribute the weights.",
+  "本地多语言文本转语音，适用于助手、应用和朗读。语言：英语、法语、德语、西班牙语和葡萄牙语。许可证：CC BY-NC 4.0，仅限非商业用途；由用户从 Hugging Face 下载，Brida 不再分发模型权重。"
+ ],
+ "Escucha y contesta en conversaciones habladas en vivo. Entiende inglés y chino, no español. Necesita unos 64 GB de memoria libre junto con sus otros dos modelos. Licencia de la comunidad de Fish Audio: gratuita para uso comercial con ingresos menores de 500.000 USD al año.": [
+  "Listens and replies in live spoken conversations. Understands English and Chinese, not Spanish. Needs about 64 GB of free memory together with its two companion models. Fish Audio Community License: free for commercial use below USD 500,000 in annual revenue.",
+  "用于实时语音对话的聆听与回答。支持英语和中文，不支持西班牙语。与另外两个配套模型一起需要约 64 GB 可用内存。采用 Fish Audio 社区许可证：年收入低于 50 万美元可免费商用。"
+ ],
+ "Decide en vivo cuándo ha terminado de hablar cada uno. Parte de la conversación con Fish Realtime1-Mini. Licencia de la comunidad de Fish Audio.": [
+  "Decides live when each speaker has finished. Part of the Fish Realtime1-Mini conversation. Fish Audio Community License.",
+  "实时判断每位说话者何时说完，是 Fish Realtime1-Mini 对话的一部分。采用 Fish Audio 社区许可证。"
+ ],
+ "Voz con la que habla Fish Realtime1-Mini; imita la grabación de referencia. Licencia de investigación de Fish Audio: sin uso comercial.": [
+  "The voice Fish Realtime1-Mini speaks with; it follows the reference recording. Fish Audio Research License: no commercial use.",
+  "Fish Realtime1-Mini 的发声模型，模仿参考录音。采用 Fish Audio 研究许可证：不得用于商业用途。"
+ ],
+ "La voz con que el Asistente habla contigo: seis voces propias y español de España cuidado. Empieza a hablar mientras el Asistente aún escribe.": [
+  "The voice the Assistant talks to you with: six voices of its own and carefully tuned Spanish from Spain. It starts speaking while the Assistant is still writing.",
+  "助手与你交谈所用的语音：六种自带语音，并精心调校了西班牙本土西班牙语。助手还没写完就会开始说话。"
+ ],
+ "Genera canciones completas a partir de una descripción y una letra opcional.": [
+  "Generates complete songs from a description and optional lyrics.",
+  "根据描述和可选歌词生成完整歌曲。"
+ ],
+ "No se permite suplantar a artistas reales, crear contenido dañino ni entrenar otros modelos de IA con las obras o sus resultados.": [
+  "Do not impersonate real artists, create harmful content, or train other AI models with the Works or their Outputs.",
+  "不得冒充真实艺人、制作有害内容，也不得使用作品或其输出训练其他人工智能模型。"
+ ],
+ "Licencia comunitaria de ACE Music v1 Flash (TimeDomain, Inc.): permite el uso local y comercial; al superar 500 000 USD de ingresos anuales hay que avisar por escrito y pedir una licencia aparte. Ofrecer la generación de música como servicio a terceros requiere licencia aparte (no cuando el propósito principal del producto es otro). Exige atribución con enlace a acemusic.ai y cumplir la política de uso aceptable del Anexo A: sin suplantación de artistas reales, sin contenido dañino y sin entrenar otros modelos de IA con las obras o sus resultados. Las canciones generadas son tuyas.": [
+  "ACE Music v1 Flash Community License (TimeDomain, Inc.): local and commercial use is allowed; once annual revenue exceeds USD 500,000 you must notify in writing and request a separate license. Offering music generation as a service to others needs a separate license (unless the product’s main purpose is something else). It requires attribution linked to acemusic.ai and compliance with the Acceptable Use Policy in Exhibit A: no impersonation of real artists, no harmful content, and no training other AI models with the Works or their Outputs. The songs you generate are yours.",
+  "ACE Music v1 Flash 社区许可证（TimeDomain, Inc.）：允许本地和商业使用；年收入超过 50 万美元时须书面通知并申请单独许可。向第三方提供音乐生成服务需要单独许可（除非产品的主要用途是其他用途）。要求署名并链接 acemusic.ai，并遵守附件 A 的可接受使用政策：不得冒充真实艺人、不得制作有害内容、不得用作品或其输出训练其他 AI 模型。你生成的歌曲归你所有。"
+ ],
+ "El proyecto no publica versiones ni etiquetas. Brida usa la última revisión comprobada con esta versión de PyTorch.": [
+  "The project publishes no versions or tags. Brida uses the latest revision it has checked with this version of PyTorch.",
+  "该项目不发布版本或标签。Brida 使用已在此 PyTorch 版本上验证的最新修订版。"
+ ],
+ "El proyecto no publica versiones estables y el resultado depende de cinco extensiones de Metal que se compilan en revisiones concretas. Brida usa la última revisión comprobada.": [
+  "The project publishes no stable versions, and the result depends on five Metal extensions built at exact revisions. Brida uses the latest revision it has checked.",
+  "该项目不发布稳定版本，且结果依赖于按特定修订版编译的五个 Metal 扩展。Brida 使用已验证的最新修订版。"
+ ],
+ "El proyecto está archivado y no publicará más versiones. Esta es su última revisión.": [
+  "The project is archived and will publish no more versions. This is its last revision.",
+  "该项目已归档，不会再发布新版本。这是它的最后一个修订版。"
+ ],
+ "Ternary Bonsai es el único modelo que lo usa y está calibrado con esta compilación. La prueba automática no puede comprobar otra sin cargar ese modelo.": [
+  "Ternary Bonsai is the only model that uses it and it is calibrated for this build. The automatic test can’t check another build without loading that model.",
+  "只有 Ternary Bonsai 使用它，且该模型针对此构建版本进行了校准。自动测试在不加载该模型的情况下无法验证其他版本。"
+ ],
+ "SherryOmni oye con una biblioteca propia, compilada para esta versión exacta de llama.cpp. Con otra podría no arrancar.": [
+  "SherryOmni hears through its own library, built for this exact llama.cpp version. It might not start with another one.",
+  "SherryOmni 通过专用库来听声音，该库针对这一特定版本的 llama.cpp 编译。换用其他版本可能无法启动。"
+ ],
+ "Brida añade a esta versión los núcleos de Metal que necesita Qwen 3.5, y su resultado está comprobado solo con ella. Otra versión tendría que repetir esa comprobación.": [
+  "Brida adds to this version the Metal kernels that Qwen 3.5 needs, and its output has been checked only with it. Another version would have to repeat that check.",
+  "Brida 为此版本添加了 Qwen 3.5 所需的 Metal 内核，且仅在此版本上验证过输出。其他版本需要重新验证。"
+ ],
+ "Se puede instalar, pero todavía no sirve para conversar: no tiene servidor y solo abre Llama 3.2 de 1B y 3B. Brida mira cada versión nueva y avisará cuando sirva para tus modelos.": [
+  "You can install it, but it can’t chat yet: it has no server and only opens Llama 3.2 1B and 3B. Brida checks each new version and will tell you when it works with your models.",
+  "可以安装，但还不能用于对话：它没有服务器，而且只能打开 Llama 3.2 的 1B 和 3B。Brida 会检查每个新版本，等它能用于你的模型时会通知你。"
+ ],
+ "Cada versión se compila con su propia versión de Blood, un lenguaje que aún cambia sin mantener la compatibilidad. Brida solo ha comprobado esta.": [
+  "Each version is built with its own version of Blood, a language that still changes without keeping compatibility. Brida has only checked this one.",
+  "每个版本都要用各自对应的 Blood 版本编译，而这门语言仍在变化，且不保证兼容。Brida 只验证过这个版本。"
+ ],
+ "Equipo remoto": [
+  "Remote computer",
+  "远程设备"
+ ],
+ "Uso comercial permitido si tu empresa factura menos de 1 000 000 USD al año; por encima necesitas una licencia de Krea.": [
+  "Commercial use is allowed if your company earns under USD 1,000,000 a year; above that you need a license from Krea.",
+  "如果贵公司年收入低于 1,000,000 美元，则允许商用；超过则需要 Krea 的许可。"
+ ],
+ "Uso comercial permitido citando acemusic.ai. Desde 500 000 USD de ingresos al año hay que pedir otra licencia. No se puede imitar a artistas reales ni entrenar otros modelos con las canciones.": [
+  "Commercial use is allowed if you credit acemusic.ai. From USD 500,000 in yearly revenue you need another license. You may not imitate real artists or train other models with the songs.",
+  "注明 acemusic.ai 即可商用。年收入达到 500,000 美元需另行申请许可。不得模仿真实艺人，也不得用生成的歌曲训练其他模型。"
+ ],
+ "Uso comercial permitido. Prohíbe usos militares, armas y vigilancia ilegal.": [
+  "Commercial use is allowed. Military use, weapons and illegal surveillance are forbidden.",
+  "允许商用。禁止用于军事、武器和非法监控。"
+ ],
+ "Licencia comunitaria de MiniMax H3: no permite usar el modelo ni sus resultados en la Unión Europea, el Reino Unido, Corea del Sur ni Estados Unidos. Además, si tus productos o servicios comerciales facturan más de 20 millones de dólares al año exige autorización previa y por escrito de MiniMax; en los productos o servicios comerciales hay que mostrar «MiniMax H3» de forma destacada en la interfaz; y no permite usar el modelo ni sus resultados para mejorar otro modelo de IA, salvo MiniMax H3 o sus Model Derivatives.": [
+  "MiniMax H3 Community License: it does not allow using the model or its outputs in the European Union, the United Kingdom, South Korea or the United States. It also requires MiniMax's prior written authorisation if your commercial products and services bill more than USD 20 million a year; commercial products or services must prominently display “MiniMax H3” on the user interface; and it does not allow using the model or its outputs to improve any other AI model, except MiniMax H3 or its Model Derivatives.",
+  "MiniMax H3 社区许可证：不允许在欧盟、英国、韩国或美国使用该模型及其输出。此外，如果你的商业产品或服务年收入超过 2000 万美元，须取得 MiniMax 的事先书面授权；商业产品或服务须在用户界面中显著显示“MiniMax H3”；且不允许使用该模型及其输出改进任何其他人工智能模型，MiniMax H3 或其 Model Derivatives 除外。"
+ ],
+ "Licencia de investigación de Qwen: solo permite uso no comercial. Para usarlo comercialmente hace falta una licencia aparte de Qwen (model-business@notice.qwencloud.com). Incluye controles de exportación de China, Estados Unidos y otros países o regiones; si distribuyes un modelo creado o mejorado con sus materiales o resultados, debe indicar de forma destacada «Built with Qwen» o «Improved using Qwen» en la documentación del producto.": [
+  "Qwen Research License: non-commercial use only. Commercial use requires a separate license from Qwen (model-business@notice.qwencloud.com). It includes export controls from China, the United States and other countries or regions; if you distribute a model created or improved with its materials or outputs, it must prominently indicate “Built with Qwen” or “Improved using Qwen” in the product documentation.",
+  "Qwen 研究许可证：仅限非商业用途。商业使用需要另行取得 Qwen 的许可（model-business@notice.qwencloud.com）。其中包含中国、美国及其他国家和地区的出口管制；如果分发使用其材料或输出创建或改进的模型，必须在产品文档中显著注明“Built with Qwen”或“Improved using Qwen”。"
+ ],
+ "Licencia comunitaria 1.0 de Qwen: no es Apache-2.0; permite uso comercial amplio. Con más de 100 millones de usuarios activos al mes o más de 20 millones de dólares de ingresos al mes hay que mostrar de forma destacada en la interfaz el nombre del modelo correspondiente. Ofrecerlo comercialmente como servicio gestionado (MaaS) o dentro de un AI Work Assistant —producto de IA independiente pensado para programación o productividad de oficina asistidas por IA; no incluye herramientas de un solo propósito, asistentes de otros dominios ni asistentes que sean una función de un producto cuyo propósito principal no sea la programación ni la productividad de oficina asistidas por IA— exige una licencia aparte de Qwen, también a las afiliadas. El uso interno queda exento siempre que no haga accesibles a terceros el software, sus salidas ni las capacidades del modelo.": [
+  "Qwen Community License 1.0: not Apache-2.0; it allows broad commercial use. Above 100 million monthly active users or above USD 20 million in monthly revenue you must prominently display the respective model name on the user interface. Offering it commercially as a managed service (MaaS) or inside an AI Work Assistant —a standalone AI product mainly for AI-assisted coding or office productivity; it does not include single-purpose tools, assistants for other domains or assistants that are a feature of a product whose primary purpose is not AI-assisted coding or office productivity— requires a separate license from Qwen, including for affiliates. Internal use is exempt provided it does not make the software, its outputs or the model's capabilities available to any third party.",
+  "Qwen 社区许可证 1.0：并非 Apache-2.0；允许广泛的商业使用。月活跃用户超过 1 亿或月收入超过 2000 万美元时，必须在用户界面中显著显示相应模型名称。商业性地将其作为托管服务（MaaS）或在 AI Work Assistant（主要面向 AI 辅助编程或办公效率的独立 AI 产品；不包括单一用途工具、其他领域的助手，或作为主要目的并非 AI 辅助编程或办公效率的产品中的功能所提供的助手）中提供，需要另行取得 Qwen 的许可，附属机构同样适用。内部使用可获豁免，但不得使第三方获得该软件、其输出或模型能力。"
+ ],
+ "Licencia Tencent Hy 1.0: deriva de Apache 2.0 y añade términos comerciales para quien tiene un negocio de servicio gestionado (MaaS). Tener un negocio MaaS solo exige una licencia escrita aparte de Tencent si los ingresos brutos globales agregados superan 50 millones de dólares en 12 meses consecutivos (aunque no procedan del modelo) o si algún producto o servicio propio supera 100 millones de usuarios activos mensuales (MAU) en un mes natural; el uso exclusivamente interno queda exento siempre que ni el modelo, ni sus derivados, ni sus salidas se pongan a disposición de terceros.": [
+  "Tencent Hy License 1.0: it derives from Apache 2.0 and adds commercial terms for anyone operating a managed service (MaaS) business. Operating a MaaS business only requires a separate written license from Tencent if aggregate global gross revenue exceeds USD 50 million in 12 consecutive months (whether or not from the model) or if any product or service of yours exceeds 100 million monthly active users (MAU) in any calendar month; exclusively internal use is exempt provided that neither the model, its derivatives nor its outputs are made available to third parties.",
+  "Tencent Hy 许可证 1.0：源自 Apache 2.0，并为经营托管服务（MaaS）业务者附加商业条款。只有在全球总收入在连续 12 个月内超过 5000 万美元（无论是否来自该模型），或自有产品或服务在任一自然月内的月活跃用户（MAU）超过 1 亿时，经营 MaaS 业务才需要另行取得 Tencent 的书面许可；仅限内部使用可获豁免，但不得将模型、其衍生作品及其输出提供给第三方。"
+ ],
+ "Licencia comunitaria de MiniMax-Music3: permite uso comercial si muestras «MiniMax-Music3» de forma destacada en la interfaz de usuario del producto o servicio comercial. Con más de 20 millones de dólares de ingresos anuales agregados, tuyos y/o de tus afiliadas, hay que pedir autorización previa y por escrito a MiniMax. Si lo ofreces a terceros como servicio que permita generar resultados, tú como operador debes implementar, mantener, probar y revisar periódicamente salvaguardas técnicas y organizativas razonables y proporcionadas.": [
+  "MiniMax-Music3 Community License: commercial use is allowed if you prominently display “MiniMax-Music3” on the user interface of the commercial product or service. Above USD 20 million in aggregate annual revenue, yours and/or your affiliates’, you need MiniMax's prior written authorisation. If you offer it to third parties as a service that allows generating outputs, you as the operator must implement, maintain, test and periodically review reasonable and proportionate technical and organisational safeguards.",
+  "MiniMax-Music3 社区许可证：在商业产品或服务的用户界面中显著显示“MiniMax-Music3”即可商用。你的和/或附属机构的年度总收入超过 2000 万美元时，需事先取得 MiniMax 的书面授权。如果作为可生成输出的服务提供给第三方，你作为运营者必须实施、维护、测试并定期审查合理且相称的技术和组织保障措施。"
+ ],
+ "Brida usa la región configurada en este Mac, sin consultar servicios de internet para saber dónde estás.": [
+  "Brida uses the region configured on this Mac, without contacting internet services to find out where you are.",
+  "Brida 使用这台 Mac 上设置的地区，不联网查询你的位置。"
+ ],
+ "La región de este Mac ({1}) está entre las excluidas: aquí Brida no lo recomienda.": [
+  "This Mac’s region ({1}) is one of the excluded ones: Brida does not recommend it here.",
+  "这台 Mac 所在地区（{1}）属于排除地区：Brida 在这里不推荐它。"
+ ],
+ "La región de este Mac ({1}) no está entre las excluidas.": [
+  "This Mac’s region ({1}) is not one of the excluded ones.",
+  "这台 Mac 所在地区（{1}）不属于排除地区。"
+ ],
+ "No se pudo leer la región de este Mac; {1} tiene restricciones por territorio, así que Brida no la da por permitida: revísala y decide.": [
+  "This Mac’s region could not be read; {1} has territorial restrictions, so Brida does not treat it as permitted: check it and decide.",
+  "无法读取这台 Mac 的地区设置；{1} 有地区限制，Brida 不会将其视为允许：请核对后自行决定。"
+ ],
+ "No se recomienda en tu región: {1} no permite su uso en el país de la región del sistema ({2}).": [
+  "Not recommended in your region: {1} does not allow use in the country of the system region ({2}).",
+  "在你的地区不推荐：{1} 不允许在系统地区（{2}）所属国家使用。"
+ ],
+ "Falta instalar el modelo que busca en los documentos.": [
+  "The model that searches your documents isn’t installed yet.",
+  "尚未安装用于搜索文档的模型。"
+ ],
+ "El modelo que busca en los documentos no ha arrancado. Inténtalo de nuevo.": [
+  "The model that searches your documents didn’t start. Try again.",
+  "用于搜索文档的模型未能启动，请重试。"
+ ],
+ "Otro programa está usando el puerto {1}, que Brida necesita para buscar en los documentos.": [
+  "Another program is using port {1}, which Brida needs to search your documents.",
+  "另一个程序正在使用端口 {1}，Brida 需要该端口来搜索文档。"
+ ],
+ "No hay ningún modelo instalado con el que conversar. Descarga uno desde Recomendados.": [
+  "There is no installed model to chat with. Download one from Recommended.",
+  "没有已安装的可对话模型。请在“推荐”中下载一个。"
+ ],
+ "Ese modelo no está instalado en este Mac.": [
+  "That model isn’t installed on this Mac.",
+  "这台 Mac 上未安装该模型。"
+ ],
+ "{1} no llegó a encenderse. Vuelve a intentarlo.": [
+  "{1} didn’t start. Try again.",
+  "{1} 未能加载。请重试。"
+ ],
+ "Ese modelo no está encendido.": [
+  "That model isn’t on.",
+  "该模型未加载。"
+ ],
+ "El modelo está respondiendo ahora mismo. Espera a que termine.": [
+  "The model is answering right now. Wait for it to finish.",
+  "模型正在回答。请等待其完成。"
+ ],
+ "Este modelo no cabe ahora en la memoria sin apagar otro. Libera uno desde Inicio y vuelve a intentarlo.": [
+  "This model doesn’t fit in memory right now without stopping another one. Free one from Home and try again.",
+  "目前内存放不下：必须先将另一个模型移出内存，才能加载此模型。请在“首页”将一个模型移出内存后重试。"
+ ],
+ "Este modelo no ve imágenes. Elige otro o quita la imagen.": [
+  "This model can’t see images. Choose another one or remove the image.",
+  "此模型无法查看图像。请选择其他模型或移除图像。"
+ ],
+ "Preséntate en dos frases y dime tres cosas en las que puedes ayudarme hoy.": [
+  "Introduce yourself in two sentences and tell me three things you can help me with today.",
+  "请用两句话介绍自己，并告诉我今天你能帮我做的三件事。"
+ ],
+ "Un faro blanco sobre un acantilado al amanecer, mar en calma y niebla baja, fotografía con luz natural": [
+  "A white lighthouse on a cliff at dawn, calm sea and low mist, natural light photograph",
+  "黎明时分悬崖上的白色灯塔，平静的海面与低雾，自然光摄影"
+ ],
+ "Fotografía de cuerpo entero de una persona adulta de pie, de frente, con vaqueros y jersey azul, fondo gris liso, luz suave": [
+  "Full-body photograph of an adult standing, facing the camera, wearing jeans and a blue sweater, plain grey background, soft light",
+  "一位成年人正面站立的全身照，穿牛仔裤和蓝色毛衣，纯灰色背景，柔和光线"
+ ],
+ "Olas suaves que llegan a una playa al atardecer, cámara fija": [
+  "Gentle waves reaching a beach at sunset, fixed camera",
+  "夕阳下轻柔的海浪涌上沙滩，固定镜头"
+ ],
+ "Hola. Esta voz se ha creado en tu Mac y no ha salido de él.": [
+  "Hello. This voice was created on your Mac and never left it.",
+  "你好。这段语音是在你的 Mac 上生成的，从未离开过它。"
+ ],
+ "Piano tranquilo con cuerdas suaves, instrumental, ritmo lento y ambiente cálido": [
+  "Calm piano with soft strings, instrumental, slow tempo, warm mood",
+  "宁静的钢琴配柔和弦乐，纯音乐，慢节奏，温暖氛围"
+ ],
+ "Brida no ha entendido lo elegido. Vuelve a elegir para qué quieres usarla.": [
+  "Brida couldn’t read your choices. Choose again what you want to use it for.",
+  "Brida 无法识别你的选择。请重新选择用途。"
+ ],
+ "Lo que se va a instalar ha cambiado desde que lo viste. Revísalo y vuelve a aceptar.": [
+  "What will be installed has changed since you saw it. Review it and accept again.",
+  "自你查看后，要安装的内容已发生变化。请查看后重新确认。"
+ ],
+ "Falta aceptar alguna licencia. Sin tu permiso, Brida no descarga ese modelo.": [
+  "A license still needs to be accepted. Brida won’t download that model without your permission.",
+  "还有许可证尚未接受。未经你的允许，Brida 不会下载该模型。"
+ ],
+ "No hay espacio suficiente para lo elegido. Libera espacio o elige menos cosas.": [
+  "There isn’t enough space for your choices. Free up space or choose fewer things.",
+  "空间不足，无法安装所选内容。请释放空间或减少选择。"
+ ],
+ "El disco donde guardas los modelos no responde. Conéctalo y vuelve a intentarlo.": [
+  "The disk where you keep your models isn’t responding. Connect it and try again.",
+  "存放模型的磁盘没有响应。请连接后重试。"
+ ],
+ "Brida no ha podido comprobar que la confirmación es tuya. Vuelve a aceptar.": [
+  "Brida couldn’t verify that the confirmation is yours. Accept again.",
+  "Brida 无法验证该确认是否来自你。请重新确认。"
+ ],
+ "El registro de la instalación está dañado. Vuelve a elegir para qué quieres usar Brida.": [
+  "The installation record is damaged. Choose again what you want to use Brida for.",
+  "安装记录已损坏。请重新选择 Brida 的用途。"
+ ],
+ "este Mac": [
+  "this Mac",
+  "这台 Mac"
+ ],
+ "El almacenamiento de datos": [
+  "The data storage",
+  "数据存储"
+ ],
+ "{1} no está conectado": [
+  "{1} isn’t connected",
+  "{1}未连接"
+ ],
+ "No encuentro la carpeta de modelos en este Mac": [
+  "The models folder is missing on this Mac",
+  "在这台 Mac 上找不到模型文件夹"
+ ],
+ "Aún no has elegido dónde guardar los modelos": [
+  "You haven’t chosen where to keep the models yet",
+  "你还没有选择存放模型的位置"
+ ],
+ "apagando {1} para hacer sitio": [
+  "turning off {1} to make room",
+  "正在关闭 {1} 以腾出空间"
+ ],
+ "{1} se está encendiendo otra vez.": [
+  "{1} is being turned back on.",
+  "正在重新开启 {1}。"
+ ],
+ "Esta creación ya no está esperando memoria.": [
+  "This creation is no longer waiting for memory.",
+  "此创作已不再等待内存。"
+ ],
+ "Cabe apagando otro modelo.": [
+  "It fits if another model is turned off.",
+  "关闭另一个模型后就放得下。"
+ ],
+ "Se apagará {1} y quedarán libres {2}. Cuando se vuelva a usar tendrá que cargarse otra vez y releer la conversación desde el principio.": [
+  "{1} will be turned off, freeing {2}. Next time it’s used, it will have to load again and reread the conversation from the start.",
+  "将关闭 {1}，释放 {2}。下次使用时，它需要重新加载并从头重新读取对话。"
+ ],
+ "{1} está contestando ahora: Brida espera a que acabe.": [
+  "{1} is replying right now: Brida waits for it to finish.",
+  "{1} 正在回复：Brida 会等它完成。"
+ ],
+ "esperando a que {1} termine de contestar": [
+  "waiting for {1} to finish replying",
+  "正在等待 {1} 完成回复"
+ ],
+ "{1} sigue contestando y no se ha apagado. Vuelve a intentarlo cuando acabe.": [
+  "{1} is still replying, so it wasn’t turned off. Try again when it finishes.",
+  "{1} 仍在回复，因此没有关闭。请等它完成后重试。"
+ ],
+ "un programa": [
+  "a program",
+  "某个程序"
+ ],
+ "{1} está contestando a {2} y no se ha parado. Vuelve a intentarlo cuando acabe.": [
+  "{1} is replying to {2}, so it wasn’t stopped. Try again when it finishes.",
+  "{1} 正在回复 {2}，因此没有停止。请等它完成后重试。"
+ ],
+ "{1} está abierto en {2} y no se ha parado. Vuelve a elegirlo y decide si quieres pararlo igualmente.": [
+  "{1} is open in {2}, so it wasn’t stopped. Choose it again and decide whether to stop it anyway.",
+  "{2} 正在使用 {1}，因此没有停止。请重新选择，并决定是否仍要停止。"
+ ],
+ "{1} está recibiendo una respuesta.": [
+  "{1} is getting a reply.",
+  "{1} 正在接收回复。"
+ ],
+ "{1} lo tiene abierto, sin pedir nada ahora.": [
+  "{1} has it open, but isn’t asking for anything right now.",
+  "{1} 已打开它，但目前没有请求。"
+ ],
+ "Lo que esté a medias se corta.": [
+  "Any reply in progress will be cut off.",
+  "正在生成的回复会中断。"
+ ],
+ "Si se vuelve a usar, tendrá que cargarse otra vez.": [
+  "If it’s used again, it will have to load again.",
+  "再次使用时需要重新加载。"
+ ],
+ "volviendo a encender {1}": [
+  "turning {1} back on",
+  "正在重新开启 {1}"
+ ],
+ "{1} está encendido otra vez.": [
+  "{1} is back on.",
+  "{1} 已重新开启。"
+ ],
+ "Tampoco se ha podido volver a encender {1}: vuelve a cargarlo desde Inventario.": [
+  "{1} couldn’t be turned back on either: load it again from Inventory.",
+  "{1} 也无法重新开启：请在“清单”中重新加载。"
+ ],
+ "Ahora también habría que apagar {1}. No se ha apagado nada: vuelve a elegir Cargar.": [
+  "{1} would now have to be turned off too. Nothing was turned off: choose Load again.",
+  "现在还需要关闭 {1}。没有关闭任何模型：请重新选择“加载”。"
+ ],
+ "{1} se carga cuando un programa lo usa, y ahora no hay ninguno libre para cargarlo.": [
+  "{1} loads when an app uses it, and none is free to load it right now.",
+  "{1} 会在有程序使用时加载，目前没有空闲的程序可以加载它。"
+ ],
+ "Usé {1} a {2}K porque {3}.": [
+  "I used {1} at {2}K because {3}.",
+  "已改用 {1}（上下文 {2}K），因为{3}。"
+ ],
+ "Usé {1} a {2}K porque {3}; este motor necesita unos {4} GB y el límite de memoria es {5} GB.": [
+  "I used {1} at {2}K because {3}; this engine needs about {4} GB and the memory limit is {5} GB.",
+  "已改用 {1}（上下文 {2}K），因为{3}；此引擎约需 {4} GB，内存上限为 {5} GB。"
+ ],
+ "el motor elegido no cabía en memoria": [
+  "the chosen engine didn’t fit in memory",
+  "所选引擎超出了可用内存"
+ ],
+ "el motor elegido se quedó sin responder": [
+  "the chosen engine stopped responding",
+  "所选引擎停止响应"
+ ],
+ "el motor elegido no terminó de arrancar": [
+  "the chosen engine didn’t finish starting",
+  "所选引擎未能完成启动"
+ ],
+ "el motor elegido se colgó varias veces": [
+  "the chosen engine hung several times",
+  "所选引擎多次卡死"
+ ],
+ "el motor elegido falló": [
+  "the chosen engine failed",
+  "所选引擎出现故障"
+ ],
+ "{1} acertó {2} de {3} preguntas sobre imágenes con este modelo: puede que no vea las que le mandes.": [
+  "{1} got {2} of {3} image questions right with this model: it may not see the images you send.",
+  "{1} 使用此模型时，{3} 个图像问题只答对了 {2} 个：它可能看不到你发送的图像。"
+ ],
+ "{1} aún no ha pasado la prueba de imágenes con este modelo: puede que no vea las que le mandes.": [
+  "{1} hasn’t passed the image test with this model yet: it may not see the images you send.",
+  "{1} 尚未通过此模型的图像测试：它可能看不到你发送的图像。"
+ ],
+ "Ha mirado una imagen de prueba y ha acertado {1} de {2} preguntas.": [
+  "It looked at a test image and got {1} of {2} questions right.",
+  "它查看了一张测试图像，{2} 个问题答对了 {1} 个。"
+ ],
+ "Descarga unos {1} del modelo base.": [
+  "Downloads about {1} for the base model.",
+  "将下载约 {1} 的基础模型。"
+ ],
+ "El modelo base ya está en este Mac.": [
+  "The base model is already on this Mac.",
+  "基础模型已在这台 Mac 上。"
+ ],
+ "{1} También descarga el entrenador, que ocupa alrededor de {2}.": [
+  "{1} It also downloads the trainer, which takes about {2}.",
+  "{1}还会下载训练器，约占 {2}。"
+ ],
+ "No hay espacio para entrenar: hacen falta unos {1} libres.": [
+  "There isn’t enough space to train: about {1} must be free.",
+  "空间不足，无法训练：需要约 {1} 可用空间。"
+ ],
+ "ningún motor de {1} instalado; el preferido es {2}": [
+  "no {1} engine is installed; the preferred choice is {2}",
+  "尚未安装{1}引擎；首选引擎是{2}"
+ ],
+ "{1} y todavía no se puede instalar desde el gestor": [
+  "{1} and it can’t yet be installed through the manager",
+  "{1}，暂时无法通过管理器安装"
+ ],
+ "no hay motor para {1} todavía": [
+  "there is no engine for {1} yet",
+  "暂时没有可用于{1}的引擎"
+ ],
+ "La ficha del modelo no cumple el formato esperado.": [
+  "The model card doesn’t match the expected format.",
+  "模型卡片的格式不符合预期。"
+ ],
+ "No hay datos verificables para describir este modelo.": [
+  "There is no verifiable data to describe this model.",
+  "没有可用于描述此模型的可验证数据。"
+ ],
+ "El modelo local está atendiendo otra consulta; la descripción se reintentará al seleccionar el modelo.": [
+  "The local model is handling another request; its description will be retried when you select the model.",
+  "本地模型正在处理另一项请求；选择此模型时将重试生成说明。"
+ ],
+ "{1} no está disponible; no se ha guardado la ficha.": [
+  "{1} is unavailable; the model card wasn’t saved.",
+  "{1}不可用；未保存模型卡片。"
+ ],
+ "El volumen de datos de Brida no es un destino válido para la caché; no se ha guardado la ficha.": [
+  "Brida’s data volume isn’t a valid cache destination; the model card wasn’t saved.",
+  "Brida 数据卷不是有效的缓存目标；模型卡片未保存。"
+ ],
+ "Brida no ha podido leer si hay trabajo en marcha. Lo intentará de nuevo en la próxima revisión, en un minuto.": [
+  "Brida couldn’t tell whether anything is running. It will try again at the next check, within a minute.",
+  "Brida 无法确认是否有任务在运行。将在一分钟内的下次检查时重试。"
+ ],
+ "Hay un modelo trabajando. Brida hará la comprobación en cuanto termine.": [
+  "A model is working. Brida will run the check as soon as it finishes.",
+  "有模型正在工作。完成后 Brida 会立即检查。"
+ ],
+ "Hay un modelo abierto fuera de Brida. La comprobación se hará en cuanto se cierre.": [
+  "A model is running outside Brida. The check will run as soon as it closes.",
+  "有模型在 Brida 之外运行。关闭后会立即检查。"
+ ],
+ "Hay una descarga, instalación o prueba en marcha. Brida hará la comprobación en cuanto termine.": [
+  "A download, installation or test is in progress. Brida will run the check as soon as it finishes.",
+  "有下载、安装或测试正在进行。完成后 Brida 会立即检查。"
+ ],
+ "La comprobación no ha terminado a tiempo. Brida la repetirá en la próxima revisión, en un minuto.": [
+  "The check didn’t finish in time. Brida will repeat it at the next check, within a minute.",
+  "检查未能及时完成。Brida 会在一分钟内的下次检查时重试。"
+ ],
+ "La comprobación no ha dado resultado. Brida la repetirá en la próxima revisión, en un minuto.": [
+  "The check gave no result. Brida will repeat it at the next check, within a minute.",
+  "检查没有结果。Brida 会在一分钟内的下次检查时重试。"
+ ],
+ "No se ha podido guardar el resultado: revisa el espacio libre. Brida lo intentará de nuevo en un minuto.": [
+  "The result couldn’t be saved: check the free space. Brida will try again within a minute.",
+  "无法保存结果：请检查可用空间。Brida 会在一分钟内重试。"
+ ],
+ "Brida está terminando otra revisión. Hará esta comprobación a continuación, en un minuto.": [
+  "Brida is finishing another check. It will run this one next, within a minute.",
+  "Brida 正在完成另一项检查，随后会在一分钟内执行此检查。"
+ ],
+ "{1} La comprobación se hará cuando vuelva.": [
+  "{1} The check will run once it is back.",
+  "{1}恢复后会进行检查。"
+ ],
+ "{1} se está usando. Brida cambiará el archivo dañado cuando quede libre.": [
+  "{1} is in use. Brida will replace the damaged file once it is free.",
+  "{1}正在使用。空闲后 Brida 会替换损坏的文件。"
+ ],
+ "Falta aceptar la licencia de {1} en Hugging Face ({2}). Acéptala y Brida podrá repararlo.": [
+  "The license for {1} hasn’t been accepted on Hugging Face ({2}). Accept it so Brida can repair it.",
+  "尚未在 Hugging Face 接受 {1} 的许可证（{2}）。接受后 Brida 即可修复。"
+ ],
+ "No hay sitio para volver a bajar {1}: {2}.": [
+  "There is no room to download {1} again: {2}.",
+  "空间不足，无法重新下载 {1}：{2}。"
+ ],
+ "No se puede conectar con Hugging Face para reparar {1}. Brida lo intentará de nuevo.": [
+  "Hugging Face can’t be reached to repair {1}. Brida will try again.",
+  "无法连接 Hugging Face 来修复 {1}。Brida 会再次尝试。"
+ ],
+ "La descarga de {1} se ha cortado ({2}). Brida seguirá desde donde estaba.": [
+  "The download of {1} was interrupted ({2}). Brida will pick up where it left off.",
+  "{1} 的下载已中断（{2}）。Brida 会从中断处继续。"
+ ],
+ "Brida ya está reparando otro modelo. Este irá después.": [
+  "Brida is already repairing another model. This one is next.",
+  "Brida 正在修复另一个模型，随后会处理此模型。"
+ ],
+ "{1} no viene de Hugging Face con una huella publicada: Brida no tiene de dónde volver a bajarlo.": [
+  "{1} doesn’t come from Hugging Face with a published fingerprint, so Brida can’t download it again.",
+  "{1} 并非来自 Hugging Face 且没有公开校验值，Brida 无法重新下载。"
+ ],
+ "{1} ya no publica {2} con la misma huella: Brida no lo cambia por otro.": [
+  "{1} no longer publishes {2} with the same fingerprint, so Brida won’t swap it for another file.",
+  "{1} 不再以相同校验值发布 {2}，Brida 不会用其他文件替换。"
+ ],
+ "Lo descargado de {1} tampoco coincide con su huella. Se ha descartado y el modelo sigue como estaba.": [
+  "The new download of {1} doesn’t match its fingerprint either. It was discarded and the model is unchanged.",
+  "重新下载的 {1} 与校验值仍不一致，已丢弃，模型保持原样。"
+ ],
+ "La reparación se canceló.": [
+  "The repair was canceled.",
+  "修复已取消。"
+ ],
+ "La reparación se interrumpió. Brida seguirá desde donde estaba.": [
+  "The repair was interrupted. Brida will pick up where it left off.",
+  "修复被中断。Brida 会从中断处继续。"
+ ],
+ "Brida puede volver a bajar solo ese archivo.": [
+  "Brida can download just that file again.",
+  "Brida 可以只重新下载该文件。"
+ ],
+ "Brida está bajando de nuevo el archivo dañado de {1}. Lo cambiará cuando lo haya comprobado.": [
+  "Brida is downloading the damaged file of {1} again. It will replace it once verified.",
+  "Brida 正在重新下载{1}的损坏文件，校验后会替换。"
+ ],
+ "{1} vuelve a estar bien: el archivo dañado se ha sustituido y su huella coincide.": [
+  "{1} is healthy again: the damaged file was replaced and its fingerprint matches.",
+  "{1}已恢复正常：损坏的文件已替换，校验值一致。"
+ ],
+ "{1} no ha podido leer uno de sus archivos. Brida los comprobará cuando se descargue de la memoria.": [
+  "{1} couldn’t read one of its files. Brida will check them once it is unloaded from memory.",
+  "{1}无法读取其中一个文件。将它移出内存后，Brida 会检查这些文件。"
+ ],
+ "{1} tiene un archivo dañado. {2}": [
+  "{1} has a damaged file. {2}",
+  "{1}有一个文件已损坏。{2}"
+ ],
+ "{1}. Conéctalo y pulsa Reintentar.": [
+  "{1}. Connect it and press Retry.",
+  "{1}。请连接后点击“重试”。"
+ ],
+ "{1}. Elígelo en Almacenamiento y pulsa Reintentar.": [
+  "{1}. Choose it in Storage and press Retry.",
+  "{1}。请在“存储”中选择，然后点击“重试”。"
+ ],
+ "{1}. Elige otra en Almacenamiento y pulsa Reintentar.": [
+  "{1}. Choose another one in Storage and press Retry.",
+  "{1}。请在“存储”中另选一个，然后点击“重试”。"
+ ],
+ "{1} no responde. Revisa su conexión y pulsa Reintentar.": [
+  "{1} isn’t responding. Check its connection and press Retry.",
+  "{1}没有响应。请检查连接，然后点击“重试”。"
+ ],
+ "{1} no está conectado. Conéctalo: Brida seguirá donde estaba y no se pierde nada de lo pendiente.": [
+  "{1} isn’t connected. Connect it: Brida will pick up where it left off and nothing pending is lost.",
+  "{1}未连接。请重新连接：Brida 会从中断处继续，待处理的内容不会丢失。"
+ ],
+ "{1} no responde. Revisa el cable o la red: Brida seguirá donde estaba y no se pierde nada de lo pendiente.": [
+  "{1} isn’t responding. Check the cable or the network: Brida will pick up where it left off and nothing pending is lost.",
+  "{1}没有响应。请检查线缆或网络：Brida 会从中断处继续，待处理的内容不会丢失。"
+ ],
+ "El disco conectado como {1} no es el que Brida tiene configurado. Conecta el correcto o revísalo en Ajustes: no se pierde nada de lo pendiente.": [
+  "The disk connected as {1} isn’t the one Brida is set up to use. Connect the right one or check it in Settings: nothing pending is lost.",
+  "以 {1} 连接的磁盘不是 Brida 所配置的磁盘。请连接正确的磁盘或在设置中检查：待处理的内容不会丢失。"
+ ],
+ "no se pudo leer la cola de descargas ({1}); no se ha cambiado nada": [
+  "the download queue couldn’t be read ({1}); nothing was changed",
+  "无法读取下载队列（{1}）；未做任何更改"
+ ],
+ "La cola de descargas estaba dañada. Brida la ha guardado aparte en «{1}» y sigue con las descargas que se podían leer. Si falta alguna, vuelve a pedirla: lo ya descargado se aprovecha.": [
+  "The download queue was damaged. Brida kept it as “{1}” and carries on with the downloads it could read. If one is missing, request it again: what is already downloaded is reused.",
+  "下载队列已损坏。Brida 已将其保留为“{1}”，并继续处理可以读取的下载。如果缺少某项，请重新发起：已下载的部分会被复用。"
+ ],
+ "Los perfiles de inferencia guardados estaban dañados o eran de otra versión de Brida. Están aparte en «{1}» y los modelos usan sus valores recomendados: puedes volver a crear los que necesites.": [
+  "The saved inference profiles were damaged or from another version of Brida. They are kept as “{1}” and models use their recommended values: you can create the ones you need again.",
+  "已保存的推理配置档已损坏或来自其他版本的 Brida。它们已保留为“{1}”，模型将使用推荐值：你可以重新创建所需的配置档。"
+ ],
+ "en cola": [
+  "queued",
+  "排队中"
+ ],
+ "No está bajando. Se borra con limpieza_hacer, en el área espacio, con este id.": [
+  "It isn’t downloading. Delete it with limpieza_hacer, in the espacio area, using this id.",
+  "没有在下载。使用此 id 通过 espacio 区域的 limpieza_hacer 删除。"
+ ],
+ "el trabajador se detuvo a mitad; vuelve a pedirla (lo ya descargado se reaprovecha)": [
+  "the worker stopped halfway; request it again (what is already downloaded is reused)",
+  "工作进程中途停止了；请重新发起（已下载的部分会被复用）"
+ ],
+ "cancelada (lo descargado se reaprovecha si la repites)": [
+  "canceled (what is already downloaded is reused if you retry)",
+  "已取消（重试时会复用已下载的部分）"
+ ],
+ "pausada; los tramos descargados se conservan": [
+  "paused; the downloaded segments are kept",
+  "已暂停；已下载的片段会保留"
+ ],
+ "reanudada desde los tramos guardados": [
+  "resumed from the saved segments",
+  "已从保存的片段恢复"
+ ],
+ "reanudada; retomando los tramos guardados": [
+  "resumed; picking up the saved segments",
+  "已恢复；正在续传保存的片段"
+ ],
+ "pausada: falta espacio en el disco; se reanudará sola cuando haya sitio": [
+  "paused: the disk is short on space; it will resume on its own when there is room",
+  "已暂停：磁盘空间不足；空间足够后会自动恢复"
+ ],
+ "hay sitio de nuevo: reanudando la descarga": [
+  "there is room again: resuming the download",
+  "空间已恢复：正在继续下载"
+ ],
+ "pausada: no se puede comprobar el espacio en la carpeta de destino; no se reanudará hasta que esté disponible": [
+  "paused: the free space in the destination folder can't be checked; it won't resume until it's available",
+  "已暂停：无法检查目标文件夹的可用空间；在恢复可用之前不会继续"
+ ],
+ "reintentada por el Asistente; conserva el plan y los tramos verificados": [
+  "retried by the Assistant; the plan and the verified segments are kept",
+  "已由助手重试；计划和已验证的片段都会保留"
+ ],
+ "fallo; el reintento del Asistente se deshizo": [
+  "failed; the Assistant’s retry was undone",
+  "失败；助手的重试已撤销"
+ ],
+ "probando con los motores instalados": [
+  "testing with the installed engines",
+  "正在用已安装的引擎测试"
+ ],
+ "leyendo los datos del modelo": [
+  "reading the model’s data",
+  "正在读取模型数据"
+ ],
+ "descargando {1}": [
+  "downloading {1}",
+  "正在下载 {1}"
+ ],
+ "comprobando que los archivos llegaron completos": [
+  "checking that the files arrived intact",
+  "正在检查文件是否完整无误"
+ ],
+ "probando la revisión nueva con el motor elegido": [
+  "testing the new revision with the chosen engine",
+  "正在用所选引擎测试新修订版"
+ ],
+ "buscando motor y probando con una imagen real": [
+  "finding an engine and testing with a real image",
+  "正在寻找引擎并用真实图像测试"
+ ],
+ "pesos de {1} guardados y verificados en la caché de HF {2}": [
+  "{1} weights saved and verified in the HF cache {2}",
+  "{1} 权重已保存并通过验证，位于 HF 缓存 {2}"
+ ],
+ "guardado y verificado; visible para ComfyUI en {1}": [
+  "saved and verified; visible to ComfyUI at {1}",
+  "已保存并通过验证；ComfyUI 中可见，位置：{1}"
+ ],
+ "{4}; ficha de Civitai {1}/{2} ({3})": [
+  "{4}; Civitai card {1}/{2} ({3})",
+  "{4}；Civitai 卡片 {1}/{2}（{3}）"
+ ],
+ "{2}; sin ficha de Civitai ({1}): no se usará hasta volver a darlo de alta": [
+  "{2}; no Civitai card ({1}): it won’t be used until it is registered again",
+  "{2}；没有 Civitai 卡片（{1}）：重新登记之前不会使用"
+ ],
+ "versión nueva guardada y verificada junto a la anterior ({1})": [
+  "new version saved and verified alongside the previous one ({1})",
+  "新版本已保存并通过验证，与旧版本并存（{1}）"
+ ],
+ "guardado y verificado en {1} (estructura de carpetas de ComfyUI)": [
+  "saved and verified at {1} (ComfyUI folder structure)",
+  "已保存并通过验证，位于 {1}（ComfyUI 文件夹结构）"
+ ],
+ "guardado y verificado; visible para {1} en la caché de HF {2}": [
+  "saved and verified; visible to {1} in the HF cache {2}",
+  "已保存并通过验证；{1} 中可见，位于 HF 缓存 {2}"
+ ],
+ "Civitai no admite pausar una descarga en curso": [
+  "Civitai doesn’t support pausing a download in progress",
+  "Civitai 不支持暂停进行中的下载"
+ ],
+ "solo se puede pausar una descarga que esté descargando": [
+  "only a download that is currently downloading can be paused",
+  "只有正在下载中的任务才能暂停"
+ ],
+ "Descarga cancelada": [
+  "Download canceled",
+  "下载已取消"
+ ],
+ "No hay ninguna descarga en curso con ese identificador": [
+  "There is no download in progress with that identifier",
+  "没有使用该标识符的进行中的下载"
+ ],
+ "Quitada de la lista; no se ha borrado ningún archivo": [
+  "Removed from the list; no file has been deleted",
+  "已从列表中移除；未删除任何文件"
+ ],
+ "Descarga pausada; lo descargado se conserva": [
+  "Download paused; what is downloaded is kept",
+  "下载已暂停；已下载的部分会保留"
+ ],
+ "Descarga reanudada desde los tramos guardados": [
+  "Download resumed from the saved segments",
+  "下载已从保存的片段恢复"
+ ],
+ "Descarga reintentada; los tramos verificados se conservan": [
+  "Download retried; the verified segments are kept",
+  "下载已重试；已验证的片段会保留"
+ ],
+ "Reintento deshecho; la descarga vuelve a «fallo» y conserva sus tramos": [
+  "Retry undone; the download is back to 'failed' and keeps its segments",
+  "重试已撤销；下载回到“失败”状态，片段保留"
+ ],
+ "no hay una descarga en ese estado": [
+  "there is no download in that state",
+  "没有处于该状态的下载"
+ ],
+ "{1}, visión": [
+  "{1}, vision",
+  "{1}，视觉"
+ ],
+ "Se probará con los motores instalados y quedará dado de alta en el menú y en los programas.": [
+  "It will be tested with the installed engines and registered in the menu and the programs.",
+  "将用已安装的引擎进行测试，并登记到菜单和程序中。"
+ ],
+ "Se guardará verificado en la caché de HF {1} y lo servirá su motor.": [
+  "It will be saved verified in the HF cache {1} and its engine will serve it.",
+  "将验证后保存到 HF 缓存 {1}，并由其引擎提供服务。"
+ ],
+ "Se guardará verificado y quedará visible en la carpeta de ComfyUI.": [
+  "It will be saved verified and remain visible in the ComfyUI folder.",
+  "将验证后保存，并显示在 ComfyUI 文件夹中。"
+ ],
+ "sin receta de instalación verificable": [
+  "no verifiable installation recipe",
+  "没有可验证的安装配方"
+ ],
+ "{1}: mlx-audio no está instalado y no se puede instalar desde el gestor ({2}); instálalo por separado y vuelve a planificar": [
+  "{1}: mlx-audio isn’t installed and can’t be installed from the manager ({2}); install it separately and plan again",
+  "{1}：mlx-audio 未安装，也无法从管理器安装（{2}）；请单独安装后重新规划"
+ ],
+ "mlx-audio no está instalado; el plan lo instala": [
+  "mlx-audio isn’t installed; the plan installs it",
+  "mlx-audio 未安装；计划会安装它"
+ ],
+ "{1}: egemma solo sirve EmbeddingGemma 2 ({2}; pesos {3}); este modelo para buscar por significado no es EmbeddingGemma 2": [
+  "{1}: egemma only serves EmbeddingGemma 2 ({2}; weights {3}); this semantic search model isn’t EmbeddingGemma 2",
+  "{1}：egemma 只服务 EmbeddingGemma 2（{2}；权重 {3}）；这个语义搜索模型不是 EmbeddingGemma 2"
+ ],
+ "{1}: {2} no está instalado y no se puede instalar desde el gestor ({3}; el gestor usa y prueba este servicio, nunca lo crea ni lo reinicia); actívalo por separado y vuelve a planificar": [
+  "{1}: {2} isn’t installed and can’t be installed from the manager ({3}; the manager uses and tests this service, it never creates or restarts it); enable it separately and plan again",
+  "{1}：{2} 未安装，也无法从管理器安装（{3}；管理器使用并测试该服务，从不创建或重启它）；请单独启用后重新规划"
+ ],
+ "{1} no está instalado": [
+  "{1} isn’t installed",
+  "{1} 未安装"
+ ],
+ "no está en el registro de motores": [
+  "not in the engine registry",
+  "不在引擎注册表中"
+ ],
+ "retirado del catálogo para instalaciones nuevas: sin mantenimiento upstream": [
+  "withdrawn from the catalog for new installations: no upstream maintenance",
+  "已撤下目录，不再用于新安装：无上游维护"
+ ],
+ "bloqueado": [
+  "blocked",
+  "已阻止"
+ ],
+ "su origen no permite una instalación verificable": [
+  "its origin doesn’t allow a verifiable installation",
+  "其来源不允许可验证的安装"
+ ],
+ "el registro no tiene todavía una receta de instalación verificada": [
+  "the registry doesn’t yet have a verified installation recipe",
+  "注册表中尚无经过验证的安装配方"
+ ],
+ "se instala y actualiza con su propio mantenedor, no desde el gestor": [
+  "it is installed and updated by its own maintainer, not from the manager",
+  "由它自己的维护者安装和更新，不通过管理器"
+ ],
+ "es un servicio que ya existe fuera del gestor": [
+  "it is a service that already exists outside the manager",
+  "这是一个已存在于管理器之外的服务"
+ ],
+ "este motor no se instala desde el gestor": [
+  "this engine isn’t installed from the manager",
+  "此引擎不通过管理器安装"
+ ],
+ "{1}: requiere aceptar la «{2}» y su política de uso; sin aceptación no se descarga": [
+  "{1}: requires accepting “{2}” and its usage policy; without acceptance it isn’t downloaded",
+  "{1}：需要接受“{2}”及其使用政策；未经接受不会下载"
+ ],
+ "archivo suelto para ComfyUI ({1})": [
+  "loose file for ComfyUI ({1})",
+  "供 ComfyUI 使用的单个文件（{1}）"
+ ],
+ "Va a la Papelera del disco: se puede recuperar hasta que la vacíes, y el espacio se libera entonces.": [
+  "It goes to the disk’s Trash: you can get it back until you empty it, and only then is the space freed.",
+  "会移到该磁盘的废纸篓：清空前可以恢复，清空后才会释放空间。"
+ ],
+ "Se borra para siempre: este disco no tiene Papelera.": [
+  "It is deleted forever: this disk has no Trash.",
+  "将被永久删除：此磁盘没有废纸篓。"
+ ],
+ "Elementos que van a la Papelera de su disco: {1}. Se pueden recuperar hasta que la vacíes. Elementos que se borran para siempre porque su disco no tiene Papelera: {2}.": [
+  "Items going to their disk’s Trash: {1}. You can get them back until you empty it. Items deleted forever because their disk has no Trash: {2}.",
+  "移到所在磁盘废纸篓的项目：{1}，清空前可以恢复。因所在磁盘没有废纸篓而被永久删除的项目：{2}。"
+ ],
+ "Brida no usa alguno de estos archivos, pero otro programa podría usarlo.": [
+  "Brida doesn’t use some of these files, but another app might.",
+  "其中有些文件 Brida 并未使用，但其他程序可能会用到。"
+ ],
+ "confirma en Ajustes/Descargas que confías en el espejo antes de enviarle la clave": [
+  "confirm in Settings/Downloads that you trust the mirror before sending it the key",
+  "请先在“设置/下载”中确认你信任该镜像，然后再向其发送密钥"
+ ],
+ "no instalable: {1}": [
+  "not installable: {1}",
+  "不可安装：{1}"
+ ],
+ "sin origen verificable": [
+  "no verifiable origin",
+  "没有可验证的来源"
+ ],
+ "Brida solo lo detecta: LM Studio se instala y se actualiza desde su aplicación.": [
+  "Brida only detects it: LM Studio is installed and updated from its own app.",
+  "Brida 只负责检测：LM Studio 的安装与更新都来自它自己的应用。"
+ ],
+ "{1}: el registro no declara una licencia que aceptar; no se registra": [
+  "{1}: the registry doesn’t declare a license to accept; not registering",
+  "{1}：注册表未声明可接受的许可证；不予登记"
+ ],
+ "formato diffusers (carpeta por componentes): lo servirá MFLUX (familia Flux); su descarga todavía no está disponible": [
+  "diffusers format (folder per component): MFLUX will serve it (Flux family); its download isn’t available yet",
+  "diffusers 格式（按组件分文件夹）：将由 MFLUX（Flux 系列）提供服务；其下载尚不可用"
+ ],
+ "formato diffusers (carpeta por componentes): ningún motor del registro lo sirve todavía": [
+  "diffusers format (folder per component): no engine in the registry serves it yet",
+  "diffusers 格式（按组件分文件夹）：注册表中没有引擎能提供它"
+ ],
+ "Ninguna de sus versiones cabe en la memoria de este Mac.": [
+  "None of its versions fit in this Mac’s memory.",
+  "它的任何版本在这台 Mac 的内存里都放不下。"
+ ],
+ "Parte de este modelo va en archivos que Brida no descarga, y sin ellos no arrancaría. Elige otra versión.": [
+  "Part of this model is in files Brida doesn’t download, and it wouldn’t start without them. Choose another version.",
+  "该模型的一部分位于 Brida 不会下载的文件中，缺少这些文件将无法启动。请选择其他版本。"
+ ],
+ "No publica ningún archivo de pesos que Brida pueda descargar.": [
+  "It doesn’t publish any weights file Brida can download.",
+  "未提供 Brida 可以下载的权重文件。"
+ ],
+ "Este repositorio guarda varios modelos distintos. Abre su ficha y elige el archivo que quieres.": [
+  "This repository holds several different models. Open its page and choose the file you want.",
+  "该仓库包含多个不同的模型。请打开其详情页并选择所需的文件。"
+ ],
+ "sin OSV ({1}); se continúa como antes y se anota": [
+  "no OSV ({1}); continuing as before and recording it",
+  "无 OSV（{1}）；按原样继续并记录"
+ ],
+ "no hay versión corregida compatible; se conserva la instalación actual hasta que publiquen otra": [
+  "there is no compatible fixed version; the current installation is kept until another one is released",
+  "没有兼容的已修复版本；在发布其他版本之前保留当前安装"
+ ],
+ "{1} {2}: no hay ninguna decisión que deshacer": [
+  "{1} {2}: there is no decision to undo",
+  "{1} {2}：没有可撤销的决定"
+ ],
+ "{1} {2}: el motivo del veto cambió mientras se instalaba; no se activa": [
+  "{1} {2}: the reason for the veto changed during installation; it isn’t activated",
+  "{1} {2}：安装期间禁用原因发生变化；未启用"
+ ],
+ "la prueba no pasó ({1}); se usa porque lo decidiste tú": [
+  "the test didn’t pass ({1}); it is used because you chose to",
+  "测试未通过（{1}）；按你的选择使用"
+ ],
+ "{1} está bloqueado: {2}. Se puede usar igualmente desde su ficha en Motores.": [
+  "{1} is blocked: {2}. You can still use it from its page in Engines.",
+  "{1} 已被阻止：{2}。仍可在“引擎”中的详情页选择使用。"
+ ],
+ "{1} {2} tiene avisos de seguridad que no estaban cuando decidiste usarla: {3}. Sigue funcionando; puedes deshacer la decisión en Motores.": [
+  "{1} {2} has security advisories that didn’t exist when you chose to use it: {3}. It keeps working; you can undo your choice in Engines.",
+  "{1} {2} 出现了你选择使用时尚不存在的安全公告：{3}。它会继续运行；你可以在“引擎”中撤销选择。"
+ ],
+ "{1} {2} ya tiene servidor y abre alguno de tus modelos. Confírmalo en Motores y Brida lo comparará con el motor que usas.": [
+  "{1} {2} now has a server and opens one of your models. Confirm it in Engines and Brida will compare it with the engine you use.",
+  "{1} {2} 现在有服务器了，并且能打开你的某个模型。请在“引擎”中确认，Brida 会将它与你正在使用的引擎进行比较。"
+ ],
+ "decidiste usar esta versión; solo la cambias tú": [
+  "you chose to use this version; only you can change it",
+  "这是你选择使用的版本；只有你可以更改"
+ ],
+ "Descrito por sus archivos: su ficha de origen no está disponible ahora.": [
+  "Described from its files: its original model card isn’t available right now.",
+  "根据其文件生成的说明：其来源页面目前不可用。"
+ ],
+ "Modelo que crea objetos en 3D.": [
+  "A model that creates 3D objects.",
+  "用于创建 3D 物体的模型。"
+ ],
+ "Modelo de voz.": [
+  "A voice model.",
+  "语音模型。"
+ ],
+ "Modelo de lenguaje especializado en programar.": [
+  "A language model specialised in programming.",
+  "专用于编程的语言模型。"
+ ],
+ "Modelo que convierte contenido en datos comparables por su significado.": [
+  "A model that turns content into data that can be compared by meaning.",
+  "将内容转换为可按语义对比的数据的模型。"
+ ],
+ "Modelo que crea imágenes.": [
+  "A model that creates images.",
+  "用于生成图像的模型。"
+ ],
+ "Modelo que compone música.": [
+  "A model that composes music.",
+  "用于创作音乐的模型。"
+ ],
+ "Modelo de lenguaje: lee y escribe texto.": [
+  "A language model: it reads and writes text.",
+  "语言模型：可阅读和撰写文本。"
+ ],
+ "Modelo que crea vídeo.": [
+  "A model that creates video.",
+  "用于生成视频的模型。"
+ ],
+ "Modelo de lenguaje que también entiende imágenes.": [
+  "A language model that also understands images.",
+  "同时能理解图像的语言模型。"
+ ],
+ "Obtener una pieza en 3D a partir de una imagen o una descripción.": [
+  "Getting a 3D piece from an image or a description.",
+  "根据图像或描述生成 3D 模型。"
+ ],
+ "Leer texto en voz alta o pasar a texto lo que se dice.": [
+  "Reading text aloud or turning speech into text.",
+  "朗读文本，或将语音转为文字。"
+ ],
+ "Escribir, explicar y corregir código.": [
+  "Writing, explaining and fixing code.",
+  "编写、解释和修复代码。"
+ ],
+ "Buscar por significado y encontrar contenido parecido. No conversa.": [
+  "Semantic search for similar content. It doesn’t chat.",
+  "进行语义搜索并查找相似内容。不用于对话。"
+ ],
+ "Crear imágenes a partir de una descripción.": [
+  "Creating images from a description.",
+  "根据描述生成图像。"
+ ],
+ "Crear canciones y piezas musicales a partir de una descripción.": [
+  "Creating songs and pieces of music from a description.",
+  "根据描述创作歌曲和音乐。"
+ ],
+ "Conversar, redactar, resumir, traducir y programar.": [
+  "Chatting, writing, summarizing, translating and programming.",
+  "对话、写作、总结、翻译和编程。"
+ ],
+ "Crear clips de vídeo a partir de una descripción o una imagen.": [
+  "Creating video clips from a description or an image.",
+  "根据描述或图像生成视频片段。"
+ ],
+ "Conversar, redactar, programar y responder sobre fotos, capturas y documentos.": [
+  "Chatting, writing, programming and answering about photos, screenshots and documents.",
+  "对话、写作、编程，以及解答有关照片、截图和文档的问题。"
+ ],
+ "{1}: ya hay una versión sin vetos, la {2}. Sigues con la {3} porque lo decidiste tú; puedes cambiar en Motores.": [
+  "{1}: version {2} is available with no vetoes. You’re still on {3} because you chose it; you can switch in Engines.",
+  "{1}：已有无禁用记录的版本 {2}。你仍在使用 {3}，因为这是你的选择；可在“引擎”中切换。"
+ ],
+ "esta versión tiene un veto y nadie lo ha aceptado: {1}": [
+  "this version has a veto that nobody has accepted: {1}",
+  "此版本有禁用记录且尚未被接受：{1}"
+ ],
+ "no se puede leer qué versiones están vetadas": [
+  "the list of vetoed versions can’t be read",
+  "无法读取被禁用版本的列表"
+ ],
+ "el veto o la versión cambiaron desde que se explicó; vuelve a abrir la instalación": [
+  "the veto or the version changed after it was explained; open the installation again",
+  "说明之后禁用原因或版本已改变；请重新打开安装"
+ ],
+ "puede fallar, cerrar otras tareas o reiniciar el Mac.": [
+  "it may fail, stop other tasks or restart the Mac.",
+  "可能会失败、中断其他任务或导致 Mac 重启。"
+ ],
+ "Es el modelo que has pedido": [
+  "It is the model you asked for",
+  "这是你指定的模型"
+ ],
+ "Lo hace {1}, que no necesita elegir modelo": [
+  "{1} does it without choosing a model",
+  "由 {1} 完成，无需选择模型"
+ ],
+ "Es el único instalado que sirve para esto": [
+  "It is the only installed model that can do this",
+  "这是唯一可用于此任务的已安装模型"
+ ],
+ "De los {1} instalados que sirven, es el que recomienda Brida en este Mac": [
+  "Of the {1} installed models that can do this, it is the one Brida recommends on this Mac",
+  "在 {1} 个可用的已安装模型中，它是 Brida 在这台 Mac 上推荐的模型"
+ ],
+ "De los {1} instalados que sirven, es el de mayor calidad que cabe ahora en memoria": [
+  "Of the {1} installed models that can do this, it is the best quality one that fits in memory now",
+  "在 {1} 个可用的已安装模型中，它是当前内存能容纳的质量最高的模型"
+ ],
+ "De los {1} instalados que sirven, es el que mejor encaja con lo pedido": [
+  "Of the {1} installed models that can do this, it is the best match for the request",
+  "在 {1} 个可用的已安装模型中，它最符合请求"
+ ],
+ "Repite la receta guardada de esa generación": [
+  "It repeats the saved recipe of that generation",
+  "重复该生成内容已保存的配方"
+ ],
+ "Ahora no cabe en memoria: esperará en la cola hasta que haya sitio": [
+  "It doesn’t fit in memory right now: it will wait in the queue until there is room",
+  "当前内存不足：将在队列中等待，直到有足够空间"
+ ],
+ "No hay ningún modelo instalado que sirva para esto": [
+  "No installed model can do this",
+  "没有可用于此任务的已安装模型"
+ ],
+ "«{1}» no está instalado o no sirve para esto": [
+  "“{1}” isn’t installed or can’t do this",
+  "“{1}”未安装或不能用于此任务"
+ ],
+ "A «{1}» le faltan componentes. Se descargan con {2}": [
+  "“{1}” is missing components. Download them with {2}",
+  "“{1}”缺少组件。请使用 {2} 下载"
+ ],
+ "No hay ninguna voz «{1}». Las del modelo son: {2}": [
+  "There is no “{1}” voice. The model’s voices are: {2}",
+  "没有名为“{1}”的声音。该模型的声音有：{2}"
+ ],
+ "La LoRA «{1}» no está instalada o no sirve para «{2}»": [
+  "The “{1}” LoRA isn’t installed or doesn’t work with “{2}”",
+  "LoRA“{1}”未安装或不适用于“{2}”"
+ ],
+ "Falta la LoRA «{1}», obligatoria para este modelo": [
+  "The “{1}” LoRA is missing and this model requires it",
+  "缺少此模型必需的 LoRA“{1}”"
+ ],
+ "El motor {1} no está instalado": [
+  "The {1} engine isn’t installed",
+  "未安装引擎 {1}"
+ ],
+ "Falta una imagen de partida. imagenes_de_partida dice cuáles hay; se añaden desde el Estudio": [
+  "A source image is missing. imagenes_de_partida lists the available ones; add them from the Studio",
+  "缺少源图像。imagenes_de_partida 会列出可用图像；可在工作室中添加"
+ ],
+ "Falta un audio de partida. audios_de_partida dice cuáles hay; se añaden desde el Estudio": [
+  "A source audio is missing. audios_de_partida lists the available ones; add them from the Studio",
+  "缺少源音频。audios_de_partida 会列出可用音频；可在工作室中添加"
+ ],
+ "No hay ninguna imagen con el id «{1}»": [
+  "There is no image with the id “{1}”",
+  "没有 ID 为“{1}”的图像"
+ ],
+ "No hay ningún audio con el id «{1}»": [
+  "There is no audio with the id “{1}”",
+  "没有 ID 为“{1}”的音频"
+ ],
+ "La generación «{1}» no está en la Galería o no guardó su receta": [
+  "Generation “{1}” isn’t in the Gallery or didn’t save its recipe",
+  "生成内容“{1}”不在画廊中，或未保存其配方"
+ ],
+ "Esa generación usa una receta que Brida ya no tiene": [
+  "That generation uses a recipe Brida no longer has",
+  "该生成内容使用的配方在 Brida 中已不存在"
+ ],
+ "Usa la voz de una persona: se pide con voz_clonar o voz_convertir, que preguntan de quién es": [
+  "It uses a person’s voice: ask for it with voz_clonar or voz_convertir, which ask whose voice it is",
+  "这会使用某人的声音：请通过 voz_clonar 或 voz_convertir 请求，它们会询问声音属于谁"
+ ],
+ "{1}. Si la apruebas, se usa aunque no pase la prueba: {2}": [
+  "{1}. If you approve it, it is used even if it doesn’t pass the test: {2}",
+  "{1}。如果你批准，即使未通过测试也会使用：{2}"
+ ],
+ "{1} {2} trae avisos de seguridad que tu versión no tiene, así que Brida no la pone.": [
+  "{1} {2} has security advisories that your version doesn’t, so Brida won’t install it.",
+  "{1} {2} 带有你当前版本没有的安全公告，因此 Brida 不会安装它。"
+ ],
+ "{1} {2} no se pudo poner: {3}.": [
+  "{1} {2} couldn’t be installed: {3}.",
+  "无法安装 {1} {2}：{3}。"
+ ],
+ "Sigue funcionando la {1}, y Brida lo volverá a intentar cuando publiquen otra.": [
+  "{1} keeps working, and Brida will try again when a new version is released.",
+  "{1} 仍可正常使用，发布新版本后 Brida 会再次尝试。"
+ ],
+ "{1} está sin instalar. Brida lo volverá a intentar cuando publiquen otra versión; también puedes pedirla tú.": [
+  "{1} isn’t installed. Brida will try again when a new version is released; you can also ask for it yourself.",
+  "{1} 尚未安装。发布新版本后 Brida 会再次尝试；你也可以手动安装。"
+ ],
+ "genera con un modelo de este Mac": [
+  "it generates with a model on this Mac",
+  "使用此 Mac 上的模型生成成功"
+ ],
+ "la versión nueva no hace su trabajo, pero la instalada tampoco ({1}); se vuelve a probar más tarde": [
+  "the new version doesn’t do its job, but neither does the installed one ({1}); it will be tested again later",
+  "新版本无法正常工作，但已安装的版本也不行（{1}）；稍后会再次测试"
+ ],
+ "arranca, pero no puede leer un modelo ({1})": [
+  "it starts, but it can’t read a model ({1})",
+  "可以启动，但无法读取模型（{1}）"
+ ],
+ "arranca, pero no hace su trabajo con un modelo de este Mac ({1})": [
+  "it starts, but it doesn’t do its job with a model on this Mac ({1})",
+  "可以启动，但无法用此 Mac 上的模型正常工作（{1}）"
+ ],
+ "reparado: no funcionaba ({1})": [
+  "repaired: it wasn’t working ({1})",
+  "已修复：之前无法工作（{1}）"
+ ],
+ "no funciona ({1}) y no se ha podido reparar: {2}": [
+  "it doesn’t work ({1}) and couldn’t be repaired: {2}",
+  "无法工作（{1}），且未能修复：{2}"
+ ],
+ "no ha creado nada": [
+  "it didn’t create anything",
+  "没有生成任何内容"
+ ],
+ "tarda demasiado ahora; se vuelve a probar más tarde": [
+  "it is taking too long right now; it will be tested again later",
+  "目前耗时过长；稍后会再次测试"
+ ],
+ "no funcionaba ({1}); se ha vuelto a {2}": [
+  "it wasn’t working ({1}); it went back to {2}",
+  "之前无法工作（{1}）；已恢复到 {2}"
+ ],
+ "sin OSV ({1}); se sigue sin sustituir y se anota": [
+  "no OSV ({1}); continuing without replacement and recording it",
+  "无 OSV（{1}）；不进行替换并继续，同时记录"
+ ],
+ "sin PyPI para {1} ({2}); no se sustituye {3} y se conserva la versión del lock": [
+  "no PyPI data for {1} ({2}); {3} isn’t replaced and the locked version is kept",
+  "无法获取 {1} 的 PyPI 数据（{2}）；不替换 {3}，保留锁文件中的版本"
+ ],
+ "{1} {2} no está publicada en PyPI; no se sustituye {3}": [
+  "{1} {2} isn’t published on PyPI; {3} isn’t replaced",
+  "{1} {2} 未在 PyPI 发布；不替换 {3}"
+ ],
+ "{1} {2} está retirada (yanked) en PyPI; no se sustituye {3}": [
+  "{1} {2} is yanked on PyPI; {3} isn’t replaced",
+  "{1} {2} 已在 PyPI 撤回（yanked）；不替换 {3}"
+ ],
+ "el origen de {1} en PyPI ({2}) no coincide con el revisado ({3}); no se sustituye {4}": [
+  "{1}’s origin on PyPI ({2}) doesn’t match the reviewed one ({3}); {4} isn’t replaced",
+  "{1} 在 PyPI 的来源（{2}）与已审查的来源（{3}）不一致；不替换 {4}"
+ ],
+ "{1} sustituido por {2}=={3}": [
+  "{1} replaced by {2}=={3}",
+  "{1} 已由 {2}=={3} 替换"
+ ],
+ "La elegiste tú.": [
+  "You chose it.",
+  "由你选择。"
+ ],
+ "Es la mejor en las pruebas hechas en este Mac.": [
+  "It did best in the tests run on this Mac.",
+  "在这台 Mac 的测试中表现最佳。"
+ ],
+ "Es la recomendada mientras no haya medidas de este Mac.": [
+  "It is the recommended one until this Mac has been measured.",
+  "在这台 Mac 完成测试之前的推荐选项。"
+ ],
+ "No hay otra voz instalada para tu idioma.": [
+  "No other voice is installed for your language.",
+  "没有其他适用于你的语言的已安装声音。"
+ ],
+ "La elección de voz no es válida.": [
+  "The voice choice isn’t valid.",
+  "语音选择无效。"
+ ],
+ "Ese modelo de voz no está instalado.": [
+  "That voice model isn’t installed.",
+  "该语音模型尚未安装。"
+ ],
+ "Ese modelo no tiene esa voz.": [
+  "That model doesn’t have that voice.",
+  "该模型没有此声音。"
+ ],
+ "La voz de SherryOmni necesita mlx-audio, que no está instalado.": [
+  "The SherryOmni voice needs mlx-audio, which isn’t installed.",
+  "SherryOmni 语音需要 mlx-audio，但尚未安装。"
+ ],
+ "Falta la voz de SherryOmni o el modelo de dictado. Descárgalos antes de hablar con el Asistente.": [
+  "The SherryOmni voice or the dictation model is missing. Download them before talking to the Assistant.",
+  "缺少 SherryOmni 语音或听写模型。请先下载，再与助手对话。"
+ ],
+ "Esa voz no existe. Las de SherryOmni son: {1}.": [
+  "That voice doesn’t exist. SherryOmni’s voices are: {1}.",
+  "该语音不存在。SherryOmni 的语音有：{1}。"
+ ],
+ "Los nombres que puede oír son una lista de hasta {1} textos cortos.": [
+  "The names it may hear are a list of up to {1} short texts.",
+  "可能听到的名称是一个列表，最多 {1} 个短文本。"
+ ],
+ "SherryOmni necesita su versión de llama.cpp, que no está instalada. Descárgala desde aquí.": [
+  "SherryOmni needs its version of llama.cpp, which isn’t installed. Download it from here.",
+  "SherryOmni 需要专用版本的 llama.cpp，但尚未安装。请从此处下载。"
+ ],
+ "A esta copia de Brida le falta la pieza con que SherryOmni oye. Vuelve a instalar Brida.": [
+  "This copy of Brida is missing the part SherryOmni hears with. Reinstall Brida.",
+  "此 Brida 副本缺少 SherryOmni 用于听声音的组件。请重新安装 Brida。"
+ ],
+ "Faltan modelos de SherryOmni. Descárgalos antes de conversar.": [
+  "Some SherryOmni models are missing. Download them before you start talking.",
+  "缺少部分 SherryOmni 模型。请先下载，再开始对话。"
+ ],
+ "SherryOmni se está preparando: {1} %. Solo pasa la primera vez.": [
+  "SherryOmni is getting ready: {1}%. This only happens the first time.",
+  "SherryOmni 正在准备：{1}%。仅首次需要。"
+ ],
+ "No se ha podido preparar SherryOmni porque Hugging Face no responde. Comprueba la conexión y vuelve a intentarlo.": [
+  "SherryOmni couldn’t be prepared because Hugging Face isn’t responding. Check your connection and try again.",
+  "Hugging Face 无响应，无法准备 SherryOmni。请检查网络连接后重试。"
+ ],
+ "El Qwen4 instalado está dañado y SherryOmni no puede usarlo. Bórralo y vuelve a descargarlo.": [
+  "The installed Qwen4 is damaged and SherryOmni can’t use it. Delete it and download it again.",
+  "已安装的 Qwen4 已损坏，SherryOmni 无法使用。请将其删除后重新下载。"
+ ],
+ "No se ha podido preparar SherryOmni. Vuelve a intentarlo.": [
+  "SherryOmni couldn’t be prepared. Try again.",
+  "无法准备 SherryOmni。请重试。"
+ ],
+ "SherryOmni entera necesita un Mac con al menos {1} GB de memoria.": [
+  "The full SherryOmni needs a Mac with at least {1} GB of memory.",
+  "完整的 SherryOmni 需要至少 {1} GB 内存的 Mac。"
+ ],
+ "Fish Realtime necesita mlx-audio, que no está instalado.": [
+  "Fish Realtime needs mlx-audio, which isn’t installed.",
+  "Fish Realtime 需要 mlx-audio，但尚未安装。"
+ ],
+ "Faltan los tres modelos de Fish Realtime (unos 93 GB). Descárgalos antes de iniciar la conversación.": [
+  "The three Fish Realtime models are missing (about 93 GB). Download them before starting the conversation.",
+  "缺少 Fish Realtime 的三个模型（约 93 GB）。请先下载，再开始对话。"
+ ],
+ "Fish necesita saber qué dice la grabación: escribe su texto, de hasta 2000 caracteres.": [
+  "Fish needs to know what the recording says: write its text, up to 2,000 characters.",
+  "Fish 需要知道录音的内容：请填写其文本，最多 2000 个字符。"
+ ],
+ "Generando el acompañamiento": [
+  "Generating the accompaniment",
+  "正在生成伴奏"
+ ],
+ "Brida no conoce esa descarga conjunta.": [
+  "Brida doesn’t know that bundle download.",
+  "Brida 不认识该组合下载。"
+ ],
+ "La descarga ocupa {1} y quedan {2} libres. Libera espacio y vuelve a intentarlo.": [
+  "The download takes {1} and only {2} are free. Free up space and try again.",
+  "下载需要 {1}，但仅剩 {2} 可用空间。请释放空间后重试。"
+ ],
+ "Ya hay una conversación activa: párala antes de iniciar otra.": [
+  "A conversation is already active: stop it before starting another one.",
+  "已有正在进行的对话：请先停止它，再开始新的对话。"
+ ],
+ "«{1}» está en uso por una carga u otra conversación; espera a que termine y reinténtalo.": [
+  "“{1}” is in use by a load or another conversation; wait until it finishes and try again.",
+  "“{1}”正被加载任务或其他对话占用；请等待其结束后重试。"
+ ],
+ "El servicio de conversación se cerró al arrancar (código {1}).": [
+  "The conversation service closed while starting (code {1}).",
+  "对话服务在启动时退出（代码 {1}）。"
+ ],
+ "No hay ningún modelo de voz instalado.": [
+  "No voice model is installed.",
+  "尚未安装语音合成模型。"
+ ],
+ "No hay ningún modelo de dictado instalado.": [
+  "No dictation model is installed.",
+  "尚未安装听写模型。"
+ ],
+ "Brida está midiendo las voces; espera a que termine o cancela la medida.": [
+  "Brida is measuring the voices; wait until it finishes or cancel the measurement.",
+  "Brida 正在测试语音；请等待完成或取消测试。"
+ ],
+ "No hay modelos de voz ni de dictado instalados que medir.": [
+  "There are no installed voice or dictation models to measure.",
+  "没有可测试的已安装语音或听写模型。"
+ ],
+ "Falta un modelo de dictado para comprobar lo que dice cada voz.": [
+  "A dictation model is needed to check what each voice says.",
+  "需要听写模型来核对每个声音所说的内容。"
+ ],
+ "La voz está en uso; la medida sigue sola cuando quede libre.": [
+  "Voice is in use; the measurement continues automatically once it is free.",
+  "语音正在使用；空闲后会自动继续测试。"
+ ],
+ "La voz siguió en uso; vuelve a medir cuando termines.": [
+  "Voice stayed in use; measure again when you finish.",
+  "语音一直在使用；使用结束后请重新测试。"
+ ],
+ "falta la voz {1} del sistema": [
+  "the system voice {1} is missing",
+  "缺少系统语音 {1}"
+ ],
+ "el modelo no habla este idioma": [
+  "the model doesn’t speak this language",
+  "该模型不支持此语言"
+ ],
+ "La petición de medida no es válida.": [
+  "The measurement request isn’t valid.",
+  "测试请求无效。"
+ ],
+ "sin licencia declarada": [
+  "no declared license",
+  "未声明许可证"
+ ],
+ "ComfyUI no está instalado. Instálalo en Motores para ver sus flujos.": [
+  "ComfyUI isn’t installed. Install it in Engines to see its workflows.",
+  "尚未安装 ComfyUI。请在“引擎”中安装后查看其工作流。"
+ ],
+ "ComfyUI no ha podido describir sus nodos. Repáralo en Motores y vuelve a intentarlo.": [
+  "ComfyUI couldn’t describe its nodes. Repair it in Engines and try again.",
+  "ComfyUI 无法描述其节点。请在“引擎”中修复后重试。"
+ ],
+ "Este flujo no viene con la versión de ComfyUI instalada.": [
+  "This workflow doesn’t come with the installed ComfyUI version.",
+  "已安装的 ComfyUI 版本不包含此工作流。"
+ ],
+ "Usa una construcción que solo entiende la interfaz de ComfyUI.": [
+  "It uses a construct only the ComfyUI interface understands.",
+  "它使用了只有 ComfyUI 界面才能识别的结构。"
+ ],
+ "Pide nodos que no son de ComfyUI: {1}. Brida no instala código de otros.": [
+  "It needs nodes that aren’t part of ComfyUI: {1}. Brida doesn’t install third-party code.",
+  "它需要非 ComfyUI 自带的节点：{1}。Brida 不会安装第三方代码。"
+ ],
+ "Usa servicios de pago en la nube: {1}.": [
+  "It uses paid cloud services: {1}.",
+  "它使用付费云服务：{1}。"
+ ],
+ "No se sabe de dónde descargar: {1}.": [
+  "There is no known download source for: {1}.",
+  "以下文件没有已知的下载来源：{1}。"
+ ],
+ "Parte de un vídeo, y el Estudio todavía no puede dárselo.": [
+  "It starts from a video, which the Studio can’t provide yet.",
+  "它需要输入视频，而工作室目前还不支持。"
+ ],
+ "Pide archivos que el Estudio no puede darle: {1}.": [
+  "It needs files the Studio can’t provide: {1}.",
+  "它需要工作室无法提供的文件：{1}。"
+ ],
+ "Su resultado es un modelo 3D, y los flujos solo dan imagen, vídeo o audio en Brida.": [
+  "Its result is a 3D model, and workflows in Brida only produce images, video or audio.",
+  "它的结果是 3D 模型，而 Brida 中的工作流只能生成图像、视频或音频。"
+ ],
+ "No guarda ninguna imagen, vídeo ni audio.": [
+  "It doesn’t save any image, video or audio.",
+  "它不会保存任何图像、视频或音频。"
+ ],
+ "Usa una opción que esta versión de ComfyUI no tiene, en {1}.": [
+  "It uses an option this ComfyUI version doesn’t have, in {1}.",
+  "它在 {1} 中使用了此版本 ComfyUI 没有的选项。"
+ ],
+ "Le falta un dato obligatorio en {1}.": [
+  "A required value is missing in {1}.",
+  "{1} 缺少必填数据。"
+ ],
+ "La petición del flujo no es válida.": [
+  "The workflow request isn’t valid.",
+  "工作流请求无效。"
+ ],
+ "Importa el flujo antes de usarlo o descargar sus modelos.": [
+  "Import the workflow before using it or downloading its models.",
+  "请先导入工作流，再使用它或下载其模型。"
+ ],
+ "Puede necesitar unos {1} GB de memoria y este Mac tiene {2}: quizá no llegue a ejecutarse.": [
+  "It may need about {1} GB of memory and this Mac has {2}: it might not run.",
+  "它可能需要约 {1} GB 内存，而这台 Mac 只有 {2} GB，可能无法运行。"
+ ],
+ "Al motor le falta una pieza": [
+  "The engine is missing a component",
+  "引擎缺少组件"
+ ],
+ "el motor no está completo en este Mac: falta entero o le falta una dependencia": [
+  "the engine isn’t complete on this Mac: it is missing, or one of its dependencies is",
+  "这台 Mac 上的引擎不完整：引擎本身或其依赖项缺失"
+ ],
+ "Volver a instalar el motor": [
+  "Reinstall the engine",
+  "重新安装引擎"
+ ],
+ "El motor se está instalando o ya está completo.": [
+  "The engine is being installed or is already complete.",
+  "引擎正在安装或已完整。"
+ ],
+ "Otro programa usa el puerto del modelo": [
+  "Another program is using the model’s port",
+  "其他程序占用了模型的端口"
+ ],
+ "un programa ajeno a este modelo escucha en su puerto y el modelo no puede arrancar": [
+  "a program unrelated to this model is listening on its port, so the model can’t start",
+  "与此模型无关的程序正在监听其端口，模型无法启动"
+ ],
+ "Pasar el modelo a un puerto libre": [
+  "Move the model to a free port",
+  "将模型移到空闲端口"
+ ],
+ "El modelo tiene un puerto libre.": [
+  "The model has a free port.",
+  "模型已有可用端口。"
+ ],
+ "El modelo responde en otro puerto": [
+  "The model answers on another port",
+  "模型在其他端口响应"
+ ],
+ "el modelo está en marcha, pero en un puerto distinto del que Brida tiene anotado": [
+  "the model is running, but on a different port from the one Brida has on record",
+  "模型正在运行，但端口与 Brida 记录的不同"
+ ],
+ "Anotar el puerto en el que responde": [
+  "Record the port it answers on",
+  "记录其实际响应的端口"
+ ],
+ "Brida usa el puerto en el que responde el modelo.": [
+  "Brida uses the port the model answers on.",
+  "Brida 使用模型实际响应的端口。"
+ ],
+ "Instalar el nuevo «Acceso almacenamiento»; macOS volverá a pedir una vez el permiso de los discos externos y de red": [
+  "Install the new “Acceso almacenamiento”; macOS will ask once more for permission to use external and network drives",
+  "安装新的“Acceso almacenamiento”；macOS 会再请求一次外置磁盘和网络磁盘的访问权限"
+ ],
+ "Volver al «Acceso almacenamiento» anterior; macOS puede pedir otra vez el permiso": [
+  "Go back to the previous “Acceso almacenamiento”; macOS may ask for permission again",
+  "恢复之前的“Acceso almacenamiento”；macOS 可能再次请求权限"
+ ],
+ "instalado; acepta el permiso de los discos cuando macOS lo pida": [
+  "installed; accept the drive permission when macOS asks",
+  "已安装；macOS 请求磁盘权限时请允许"
+ ],
+ "«Acceso almacenamiento» es de una versión anterior": [
+  "“Acceso almacenamiento” is from an earlier version",
+  "“Acceso almacenamiento”来自旧版本"
+ ],
+ "lo instaló una versión anterior de Brida y se conserva para no perder el permiso de los discos": [
+  "it was installed by an earlier version of Brida and is kept so that the drive permission isn’t lost",
+  "它由旧版 Brida 安装，为避免丢失磁盘权限而保留"
+ ],
+ "Cambiarlo por el de esta versión": [
+  "Replace it with the one from this version",
+  "换成此版本的程序"
+ ],
+ "«Acceso almacenamiento» es el de esta versión de Brida.": [
+  "“Acceso almacenamiento” is the one from this version of Brida.",
+  "“Acceso almacenamiento”是此版本 Brida 附带的程序。"
+ ],
+ "Un archivo se quedó sin preparar porque el servicio de búsqueda no respondió. Brida lo intentará otra vez sola.": [
+  "One file wasn’t prepared because the search service didn’t respond. Brida will try again by itself.",
+  "有 1 个文件未能准备好，因为搜索服务没有响应。Brida 会自动重试。"
+ ],
+ "{1} archivos se quedaron sin preparar porque el servicio de búsqueda no respondió. Brida lo intentará otra vez sola.": [
+  "{1} files weren’t prepared because the search service didn’t respond. Brida will try again by itself.",
+  "有 {1} 个文件未能准备好，因为搜索服务没有响应。Brida 会自动重试。"
+ ],
+ "Un archivo no se pudo leer. Comprueba que su disco está conectado.": [
+  "One file couldn’t be read. Check that its drive is connected.",
+  "有 1 个文件无法读取。请检查其所在磁盘是否已连接。"
+ ],
+ "{1} archivos no se pudieron leer. Comprueba que su disco está conectado.": [
+  "{1} files couldn’t be read. Check that their drive is connected.",
+  "有 {1} 个文件无法读取。请检查其所在磁盘是否已连接。"
+ ],
+ "Un archivo es demasiado grande para buscarlo por lo que muestra. Sigue en la Galería.": [
+  "One file is too big to search by what it shows. It is still in the Gallery.",
+  "有 1 个文件过大，无法按内容搜索。它仍在图库中。"
+ ],
+ "{1} archivos son demasiado grandes para buscarlos por lo que muestran. Siguen en la Galería.": [
+  "{1} files are too big to search by what they show. They are still in the Gallery.",
+  "有 {1} 个文件过大，无法按内容搜索。它们仍在图库中。"
+ ],
+ "Un archivo se deja fuera a propósito: es un modelo o puede contener claves.": [
+  "One file is left out on purpose: it is a model or may contain keys.",
+  "有 1 个文件被有意排除：它是模型或可能包含密钥。"
+ ],
+ "{1} archivos se dejan fuera a propósito: son modelos o pueden contener claves.": [
+  "{1} files are left out on purpose: they are models or may contain keys.",
+  "有 {1} 个文件被有意排除：它们是模型或可能包含密钥。"
+ ],
+ "Un archivo no se pudo preparar.": [
+  "One file couldn’t be prepared.",
+  "有 1 个文件未能准备好。"
+ ],
+ "{1} archivos no se pudieron preparar.": [
+  "{1} files couldn’t be prepared.",
+  "有 {1} 个文件未能准备好。"
+ ],
+ "El disco donde está no responde.": [
+  "The drive it is on isn’t responding.",
+  "它所在的磁盘没有响应。"
+ ],
+ "No se pudo instalar. Puedes intentarlo otra vez.": [
+  "It couldn’t be installed. You can try again.",
+  "安装失败。你可以再试一次。"
+ ],
+ "No está en marcha: en el disco quedan archivos de la versión {1}. Instálalo para usarlo.": [
+  "It isn’t set up: files from version {1} remain on the drive. Install it to use it.",
+  "尚未启用：磁盘上还留有版本 {1} 的文件。安装后即可使用。"
+ ],
+ "Está a medio instalar: falta su programa. Vuelve a instalarlo para usarlo.": [
+  "It is only partly installed: its program is missing. Install it again to use it.",
+  "安装不完整：缺少程序文件。请重新安装后使用。"
+ ],
+ "No arranca en este Mac. Vuelve a instalarlo para usarlo.": [
+  "It won’t start on this Mac. Install it again to use it.",
+  "它在这台 Mac 上无法启动。请重新安装后使用。"
+ ],
+ "«{1}» sigue con la versión {2} hasta que se vuelva a encender.": [
+  "“{1}” keeps running on version {2} until it is turned on again.",
+  "“{1}”在重新启动之前仍使用版本 {2}。"
+ ],
+ "Está instalado, pero no responde.": [
+  "It is installed but not responding.",
+  "已安装，但没有响应。"
+ ],
+ "Dio fallos en este Mac y Brida ha dejado de usarlo.": [
+  "It failed on this Mac and Brida stopped using it.",
+  "它在这台 Mac 上出现故障，Brida 已停止使用。"
+ ],
+ "Funciona. La versión siguiente tiene un fallo conocido y Brida espera a que lo arreglen.": [
+  "It works. The next version has a known problem and Brida is waiting for a fix.",
+  "运行正常。下一个版本存在已知问题，Brida 正在等待修复。"
+ ],
+ "Funciona. La versión siguiente no pasó la prueba en este Mac y se queda la de ahora.": [
+  "It works. The next version didn’t pass the test on this Mac, so the current one stays.",
+  "运行正常。下一个版本未通过这台 Mac 上的测试，因此保留当前版本。"
+ ],
+ "Funciona. La {1} falló con un modelo tuyo, así que sigue la {2}. Brida volverá a intentarlo sola.": [
+  "It works. Version {1} failed with one of your models, so {2} stays. Brida will try again on its own.",
+  "运行正常。版本 {1} 在你的某个模型上出现故障，因此保留 {2}。Brida 会自动重试。"
+ ],
+ "Funciona. La versión siguiente no se ha puesto y se queda la de ahora.": [
+  "It works. The next version hasn’t been set up, so the current one stays.",
+  "运行正常。下一个版本尚未启用，因此保留当前版本。"
+ ],
+ "La última versión falla y no se pudo volver a la anterior.": [
+  "The latest version fails and Brida couldn’t go back to the previous one.",
+  "最新版本出现故障，且无法恢复到上一版本。"
+ ],
+ "Brida volvió a probar la versión {1} y funciona.": [
+  "Brida tested version {1} again and it works.",
+  "Brida 重新测试了版本 {1}，运行正常。"
+ ],
+ "Se actualizó de la {1} a la {2}.": [
+  "It was updated from {1} to {2}.",
+  "已从 {1} 更新到 {2}。"
+ ],
+ "Se queda en la versión que elegiste.": [
+  "It stays on the version you chose.",
+  "保留你选择的版本。"
+ ],
+ "Es la última versión.": [
+  "It is the latest version.",
+  "已是最新版本。"
+ ],
+ "Brida lo ha probado con un modelo de verdad.": [
+  "Brida tested it with a real model.",
+  "Brida 已用真实模型测试过。"
+ ],
+ "Se enciende solo cuando hace falta.": [
+  "It turns on only when needed.",
+  "仅在需要时启动。"
+ ],
+ "Hay una versión nueva y más segura de «Acceso almacenamiento». Cuando te venga bien, pulsa «Arreglar»: macOS volverá a pedir una vez el permiso de los discos.": [
+  "There is a newer, safer version of “Acceso almacenamiento”. When it suits you, choose “Fix”: macOS will ask once more for permission to use the drives.",
+  "“Acceso almacenamiento”有更新、更安全的版本。方便时请点按“修复”：macOS 会再请求一次磁盘访问权限。"
+ ],
+ "La versión instalada abre cualquier programa; la nueva solo abre las tareas de Brida.": [
+  "The installed version opens any program; the new one only opens Brida’s own tasks.",
+  "已安装的版本可打开任意程序；新版本只会打开 Brida 自身的任务。"
+ ],
+ "La versión instalada no conoce las tareas nuevas de Brida, que se quedan sin acceso a tus discos externos y de red.": [
+  "The installed version doesn’t know Brida’s new tasks, which are left without access to your external and network drives.",
+  "已安装的版本不识别 Brida 的新任务，这些任务无法访问你的外置磁盘和网络磁盘。"
+ ],
+ "Falta o ha cambiado un archivo de Brida": [
+  "A file in Brida is missing or has changed",
+  "Brida 有文件缺失或已更改"
+ ],
+ "sus tareas siguen, pero sin tus discos externos ni de red. Vuelve a descargar Brida y ponla en Aplicaciones; tus modelos y ajustes se conservan": [
+  "its tasks keep working, but without your external or network drives. Download Brida again and put it in Applications; your models and settings are kept",
+  "任务仍会运行，但无法使用你的外置磁盘和网络磁盘。请重新下载 Brida 并放入“应用程序”；你的模型和设置会保留"
+ ],
+ "el gestor de modelos está parado y macOS no lo ha vuelto a abrir: ningún modelo puede responder": [
+  "the model manager is stopped and macOS hasn’t reopened it: no model can answer",
+  "模型管理器已停止，macOS 未将其重新打开：所有模型都无法响应"
+ ],
+ "Otro programa ocupa el puerto de Brida": [
+  "Another program is using Brida’s port",
+  "其他程序占用了 Brida 的端口"
+ ],
+ "el {1} lo usa «{2}» (proceso {3}) y ningún modelo puede responder. Ciérralo y Brida sigue sola": [
+  "“{2}” (process {3}) is on port {1} and no model can answer. Quit it and Brida carries on automatically",
+  "端口 {1} 正被“{2}”（进程 {3}）占用，所有模型都无法响应。退出它后 Brida 会自动继续"
+ ],
+ "esto lo decides tú: ábrelo en Avisos y pulsa «Arreglar»": [
+  "this is your decision: open it in Alerts and choose “Fix”",
+  "此项由你决定：请在“提醒”中打开并点按“修复”"
+ ],
+ "Brida aún no ha visto «{1}» conectado en esta red, así que no lo conecta solo. Conéctalo una vez desde el Finder y lo recordará.": [
+  "Brida hasn’t seen “{1}” connected on this network yet, so it doesn’t connect it on its own. Connect it once from the Finder and Brida will remember it.",
+  "Brida 尚未在此网络上见过“{1}”连接，因此不会自动连接它。请在“访达”中连接一次，之后 Brida 就会记住。"
+ ],
+ "Modelo con un archivo dañado": [
+  "Model with a damaged file",
+  "模型文件已损坏"
+ ],
+ "el contenido de un archivo ya no coincide con la huella que publica su repositorio: el disco lo guardó o lo leyó mal": [
+  "the contents of a file no longer match the fingerprint published by its repository: the disk stored or read it incorrectly",
+  "文件内容与其仓库公布的校验值不再一致：磁盘写入或读取有误"
+ ],
+ "Volver a bajar solo el archivo dañado y sustituirlo": [
+  "Download only the damaged file again and replace it",
+  "仅重新下载损坏的文件并替换"
+ ],
+ "El archivo se está descargando o ya está bien.": [
+  "The file is being downloaded or is already fine.",
+  "文件正在下载或已恢复正常。"
+ ],
+ "Falta {1}, que estaba instalado, y Brida no ha podido volver a instalarlo. Pulsa «Arreglar» para intentarlo de nuevo.": [
+  "{1} was installed and is now missing, and Brida couldn’t install it again. Choose “Fix” to try again.",
+  "{1} 曾已安装，现在缺失，Brida 未能重新安装。请点按“修复”重试。"
+ ],
+ "Falta un programa": [
+  "A program is missing",
+  "缺少程序"
+ ],
+ "{1} estaba instalado y ya no está": [
+  "{1} was installed and is now missing",
+  "{1} 曾已安装，现在缺失"
+ ],
+ "{1} estaba instalado y ya no está; hace falta para {2}": [
+  "{1} was installed and is now missing; it is needed for {2}",
+  "{1} 曾已安装，现在缺失；以下用途需要它：{2}"
+ ],
+ "Los archivos de {1} están bien: el fallo es del programa que los abre. Prueba con otro modelo o mira en Motores si hay una versión nueva.": [
+  "The files of {1} are fine: the problem is the program that opens them. Try another model, or check Engines for a newer version.",
+  "{1} 的文件完好：问题出在打开它们的程序。请换用其他模型，或在“引擎”中查看是否有新版本。"
+ ],
+ "Brida no puede saber si los archivos de {1} están bien, porque su origen no publica con qué compararlos. Si sigue fallando, vuelve a copiarlos de donde los sacaste.": [
+  "Brida can’t tell whether the files of {1} are fine, because their source publishes nothing to compare them with. If it keeps failing, copy them again from where you got them.",
+  "Brida 无法判断 {1} 的文件是否完好，因为其来源没有公布可供比对的信息。如果仍然失败，请从原处重新复制。"
+ ],
+ "Brida no ha podido comprobar los archivos de {1}. Lo volverá a intentar cuando el Mac esté en reposo.": [
+  "Brida couldn’t check the files of {1}. It will try again when the Mac is idle.",
+  "Brida 未能检查 {1} 的文件，将在 Mac 空闲时重试。"
+ ],
+ "Uno de los archivos de {1} está dañado. Mira en Avisos cómo va su arreglo.": [
+  "One of the files of {1} is damaged. See in Notices how its repair is going.",
+  "{1} 的某个文件已损坏。请在“提示”中查看修复进展。"
+ ],
+ "{1} tenía un archivo dañado y Brida lo ha vuelto a descargar. Ya puedes usarlo.": [
+  "{1} had a damaged file and Brida has downloaded it again. You can use it now.",
+  "{1} 有一个文件曾损坏，Brida 已重新下载。现在可以使用了。"
+ ],
+ "{1} no ha podido leer uno de sus archivos. Brida los está comprobando y te dirá en Avisos qué ha encontrado.": [
+  "{1} couldn’t read one of its files. Brida is checking them and will tell you in Notices what it finds.",
+  "{1} 无法读取其中一个文件。Brida 正在检查，并会在“提示”中告诉你结果。"
+ ],
+ "{1} no está instalado y lo usan: {2}": [
+  "{1} isn’t installed and is used by: {2}",
+  "{1} 未安装，以下模型需要它：{2}"
+ ],
+ "a {1} le falta «{2}»; lo usan: {3}": [
+  "{1} is missing “{2}”; used by: {3}",
+  "{1} 缺少“{2}”，以下模型需要它：{3}"
+ ],
+ "{1} se está usando con otro modelo; cuando quede libre se podrá volver a instalar": [
+  "{1} is in use by another model; it can be reinstalled once it is free",
+  "{1} 正被其他模型使用，空闲后即可重新安装"
+ ],
+ "{1}: el puerto {2} lo usa {3} (proceso {4})": [
+  "{1}: port {2} is used by {3} (process {4})",
+  "{1}：端口 {2} 被 {3}（进程 {4}）占用"
+ ],
+ "otro programa": [
+  "another program",
+  "其他程序"
+ ],
+ "{1}: responde en el puerto {2} y Brida tiene anotado el {3}": [
+  "{1}: answers on port {2}, but Brida has {3} on record",
+  "{1}：在端口 {2} 响应，但 Brida 记录的是 {3}"
+ ],
+ "Esta reparación descarga {1} ({2}): hazla con problema_descargar, que pide permiso.": [
+  "This repair downloads {1} ({2}): do it with problema_descargar, which asks for permission.",
+  "此修复需要下载 {1}（{2}）：请使用 problema_descargar，它会先征求许可。"
+ ],
+ "Esta reparación no descarga nada: hazla con problema_reparar.": [
+  "This repair downloads nothing: do it with problema_reparar.",
+  "此修复无需下载任何内容：请使用 problema_reparar。"
+ ],
+ "tamaño desconocido": [
+  "unknown size",
+  "大小未知"
+ ],
+ "Volver a instalar {1} desde su origen oficial; la versión actual solo se retira cuando la nueva pasa su prueba": [
+  "Reinstall {1} from its official source; the current version is removed only once the new one passes its test",
+  "从官方来源重新安装 {1}；新版本通过测试后才会移除当前版本"
+ ],
+ "Cancelar la instalación si sigue en marcha; el motor se queda como estaba": [
+  "Cancel the installation if it is still running; the engine stays as it was",
+  "如果安装仍在进行则取消；引擎保持原样"
+ ],
+ "Dar a {1} un puerto libre; el programa que usa el {2} no se toca": [
+  "Give {1} a free port; the program using {2} is left alone",
+  "为 {1} 分配空闲端口；不影响占用 {2} 的程序"
+ ],
+ "Anotar que {1} está en el puerto {2}; el modelo sigue en marcha": [
+  "Record that {1} is on port {2}; the model keeps running",
+  "记录 {1} 位于端口 {2}；模型继续运行"
+ ],
+ "Devolver a {1} el puerto {2}": [
+  "Give {1} port {2} back",
+  "将 {1} 恢复到端口 {2}"
+ ],
+ "{1} se está instalando. Tardará unos minutos.": [
+  "{1} is being installed. It will take a few minutes.",
+  "正在安装 {1}，需要几分钟。"
+ ],
+ "{1} está instalado.": [
+  "{1} is installed.",
+  "{1} 已安装。"
+ ],
+ "La instalación de {1} no ha empezado.": [
+  "The installation of {1} hasn’t started.",
+  "{1} 的安装尚未开始。"
+ ],
+ "La instalación ya había terminado.": [
+  "The installation had already finished.",
+  "安装已经结束。"
+ ],
+ "instalación cancelada; el motor no ha cambiado": [
+  "installation canceled; the engine hasn’t changed",
+  "安装已取消；引擎未更改"
+ ],
+ "el disco de los motores no está disponible": [
+  "the disk that holds the engines isn’t available",
+  "存放引擎的磁盘不可用"
+ ],
+ "no se pudo aplicar el puerto a los servicios; se ha dejado el anterior": [
+  "the port couldn’t be applied to the services; the previous one has been kept",
+  "无法将端口应用到服务；已保留之前的端口"
+ ],
+ "el modelo usa ahora el puerto {1}": [
+  "the model now uses port {1}",
+  "模型现在使用端口 {1}"
+ ],
+ "El modelo usa el puerto {1}.": [
+  "The model uses port {1}.",
+  "模型使用端口 {1}。"
+ ],
+ "no consta qué puerto tenía antes": [
+  "there is no record of the previous port",
+  "没有之前端口的记录"
+ ],
+ "Mueve Brida a Aplicaciones y vuelve a abrirla: desde donde está, macOS no puede ejecutar sus tareas en segundo plano.": [
+  "Move Brida to Applications and open it again: macOS can’t run its background tasks from where it is now.",
+  "请将 Brida 移到“应用程序”文件夹并重新打开：在当前位置，macOS 无法运行它的后台任务。"
+ ],
+ "Había programas usando el gestor de modelos de una Brida anterior ({1}). Ahora usan el de esta. La copia anterior está en {2}.": [
+  "Some programs were using the model manager from an earlier Brida ({1}). They now use this one. The earlier copy is in {2}.",
+  "有程序仍在使用旧版 Brida 的模型管理器（{1}），现已改用当前版本。旧副本保存在 {2}。"
+ ],
+ "Hay una copia del gestor de modelos de una Brida anterior en {1} y Brida no ha podido cambiarla por el suyo. Los programas que la abren no pueden usar tus modelos. Comprueba que tu usuario puede escribir en {2} y que queda espacio en el disco. Brida lo sigue intentando.": [
+  "There is a copy of the model manager from an earlier Brida at {1}, and Brida couldn’t replace it with its own. Programs that open it can’t use your models. Check that your user can write to {2} and that the drive has free space. Brida will keep trying.",
+  "{1} 中有旧版 Brida 的模型管理器副本，Brida 无法将其替换为自己的版本。打开它的程序无法使用你的模型。请确认你的用户可以写入 {2}，并且磁盘有可用空间。Brida 会继续尝试。"
+ ],
+ "El gestor de modelos no respondió después de arrancar.": [
+  "The model manager did not respond after starting.",
+  "模型管理器启动后未响应。"
+ ],
+ "macOS no aceptó estas tareas en segundo plano: {1}. Brida lo intentará otra vez al abrirse.": [
+  "macOS didn’t accept these background tasks: {1}. Brida will try again the next time it opens.",
+  "macOS 未接受这些后台任务：{1}。Brida 会在下次打开时重试。"
+ ],
+ "macOS no dejó quitar estas tareas en segundo plano: {1}. Vuelve a intentarlo.": [
+  "macOS didn’t allow removing these background tasks: {1}. Try again.",
+  "macOS 不允许移除这些后台任务：{1}。请重试。"
+ ],
+ "No se pudo descargar {1}. Comprueba la conexión y vuelve a intentarlo.": [
+  "{1} couldn’t be downloaded. Check your connection and try again.",
+  "无法下载 {1}。请检查网络连接后重试。"
+ ],
+ "La copia descargada de {1} no ha pasado la comprobación, así que no se ha instalado. Vuelve a intentarlo.": [
+  "The downloaded copy of {1} didn’t pass verification, so it wasn’t installed. Try again.",
+  "下载的 {1} 未通过校验，因此未安装。请重试。"
+ ],
+ "No se puede guardar {1} en la carpeta de motores. Comprueba que su disco está conectado y tiene espacio.": [
+  "{1} can’t be saved in the engines folder. Check that its disk is connected and has free space.",
+  "无法将 {1} 保存到引擎文件夹。请检查所在磁盘是否已连接且有可用空间。"
+ ],
+ "No hay sitio para {1}. Hacen falta {2} libres en este Mac.": [
+  "There isn’t enough space for {1}. {2} must be free on this Mac.",
+  "空间不足，无法安装 {1}。这台 Mac 需要有 {2} 可用空间。"
+ ],
+ "No se puede guardar {1} en este Mac. Comprueba que tu carpeta personal admite cambios y vuelve a intentarlo.": [
+  "{1} can’t be saved on this Mac. Check that your home folder allows changes and try again.",
+  "无法将 {1} 保存到这台 Mac。请检查你的个人文件夹是否允许更改，然后重试。"
+ ],
+ "Ya hay algo en {1} que no se puede abrir, así que {2} no se ha instalado. Quítalo y vuelve a intentarlo.": [
+  "There is already something at {1} that can’t be opened, so {2} wasn’t installed. Remove it and try again.",
+  "{1} 中已有无法打开的内容，因此未安装 {2}。请将其移除后重试。"
+ ],
+ "{1} no está en este Mac. Instálalo desde Programas.": [
+  "{1} isn’t on this Mac. Install it from Apps.",
+  "这台 Mac 上没有 {1}。请在“程序”中安装。"
+ ],
+ "No se han podido pasar tus modelos a {1}. Vuelve a intentarlo.": [
+  "Your models couldn’t be passed to {1}. Try again.",
+  "无法将你的模型传给 {1}。请重试。"
+ ],
+ "Tus modelos no se han añadido a {1}: Brida no puede ampliar {2} sin tocar lo que escribiste. Deja «providers:» solo en su línea, con cada proveedor debajo, y vuelve a intentarlo.": [
+  "Your models weren’t added to {1}: Brida can’t extend {2} without touching what you wrote. Leave “providers:” alone on its line, with each provider below it, and try again.",
+  "你的模型未添加到 {1}：Brida 无法在不改动你所写内容的情况下扩充 {2}。请让“providers:”单独成行，并将每个提供方写在其下方，然后重试。"
+ ],
+ "Tus modelos no se han añadido a {1}: {2} es de una versión antigua. Abre {1} una vez desde el terminal, que lo convierte, y vuelve a intentarlo.": [
+  "Your models weren’t added to {1}: {2} is from an old version. Open {1} once from the terminal, which converts it, and try again.",
+  "你的模型未添加到 {1}：{2} 来自旧版本。请从终端打开一次 {1}（它会自动转换该文件），然后重试。"
+ ],
+ "El servicio que da tus modelos a {1} no arranca. Vuelve a intentarlo.": [
+  "The service that gives {1} your models isn’t starting. Try again.",
+  "向 {1} 提供模型的服务未启动。请重试。"
+ ],
+ "macOS no ha abierto el instalador. Abre Terminal y ejecuta «xcode-select --install».": [
+  "macOS didn’t open the installer. Open Terminal and run “xcode-select --install”.",
+  "macOS 未打开安装程序。请打开“终端”并运行“xcode-select --install”。"
+ ],
+ "Falta {1}. Instálalo desde Motores y vuelve a intentarlo.": [
+  "{1} is missing. Install it from Engines and try again.",
+  "缺少 {1}。请在“引擎”中安装后重试。"
+ ],
+ "falta la orden «{1}» de Brida; vuelve a instalar la aplicación": [
+  "Brida’s “{1}” command is missing; reinstall the app",
+  "缺少 Brida 的“{1}”命令；请重新安装应用"
+ ],
+ "otro programa ocupa el puerto de la API de Brida, que ahora usa el {1}; Brida actualiza esta conexión sola: espera unos segundos y vuelve a abrir la sesión": [
+  "another program is using the port of Brida’s API, which now uses {1}; Brida updates this connection on its own: wait a few seconds and open the session again",
+  "其他程序占用了 Brida API 的端口，API 现改用 {1}；Brida 会自动更新此连接：请稍候几秒，然后重新打开会话"
+ ],
+ "la descarga se quedó atascada sin avanzar; vuelve a intentarlo": [
+  "the download stalled without making progress; try again",
+  "下载停滞未前进；请重试"
+ ],
+ "falta la biblioteca {1} en el Python de Brida; vuelve a instalar la aplicación": [
+  "The {1} library is missing from Brida’s Python; reinstall the app",
+  "Brida 的 Python 中缺少 {1} 库；请重新安装应用"
+ ],
+ "«{1}» no ha respondido en {2} segundos. Puede que aún se esté cargando: espera un momento y vuelve a intentarlo. Si sigue igual, pide al Asistente de Brida que revise el modelo.": [
+  "“{1}” didn’t respond within {2} seconds. It may still be loading: wait a moment and try again. If it keeps happening, ask Brida’s Assistant to check the model.",
+  "“{1}”在 {2} 秒内没有响应。它可能仍在加载：请稍候再试。如果仍无响应，请让 Brida 助手检查该模型。"
+ ],
+ "«{1}» no puede entrar ahora: «{2}» está respondiendo a otra petición y no caben los dos a la vez en la memoria. Vuelve a intentarlo cuando termine.": [
+  "“{1}” can’t start right now: “{2}” is answering another request and both don’t fit in memory at once. Try again when it finishes.",
+  "“{1}”现在无法加载：“{2}”正在回答另一个请求，内存无法同时容纳两者。请等它完成后再试。"
+ ],
+ "«{1}» no puede entrar ahora: otro modelo está respondiendo a otra petición y no caben los dos a la vez en la memoria. Vuelve a intentarlo cuando termine.": [
+  "“{1}” can’t start right now: another model is answering a request and both don’t fit in memory at once. Try again when it finishes.",
+  "“{1}”现在无法加载：另一个模型正在回答请求，内存无法同时容纳两者。请等它完成后再试。"
+ ],
+ "«{1}» no puede entrar ahora: un agente está usando «{2}» y no caben los dos a la vez en la memoria. Vuelve a intentarlo cuando termine o cierra su sesión.": [
+  "“{1}” can’t start right now: an agent is using “{2}” and both don’t fit in memory at once. Try again when it finishes, or close its session.",
+  "“{1}”现在无法加载：有智能体正在使用“{2}”，内存无法同时容纳两者。请等它完成后再试，或关闭它的会话。"
+ ],
+ "«{1}» no cabe: necesita {2} GB y no habría sitio ni apagando los modelos que nadie usa. Ahora están encendidos {3}. Apaga alguno o cierra otros programas y vuelve a intentarlo.": [
+  "“{1}” doesn’t fit: it needs {2} GB, and there wouldn’t be room even after turning off the models nobody is using. Running now: {3}. Turn one off or close other apps, then try again.",
+  "“{1}”放不下：它需要 {2} GB，即使关闭无人使用的模型也没有足够空间。当前正在运行：{3}。请关闭其中一个或退出其他程序后再试。"
+ ],
+ "«{1}» no puede entrar ahora: «{2}» está creando una imagen y no caben los dos a la vez en la memoria. Vuelve a intentarlo cuando termine.": [
+  "“{1}” can’t start right now: “{2}” is creating an image and both don’t fit in memory at once. Try again when it finishes.",
+  "“{1}”现在无法加载：“{2}”正在生成图像，内存无法同时容纳两者。请等它完成后再试。"
+ ],
+ "«{1}» no puede entrar ahora: «{2}» se está encendiendo y los modelos se encienden de uno en uno. Vuelve a intentarlo en un momento.": [
+  "“{1}” can’t start right now: “{2}” is starting, and models start one at a time. Try again in a moment.",
+  "“{1}”现在无法加载：“{2}”正在加载，而模型只能逐个加载。请稍后再试。"
+ ],
+ "«{1}» no puede entrar ahora: otro modelo se está encendiendo y los modelos se encienden de uno en uno. Vuelve a intentarlo en un momento.": [
+  "“{1}” can’t start right now: another model is starting, and models start one at a time. Try again in a moment.",
+  "“{1}”现在无法加载：另一个模型正在加载，而模型只能逐个加载。请稍后再试。"
+ ],
+ "«{1}» no puede entrar ahora: «{2}» sigue encendido y no caben los dos a la vez en la memoria. Apágalo y vuelve a intentarlo.": [
+  "“{1}” can’t start right now: “{2}” is still on and both don’t fit in memory at once. Turn it off and try again.",
+  "“{1}”现在无法加载：“{2}”仍处于加载状态，内存无法同时容纳两者。请将其移出内存后重试。"
+ ],
+ "«{1}» no puede entrar ahora: el modelo que usa otro programa no ha dejado libre la memoria a tiempo. Vuelve a intentarlo en un momento.": [
+  "“{1}” can’t start right now: the model another program is using didn’t free its memory in time. Try again in a moment.",
+  "“{1}”现在无法加载：另一个程序使用的模型未及时释放内存。请稍后再试。"
+ ],
+ "Hay otro modelo cargado fuera de Brida y no caben los dos en la memoria. Ciérralo y vuelve a intentarlo.": [
+  "Another model is loaded outside Brida and both don’t fit in memory. Quit it and try again.",
+  "Brida 之外已加载了另一个模型，内存无法同时容纳两者。请将其关闭后重试。"
+ ],
+ "«{1}» se ha cerrado al arrancar. Vuelve a intentarlo; si sigue igual, pide al Asistente de Brida que revise el modelo.": [
+  "“{1}” quit while starting. Try again; if it keeps happening, ask Brida’s Assistant to check the model.",
+  "“{1}”在启动时退出了。请重试；如果仍然如此，请让 Brida 助手检查该模型。"
+ ],
+ "«{1}» arranca pero no llega a responder; suele ser falta de memoria. Cierra otras aplicaciones y vuelve a intentarlo; si sigue igual, pide al Asistente de Brida que revise el modelo.": [
+  "“{1}” starts but never answers, usually for lack of memory. Quit other apps and try again; if it keeps happening, ask Brida’s Assistant to check the model.",
+  "“{1}”能启动但无法回答，通常是内存不足。请关闭其他应用后重试；如果仍然如此，请让 Brida 助手检查该模型。"
+ ],
+ "macOS no ha podido encender «{1}»: {2}. Vuelve a intentarlo; si sigue igual, pide al Asistente de Brida que revise el modelo.": [
+  "macOS couldn’t start “{1}”: {2}. Try again; if it keeps happening, ask Brida’s Assistant to check the model.",
+  "macOS 无法启动“{1}”：{2}。请重试；如果仍然失败，请让 Brida 助手检查该模型。"
+ ],
+ "«{1}» no puede arrancar: {2} usa el puerto {3}, que está fijado para este modelo. Cierra ese programa o, en Brida, pon el puerto del modelo en automático.": [
+  "“{1}” can’t start: {2} is using port {3}, which is pinned to this model. Quit that program or set the model’s port to automatic in Brida.",
+  "“{1}”无法启动：{2} 占用了为此模型固定的端口 {3}。请退出该程序，或在 Brida 中将模型的端口设为自动。"
+ ],
+ "En el puerto {1} contesta otro programa, no «{2}», y no se le ha enviado nada. Ciérralo y vuelve a intentarlo.": [
+  "Another program is answering on port {1}, not “{2}”, and nothing was sent to it. Quit it and try again.",
+  "在端口 {1} 上响应的是其他程序，而不是“{2}”，因此未向其发送任何内容。请退出该程序后重试。"
+ ],
+ "Ahora no se puede comprobar si quien contesta en el puerto {1} es «{2}», y no se le ha enviado nada. Vuelve a intentarlo en un momento.": [
+  "Right now there’s no way to check whether “{2}” is what’s answering on port {1}, and nothing was sent to it. Try again in a moment.",
+  "目前无法确认端口 {1} 上响应的是否为“{2}”，因此未向其发送任何内容。请稍后重试。"
+ ],
+ "Ahora no se puede comprobar qué programa usa el puerto {1}, y no se ha cambiado nada. Vuelve a intentarlo en un momento.": [
+  "Right now there’s no way to check which program is using port {1}, and nothing was changed. Try again in a moment.",
+  "目前无法确认哪个程序正在使用端口 {1}，因此未作任何更改。请稍后重试。"
+ ],
+ "el puerto {1} ya es de «{2}»: «{3}» se queda en el {4}": [
+  "port {1} now belongs to “{2}”, so “{3}” stays on {4}",
+  "端口 {1} 现已归“{2}”使用，“{3}”保持使用 {4}"
+ ],
+ "el servicio no está registrado y falta su archivo {1}": [
+  "the service isn’t registered and its file {1} is missing",
+  "服务未注册，且缺少其文件 {1}"
+ ],
+ "no se pudo registrar el servicio: {1}": [
+  "the service couldn’t be registered: {1}",
+  "无法注册服务：{1}"
+ ],
+ "launchctl {1} no respondió en {2} s": [
+  "launchctl {1} didn’t respond within {2} s",
+  "launchctl {1} 在 {2} 秒内没有响应"
+ ],
+ "«{1}» usa como máximo {2} GB en vez de {3} para caber junto a {4}: entre todos ocupan {5} de los {6} GB disponibles para modelos.": [
+  "“{1}” uses at most {2} GB instead of {3} to fit alongside {4}: together they take {5} of the {6} GB available for models.",
+  "“{1}”最多使用 {2} GB（原为 {3} GB），以便与{4}同时运行：合计占用可供模型使用的 {6} GB 中的 {5} GB。"
+ ],
+ "«{1}» usa como máximo {2} GB, en vez de los que decida su motor, para caber junto a {3}: entre todos ocupan {4} de los {5} GB disponibles para modelos.": [
+  "“{1}” uses at most {2} GB, instead of what its engine would choose, to fit alongside {3}: together they take {4} of the {5} GB available for models.",
+  "“{1}”最多使用 {2} GB（不再由引擎自行决定），以便与{3}同时运行：合计占用可供模型使用的 {5} GB 中的 {4} GB。"
+ ],
+ "«{1}» atiende {2} peticiones a la vez en vez de {3} para caber junto a {4}: entre todos ocupan {5} de los {6} GB disponibles para modelos.": [
+  "“{1}” handles {2} requests at once instead of {3} to fit alongside {4}: together they take {5} of the {6} GB available for models.",
+  "“{1}”同时处理 {2} 个请求（原为 {3} 个），以便与{4}同时运行：合计占用可供模型使用的 {6} GB 中的 {5} GB。"
+ ],
+ "«{1}» espera a que haya sitio: necesita {2} GB y {3} ya ocupan {4} de los {5} GB disponibles para modelos.": [
+  "“{1}” is waiting for room: it needs {2} GB, and {3} already take {4} of the {5} GB available for models.",
+  "“{1}”正在等待可用内存：它需要 {2} GB，而{3}已占用可供模型使用的 {5} GB 中的 {4} GB。"
+ ],
+ "Brida da dos cifras distintas de {1}: {2} y {3}. Lo está mirando; hasta que coincidan, no te fíes de ninguna.": [
+  "Brida shows two different figures for {1}: {2} and {3}. It keeps checking; until they match, don’t rely on either.",
+  "Brida 对 {1} 给出了两个不同的数值：{2} 和 {3}。它会继续检查；在两者一致之前，请勿采信任何一个。"
+ ],
+ "Brida da dos cifras distintas de {1} de «{2}»: {3} y {4}. Lo está mirando; hasta que coincidan, no te fíes de ninguna.": [
+  "Brida shows two different figures for {1} of “{2}”: {3} and {4}. It keeps checking; until they match, don’t rely on either.",
+  "Brida 对“{2}”的 {1} 给出了两个不同的数值：{3} 和 {4}。它会继续检查；在两者一致之前，请勿采信任何一个。"
+ ],
+ "Brida cuenta «{1}» como instalado, pero no encuentra todos sus archivos enteros. Descárgalo otra vez si lo necesitas.": [
+  "Brida counts “{1}” as installed, but can’t find all of its files intact. Download it again if you need it.",
+  "Brida 将“{1}”视为已安装，但找不到其全部完整文件。如果需要，请重新下载。"
+ ],
+ "«{1}» está en este Mac y Brida no lo enseña como instalado. Sigue mirándolo.": [
+  "“{1}” is on this Mac, but Brida doesn’t show it as installed. It keeps checking.",
+  "“{1}”在这台 Mac 上，但 Brida 未将其显示为已安装。它会继续检查。"
+ ],
+ "{1} no arranca en este Mac. Vuelve a instalarlo desde Motores.": [
+  "{1} won’t start on this Mac. Install it again from Engines.",
+  "{1} 在这台 Mac 上无法启动。请在“引擎”中重新安装。"
+ ],
+ "Brida no enseña bien si {1} está instalado o con qué versión. Sigue mirándolo.": [
+  "Brida isn’t showing correctly whether {1} is installed or which version it is. It keeps checking.",
+  "Brida 未能正确显示 {1} 是否已安装或其版本。它会继续检查。"
+ ],
+ "Un dato que Brida enseña de «{1}» no coincide con lo que hay en este Mac. Sigue mirándolo.": [
+  "Something Brida shows about “{1}” doesn’t match what is on this Mac. It keeps checking.",
+  "Brida 显示的“{1}”的某项信息与这台 Mac 上的实际情况不符。它会继续检查。"
+ ],
+ "la memoria para modelos": [
+  "the memory for models",
+  "模型可用内存"
+ ],
+ "la memoria que queda para modelos": [
+  "the memory left for models",
+  "模型剩余可用内存"
+ ],
+ "la memoria de este Mac": [
+  "this Mac’s memory",
+  "这台 Mac 的内存"
+ ],
+ "la memoria en uso": [
+  "the memory in use",
+  "已用内存"
+ ],
+ "lo que ocupan otros programas con modelos": [
+  "what other programs with models take up",
+  "其他程序的模型占用"
+ ],
+ "lo que ocupan los modelos y la memoria en uso": [
+  "what the models take up and the memory in use",
+  "模型占用与已用内存"
+ ],
+ "la memoria": [
+  "the memory",
+  "内存"
+ ],
+ "el contexto": [
+  "the context",
+  "上下文长度"
+ ],
+ "la velocidad": [
+  "the speed",
+  "速度"
+ ],
+ "Brida dice en un sitio que «{1}» está encendido y en otro que está apagado. Lo está mirando.": [
+  "Brida says in one place that “{1}” is on and in another that it is off. It keeps checking.",
+  "Brida 在一处显示“{1}”已开启，在另一处却显示已关闭。它会继续检查。"
+ ],
+ "lo que ocupan los modelos": [
+  "what the models take up",
+  "模型占用的内存"
+ ],
+ "{1}, abierto fuera de Brida": [
+  "{1}, opened outside Brida",
+  "{1}（在 Brida 之外打开）"
+ ],
+ "{3} Además, atiende {1} peticiones a la vez en vez de {2}.": [
+  "{3} It also handles {1} requests at once instead of {2}.",
+  "{3}此外，同时处理 {1} 个请求（原为 {2} 个）。"
+ ],
+ "«{1}» atiende {2} peticiones a la vez en vez de {3}: con más, la memoria del Mac pasaría de lo seguro.": [
+  "“{1}” handles {2} requests at once instead of {3}: with more, this Mac’s memory would go past the safe limit.",
+  "“{1}”同时处理 {2} 个请求（原为 {3} 个）：再多的话，这台 Mac 的内存会超出安全范围。"
+ ],
+ "«{1}» usa un contexto de {2} tokens en vez de {3}: con más, la memoria del Mac pasaría de lo seguro.": [
+  "“{1}” uses a context of {2} tokens instead of {3}: with more, this Mac’s memory would go past the safe limit.",
+  "“{1}”使用 {2} 个 token 的上下文（原为 {3} 个）：再多的话，这台 Mac 的内存会超出安全范围。"
+ ],
+ "«{1}» usa como máximo {2} GB en vez de {3}: con más, la memoria del Mac pasaría de lo seguro.": [
+  "“{1}” uses at most {2} GB instead of {3}: with more, this Mac’s memory would go past the safe limit.",
+  "“{1}”最多使用 {2} GB（原为 {3} GB）：再多的话，这台 Mac 的内存会超出安全范围。"
+ ],
+ "Atiende {1} peticiones a la vez en vez de {2}: en el {3} % de las últimas {4} había alguna esperando turno y hay memoria para una más.": [
+  "Handles {1} requests at once instead of {2}: in {3}% of the last {4}, some were waiting their turn, and there is memory for one more.",
+  "同时处理 {1} 个请求（原为 {2} 个）：最近 {4} 个请求中有 {3}% 出现排队，且内存足以再处理一个。"
+ ],
+ "Atiende {1} peticiones a la vez en vez de {2}: le faltó memoria {3} veces.": [
+  "Handles {1} requests at once instead of {2}: it ran short of memory {3} times.",
+  "同时处理 {1} 个请求（原为 {2} 个）：已有 {3} 次内存不足。"
+ ],
+ "Usa como máximo {1} GB en vez de {2}: le faltó memoria {3} veces con el equipo lleno.": [
+  "Uses at most {1} GB instead of {2}: it ran short of memory {3} times with the Mac full.",
+  "最多使用 {1} GB（原为 {2} GB）：设备内存占满时已有 {3} 次内存不足。"
+ ],
+ "Puede usar hasta {1} GB en vez de {2}: se quedó sin memoria {3} veces y el equipo tenía de sobra.": [
+  "Can use up to {1} GB instead of {2}: it ran out of memory {3} times while the Mac had plenty.",
+  "最多可使用 {1} GB（原为 {2} GB）：已有 {3} 次内存耗尽，而设备仍有充足内存。"
+ ],
+ "Atiende {1} peticiones a la vez en vez de {2}: en {3} respuestas parecidas dio {4} tokens por segundo frente a {5}.": [
+  "Handles {1} requests at once instead of {2}: across {3} similar responses it gave {4} tokens per second versus {5}.",
+  "同时处理 {1} 个请求（原为 {2} 个）：在 {3} 次相似的回复中，每秒 {4} 个 token，此前为 {5} 个。"
+ ],
+ "Usa como máximo {1} GB en vez de {2}: en {3} respuestas parecidas dio {4} tokens por segundo frente a {5}.": [
+  "Uses at most {1} GB instead of {2}: across {3} similar responses it gave {4} tokens per second versus {5}.",
+  "最多使用 {1} GB（原为 {2} GB）：在 {3} 次相似的回复中，每秒 {4} 个 token，此前为 {5} 个。"
+ ],
+ "En {1} respuestas parecidas pasó de {2} a {3} tokens por segundo, contando la espera.": [
+  "Across {1} similar responses it went from {2} to {3} tokens per second, waiting included.",
+  "在 {1} 次相似的回复中，每秒 token 数从 {2} 变为 {3}（含等待时间）。"
+ ],
+ "Sin probar todavía en este Mac.": [
+  "Not tested on this Mac yet.",
+  "尚未在这台 Mac 上测试。"
+ ],
+ "Ahora no se puede leer el programa de {1} o los archivos del modelo, así que su última prueba no cuenta.": [
+  "Can’t read {1} or the model files right now, so its last test doesn’t count.",
+  "目前无法读取 {1} 或模型文件，因此上次测试不作数。"
+ ],
+ "{1} cambió después de su última prueba; hay que repetirla.": [
+  "{1} changed after its last test, so it has to be repeated.",
+  "{1} 在上次测试后发生了变化，需要重新测试。"
+ ],
+ "Los archivos del modelo cambiaron después de la última prueba; hay que repetirla.": [
+  "The model files changed after the last test, so it has to be repeated.",
+  "模型文件在上次测试后发生了变化，需要重新测试。"
+ ],
+ "Responde bien: probado en este Mac el {1}.": [
+  "Responds correctly: tested on this Mac on {1}.",
+  "回复正常：已于 {1} 在这台 Mac 上测试。"
+ ],
+ "Ve imágenes: probado en este Mac el {1}.": [
+  "Sees images: tested on this Mac on {1}.",
+  "能识别图像：已于 {1} 在这台 Mac 上测试。"
+ ],
+ "{1} no respondió en la prueba del {2}.": [
+  "{1} didn’t respond in the test on {2}.",
+  "{1} 在 {2} 的测试中没有回复。"
+ ],
+ "{1} no reconoció la imagen en la prueba del {2}.": [
+  "{1} didn’t recognize the image in the test on {2}.",
+  "{1} 在 {2} 的测试中未能识别图像。"
+ ],
+ "{1} no ve imágenes con este modelo.": [
+  "{1} can’t see images with this model.",
+  "{1} 无法用此模型识别图像。"
+ ],
+ "Lo elegiste tú.": [
+  "You chose it.",
+  "由你选择。"
+ ],
+ "En este Mac fue más rápido que {1}.": [
+  "It was faster than {1} on this Mac.",
+  "在这台 Mac 上比 {1} 更快。"
+ ],
+ "Lo pone el perfil de rendimiento: en este Mac fue más rápido que {1}.": [
+  "The performance profile sets it: it was faster than {1} on this Mac.",
+  "由性能配置档设定：在这台 Mac 上比 {1} 更快。"
+ ],
+ "Sustituye a {1}, que no pudo con este modelo.": [
+  "It replaces {1}, which couldn’t run this model.",
+  "用于替代无法运行此模型的 {1}。"
+ ],
+ "Fue el más rápido de los que se probaron al añadir el modelo.": [
+  "It was the fastest of those tested when the model was added.",
+  "添加模型时测试的引擎中，它最快。"
+ ],
+ "Está fijado en los ajustes de este modelo.": [
+  "It’s set in this model’s settings.",
+  "已在此模型的设置中固定。"
+ ],
+ "Es el que Brida trae para este modelo.": [
+  "It’s the one Brida ships for this model.",
+  "这是 Brida 为此模型预设的引擎。"
+ ],
+ "Falló {1} veces con el cambio.": [
+  "It failed {1} times with the change.",
+  "更改后失败了 {1} 次。"
+ ],
+ "{1} está desinstalado. Instálalo desde Motores para usarlo.": [
+  "{1} is uninstalled. Install it from Engines to use it.",
+  "{1} 已卸载。请在“引擎”中安装后使用。"
+ ],
+ "{1}: lo desinstalaste, así que no se instala ni se actualiza solo": [
+  "{1}: you uninstalled it, so it isn’t installed or updated automatically",
+  "{1}：你已将其卸载，因此不会自动安装或更新"
+ ],
+ "{1}: la versión en uso la pusiste tú y Brida no la cambia; para pasar a la de Brida, instálalo desde su ficha": [
+  "{1}: you set up the version in use, so Brida leaves it alone; to switch to Brida’s, install it from its page",
+  "{1}：当前使用的版本是你自己设置的，Brida 不会更改；如需改用 Brida 的版本，请在其详情页中安装"
+ ],
+ "{1}: la carpeta {2} la pusiste tú, así que esa versión no se instala": [
+  "{1}: you created the {2} folder, so that version isn’t installed",
+  "{1}：{2} 文件夹是你自己创建的，因此不会安装该版本"
+ ],
+ "no está en el catálogo de Brida con un origen que se pueda comprobar; instálalo tú si lo quieres": [
+  "it isn’t in Brida’s catalog with a source that can be verified; install it yourself if you want it",
+  "它不在 Brida 的目录中，或来源无法验证；如需要请自行安装"
+ ],
+ "dejaste de usar una de sus versiones, así que no se instala solo": [
+  "you stopped using one of its versions, so it isn’t installed automatically",
+  "你停用过它的某个版本，因此不会自动安装"
+ ],
+ "ningún modelo de este Mac lo necesita, así que no se instala solo": [
+  "no model on this Mac needs it, so it isn’t installed automatically",
+  "这台 Mac 上没有模型需要它，因此不会自动安装"
+ ],
+ "Este modelo usa {1}, que desinstalaste, y ningún otro motor instalado puede con él. Instala {1} para usarlo.": [
+  "This model uses {1}, which you uninstalled, and no other installed engine can run it. Install {1} to use it.",
+  "此模型使用你已卸载的 {1}，且没有其他已安装的引擎可以运行它。请安装 {1} 后使用。"
+ ],
+ "Brida lo necesita para funcionar": [
+  "Brida needs it to work",
+  "Brida 运行需要它"
+ ],
+ "no lo instaló Brida, así que no podría volver a ponerlo": [
+  "Brida didn’t install it, so it couldn’t put it back",
+  "它不是由 Brida 安装的，因此无法重新安装"
+ ],
+ "usa el programa de {1}: se quita con él": [
+  "it uses the program of {1} and is removed with it",
+  "它使用 {1} 的程序，会随其一起移除"
+ ],
+ "lo instala su propio programa y Brida no podría volver a ponerlo": [
+  "its own program installs it, and Brida couldn’t put it back",
+  "它由自己的程序安装，Brida 无法重新安装"
+ ],
+ "ya no se puede descargar: si lo quitas, no podrías recuperarlo": [
+  "it can no longer be downloaded: if you remove it, you couldn’t get it back",
+  "它已无法下载：移除后将无法恢复"
+ ],
+ "la petición no va dirigida a este Mac: usa 127.0.0.1 o localhost en la dirección": [
+  "the request isn’t addressed to this Mac: use 127.0.0.1 or localhost in the address",
+  "请求的目标不是这台 Mac：请在地址中使用 127.0.0.1 或 localhost"
+ ],
+ "el final del rango no puede pasar de {1}: algunos motores usan además el puerto 20.000 más arriba": [
+  "the range can’t end above {1}: some engines also use the port 20,000 higher",
+  "端口范围的末尾不能超过 {1}：部分引擎还会使用高 20,000 的端口"
+ ],
+ "el rango está guardado, pero no se ha podido aplicar a los modelos: se aplicará al encender cada uno": [
+  "the range is saved but couldn’t be applied to the models: it will apply when each one is loaded",
+  "范围已保存，但未能应用到模型：每个模型加载时会自动应用"
+ ],
+ "Los equipos conectados a tu misma red podrán usar tus modelos con la dirección y la clave que te dará Brida. Lo que envíen y reciban viaja sin cifrar: ábrela solo en una red de confianza. Sigue abierta hasta que la cierres.": [
+  "Devices on your network will be able to use your models with the address and key Brida gives you. What they send and receive travels unencrypted: open it only on a network you trust. It stays open until you close it.",
+  "与你在同一网络的设备可以使用 Brida 提供的地址和密钥来使用你的模型。收发的内容未加密：请仅在可信网络中开放。开放状态会一直保持，直到你关闭。"
+ ],
+ "La red local está abierta, pero no responde. Brida la repone sola en unos minutos; si sigue así, ciérrala y vuelve a abrirla.": [
+  "Local network access is open but not responding. Brida restores it automatically in a few minutes; if it stays like this, close it and open it again.",
+  "局域网访问已开放但没有响应。Brida 会在几分钟内自动恢复；如果仍未恢复，请关闭后重新开放。"
+ ],
+ "Este Mac no está conectado a ninguna red local.": [
+  "This Mac isn’t connected to a local network.",
+  "这台 Mac 未连接到任何局域网。"
+ ],
+ "Otros programas ocupan los puertos 8927, 8928 y 8929. Cierra uno y vuelve a intentarlo.": [
+  "Other programs are using ports 8927, 8928 and 8929. Quit one and try again.",
+  "端口 8927、8928 和 8929 都被其他程序占用。请退出其中一个后重试。"
+ ],
+ "No se ha podido abrir la red local. Vuelve a intentarlo.": [
+  "Local network access couldn’t be opened. Try again.",
+  "无法开放局域网访问。请重试。"
+ ],
+ "No se ha podido cerrar la red local: sigue abierta. Vuelve a intentarlo o reinicia el Mac.": [
+  "Local network access couldn’t be closed: it is still open. Try again or restart your Mac.",
+  "无法关闭局域网访问：仍处于开放状态。请重试或重启 Mac。"
+ ],
+ "la petición no va dirigida a este Mac: usa la dirección que enseña Brida en Ajustes": [
+  "the request isn’t addressed to this Mac: use the address shown in Brida’s Settings",
+  "请求的目标不是这台 Mac：请使用 Brida 设置中显示的地址"
+ ],
+ "solo pueden usar estos modelos los equipos de la misma red local": [
+  "only devices on the same local network can use these models",
+  "只有同一局域网内的设备才能使用这些模型"
+ ],
+ "una página web no puede usar los modelos de este Mac": [
+  "a web page can’t use the models on this Mac",
+  "网页不能使用这台 Mac 上的模型"
+ ],
+ "la petición tiene que llevar «Content-Type: application/json»": [
+  "the request must have “Content-Type: application/json”",
+  "请求必须带有“Content-Type: application/json”"
+ ],
+ "las imágenes, los vídeos y los sonidos van dentro de la petición, como «data:image/png;base64,…»: Brida no abre direcciones de Internet ni archivos": [
+  "images, videos and sounds must be inside the request, as “data:image/png;base64,…”: Brida doesn’t open web addresses or files",
+  "图像、视频和音频必须以“data:image/png;base64,…”的形式包含在请求中：Brida 不会打开网址或文件"
+ ],
+ "No se puede leer el formulario de la petición: revisa cómo separa sus campos.": [
+  "The request form can’t be read: check how its fields are separated.",
+  "无法读取请求中的表单：请检查各字段的分隔方式。"
+ ],
+ "la petición lleva un campo que Brida no pasa al motor: «{1}»": [
+  "the request has a field that Brida doesn’t pass to the engine: “{1}”",
+  "请求包含 Brida 不会传给引擎的字段：“{1}”"
+ ],
+ "Brida no pasa esta ruta al motor: {1}": [
+  "Brida doesn’t pass this route to the engine: {1}",
+  "Brida 不会将此路径传给引擎：{1}"
+ ],
+ "«{1}» trae su propio código ({2}) y este motor lo ejecutaría con tus permisos, así que Brida no lo abre con él. Si su ficha ofrece «Ejecutar», ahí funciona aislado.": [
+  "“{1}” ships its own code ({2}) and this engine would run it with your permissions, so Brida doesn’t open it this way. If its details offer “Run”, it works there in isolation.",
+  "“{1}”自带代码（{2}），此引擎会以你的权限运行它，因此 Brida 不用它打开该模型。如果其详情页提供“运行”，可在那里隔离运行。"
+ ],
+ "«{1}» tiene la opción «{2}», que deja a un modelo ejecutar código en tu Mac. Quítala de sus argumentos para abrirlo.": [
+  "“{1}” has the option “{2}”, which lets a model run code on your Mac. Remove it from its arguments to open it.",
+  "“{1}”带有选项“{2}”，它允许模型在你的 Mac 上运行代码。请从其参数中移除后再打开。"
+ ],
+ "«{1}» necesita oMLX al día, que no ejecuta el código de un modelo sin permiso. Instálalo o actualízalo en Motores.": [
+  "“{1}” needs an up-to-date oMLX, which doesn’t run a model’s code without permission. Install or update it in Engines.",
+  "“{1}”需要最新版 oMLX，它不会在未经许可时运行模型代码。请在“引擎”中安装或更新。"
+ ],
+ "el cuerpo de la petición está incompleto o no se puede leer": [
+  "the request body is incomplete or can’t be read",
+  "请求体不完整或无法读取"
+ ],
+ "el cuerpo de la petición supera el tamaño máximo admitido": [
+  "the request body exceeds the maximum allowed size",
+  "请求体超过允许的最大大小"
+ ],
+ "Brida solo admite Transfer-Encoding: chunked": [
+  "Brida only supports Transfer-Encoding: chunked",
+  "Brida 仅支持 Transfer-Encoding: chunked"
+ ],
+ "Content-Length no es válido": [
+  "Content-Length isn’t valid",
+  "Content-Length 无效"
+ ],
+ "crítico": [
+  "critical",
+  "严重"
+ ],
+ "alto": [
+  "high",
+  "高"
+ ],
+ "moderado": [
+  "moderate",
+  "中等"
+ ],
+ "bajo": [
+  "low",
+  "低"
+ ],
+ "sin clasificar": [
+  "unrated",
+  "未分级"
+ ],
+ "Riesgo: {1}. {2}": [
+  "Risk: {1}. {2}",
+  "风险：{1}。{2}"
+ ],
+ "Riesgo: {1}.": [
+  "Risk: {1}.",
+  "风险：{1}。"
+ ],
+ "Qué hace Brida: mantiene {1} funcionando y sigue con sus actualizaciones; el aviso no lo frena.": [
+  "What Brida does: keeps {1} running and carries on with its updates; the advisory doesn’t hold it back.",
+  "Brida 会做什么：保持 {1} 运行并继续其更新；安全公告不会阻止它。"
+ ],
+ "Qué hace Brida: mantiene {1} funcionando y, al actualizarlo, instalará la versión corregida ({2}) si es compatible.": [
+  "What Brida does: keeps {1} running and, when updating it, will install the fixed version ({2}) if it’s compatible.",
+  "Brida 会做什么：保持 {1} 运行；更新时，如果有兼容的已修复版本（{2}），就会安装。"
+ ],
+ "Qué hace Brida: mantiene {1} funcionando y no cambia sus dependencias por su cuenta. No hay una versión corregida publicada.": [
+  "What Brida does: keeps {1} running and doesn’t change its dependencies on its own. No fixed version has been published.",
+  "Brida 会做什么：保持 {1} 运行，不会擅自更改其依赖。目前没有已发布的修复版本。"
+ ],
+ "Qué hace Brida: mantiene {1} funcionando y no cambia sus dependencias por su cuenta. No se ha podido comprobar si hay una versión corregida.": [
+  "What Brida does: keeps {1} running and doesn’t change its dependencies on its own. It couldn’t be checked whether a fixed version exists.",
+  "Brida 会做什么：保持 {1} 运行，不会擅自更改其依赖。无法确认是否有修复版本。"
+ ],
+ "Qué tienes que hacer: nada.": [
+  "What you need to do: nothing.",
+  "你需要做什么：无需操作。"
+ ],
+ "encendiendo {1}": [
+  "turning on {1}",
+  "正在启动 {1}"
+ ],
+ "construyendo las piezas": [
+  "building the pieces",
+  "正在构建部件"
+ ],
+ "montando las piezas": [
+  "putting the pieces together",
+  "正在组装部件"
+ ],
+ "arreglando las piezas que no encajan": [
+  "fixing the pieces that don’t fit",
+  "正在修正不合适的部件"
+ ],
+ "mirando qué se puede mejorar": [
+  "looking for what to improve",
+  "正在查找可改进之处"
+ ],
+ "comparando con la mejor versión": [
+  "comparing with the best version",
+  "正在与最佳版本比较"
+ ],
+ "Para construir con piezas hace falta un modelo de texto. Descarga uno en Modelos.": [
+  "Building with pieces needs a text model. Download one in Models.",
+  "用部件构建需要一个文本模型。请在“模型”中下载。"
+ ],
+ "{1} no ve imágenes. Elige un modelo con visión o quita las imágenes y descríbelo.": [
+  "{1} can’t see images. Choose a model with vision, or remove the images and describe it.",
+  "{1} 无法识别图像。请选择支持视觉的模型，或移除图像并用文字描述。"
+ ],
+ "Escribe qué quieres construir o añade una imagen.": [
+  "Write what you want to build or add an image.",
+  "请写下你想构建的内容，或添加一张图像。"
+ ],
+ "Esa construcción ya no está en este Mac.": [
+  "That build is no longer on this Mac.",
+  "该构建已不在这台 Mac 上。"
+ ],
+ "Esa versión no se puede usar.": [
+  "That version can’t be used.",
+  "该版本无法使用。"
+ ],
+ "Espera a que termine o quédate con la mejor versión.": [
+  "Wait for it to finish or keep the best version.",
+  "请等待其完成，或保留最佳版本。"
+ ],
+ "{1} dejó de responder. Vuelve a intentarlo.": [
+  "{1} stopped responding. Try again.",
+  "{1} 停止响应。请重试。"
+ ],
+ "{1} no ha conseguido construir nada con ese encargo. Descríbelo con más detalle o prueba con otro modelo.": [
+  "{1} couldn’t build anything from that. Describe it in more detail or try another model.",
+  "{1} 未能根据该要求构建出任何内容。请描述得更详细，或尝试其他模型。"
+ ],
+ "{1} no ha sabido hacer ese cambio. Tu objeto sigue como estaba: pídelo de otra manera o de uno en uno.": [
+  "{1} couldn’t make that change. Your object is as it was: ask for it another way, or one change at a time.",
+  "{1} 未能完成该修改。你的对象保持原样：请换一种说法，或每次只改一处。"
+ ],
+ "El encargo es demasiado largo para {1}. Acórtalo, quita imágenes o elige otro modelo.": [
+  "The request is too long for {1}. Shorten it, remove images, or choose another model.",
+  "该要求对 {1} 来说太长。请缩短内容、移除图像，或选择其他模型。"
+ ],
+ "Sculta no ha respondido como debe. Repáralo en Motores y vuelve a intentarlo.": [
+  "Sculta didn’t respond as it should. Repair it in Engines and try again.",
+  "Sculta 未正常响应。请在“引擎”中修复它，然后重试。"
+ ],
+ "No se ha podido guardar en {1}. Prueba con otro formato.": [
+  "It couldn’t be saved as {1}. Try another format.",
+  "无法保存为 {1}。请尝试其他格式。"
+ ],
+ "«{1}» debe ser un objeto con campos": [
+  "“{1}” must be an object with fields",
+  "“{1}”必须是带字段的对象"
+ ],
+ "La receta trae un campo que no se conoce: {1}": [
+  "The recipe has an unknown field: {1}",
+  "配方包含未知字段：{1}"
+ ],
+ "Una receta describe datos, no órdenes: {1} no se admite": [
+  "A recipe describes data, not commands: {1} isn’t allowed",
+  "配方只描述数据，不包含命令：不允许 {1}"
+ ],
+ "Falta un campo obligatorio: {1}": [
+  "A required field is missing: {1}",
+  "缺少必填字段：{1}"
+ ],
+ "El valor de {1} no es válido: «{2}»": [
+  "The value of {1} isn’t valid: “{2}”",
+  "{1} 的值无效：“{2}”"
+ ],
+ "{1} debe ser una lista de {2} a {3} elementos": [
+  "{1} must be a list of {2} to {3} items",
+  "{1} 必须是包含 {2} 到 {3} 项的列表"
+ ],
+ "{1} debe ser un número entre {2} y {3}": [
+  "{1} must be a number between {2} and {3}",
+  "{1} 必须是 {2} 到 {3} 之间的数字"
+ ],
+ "La ruta de {1} sale de la carpeta del modelo: «{2}»": [
+  "The path in {1} leaves the model folder: “{2}”",
+  "{1} 的路径超出模型文件夹：“{2}”"
+ ],
+ "{1} está repetido: «{2}»": [
+  "{1} is repeated: “{2}”",
+  "{1} 重复：“{2}”"
+ ],
+ "La huella de {1} no es válida: «{2}»": [
+  "The fingerprint for {1} is invalid: “{2}”",
+  "{1} 的指纹无效：“{2}”"
+ ],
+ "La dependencia «{1}» no trae su huella": [
+  "The dependency “{1}” has no fingerprint",
+  "依赖项“{1}”没有指纹"
+ ],
+ "Brida no tiene ningún motor llamado «{1}»": [
+  "Brida has no engine called “{1}”",
+  "Brida 没有名为“{1}”的引擎"
+ ],
+ "Esta versión de receta no se admite: {1}": [
+  "This recipe version isn’t supported: {1}",
+  "不支持此配方版本：{1}"
+ ],
+ "{1} lo escribe Brida; una propuesta no puede traerlo": [
+  "{1} is written by Brida; a proposal can’t include it",
+  "{1} 由 Brida 写入，提案不能包含它"
+ ],
+ "«{1}» puede ejecutar código y la receta no lo declara": [
+  "“{1}” can run code and the recipe doesn’t declare it",
+  "“{1}”可能执行代码，但配方未声明"
+ ],
+ "El identificador de la receta no es válido": [
+  "The recipe identifier isn’t valid",
+  "配方标识符无效"
+ ],
+ "La receta ocupa demasiado": [
+  "The recipe is too large",
+  "配方过大"
+ ],
+ "El archivo de la receta está dañado y no se puede leer": [
+  "The recipe file is damaged and can’t be read",
+  "配方文件已损坏，无法读取"
+ ],
+ "La lista de modelos en cuarentena está dañada: Brida no ejecuta ninguno hasta repararla": [
+  "The quarantine list is damaged: Brida won’t run any model until it is repaired",
+  "隔离列表已损坏：修复之前 Brida 不会运行任何模型"
+ ],
+ "El archivo no corresponde a la receta que contiene": [
+  "The file doesn’t match the recipe inside it",
+  "文件与其中的配方不符"
+ ],
+ "El nombre del modelo no es válido": [
+  "The model name isn’t valid",
+  "模型名称无效"
+ ],
+ "El disco de los modelos no está disponible": [
+  "The models disk isn’t available",
+  "模型所在磁盘不可用"
+ ],
+ "El modelo no está descargado": [
+  "The model isn’t downloaded",
+  "模型尚未下载"
+ ],
+ "«{1}» apunta fuera de la carpeta del modelo": [
+  "“{1}” points outside the model folder",
+  "“{1}”指向模型文件夹之外"
+ ],
+ "Sus archivos de configuración están dañados y no se entienden": [
+  "Its configuration files are damaged and can’t be understood",
+  "其配置文件已损坏，无法识别"
+ ],
+ "Faltan archivos del modelo: vuelve a descargarlo": [
+  "Some model files are missing: download it again",
+  "模型文件不完整：请重新下载"
+ ],
+ "Ahora no se puede comprobar si está entero: su disco no está disponible o Brida no tiene permiso para leerlo": [
+  "It can’t be checked right now: its disk isn’t available or Brida isn’t allowed to read it",
+  "目前无法检查其是否完整：所在磁盘不可用，或 Brida 没有读取权限"
+ ],
+ "Un archivo del modelo está dañado: vuelve a descargarlo": [
+  "One of the model’s files is damaged: download it again",
+  "模型的一个文件已损坏：请重新下载"
+ ],
+ "El modelo tiene demasiados archivos": [
+  "The model has too many files",
+  "模型文件过多"
+ ],
+ "Es un GGUF: se usa en el Chat con llama.cpp": [
+  "It is a GGUF: use it in Chat with llama.cpp",
+  "这是 GGUF 模型：请在聊天中用 llama.cpp 使用"
+ ],
+ "Sus pesos están en un formato que puede ejecutar código al abrirse. Busca una versión safetensors": [
+  "Its weights use a format that can run code when opened. Look for a safetensors version",
+  "其权重格式在打开时可能执行代码。请寻找 safetensors 版本"
+ ],
+ "Faltan los pesos del modelo. Descárgalo para poder usarlo": [
+  "The model’s weights are missing. Download it to use it",
+  "缺少模型权重。请下载后再使用"
+ ],
+ "Faltan los pesos del modelo: aquí solo están las piezas que lo acompañan. Descárgalo para poder usarlo": [
+  "The model’s weights are missing: only its companion parts are here. Download it to use it",
+  "缺少模型权重：这里只有配套组件。请下载后再使用"
+ ],
+ "No es un modelo: acelera las respuestas de otro": [
+  "Not a model on its own: it speeds up another model’s replies",
+  "并非独立模型：用于加快另一模型的回复"
+ ],
+ "No es un modelo: le da la visión a otro": [
+  "Not a model on its own: it gives another model vision",
+  "并非独立模型：为另一模型提供视觉能力"
+ ],
+ "Es una pieza de {1}: la usa por dentro y no se abre por separado": [
+  "It is part of {1}, which uses it internally; it can’t be opened on its own",
+  "这是 {1} 的组件：由其内部使用，不能单独打开"
+ ],
+ "Es un modelo de difusión: se usa en el Estudio, con ComfyUI o MFLUX": [
+  "It is a diffusion model: use it in the Studio, with ComfyUI or MFLUX",
+  "这是扩散模型：请在工作室中通过 ComfyUI 或 MFLUX 使用"
+ ],
+ "Es un adaptador LoRA: necesita su modelo base": [
+  "It is a LoRA adapter: it needs its base model",
+  "这是 LoRA 适配器：需要其基础模型"
+ ],
+ "Sus pesos están en un formato que Brida no abre. Busca una versión safetensors": [
+  "Its weights are in a format Brida can’t open. Look for a safetensors version",
+  "Brida 无法打开其权重格式。请寻找 safetensors 版本"
+ ],
+ "Le falta su configuración, así que Brida no sabe cómo cargarlo. Vuelve a descargarlo": [
+  "Its configuration is missing, so Brida doesn’t know how to load it. Download it again",
+  "缺少配置文件，Brida 不知道如何加载它。请重新下载"
+ ],
+ "Está comprimido (cuantizado) para MLX y Transformers no lo abre": [
+  "It’s compressed (quantized) for MLX, and Transformers can’t open it",
+  "该模型已为 MLX 压缩（量化），Transformers 无法打开"
+ ],
+ "Su cuantización (compresión {1}) no funciona en un Mac": [
+  "Its quantization ({1} compression) doesn’t work on a Mac",
+  "其量化（{1} 压缩）无法在 Mac 上运行"
+ ],
+ "Transformers no conoce su arquitectura ({1})": [
+  "Transformers doesn’t know its architecture ({1})",
+  "Transformers 不支持其架构（{1}）"
+ ],
+ "No se puede leer el código que necesita para saber qué hace, así que Brida no lo ejecuta": [
+  "The code it needs can’t be read to know what it does, so Brida doesn’t run it",
+  "无法读取其所需代码以了解其作用，因此 Brida 不会运行它"
+ ],
+ "Su código está en otro repositorio, que Brida no puede comprobar": [
+  "Its code lives in another repository, which Brida can’t check",
+  "其代码位于另一个仓库，Brida 无法核验"
+ ],
+ "No declara para qué sirve, así que no se sabe qué darle": [
+  "It doesn’t say what it is for, so there is no way to know what to give it",
+  "模型未说明用途，无法得知应提供什么输入"
+ ],
+ "Brida no lo reconoce. {1}. Puedes usarlo con otro programa o borrarlo para recuperar su espacio.": [
+  "Brida doesn’t recognize it. {1}. You can use it with another app or delete it to free up its space.",
+  "Brida 无法识别它。{1}。你可以在其他程序中使用它，或将其删除以释放空间。"
+ ],
+ "texto, imagen y voz a la vez": [
+  "text, images and voice at once",
+  "同时处理文本、图像和语音"
+ ],
+ "Brida todavía no sabe usar los modelos de este tipo: {1}": [
+  "Brida can’t use this kind of model yet: {1}",
+  "Brida 尚不能使用此类模型：{1}"
+ ],
+ "Brida no pudo preparar {1}": [
+  "Brida couldn’t get {1} ready",
+  "Brida 未能准备好 {1}"
+ ],
+ "Brida no pudo preparar {1}: {2}": [
+  "Brida couldn’t get {1} ready: {2}",
+  "Brida 未能准备好 {1}：{2}"
+ ],
+ "texto": [
+  "text",
+  "文本"
+ ],
+ "texto e imágenes": [
+  "text and images",
+  "文本与图像"
+ ],
+ "imagen": [
+  "image",
+  "图像"
+ ],
+ "vídeo": [
+  "video",
+  "视频"
+ ],
+ "sonido": [
+  "audio",
+  "音频"
+ ],
+ "voz": [
+  "voice",
+  "语音"
+ ],
+ "búsqueda por significado": [
+  "semantic search",
+  "语义搜索"
+ ],
+ "clasificación": [
+  "classification",
+  "分类"
+ ],
+ "objetos 3D": [
+  "3D objects",
+  "3D 模型"
+ ],
+ "un tipo que Brida no conoce": [
+  "a kind Brida doesn’t know",
+  "Brida 不认识的类型"
+ ],
+ "Falta una pieza para usarlo: {1}": [
+  "One part is missing to use it: {1}",
+  "缺少使用所需的组件：{1}"
+ ],
+ "Trae código propio. Revísalo y autorízalo para poder ejecutarlo": [
+  "It brings its own code. Review and allow it before running it",
+  "模型自带代码。请先检查并授权后再运行"
+ ],
+ "Está en cuarentena: en una ejecución intentó salir de su carpeta": [
+  "It is quarantined: during a run it tried to leave its folder",
+  "已被隔离：运行时曾试图越出其文件夹"
+ ],
+ "Este modelo ya se usa con {1}": [
+  "This model already runs with {1}",
+  "此模型已由 {1} 运行"
+ ],
+ "Hacen falta {1} GB de memoria y quedan {2}": [
+  "It needs {1} GB of memory and {2} are left",
+  "需要 {1} GB 内存，目前剩余 {2} GB"
+ ],
+ "modelo-ejecucion no admite esa forma": [
+  "modelo-ejecucion doesn’t accept that form",
+  "modelo-ejecucion 不支持该形式"
+ ],
+ "La longitud debe estar entre {1} y {2}": [
+  "The length must be between {1} and {2}",
+  "长度必须在 {1} 到 {2} 之间"
+ ],
+ "Este modelo recibe: {1}": [
+  "This model takes: {1}",
+  "此模型接受：{1}"
+ ],
+ "«{1}» necesita un texto de hasta {2} caracteres": [
+  "“{1}” needs a text of up to {2} characters",
+  "“{1}”需要不超过 {2} 个字符的文本"
+ ],
+ "«{1}» necesita entre 1 y {2} textos cortos": [
+  "“{1}” needs 1 to {2} short texts",
+  "“{1}”需要 1 到 {2} 个短文本"
+ ],
+ "No se puede abrir el archivo de «{1}»": [
+  "The file for “{1}” can’t be opened",
+  "无法打开“{1}”的文件"
+ ],
+ "El archivo de «{1}» está vacío o pasa de {2}": [
+  "The file for “{1}” is empty or larger than {2}",
+  "“{1}”的文件为空或超过 {2}"
+ ],
+ "El archivo de «{1}» no tiene un formato admitido": [
+  "The file for “{1}” has an unsupported format",
+  "“{1}”的文件格式不受支持"
+ ],
+ "Escribe [MASK] una vez, donde falta la palabra": [
+  "Write [MASK] once, where the word is missing",
+  "请在缺词处写一次 [MASK]"
+ ],
+ "Ya hay un modelo ejecutándose: espera a que termine o cancélalo": [
+  "A model is already running: wait for it or cancel it",
+  "已有模型正在运行：请等待其完成或取消"
+ ],
+ "Esa ejecución no existe": [
+  "That run doesn’t exist",
+  "该运行不存在"
+ ],
+ "El modelo no terminó en {1} minutos": [
+  "The model didn’t finish in {1} minutes",
+  "模型未在 {1} 分钟内完成"
+ ],
+ "El modelo pasó de {1} GB de memoria y Brida lo paró": [
+  "The model went over {1} GB of memory and Brida stopped it",
+  "模型占用内存超过 {1} GB，Brida 已将其停止"
+ ],
+ "El modelo escribió más de {1} en el disco y Brida lo paró": [
+  "The model wrote more than {1} to disk and Brida stopped it",
+  "模型写入磁盘超过 {1}，Brida 已将其停止"
+ ],
+ "El modelo se cerró sin terminar": [
+  "The model closed without finishing",
+  "模型未完成即已关闭"
+ ],
+ "El modelo falló: {1}": [
+  "The model failed: {1}",
+  "模型运行失败：{1}"
+ ],
+ "El modelo devolvió un resultado que no es del tipo que declara": [
+  "The model returned a result that doesn’t match its declared type",
+  "模型返回的结果与声明的类型不符"
+ ],
+ "El modelo intentó devolver un archivo que no es suyo. Brida lo ha puesto en cuarentena": [
+  "The model tried to return a file that isn’t its own. Brida has quarantined it",
+  "模型试图返回不属于它的文件。Brida 已将其隔离"
+ ],
+ "La GPU no admite una parte de este modelo y se ha ejecutado en la CPU": [
+  "The GPU doesn’t support part of this model, so it ran on the CPU",
+  "GPU 不支持此模型的部分运算，已改用 CPU 运行"
+ ],
+ "Esa acción no está bien indicada": [
+  "That action isn’t well formed",
+  "该操作的参数不正确"
+ ],
+ "Esa orden de control del Mac no existe": [
+  "That Mac control order doesn’t exist",
+  "不存在该 Mac 控制命令"
+ ],
+ "Hay varias apps parecidas: {1}. Di cuál por su identificador.": [
+  "There are several similar apps: {1}. Say which one by its identifier.",
+  "有多个相似的应用：{1}。请用标识符指明其中一个。"
+ ],
+ "El Asistente ya está controlando una app. Termina esa sesión antes de abrir otra.": [
+  "The Assistant is already controlling an app. End that session before opening another.",
+  "助手已在控制一个应用。请先结束该会话，再打开新的会话。"
+ ],
+ "Brida tiene que estar abierta para controlar otra app: ahí ves lo que hace el Asistente y puedes pararlo": [
+  "Brida must be open to control another app: that is where you see what the Assistant does and can stop it",
+  "控制其他应用时必须打开 Brida：你可以在那里查看助手的操作并随时停止"
+ ],
+ "No hay ninguna sesión de control abierta": [
+  "There is no open control session",
+  "当前没有打开的控制会话"
+ ],
+ "La sesión de control ha terminado": [
+  "The control session has ended",
+  "控制会话已结束"
+ ],
+ "El control del Mac no ha respondido a tiempo": [
+  "Mac control didn’t respond in time",
+  "Mac 控制未及时响应"
+ ],
+ "El control del Mac ha fallado: {1}": [
+  "Mac control failed: {1}",
+  "Mac 控制失败：{1}"
+ ],
+ "Falta el componente que controla el Mac. Instálalo en Ajustes › Control del Mac.": [
+  "The component that controls the Mac is missing. Install it in Settings › Mac control.",
+  "缺少控制 Mac 的组件。请在“设置”›“Mac 控制”中安装。"
+ ],
+ "El componente de control no respeta los límites de la sesión, así que Brida no lo usa. Actualízalo.": [
+  "The control component doesn’t honor the session limits, so Brida won’t use it. Update it.",
+  "控制组件不遵守会话限制，因此 Brida 不会使用它。请更新该组件。"
+ ],
+ "Brida necesita dos permisos de macOS para controlar otras apps: el de controlarlas y el de Grabación de pantalla. Dáselo en Ajustes › Control del Mac.": [
+  "Brida needs two macOS permissions to control other apps: the one to control them, and Screen Recording. Grant it in Settings › Mac control.",
+  "Brida 需要两项 macOS 权限才能控制其他应用：控制权限和“屏幕录制”权限。请在“设置”›“Mac 控制”中授权。"
+ ],
+ "Falta decir qué app": [
+  "Say which app",
+  "请指定应用"
+ ],
+ "No hay ninguna app llamada «{1}» en este Mac": [
+  "There is no app called “{1}” on this Mac",
+  "这台 Mac 上没有名为“{1}”的应用"
+ ],
+ "«{1}» no se ha podido abrir": [
+  "“{1}” couldn’t be opened",
+  "无法打开“{1}”"
+ ],
+ "«{1}» no tiene ninguna ventana abierta": [
+  "“{1}” has no open window",
+  "“{1}”没有打开的窗口"
+ ],
+ "Esa ventana ya no está abierta": [
+  "That window is no longer open",
+  "该窗口已关闭"
+ ],
+ "Hay que mirar la ventana antes de actuar": [
+  "Look at the window before acting",
+  "请先查看窗口再操作"
+ ],
+ "Falta decir sobre qué control se actúa": [
+  "Say which control to act on",
+  "请指定要操作的控件"
+ ],
+ "Ese control no está en la última vista de la ventana. Vuelve a mirarla.": [
+  "That control isn’t in the last view of the window. Look again.",
+  "该控件不在最近一次窗口视图中。请重新查看。"
+ ],
+ "La ventana ha cambiado y ese control ya no es el mismo. Vuelve a mirarla.": [
+  "The window has changed and that control is no longer the same. Look again.",
+  "窗口已变化，该控件不再是原来的控件。请重新查看。"
+ ],
+ "Ese control está desactivado": [
+  "That control is disabled",
+  "该控件已停用"
+ ],
+ "Esa acción queda fuera de la sesión: solo se puede manejar «{1}»": [
+  "That action is outside the session: only “{1}” can be controlled",
+  "该操作超出会话范围：只能控制“{1}”"
+ ],
+ "Hay un aviso de seguridad de macOS abierto. Solo puede responderlo la persona.": [
+  "A macOS security prompt is open. Only the user can answer it.",
+  "macOS 安全提示已打开，只能由本人处理。"
+ ],
+ "«{1}» no admite esa acción en segundo plano, y Brida no te quita el ratón ni la ventana activa": [
+  "“{1}” doesn’t accept that action in the background, and Brida won’t take over your pointer or active window",
+  "“{1}”不支持在后台执行该操作，Brida 也不会占用你的指针或当前窗口"
+ ],
+ "{1}: esta acción necesita el permiso de la persona. Usa mac_actuar_con_permiso con permiso={2}.": [
+  "{1}: this action needs the user’s permission. Use mac_actuar_con_permiso with permiso={2}.",
+  "{1}：该操作需要用户许可。请使用 mac_actuar_con_permiso，参数 permiso={2}。"
+ ],
+ "Esa acción no es la que se aprobó, o la aprobación ha caducado": [
+  "That isn’t the action that was approved, or the approval has expired",
+  "该操作与已批准的操作不符，或批准已过期"
+ ],
+ "El Asistente no escribe contraseñas ni datos de tarjetas. Escríbelos tú en la app.": [
+  "The Assistant doesn’t type passwords or card details. Type them in the app yourself.",
+  "助手不会输入密码或银行卡信息。请你在应用中自行输入。"
+ ],
+ "Ese control no admite texto": [
+  "That control doesn’t take text",
+  "该控件不接受文本输入"
+ ],
+ "El Asistente no conoce esa acción": [
+  "The Assistant doesn’t know that action",
+  "助手不支持该操作"
+ ],
+ "El Asistente no abre «{1}» porque guarda contraseñas": [
+  "The Assistant doesn’t open “{1}” because it stores passwords",
+  "“{1}”保存密码，因此助手不会打开它"
+ ],
+ "El Asistente no maneja «{1}» porque ejecuta órdenes en el Mac": [
+  "The Assistant doesn’t control “{1}” because it runs commands on the Mac",
+  "“{1}”可在 Mac 上执行命令，因此助手不会控制它"
+ ],
+ "El Asistente no maneja las ventanas de Brida: para eso tiene sus propias operaciones": [
+  "The Assistant doesn’t control Brida’s own windows: it has its own operations for that",
+  "助手不会控制 Brida 自己的窗口：它有专门的操作"
+ ],
+ "Puede gastar dinero": [
+  "It may spend money",
+  "可能会产生花费"
+ ],
+ "Puede borrar algo": [
+  "It may delete something",
+  "可能会删除内容"
+ ],
+ "Puede enviar algo a otras personas": [
+  "It may send something to other people",
+  "可能会向他人发送内容"
+ ],
+ "Puede cambiar un ajuste o guardar un cambio": [
+  "It may change a setting or save a change",
+  "可能会更改设置或保存更改"
+ ],
+ "Puede confirmar lo que esté abierto en la ventana": [
+  "It may confirm whatever is open in the window",
+  "可能会确认窗口中当前的内容"
+ ],
+ "Es una página web, que puede enviar o cambiar algo en cuanto se pulsa o se escribe": [
+  "It is a web page, which may send or change something as soon as you press or type",
+  "这是网页，一旦点按或输入就可能发送或更改内容"
+ ],
+ "Brida no reconoce qué hace este control": [
+  "Brida doesn’t recognize what this control does",
+  "Brida 无法识别该控件的作用"
+ ],
+ "Pulsar «{1}»": [
+  "Press “{1}”",
+  "点按“{1}”"
+ ],
+ "Pulsar un control sin nombre": [
+  "Press a control with no name",
+  "点按一个没有名称的控件"
+ ],
+ "Escribir «{1}» en «{2}»": [
+  "Type “{1}” in “{2}”",
+  "在“{2}”中输入“{1}”"
+ ],
+ "Escribir «{1}»": [
+  "Type “{1}”",
+  "输入“{1}”"
+ ],
+ "Cambiar todo lo que hay en «{1}» por «{2}»": [
+  "Replace everything in “{1}” with “{2}”",
+  "将“{1}”中的全部内容替换为“{2}”"
+ ],
+ "Cambiar todo lo que hay en un campo por «{1}»": [
+  "Replace everything in a field with “{1}”",
+  "将某个输入框中的全部内容替换为“{1}”"
+ ],
+ "{1}. Ahora: «{2}»": [
+  "{1}. Now: “{2}”",
+  "{1}。当前：“{2}”"
+ ],
+ "Ahora hay escrito:": [
+  "This is what is written now:",
+  "当前已填写的内容："
+ ],
+ "«{1}»: «{2}» y {3} caracteres más que no caben aquí. Léelos en la app antes de aprobar.": [
+  "“{1}”: “{2}” and {3} more characters that don’t fit here. Read them in the app before approving.",
+  "“{1}”：“{2}”，另有 {3} 个字符无法在此显示。请在批准前到应用中查看。"
+ ],
+ "Hay {1} campos más con contenido que no caben aquí. Léelos en la app antes de aprobar.": [
+  "{1} more fields have content that doesn’t fit here. Read them in the app before you approve.",
+  "另有 {1} 个输入框的内容无法在此显示。请先在应用中查看再批准。"
+ ],
+ "«{1}»: tiene contenido, y Brida no lo muestra": [
+  "“{1}”: has content, and Brida doesn’t show it",
+  "“{1}”：已有内容，Brida 不会显示"
+ ],
+ "Campo sin nombre": [
+  "Unnamed field",
+  "未命名的输入框"
+ ],
+ "Brida no ve qué se va a enviar: míralo en la app antes de aprobar.": [
+  "Brida can’t see what will be sent: check it in the app before approving.",
+  "Brida 看不到将要发送的内容：请在批准前到应用中查看。"
+ ],
+ "La ventana tiene más de lo que Brida puede leer: revísala en la app antes de aprobar.": [
+  "The window has more than Brida can read: check it in the app before approving.",
+  "窗口内容超出 Brida 可读取的范围：请在批准前到应用中检查。"
+ ],
+ "activado": [
+  "on",
+  "已开启"
+ ],
+ "desactivado": [
+  "off",
+  "已关闭"
+ ],
+ "{1}, junto a «{2}»": [
+  "{1}, next to “{2}”",
+  "{1}（在“{2}”旁边）"
+ ],
+ "{1} (el {2} de {3} iguales)": [
+  "{1} ({2} of {3} alike)",
+  "{1}（相同控件中的第 {2} 个，共 {3} 个）"
+ ],
+ "Elegir «{1}» en «{2}»": [
+  "Choose “{1}” in “{2}”",
+  "在“{2}”中选择“{1}”"
+ ],
+ "Elegir «{1}»": [
+  "Choose “{1}”",
+  "选择“{1}”"
+ ],
+ "Pulsar la tecla «{1}» en «{2}»": [
+  "Press the “{1}” key in “{2}”",
+  "在“{2}”中按“{1}”键"
+ ],
+ "Pulsar la tecla «{1}»": [
+  "Press the “{1}” key",
+  "按“{1}”键"
+ ],
+ "Desplazar «{1}»": [
+  "Scroll “{1}”",
+  "滚动“{1}”"
+ ],
+ "Desplazar la ventana": [
+  "Scroll the window",
+  "滚动窗口"
+ ],
+ "Intro": [
+  "Return",
+  "回车"
+ ],
+ "Espacio": [
+  "Space",
+  "空格"
+ ],
+ "Borrar": [
+  "Delete",
+  "删除"
+ ],
+ "Tabulador": [
+  "Tab",
+  "制表"
+ ],
+ "Escape": [
+  "Esc",
+  "退出（Esc）"
+ ],
+ "Arriba": [
+  "Up",
+  "上"
+ ],
+ "Abajo": [
+  "Down",
+  "下"
+ ],
+ "Izquierda": [
+  "Left",
+  "左"
+ ],
+ "Derecha": [
+  "Right",
+  "右"
+ ],
+ "Inicio": [
+  "Home",
+  "行首（Home）"
+ ],
+ "Página arriba": [
+  "Page Up",
+  "向上翻页"
+ ],
+ "Página abajo": [
+  "Page Down",
+  "向下翻页"
+ ],
+ "lo enlaza un repositorio de la caché de Hugging Face": [
+  "a repository in the Hugging Face cache links to it",
+  "Hugging Face 缓存中的某个仓库正在链接它"
+ ],
+ "no se ha podido comprobar qué repositorios lo usan: {1}": [
+  "couldn’t check which repositories use it: {1}",
+  "无法确认哪些仓库在使用它：{1}"
+ ],
+ "el Estudio usa archivos de la versión anterior: no se borra": [
+  "the Studio uses files from the previous version, so it is kept",
+  "工作室正在使用旧版本的文件，因此予以保留"
+ ],
+ "ningún modelo lo usa; si es copia de otro archivo, liberará menos": [
+  "no model uses it; if it is a copy of another file, it will free less",
+  "没有模型使用它；如果它是另一个文件的副本，释放的空间会更少"
+ ],
+ "ningún modelo lo usa ya (era de {1}); si es copia de otro archivo, liberará menos": [
+  "no model uses it anymore (it belonged to {1}); if it is a copy of another file, it will free less",
+  "已没有模型使用它（原属于 {1}）；如果它是另一个文件的副本，释放的空间会更少"
+ ],
+ "ha vuelto a su sitio, pero le falta {1}: restaura también lo que se limpió después o descárgalo otra vez": [
+  "it is back in place, but {1} is missing: restore what was cleaned up afterwards too, or download it again",
+  "已恢复到原位，但缺少 {1}：请同时恢复之后清理的内容，或重新下载"
+ ],
+ "comparte archivos con {1}: moverlo rompería al otro": [
+  "it shares files with {1}: moving it would break the other one",
+  "它与{1}共用文件：移动它会损坏另一方"
+ ],
+ "modelo «{1}»": [
+  "model “{1}”",
+  "模型“{1}”"
+ ],
+ "el repo {1}": [
+  "the {1} repository",
+  "仓库 {1}"
+ ],
+ "otra revisión u otro archivo del repo": [
+  "another revision or file of the repository",
+  "该仓库的其他修订版本或文件"
+ ],
+ "otro enlace duro del mismo archivo": [
+  "another hard link to the same file",
+  "同一文件的另一个硬链接"
+ ],
+ "la biblioteca de imagen": [
+  "the image library",
+  "图像库"
+ ],
+ "algo que no se ha podido comprobar": [
+  "something that couldn’t be checked",
+  "无法确认的内容"
+ ],
+ "{1} no está instalado. Instálalo desde Motores para usarlo.": [
+  "{1} isn’t installed. Install it from Engines to use it.",
+  "{1} 尚未安装。请在“引擎”中安装后使用。"
+ ],
+ "Motor desinstalado": [
+  "Engine uninstalled",
+  "引擎已卸载"
+ ],
+ "se liberaron {1}": [
+  "{1} freed",
+  "已释放 {1}"
+ ],
+ "Algo ha cambiado desde que lo revisaste. Comprueba otra vez lo que se va a borrar y confírmalo.": [
+  "Something changed since you reviewed it. Check again what will be deleted and confirm it.",
+  "自你查看后内容已发生变化。请重新核对将删除的内容并确认。"
+ ],
+ "{1} no está esperando a desinstalarse": [
+  "{1} isn’t waiting to be uninstalled",
+  "{1} 没有等待卸载"
+ ],
+ "la última": [
+  "latest",
+  "最新版本"
+ ],
+ "esas conversaciones guardadas ya no están": [
+  "those saved conversations are gone",
+  "这些已保存的对话已不存在"
+ ],
+ "el límite es «auto» o un número entero de GiB": [
+  "the limit is “auto” or a whole number of GiB",
+  "限制应为“auto”或整数 GiB"
+ ],
+ "motor que no usas": [
+  "engine you don’t use",
+  "你不使用的引擎"
+ ],
+ "motor del que no consta ningún uso": [
+  "engine with no recorded use",
+  "没有使用记录的引擎"
+ ],
+ "Los modelos y los ajustes se quedan. Podrás instalarlo otra vez.": [
+  "Your models and settings stay. You can install it again.",
+  "模型和设置会保留。你可以重新安装它。"
+ ],
+ "Seguirán con otro motor: {1}.": [
+  "They will continue with another engine: {1}.",
+  "将改用其他引擎：{1}。"
+ ],
+ "Hasta que lo instales otra vez no podrás usar {1}.": [
+  "Until you install it again you can’t use {1}.",
+  "重新安装之前，无法使用 {1}。"
+ ],
+ "versiones que ya no se usan: {1}": [
+  "versions no longer in use: {1}",
+  "不再使用的版本：{1}"
+ ],
+ "No podrás volver a esa versión si la de ahora falla.": [
+  "You won’t be able to go back to it if the current version fails.",
+  "如果当前版本出现问题，将无法恢复到该版本。"
+ ],
+ "se está usando ahora": [
+  "it is in use right now",
+  "正在使用中"
+ ],
+ "Archivos de instalación de los motores": [
+  "Engine installation files",
+  "引擎安装文件"
+ ],
+ "paquetes que se descargaron para instalarlos": [
+  "packages downloaded to install them",
+  "为安装引擎而下载的软件包"
+ ],
+ "Los motores siguen igual. La próxima actualización tardará algo más.": [
+  "The engines stay the same. The next update will take a little longer.",
+  "引擎保持不变。下次更新会稍慢一些。"
+ ],
+ "un motor los está usando ahora": [
+  "an engine is using them right now",
+  "某个引擎正在使用它们"
+ ],
+ "conversaciones que guarda {1} para responder antes": [
+  "conversations {1} saves to answer sooner",
+  "{1} 为加快回复而保存的对话"
+ ],
+ "conversaciones de un modelo que ya no tienes ({1})": [
+  "conversations of a model you no longer have ({1})",
+  "你已没有的模型的对话（{1}）"
+ ],
+ "conversaciones que {1} ya no usa: son de otra versión o de otro motor": [
+  "conversations {1} no longer uses: they are from another version or engine",
+  "{1} 不再使用的对话：来自其他版本或其他引擎"
+ ],
+ "Nada: tus chats no se borran y ningún modelo las lee ya. Brida las quita sola pasado un tiempo o si falta sitio.": [
+  "Nothing: your chats are not deleted and no model reads these any more. Brida removes them by itself after a while or when space runs short.",
+  "无影响：你的聊天不会被删除，也没有模型再读取这些内容。一段时间后或空间不足时，Brida 会自动清除。"
+ ],
+ "conversaciones de {1} que Brida no sabe de quién son: pueden ser de otro programa": [
+  "{1} conversations Brida cannot place: they may belong to another app",
+  "Brida 无法确定归属的 {1} 对话：可能属于其他程序"
+ ],
+ "Si otro programa las usa, su próxima respuesta tardará más. Brida no las quita sola.": [
+  "If another app uses them, its next answer will take longer. Brida does not remove them by itself.",
+  "如果其他程序在使用它们，其下一次回复会更慢。Brida 不会自动清除。"
+ ],
+ "Tus chats no se borran. La próxima respuesta de cada uno tardará más, porque se vuelve a leer entero.": [
+  "Your chats aren’t deleted. The next answer in each one will take longer, because it is read again from the start.",
+  "你的聊天不会被删除。每个聊天的下一次回复会更慢，因为需要重新读取全部内容。"
+ ],
+ "Nada: ningún modelo lo usa.": [
+  "Nothing: no model uses it.",
+  "无影响：没有模型使用它。"
+ ],
+ "La versión anterior del modelo; la de ahora se queda.": [
+  "The model’s previous version; the current one stays.",
+  "模型的旧版本；当前版本会保留。"
+ ],
+ "Nada: está vacía.": [
+  "Nothing: it is empty.",
+  "无影响：该文件夹为空。"
+ ],
+ "Nada: ningún modelo de Ollama las usa.": [
+  "Nothing: no Ollama model uses them.",
+  "无影响：没有 Ollama 模型使用它们。"
+ ],
+ "Lo ya descargado: si la retomas, empieza de cero.": [
+  "What was already downloaded: if you resume it, it starts over.",
+  "已下载的部分：如果继续下载，将从头开始。"
+ ],
+ "Puede usarla otro programa. Compruébalo antes de borrarla.": [
+  "Another program may use it. Check before deleting it.",
+  "其他程序可能正在使用它。删除前请确认。"
+ ],
+ "Nada: queda la otra copia, que es idéntica.": [
+  "Nothing: the other copy, which is identical, stays.",
+  "无影响：另一份相同的副本会保留。"
+ ],
+ "El modelo deja de estar en Brida.": [
+  "The model is no longer in Brida.",
+  "该模型将不再出现在 Brida 中。"
+ ],
+ "la nombra el catálogo, un servicio o una configuración": [
+  "the catalog, a service or a setting names it",
+  "目录、服务或某项设置正在引用它"
+ ],
+ "la usa {1}": [
+  "{1} uses it",
+  "{1} 正在使用它"
+ ],
+ "no dio tiempo; vuelve a limpiar para seguir": [
+  "there wasn’t enough time; clean up again to continue",
+  "时间不足，请再次清理以继续"
+ ],
+ "es la única copia que queda": [
+  "it’s the only copy left",
+  "这是仅剩的副本"
+ ],
+ "es la copia que abre el Estudio": [
+  "it’s the copy the Studio opens",
+  "这是工作室打开的副本"
+ ],
+ "no se ha podido mirar qué hay en {1}: no responde": [
+  "{1} isn’t responding, so it couldn’t be checked",
+  "{1} 没有响应，无法查看其中的内容"
+ ],
+ "El disco no responde y no se ha podido revisar cuánto ocupa todo.": [
+  "The disk isn’t responding, so the space in use couldn’t be checked.",
+  "磁盘没有响应，无法检查占用的空间。"
+ ],
+ "no se ha podido leer toda la configuración de {1}": [
+  "not all settings in {1} could be read",
+  "无法完整读取 {1} 中的配置"
+ ],
+ "otra carpeta que comparte el archivo": [
+  "another folder that shares the file",
+  "共享该文件的另一个文件夹"
+ ],
+ "un motor de Brida": [
+  "a Brida engine",
+  "Brida 的引擎"
+ ],
+ "la tiene abierta un proceso": [
+  "a process has it open",
+  "有进程正在打开它"
+ ],
+ "no lo dio de alta el gestor": [
+  "Brida didn’t add it",
+  "它不是由 Brida 添加的"
+ ],
+ "tiene servicio dedicado: retíralo antes desde su ajuste": [
+  "it has its own service: remove that first from its settings",
+  "它有专用服务：请先在设置中移除该服务"
+ ],
+ "sus pesos los nombra otra entrada": [
+  "another model uses its weights",
+  "其他模型正在使用它的权重"
+ ],
+ "sin peticiones en {1} días y sin cargar": [
+  "no requests in {1} days and not loaded",
+  "{1} 天内没有请求，也未加载"
+ ],
+ "revisión anterior de {1} tras una actualización": [
+  "previous revision of {1} after an update",
+  "{1} 更新前的旧修订版"
+ ],
+ "mismo contenido que {1}": [
+  "same content as {1}",
+  "与 {1} 内容相同"
+ ],
+ "fuera de {1}/AI o una carpeta de primer nivel": [
+  "outside {1}/AI or a top-level folder",
+  "位于 {1}/AI 之外，或是顶层文件夹"
+ ],
+ "ya no existe": [
+  "it no longer exists",
+  "已不存在"
+ ],
+ "archivo o carpeta de control (oculto): no se toca": [
+  "control file or folder (hidden): not touched",
+  "控制文件或文件夹（隐藏）：不作改动"
+ ],
+ "puede usarlo otro programa: solo se borra si lo pides expresamente": [
+  "another program may use it: it is only deleted if you ask for it expressly",
+  "其他程序可能在使用它：只有在你明确要求时才会删除"
+ ],
+ "es de una descarga que está en curso, en espera o en pausa": [
+  "it belongs to a download that is in progress, queued or paused",
+  "它属于正在进行、排队或暂停的下载"
+ ],
+ "no cumple las condiciones": [
+  "it doesn’t meet the conditions",
+  "不符合条件"
+ ],
+ "cambió desde la última lectura del disco": [
+  "it changed since the last time the disk was read",
+  "自上次读取磁盘后已发生变化"
+ ],
+ "no se pudo ({1})": [
+  "it couldn’t be done ({1})",
+  "无法完成（{1}）"
+ ],
+ "no lo nombra ningún modelo ni ajuste conocido": [
+  "no known model or setting names it",
+  "没有已知的模型或设置引用它"
+ ],
+ "descarga sin terminar": [
+  "unfinished download",
+  "未完成的下载"
+ ],
+ "carpeta vacía": [
+  "empty folder",
+  "空文件夹"
+ ],
+ "capa de Ollama que no cita ningún manifiesto": [
+  "Ollama layer that no manifest lists",
+  "没有清单引用的 Ollama 层"
+ ],
+ "revisiones que ya no usa nadie": [
+  "revisions nobody uses any more",
+  "已无人使用的修订版"
+ ],
+ "Desinstalar {1} libera {2}.": [
+  "Uninstalling {1} frees {2}.",
+  "卸载 {1} 可释放 {2}。"
+ ],
+ "{1} seguirá con {2}.": [
+  "{1} will continue with {2}.",
+  "{1} 将改用 {2}。"
+ ],
+ "{1} no funcionará hasta que lo instales otra vez.": [
+  "{1} won’t work until you install it again.",
+  "在重新安装之前，{1} 将无法运行。"
+ ],
+ "Ningún otro motor instalado sirve para: {1}.": [
+  "No other installed engine can handle: {1}.",
+  "没有其他已安装的引擎支持：{1}。"
+ ],
+ "En su carpeta se queda lo que no puso Brida: {1}.": [
+  "What Brida didn’t put in its folder stays: {1}.",
+  "其文件夹中不是由 Brida 放入的内容会保留：{1}。"
+ ],
+ "Los borrados se confirman en Brida: ábrela en {1}.": [
+  "Deletions are confirmed in Brida: open it at {1}.",
+  "删除操作需在 Brida 中确认：请打开{1}。"
+ ],
+ "Motores": [
+  "Engines",
+  "“引擎”"
+ ],
+ "Almacenamiento": [
+  "Storage",
+  "“存储”"
+ ],
+ "No hay nada que liberar.": [
+  "There is nothing to free.",
+  "没有可释放的内容。"
+ ],
+ "Para ver qué pasa al liberar varias a la vez: modelos-control liberar-espacio <número> [<número>…]": [
+  "To see what happens when you free several at once: modelos-control liberar-espacio <number> [<number>…]",
+  "查看同时释放多项的结果：modelos-control liberar-espacio <编号> [<编号>…]"
+ ],
+ "Usa los números de la lista.": [
+  "Use the numbers on the list.",
+  "请使用列表中的编号。"
+ ],
+ "Es el portapapeles compartido entre tus dispositivos de macOS: guarda una copia de lo que copias. Copia un texto corto y espera unos minutos; si no baja, cierra la sesión y vuelve a entrar.": [
+  "It is macOS’s clipboard shared between your devices: it keeps a copy of what you copy. Copy a short text and wait a few minutes; if it doesn’t go down, log out and back in.",
+  "这是 macOS 在你的设备之间共享的剪贴板：它会保留你所复制内容的副本。复制一小段文字并等待几分钟；如果没有减少，请注销后重新登录。"
+ ],
+ "Son conversaciones de {1}, que está en marcha. Al apagarlo se recupera el espacio.": [
+  "These are conversations of {1}, which is running. Turning it off gets the space back.",
+  "这些是正在运行的 {1} 的对话。将其关闭即可收回空间。"
+ ],
+ "Cierra {1} y vuelve a abrirlo: macOS recupera el espacio al cerrarlo.": [
+  "Quit {1} and open it again: macOS gets the space back when it closes.",
+  "退出 {1} 后重新打开：关闭时 macOS 会收回这部分空间。"
+ ],
+ "Es una parte de macOS. Reinicia el Mac cuando te venga bien: al apagarse devuelve el espacio.": [
+  "It is part of macOS. Restart the Mac when it suits you: the space comes back when it shuts down.",
+  "它是 macOS 的一部分。请在方便时重启 Mac：关机时会释放空间。"
+ ],
+ "La descarga vuelve a avanzar.": [
+  "The download is moving again.",
+  "下载重新开始推进。"
+ ],
+ "La descarga avanza o espera su turno.": [
+  "The download is moving or waiting its turn.",
+  "下载正在推进或等待轮到它。"
+ ],
+ "El servicio está en marcha y responde.": [
+  "The service is running and responding.",
+  "服务正在运行并能响应。"
+ ],
+ "El gestor de modelos está en marcha.": [
+  "The model manager is running.",
+  "模型管理器正在运行。"
+ ],
+ "El modelo ya no ocupa memoria.": [
+  "The model no longer takes up memory.",
+  "该模型不再占用内存。"
+ ],
+ "El disco está conectado y es el que elegiste.": [
+  "The drive is connected and it is the one you chose.",
+  "磁盘已连接，并且是你选择的那个。"
+ ],
+ "El archivo dañado se ha apartado y lo demás se lee bien.": [
+  "The damaged file is set aside and everything else reads fine.",
+  "损坏的文件已移开，其余内容可以正常读取。"
+ ],
+ "Los permisos del archivo son los correctos.": [
+  "The file’s permissions are correct.",
+  "文件权限正确。"
+ ],
+ "El modelo usa el motor nuevo.": [
+  "The model uses the new engine.",
+  "模型使用新的引擎。"
+ ],
+ "La descarga está en «{1}».": [
+  "The download is “{1}”.",
+  "下载状态为“{1}”。"
+ ],
+ "La descarga está en «{1}» y vuelve a avanzar.": [
+  "The download is “{1}” and moving again.",
+  "下载状态为“{1}”，并重新开始推进。"
+ ],
+ "La descarga está en «{1}» y no avanza.": [
+  "The download is “{1}” and isn’t moving.",
+  "下载状态为“{1}”，没有推进。"
+ ],
+ "El servicio está parado.": [
+  "The service is stopped.",
+  "服务已停止。"
+ ],
+ "El servicio sigue en marcha.": [
+  "The service is still running.",
+  "服务仍在运行。"
+ ],
+ "El servicio no ha arrancado.": [
+  "The service didn’t start.",
+  "服务未能启动。"
+ ],
+ "El servicio está en marcha, pero no responde.": [
+  "The service is running but not responding.",
+  "服务正在运行，但没有响应。"
+ ],
+ "El gestor de modelos está parado.": [
+  "The model manager is stopped.",
+  "模型管理器已停止。"
+ ],
+ "El gestor de modelos sigue en marcha.": [
+  "The model manager is still running.",
+  "模型管理器仍在运行。"
+ ],
+ "El gestor de modelos no ha arrancado.": [
+  "The model manager didn’t start.",
+  "模型管理器未能启动。"
+ ],
+ "{1} vuelve a estar en memoria.": [
+  "{1} is back in memory.",
+  "{1} 已重新载入内存。"
+ ],
+ "{1} sigue en memoria.": [
+  "{1} is still in memory.",
+  "{1} 仍在内存中。"
+ ],
+ "{1} ya no ocupa memoria.": [
+  "{1} no longer takes up memory.",
+  "{1} 不再占用内存。"
+ ],
+ "El disco está conectado.": [
+  "The drive is connected.",
+  "磁盘已连接。"
+ ],
+ "El disco sigue sin conectar.": [
+  "The drive still isn’t connected.",
+  "磁盘仍未连接。"
+ ],
+ "El disco ya no está conectado.": [
+  "The drive is no longer connected.",
+  "磁盘已断开连接。"
+ ],
+ "El archivo sigue sin poder leerse.": [
+  "The file still can’t be read.",
+  "该文件仍无法读取。"
+ ],
+ "El archivo ha vuelto a su sitio, dañado como estaba.": [
+  "The file is back in place, damaged as it was.",
+  "该文件已放回原处，仍为损坏状态。"
+ ],
+ "El archivo no ha vuelto a su sitio.": [
+  "The file didn’t go back in place.",
+  "该文件未能放回原处。"
+ ],
+ "Los permisos del archivo son {1} y deberían ser {2}.": [
+  "The file’s permissions are {1} and should be {2}.",
+  "文件权限为 {1}，应为 {2}。"
+ ],
+ "El archivo no está.": [
+  "The file is missing.",
+  "文件不存在。"
+ ],
+ "El modelo usa {1}.": [
+  "The model uses {1}.",
+  "模型使用 {1}。"
+ ],
+ "El modelo usa {1} y debería usar {2}.": [
+  "The model uses {1} and should use {2}.",
+  "模型使用 {1}，应使用 {2}。"
+ ],
+ "ningún motor": [
+  "no engine",
+  "无引擎"
+ ],
+ "«Acceso almacenamiento» ya es el de esta versión de Brida.": [
+  "“Acceso almacenamiento” is now the one from this version of Brida.",
+  "“Acceso almacenamiento”现在是此版本 Brida 附带的程序。"
+ ],
+ "Brida no sabe comprobar esta reparación.": [
+  "Brida can’t check this repair.",
+  "Brida 无法检查此项修复。"
+ ],
+ "No se ha podido comprobar el resultado.": [
+  "The result couldn’t be checked.",
+  "无法检查结果。"
+ ],
+ "No se ha podido confirmar la reparación. {1}": [
+  "The repair couldn’t be confirmed. {1}",
+  "无法确认修复结果。{1}"
+ ],
+ "Se ha deshecho, pero no se ha podido confirmar. {1}": [
+  "It was undone, but that couldn’t be confirmed. {1}",
+  "已撤销，但无法确认。{1}"
+ ],
+ "Falta decir qué mejora y de qué modelo.": [
+  "Say which improvement and which model.",
+  "请指定改进项目和模型。"
+ ],
+ "Ese modelo ya no está en Brida.": [
+  "That model is no longer in Brida.",
+  "该模型已不在 Brida 中。"
+ ],
+ "Esa mejora no está activada.": [
+  "That improvement isn’t turned on.",
+  "该改进尚未启用。"
+ ],
+ "El modelo ya la está usando.": [
+  "The model is already using it.",
+  "模型已在使用它。"
+ ],
+ "Brida solo sabe activar esta mejora con el motor llama.cpp.": [
+  "Brida can only turn on this improvement with the llama.cpp engine.",
+  "Brida 目前只能在 llama.cpp 引擎上启用此改进。"
+ ],
+ "Ya hay otro cambio en marcha en este modelo. Espera a que termine.": [
+  "Another change to this model is already under way. Wait for it to finish.",
+  "该模型正在进行另一项更改，请等待其完成。"
+ ],
+ "No se pudo consultar el repositorio del modelo. Comprueba la conexión y vuelve a intentarlo.": [
+  "The model’s repository couldn’t be reached. Check your connection and try again.",
+  "无法访问模型的仓库。请检查网络连接后重试。"
+ ],
+ "El repositorio del modelo ya no publica ese archivo.": [
+  "The model’s repository no longer publishes that file.",
+  "模型的仓库已不再发布该文件。"
+ ],
+ "Esa pieza no está en este Mac: hay que descargarla.": [
+  "That file isn’t on this Mac: it has to be downloaded.",
+  "该文件不在这台 Mac 上，需要下载。"
+ ],
+ "El modelo ha cambiado desde que lo miraste. Vuelve a intentarlo.": [
+  "The model has changed since you looked. Try again.",
+  "自你查看后模型已更改，请重试。"
+ ],
+ "Brida prueba el modelo sin la mejora y con ella. Si no funciona, se queda como estaba.": [
+  "Brida tests the model without the improvement and with it. If it doesn’t work, nothing changes.",
+  "Brida 会分别测试模型在启用前后的表现。如果无法正常工作，则保持原样。"
+ ],
+ "Puedes quitarla cuando quieras.": [
+  "You can remove it whenever you like.",
+  "你可以随时将其移除。"
+ ],
+ "El modelo vuelve a funcionar como antes. El archivo se queda en el disco.": [
+  "The model goes back to how it was. The file stays on the disk.",
+  "模型将恢复原来的运行方式。文件会保留在磁盘上。"
+ ],
+ "Midiendo el modelo como está…": [
+  "Measuring the model as it is…",
+  "正在测量模型的当前表现…"
+ ],
+ "Probando el modelo con la mejora…": [
+  "Testing the model with the improvement…",
+  "正在测试启用改进后的模型…"
+ ],
+ "Se activará sola cuando ningún modelo esté respondiendo y haya memoria para probarla.": [
+  "It will turn on automatically once no model is answering and there is memory to test it.",
+  "当没有模型在响应且有足够内存进行测试时，它会自动启用。"
+ ],
+ "El modelo no ha funcionado con esta mejora, así que se queda como estaba.": [
+  "The model didn’t work with this improvement, so it stays as it was.",
+  "模型在启用此改进后无法正常工作，因此保持原样。"
+ ],
+ "Con este archivo el modelo no reconoce las imágenes, así que se queda como estaba.": [
+  "With this file the model doesn’t recognize images, so it stays as it was.",
+  "使用此文件时模型无法识别图像，因此保持原样。"
+ ],
+ "Mejora activada.": [
+  "Improvement turned on.",
+  "改进已启用。"
+ ],
+ "Mejora activada. Brida aún no ha terminado de aplicarla: se notará en unos minutos.": [
+  "Improvement turned on. Brida hasn’t finished applying it: you will notice in a few minutes.",
+  "改进已启用。Brida 尚未完成应用：几分钟后生效。"
+ ],
+ "Mejora quitada. Brida aún no ha terminado de aplicarlo: se notará en unos minutos.": [
+  "Improvement removed. Brida hasn’t finished applying it: you will notice in a few minutes.",
+  "改进已移除。Brida 尚未完成应用：几分钟后生效。"
+ ],
+ "Este modelo tiene una mejora a medias. Espera a que termine o quítala, y vuelve a actualizar.": [
+  "This model has an improvement under way. Wait for it to finish or remove it, then update again.",
+  "该模型有一项改进正在进行。请等待其完成或将其移除，然后重新更新。"
+ ],
+ "La versión nueva no trae «{1}»: esa mejora se quitará al actualizar.": [
+  "The new version doesn’t include “{1}”: that improvement will be removed when updating.",
+  "新版本不包含“{1}”：更新时将移除该改进。"
+ ],
+ "Ya no se activará.": [
+  "It will no longer turn on.",
+  "已取消启用。"
+ ],
+ "Mejora quitada. El modelo funciona como antes.": [
+  "Improvement removed. The model works as before.",
+  "改进已移除。模型恢复原来的运行方式。"
+ ],
+ "Mejora quitada. El modelo está respondiendo: se notará la próxima vez que se cargue.": [
+  "Improvement removed. The model is answering: you will notice next time it loads.",
+  "改进已移除。模型正在响应：下次加载时生效。"
+ ],
+ "El cambio se interrumpió y el modelo se queda como estaba. Vuelve a intentarlo.": [
+  "The change was interrupted and the model stays as it was. Try again.",
+  "更改已中断，模型保持原样，请重试。"
+ ],
+ "La prueba ya ha empezado: espera a que termine.": [
+  "The test has already started: wait for it to finish.",
+  "测试已开始，请等待其完成。"
+ ],
+ "La búsqueda en Internet está apagada. Se enciende con «Internet», en el cuadro del chat.": [
+  "Web search is off. Turn it on with “Internet” in the chat box.",
+  "网络搜索已关闭。可在聊天输入框中打开“联网”。"
+ ],
+ "Antes de buscar en Internet hay que aceptar qué se envía y a quién.": [
+  "Before searching the web you have to accept what is sent and to whom.",
+  "搜索网络之前，需要先同意发送的内容和接收方。"
+ ],
+ "Esa búsqueda no está bien indicada.": [
+  "That search isn’t well formed.",
+  "该搜索的参数不正确。"
+ ],
+ "Exa no responde. Comprueba la conexión a Internet.": [
+  "Exa isn’t responding. Check your Internet connection.",
+  "Exa 没有响应。请检查网络连接。"
+ ],
+ "Exa ha llegado a su límite de búsquedas gratuitas. Vuelve a intentarlo dentro de un rato.": [
+  "Exa has reached its free search limit. Try again in a while.",
+  "Exa 已达到免费搜索上限。请稍后再试。"
+ ],
+ "Exa ha contestado algo que Brida no entiende.": [
+  "Exa answered something Brida can’t read.",
+  "Exa 返回了 Brida 无法识别的内容。"
+ ],
+ "música": [
+  "music",
+  "音乐"
+ ],
+ "3D": [
+  "3D",
+  "3D"
+ ],
+ "embeddings": [
+  "embeddings",
+  "嵌入"
+ ],
+ "código": [
+  "code",
+  "代码"
+ ],
+ "multimodal": [
+  "multimodal",
+  "多模态"
+ ],
+ "Lo usa {1}.": [
+  "Used by {1}.",
+  "用途：{1}。"
+ ],
+ "Sus archivos están completos; falta {1}.": [
+  "Its files are complete; still missing: {1}.",
+  "其文件已完整；还缺少 {1}。"
+ ],
+ "Le faltan archivos: se descarga solo lo que Brida usa de él.": [
+  "Some of its files are missing: only what Brida uses from it is downloaded.",
+  "缺少部分文件：只会下载 Brida 用到的部分。"
+ ],
+ "Para oírte sin pasar por el dictado y contestar por sí mismo necesita además {1} ({2}). Mientras tanto contesta tu modelo de siempre.": [
+  "To hear you without dictation and answer on its own, it also needs {1} ({2}). Until then, your usual model answers.",
+  "若要不经听写直接听懂你并自行回答，还需要 {1}（{2}）。在此之前，由你平时使用的模型回答。"
+ ],
+ "Brida da por sobrante «{1}», pero algo lo está usando. No lo borres; sigue mirándolo.": [
+  "Brida lists “{1}” as leftover, but something is using it. Don’t delete it; it keeps checking.",
+  "Brida 将“{1}”视为多余内容，但它正在被使用。请勿删除；Brida 会继续检查。"
+ ],
+ "Brida no enseña bien cuánta memoria ocupará «{1}» al contestar. Sigue mirándolo.": [
+  "Brida isn’t showing correctly how much memory “{1}” will use when answering. It keeps checking.",
+  "Brida 未能正确显示“{1}”回答时将占用多少内存。它会继续检查。"
+ ],
+ "Se apagará {1}: en reposo ocupa {2}, pero al contestar puede llegar a {3}. Cuando se vuelva a usar tendrá que cargarse otra vez y releer la conversación desde el principio.": [
+  "{1} will be turned off: it uses {2} while idle, but can reach {3} when answering. Next time it’s used, it will have to load again and reread the conversation from the start.",
+  "将关闭 {1}：空闲时占用 {2}，但回答时可能达到 {3}。下次使用时，它需要重新加载并从头重新读取对话。"
+ ],
+ "el Asistente, para hablar contigo de viva voz": [
+  "the Assistant, to talk with you out loud",
+  "助手，用于与你语音交谈"
+ ],
+ "la conversación por voz": [
+  "voice conversation",
+  "语音对话"
+ ],
+ "la lectura en voz alta": [
+  "reading aloud",
+  "朗读"
+ ],
+ "el dictado": [
+  "dictation",
+  "听写"
+ ],
+ "la descripción de imágenes": [
+  "image description",
+  "图片描述"
+ ],
+ "la búsqueda por significado": [
+  "semantic search",
+  "语义搜索"
+ ],
+ "{1}, un motor de Brida": [
+  "{1}, a Brida engine",
+  "{1}（Brida 的引擎）"
+ ],
+ "Modelo con la arquitectura {1}, que Brida no reconoce": [
+  "Model with the {1} architecture, which Brida doesn’t recognize",
+  "架构为 {1} 的模型，Brida 无法识别"
+ ],
+ "Archivos de un modelo que no dice para qué sirve": [
+  "Files from a model that doesn’t say what it’s for",
+  "未说明用途的模型文件"
+ ],
+ "Carpeta que no ha creado Brida": [
+  "Folder Brida didn’t create",
+  "并非由 Brida 创建的文件夹"
+ ]
+}

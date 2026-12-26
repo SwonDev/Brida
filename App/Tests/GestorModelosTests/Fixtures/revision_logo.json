@@ -1,0 +1,19 @@
+{
+ "version_contrato": 1,
+ "estado": "ok",
+ "error": null,
+ "ruta": "publico/logo.png",
+ "antes": null,
+ "tipo": "cambiado",
+ "clase": "binario",
+ "mas": 0,
+ "menos": 0,
+ "avisos": [],
+ "antes_en": "/tmp/estado/agentes/miradas/vistas/070316c4a344e2002d3df83f1af57a526b1b961f.png",
+ "antes_tamano": 1133,
+ "ahora_en": "/tmp/estado/agentes/miradas/vistas/5f62f7407e96d701eb2b3b337eaeb6053a367dba.png",
+ "ahora_tamano": 1131,
+ "carpeta": "/tmp/tienda",
+ "con_git": true,
+ "repositorios_dentro": []
+}

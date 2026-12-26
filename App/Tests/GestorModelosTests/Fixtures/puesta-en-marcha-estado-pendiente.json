@@ -1,0 +1,58 @@
+{
+ "version_contrato": 1,
+ "error": null,
+ "capacidades": [
+  {
+   "id": "tts",
+   "candidato": "voz-mini",
+   "modelo": "Voz-Mini",
+   "motor": "mlx-audio",
+   "estado": "esperando_usuario",
+   "motivo": "pausada",
+   "detalle": "pausada; los tramos descargados se conservan",
+   "memoria": null,
+   "en_pausa": [
+    "10b63aeb"
+   ],
+   "total_bytes": 520,
+   "hechos_bytes": 0,
+   "resultado": null
+  },
+  {
+   "id": "stt",
+   "candidato": "dictado-mini",
+   "modelo": "Dictado-Mini",
+   "motor": "mlx-audio",
+   "estado": "lista",
+   "motivo": null,
+   "detalle": null,
+   "memoria": null,
+   "en_pausa": [],
+   "total_bytes": 300,
+   "hechos_bytes": 300,
+   "resultado": {
+    "candidato": "dictado-mini",
+    "ruta": "/salida.wav",
+    "tipo": "audio_voz"
+   }
+  },
+  {
+   "id": "musica",
+   "candidato": "letra-mini",
+   "modelo": "Letra-Mini",
+   "motor": "mlx-audio",
+   "estado": "esperando_usuario",
+   "motivo": "memoria",
+   "detalle": "poca memoria",
+   "memoria": {
+    "necesita_gib": 12.0,
+    "hay_gib": 7.5
+   },
+   "en_pausa": [],
+   "total_bytes": 760,
+   "hechos_bytes": 760,
+   "resultado": null
+  }
+ ],
+ "estado": "pendiente"
+}
