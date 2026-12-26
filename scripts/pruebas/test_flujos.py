@@ -37,6 +37,17 @@ class Flujos(unittest.TestCase):
             with self.subTest(flujo=flujo.name):
                 self.assertEqual(defectos(flujo.read_text(encoding="utf-8")), [])
 
+    def test_los_guiones_que_llama_existen(self):
+        """En el repositorio público faltan los que solo sirven a quien mantiene el proyecto."""
+        raiz = FLUJOS[0].resolve().parents[2]
+        for flujo in FLUJOS:
+            texto = flujo.read_text(encoding="utf-8")
+            guiones = set(re.findall(r"\b(?:App|backend|scripts)/[\w./-]+\.(?:py|sh|swift)\b", texto))
+            for lista in re.findall(r"for prueba in ([\w ]+); do", texto):
+                guiones |= {f"scripts/pruebas/test_{nombre}.py" for nombre in lista.split()}
+            with self.subTest(flujo=flujo.name):
+                self.assertEqual(sorted(g for g in guiones if not (raiz / g).is_file()), [])
+
     def test_cada_descuido_se_detecta(self):
         bueno = FLUJOS[0].read_text(encoding="utf-8")
         for antes, despues in (

@@ -4,6 +4,12 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [Sin publicar]
+
+### Corregido
+
+- El espacio libre del disco interno dice también cuánto ocupa macOS que soltaría si hiciera falta: es lo que el Finder cuenta de más.
+
 ## [0.1.2] - 2026-12-26
 
 Hablar con el Asistente, más claro.

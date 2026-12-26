@@ -343,6 +343,7 @@ struct AlmacenamientoAjustesVista: View {
             case let .montado(volumen):
                 FilaClaveValor(TextosZona02c.t("almacenamiento.disco"), volumen.nombre, anchoClave: 150)
                 FilaClaveValor(TextosZona02c.t("almacenamiento.espacio-libre-etiqueta"), TextosZona02c.t("almacenamiento.libre-de-total", FormatoNumeros.bytes(volumen.libreBytes), FormatoNumeros.bytes(volumen.totalBytes)), anchoClave: 150)
+                if !volumen.externo { NotaEspacioPurgable(ruta: "/") }
             case let .desconectado(asignacion):
                 Text(CondicionGlobal.almacenamientoDesmontado.titulo)
                     .font(Estilo.cuerpo).foregroundStyle(Estilo.estadoTrabajando)

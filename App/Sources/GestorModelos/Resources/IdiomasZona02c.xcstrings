@@ -5038,6 +5038,29 @@
         }
       }
     },
+    "almacenamiento.purgable": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS ocupa además %@ que soltaría si hicieran falta. El Finder ya los cuenta como disponibles."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS is also using %@ that it would release if needed. Finder already counts it as available."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 另外占用了 %@，需要时会释放。访达已将其计为可用空间。"
+          }
+        }
+      }
+    },
     "almacenamiento.externo": {
       "extractionState": "manual",
       "localizations": {

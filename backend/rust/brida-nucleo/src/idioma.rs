@@ -58,7 +58,7 @@ struct Plantillas {
 }
 
 /// Textos de interfaz localizados (`_TEXTOS` de `idioma.py`).
-static TEXTOS: [(&str, Plantillas); 578] = [
+static TEXTOS: [(&str, Plantillas); 580] = [
     (
         "chat_sin_modelo",
         Plantillas {
@@ -4665,6 +4665,22 @@ static TEXTOS: [(&str, Plantillas); 578] = [
             es: "No se ha podido preparar SherryOmni. Vuelve a intentarlo.",
             en: "SherryOmni couldn’t be prepared. Try again.",
             zh: "无法准备 SherryOmni。请重试。",
+        },
+    ),
+    (
+        "voz_sin_memoria",
+        Plantillas {
+            es: "No queda memoria para la voz: necesita {hace_falta} y hay {queda}. Cierra otros programas y vuelve a intentarlo.",
+            en: "There isn’t enough memory for voice: it needs {hace_falta} and {queda} is free. Close other apps and try again.",
+            zh: "语音所需内存不足：需要 {hace_falta}，剩余 {queda}。请关闭其他程序后重试。",
+        },
+    ),
+    (
+        "voz_sin_memoria_apaga",
+        Plantillas {
+            es: "No queda memoria para la voz: necesita {hace_falta} y hay {queda}. Apaga «{nombre}» en Inicio y vuelve a intentarlo.",
+            en: "There isn’t enough memory for voice: it needs {hace_falta} and {queda} is free. Turn off “{nombre}” in Home and try again.",
+            zh: "语音所需内存不足：需要 {hace_falta}，剩余 {queda}。请在“首页”关闭“{nombre}”后重试。",
         },
     ),
     (

@@ -137,6 +137,16 @@ public struct EspacioDisco: Sendable, Equatable {
         return EspacioDisco(libreBytes: min(max(0, montaje.libreBytes), montaje.totalBytes), totalBytes: montaje.totalBytes)
     }
 
+    /// Lo que macOS ocupa ahora y soltaría si hiciera falta sitio. El Finder lo suma a lo disponible. Solo lo da el disco interno.
+    public static func purgable(en ruta: String) -> Int64 {
+        guard !ruta.hasPrefix("/Volumes/"),
+              let valores = try? URL(fileURLWithPath: ruta, isDirectory: true)
+                  .resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey, .volumeAvailableCapacityKey]),
+              let conPurgable = valores.volumeAvailableCapacityForImportantUsage, let libre = valores.volumeAvailableCapacity
+        else { return 0 }
+        return max(0, conPurgable - Int64(libre))
+    }
+
     public var fraccionOcupada: Double { Self.fraccionOcupada(libre: Double(libreBytes), total: Double(totalBytes)) }
 
     /// Las barras de disco y de memoria crecen con lo ocupado. Sin total no hay fracción.

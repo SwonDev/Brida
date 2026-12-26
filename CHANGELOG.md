@@ -4,6 +4,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- Free space on the internal drive now also says how much macOS is using that it would release if needed: that’s what Finder counts on top.
+
 ## [0.1.2] - 2026-12-26
 
 Talking to the Assistant is clearer.

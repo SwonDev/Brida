@@ -351,6 +351,7 @@ struct VistaAlmacenamiento: View {
             BarraCapacidad(fraccion: espacio.fraccionOcupada,
                            tinte: desmontado ? Estilo.lineaFuerte : Estilo.acento, altura: 6,
                            etiquetaAccesible: TextosZona02d.t("almacenamiento.espacio-libre-volumen"))
+            if !desmontado { NotaEspacioPurgable(ruta: volumen.ruta) }
             if let nota = Self.notaVolumen(montado: volumen.montado, condicionGlobal: condicion) {
                 Text(nota)
                     .font(Estilo.ayuda).foregroundStyle(Estilo.estadoTrabajando)

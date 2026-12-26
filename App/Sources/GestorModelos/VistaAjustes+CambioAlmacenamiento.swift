@@ -77,6 +77,7 @@ struct CambioAlmacenamientoHoja: View {
                 }), etiquetaAccesible: TextosZona02c.t("cambio.disco-troncal"))
                 .disabled(confirmacion != nil)
                 if let volumen = volumenSeleccionado, !volumen.externo {
+                    NotaEspacioPurgable(ruta: "/")
                     Text(AlmacenamientoAjustesModelo.avisoDiscoInterno)
                         .font(Estilo.ayuda).foregroundStyle(Estilo.estadoTrabajando)
                         .fixedSize(horizontal: false, vertical: true)

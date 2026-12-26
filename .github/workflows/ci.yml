@@ -49,7 +49,7 @@ jobs:
         run: bash scripts/ci-pasos.sh contratos .
       - name: Guiones de publicación
         run: |
-          for prueba in avisos documentos entrega flujos guarda_motores guarda_relojes guarda_unidades licencias stack_al_dia terminal_al_dia; do
+          for prueba in avisos documentos entrega flujos guarda_motores guarda_relojes guarda_unidades licencias terminal_al_dia; do
             python3 -B "scripts/pruebas/test_$prueba.py"
           done
           sh App/scripts/test-firma-bundle.sh
