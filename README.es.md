@@ -166,7 +166,7 @@ Los modelos se ejecutan en tu Mac. Brida no tiene servidores propios ni recoge d
 | --- | --- | --- |
 | Al buscar o descargar un modelo | Hugging Face o Civitai | Lo que buscas. Tu clave, solo si vinculas la cuenta |
 | Sola, en segundo plano | GitHub, PyPI, Hugging Face, Civitai, OSV y las webs oficiales de algunas herramientas | Los nombres y las versiones de lo que tienes instalado, para buscar versiones nuevas y avisos de seguridad y renovar las recomendaciones |
-| Si marcas **Internet** en el chat, que viene apagado | Exa, un buscador | El texto de tu pregunta y, si es muy corta, el de la anterior si también se buscó |
+| Si marcas **Internet** en el chat, que viene apagado | Un buscador: DuckDuckGo o, si no contesta, Exa, Parallel o Wikipedia; y, según de qué trate, GitHub, Hugging Face, Hacker News, Stack Overflow o arXiv. Si cuentan poco, también se abren las primeras páginas encontradas. Si pegas un enlace, solo esa página | El texto de tu pregunta y, si es muy corta, el de la anterior si también se buscó |
 | Si una tarea usa Claude Code o Codex | El proveedor de esa cuenta | Lo que pide la tarea y los archivos que lee; el trabajo sale a Internet y gasta tu plan |
 | Si una tarea pide Internet | Los dominios que le permitas | Solo lo que la tarea envía a ese dominio, después de que lo permitas |
 

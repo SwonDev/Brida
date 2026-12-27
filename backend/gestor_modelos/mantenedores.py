@@ -20,7 +20,7 @@ import socket
 import subprocess
 from dataclasses import dataclass
 
-from . import espacio, idioma, motores, motores_prueba, procedencia, rutas, util
+from . import espacio, idioma, motores, motores_desinstalados, motores_prueba, procedencia, rutas, util
 
 RECIENTE_S = 3 * 3600   # la mitad de la cadencia de la pasada
 PLAZO_S = 2 * 3600      # algunos se compilan
@@ -124,15 +124,17 @@ def con_red() -> bool:
 
 
 # ── ejecución ───────────────────────────────────────────────────────────────────────────────────────────────
-def ejecutar(orden: tuple[str, ...]) -> tuple[int, str]:
-    """Lanza un mantenedor. Devuelve su código y la última línea de lo que dijo, que es la conclusión."""
+def ejecutar(orden: tuple[str, ...], pedido: str | None = None) -> tuple[int, str]:
+    """Lanza un mantenedor. Devuelve su código y la última línea de lo que dijo, que es la conclusión. `pedido` es el motor
+    que la persona ha pedido instalar aunque lo quitara o use una versión suya."""
     programa = rutas.orden_propia(orden[0])
     if not os.path.isfile(programa):
         return 2, idioma.texto("brida_falta_orden", orden=orden[0])
     try:
         r = subprocess.run([programa, *orden[1:]], capture_output=True, text=True, timeout=PLAZO_S,
                            stdin=subprocess.DEVNULL, cwd=rutas.cwd_seguro(),
-                           env={**os.environ, **TRABAJOS, "PATH": rutas.PATH_COMPLETO})
+                           env={**os.environ, **TRABAJOS, "PATH": rutas.PATH_COMPLETO,
+                                **({motores_desinstalados.VARIABLE_PEDIDO: pedido} if pedido else {})})
     except subprocess.TimeoutExpired:
         return 2, "no terminó a tiempo"
     except OSError as error:
@@ -148,6 +150,31 @@ def _veredicto(codigo: int, detalle: str, antes: str | None, despues: str | None
     if codigo != 0:
         return {**fila, "estado": "fallido"}
     return {**fila, "estado": "completado" if despues != antes else "al_dia"}
+
+
+def version_puesta(ident: str) -> str | None:
+    """La versión que hay de un motor con mantenedor propio, también de los que Brida trata como servicio (Magnitude)."""
+    from . import estado_sistema
+    return version_en_disco(ident) or estado_sistema.version_runtime(motores.registro().get(ident) or {})
+
+
+def poner_al_dia(ident: str, orden: tuple[str, ...], *, pedido: bool = False) -> dict:
+    """Lo que pide la persona: lanza el mantenedor de un motor y cuenta qué ha pasado, {estado, de, a, motivo}. Además de los
+    estados de la pasada, «retenido» es que hay otra versión y el mantenedor no la pone, con su porqué."""
+    antes, suya = version_puesta(ident), procedencia.motivo_de(ident)
+    if ident == "nanoattention" and antes and not suya and motores.instalado(ident):   # sin comprobarla no arranca
+        return _nanoattention(ejecutar, version_en_disco)
+    codigo, detalle = ejecutar(orden, ident if pedido else None)
+    if ident == "splash" and codigo in (0, motores_prueba.EX_TEMPFAIL):   # después cuenta qué modelos ha recargado
+        detalle = str(_anotado(ident).get("resultado") or detalle)
+    fila = _veredicto(codigo, detalle, antes, version_puesta(ident))
+    if fila["estado"] != "al_dia":
+        return fila
+    if pedido and (not antes or suya) and motores.instalado(ident) and not procedencia.motivo_de(ident):
+        return {**fila, "estado": "completado"}   # estaba quitado o era la de la persona, y ya es la de Brida
+    if detalle.startswith(("vuelta de ", "no pude ", "no hay ninguna versión")):
+        return {**fila, "estado": "fallido"}
+    return fila if not detalle or "al día" in detalle else {**fila, "estado": "retenido"}
 
 
 def _checkpoint_nanoattention() -> str | None:
@@ -237,12 +264,20 @@ def _exigir_sitio(col: dict) -> None:
         raise SinSitio(motivo)
 
 
-def atender_motor(ident: str, *, col: dict, politica, ahora: float) -> dict | None:
-    """Pone al día un motor. `None` si no hay nada que contar: no está o se acaba de mirar."""
+def _a_medio_poner(ident: str) -> bool:
+    """Descargado y a la espera de su prueba sin que haya otra versión puesta: también se sigue con él."""
+    return " lista, pendiente de prueba (" in str(_anotado(ident).get("resultado") or "")
+
+
+def atender_motor(ident: str, *, col: dict, politica, ahora: float, insistir: bool = False) -> dict | None:
+    """Pone al día un motor. `None` si no hay nada que contar: no está o se acaba de mirar. Con `insistir`, aunque se acabe:
+    entonces no se pudo."""
     from . import actualizador_verificable, motores_reconciliar
     mantenedor, fila = MOTORES[ident], motores.registro().get(ident) or {}
     antes = col["version_mantenida"](ident)
-    if antes is None or util.reciente(mirado(ident, mantenedor.orden), RECIENTE_S, ahora):
+    esperando = _a_medio_poner(ident)   # la miró alguien que no pudo probarla: no cuenta como mirada
+    if (antes is None and not esperando) or (
+            not insistir and not esperando and util.reciente(mirado(ident, mantenedor.orden), RECIENTE_S, ahora)):
         return None
     omitido = {"estado": "omitido", "de": antes, "a": None}
     if freno := _freno(ident, fila, politica):
@@ -269,12 +304,12 @@ def atender_motor(ident: str, *, col: dict, politica, ahora: float) -> dict | No
     return _veredicto(codigo, detalle, antes, col["version_mantenida"](ident))
 
 
-def atender_pieza(nombre: str, *, col: dict, politica, aplicar, ahora: float) -> dict | None:
+def atender_pieza(nombre: str, *, col: dict, politica, aplicar, ahora: float, insistir: bool = False) -> dict | None:
     """Pone al día una pieza con `aplicar`, que guarda el estado anterior, la prueba y vuelve atrás si falla. Los
     programas abiertos siguen con la suya: cada versión tiene su carpeta y solo cambia un enlace."""
     from . import motores_reconciliar
     antes = col["links_runtime"](nombre)["actual"]
-    if antes is None or util.reciente(mirado(nombre, ("runtimes-locales",)), RECIENTE_S, ahora):
+    if antes is None or (not insistir and util.reciente(mirado(nombre, ("runtimes-locales",)), RECIENTE_S, ahora)):
         return None
     puesta = politica(f"runtime:bin/{nombre}", "runtime")
     if puesta["canal"] == "fijado" or not puesta["automatico"]:

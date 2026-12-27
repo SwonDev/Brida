@@ -134,6 +134,9 @@ final class SesionHerramientasChatVLM {
     /// Si a ese modelo se le pueden enseñar imágenes.
     func ve(_ modelo: String) -> Bool { entorno.ficha(modelo).vision }
 
+    /// Los tokens que caben en su ventana, si el catálogo lo dice.
+    func contexto(_ modelo: String) -> Int? { entorno.ficha(modelo).contexto }
+
     var motivo: MotivoSinHerramientas? { if case let .sin(motivo) = estado { motivo } else { nil } }
 
     // MARK: - Preparar

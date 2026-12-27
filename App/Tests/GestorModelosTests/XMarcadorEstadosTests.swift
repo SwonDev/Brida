@@ -89,16 +89,16 @@ struct XMarcadorEstadosTests {
             #expect(modelo.cuentaInvestigacion(.parcial) == 1)
             #expect(modelo.cuentaInvestigacion(.completa) == 1)
 
-            modelo.investigacionElegida = .parcial
+            modelo.filtros.investigacion = [.parcial]
             #expect(modelo.filtrados.map(\.id) == [parcial])
-            modelo.investigacionElegida = .completa
+            modelo.filtros.investigacion = [.completa]
             #expect(modelo.filtrados.map(\.id) == [completa])
-            modelo.investigacionElegida = .sinMarcador
+            modelo.filtros.investigacion = [.sinMarcador]
             let sinFiltro = modelo.filtrados
             #expect(sinFiltro.count == 2)
             #expect(sinFiltro.allSatisfy { $0.marcador == nil })
             #expect(sinFiltro.map(\.id).contains(luis))
-            modelo.investigacionElegida = nil
+            modelo.filtros.investigacion = []
             #expect(modelo.filtrados.count == 4)
         }
     }
@@ -110,9 +110,9 @@ struct XMarcadorEstadosTests {
             let id = try await guardar(modelo, url: "https://x.com/ana/status/1")
             try await marcar(almacen, modelo, id, marcador(investigacion: .pendiente))
 
-            modelo.investigacionElegida = .sinMarcador
+            modelo.filtros.investigacion = [.sinMarcador]
             #expect(modelo.filtrados.isEmpty)
-            modelo.investigacionElegida = .pendiente
+            modelo.filtros.investigacion = [.pendiente]
             #expect(modelo.filtrados.map(\.id) == [id])
         }
     }
@@ -138,7 +138,7 @@ struct XMarcadorEstadosTests {
             #expect(modelo.elementoSeleccionado == nil)
 
             modelo.seleccionar(id)
-            await modelo.quitar(try #require(modelo.elementos.first { $0.id == id }))
+            await modelo.quitar([id])
             #expect(modelo.elementoSeleccionado == nil)
             #expect(modelo.elementos.isEmpty)
         }
@@ -154,13 +154,13 @@ struct XMarcadorEstadosTests {
             // La ficha abierta se cierra al cambiar la investigación elegida: el filtro
             // deja fuera al elemento y la ficha no debe reaparecer al quitarlo.
             modelo.seleccionar(id)
-            modelo.investigacionElegida = .parcial
+            modelo.filtros.investigacion = [.parcial]
             #expect(modelo.seleccionado == nil)
             #expect(modelo.elementoSeleccionado == nil)
 
             // Lo mismo al cambiar el autor elegido.
             modelo.seleccionar(id)
-            modelo.autorElegido = "otro-autor"
+            modelo.filtros.autores = ["otro-autor"]
             #expect(modelo.seleccionado == nil)
             #expect(modelo.elementoSeleccionado == nil)
         }
@@ -283,7 +283,7 @@ struct XMarcadorEstadosTests {
     }
     #endif
 
-    @Test("Los argumentos de ficha y confirmación solo existen en capturas")
+    @Test("Los argumentos de ficha y marca solo existen en capturas")
     func argumentosFichaYConfirmacionSoloEnCapturas() throws {
         let id = "22222222-2222-4222-8222-222222222222"
         #expect(ArgumentosCaptura.fichaMarcadorX(en: ["--seccion=x", "--ficha-x=\(id)"]) == id)
@@ -291,9 +291,9 @@ struct XMarcadorEstadosTests {
         #expect(ArgumentosCaptura.fichaMarcadorX(en: ["--ficha-x=\(id)"]) == nil)
         #expect(ArgumentosCaptura.fichaMarcadorX(en: ["--seccion=x", "--ficha-x="]) == nil)
         #expect(ArgumentosCaptura.fichaMarcadorX(en: ["--seccion=x"]) == nil)
-        #expect(ArgumentosCaptura.confirmarQuitarX(en: ["--seccion=x", "--quitar-x=\(id)"]) == id)
-        #expect(ArgumentosCaptura.confirmarQuitarX(en: ["--quitar-x=\(id)"]) == nil)
-        #expect(ArgumentosCaptura.confirmarQuitarX(en: ["--seccion=x"]) == nil)
+        #expect(ArgumentosCaptura.marcarX(en: ["--seccion=x", "--marcar-x=\(id)"]) == id)
+        #expect(ArgumentosCaptura.marcarX(en: ["--marcar-x=\(id)"]) == nil)
+        #expect(ArgumentosCaptura.marcarX(en: ["--seccion=x"]) == nil)
     }
 
     @Test("La semilla demo trae cinco elementos con marcadores válidos y campos desconocidos honestos")
@@ -383,7 +383,7 @@ struct XMarcadorEstadosTests {
             await modelo.cargar()
             #expect(modelo.fase == .listo)
 
-            await modelo.quitar(try #require(modelo.elementos.first))
+            await modelo.quitar([try #require(modelo.elementos.first).id])
             #expect(modelo.elementos.isEmpty)
             #expect(modelo.fase == .vacio)
         }

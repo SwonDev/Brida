@@ -83,6 +83,16 @@ class ConsultarTests(unittest.TestCase):
         self.assertEqual(nombrado, {"tipo": "lora", "nombre": "Lluvia", "enlace": "https://civitai.com/models/42",
                                     "frase": "La LoRA Lluvia va de cine", "comprobado": True})
 
+    def test_lo_que_trae_la_importacion_de_marcadores(self):
+        elementos = [elemento(1, "Borrow checker explicado", guardado=en_el_dia(22), tema="rust"),
+                     elemento(2, "Un enlace suelto", guardado=en_el_dia(21))]
+        for uno, origen in zip(elementos, ("marcadorX", "enlaceCopiado")):
+            uno["procedencia"]["origen"] = origen
+        self.escribir(elementos, version=6)
+        self.assertEqual(self.ids(tema="rust"), [1])
+        guardados = guardados_x.consultar({}, hoy=HOY)["guardados"]
+        self.assertEqual([g["origen"] for g in guardados], ["marcadores", "enlace"])
+
     def test_se_busca_desde_el_principio_de_la_palabra(self):
         self.escribir([elemento(1, "Un decoder nuevo para Ollama", guardado=en_el_dia(22)),
                        elemento(2, "Meditación guiada", guardado=en_el_dia(21)),
@@ -92,6 +102,44 @@ class ConsultarTests(unittest.TestCase):
                                  ("35b", [3]), ("代码", [3]), ("review", [4]), ("medita guia", [2]), ("(code", [4])):
             with self.subTest(texto=texto):
                 self.assertEqual(self.ids(texto=texto), esperados)
+
+    def test_todas_las_palabras_en_cualquier_orden_y_en_cualquier_sitio(self):
+        uno = elemento(1, "Un modelo de Vídeo abierto", guardado=en_el_dia(22), resumen="Genera clips en local")
+        uno["raiz"]["enlaces"] = [{"url": "https://github.com/acme/luciernaga", "acortado": False},
+                                  {"url": "https://t.co/zzz", "acortado": True}]
+        uno["marcador"]["etiquetas"] = ["pendiente de probar"]
+        dos = elemento(2, "Escrito en Blood", guardado=en_el_dia(21), entidades=[{**LORA, "urlsFuente": [
+            "https://civitai.com/models/42", "https://huggingface.co/acme/lluvia"]}])
+        self.escribir([uno, dos], version=6)
+        for texto, esperados in (("vídeo modelo", [1]), ("MODELO video", [1]), ("abierto, ¿vídeo?", [1]), ("video lluvia", []),
+                                 ("clips ana luciernaga", [1]), ("github.com/acme/luciernaga", [1]), ("@ana abierto", [1]),
+                                 ("t.co", []), ("probar", [1]), ("acme", [1, 2]), ("huggingface lluvia", [2]),
+                                 ("blood", [2]), ("deo", [])):
+            with self.subTest(texto=texto):
+                self.assertEqual(self.ids(texto=texto), esperados)
+        # Se llama así la categoría de serie, no lo que pone en la publicación.
+        rune = elemento(3, "Hecho con awesome-rune", guardado=en_el_dia(20))
+        self.escribir([rune], version=6)
+        self.assertEqual(self.ids(texto="rune hecho"), [3])
+
+    def test_la_nota_de_la_persona_y_lo_descartado(self):
+        uno, dos, tres = (elemento(n, "Un modelo abierto", guardado=en_el_dia(20 + n)) for n in (1, 2, 3))
+        uno["marcador"]["nota"] = "Probar en el portátil\u202e " + "x" * 3000
+        dos["marcador"]["nota"] = ["esto no es texto"]
+        self.archivo.write_text(json.dumps({"version": 7, "elementos": [uno, dos, tres], "descartados": [tres["id"], "otro"]}),
+                                encoding="utf-8")
+        self.assertEqual(self.ids(texto="portatil modelo"), [1])
+        self.assertEqual(self.ids(texto="esto"), [])
+        notas = [g["nota"] for g in guardados_x.consultar({}, hoy=HOY)["guardados"]]
+        self.assertEqual(notas[:2], [None, None])
+        self.assertTrue(notas[2].startswith("Probar en el portátil x"))
+        self.assertEqual(len(notas[2]), 2000)
+        self.escribir([uno], version=8)
+        self.assertEqual(guardados_x.consultar({}, hoy=HOY)["error"]["codigo"], "ilegible")
+
+    def test_un_archivo_enorme_no_se_lee(self):
+        with mock.patch.object(guardados_x, "MAX_BYTES", 100):
+            self.assertEqual(guardados_x.consultar({}, hoy=HOY)["error"]["codigo"], "ilegible")
 
     def test_lo_ultimo_primero_con_limite_y_lo_que_falta_por_leer(self):
         salida = guardados_x.consultar({"limite": 2}, hoy=HOY)
@@ -122,7 +170,7 @@ class ConsultarTests(unittest.TestCase):
 
     def test_una_entrada_que_no_vale_se_rechaza_con_su_motivo(self):
         for entrada in ({"tema": "cine"}, {"tipo": "disco"}, {"dias": 0}, {"dias": True}, {"desde": "ayer"}, {"limite": 1000},
-                        {"otra": 1}, {"texto": 3}, []):
+                        {"otra": 1}, {"texto": 3}, {"texto": "a" * 501}, {"por_significado": 1}, []):
             with self.subTest(entrada=entrada):
                 self.assertEqual(guardados_x.consultar(entrada, hoy=HOY)["error"]["codigo"], "entrada")
 

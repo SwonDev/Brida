@@ -141,7 +141,7 @@ curl http://127.0.0.1:8920/v1/chat/completions -H 'Content-Type: application/jso
 | --- | --- | --- |
 | 你搜索或下载模型时 | Hugging Face 或 Civitai | 你搜索的内容。只有关联账户后才会发送你的密钥 |
 | 在后台自动进行 | GitHub、PyPI、Hugging Face、Civitai、OSV 以及少数工具的官方网站 | 你已安装内容的名称和版本，用于查找新版本和安全公告，并刷新推荐 |
-| 你在聊天中勾选**联网**时（默认关闭） | 搜索引擎 Exa | 你的问题文本；如果问题很短且上一个问题也搜索过，还包括上一个问题 |
+| 你在聊天中勾选**联网**时（默认关闭） | 搜索引擎：DuckDuckGo；如果没有响应，则为 Exa、Parallel 或 Wikipedia；根据主题，还包括 GitHub、Hugging Face、Hacker News、Stack Overflow 或 arXiv。如果返回的内容太少，还会打开排在最前面的网页。如果你粘贴链接，则只打开该网页 | 你的问题文本；如果问题很短且上一个问题也搜索过，还包括上一个问题 |
 | 任务使用 Claude Code 或 Codex 时 | 该账户的提供商 | 任务的要求及其读取的文件；工作会联网并消耗你的套餐 |
 | 任务请求联网时 | 你允许的域名 | 仅任务在你允许后发送到该域名的内容 |
 

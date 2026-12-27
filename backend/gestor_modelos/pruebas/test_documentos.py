@@ -562,9 +562,9 @@ class Internos(unittest.TestCase):
 
     def _este_mac_tiene(self, *modelos, servicio=False):
         """Sin ninguna dirección declarada, solo cuenta lo que está instalado."""
-        from gestor_modelos import embeddings_servicio, motores, procesos
+        from gestor_modelos import embeddings_servicio, pesos_presentes, procesos
         os.environ.pop("GESTOR_EMBEDDINGS_URL", None)
-        for objeto, nombre, valor in ((motores, "instalado", lambda ident: self.d.MODELO_DEFECTO in modelos),
+        for objeto, nombre, valor in ((pesos_presentes, "servicio_listo", lambda ident: self.d.MODELO_DEFECTO in modelos),
                                       (embeddings_servicio, "instalado", lambda: self.d.MODELO_MISTRAL in modelos),
                                       (procesos, "oyentes", lambda _puerto: [1] if servicio else [])):
             parche = parches_motores.parchear(objeto, nombre, valor)

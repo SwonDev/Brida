@@ -29,7 +29,7 @@ struct DobleBackend: Sendable {
         conError: Bool = false,
         bytes: Int = 100_000,
         retardo: Double = 30,
-        limiteTiempo: Duration = .seconds(3),
+        limiteTiempo: Duration = .seconds(60),   // el primer arranque de Python en un Mac virtual pasa de 3 s
         limiteBytes: Int = 1_048_576,
         raizTrabajo: URL? = nil,
         relojManual: Bool = false

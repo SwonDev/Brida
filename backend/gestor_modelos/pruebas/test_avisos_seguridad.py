@@ -497,6 +497,47 @@ class PruebasPoliticaAvisos(unittest.TestCase):
                         actualizar=True)
 
 
+    def legada(self, raiz: Path, paquete: str) -> dict:
+        """Un motor que aún se usa desde donde se instaló antes de que lo llevara el registro (MTPLX con uv)."""
+        ficha = raiz / "uv/tools/motor/lib/python3.12/site-packages" / f"{paquete}-3.13.0.dist-info"
+        ficha.mkdir(parents=True)
+        (ficha / "METADATA").write_text(f"Name: {paquete}\nVersion: 3.13.0\n", encoding="utf-8")
+        (raiz / "uv/tools/motor/bin").mkdir()
+        (raiz / "base").mkdir()
+        (raiz / "etapa").mkdir()
+        (raiz / "etapa/requisitos.lock").write_text(LOCK_ORJSON, encoding="utf-8")
+        return {"nombre": "MTPLX", "binario_legado": str(raiz / "uv/tools/motor/bin/motor")}
+
+    def comprobar(self, raiz: Path, m: dict, **opciones) -> dict:
+        extra: dict = {}
+        motores._comprobar_avisos_lock(m, {"version": "3.2.0"}, str(raiz / "base"), str(raiz / "etapa"), extra,
+                                       actualizar=True, **opciones)
+        return extra
+
+    def test_los_avisos_se_comparan_con_la_version_que_se_usa_aunque_no_la_lleve_el_registro(self):
+        """MTPLX 3.2.0 se quedaba retenida por dos avisos que la 3.0.0 en uso ya tenía."""
+        def osv(paquetes, *_a, **_k):
+            return SIN_ARREGLO if any("orjson" in str(p) for p in paquetes) else {}
+        for paquete, pasa in (("orjson", True), ("otro", False)):
+            with self.subTest(paquete), tempfile.TemporaryDirectory() as temporal, \
+                    mock.patch.object(a, "avisos_osv", side_effect=osv), \
+                    mock.patch.object(a, "detalles_de_avisos", return_value=[]):
+                raiz = Path(temporal)
+                m = self.legada(raiz, paquete)
+                if pasa:
+                    self.assertEqual(self.comprobar(raiz, m)["avisos"], ["orjson==3.13.0: PYSEC-2026-4403"])
+                else:
+                    with self.assertRaises(motores.AvisosSinArreglo):
+                        self.comprobar(raiz, m)
+
+    def test_sin_poder_mirar_los_de_la_instalada_se_aplaza_no_se_condena(self):
+        with tempfile.TemporaryDirectory() as temporal, \
+                mock.patch.object(a, "avisos_osv", side_effect=[SIN_ARREGLO, OSError("sin red")]):
+            raiz = Path(temporal)
+            with self.assertRaises(motores.Aplazada):
+                self.comprobar(raiz, self.legada(raiz, "orjson"))
+
+
 class PruebasSustituto(unittest.TestCase):
     def test_catalogo_fija_version_y_origen_revisados_sin_hashes(self):
         ruta = Path(__file__).resolve().parents[1] / "catalogo_sustitutos.json"
@@ -803,6 +844,16 @@ class PruebasInstalarEnEtapa(unittest.TestCase):
     def test_lo_que_la_persona_acepta_se_instala_aunque_anada_avisos(self):
         self.ejecutar(True, SIN_ARREGLO, veto_aceptado={"causa": "cve", "motivo": "aviso conocido", "cves": []})
         self.assertEqual(self.instalados_json()["motor-prueba"]["avisos"], ["orjson==3.13.0: PYSEC-2026-4403"])
+
+    def test_aceptar_unos_avisos_no_acepta_los_que_no_se_vieron(self):
+        aceptado = {"causa": "cve", "motivo": "aviso", "cves": ["PYSEC-2026-4403"]}
+        self.ejecutar(True, SIN_ARREGLO, veto_aceptado=aceptado)
+        self.assertEqual(self.instalados_json()["motor-prueba"]["avisos"], ["orjson==3.13.0: PYSEC-2026-4403"])
+        self.setUp()
+        with self.assertRaises(motores.AvisosSinArreglo) as capturado:
+            self.ejecutar(True, SIN_ARREGLO, veto_aceptado={**aceptado, "cves": ["GHSA-otro"]})
+        self.assertEqual(capturado.exception.avisos, ["orjson==3.13.0: PYSEC-2026-4403"])
+        self.assertIn("PYSEC-2026-4403", str(capturado.exception))
 
     def test_actualizacion_con_aviso_sin_arreglo_no_instala(self):
         with self.assertRaises(motores.SinMotor) as capturado:

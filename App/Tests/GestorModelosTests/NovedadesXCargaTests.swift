@@ -181,7 +181,7 @@ struct NovedadesXCargaTests {
 
         await almacen.cargar()
 
-        #expect(almacen.fase == .error("requiere_sesion — la sesión de X ha caducado"))
+        #expect(almacen.fase == .sinLector("la sesión de X ha caducado"))
         #expect(almacen.respuesta?.estado == "requiere_sesion")
     }
 }

@@ -111,9 +111,11 @@ struct RecomendacionPorPerfilTests {
 
     @Test("La descripción se elige con la fuente de idioma de los títulos (TextosBrida)")
     func fuenteIdiomaDeLasDescripciones() {
-        // La fuente es TextosBrida.idiomaVigente (el bundle de Core): con el catálogo
-        // en español, «es» vale en cualquier idioma del sistema, así que la descripción
-        // no se separa del idioma de los títulos.
+        // La fuente es TextosBrida.idiomaVigente (el idioma del Mac entre los que trae el catálogo de Core): la
+        // descripción no se separa del idioma de los títulos. El del Mac de las pruebas se fija aquí.
+        let previos = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)
+        UserDefaults.standard.setVolatileDomain(previos.merging(["AppleLanguages": ["es-ES"]]) { $1 }, forName: UserDefaults.argumentDomain)
+        defer { UserDefaults.standard.setVolatileDomain(previos, forName: UserDefaults.argumentDomain) }
         #expect(VistaRecomendados.idiomaDeLasDescripciones == TextosBrida.idiomaVigente)
         #expect(VistaRecomendados.idiomaDeLasDescripciones == "es")
         // Con esa fuente, la descripción gana el español aunque el catálogo traiga inglés.

@@ -1731,9 +1731,15 @@ def extras_v2(est: dict, e: dict | None) -> None:
     try:   # Novedades de X, como mucho cada 6 h y solo con todo ocioso
         from gestor_modelos import novedades
         if e is not None and novedades.quizas_recoger_x(not any(m["trabajando"] for m in e["modelos"])):
-            log("recojo las novedades de X (agent-reach, solo lectura)")
+            log("recojo las novedades de X (solo lectura)")
     except Exception as error:
         log(f"novedades de X: {type(error).__name__}")
+    try:   # Novedades de lo que interesa a la persona según lo que guarda de X: cada 12 h y solo con todo ocioso
+        from gestor_modelos import descubrir_x
+        if e is not None and descubrir_x.quizas_recoger(not any(m["trabajando"] for m in e["modelos"])):
+            log("busco novedades de lo que interesa según lo guardado de X (fuentes públicas)")
+    except Exception as error:
+        log(f"novedades para la persona: {type(error).__name__}")
     try:   # Integrar motores nuevos de confianza, una vez al día y con todo ocioso
         from gestor_modelos import motores_integrados
         if e is not None and motores_integrados.quizas_integrar(not any(m["trabajando"] for m in e["modelos"])):

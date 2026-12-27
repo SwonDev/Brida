@@ -132,12 +132,13 @@ struct RespaldoDeTodoTests {
         memoriaPicoGib: 6.5, decodeTokSCalculado: true, primerTokenRazonamientoS: 0.125, primerTokenContenidoS: 0.5, tokensRazonamiento: 7)
     private static let imagen = ReferenciaImagenConversacionVLM(
         id: id(10), ruta: "/Users/alguien/foto.png", nombre: "foto.png", mime: "image/png", bookmark: Data("permiso".utf8))
-    private static let documento = AdjuntoDocumentoConversacionVLM(id: id(11), nombre: "informe.pdf", tipo: .pdf, contenido: "Ventas\ndel mes")
+    private static let documento = AdjuntoDocumentoConversacionVLM(id: id(11), nombre: "informe.pdf", tipo: .pdf, contenido: "Ventas\ndel mes", esMensaje: true)
     private static let mensaje = MensajeConversacionVLM(
         id: id(12), rol: .modelo, texto: "Respuesta", creado: fecha(1), imagenes: [imagen], documentos: [documento],
         razonamiento: "Pienso", truncado: true, metricas: metricas, detenido: true, interno: false, consultaInternet: "tiempo hoy",
         busqueda: BusquedaRespuesta(consulta: "tiempo", fuentes: [], fallo: "sin red"),
-        pasos: PasosRespuesta(pasos: [PasoAsistente(herramienta: "disco_ver", estado: .fallo, motivo: "No responde")], segundos: 3), dicho: true)
+        pasos: PasosRespuesta(pasos: [PasoAsistente(herramienta: "disco_ver", estado: .fallo, motivo: "No responde")], segundos: 3), dicho: true,
+        modelo: "qwen3-vl", versiones: VersionesMensajeVLM(otras: [[MensajeConversacionVLM(id: id(21), rol: .modelo, texto: "La de antes", creado: fecha(0))]], actual: 1))
     private static let ajustes = AjustesConversacionChatVLM(systemPrompt: "Sé breve", temperature: 1.25, topP: 0.5, maxTokens: 777)
     private static let columna = RegistroColumnaComparacionVLM(
         id: id(13), modeloId: "qwen", perfilClave: "preset:preciso", perfilTitulo: "Preciso", texto: "A", razonamiento: "B",
@@ -179,7 +180,8 @@ struct RespaldoDeTodoTests {
                 id: m.id, rol: m.rol, texto: m.texto, creado: m.creado,
                 imagenes: m.imagenes.map { ReferenciaImagenConversacionVLM(id: $0.id, ruta: "", nombre: $0.nombre, mime: $0.mime) },
                 documentos: m.documentos, razonamiento: m.razonamiento, truncado: m.truncado, metricas: m.metricas,
-                detenido: m.detenido, interno: m.interno, consultaInternet: m.consultaInternet, busqueda: m.busqueda, pasos: m.pasos, dicho: m.dicho)
+                detenido: m.detenido, interno: m.interno, consultaInternet: m.consultaInternet, busqueda: m.busqueda, pasos: m.pasos, dicho: m.dicho,
+                modelo: m.modelo, versiones: m.versiones)
         }
         return copia
     }
@@ -215,14 +217,15 @@ struct RespaldoDeTodoTests {
         comprobar(Self.conversacion, vacio: ConversacionVLM(titulo: "", modelo: ""), viajan: [
             "id", "titulo", "tituloManual", "creada", "actualizada", "modelo", "razonamiento", "mensajes", "fijada", "carpetaID", "harness",
             "etiquetas", "comparacion", "ajustesChat", "ramaDe", "personaID", "memoriaActiva"],
-                  fuera: ["leyoDeFuera": "lo que llega en una copia siempre cuenta como texto de fuera"])
+                  fuera: ["leyoDeFuera": "lo que llega en una copia siempre cuenta como texto de fuera",
+                          "vioLoPrivado": "es de este Mac: se conserva la del chat que ya estaba"])
         comprobar(Self.mensaje, vacio: MensajeConversacionVLM(rol: .usuario, texto: ""), viajan: [
             "id", "rol", "texto", "creado", "imagenes", "documentos", "razonamiento", "truncado", "metricas", "detenido", "interno",
-            "consultaInternet", "busqueda", "pasos", "dicho"])
+            "consultaInternet", "busqueda", "pasos", "dicho", "modelo", "versiones"])
         comprobar(Self.imagen, vacio: ReferenciaImagenConversacionVLM(ruta: "", nombre: "", mime: ""), viajan: ["id", "nombre", "mime"],
                   fuera: ["ruta": "es de este Mac", "bookmark": "es un permiso de este Mac"])
         comprobar(Self.documento, vacio: AdjuntoDocumentoConversacionVLM(nombre: "", tipo: .texto, contenido: ""),
-                  viajan: ["id", "nombre", "tipo", "contenido"])
+                  viajan: ["id", "nombre", "tipo", "contenido", "esMensaje"])
         comprobar(Self.metricas, vacio: MetricasRespuestaVLM(), viajan: [
             "primerTokenS", "primerTokenRazonamientoS", "primerTokenContenidoS", "tokensEntrada", "tokensSalida", "tokensRazonamiento",
             "prefillTokS", "decodeTokS", "decodeTokSCalculado", "memoriaModeloGib", "memoriaPicoGib"])
@@ -367,10 +370,12 @@ struct RespaldoDeTodoTests {
         #expect(conversacion.fijada)
         #expect(conversacion.mensajes.count == 3)
         if version == 4 {
-            // Se escribió antes de que las respuestas guardaran sus pasos y los mensajes, si se dijeron de viva voz.
+            // Se escribió antes de que las respuestas guardaran sus pasos, su modelo y sus versiones, los mensajes, si se dijeron de viva voz, y los
+            // documentos, si eran el propio mensaje.
             var esperada = Self.enOtroMac(Self.conversacion)
             esperada.mensajes = esperada.mensajes.map { m in
-                MensajeConversacionVLM(id: m.id, rol: m.rol, texto: m.texto, creado: m.creado, imagenes: m.imagenes, documentos: m.documentos,
+                MensajeConversacionVLM(id: m.id, rol: m.rol, texto: m.texto, creado: m.creado, imagenes: m.imagenes,
+                                       documentos: m.documentos.map { .init(id: $0.id, nombre: $0.nombre, tipo: $0.tipo, contenido: $0.contenido) },
                                        razonamiento: m.razonamiento, truncado: m.truncado, metricas: m.metricas, detenido: m.detenido,
                                        interno: m.interno, consultaInternet: m.consultaInternet, busqueda: m.busqueda)
             }
@@ -386,9 +391,9 @@ struct RespaldoDeTodoTests {
     func versionPosterior() throws {
         let url = try #require(Bundle.module.resourceURL?.appending(path: "copia-brida-v4.json"))
         var objeto = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
-        objeto["version"] = 5
+        objeto["version"] = DocumentoBrida.versionConImagenes + 1
         let datos = try JSONSerialization.data(withJSONObject: objeto)
-        #expect(throws: ErrorImportacionBrida.versionNoSoportada(5)) { try ExportadorBrida.importar(datos).get() }
+        #expect(throws: ErrorImportacionBrida.versionNoSoportada(DocumentoBrida.versionConImagenes + 1)) { try ExportadorBrida.importar(datos).get() }
     }
 
     @Test("En una copia anterior, los mensajes que mandó el chat se reconocen por su texto y no se enseñan")
@@ -429,7 +434,7 @@ struct RespaldoDeTodoTests {
             let texto = try String(contentsOf: archivo, encoding: .utf8)
             llamadas += texto.components(separatedBy: "enviarSeguimiento(").count - texto.components(separatedBy: "func enviarSeguimiento(").count
         }
-        #expect(llamadas == 4, "un seguimiento nuevo necesita su clave en SeguimientoChatVLM.claves")
+        #expect(llamadas == 5, "un seguimiento nuevo necesita su clave en SeguimientoChatVLM.claves")
     }
 
     // MARK: - Privacidad
@@ -507,7 +512,12 @@ struct RespaldoDeTodoTests {
 
     @Test("Compartir un chat no empieza a llevar instrucciones, persona ni documentos")
     func compartirNoLlevaMas() throws {
-        let datos = try ExportadorHistorialChatVLM.json(conversaciones: [Self.conversacion])
+        var chat = Self.conversacion
+        // Un texto largo pegado como mensaje sí viaja: es parte de lo dicho. Un documento adjunto, no.
+        chat.mensajes[0] = MensajeConversacionVLM(
+            id: Self.id(18), rol: .usuario, texto: "Hola", creado: Self.fecha(0),
+            documentos: [.init(id: Self.id(11), nombre: "informe.pdf", tipo: .pdf, contenido: "Ventas\ndel mes")], consultaInternet: "x")
+        let datos = try ExportadorHistorialChatVLM.json(conversaciones: [chat])
         let texto = String(decoding: datos, as: UTF8.self)
         for privado in ["extras", "Sé breve", "Ventas", Self.persona.id.uuidString] { #expect(!texto.contains(privado)) }
     }

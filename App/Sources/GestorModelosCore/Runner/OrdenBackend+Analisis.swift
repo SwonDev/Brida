@@ -271,6 +271,10 @@ extension OrdenBackend {
             case ("artefactos", "estado", "--json"): self = .artefactosEstado
             case ("artefactos", "consultar", "--json-stdin"): self = .artefactosConsultar
             case ("grafo", "consultar", "--json-stdin"): self = .grafoConsultar
+            case ("x-guardados", "buscar", "--json-stdin"): self = .xGuardadosBuscar
+            case ("x-descubrir", "ver", "--json-stdin"): self = .xDescubrirVer
+            case ("x-descubrir", "refrescar", "--json-stdin"): self = .xDescubrirRefrescar
+            case ("x-descubrir", "decidir", "--json-stdin"): self = .xDescubrirDecidir
             case ("artefactos", "indexar", "--json-stdin"): self = .artefactosIndexar
             case ("artefactos", "borrar", "--json"): self = .artefactosBorrar
             case ("firma", "estado", "--json"): self = .firmaEstado

@@ -687,5 +687,36 @@
   "Sources/GestorModelosCore/VozTiempoReal/ConfirmacionHablada.swift": {
     "motivo": "Lo que puede decir la persona para aprobar o cancelar, en los tres idiomas. Se reconoce al oírlo; no se pinta.",
     "textos": "*"
+  },
+  "Sources/GestorModelosCore/X/SelectoresX.swift": {
+    "motivo": "Código JavaScript que corre en la página de X, no un texto.",
+    "textos": [
+      "return window.__bridaX ? await window.__bridaX.paso() : null;",
+      "return window.__bridaX ? window.__bridaX.captura(id) : null;",
+      "return window.__bridaX ? window.__bridaX.perfil() : null;",
+      "if (window.__bridaX) { window.__bridaX.marcar(ids); }"
+    ]
+  },
+  "Sources/GestorModelosCore/X/CategoriasX.swift": {
+    "motivo": "Pistas de una categoría, que se buscan en lo guardado, y el nombre con el que se guardan las de serie: lo que se enseña es `titulo`.",
+    "textos": [
+      "escrito en blood",
+      "blood + lenguaje",
+      "hecho con rune",
+      "escrito en rust",
+      "motor de inferencia",
+      "pesos abiertos",
+      "código abierto",
+      "Motores",
+      "Desarrollo",
+      "IA"
+    ]
+  },
+  "Sources/GestorModelosCore/X/OrganizadorX.swift": {
+    "motivo": "Instrucciones que recibe el modelo.",
+    "textos": [
+      "chino simplificado",
+      "\n        Ordenas la biblioteca personal de publicaciones de X de alguien.⋯"
+    ]
   }
 }

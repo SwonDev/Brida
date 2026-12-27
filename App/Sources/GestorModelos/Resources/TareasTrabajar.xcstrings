@@ -6786,6 +6786,29 @@
         }
       }
     },
+    "reparto.cargando": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the split"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "el reparto"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拆分方案"
+          }
+        }
+      }
+    },
     "reparto.chocan": {
       "extractionState": "manual",
       "localizations": {

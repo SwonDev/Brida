@@ -183,6 +183,11 @@ enum ExportadorHistorialChatVLM {
                         imagenes: mensaje.imagenes.map {
                             ReferenciaImagenConversacionVLM(ruta: "", nombre: $0.nombre, mime: $0.mime)
                         },
+                        // De un archivo solo entra como dicho por la persona lo que va marcado así.
+                        documentos: dichoAparte(mensaje).map {
+                            AdjuntoDocumentoConversacionVLM(nombre: TextosZona02a.t("chat.texto-largo.nombre"), tipo: .texto,
+                                                            contenido: $0.contenido, esMensaje: true)
+                        },
                         razonamiento: mensaje.razonamiento,
                         truncado: mensaje.truncado,
                         metricas: mensaje.metricas.map {
@@ -243,10 +248,17 @@ enum ExportadorHistorialChatVLM {
             && !valor.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
     }
 
+    private static func dichoAparte(_ mensaje: MensajeConversacionRespaldo) -> [DocumentoMensajeRespaldo] {
+        guard mensaje.rol == RolConversacionVLM.usuario.rawValue else { return [] }
+        return (mensaje.extras?.documentos ?? []).filter { $0.esMensaje == true }
+    }
+
     private static func mensajeValido(_ mensaje: MensajeConversacionRespaldo) -> Bool {
         guard ["usuario", "modelo"].contains(mensaje.rol), mensaje.texto.count <= limiteTextoMensaje,
               (mensaje.razonamiento?.count ?? 0) <= limiteTextoMensaje,
               mensaje.imagenes.count <= 4,
+              dichoAparte(mensaje).count <= 1,
+              dichoAparte(mensaje).allSatisfy({ $0.contenido.count <= LimitesTextoChatVLM.maximo }),
               mensaje.imagenes.allSatisfy({ imagen in
                   !imagen.nombre.isEmpty && imagen.nombre.count <= 255
                       && !imagen.nombre.contains("/") && !imagen.nombre.contains("\\")

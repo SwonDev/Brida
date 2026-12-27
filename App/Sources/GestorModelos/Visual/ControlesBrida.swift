@@ -259,6 +259,8 @@ struct MenuAccionesBrida: View {
     var estiloIconoFila = false
     /// En una fila que no se recorre con el puntero, el icono se ve siempre.
     var iconoSiempreVisible = false
+    /// En una fila elegida, la tinta que se lee sobre su relleno.
+    var tintaIconoFila: Color?
     /// En acciones del extremo derecho de una fila, el panel se abre hacia dentro.
     var alinearMenuDerecha = false
     /// Mínimo puntual para que un menú con destinos largos no recorte sus nombres.
@@ -279,6 +281,7 @@ struct MenuAccionesBrida: View {
         ajustaAlAncho: Bool = false,
         estiloIconoFila: Bool = false,
         iconoSiempreVisible: Bool = false,
+        tintaIconoFila: Color? = nil,
         alinearMenuDerecha: Bool = false,
         anchoMenuMinimo: CGFloat = 0,
         identificadorCaptura: String? = nil,
@@ -290,6 +293,7 @@ struct MenuAccionesBrida: View {
         self.ajustaAlAncho = ajustaAlAncho
         self.estiloIconoFila = estiloIconoFila
         self.iconoSiempreVisible = iconoSiempreVisible
+        self.tintaIconoFila = tintaIconoFila
         self.alinearMenuDerecha = alinearMenuDerecha
         self.anchoMenuMinimo = anchoMenuMinimo
         self.identificadorCaptura = identificadorCaptura
@@ -302,7 +306,7 @@ struct MenuAccionesBrida: View {
             Group {
                 if estiloIconoFila {
                     IconoPixel(.masAcciones)
-                        .foregroundStyle(habilitado ? Estilo.textoSecundario : Estilo.textoDesactivado)
+                        .foregroundStyle(habilitado ? tintaIconoFila ?? Estilo.textoSecundario : Estilo.textoDesactivado)
                         .frame(width: 28, height: 28)
                         .background((encima || abierto) && habilitado ? Estilo.rellenoHover : Color.clear)
                         .clipShape(Circle())

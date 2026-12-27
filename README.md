@@ -166,7 +166,7 @@ Models run on your Mac. Brida has no servers of its own and collects no usage da
 | --- | --- | --- |
 | When you search for or download a model | Hugging Face or Civitai | What you search for. Your key, only if you link the account |
 | On its own, in the background | GitHub, PyPI, Hugging Face, Civitai, OSV and the official sites of a few tools | The names and versions of what you have installed, to look for new versions and security advisories and refresh the recommendations |
-| If you check **Internet** in the chat, which is off by default | Exa, a search engine | The text of your question and, if it’s very short, the previous one if that was searched too |
+| If you check **Internet** in the chat, which is off by default | A search engine: DuckDuckGo or, if it doesn’t answer, Exa, Parallel or Wikipedia; and, depending on the subject, GitHub, Hugging Face, Hacker News, Stack Overflow or arXiv. If they say little, the first pages found are opened too. If you paste a link, only that page | The text of your question and, if it’s very short, the previous one if that was searched too |
 | If a task uses Claude Code or Codex | That account’s provider | What the task asks for and the files it reads; the work goes online and uses your plan |
 | If a task asks for internet | The domains you allow it | Only what the task sends to that domain, after you allow it |
 

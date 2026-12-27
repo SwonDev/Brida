@@ -48,6 +48,8 @@ public struct PaqueteCopiaBrida: Codable, Sendable, Equatable {
     public var clavesTapadas: Int?
     /// Cuántos perfiles de inferencia guardados no se entendían y no van; ausente si van todos.
     public var perfilesIlegibles: Int?
+    /// Cuántas imágenes pegadas en el chat no caben en la copia; ausente si van todas.
+    public var imagenesFuera: Int?
 
     public init(
         formato: String = PaqueteCopiaBrida.formato,
@@ -57,8 +59,10 @@ public struct PaqueteCopiaBrida: Codable, Sendable, Equatable {
         tamanoSecciones: Int,
         consentimientoCuentas: Bool,
         clavesTapadas: Int? = nil,
-        perfilesIlegibles: Int? = nil
+        perfilesIlegibles: Int? = nil,
+        imagenesFuera: Int? = nil
     ) {
+        self.imagenesFuera = imagenesFuera
         self.perfilesIlegibles = perfilesIlegibles
         self.clavesTapadas = clavesTapadas
         self.formato = formato
@@ -118,6 +122,12 @@ extension ExportadorBrida {
         struct BloqueConversaciones: Encodable {
             let conversaciones: [ConversacionRespaldoBrida]
             let carpetas: [CarpetaConversacionesRespaldoBrida]
+            /// Sin ellas no se escribe: la huella de las copias que no las llevan es la de siempre.
+            let imagenes: [ImagenPegadaRespaldo]?
+        }
+        struct BloqueX: Encodable {
+            let publicaciones: [ElementoX]
+            let categorias: [CategoriaX]
         }
 
         let codificador = codificadorCanonico()
@@ -151,11 +161,16 @@ extension ExportadorBrida {
                     valor: favoritos)
         if documento.version >= DocumentoBrida.versionConCarpetas {
             try guardar(.conversaciones, elementos: conversaciones.count + carpetas.count,
-                        valor: BloqueConversaciones(conversaciones: conversaciones, carpetas: carpetas))
+                        valor: BloqueConversaciones(conversaciones: conversaciones, carpetas: carpetas,
+                                                       imagenes: documento.imagenesConversaciones))
         } else {
             try guardar(.conversaciones, elementos: conversaciones.count, valor: conversaciones)
         }
-        try guardar(.coleccionesX, elementos: coleccionesX.count, valor: coleccionesX)
+        if let categorias = documento.categoriasX {
+            try guardar(.coleccionesX, elementos: coleccionesX.count, valor: BloqueX(publicaciones: coleccionesX, categorias: categorias))
+        } else {
+            try guardar(.coleccionesX, elementos: coleccionesX.count, valor: coleccionesX)
+        }
         try guardar(.perfilesInferencia, elementos: perfiles.count, valor: perfiles)
         try guardar(.recetasModelos, elementos: recetas.count, valor: recetas)
         try guardar(.cuentasReferencia, elementos: cuentas.filter(\.vinculada).count, valor: cuentas)
@@ -196,9 +211,11 @@ extension ExportadorBrida {
         if !seleccion.contains(.conversaciones) {
             paquete.conversaciones = nil
             paquete.carpetasConversaciones = nil
+            paquete.imagenesConversaciones = nil
         }
         if !seleccion.contains(.coleccionesX) {
             paquete.coleccionesX = nil
+            paquete.categoriasX = nil
         }
         if !seleccion.contains(.perfilesInferencia) {
             paquete.perfilesInferencia = nil
@@ -216,8 +233,12 @@ extension ExportadorBrida {
         if !incluyeCuentas {
             paquete.cuentasReferencia = nil
         }
+        // Las imágenes no son texto: no se busca nada en ellas ni se tocan sus bytes.
+        let imagenes = paquete.imagenesConversaciones
+        paquete.imagenesConversaciones = nil
         let clavesTapadas: Int
         (paquete, clavesTapadas) = try ClavesEnRespaldo.tapadas(en: paquete)
+        paquete.imagenesConversaciones = imagenes
         paquete.integridad = try calcularIntegridad(de: paquete)
 
         let datos = try datosPorSeccion(de: paquete)
@@ -241,7 +262,8 @@ extension ExportadorBrida {
             consentimientoCuentas: consentimientoCuentas,
             clavesTapadas: clavesTapadas,
             perfilesIlegibles: seleccion.contains(.perfilesInferencia) && documento.perfilesIlegibles > 0
-                ? documento.perfilesIlegibles : nil
+                ? documento.perfilesIlegibles : nil,
+            imagenesFuera: seleccion.contains(.conversaciones) && documento.imagenesFuera > 0 ? documento.imagenesFuera : nil
         )
         return paquete
     }
@@ -274,8 +296,8 @@ extension ExportadorBrida {
             case .manifiesto: return documento.manifiesto.isEmpty && (documento.sinOrigen ?? []).isEmpty
             case .favoritos: return documento.favoritos == nil
             case .conversaciones: return documento.conversaciones == nil
-                && documento.carpetasConversaciones == nil
-            case .coleccionesX: return documento.coleccionesX == nil
+                && documento.carpetasConversaciones == nil && documento.imagenesConversaciones == nil
+            case .coleccionesX: return documento.coleccionesX == nil && documento.categoriasX == nil
             case .perfilesInferencia: return documento.perfilesInferencia == nil
             case .recetasModelos: return documento.recetasModelos == nil
             case .cuentasReferencia: return documento.cuentasReferencia == nil

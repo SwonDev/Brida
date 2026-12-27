@@ -1,8 +1,8 @@
 //! En qué situación está un motor, en una de cinco palabras, y por qué en una frase
 //! (`gestor_modelos/motores_situacion.py`).
 
-use brida_nucleo::idioma;
 use brida_nucleo::pesos_estado::Estado;
+use brida_nucleo::{frases, idioma};
 
 /// Lo que cuenta de una versión nueva que falló al probarla.
 const NO_PASO: [&str; 5] = [
@@ -53,6 +53,23 @@ fn ya_no_vale(texto: &str, instalada: &str) -> bool {
         return sin_v(ahora) != sin_v(instalada);
     }
     sin_v(texto.split_once(": ").map_or(texto, |(version, _)| version)) == sin_v(instalada)
+}
+
+/// Por qué la versión que falta no está puesta: (texto, versión, motivo). Descargada y a la espera de poder probarse, o la
+/// que se intentó y no pudo ser (`versión: motivo`, lo que apunta `motores_prueba.anotar_fallo`).
+fn no_puesta(texto: &str) -> Option<(&'static str, &str, &str)> {
+    if let Some((version, resto)) = texto.split_once(" lista, pendiente de prueba (")
+        && let Some(motivo) = resto.strip_suffix(')')
+    {
+        return (!version.contains(' ') && !motivo.is_empty()).then_some((
+            "situacion_por_probar",
+            version,
+            motivo,
+        ));
+    }
+    let (version, motivo) = texto.split_once(": ")?;
+    (!version.contains(' ') && version.contains(|c: char| c.is_ascii_digit()) && !motivo.is_empty())
+        .then_some(("situacion_no_se_puso", version, motivo))
 }
 
 /// `motores_situacion.de()`: (situación, por qué) en el idioma `codigo`.
@@ -124,7 +141,11 @@ pub(super) fn de(motor: &Motor<'_>, codigo: &str) -> (&'static str, Option<Strin
     } else if NO_PUESTA.iter().any(|p| r.contains(p)) {
         frase("situacion_nueva_no_puesta", &[])
     } else if motor.pendiente {
-        None
+        no_puesta(texto).and_then(|(clave, version, motivo)| {
+            let motivo = frases::traducir(motivo, codigo);
+            let motivo = motivo.trim_end_matches(['.', ' ']);
+            frase(clave, &[("version", version), ("motivo", motivo)])
+        })
     } else if r.starts_with("reprobada y desvetada ") {
         let version = texto.rsplit(' ').next().unwrap_or_default();
         frase("situacion_probada_otra_vez", &[("version", version)])

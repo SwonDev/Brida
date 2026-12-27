@@ -126,6 +126,15 @@
       ],
       "motivo": "Sin mantenimiento y sin fallo conocido. Es una macro: actúa al compilar y no viaja en la app.",
       "caduca": "2027-02-15"
+    },
+    {
+      "aviso": "RUSTSEC-2026-0724",
+      "paquete": "zbus",
+      "donde": [
+        "backend/terminal/Cargo.lock"
+      ],
+      "motivo": "Habla con D-Bus, que es de Linux. Llega por stencil-platform y no está en el motor que se compila para macOS.",
+      "caduca": "2027-02-15"
     }
   ]
 }

@@ -102,12 +102,16 @@ public struct ModeloSinOrigenManifiesto: Codable, Sendable, Equatable, Identifia
 /// - v3: las carpetas de conversaciones entran en la huella; paquete selectivo.
 /// - v4: las conversaciones llevan todo lo que tienen y los perfiles son los del servicio. Una Brida anterior la rechaza por
 ///   su versión: si se la tomara por v3, no cuadraría la huella y diría que está dañada.
+/// - v5: lleva las categorías de X. Solo la tiene la copia que las trae; las demás siguen siendo v4.
+/// - v6: lleva las imágenes pegadas en el chat. También solo la que las trae.
 public struct DocumentoBrida: Codable, Sendable, Equatable {
     public static let version = 1
     public static let versionCompletaAnterior = 2
     public static let versionConCarpetas = 3
     public static let versionConPerfiles = 4
     public static let versionCompleta = 4
+    public static let versionConCategoriasX = 5
+    public static let versionConImagenes = 6
     public static let tipo = "brida-exportacion"
     /// Lo que se puede volver a leer. Quien escribe una copia lo comprueba antes: una que no se puede restaurar no sirve.
     public static let longitudMaxima = 256 * 1024 * 1024
@@ -125,7 +129,11 @@ public struct DocumentoBrida: Codable, Sendable, Equatable {
     public var ajustesExtendidos: AjustesExtendidosExportados?
     public var conversaciones: [ConversacionRespaldoBrida]?
     public var carpetasConversaciones: [CarpetaConversacionesRespaldoBrida]?
+    /// Las imágenes pegadas en esas conversaciones. Ausentes si no hay ninguna.
+    public var imagenesConversaciones: [ImagenPegadaRespaldo]?
     public var coleccionesX: [ElementoX]?
+    /// Las categorías de lo guardado en X. Ausentes si la persona no ha cambiado las de serie.
+    public var categoriasX: [CategoriaX]?
     public var perfilesInferencia: [PerfilInferenciaRespaldo]?
     public var recetasModelos: [RecetaModeloRespaldo]?
     public var cuentasReferencia: [CuentaReferenciaRespaldo]?
@@ -137,13 +145,17 @@ public struct DocumentoBrida: Codable, Sendable, Equatable {
     public var paquete: PaqueteCopiaBrida?
     /// Cuántos perfiles guardados no se entienden y no han podido entrar. No se escribe aquí: lo cuenta el paquete.
     public var perfilesIlegibles = 0
+    /// Cuántas imágenes pegadas no han cabido. Lo cuenta también el paquete.
+    public var imagenesFuera = 0
 
     public enum CodingKeys: String, CodingKey {
         case tipo, version, generado, preferencias, manifiesto, favoritos, conversaciones, integridad
         case carpetasConversaciones = "carpetas_conversaciones"
+        case imagenesConversaciones = "imagenes_conversaciones"
         case sinOrigen = "sin_origen"
         case ajustesExtendidos = "ajustes_extendidos"
         case coleccionesX = "colecciones_x"
+        case categoriasX = "categorias_x"
         case perfilesInferencia = "perfiles_inferencia"
         case recetasModelos = "recetas_modelos"
         case cuentasReferencia = "cuentas_referencia"
@@ -160,6 +172,7 @@ public struct DocumentoBrida: Codable, Sendable, Equatable {
                 conversaciones: [ConversacionRespaldoBrida]? = nil,
                 carpetasConversaciones: [CarpetaConversacionesRespaldoBrida]? = nil,
                 coleccionesX: [ElementoX]? = nil,
+                categoriasX: [CategoriaX]? = nil,
                 perfilesInferencia: [PerfilInferenciaRespaldo]? = nil,
                 recetasModelos: [RecetaModeloRespaldo]? = nil,
                 cuentasReferencia: [CuentaReferenciaRespaldo]? = nil,
@@ -178,6 +191,7 @@ public struct DocumentoBrida: Codable, Sendable, Equatable {
         self.conversaciones = conversaciones
         self.carpetasConversaciones = carpetasConversaciones
         self.coleccionesX = coleccionesX
+        self.categoriasX = categoriasX
         self.perfilesInferencia = perfilesInferencia
         self.recetasModelos = recetasModelos
         self.cuentasReferencia = cuentasReferencia
@@ -192,7 +206,9 @@ public struct DocumentoBrida: Codable, Sendable, Equatable {
         ajustesExtendidos != nil
             || conversaciones != nil
             || carpetasConversaciones != nil
+            || imagenesConversaciones != nil
             || coleccionesX != nil
+            || categoriasX != nil
             || perfilesInferencia != nil
             || recetasModelos != nil
             || cuentasReferencia != nil
@@ -322,7 +338,7 @@ public enum ExportadorBrida {
         guard let objeto = try? JSONSerialization.jsonObject(with: datos) as? [String: Any],
               let tipo = objeto["tipo"] as? String, tipo == DocumentoBrida.tipo,
               let version = objeto["version"] as? Int else { return .failure(.jsonInvalido) }
-        guard (DocumentoBrida.version...DocumentoBrida.versionCompleta).contains(version) else {
+        guard (DocumentoBrida.version...DocumentoBrida.versionConImagenes).contains(version) else {
             return .failure(.versionNoSoportada(version))
         }
         guard var documento = try? decodificadorCanonico().decode(DocumentoBrida.self, from: datos),
@@ -350,7 +366,7 @@ public enum ExportadorBrida {
               atajos.values.allSatisfy({ $0.count <= 64 }) else { return .failure(.esquemaInvalido) }
 
         let clavesG6: Set<String> = [
-            "ajustes_extendidos", "conversaciones", "carpetas_conversaciones", "colecciones_x",
+            "ajustes_extendidos", "conversaciones", "carpetas_conversaciones", "imagenes_conversaciones", "colecciones_x",
             "perfiles_inferencia", "recetas_modelos", "cuentas_referencia", "memoria_asistente",
             "personas_asistente", "integridad", "paquete",
         ]
@@ -385,6 +401,11 @@ public enum ExportadorBrida {
         if let convs = documento.conversaciones {
             guard convs.count <= DocumentoBrida.maximoConversaciones else { return .failure(.esquemaInvalido) }
         }
+        if let imagenes = documento.imagenesConversaciones {
+            guard documento.version >= DocumentoBrida.versionConImagenes, documento.conversaciones != nil,
+                  imagenes.count <= ImagenPegadaRespaldo.maximoCuantas, Set(imagenes.map(\.id)).count == imagenes.count,
+                  imagenes.allSatisfy({ $0.datos.count <= ErrorChatVLM.maximoImagen }) else { return .failure(.esquemaInvalido) }
+        }
         if let carpetas = documento.carpetasConversaciones {
             let ids = carpetas.map(\.id)
             let nombres = carpetas.map { $0.nombre.lowercased() }
@@ -398,6 +419,10 @@ public enum ExportadorBrida {
             guard colsX.count <= DocumentoBrida.maximoConversaciones, colsX.allSatisfy(esElementoXValido) else {
                 return .failure(.esquemaInvalido)
             }
+        }
+        if let categorias = documento.categoriasX {
+            guard documento.version >= DocumentoBrida.versionConCategoriasX, documento.coleccionesX != nil,
+                  AlmacenCategoriasX.sonValidas(categorias) else { return .failure(.esquemaInvalido) }
         }
         if let cuentasBrutas = objeto["cuentas_referencia"] as? [[String: Any]] {
             let prohibidas = Set(["token", "secret", "password", "cookie", "api_key", "clave", "bearer"])

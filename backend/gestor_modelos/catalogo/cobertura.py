@@ -43,7 +43,7 @@ VALORES: dict[str, str] = {
     "identificar importar --json-stdin accion=<acción>": "enlazar mover copiar",
     "modelo-probar --json-stdin accion=<acción>": "probar benchmark",
     "texto-estudio --json-stdin accion=<acción>": "estado encender generar",
-    "busqueda-web --json-stdin operacion=<operación>": "estado ajustar buscar",
+    "busqueda-web --json-stdin operacion=<operación>": "estado ajustar buscar comprobar leer",
     "mejora-prompt --json-stdin operacion=<operación>":
         "mejorar traducir_ingles modelo_estado preparar_modelo describir_modelo",
     "explorar --json-stdin operacion=<operación>": "buscar ficha archivos enums por_hash encaje",
@@ -149,6 +149,13 @@ EXCLUIDAS: dict[str, str] = {
         texto-estudio --json-stdin accion=encender
         explorar --json-stdin operacion=enums
     """,
+    "Da solo los ids que la app enlaza con sus tarjetas; el Asistente busca igual, y con lo escrito, con «x_guardados_ver».": """
+        x-guardados buscar --json-stdin
+    """,
+    "Qué se busca en Internet y qué se descarta lo decide la persona en la sección X; el Asistente lee lo encontrado con «x_descubrir_ver».": """
+        x-descubrir refrescar --json-stdin
+        x-descubrir decidir --json-stdin
+    """,
     "Compara miniaturas de Civitai por la clave de su caché, que solo la app enlaza con una tarjeta.": """
         imagenes-similares --json-stdin ambitos=catalogo
     """,
@@ -209,6 +216,7 @@ CON_OPERACION: dict[str, str] = {
         VistaConectarHarnesses ConexionesHarness AlmacenPerfilesHarness ConfiguracionReversibleArchivo
         ConfiguracionReversibleJSONC
     """,
+    "x_guardados_ver x_categoria_guardar x_guardado_anotar": "CategoriasX",
     "personal_ver personal_favorito": "AlmacenFavoritos",
     "personal_ver personal_alias": "AlmacenAliasModelos",
     "personal_ver personal_proyecto personal_proyecto_contenido": "AlmacenProyectos",
@@ -258,15 +266,15 @@ SOLO_APP: dict[str, str] = {
         VozDelMac
     """,
     "Las conversaciones y los borradores de la persona: el Asistente solo trabaja con la que tiene abierta.": """
-        ConversacionesVLM AlmacenBorradoresMensaje AlmacenChatVLM
+        ConversacionesVLM AlmacenBorradoresMensaje AlmacenChatVLM BorradoresConversacionVLM PegadoChatVLM
     """,
     "Los comentarios que la persona escribe al revisar los cambios de un agente: se los manda ella desde Trabajar.": """
         ComentariosRevision
     """,
     "Guarda una copia donde la persona elige en el panel de macOS; el original no cambia.": """
         AlmacenInspectorComfyUI ExportacionUso GuardadoDiagnosticoSalud VistaActividad+Registro VistaEditorAtajos
-        VistaEstudioVoz+Resultado VistaProyectos VistaChatVLM ExportacionBenchmark TarjetaBenchmarkCompositor
-        ExportacionLoteGaleria VistaPiezas3D+Resultado
+        VistaEstudioVoz+Resultado VistaProyectos VistaHistorialChatVLM ExportacionBenchmark TarjetaBenchmarkCompositor
+        ExportacionLoteGaleria VistaPiezas3D+Resultado ModeloX
     """,
     "Edita a mano una imagen, un vídeo o una máscara mirando el resultado, y siempre en un archivo nuevo.": """
         EditorRapidoImagen SesionExportacionVideo VideoGaleriaModelo ContinuarVideoGaleria MascaraEstudio
@@ -280,7 +288,7 @@ SOLO_APP: dict[str, str] = {
         EntradaModelos+Vista
     """,
     "Funcionamiento interno: cachés, sesiones del chat, widget y lo que la app comparte con sus extensiones.": """
-        InstantaneaSQLite EstadoWidgetBrida BuzonCompartirX PistaSesionX ArchivoVistaAbierta
+        InstantaneaSQLite EstadoWidgetBrida BuzonCompartirX BuzonLecturasX PistaSesionX ArchivoVistaAbierta
         AgenteOmpAislado ArranqueHarnessChat TransporteSesionHarness SesionHerramientasChatVLM ProcedenciaTextos
         AsistentePrimeraEjecucion ResolvedorEjecutables AlmacenBrida HerramientasTrabajar
     """,

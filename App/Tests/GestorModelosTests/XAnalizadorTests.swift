@@ -577,6 +577,7 @@ struct XAnalizadorTests {
     func grupos() async throws {
         try await conAlmacen(["uno", "dos", "tres"]) { almacen in
             let modelo = try await analizado(almacen)
+            modelo.agrupacion = .tema
             #expect(modelo.grupos.map(\.id) == ["imagen", "video"])
             #expect(modelo.filtrados.map(\.raiz.texto) == ["uno", "tres", "dos"])
             let dos = try #require(modelo.elementos.first { $0.raiz.texto == "dos" })
@@ -585,10 +586,10 @@ struct XAnalizadorTests {
             modelo.agrupacion = .coleccion
             #expect(modelo.grupos.map(\.id) == [ColeccionX.porOmision, "Cine"])
             #expect(modelo.filtrados.map(\.raiz.texto) == ["tres", "uno", "dos"])
-            modelo.coleccionElegida = "Cine"
+            modelo.filtros.colecciones = ["Cine"]
             #expect(modelo.filtrados.map(\.raiz.texto) == ["dos"])
             #expect(await modelo.mover(dos, a: ColeccionX.porOmision) == nil)
-            #expect(modelo.coleccionElegida == nil, "un filtro por una colección que ya no existe se quita")
+            #expect(modelo.filtros.vacio, "un filtro por una colección que ya no existe se quita")
         }
     }
 
@@ -653,5 +654,42 @@ struct XAnalizadorTests {
             #expect(VistaFichaMarcadorX.destino(motor, motores: ["splash", "mlx-serve", "llamacpp"])?.consulta == id)
         }
         for seccion in ["hf", "civitai", "motores", "inventario", "x"] { #expect(Seccion.todasPorId[seccion] != nil) }
+    }
+
+    private static let encendido = ModelosEnMarcha(capturado: momento, modelos: [ModeloEnMarcha(
+        id: "gemma", nombre: "Gemma", motor: "splash", memoriaGib: 20, contexto: nil, desde: nil, trabajando: false, instancias: [], puerto: 8790)])
+
+    @Test("El modelo reparte lo guardado en colecciones, reutiliza las que hay y no toca lo que ordenó la persona")
+    func reparteEnColecciones() async throws {
+        try await conAlmacen(["Un crate nuevo", "Otro de Rust", "Lo ordené yo"]) { almacen in
+            let mio = try #require(try await almacen.todos().first { $0.raiz.usuario == "autor2" }).id
+            try await almacen.mover(mio, a: "Mías")
+            let modelo = ModeloFalso([
+                ModeloFalso.ok(#"{"tema":"rust","resumen":"Uno.","coleccion":"Cocina","entidades":[]}"#),
+                ModeloFalso.ok(#"{"tema":"rust","resumen":"Dos.","coleccion":"Desarrollo en Rust","entidades":[]}"#),
+                ModeloFalso.ok(#"{"tema":"rust","resumen":"Tres.","coleccion":"desarrollo en RUST","entidades":[]}"#),
+            ])
+            let analizador = analizador(almacen, modelo)
+            analizador.modelos(Self.encendido)
+            await analizador.analizar()
+
+            let porAutor = Dictionary(uniqueKeysWithValues: try await almacen.todos().map { ($0.raiz.usuario, $0) })
+            #expect(porAutor["autor2"]?.coleccion == "Mías")
+            #expect(porAutor["autor1"]?.coleccion == "Desarrollo en Rust")
+            #expect(porAutor["autor0"]?.coleccion == "Desarrollo en Rust")
+            #expect(porAutor["autor0"]?.marcador?.tema == .rust)
+            #expect(modelo.pedidos.withLock { $0.last?.prompt.contains("Desarrollo en Rust") } == true)
+        }
+    }
+
+    @Test("Un nombre de colección que no vale se ignora", arguments: ["", "https://malo.example/x", "123", "Guardados", String(repeating: "a", count: 61)])
+    func coleccionNoValida(nombre: String) throws {
+        let datos = try JSONSerialization.data(withJSONObject: ["tema": "texto", "coleccion": nombre, "entidades": [Any]()] as [String: Any])
+        let propuesta = ExtractoraX.leer(String(decoding: datos, as: UTF8.self), de: XExtractoraTests.elemento(["algo"]), ahora: Self.momento)
+        #expect(propuesta != nil && propuesta?.coleccion == nil)
+        let llenas = (0..<ExtractoraX.maximoColecciones).map { "Grupo \($0)" }
+        let otra = ExtractoraX.leer(#"{"tema":"texto","coleccion":"Una más","entidades":[]}"#, de: XExtractoraTests.elemento(["algo"]),
+                                    colecciones: llenas, ahora: Self.momento)
+        #expect(otra?.coleccion == nil)
     }
 }

@@ -8,7 +8,7 @@
 import Foundation
 
 public enum TemaX: String, Codable, CaseIterable, Sendable {
-    case texto, codigo, agentes, imagen, video, voz, musica
+    case texto, codigo, rust, agentes, imagen, video, voz, musica
     case tresD = "3d"
     case motores, entrenamiento, otros
 
@@ -24,6 +24,7 @@ public enum TemaX: String, Codable, CaseIterable, Sendable {
         (.tresD, ["3d", "mesh", "malla", "splat", "splats", "gaussian", "trellis", "三维"]),
         (.entrenamiento, ["entrenar", "entrenamiento", "training", "finetune", "finetuning", "fine-tuning", "fine-tune", "dataset", "datasets", "qlora", "dpo", "grpo", "训练", "微调"]),
         (.agentes, ["agente", "agentes", "agent", "agents", "agentic", "mcp", "tool-calling", "computer-use", "智能体"]),
+        (.rust, ["rust", "rustc", "cargo", "crate", "crates", "crates.io", "gpui", "tokio", "borrow-checker", "wgpu", "tauri"]),
         (.codigo, ["codigo", "code", "coding", "coder", "programar", "programacion", "ide", "swe-bench", "代码", "编程"]),
         (.motores, ["mlx", "llama.cpp", "ollama", "vllm", "metal", "inferencia", "inference", "tok/s", "tokens/s", "quantization", "cuantizacion", "speculative", "motor", "engine", "推理", "引擎", "量化"]),
         (.texto, ["llm", "llms", "chat", "reasoning", "razonamiento", "instruct", "gguf", "qwen", "gemma", "llama", "mistral", "deepseek", "context", "contexto", "大模型", "推理模型"]),

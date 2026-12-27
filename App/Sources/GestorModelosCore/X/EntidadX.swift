@@ -106,6 +106,10 @@ public struct FichaInvestigadaX: Codable, Equatable, Sendable {
     public var requisitos: [String]
     public var appleSilicon: SoporteAppleSiliconX
     public var vigencia: VigenciaInvestigadaX
+    /// Lo que un repositorio de GitHub dice de sí mismo.
+    public var descripcion: String?
+    public var estrellas: Int?
+    public var lenguaje: String?
 
     public init(
         repositorio: DatoInvestigadoX,
@@ -137,6 +141,8 @@ public struct EntidadX: Codable, Equatable, Sendable {
     public static let maximoRequisitos = 32
     public static let maximoRequisito = 200
     public static let maximoLicencia = 64
+    public static let maximoDescripcion = 400
+    public static let maximoLenguaje = 40
 
     public var tipo: TipoEntidadX
     public var nombre: String
@@ -261,6 +267,11 @@ public struct EntidadX: Codable, Equatable, Sendable {
             guard licencia.count <= maximoLicencia else { return .limiteExcedido("licencia_spdx") }
         }
         if let bytes = ficha.bytes.valor, bytes < 0 { return .valorFueraRango("bytes") }
+        if let descripcion = ficha.descripcion, descripcion.isEmpty || descripcion.count > maximoDescripcion {
+            return .limiteExcedido("descripcion")
+        }
+        if let lenguaje = ficha.lenguaje, lenguaje.isEmpty || lenguaje.count > maximoLenguaje { return .limiteExcedido("lenguaje") }
+        if let estrellas = ficha.estrellas, estrellas < 0 { return .valorFueraRango("estrellas") }
         guard esFuenteOpcional(ficha.repositorio.fuente), esFuenteOpcional(ficha.licenciaSpdx.fuente),
               esFuenteOpcional(ficha.bytes.fuente) else { return .urlNoSegura("fuente") }
         guard ficha.requisitos.count <= maximoRequisitos else { return .limiteExcedido("requisitos") }

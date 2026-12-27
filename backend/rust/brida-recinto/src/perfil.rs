@@ -88,6 +88,11 @@ pub fn orden(recinto: &Recinto, casa_persona: &Path) -> Vec<String> {
     orden
 }
 
+/// ¿Está `ruta` donde el recinto no deja leer nada que no se abra a propósito? Son las carpetas que cierra [`base`].
+pub(crate) fn cerrada(ruta: &Path, casa_persona: &Path) -> bool {
+    ruta.starts_with(casa_persona) || ruta.starts_with("/Users") || ruta.starts_with("/Volumes")
+}
+
 /// `aislamiento.orden`: el recinto común de lo que ejecuta código de terceros, con sus subprocesos.
 fn base(lectura: &[&str], vedado: &[&str], puerto: Option<u16>, servicios: &[&str]) -> String {
     let escucha = puerto.map_or_else(String::new, |p| {
@@ -155,6 +160,10 @@ fn de_tarea(recinto: &Recinto) -> String {
     reglas.push(')');
     // Escribir: su casa y sus temporales, y de `/dev` solo lo que no es de nadie. Sus tres carpetas no las puede mover ni
     // rehacer: cambiaría una por un enlace a la de la persona, y la vez siguiente el recinto se abriría ahí.
+    //
+    // En un disco que no es el de arranque, lo que usa Foundation para guardar de una vez (`swift build`, por ejemplo) pasa por
+    // `.TemporaryItems`, en la raíz del disco y común a todos los programas. Si la ve y no puede escribir en ella, se rinde; si
+    // para él no existe, lo hace al lado del archivo, que es lo que ya pasa en el disco de arranque.
     reglas.push_str(
         r#"
 (allow file-write* (subpath (param "HOGAR")) (subpath (param "TEMPORAL")))
@@ -168,6 +177,7 @@ fn de_tarea(recinto: &Recinto) -> String {
   (require-all (regex #"^/dev/ttys[0-9]+") (extension "com.apple.sandbox.pty")))
 (deny file-read* file-read-data file-read-xattr (subpath "/opt/homebrew/var") (subpath "/usr/local/var"))
 (allow file-read-metadata (literal "/private/tmp"))
+(deny file-test-existence (with errno ENOENT) (regex #"^/Volumes/[^/]+/\.TemporaryItems(/|$)"))
 (deny process-info*)
 (allow process-info* (target same-sandbox))
 (allow mach-register mach-lookup
@@ -272,6 +282,21 @@ mod tests {
             String::from_utf8_lossy(&salida.stderr)
         );
         String::from_utf8(salida.stdout).expect("UTF-8")
+    }
+
+    /// Un programa que se queda fuera de estas no necesita que se le abra nada; uno de estas, sin abrirlo, no arranca.
+    #[test]
+    fn otro_disco_tambien_esta_cerrado() {
+        let persona = Path::new("/Users/ana");
+        for (ruta, esta) in [
+            ("/Users/ana/.local/bin/omp", true),
+            ("/Volumes/Trabajo/bin/omp", true),
+            ("/Users/Shared/bin/omp", true),
+            ("/opt/homebrew/bin/omp", false),
+            ("/VolumesDeOtro/omp", false),
+        ] {
+            assert_eq!(cerrada(Path::new(ruta), persona), esta, "{ruta}");
+        }
     }
 
     #[test]

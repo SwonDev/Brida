@@ -54921,19 +54921,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search by text or author"
+            "value": "Search what you saved"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscar por texto o autor"
+            "value": "Buscar en lo guardado"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "按文字或作者搜索"
+            "value": "搜索已保存内容"
           }
         }
       }
@@ -55802,30 +55802,6 @@
         }
       }
     },
-    "x.guardados.abrir-navegador": {
-      "comment": "",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open the browser"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir el navegador"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开浏览器"
-          }
-        }
-      }
-    },
     "x.guardados.cargando": {
       "comment": "",
       "extractionState": "manual",
@@ -55850,30 +55826,6 @@
         }
       }
     },
-    "x.guardados.confirmar-quitar": {
-      "comment": "",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove this saved copy of @%@? Nothing on X is changed."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Quitar esta copia guardada de @%@? No se modifica nada en X."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "要移除 @%@ 的这份已保存副本吗？不会更改 X 上的任何内容。"
-          }
-        }
-      }
-    },
     "x.guardados.error": {
       "comment": "",
       "extractionState": "manual",
@@ -55894,30 +55846,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法读取已保存的内容"
-          }
-        }
-      }
-    },
-    "x.guardados.quitar-accesible": {
-      "comment": "",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove @%@’s post"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quitar la publicación de @%@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "移除 @%@ 的帖子"
           }
         }
       }
@@ -55977,19 +55905,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click “Save to Brida” on a post in the browser, or send it from another app’s Share menu. Only what you choose is saved."
+            "value": "Import all your X bookmarks at once, or click “Save to Brida” on a post in the browser. You can also send it from another app’s Share menu."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulsa «Guardar en Brida» en una publicación del navegador, o envíala desde el menú Compartir de otra app. Solo se guarda lo que eliges."
+            "value": "Trae de una vez tus marcadores de X o pulsa «Guardar en Brida» en una publicación del navegador. También puedes enviarla desde el menú Compartir de otra app."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在浏览器中点按帖子上的“保存到 Brida”，或从其他应用的共享菜单发送。只会保存你选择的内容。"
+            "value": "一次导入你的全部 X 书签，或在浏览器中点按帖子上的“保存到 Brida”。也可以从其他应用的共享菜单发送。"
           }
         }
       }

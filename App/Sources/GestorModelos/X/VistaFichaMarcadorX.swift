@@ -13,9 +13,15 @@ struct VistaFichaMarcadorX: View {
     let elemento: ElementoX
     let modelo: ModeloX
     let analizador: AnalizadorGuardadosX
+    /// Abre el Asistente al lado, con esta publicación delante.
+    var alPreguntar: () -> Void = {}
+    var alEtiquetar: () -> Void = {}
     /// Cierra la ficha y devuelve el foco a su fila.
     let alCerrar: () -> Void
 
+    /// Se lee como un texto, no de lado a lado de la ventana.
+    private static let ancho: CGFloat = 560
+    private static let anchoLateral: CGFloat = 220
     /// Ancho de la columna de pares clave-valor.
     private static let anchoClave: CGFloat = 110
     private static let otraColeccion = "\u{0}otra"
@@ -23,6 +29,11 @@ struct VistaFichaMarcadorX: View {
     @State private var grafo = EstadoGrafoFicha()
     @State private var nuevaColeccion: String?
     @State private var falloColeccion: String?
+    /// Lo que se está escribiendo en la nota; `nil` si no se está editando.
+    @State private var nota: String?
+    /// Lo que se encontró al leer su página en X.
+    @State private var lectura: String?
+    private let completador = CompletadorX.compartido
     @Environment(EstadoSecciones.self) private var secciones
     @Environment(AlmacenApp.self) private var almacen: AlmacenApp?
 
@@ -32,10 +43,15 @@ struct VistaFichaMarcadorX: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Estilo.espacioTarjeta) {
             cabecera
-            publicacion
-            ordenacion
-            ReglaBrida()
-            loQueNombra
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: Estilo.espacioSeccion) {
+                    VStack(alignment: .leading, spacing: Estilo.espacioTarjeta) { publicacion; ReglaBrida(); loQueNombra }
+                        .frame(minWidth: 460, maxWidth: Self.ancho, alignment: .leading)
+                    lateral.frame(width: Self.anchoLateral, alignment: .leading)
+                }
+                VStack(alignment: .leading, spacing: Estilo.espacioTarjeta) { publicacion; lateral; ReglaBrida(); loQueNombra }
+                    .frame(maxWidth: Self.ancho, alignment: .leading)
+            }
         }
         .margenCaja(Estilo.espacioTarjeta)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -55,26 +71,58 @@ struct VistaFichaMarcadorX: View {
         })
     }
 
+    /// Lo que pone la persona: su nota y dónde la tiene.
+    private var lateral: some View {
+        VStack(alignment: .leading, spacing: Estilo.espacioTarjeta) {
+            laNota
+            etiquetas
+            categorias
+            ordenacion
+        }
+    }
+
     // MARK: - La publicación
 
     private var cabecera: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Estilo.espacioControl) {
-            VStack(alignment: .leading, spacing: Estilo.espacioMicro) {
-                Text(ModeloX.autor(elemento.raiz.usuario))
-                    .font(Estilo.mono(13)).foregroundStyle(Estilo.texto)
-                Text(procedencia).font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario)
-            }
-            Spacer(minLength: Estilo.espacioControl)
+        FlujoBrida(espacio: Estilo.espacioControl) {
+            Button(TextosZona02e.t("x.chat.preguntar"), action: alPreguntar)
+                .buttonStyle(.bridaPrimario)
             Button(TextosBrida.texto("x.ficha.abrir-en-x", respaldo: "Abrir en X")) { abrir(elemento.raiz.urlCanonica) }
                 .buttonStyle(.bridaSecundario)
                 .accessibilityLabel(ModeloX.frase("abrir-publicacion", autor: elemento.raiz.usuario) {
                     TextosBrida.texto("x.ficha.abrir-publicacion",
                                       respaldo: "Abrir la publicación de @%@ en el navegador", causa: $0)
                 })
+            if elemento.respuestas.isEmpty {
+                Button(TextosZona02e.t(elemento.soloEnlace ? "x.completar" : "x.completar.hilo"), action: completar)
+                    .buttonStyle(.bridaSecundario)
+                    .tooltipBrida(TextosZona02e.t("x.completar.ayuda"))
+                    .disabled(completador.leyendo != nil)
+            }
+            BotonFavoritaX(favorita: marcador?.favorita == true) {
+                Task { falloColeccion = await modelo.destacar([elemento.id], marcador?.favorita != true) }
+            }
             Button(TextosBrida.texto("x.ficha.cerrar", respaldo: "Cerrar")) { alCerrar() }
                 .buttonStyle(.bridaSecundario)
                 .accessibilityLabel(TextosBrida.texto("x.ficha.cerrar-ficha",
                                                       respaldo: "Cerrar la ficha y volver a la lista"))
+        }
+    }
+
+    private func completar() {
+        lectura = nil
+        Task {
+            let resultado = await completador.leer(elemento)
+            await modelo.cargar()
+            lectura = switch resultado {
+            case .leida(nuevos: 0): TextosZona02e.t("x.completar.nada")
+            // Lo nuevo se ve: no hay que decirlo.
+            case .leida: nil
+            case .noAparece: TextosZona02e.t("x.completar.no-aparece")
+            case .ocupado: TextosZona02e.t("x.completar.ocupado")
+            case let .fallo(causa): causa
+            }
+            if resultado != .ocupado { analizador.solicitar() }
         }
     }
 
@@ -88,6 +136,15 @@ struct VistaFichaMarcadorX: View {
 
     @ViewBuilder
     private var publicacion: some View {
+        Text(procedencia).font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario).fixedSize(horizontal: false, vertical: true)
+        if elemento.fueraDeX == true {
+            Text(TextosZona02e.t("x.fuera.ficha")).font(Estilo.descripcion).foregroundStyle(Estilo.textoCuerpo).fixedSize(horizontal: false, vertical: true)
+        }
+        if completador.leyendo == elemento.id {
+            InsigniaBrida(TextosZona02e.t("x.completar.leyendo"), tono: .trabajando)
+        } else if let lectura {
+            Text(lectura).font(Estilo.descripcion).foregroundStyle(Estilo.textoCuerpo).fixedSize(horizontal: false, vertical: true)
+        }
         if elemento.soloEnlace {
             Text(TextosZona02e.t("x.solo-enlace.ayuda"))
                 .font(Estilo.cuerpo).foregroundStyle(Estilo.textoCuerpo)
@@ -100,9 +157,91 @@ struct VistaFichaMarcadorX: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .seleccionBrida()
                     }
+                    if let cita = publicacion.cita { citada(cita) }
+                }
+                if !elemento.imagenes.isEmpty {
+                    MediosFichaX(medios: elemento.imagenes) { abrir(elemento.raiz.urlCanonica) }
                 }
                 ForEach(enlaces, id: \.self) { enlace in filaEnlace(enlace) }
             }
+        }
+    }
+
+    /// La publicación a la que esta responde o que comenta.
+    private func citada(_ cita: CitaX) -> some View {
+        VStack(alignment: .leading, spacing: Estilo.espacioMicro) {
+            HStack(alignment: .firstTextBaseline, spacing: Estilo.espacioControl) {
+                Text(TextosZona02e.t("x.ficha.cita-a", ModeloX.autor(cita.usuario)))
+                    .font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario)
+                Spacer(minLength: 0)
+                Button(TextosZona02d.t("comun.abrir")) { abrir(cita.urlCanonica) }
+                    .buttonStyle(.bridaSecundario)
+                    .accessibilityLabel(TextosZona02e.t("x.ficha.abrir-direccion", cita.urlCanonica))
+            }
+            Text(verbatim: cita.texto).font(Estilo.descripcion).foregroundStyle(Estilo.textoCuerpo)
+                .fixedSize(horizontal: false, vertical: true).seleccionBrida()
+        }
+        .padding(.leading, Estilo.espacioGrupo)
+        .overlay(alignment: .leading) { Rectangle().fill(Estilo.lineaFuerte).frame(width: 2) }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    // MARK: - Las etiquetas
+
+    /// Con un clic se ve todo lo que lleva la misma.
+    private var etiquetas: some View {
+        VStack(alignment: .leading, spacing: Estilo.espacioControl) {
+            EtiquetaBrida(TextosZona02e.t("x.etiquetas"))
+            let suyas = marcador?.etiquetas ?? []
+            if suyas.isEmpty {
+                Text(TextosZona02e.t("x.etiquetas.sin")).font(Estilo.cuerpo).foregroundStyle(Estilo.textoCuerpo)
+            } else {
+                FlujoBrida(espacio: Estilo.espacioControl) {
+                    ForEach(suyas, id: \.self) { etiqueta in
+                        Button { modelo.filtros = FiltrosX(etiquetas: [etiqueta]) } label: {
+                            Text(verbatim: "#\(etiqueta)").font(Estilo.procedencia).foregroundStyle(Estilo.textoCuerpo)
+                                .padding(.horizontal, Estilo.espacioControl).padding(.vertical, Estilo.espacioMicro)
+                                .background { CaraControl(reposo: Estilo.relleno) }
+                        }
+                        .buttonStyle(EstiloBotonPlanoBrida())
+                        .tooltipBrida(TextosZona02e.t("x.etiquetas.ver", etiqueta))
+                    }
+                }
+            }
+            Button(TextosZona02e.t("x.etiquetas.cambiar"), action: alEtiquetar).buttonStyle(.bridaSecundario)
+        }
+    }
+
+    // MARK: - La nota
+
+    @ViewBuilder
+    private var laNota: some View {
+        if let nota {
+            VStack(alignment: .leading, spacing: Estilo.espacioControl) {
+                CampoTextoBrida(TextosZona02e.t("x.nota.ejemplo"), texto: Binding(get: { nota }, set: { self.nota = $0 }), lineas: 3...10)
+                HStack(spacing: Estilo.espacioControl) {
+                    Button(TextosZona02e.t("x.nota.guardar")) { guardarNota(nota) }
+                    Button(TextosZona02d.t("comun.cancelar")) { self.nota = nil }
+                }
+                .buttonStyle(.bridaSecundario)
+            }
+        } else {
+            VStack(alignment: .leading, spacing: Estilo.espacioControl) {
+                if let suya = marcador?.nota {
+                    EtiquetaBrida(TextosZona02e.t("x.nota"))
+                    Text(verbatim: suya).font(Estilo.cuerpo).foregroundStyle(Estilo.textoCuerpo)
+                        .fixedSize(horizontal: false, vertical: true).seleccionBrida()
+                }
+                Button(TextosZona02e.t(marcador?.nota == nil ? "x.nota.anadir" : "x.nota.editar")) { nota = marcador?.nota ?? "" }
+                    .buttonStyle(.bridaSecundario)
+            }
+        }
+    }
+
+    private func guardarNota(_ texto: String) {
+        Task {
+            falloColeccion = await modelo.anotar(elemento, texto)
+            if falloColeccion == nil { nota = nil }
         }
     }
 
@@ -134,32 +273,50 @@ struct VistaFichaMarcadorX: View {
 
     private var ordenacion: some View {
         VStack(alignment: .leading, spacing: Estilo.espacioControl) {
-            HStack(spacing: Estilo.espacioGrupo) {
-                Text(TextosZona02e.t("x.ficha.tema", ModeloX.tema(elemento).titulo))
-                    .font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario)
-                MenuBrida(TextosZona02d.t("comun.coleccion"), opciones: opcionesColeccion, seleccion: Binding(
-                    get: { ModeloX.coleccion(elemento) },
-                    set: { elegida in
-                        falloColeccion = nil
-                        if elegida == Self.otraColeccion { nuevaColeccion = "" } else { mover(a: elegida) }
-                    }))
-            }
+            EtiquetaBrida(TextosZona02d.t("comun.coleccion"))
+            MenuBrida(TextosZona02d.t("comun.coleccion"), opciones: opcionesColeccion, seleccion: Binding(
+                get: { ModeloX.coleccion(elemento) },
+                set: { elegida in
+                    falloColeccion = nil
+                    if elegida == Self.otraColeccion { nuevaColeccion = "" } else { mover(a: elegida) }
+                }), mostrarEtiqueta: false, ajustaAlAncho: true)
             if let nuevaColeccion {
-                HStack(spacing: Estilo.espacioControl) {
+                FlujoBrida(espacio: Estilo.espacioControl) {
                     CampoTextoBrida(TextosZona02d.t("favoritos.nombre-coleccion"), texto: Binding(
                         get: { nuevaColeccion }, set: { self.nuevaColeccion = $0 }))
                         .frame(maxWidth: 280)
                         .onSubmit { mover(a: nuevaColeccion) }
                     Button(TextosZona02e.t("x.coleccion.mover")) { mover(a: nuevaColeccion) }
-                        .buttonStyle(.bridaPrimario)
+                        .buttonStyle(.bridaSecundario)
                         .disabled(ocupada || nuevaColeccion.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     Button(TextosZona02d.t("comun.cancelar")) { self.nuevaColeccion = nil }
                         .buttonStyle(.bridaSecundario)
                 }
             }
-            if let falloColeccion {
-                Text(falloColeccion).font(Estilo.ayuda).foregroundStyle(Estilo.estadoError)
-                    .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// En cuáles está, y un menú para ponerla o quitarla a mano.
+    @ViewBuilder
+    private var categorias: some View {
+        let suyas = modelo.categoriasDe[elemento.id] ?? []
+        let nombres = modelo.categorias.filter { suyas.contains($0.id) }.map(\.titulo)
+        if let falloColeccion {
+            Text(falloColeccion).font(Estilo.ayuda).foregroundStyle(Estilo.estadoError)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        VStack(alignment: .leading, spacing: Estilo.espacioControl) {
+            EtiquetaBrida(TextosZona02e.t("x.categorias"))
+            Text(nombres.isEmpty ? TextosZona02e.t("x.categoria.ninguna") : nombres.joined(separator: ", "))
+                .font(Estilo.cuerpo).foregroundStyle(Estilo.textoCuerpo)
+                .fixedSize(horizontal: false, vertical: true)
+            if !modelo.categorias.isEmpty {
+                MenuAccionesBrida(TextosZona02e.t("x.categoria.cambiar"), acciones: modelo.categorias.map { categoria in
+                    let dentro = suyas.contains(categoria.id)
+                    return AccionMenuBrida(titulo: categoria.titulo, marcada: dentro) {
+                        Task { falloColeccion = await modelo.poner(elemento, en: categoria.id, !dentro) }
+                    }
+                })
             }
         }
     }
@@ -241,7 +398,7 @@ struct VistaFichaMarcadorX: View {
                 ForEach(modelos, id: \.id) { nodo in
                     let id = String(nodo.id.dropFirst("modelo:".count))
                     Button(TextosZona02e.t("x.ficha.ver-modelo", NombreModelo.visible(nodo.etiqueta ?? id).nombre)) { ir(a: "inventario", id) }
-                        .buttonStyle(.bridaPrimario)
+                        .buttonStyle(.bridaSecundario)
                 }
             }
         }
@@ -255,12 +412,20 @@ struct VistaFichaMarcadorX: View {
                 Text(PresentacionMarcadorX.etiquetaTipo(entidad.tipo))
                     .font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario)
             }
+            if let descripcion = entidad.investigacion.descripcion {
+                Text(verbatim: descripcion).font(Estilo.cuerpo).foregroundStyle(Estilo.textoCuerpo)
+                    .fixedSize(horizontal: false, vertical: true).seleccionBrida()
+            }
+            if let cifras = Self.cifras(entidad.investigacion) {
+                Text(cifras).font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario).monospacedDigit()
+            }
             ForEach(Array(entidad.evidencia.prefix(1).enumerated()), id: \.offset) { _, evidencia in
                 HStack(alignment: .firstTextBaseline, spacing: Estilo.espacioControl) {
                     Text(TextosBrida.texto("x.ficha.evidencia", respaldo: "«%@»", causa: evidencia.texto))
                         .font(Estilo.descripcion).foregroundStyle(Estilo.textoCuerpo)
                         .fixedSize(horizontal: false, vertical: true)
-                    if let url = Self.urlSegura(evidencia.url) {
+                    // De la propia publicación no hace falta enlace: está arriba.
+                    if evidencia.url != elemento.raiz.urlCanonica, let url = Self.urlSegura(evidencia.url) {
                         Button(TextosZona02e.t("x.ficha.donde-lo-dice")) { modelo.abrirEnlace(url) }
                             .buttonStyle(.bridaSecundario)
                     }
@@ -275,6 +440,11 @@ struct VistaFichaMarcadorX: View {
                 if let enlace = entidad.urlsFuente.first, let url = Self.urlSegura(enlace) {
                     Button(TextosZona02e.t("x.ficha.abrir-pagina")) { modelo.abrirEnlace(url) }
                         .buttonStyle(.bridaSecundario)
+                    if let orden = Self.ordenDeClonar(url) {
+                        Button(TextosZona02e.t("x.ficha.copiar-clone")) { modelo.copiar(orden, dicho: TextosZona02e.t("x.ficha.clone-copiado")) }
+                            .buttonStyle(.bridaSecundario)
+                            .tooltipBrida(orden)
+                    }
                 }
             }
             if entidad.comprobada, entidad.tipo != .tecnica {
@@ -283,6 +453,21 @@ struct VistaFichaMarcadorX: View {
         }
         .padding(.vertical, Estilo.espacioControl)
         .accessibilityElement(children: .contain)
+    }
+
+    /// Cuánta gente lo sigue y en qué está escrito, según el propio repositorio.
+    static func cifras(_ ficha: FichaInvestigadaX) -> String? {
+        let partes = [ficha.estrellas.map { ModeloX.cuantas("x.ficha.estrellas", $0) }, ficha.lenguaje, ficha.licenciaSpdx.valor].compactMap(\.self)
+        return ficha.estrellas == nil && ficha.lenguaje == nil ? nil : partes.joined(separator: " · ")
+    }
+
+    /// Lo que se pega en el terminal para tener el repositorio. El enlace lo escribió un desconocido: solo vale si es
+    /// exactamente un repositorio de GitHub, sin nada que el terminal pudiera entender como otra orden.
+    static func ordenDeClonar(_ url: URL) -> String? {
+        guard url.scheme == "https", url.host?.lowercased() == "github.com", url.query == nil, url.fragment == nil,
+              let partes = url.path.wholeMatch(of: /\/([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9_][A-Za-z0-9._-]{0,99})\/?/) else { return nil }
+        let nombre = partes.2.hasSuffix(".git") ? partes.2.dropLast(4) : partes.2
+        return "git clone https://github.com/\(partes.1)/\(nombre).git"
     }
 
     private func comprobacion(_ entidad: EntidadX) -> String {

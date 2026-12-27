@@ -103,9 +103,9 @@ private func perfilGuardadoJson(_ temperatura: Double) -> String {
 
 @Suite("Vía real de mover y perfiles", .serialized, .estadoDePruebaPropio)
 struct DeshacerViaRealTests {
-    /// Raíz temporal del arnés, fuera de `/private` para conservar la forma de ruta del contrato.
-    private static let tmpArnes = LimpiezaTemporalPruebas.base.resolvingSymlinksInPath().path
-
+    /// Raíz temporal del arnés, fuera de `/private` para conservar la forma de ruta del contrato, y de `/Volumes`: el
+    /// servicio daría por desconectado un disco que la prueba no declara.
+    private static let tmpArnes = baseTemporal().resolvingSymlinksInPath().path
 
     @Test("Mover modelo deshace y rehace en el backend, verificando la ubicación antes de cada paso")
     func moverModeloViaReal() async throws {

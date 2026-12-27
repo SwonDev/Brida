@@ -17,6 +17,8 @@ struct VistaMarkdownChatVLM: View {
     let copiado: String?
     let copiar: (_ clave: String, _ contenido: String) -> Void
     @State private var porAbrir: URL?
+    @Environment(EstadoSecciones.self) private var secciones: EstadoSecciones?
+    @Environment(\.openWindow) private var openWindow
 
     static let anchoParrafo: CGFloat = 680
 
@@ -29,7 +31,7 @@ struct VistaMarkdownChatVLM: View {
             }
         }
         .environment(\.openURL, OpenURLAction { url in
-            porAbrir = EnlaceDeRespuesta.abrible(url)
+            abrir(url)
             return .handled
         })
         .dialogoBrida(TextosZona02a.t("markdown.enlace.titulo"), isPresented: Binding(get: { porAbrir != nil }, set: { if !$0 { porAbrir = nil } }),
@@ -37,6 +39,29 @@ struct VistaMarkdownChatVLM: View {
                       confirmar: AccionDialogoBrida(titulo: TextosZona02a.t("markdown.enlace.abrir"), destructiva: false) {
                           if let porAbrir { NSWorkspace.shared.open(porAbrir) }
                       })
+    }
+
+    /// Desde un chat en su propia ventana, la ficha sale en la principal.
+    private func traerPrincipal() {
+        let principales = NSApp?.windows.filter { $0.identifier?.rawValue.hasPrefix(LimpiezaPreferencias.ventanaPrincipal) == true } ?? []
+        guard !principales.contains(where: \.isKeyWindow) else { return }
+        if let principal = principales.first {
+            if principal.isMiniaturized { principal.deminiaturize(nil) }
+            principal.makeKeyAndOrderFront(nil)
+        } else { openWindow(id: LimpiezaPreferencias.ventanaPrincipal) }
+    }
+
+    /// Lo que ya está guardado de X se enseña en Brida; lo demás pregunta antes de salir al navegador.
+    private func abrir(_ url: URL) {
+        guard let secciones, let publicacion = URLCanonicaX.tweet(de: url.absoluteString) else {
+            return porAbrir = EnlaceDeRespuesta.abrible(url)
+        }
+        Task {
+            if let guardado = await secciones.guardadoDeX(publicacion) {
+                secciones.abrirGuardadoDeX(guardado)
+                traerPrincipal()
+            } else { porAbrir = EnlaceDeRespuesta.abrible(url) }
+        }
     }
 }
 

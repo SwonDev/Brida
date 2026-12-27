@@ -424,9 +424,12 @@ impl Que {
 }
 
 /// Una parada con su programa abierto: si la persona sigue la conversación en el terminal, vuelve a estar trabajando.
+/// Su sesión también está viva mientras se cierra la orden que no ha podido abrirlo: sin cuidador no hay programa, y tomarla por él
+/// cambiaría el motivo de la parada.
 fn reanimar(tarea: &mut Tarea, viva: Option<bool>, visto: &Visto) {
     let senal = visto.senal(tarea);
-    if viva == Some(true) && senal == Some(Senal::Trabajando) {
+    let abierto = viva == Some(true) && visto.pulso(tarea).is_some_and(Pulso::vive);
+    if abierto && senal == Some(Senal::Trabajando) {
         tarea.ha_trabajado = true;
         tarea.pasar(Fase::Trabajando, visto.ahora);
     }

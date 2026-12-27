@@ -22,7 +22,7 @@ import zipfile
 from . import idioma, rutas, util
 from . import avisos_seguridad
 
-from .motores_registro import AvisosSinArreglo, COMMIT, DescargaExcedida, HuellaDistinta, NOMBRE_SEGURO, PYTHON_ENTORNOS, SinMotor, VERSION_ESTABLE, _get_json, _sin_v
+from .motores_registro import Aplazada, AvisosSinArreglo, COMMIT, DescargaExcedida, HuellaDistinta, NOMBRE_SEGURO, PYTHON_ENTORNOS, SinMotor, VERSION_ESTABLE, _get_json, _sin_v, ruta_registro
 from .motores_versiones import _digest_esperado_pypi, _nombre_etiqueta, attestacion_pep740_esperada
 from .motores_entorno import (
     _correr,
@@ -518,21 +518,36 @@ def _instalar_servidor(m: dict, info: dict, etapa: str, al_progreso=None) -> dic
     return extra
 
 
-def _comprobar_avisos_lock(m: dict, info: dict, base: str, etapa: str, extra: dict, *, actualizar: bool) -> None:
+def _carpeta_en_uso(m: dict, base: str) -> str:
+    """Dónde vive la versión que se usa ahora: la activa del registro o, si aún no hay ninguna, la que se instaló por fuera de
+    él (`binario_legado`). Sin mirar esa, todo aviso parecía nuevo y el motor se quedaba retenido para siempre."""
+    actual, legado = os.path.join(base, "actual"), m.get("binario_legado")
+    if os.path.isdir(actual) or not isinstance(legado, str):
+        return actual
+    ruta = ruta_registro(legado)
+    return ruta.split("/actual/", 1)[0] + "/actual" if "/actual/" in ruta else os.path.dirname(os.path.dirname(ruta))
+
+
+def _comprobar_avisos_lock(m: dict, info: dict, base: str, etapa: str, extra: dict, *, actualizar: bool,
+                           aceptados: list[str] | None = None) -> None:
     """El entorno resuelto se comprueba en OSV antes de activarlo; sin red o sin OSV se sigue y se anota. Una
-    actualización de un motor sano no pasa si añade avisos que la versión instalada no tenga; sin una versión sana no
-    hay nada que proteger: se instala y el aviso queda en su ficha."""
-    textos = []
-    for carpeta_lock in (etapa, os.path.join(base, "actual")):
-        try:
-            with open(os.path.join(carpeta_lock, "requisitos.lock"), encoding="utf-8") as f:
-                textos.append(f.read())
-        except OSError:
-            textos.append("")
-    continuar, motivo, avisos = avisos_seguridad.comprobar_lock(textos[0], actualizar=actualizar, instalado=textos[1])
+    actualización de un motor sano no pasa si añade avisos que la versión instalada no tenga, salvo los que la persona haya
+    visto y aceptado (`aceptados`); sin una versión sana no hay nada que proteger: se instala y el aviso queda en su ficha."""
+    try:
+        with open(os.path.join(etapa, "requisitos.lock"), encoding="utf-8") as f:
+            nuevo = f.read()
+    except OSError:
+        nuevo = ""
+    instalado = avisos_seguridad.lock_instalado(_carpeta_en_uso(m, base)) if actualizar else ""
+    continuar, motivo, avisos = avisos_seguridad.comprobar_lock(nuevo, actualizar=actualizar, instalado=instalado)
     # Splash nunca se retiene por OSV: los avisos se anotan para que la persona los vea.
     if not continuar and m.get("nombre") != "Splash":
-        raise AvisosSinArreglo(idioma.texto("motor_aviso_version", nombre=m["nombre"], version=info["version"], motivo=motivo))
+        if not avisos:   # no se pudo comparar con la instalada: no se sabe nada malo de la nueva
+            raise Aplazada(idioma.texto("motor_aviso_version", nombre=m["nombre"], version=info["version"], motivo=motivo))
+        if not set(avisos_seguridad.identificadores(avisos)) <= set(aceptados or []):
+            raise AvisosSinArreglo(idioma.texto("motor_aviso_version", nombre=m["nombre"], version=info["version"],
+                                                motivo=f"{motivo} ({'; '.join(avisos)})"), avisos)
+        continuar, motivo, avisos = avisos_seguridad.comprobar_lock(nuevo, actualizar=False)
     # Splash no se retiene aunque OSV tenga avisos: la revisión queda hecha en cuanto la fuente responde.
     if not motivo or avisos:
         extra["avisos_revision_s"] = int(time.time())

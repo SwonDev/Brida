@@ -176,7 +176,7 @@ LEEN_LO_PRIVADO = frozenset({"mac_ver", "mac_previa", "mac_actuar", "mac_actuar_
                              "indice_carpeta_anadir", "indice_carpeta_quitar", "coleccion_borrar", "coleccion_buscar",
                              "transcripcion_leer", "imagen_describir", "galeria_ver", "galeria_buscar",
                              "generacion_ver", "generacion_opciones", "entrenamiento_lora", "modelo_ejecucion_resultado",
-                             "relaciones_ver", "x_guardados_ver", "trabajar_ver",
+                             "relaciones_ver", "x_leer", "x_guardados_ver", "x_guardado_anotar", "x_descubrir_ver", "trabajar_ver",
                              "personal_ver", "personal_favorito", "personal_alias", "personal_proyecto",
                              "personal_proyecto_contenido", "personal_estilo", "personal_glosario",
                              "personal_prompt", "personal_recordar", "personal_recuerdo"})
@@ -725,13 +725,13 @@ MOTOR = {**IDENTIFICADOR, "description": "Su nombre, como MTPLX.", "refiere": "m
 PROGRAMA = {**IDENTIFICADOR, "description": "Su nombre, como OpenCode.", "refiere": "programa"}
 
 
-def tras_lo_privado(argumento: str, salvo: Mapping[str, tuple] | None = None) -> Aprobacion:
-    """Lo que va a un catálogo de Internet solo se pregunta si el Asistente ya ha leído algo de la persona. `salvo`, lo que se
-    queda en el Mac."""
+def tras_lo_privado(argumento: str, salvo: Mapping[str, tuple] | None = None, efecto: Mapping[str, str] | None = None) -> Aprobacion:
+    """Lo que va a un catálogo de Internet solo se pregunta si el Asistente ya ha leído algo de la persona. `salvo`, lo que no
+    lleva texto suyo fuera; `efecto`, si no va a Hugging Face ni a Civitai."""
     cual = f"«{{{argumento}}}»"
     return Aprobacion(
         motivo="sale_del_mac", tras_privado=True, objeto=textos(cual, cual, cual), salvo=salvo or {},
-        efecto=textos("Envía ese texto a Hugging Face o a Civitai para buscar modelos. Te lo pregunta porque en esta conversación "
+        efecto=efecto or textos("Envía ese texto a Hugging Face o a Civitai para buscar modelos. Te lo pregunta porque en esta conversación "
                       "el Asistente ha leído algo tuyo.",
                       "Sends that text to Hugging Face or Civitai to search for models. You are asked because the Assistant has "
                       "read something of yours in this conversation.",

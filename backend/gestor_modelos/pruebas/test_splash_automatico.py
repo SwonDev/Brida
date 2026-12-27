@@ -4,6 +4,7 @@ las carpetas, los enlaces y lo que se guarda son de verdad.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -320,6 +321,37 @@ class TestVueltaAtras(Base):
         self.probar.return_value = ("ok", "contesta")
         self.assertEqual(self.pasada("1.9.2"), "actualizado de 1.9.1 a 1.9.2")
         self.assertIsNone(self.fallo())
+
+    def test_no_poder_probar_la_que_fallo_es_esperar_no_otro_fallo(self):
+        """El se anotó «vuelta de 1.9.2 a 1.9.1: hay modelos respondiendo» y nadie volvió a intentarlo en horas."""
+        self.probar.return_value = ("fallo", "no contesta con Demo")
+        self.pasada("1.9.2")
+        fallo = motores_prueba._fallo("splash")
+        self.probar.return_value = ("aplazada", "hay modelos respondiendo: Demo")
+        resultado = self.pasada("1.9.2")
+        self.assertEqual(resultado, "1.9.2 lista, pendiente de prueba (hay modelos respondiendo: Demo)")
+        self.assertTrue(sa.pendiente(resultado))
+        self.assertEqual(motores_prueba._fallo("splash"), fallo, "esperar no gasta intentos ni cambia el motivo")
+        self.assertIn("hay modelos respondiendo", motores_situacion.de("1.9.1", None, True, resultado)[1])
+        motores_prueba.anotar_estado("splash", instalada="1.9.1", resultado=resultado)
+        lanzadas = []
+        for libre, minuto, espera in ((False, 0, 0), (True, 1, 0), (True, 20, 1)):
+            with mock.patch.object(motores_prueba, "nadie_trabajando", lambda libre=libre: (libre, "")):
+                sa.quizas_actualizar(ahora=time.time() + minuto * 60, lanzar=lambda *a, **k: lanzadas.append(a))
+            self.assertEqual(len(lanzadas), espera, (libre, minuto))
+
+    def test_si_la_pide_la_persona_se_pone_aunque_no_se_pueda_probar(self):
+        self.probar.return_value = ("fallo", "no contesta con Demo")
+        self.pasada("1.9.2")
+        self.probar.return_value = ("aplazada", "hay modelos respondiendo")
+        self.assertEqual(self.pasada("1.9.2", pedido=True), "actualizado de 1.9.1 a 1.9.2")
+
+    def test_su_orden_sale_con_el_codigo_de_lo_aplazado(self):
+        orden = cargar("splash-actualizar")
+        for resultado, codigo in (("1.9.2 lista, pendiente de prueba (hay modelos respondiendo)", 75), ("al día: 1.9.2", 0)):
+            with mock.patch.object(sa, "ciclo", return_value=resultado), mock.patch.object(sa, "recargar", return_value=[]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(orden.main([]), codigo)
 
     def test_el_fallo_de_una_version_no_alcanza_a_la_siguiente(self):
         self.probar.return_value = ("fallo", "no contesta con Demo")

@@ -152,6 +152,17 @@ struct MonitorTests {
         #expect(RepartoGasto.valor(6_000_000_000, .energia, segundos: 2, nucleos: 10) == 3)
     }
 
+    private static func laGraficaDiceSuUso() throws -> Bool {
+        let (ioreg, salida) = (Process(), Pipe())
+        ioreg.executableURL = URL(filePath: "/usr/sbin/ioreg")
+        ioreg.arguments = ["-r", "-d", "1", "-c", "IOAccelerator"]
+        ioreg.standardOutput = salida
+        try ioreg.run()
+        let texto = String(decoding: salida.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+        ioreg.waitUntilExit()
+        return texto.contains("\"Device Utilization %\"")
+    }
+
     @Test("En este Mac se lee todo, y ahora no se inventa nada")
     func deVerdad() async throws {
         let fuente = FuenteMonitorSistema()
@@ -159,7 +170,12 @@ struct MonitorTests {
         try await Task.sleep(for: .milliseconds(300))
         let muestra = try #require(MuestraMonitor(de: antes, a: fuente.contadores()))
         #expect((0...1).contains(try #require(muestra.procesador)))
-        #expect((0...1).contains(try #require(muestra.grafica)))
+        // Un Mac virtual no tiene una GPU que diga cuánto trabaja: ahí no se da ninguna cifra. Lo dice `ioreg`, no el monitor.
+        if try Self.laGraficaDiceSuUso() {
+            #expect((0...1).contains(try #require(muestra.grafica)))
+        } else {
+            #expect(muestra.grafica == nil)
+        }
         let memoria = try #require(muestra.memoria)
         #expect(memoria.usada > 0 && memoria.usada < memoria.total)
         #expect(antes.red != nil && antes.disco.map { $0.entra > 0 } == true)

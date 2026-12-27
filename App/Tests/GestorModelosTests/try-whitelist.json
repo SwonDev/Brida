@@ -3909,13 +3909,6 @@
       "justificacion": "Cuerpo del modelo X; el fallo aborta la lectura"
     },
     {
-      "ruta": "App/Sources/GestorModelos/X/ModeloX.swift",
-      "forma": "Task.sleep(for: duracionAviso)",
-      "categoria": "J1",
-      "estado": "justificado",
-      "justificacion": "Pausa cancelable (`Task.sleep`); una cancelación es el camino normal."
-    },
-    {
       "ruta": "App/Sources/GestorModelos/X/SemillaMarcadoresX.swift",
       "forma": "decodificador.decode([ElementoX].self, from: Dat",
       "categoria": "J2",
@@ -10648,6 +10641,13 @@
       "categoria": "J1",
       "estado": "justificado",
       "justificacion": "Campo que solo manda SherryOmni: sin él, contesta el modelo de siempre."
+    },
+    {
+      "ruta": "App/Sources/GestorModelosCore/Almacenamiento/AccesoMontajes.swift",
+      "forma": "URL(fileURLWithPath: ruta, isDirectory: true)",
+      "categoria": "J2",
+      "estado": "justificado",
+      "justificacion": "Sin la lectura del disco no se añade la cifra de lo que macOS soltaría."
     }
   ]
 }

@@ -403,6 +403,7 @@ fn manejador(id: &str) -> Option<Manejador> {
         "ui_abrir_modelo" => Some(Interfaz::abrir_modelo),
         "ui_comando" => Some(Interfaz::comando),
         "abrir_area" => Some(Interfaz::abrir_area),
+        "x_marcadores_traer" => Some(Interfaz::traer_marcadores),
         _ => None,
     }
 }
@@ -505,6 +506,11 @@ impl Interfaz {
         let url = format!("brida://comando/{}", citar(texto(a, "comando"), ".-"));
         self.solicitar(&url)?;
         Ok(destino)
+    }
+
+    fn traer_marcadores(&self, _: &Argumentos) -> Result<Value, ErrorHerramienta> {
+        self.solicitar("brida://comando/x.traer-marcadores")?;
+        Ok(json!({"estado": "empezado"}))
     }
 
     /// `resumen_navegar(argumentos)`: la pestaña es texto en el esquema; solo pasa a la auditoría
@@ -1005,6 +1011,15 @@ mod pruebas {
         let motores = argumentos(&json!({"seccion": "motores"}));
         (navegar.ejecutar)(&motores, Fase::default()).unwrap();
         assert_eq!(*enlaces.borrow(), ["brida://seccion/motores"]);
+        let marcadores = herramientas
+            .iter()
+            .find(|h| h.nombre == "x_marcadores_traer")
+            .unwrap();
+        (marcadores.ejecutar)(&argumentos(&json!({})), Fase::default()).unwrap();
+        assert_eq!(
+            enlaces.borrow().last().map(String::as_str),
+            Some("brida://comando/x.traer-marcadores")
+        );
 
         // La vista es la que anota la app, no la última que se pidió.
         let estado = || {

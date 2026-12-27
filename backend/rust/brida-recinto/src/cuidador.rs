@@ -174,10 +174,10 @@ pub fn ejecutar(
     let mut lectura = halladas.lectura;
     lectura.push(suyas.clone());
     // Solo se abre la carpeta de un programa al que no se llega por donde escribe el agente: un enlace suyo abriría a su
-    // lectura la carpeta que él quisiera.
+    // lectura la carpeta que él quisiera. El programa puede estar en otro disco, que también está cerrado.
     if !pasa_por(&programa, &[&arbol, &casa])
         && let Ok(donde) = programa.canonicalize()
-        && donde.starts_with(&persona)
+        && perfil::cerrada(&donde, &persona)
     {
         lectura.push(herramientas::raiz(&donde, &persona));
     }

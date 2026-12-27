@@ -164,7 +164,7 @@ struct CampoTextoNativoBrida: NSViewRepresentable {
         var alMoverSugerencia: ((Int) -> Bool)?
         /// Retorno con sugerencias abiertas; devuelve true si eligió una en vez de enviar.
         var alConfirmarSugerencia: (() -> Bool)?
-        /// El compositor admite saltos de línea con ⌥Retorno.
+        /// El compositor admite saltos de línea con ⇧Retorno y con ⌥Retorno.
         var permiteSaltoDeLinea = false
         /// Último foco avisado a la vista: evita avisar dos veces cuando AppKit
         /// también pasa por el delegado.
@@ -172,6 +172,10 @@ struct CampoTextoNativoBrida: NSViewRepresentable {
 
         init(texto: Binding<String>) {
             self.texto = texto
+        }
+
+        nonisolated static func saltaDeLinea(_ teclas: NSEvent.ModifierFlags) -> Bool {
+            !teclas.isDisjoint(with: [.shift, .option])
         }
 
         func controlTextDidChange(_ aviso: Notification) {
@@ -221,9 +225,8 @@ struct CampoTextoNativoBrida: NSViewRepresentable {
                 return alMoverSugerencia?(1) == true
             }
             guard selector == #selector(NSResponder.insertNewline(_:)) else { return false }
-            // ⌥Retorno añade una línea; Retorno envía o elige la sugerencia resaltada.
-            if permiteSaltoDeLinea,
-               NSApp?.currentEvent?.modifierFlags.contains(.option) == true {
+            // ⇧Retorno y ⌥Retorno añaden una línea; solo Retorno envía o elige la sugerencia resaltada.
+            if permiteSaltoDeLinea, Self.saltaDeLinea(NSApp?.currentEvent?.modifierFlags ?? []) {
                 textView.insertNewlineIgnoringFieldEditor(nil)
                 return true
             }
@@ -372,7 +375,17 @@ final class CeldaCentradaBrida: NSTextFieldCell {
 @MainActor
 final class CampoNativoMultilineaBrida: CampoNativoBrida {
     var maximoLineas = 4
+    /// Lo que se pega y no es un texto que quepa. Devuelve true si se ha hecho cargo.
+    var alPegar: (() -> Bool)?
     private var ultimoAncho: CGFloat = 0
+
+    /// El editor de una línea solo sabe pegar texto: ⌘V se mira antes de que le llegue.
+    override func performKeyEquivalent(with evento: NSEvent) -> Bool {
+        if let alPegar, evento.type == .keyDown, evento.charactersIgnoringModifiers?.lowercased() == "v",
+           evento.modifierFlags.intersection([.command, .shift, .option, .control]) == .command,
+           let editor = currentEditor(), window?.firstResponder === editor, alPegar() { return true }
+        return super.performKeyEquivalent(with: evento)
+    }
 
     override var intrinsicContentSize: NSSize {
         let altoLinea = ceil(font?.boundingRectForFont.height ?? 16)
@@ -420,6 +433,7 @@ struct CampoTextoMultilineaNativoBrida: NSViewRepresentable {
     var alEnviar: (() -> Void)?
     var alMoverSugerencia: ((Int) -> Bool)?
     var alConfirmarSugerencia: (() -> Bool)?
+    var alPegar: (() -> Bool)?
 
     func makeNSView(context: Context) -> CampoNativoMultilineaBrida {
         let campo = CampoNativoMultilineaBrida()
@@ -464,6 +478,7 @@ struct CampoTextoMultilineaNativoBrida: NSViewRepresentable {
         coordinador.alConfirmarSugerencia = alConfirmarSugerencia
         coordinador.permiteSaltoDeLinea = true
         campo.maximoLineas = maximoLineas
+        campo.alPegar = alPegar
         campo.aplicarEstilo(indicacion: indicacion, tamano: tamano)
         puente?.campo = campo
         // Igual que el campo de búsqueda: manda la fuente que cambió desde la última

@@ -558,6 +558,7 @@ class TestQwegn(BaseCero01):
             mock.patch.object(self.qw, "VETOS", os.path.join(self.raiz, ".vetadas.json")),
             mock.patch.object(self.qw, "PENDIENTE", os.path.join(self.raiz, ".prueba-pendiente.json")),
             mock.patch.object(self.qw, "LOG", os.path.join(self.dir, "qwegn.log")),
+            mock.patch.object(self.qw, "modelos_con_motor", lambda _motor: [("m", {})]),
             mock.patch.object(motores_prueba, "ESTADO", os.path.join(self.dir, "estado.json")),
         ):
             parche.start()

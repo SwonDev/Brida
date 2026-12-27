@@ -506,8 +506,10 @@ nonisolated struct EntornoRealServidorMotor {
     private let bloque: BloquePuertosSwift
 
     var diagnosticoLog: String {
-        let ruta = sandbox.appendingPathComponent("estado/servidor-simulado.log")
-        return (try? String(contentsOf: ruta, encoding: .utf8)) ?? "(sin log)"
+        ["log", "err"].map { tipo in
+            let ruta = sandbox.appendingPathComponent("estado/servidor-simulado.\(tipo)")
+            return (try? String(contentsOf: ruta, encoding: .utf8)) ?? "(sin \(tipo))"
+        }.joined(separator: "\n")
     }
 
     /// `true` si hay paquete y binarios del repositorio para la vía real (ver `paqueteDelGestor`).
@@ -579,6 +581,8 @@ nonisolated struct EntornoRealServidorMotor {
                 "GESTOR_SERVIDOR_SIMULADO_BIN": servidorSimulado.path,
                 "GESTOR_SIMULADO_PUERTO": String(puerto),
                 "GESTOR_PUERTOS_PRUEBA_BASE": String(bloquePruebaBase),
+                // Sin esto pregunta por la GPU a `system_profiler`, que en un Mac virtual tarda más que el plazo de arranque.
+                "BRIDA_HARDWARE_GPU": "40,metal4",
             ]
             return EntornoRealServidorMotor(control: URL(fileURLWithPath: bin).appendingPathComponent("modelos-control"),
                                             entorno: entorno, sandbox: sandbox, bloque: bloque)

@@ -105,7 +105,7 @@ struct XModeloTests {
         #expect(modelo.filtrados.map(\.raiz.usuario) == ["ana"])
 
         modelo.consulta = ""
-        modelo.autorElegido = "luis"
+        modelo.filtros.autores = ["luis"]
         #expect(modelo.filtrados.map(\.raiz.usuario) == ["luis"])
         #expect(modelo.autores.map(\.usuario) == ["ana", "luis"])
     }

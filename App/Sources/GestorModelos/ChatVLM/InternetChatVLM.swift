@@ -66,7 +66,7 @@ enum ContextoInternet {
 nonisolated enum MarcasAjenas {
     static func quitar(_ texto: String) -> String {
         MarcasDeTurno.quitar(texto).replacing(
-            /\[(?=\s*(?:\/\s*)?(?:documento adjunto|attached document|附加文档|resultado de Internet|web result|网页结果))/
+            /\[(?=\s*(?:\/\s*)?(?:documento adjunto|attached document|附加文档|resultado de Internet|web result|网页结果|publicación de X|X post|X 帖子))/
                 .ignoresCase().matchingSemantics(.unicodeScalar), with: "(")
     }
 }

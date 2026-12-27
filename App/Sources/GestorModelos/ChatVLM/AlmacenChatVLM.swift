@@ -155,16 +155,22 @@ final class AlmacenChatVLM {
     var bibliotecaPrompts: [PresetChatVLM] { biblioteca.presets }
     var errorBibliotecaPrompts: String? { biblioteca.error }
 
-    var texto = ""
-    var adjuntos: [ReferenciaImagenConversacionVLM] = []
-    var documentosAdjuntos: [AdjuntoDocumentoConversacionVLM] = []
+    var texto = "" { didSet { anotarBorrador() } }
+    var adjuntos: [ReferenciaImagenConversacionVLM] = [] { didSet { anotarBorrador() } }
+    var documentosAdjuntos: [AdjuntoDocumentoConversacionVLM] = [] { didSet { anotarBorrador() } }
     private(set) var mensajeEnEdicion: UUID?
     /// La búsqueda en Internet está encendida. Lo decide y lo guarda el servicio, que sin ella no sale a la red.
     private(set) var internetActivo = false
     /// La persona ya ha leído qué se envía y a quién.
     private var internetAvisado = false
-    /// Enseña ese aviso antes de encenderla por primera vez.
-    var mostrandoAvisoInternet = false
+    /// Enseña ese aviso antes de encenderla por primera vez, y también si el único buscador que aceptó en su día falla.
+    var mostrandoAvisoInternet = false {
+        didSet { if !mostrandoAvisoInternet { responderAvisoInternet(false) } }
+    }
+    /// La búsqueda en curso, parada hasta que la persona contesta al aviso.
+    @ObservationIgnored private var esperaAvisoInternet: CheckedContinuation<Bool, Never>?
+    /// Ha dicho que no: no se le vuelve a poner delante hasta que abra Brida otra vez o encienda Internet.
+    @ObservationIgnored private var avisoInternetDescartado = false
     /// Una búsqueda que espera permiso porque la conversación tiene algo de la persona.
     private(set) var preguntaInternet: PreguntaInternetChatVLM?
     /// Lo que decidió, y para qué texto: con otro texto se vuelve a preguntar.
@@ -184,7 +190,12 @@ final class AlmacenChatVLM {
     private var adjuntosAntesEdicion: [ReferenciaImagenConversacionVLM] = []
     private var documentosAntesEdicion: [AdjuntoDocumentoConversacionVLM] = []
     private var ajustesChatNueva: AjustesConversacionChatVLM?
-    var modelo: String?
+    /// La persona y la memoria elegidas antes del primer mensaje.
+    private var personaNueva: UUID?
+    private var memoriaNueva = false
+    var modelo: String? { didSet { if modelo != oldValue { revisarContexto() } } }
+    /// Los mensajes más antiguos de la conversación ya no le llegan al modelo.
+    private(set) var contextoLleno = false
     /// Perfil activo del modelo elegido; la vista lo actualiza desde AlmacenApp.
     var perfilActivo: ParametrosChatPerfil?
     /// Ampliación temporal del límite de tokens tras pulsar «Subir el límite».
@@ -201,7 +212,18 @@ final class AlmacenChatVLM {
     var filtroCarpeta: FiltroCarpetaConversacionesVLM = .todas
     /// La hoja del historial se abre desde las pestañas del Asistente, fuera del chat.
     var mostrandoHistorial = false
+    /// Sube cada vez que se pide buscar en el hilo.
+    var vecesBuscarEnHilo = 0
     var conversacionParaBorrar: UUID?
+    /// Las que se han elegido para borrar a la vez, a falta de confirmarlo.
+    var conversacionesParaBorrar: Set<UUID> = []
+    /// Lo último que se borró: se puede recuperar hasta que se cierra el historial o, si se borró desde el chat, hasta que se envía otro
+    /// mensaje. Solo vive en memoria.
+    private(set) var borradasHacePoco: [ConversacionVLM] = []
+    /// Las borradas aquí o en otra ventana: una respuesta que aún llegue no las devuelve al disco.
+    @ObservationIgnored private var idsBorrados: Set<UUID> = []
+    /// La que estaba abierta al borrarla: al recuperarla se vuelve a ella.
+    @ObservationIgnored private var abiertaAlBorrar: UUID?
     var conversacionParaRenombrar: UUID?
     var tituloEdicion = ""
     var carpetaParaBorrar: UUID?
@@ -268,6 +290,20 @@ final class AlmacenChatVLM {
     private var transporteEnTurno: (any TransporteChat)?
     private let gestorServicio: (any ServicioModeloVLM)?
     private let repositorio: any RepositorioConversacionesVLM
+    /// Lo escrito y sin enviar de cada conversación, y con qué clave va lo de una nueva en esta ventana.
+    @ObservationIgnored private let borradores: BorradoresConversacionVLM
+    @ObservationIgnored private let claveNueva: String
+    @ObservationIgnored private var cambiandoCuadro = false
+    @ObservationIgnored private let imagenesPegadas: ImagenesPegadasChat
+    /// Quien pone título a una conversación; sin él, se queda el del primer mensaje.
+    @ObservationIgnored private let titular: GeneradorTituloChat?
+    @ObservationIgnored private(set) var tareaTitulo: Task<Void, Never>?
+    /// Cuántos mensajes tenía la conversación al pedir la respuesta en curso: lo que venga detrás es la que se regenera.
+    @ObservationIgnored private var mensajesDelTurno: Int?
+    /// Quién contesta ese turno, aunque mientras tanto se elija otro modelo o se deje de hablar.
+    @ObservationIgnored private var modeloDelTurno: String?
+    /// Las ventanas con este mismo historial.
+    private let ventanas: VentanasChatVLM
     /// Personas y memoria. En la app es el almacén compartido; las pruebas inyectan uno temporal.
     let memoriaPersonas: AlmacenMemoriaPersonas
     /// Termina la sesión en la que el Asistente maneja otra app, si hay una.
@@ -328,6 +364,10 @@ final class AlmacenChatVLM {
          memoriaPersonas: AlmacenMemoriaPersonas = .compartido,
          buscadorInternet: (any BuscadorInternet)? = nil,
          pararControlMac: @escaping @MainActor () async -> Void = { await AlmacenControlMac.compartido.parar() },
+         borradores: BorradoresConversacionVLM? = nil,
+         claveNueva: String = BorradoresConversacionVLM.nueva,
+         imagenesPegadas: ImagenesPegadasChat = ImagenesPegadasChat(),
+         titular: GeneradorTituloChat? = nil,
          centro: NotificationCenter = .default,
          anunciar: @escaping @MainActor (String) -> Void = { PilaDeshacer.compartida.mostrarAviso($0) }) {
         self.anunciar = anunciar
@@ -335,6 +375,11 @@ final class AlmacenChatVLM {
         defer { OcupacionBrida.compartida.registrar(self) { $0.ocupado ? .respuesta : $0.texto.isEmpty ? nil : .textoSinEnviar } }
         self.gestorServicio = transporte as? any ServicioModeloVLM
         self.repositorio = repositorio
+        self.ventanas = .de(repositorio.directorioBusquedaSemantica)
+        self.borradores = borradores ?? BorradoresConversacionVLM()
+        self.claveNueva = claveNueva
+        self.imagenesPegadas = imagenesPegadas
+        self.titular = titular
         self.biblioteca = BibliotecaPromptsChat(repositorio: repositorioBiblioteca)
         self.modoDeSerie = modoDeSerie
         let modo = modoDeSerie()
@@ -362,7 +407,12 @@ final class AlmacenChatVLM {
         cajaObservador.tokens = [
             centro.addObserver(forName: .historialConversacionesVLM, object: nil, queue: .main) { [weak self] aviso in
                 guard let self, (aviso.object as AnyObject?) !== self else { return }
-                MainActor.assumeIsolated { self.recibirCambioDeHistorial() }
+                let borradas = aviso.userInfo?["borradas"] as? Set<UUID> ?? [], recuperadas = aviso.userInfo?["recuperadas"] as? Set<UUID> ?? []
+                let guardada = aviso.userInfo?["guardada"] as? ConversacionVLM, otra = aviso.object as? AlmacenChatVLM
+                MainActor.assumeIsolated {
+                    self.recibirCambioDeHistorial(borradas: borradas, recuperadas: recuperadas,
+                                                  guardada: otra?.ventanas === self.ventanas ? guardada : nil)
+                }
             },
             // El Asistente ha cambiado los prompts guardados desde fuera de la ventana.
             centro.addObserver(forName: AvisoPersonal.releido, object: nil, queue: .main) { [weak self] _ in
@@ -372,6 +422,7 @@ final class AlmacenChatVLM {
                 }
             },
         ]
+        ventanas.entra(self)
     }
 
     deinit {
@@ -418,6 +469,9 @@ final class AlmacenChatVLM {
             return nil
         }
     }
+
+    /// Lo que enseña la sección que lleva este chat al lado, para acompañar cada pregunta. Puede llevar texto de otra gente.
+    @ObservationIgnored var contextoDeSeccion: (@MainActor () -> String?)?
 
     // MARK: - Con las herramientas de Brida
 
@@ -513,7 +567,7 @@ final class AlmacenChatVLM {
 
     func peticionHerramientas(_ conversacion: ConversacionVLM? = nil) -> PeticionSesionHerramientas? {
         guard let modelo = conversacion?.modelo ?? modelo ?? herramientas.modelos.first else { return nil }
-        let actual = conversacion ?? conversacionActiva
+        let actual = conversacion ?? conversacionActiva ?? (personaNueva != nil || memoriaNueva ? sinEmpezar(modelo: modelo) : nil)
         let id = actual?.id ?? proximaConversacion
         let propios = actual?.ajustesChat ?? ajustesChatActuales
         let instrucciones = actual.map { ajustesParaEnvio($0).systemPrompt } ?? ajustesChatActuales.systemPrompt
@@ -581,7 +635,8 @@ final class AlmacenChatVLM {
     /// Herramientas de la persona asignada a la conversación, en orden de catálogo. `nil`
     /// si la conversación no tiene persona: la sesión conserva el catálogo completo.
     func herramientasPersonaParaSesion(_ conversacion: UUID) -> [String]? {
-        guard let personaID = conversaciones.first(where: { $0.id == conversacion })?.personaID,
+        let nueva = conversacion == proximaConversacion ? personaNueva : nil
+        guard let personaID = conversaciones.first(where: { $0.id == conversacion })?.personaID ?? nueva,
               let persona = memoriaPersonas.persona(id: personaID) else { return nil }
         return CatalogoHerramientasBrida.nombres.filter { persona.herramientas.contains($0) }
     }
@@ -630,11 +685,21 @@ final class AlmacenChatVLM {
         _ = guardar(conversacion)
     }
 
+    /// La persona y la memoria de lo que se ve, también antes del primer mensaje.
+    var personaActual: UUID? { conversacionActiva.map(\.personaID) ?? personaNueva }
+    var memoriaActual: Bool { conversacionActiva?.memoriaActiva ?? memoriaNueva }
+
+    /// La conversación que empezará con el primer mensaje.
+    private func sinEmpezar(modelo: String) -> ConversacionVLM {
+        ConversacionVLM(id: proximaConversacion, modelo: modelo, razonamiento: razonamiento, harness: harness?.rawValue,
+                        ajustesChat: ajustesChatNueva, personaID: memoriaPersonas.persona(id: personaNueva)?.id, memoriaActiva: memoriaNueva)
+    }
+
     /// Aplica una persona al chat activo. Si la persona fija un modelo, lo elige; si no está
     /// instalado, no cambia nada y lo dice.
     @discardableResult
     func aplicarPersona(_ id: UUID?, modelosDisponibles: [String]) -> Bool {
-        guard var conversacion = conversacionActiva else { return false }
+        var conversacion = conversacionActiva
         let memoria = memoriaPersonas
         if let persona = memoria.persona(id: id), let modeloPersona = persona.modelo {
             guard modelosDisponibles.contains(modeloPersona) else {
@@ -644,7 +709,12 @@ final class AlmacenChatVLM {
             modelo = modeloPersona
             // Sin esto el modelo solo vive en memoria: al cambiar de chat o reabrir la app, `abrir`
             // restauraría el de la conversación y la persona quedaría sin su modelo.
-            conversacion.modelo = modeloPersona
+            conversacion?.modelo = modeloPersona
+        }
+        guard var conversacion else {
+            personaNueva = memoria.persona(id: id)?.id
+            Task { await prepararHerramientas() }
+            return true
         }
         conversacion.personaID = memoria.persona(id: id)?.id
         conversacion.actualizada = .now
@@ -653,7 +723,11 @@ final class AlmacenChatVLM {
 
     /// Activa o desactiva la memoria explícita en el chat activo.
     func actualizarMemoriaActiva(_ activa: Bool) {
-        guard var conversacion = conversacionActiva else { return }
+        guard var conversacion = conversacionActiva else {
+            memoriaNueva = activa
+            Task { await prepararHerramientas() }
+            return
+        }
         conversacion.memoriaActiva = activa
         conversacion.actualizada = .now
         _ = guardar(conversacion)
@@ -819,7 +893,9 @@ final class AlmacenChatVLM {
         try? json.write(to: url, options: .atomic)
     }
 
-    var ocupado: Bool {
+    var ocupado: Bool { preparacion != nil || conTurno }
+
+    private var conTurno: Bool {
         estado == .cargando || estado == .iniciando || estado == .enviando || esperandoHerramientas
     }
 
@@ -838,6 +914,11 @@ final class AlmacenChatVLM {
         cargado = true
         estado = .cargando
         recargarHistorialDesdeDisco()
+        if !forzar, avisoHistorial == nil, !capturaSimulada {
+            if !hayApartadas { borradores.conservar(Set((conversaciones + ventanas.recuperables).map(\.id))) }
+            limpiarImagenesPegadas()
+            retomarBorrador()
+        }
         estrenarProcedencia()
         Task { await biblioteca.cargar() }
         await lectura.lanzar { [self] in
@@ -852,10 +933,19 @@ final class AlmacenChatVLM {
 
     /// Otra ventana de Chat escribió, renombró o borró una conversación en el mismo historial.
     /// Mientras hay un turno en curso no se reemplaza la lista: se aplaza al terminar y guardar,
-    /// cuando el disco ya tiene la conversación final.
-    private func recibirCambioDeHistorial() {
+    /// cuando el disco ya tiene la conversación final. La que acaba de guardar la otra sí entra ya: si no, cambiarle aquí el
+    /// nombre o la carpeta volvería a escribir la copia de antes.
+    private func recibirCambioDeHistorial(borradas: Set<UUID> = [], recuperadas: Set<UUID> = [], guardada: ConversacionVLM? = nil) {
+        idsBorrados.subtract(recuperadas)
+        idsBorrados.formUnion(borradas)
         guard cargado else { return }
+        if !borradas.isEmpty {
+            conversaciones.removeAll { borradas.contains($0.id) }
+            // La que se ve o se está contestando ya no existe: se deja, y lo que aún llegue de ella no se guarda.
+            if let activa = conversacionActivaID, borradas.contains(activa) { nuevaConversacion() }
+        }
         if ocupado {
+            if let guardada, conversaciones.contains(where: { $0.id == guardada.id }) { poner(guardada) }
             refrescoForzadoPendiente = true
             return
         }
@@ -867,9 +957,48 @@ final class AlmacenChatVLM {
         }
     }
 
-    /// Avisa a las demás ventanas después de escribir en el historial compartido.
-    private func anunciarCambioDeHistorial() {
-        centro.post(name: .historialConversacionesVLM, object: self)
+    /// Avisa a las demás ventanas después de escribir en el historial compartido, y les dice qué se ha borrado o recuperado: una
+    /// que la esté contestando la volvería a guardar.
+    private func anunciarCambioDeHistorial(borradas: Set<UUID> = [], recuperadas: Set<UUID> = [], guardada: ConversacionVLM? = nil) {
+        var datos: [String: Any] = ["borradas": borradas, "recuperadas": recuperadas]
+        datos["guardada"] = guardada
+        centro.post(name: .historialConversacionesVLM, object: self, userInfo: datos)
+    }
+
+    private func poner(_ conversacion: ConversacionVLM) {
+        var conversacion = conversacion
+        if let indice = conversaciones.firstIndex(where: { $0.id == conversacion.id }) {
+            if conversaciones[indice].leyoDeFuera { conversacion.leyoDeFuera = true }
+            if conversaciones[indice].vioLoPrivado { conversacion.vioLoPrivado = true }
+            conversaciones[indice] = conversacion
+        } else {
+            conversaciones.append(conversacion)
+        }
+        conversaciones = OrdenConversacionesChatVLM.ordenadas(conversaciones)
+    }
+
+    // MARK: - Otras ventanas
+
+    /// La conversación en la que esta ventana está pidiendo o recibiendo una respuesta.
+    var conversacionEnTurno: UUID? { tareaEnvio == nil ? nil : conversacionActivaID }
+
+    /// Otra ventana está contestando en la conversación abierta: hasta que acabe, aquí solo se lee.
+    var respondeOtraVentana: Bool { conversacionActivaID.map { ventanas.respondeOtra(en: $0, que: self) } ?? false }
+
+    /// `base` sigue siendo el principio de lo guardado. Entre pedir la respuesta y empezarla pasan segundos.
+    private func sigueVigente(_ base: ConversacionVLM) -> Bool {
+        guard let guardada = conversaciones.first(where: { $0.id == base.id }) else { return true }
+        let resto = guardada.mensajes.dropFirst(base.mensajes.count)
+        return guardada.mensajes.count >= base.mensajes.count && resto.count <= 1 && resto.first?.rol != .usuario
+            && zip(guardada.mensajes, base.mensajes).allSatisfy { $0.id == $1.id && $0.texto == $1.texto }
+    }
+
+    /// Una conversación dañada se guardó aparte, ahora o en otra sesión: sus imágenes y su borrador esperan a que se arregle.
+    private var hayApartadas: Bool {
+        guard let carpeta = repositorio.directorioBusquedaSemantica, FileManager.default.fileExists(atPath: carpeta.path) else { return false }
+        do {
+            return try FileManager.default.contentsOfDirectory(atPath: carpeta.path).contains { !$0.hasPrefix(".") && $0.contains(".danado-") }
+        } catch { return true }
     }
 
     /// Lee historial y carpetas del disco y republica el historial en
@@ -889,7 +1018,11 @@ final class AlmacenChatVLM {
             let anotadas = Set(conversaciones.filter(\.leyoDeFuera).map(\.id))
             var leidas = try leyendo(repositorio.cargar)
             for indice in leidas.indices where anotadas.contains(leidas[indice].id) { leidas[indice].leyoDeFuera = true }
+            let privadas = Set(conversaciones.filter(\.vioLoPrivado).map(\.id))
+            for indice in leidas.indices where privadas.contains(leidas[indice].id) { leidas[indice].vioLoPrivado = true }
             conversaciones = OrdenConversacionesChatVLM.ordenadas(leidas)
+            // Si vuelve a estar en el disco, alguien la ha recuperado: aquí nadie la guarda.
+            idsBorrados.subtract(leidas.map(\.id))
             avisoHistorial = nil
             let conversacionesSpotlight = conversaciones
             Task {
@@ -992,13 +1125,14 @@ final class AlmacenChatVLM {
         dejarTurno()
         cancelarConfirmacionServicio()
         descartarPreguntaInternet()
-        cancelarEdicion()
+        dejarCuadro()
         estadoFuentesProyecto = .inactivo
         conversacionActivaID = nil
-        texto = ""
-        adjuntos = []
-        documentosAdjuntos = []
+        tomarCuadro()
         ajustesChatNueva = nil
+        personaNueva = nil
+        memoriaNueva = false
+        contextoLleno = false
         harness = modoDeSerie()
         razonamiento = Self.razonamientoDeSerie(harness)
         proximaConversacion = UUID()
@@ -1006,6 +1140,97 @@ final class AlmacenChatVLM {
         limpiarProgreso()
         limpiarTurno()
         cambiarDeSesion()
+    }
+
+    // MARK: - Lo escrito y sin enviar
+
+    /// El cuadro mientras no se pasa a otra conversación. Leer un archivo tarda: lo leído va a donde se soltó.
+    private final class CuadroAbierto {
+        var dejado: String?
+    }
+    @ObservationIgnored private var cuadro = CuadroAbierto()
+
+    private var claveBorrador: String { BorradoresConversacionVLM.clave(conversacionActivaID, nueva: claveNueva) }
+
+    private func anotarBorrador() {
+        guard !cambiandoCuadro, !capturaSimulada else { return }
+        borradores.guardar(loDelCuadro, en: claveBorrador, de: self)
+    }
+
+    /// Al editar un mensaje, el cuadro es de lo editado, y lo que había antes sigue siendo el borrador. Un mensaje que no se ha tocado
+    /// no hace falta guardarlo.
+    private var loDelCuadro: BorradorConversacionVLM {
+        guard let mensajeEnEdicion else { return BorradorConversacionVLM(texto: texto, adjuntos: adjuntos, documentos: documentosAdjuntos) }
+        var borrador = BorradorConversacionVLM(texto: textoAntesEdicion ?? "", adjuntos: adjuntosAntesEdicion, documentos: documentosAntesEdicion)
+        let original = conversacionActiva?.mensajes.first { $0.id == mensajeEnEdicion }
+        if original.map({ $0.texto != texto || $0.imagenes != adjuntos || $0.documentos != documentosAdjuntos }) ?? true {
+            borrador.edicion = EdicionPendienteVLM(mensaje: mensajeEnEdicion, texto: texto, adjuntos: adjuntos, documentos: documentosAdjuntos)
+        }
+        return borrador
+    }
+
+    /// Antes de pasar a otra conversación: lo que hay en el cuadro queda guardado en esta.
+    private func dejarCuadro() {
+        anotarBorrador()
+        cuadro.dejado = claveBorrador
+        cuadro = CuadroAbierto()
+        borradores.soltar(claveBorrador, de: self)
+        ponerCuadro(nil)
+    }
+
+    private func tomarCuadro() { ponerCuadro(borradores.tomar(claveBorrador, para: self)) }
+
+    private func ponerCuadro(_ borrador: BorradorConversacionVLM?) {
+        cambiandoCuadro = true
+        defer { cambiandoCuadro = false }
+        var borrador = borrador ?? BorradorConversacionVLM()
+        let editado = borrador.edicion.flatMap { edicion in conversacionActiva?.mensajes.first { $0.id == edicion.mensaje && $0.rol == .usuario }?.id }
+        if editado == nil { borrador = borrador.sinEdicion }
+        mensajeEnEdicion = editado
+        textoAntesEdicion = editado == nil ? nil : borrador.texto
+        adjuntosAntesEdicion = editado == nil ? [] : borrador.adjuntos
+        documentosAntesEdicion = editado == nil ? [] : borrador.documentos
+        texto = borrador.edicion?.texto ?? borrador.texto
+        adjuntos = borrador.edicion?.adjuntos ?? borrador.adjuntos
+        documentosAdjuntos = borrador.edicion?.documentos ?? borrador.documentos
+    }
+
+    /// Si en esa conversación hay algo escrito y sin enviar.
+    func tieneBorrador(_ id: UUID) -> Bool { borradores.borrador(id.uuidString) != nil }
+
+    /// Al volver a abrir Brida, lo que quedó sin enviar vuelve al cuadro: en la conversación nueva o en la suya, que se abre si aún no
+    /// se ha elegido otra cosa.
+    func retomarBorrador() {
+        guard conversacionActivaID == nil, texto.isEmpty, adjuntos.isEmpty, documentosAdjuntos.isEmpty,
+              claveNueva == BorradoresConversacionVLM.nueva else { return }
+        if let id = borradores.ultimaConversacion, modelo == nil, conversaciones.contains(where: { $0.id == id }) {
+            let antes = estado
+            abrir(id)
+            estado = antes
+        } else {
+            tomarCuadro()
+        }
+    }
+
+    /// El borrador único que guardaban las versiones anteriores.
+    func adoptarBorrador(_ anterior: String) {
+        texto = texto.allSatisfy(\.isWhitespace) ? anterior : "\(texto)\n\n\(anterior)"
+    }
+
+    var avisoBorrador: String? { borradores.aviso }
+
+    // MARK: - Contexto
+
+    /// La ventana del modelo elegido, si el catálogo la conoce.
+    private var contextoDelModelo: Int? { modelo.flatMap { herramientas.contexto($0) } }
+
+    /// Con herramientas se reenvía lo que cabe en la ventana del modelo; al conversar, los últimos mensajes.
+    private func revisarContexto() {
+        guard let conversacion = conversacionActiva else { return contextoLleno = false }
+        let previos = conversacion.mensajes.filter { $0.rol == .usuario || !$0.texto.isEmpty || $0.tieneRazonamiento }
+        guard harness == .omp else { return contextoLleno = previos.count > Self.mensajesPrevios }
+        let letras = previos.reduce(0) { $0 + $1.texto.count + $1.documentos.reduce(0) { $0 + $1.contenido.count } }
+        contextoLleno = letras > ContextoSesionOmp.topeCaracteres && letras > ContextoSesionOmp.tope(contexto: contextoDelModelo)
     }
 
     /// La conversación es otra: la sesión anterior se cierra y se prepara la suya.
@@ -1034,7 +1259,7 @@ final class AlmacenChatVLM {
         guard let conversacion = conversaciones.first(where: { $0.id == id }) else { return }
         cancelarConfirmacionServicio()
         descartarPreguntaInternet()
-        cancelarEdicion()
+        dejarCuadro()
         estadoFuentesProyecto = .inactivo
         let modeloAnterior = modelo
         conversacionActivaID = id
@@ -1045,9 +1270,10 @@ final class AlmacenChatVLM {
         modelo = mantenerModeloActivo ? modeloAnterior ?? conversacion.modelo : conversacion.modelo
         razonamiento = conversacion.razonamiento
         ajustesChatNueva = conversacion.ajustesChat
-        texto = ""
-        adjuntos = []
-        documentosAdjuntos = []
+        personaNueva = nil
+        memoriaNueva = false
+        tomarCuadro()
+        revisarContexto()
         estado = .listo
         limpiarProgreso()
         limpiarTurno()
@@ -1229,18 +1455,120 @@ final class AlmacenChatVLM {
 
     func borrarConfirmado() {
         guard let id = conversacionParaBorrar else { return }
-        do {
-            try repositorio.borrar(id: id)
-            conversaciones.removeAll { $0.id == id }
-            indexadorSpotlight.desindexarChat(id)
-            ordenResultadosPorSignificado.removeAll { $0 == id }
-            if conversacionActivaID == id { nuevaConversacion() }
-            avisoHistorial = nil
-            anunciarCambioDeHistorial()
-        } catch {
-            avisoHistorial = TextoVivo(Self.texto(error))
-        }
+        borrar([id])
         conversacionParaBorrar = nil
+    }
+
+    func borrarVariasConfirmado() {
+        borrar(conversacionesParaBorrar)
+        conversacionesParaBorrar = []
+    }
+
+    /// Si una no se puede borrar, las demás sí, y se dice qué ha pasado con esa.
+    private func borrar(_ ids: Set<UUID>) {
+        var fallo: Error?
+        var borradas: [ConversacionVLM] = []
+        for conversacion in conversaciones where ids.contains(conversacion.id) {
+            do {
+                try repositorio.borrar(id: conversacion.id)
+                indexadorSpotlight.desindexarChat(conversacion.id)
+                borradas.append(conversacion)
+            } catch { fallo = error }
+        }
+        let suyas = Set(borradas.map(\.id)), pedidas = conversaciones.count { ids.contains($0.id) }
+        idsBorrados.formUnion(suyas)
+        conversaciones.removeAll { suyas.contains($0.id) }
+        ordenResultadosPorSignificado.removeAll { suyas.contains($0) }
+        if let activa = conversacionActivaID, suyas.contains(activa) {
+            abiertaAlBorrar = activa
+            nuevaConversacion()
+        }
+        avisoHistorial = fallo.map { fallo in
+            TextoVivo(pedidas == 1 ? Self.texto(fallo) : TextosZona02a.t("chat.borrar-varias.fallo", String(pedidas - borradas.count),
+                                                                        String(pedidas), Self.texto(fallo)))
+        }
+        guard !borradas.isEmpty else { return }
+        borradasHacePoco += borradas
+        anunciarCambioDeHistorial(borradas: suyas)
+    }
+
+    /// Vuelven con su identidad, así que sus proyectos las reconocen, y con lo que tuvieran sin enviar. Si su carpeta ya no está,
+    /// quedan sin carpeta. La que estaba abierta se abre otra vez, salvo que ya se esté en otra cosa.
+    func recuperarBorradas() {
+        let pedidas = Set(borradasHacePoco.map(\.id))
+        idsBorrados.subtract(pedidas)
+        borradasHacePoco = borradasHacePoco.filter { borrada in
+            var conversacion = borrada
+            if !carpetas.contains(where: { $0.id == borrada.carpetaID }) { conversacion.carpetaID = nil }
+            return !guardar(conversacion)
+        }
+        let quedan = Set(borradasHacePoco.map(\.id))
+        idsBorrados.formUnion(quedan)
+        anunciarCambioDeHistorial(recuperadas: pedidas.subtracting(quedan))
+        if let abiertaAlBorrar, !quedan.contains(abiertaAlBorrar), pedidas.contains(abiertaAlBorrar) {
+            self.abiertaAlBorrar = nil
+            if conversacionActivaID == nil, !ocupado, texto.isEmpty, adjuntos.isEmpty, documentosAdjuntos.isEmpty { abrir(abiertaAlBorrar) }
+        }
+    }
+
+    /// Ya no se pueden recuperar: se va también lo que solo era suyo.
+    func olvidarBorradas() {
+        guard !borradasHacePoco.isEmpty else { return }
+        let ids = borradasHacePoco.map(\.id.uuidString)
+        let imagenes = Set(borradasHacePoco.flatMap { $0.mensajesConVersiones.flatMap(\.imagenes) }.map(\.ruta)
+            + ids.flatMap { borradores.borrador($0)?.rutasDeImagenes ?? [] })
+        borradasHacePoco = []
+        abiertaAlBorrar = nil
+        borradores.quitar(ids)
+        limpiarImagenesPegadas(solo: imagenes)
+    }
+
+    /// Con el historial cerrado, lo borrado se ofrece en el propio chat, y solo hasta que la conversación sigue.
+    private func olvidarBorradasEnElChat() {
+        if !mostrandoHistorial { olvidarBorradas() }
+    }
+
+    /// Las pegadas que ya no usa ninguna conversación, ni versión, ni borrador. Si algo de eso no se ha podido leer, no se toca nada.
+    private func limpiarImagenesPegadas(solo: Set<String>? = nil) {
+        guard cargado, !hayApartadas, let deBorradores = borradores.rutasDeImagenes else { return }
+        let conversadas = (conversaciones + ventanas.recuperables).flatMap { $0.mensajesConVersiones.flatMap(\.imagenes) }
+        let enUso = deBorradores.union(conversadas.map(\.ruta)).union((adjuntos + adjuntosAntesEdicion).map(\.ruta))
+        do { try imagenesPegadas.limpiar(enUso: enUso, solo: solo) } catch {
+            // Se quedan hasta la próxima vez que se abra el chat.
+        }
+    }
+
+    /// Pega archivos, una imagen o un texto que no cabe en el mensaje. Devuelve lo que no se ha podido y por qué.
+    func admitirPegado(_ pegado: PegadoChatVLM) async -> String? {
+        if case let .archivos(urls) = pegado { return await admitirAdjuntos(urls) }
+        avisoAdjunto = nil
+        guard adjuntos.count + documentosAdjuntos.count < 4 else { return TextosZona02a.t("chat.adjunto.ya-cuatro") }
+        switch pegado {
+        case .archivos: return nil
+        case let .imagen(datos):
+            let nombre = TextosZona02a.t("chat.pegado.imagen"), carpeta = imagenesPegadas, cuadro = cuadro
+            do {
+                let url = try await Task.detached(priority: .userInitiated) { try carpeta.guardar(datos, nombre: nombre) }.value
+                return await admitirAdjuntos([url], en: cuadro)
+            } catch let error as ErrorAdjuntoChatVLM {
+                return error.mensaje
+            } catch ErrorImagenPegada.demasiadoGrande {
+                return TextosZona02a.t("chat.pegado.imagen.grande", FormatoNumeros.bytes(ImagenesPegadasChat.maximoEntrada))
+            } catch ErrorImagenPegada.noEsImagen {
+                return TextosZona02a.t("chat.pegado.imagen.ilegible")
+            } catch {
+                return TextosZona02a.t("chat.pegado.imagen.disco")
+            }
+        case let .textoLargo(texto):
+            let tope = LimitesTextoChatVLM.porAdjunto(contexto: contextoDelModelo)
+            guard texto.count <= tope else { return Self.textoDemasiadoLargo(texto.count, tope) }
+            agregarDocumentos([AdjuntoDocumentoConversacionVLM(nombre: TextosZona02a.t("chat.pegado.texto"), tipo: .texto, contenido: texto)])
+            return nil
+        }
+    }
+
+    private static func textoDemasiadoLargo(_ letras: Int, _ tope: Int) -> String {
+        TextosZona02a.t("chat.texto-largo.no-cabe", FormatoNumeros.entero(letras), FormatoNumeros.entero(tope))
     }
 
     func agregarAdjuntos(_ nuevos: [ReferenciaImagenConversacionVLM]) {
@@ -1271,21 +1599,28 @@ final class AlmacenChatVLM {
     /// por qué, o nil si entró todo. Los buenos entran aunque otros fallen; lo que sobra por el tope de
     /// cuatro se dice con su nombre, nunca se descarta en silencio.
     func admitirAdjuntos(_ urls: [URL], soloGeneraciones: Bool = false) async -> String? {
+        await admitirAdjuntos(urls, soloGeneraciones: soloGeneraciones, en: cuadro)
+    }
+
+    private func admitirAdjuntos(_ urls: [URL], soloGeneraciones: Bool = false, en cuadro: CuadroAbierto) async -> String? {
         avisoAdjunto = nil
         guard !urls.isEmpty else { return nil }
-        var libres = max(0, 4 - adjuntos.count - documentosAdjuntos.count)
+        // Si ya se pasó a otra conversación, el sitio que cuenta no es el de su cuadro.
+        let seSigueAqui = cuadro.dejado == nil
+        var libres = seSigueAqui ? max(0, 4 - adjuntos.count - documentosAdjuntos.count) : 4
         var aceptadas: [ReferenciaImagenConversacionVLM] = []
         var documentos: [AdjuntoDocumentoConversacionVLM] = []
         var errores: [String] = []
         var sobrantes: [String] = []
-        var vistos = Set(adjuntos.map(\.ruta))
+        var vistos = Set(seSigueAqui ? adjuntos.map(\.ruta) : [])
+        let topeTexto = LimitesTextoChatVLM.porAdjunto(contexto: contextoDelModelo)
         for origen in urls {
             let nombre = origen.lastPathComponent
             do {
                 let inspeccion = try ArchivoAdjuntoChatVLM.inspeccionar(origen, soloGeneraciones: soloGeneraciones,
                                                                         maximo: ArchivoAdjuntoChatVLM.maximoBytes)
                 if !soloGeneraciones, ExtractorAdjuntoChatVLM.tipo(para: origen) != nil {
-                    let documento = try await ExtractorAdjuntoChatVLM.extraer(origen)
+                    let documento = try await ExtractorAdjuntoChatVLM.extraer(origen, caracteres: topeTexto)
                     if libres > 0 {
                         documentos.append(documento)
                         libres -= 1
@@ -1322,8 +1657,14 @@ final class AlmacenChatVLM {
                 errores.append(ErrorAdjuntoChatVLM.lectura(.ilegible, nombre).mensaje)
             }
         }
-        if !aceptadas.isEmpty { adjuntos.append(contentsOf: aceptadas) }
-        if !documentos.isEmpty { documentosAdjuntos.append(contentsOf: documentos) }
+        if let clave = cuadro.dejado, clave != claveBorrador {
+            if !(aceptadas.isEmpty && documentos.isEmpty) {
+                borradores.sumar(BorradorConversacionVLM(adjuntos: aceptadas, documentos: documentos), en: clave)
+            }
+        } else {
+            if !aceptadas.isEmpty { adjuntos.append(contentsOf: aceptadas) }
+            if !documentos.isEmpty { documentosAdjuntos.append(contentsOf: documentos) }
+        }
         if !sobrantes.isEmpty {
             let lista = sobrantes.map { TextosZona02a.t("chat.adjunto.nombre", $0) }.joined(separator: ", ")
             errores.append(TextosZona02a.t("chat.adjunto.sobran", lista))
@@ -1336,18 +1677,15 @@ final class AlmacenChatVLM {
         guard !ocupado, confirmaciones.isEmpty, let origen = conversacionActiva,
               let rama = origen.ramificar(desde: mensajeID) else { return false }
         guard guardar(rama) else { return false }
-        // Una edición en curso apunta a un mensaje de la conversación de origen: no puede seguir
-        // abierta en la rama, donde ese mensaje puede no existir.
-        cancelarEdicion()
+        // Lo escrito y lo que se estuviera editando son de la conversación de origen: allí se quedan.
+        dejarCuadro()
         conversacionActivaID = rama.id
         harness = rama.harness.flatMap(HarnessChat.init(rawValue:))
         modelo = rama.modelo
         razonamiento = rama.razonamiento
         ajustesChatNueva = rama.ajustesChat
         limiteTokensSesion = nil
-        texto = ""
-        adjuntos = []
-        documentosAdjuntos = []
+        revisarContexto()
         estado = .listo
         limpiarProgreso()
         limpiarTurno()
@@ -1356,35 +1694,47 @@ final class AlmacenChatVLM {
     }
 
     func iniciarEdicion(_ id: UUID) {
-        guard !ocupado, confirmaciones.isEmpty, mensajeEnEdicion == nil,
-              let conversacionInicial = conversacionActiva,
-              let seleccionado = conversacionInicial.mensajes.first(where: { $0.id == id }),
-              seleccionado.rol == .usuario, seleccionado.visibleEnChat else { return }
-        let ultimoUsuario = conversacionInicial.mensajes.last(where: { $0.rol == .usuario && $0.visibleEnChat })
-        if ultimoUsuario?.id != id {
-            guard ramificar(desde: id) else { return }
-        }
-        guard let conversacion = conversacionActiva,
-              let ultimo = conversacion.mensajes.first(where: { $0.id == id }) else { return }
-        textoAntesEdicion = texto
-        adjuntosAntesEdicion = adjuntos
-        documentosAntesEdicion = documentosAdjuntos
-        mensajeEnEdicion = id
-        texto = ultimo.texto
-        adjuntos = ultimo.imagenes
-        documentosAdjuntos = ultimo.documentos
+        guard !ocupado, !respondeOtraVentana, confirmaciones.isEmpty, mensajeEnEdicion == nil,
+              let elegido = conversacionActiva?.mensajes.first(where: { $0.id == id }),
+              elegido.rol == .usuario, elegido.visibleEnChat else { return }
+        var borrador = loDelCuadro
+        borrador.edicion = EdicionPendienteVLM(mensaje: id, texto: elegido.texto, adjuntos: elegido.imagenes, documentos: elegido.documentos)
+        ponerCuadro(borrador)
         estado = .listo
+    }
+
+    /// Vuelve a otra versión de un mensaje, con todo lo que venía detrás. No se pierde ninguna.
+    @discardableResult
+    func mostrarVersion(_ indice: Int, de mensajeID: UUID) -> Bool {
+        guard !ocupado, !respondeOtraVentana, confirmaciones.isEmpty, mensajeEnEdicion == nil, var conversacion = conversacionActiva,
+              conversacion.mostrarVersion(indice, de: mensajeID), guardar(conversacion) else { return false }
+        estado = .listo
+        limpiarProgreso()
+        limpiarTurno()
+        return true
     }
 
     func cancelarEdicion() {
         guard mensajeEnEdicion != nil else { return }
-        mensajeEnEdicion = nil
-        texto = textoAntesEdicion ?? ""
-        adjuntos = adjuntosAntesEdicion
-        documentosAdjuntos = documentosAntesEdicion
-        textoAntesEdicion = nil
-        adjuntosAntesEdicion = []
-        documentosAntesEdicion = []
+        ponerCuadro(BorradorConversacionVLM(texto: textoAntesEdicion ?? "", adjuntos: adjuntosAntesEdicion, documentos: documentosAntesEdicion))
+        anotarBorrador()
+    }
+
+    /// Lo que se comprueba y se carga antes de que haya respuesta. Es de la conversación con la que empezó: al pasar a otra o al
+    /// pulsar Detener se corta, y desde ahí no envía ni escribe nada.
+    private var preparacion: Task<Void, Never>?
+
+    private func preparando(_ cuerpo: @escaping @MainActor () async -> Void) async {
+        guard preparacion == nil else { return }
+        let tarea = Task { await cuerpo() }
+        preparacion = tarea
+        await withTaskCancellationHandler { await tarea.value } onCancel: { tarea.cancel() }
+        if preparacion == tarea { preparacion = nil }
+    }
+
+    private func dejarDePreparar() {
+        preparacion?.cancel()
+        preparacion = nil
     }
 
     /// Tarea de la respuesta en curso: `detener()` la cancela, también mientras el servicio carga.
@@ -1394,7 +1744,7 @@ final class AlmacenChatVLM {
     private var cancelandoTurno = false
 
     func enviar() async {
-        await enviarBorrador()
+        await preparando { [weak self] in await self?.enviarBorrador() }
         if cierreAplazado { await cerrarSesion() }
     }
 
@@ -1407,11 +1757,9 @@ final class AlmacenChatVLM {
         preparacionImagenes = nil
         preparacionLecturas = nil
         let limpio = texto.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !ocupado, !limpio.isEmpty || !adjuntos.isEmpty || !documentosAdjuntos.isEmpty else { return }
-        guard limpio.count <= 8_000 else {
-            estado = .error(TextoVivo(TextosZona02a.t("zona02a.chatvlmalmacenchatvlmswift.033")))
-            return
-        }
+        guard !conTurno, !respondeOtraVentana, !limpio.isEmpty || !adjuntos.isEmpty || !documentosAdjuntos.isEmpty else { return }
+        tareaTitulo?.cancel()
+        guard textosCaben(limpio) else { return }
         guard adjuntos.count + documentosAdjuntos.count <= 4 else {
             estado = .error(TextoVivo(TextosZona02a.t("zona02a.chatvlmalmacenchatvlmswift.034")))
             return
@@ -1425,9 +1773,11 @@ final class AlmacenChatVLM {
         // primero y la carga es visible en el propio hilo. Si hay otro modelo activo, rige la
         // confirmación de siempre antes de registrar nada.
         guard decidirInternetParaEnvio(limpio) else { return }
-        guard await decidirHerramientas() else { return }
-        guard await prepararAdjuntosParaEnvio(modelo: modeloElegido) else { return }
-        switch await decidirServicioParaEnvio(modelo: modeloElegido) {
+        guard await decidirHerramientas(), !Task.isCancelled else { return }
+        guard await prepararAdjuntosParaEnvio(modelo: modeloElegido), !Task.isCancelled else { return }
+        let decision = await decidirServicioParaEnvio(modelo: modeloElegido)
+        guard !Task.isCancelled else { return }
+        switch decision {
         case .confirmar, .fallo:
             preparacionImagenes = nil
             preparacionLecturas = nil
@@ -1449,6 +1799,8 @@ final class AlmacenChatVLM {
                 return
             }
             iniciarCargaModelo()
+            // El mensaje ya está en su conversación: desde aquí es un turno.
+            preparacion = nil
             let este = turno
             let tarea = Task { @MainActor [weak self] in
                 guard let self else { return }
@@ -1486,6 +1838,29 @@ final class AlmacenChatVLM {
         }
     }
 
+    /// Un mensaje largo viaja como adjunto: tiene que haber sitio para él, y para todos juntos en la ventana del modelo.
+    private func textosCaben(_ limpio: String) -> Bool {
+        let contexto = contextoDelModelo, largo = limpio.count > LimitesTextoChatVLM.enMensaje
+        if largo {
+            let tope = LimitesTextoChatVLM.porAdjunto(contexto: contexto)
+            guard limpio.count <= tope else {
+                avisoAdjunto = Self.textoDemasiadoLargo(limpio.count, tope)
+                return false
+            }
+            guard adjuntos.count + documentosAdjuntos.count < 4 else {
+                avisoAdjunto = TextosZona02a.t("chat.texto-largo.sin-sitio")
+                return false
+            }
+        }
+        let total = documentosAdjuntos.reduce(largo ? limpio.count : 0) { $0 + $1.contenido.count }
+        let tope = LimitesTextoChatVLM.entreTodos(contexto: contexto)
+        guard total <= tope else {
+            avisoAdjunto = TextosZona02a.t("chat.texto-largo.entre-todos", FormatoNumeros.entero(total), FormatoNumeros.entero(tope))
+            return false
+        }
+        return true
+    }
+
     /// Comprueba los adjuntos antes de registrar el mensaje: si no se pueden enviar, lo dice con su
     /// nombre y qué hacer, no vacía el cuadro y no envía nada sin el adjunto.
     private func prepararAdjuntosParaEnvio(modelo: String) async -> Bool {
@@ -1497,6 +1872,7 @@ final class AlmacenChatVLM {
         if ve {
             do {
                 let uris = try await Self.prepararDataURIs(adjuntos)
+                try Task.checkCancellation()
                 let total = uris.reduce(0) { $0 + $1.utf8.count }
                     + texto.utf8.count
                     + documentosAdjuntos.reduce(0) { $0 + $1.contenido.utf8.count }
@@ -1507,6 +1883,8 @@ final class AlmacenChatVLM {
                 }
                 preparacionImagenes = (ids, uris)
                 return true
+            } catch where Task.isCancelled {
+                return false
             } catch let error as ErrorAdjuntoChatVLM {
                 avisoAdjunto = error.mensaje
                 return false
@@ -1515,7 +1893,9 @@ final class AlmacenChatVLM {
                 return false
             }
         }
-        switch await Self.leerTextoParaEnvio(adjuntos) {
+        let lectura = await Self.leerTextoParaEnvio(adjuntos)
+        guard !Task.isCancelled else { return false }
+        switch lectura {
         case .ok(let leidas):
             preparacionLecturas = (ids, leidas)
             return true
@@ -1530,8 +1910,15 @@ final class AlmacenChatVLM {
     /// aunque la carga del modelo falle después.
     @discardableResult
     private func registrarMensajePendiente(modelo: String, texto limpio: String) -> ConversacionVLM? {
-        var conversacion = conversacionActiva ?? ConversacionVLM(id: proximaConversacion, modelo: modelo, razonamiento: razonamiento,
-                                                                  harness: harness?.rawValue)
+        // Mientras se preparaba el envío, otra ventana ha podido empezar.
+        guard !respondeOtraVentana else { return nil }
+        var conversacion = conversacionActiva ?? sinEmpezar(modelo: modelo)
+        let claveAnterior = claveBorrador
+        // Lo que no cabe en un mensaje va entero en un adjunto, y el mensaje dice que es eso lo que se quiere decir.
+        let largo = limpio.count > LimitesTextoChatVLM.enMensaje
+        let dichoEnMensaje = largo ? TextosZona02a.t("chat.texto-largo.mensaje") : limpio
+        let documentos = documentosAdjuntos + (largo
+            ? [AdjuntoDocumentoConversacionVLM(nombre: TextosZona02a.t("chat.texto-largo.nombre"), tipo: .texto, contenido: limpio, esMensaje: true)] : [])
         conversacion.ajustesChat = ajustesChatActuales
         conversacion.modelo = modelo
         conversacion.razonamiento = razonamiento
@@ -1543,31 +1930,32 @@ final class AlmacenChatVLM {
            let indice = conversacion.mensajes.firstIndex(where: { $0.id == id }),
            conversacion.mensajes[indice].rol == .usuario {
             let anterior = conversacion.mensajes[indice]
-            let reemplazo = MensajeConversacionVLM(id: anterior.id, rol: .usuario, texto: limpio,
-                                                    creado: anterior.creado, imagenes: adjuntos,
-                                                    documentos: documentosAdjuntos,
+            let reemplazo = MensajeConversacionVLM(id: anterior.id, rol: .usuario, texto: dichoEnMensaje, imagenes: adjuntos,
+                                                    documentos: documentos,
                                                     consultaInternet: consumirConsultaInternet(limpio), dicho: dicho)
-            conversacion.mensajes.replaceSubrange(indice..<conversacion.mensajes.count, with: [reemplazo])
+            conversacion.mensajes.replaceSubrange(indice..., with: [
+                ConversacionVLM.conVersion(reemplazo, detrasDe: conversacion.mensajes[indice...]),
+            ])
             conversacionActivaID = conversacion.id
             guard guardar(conversacion) else { return nil }
-            mensajeEnEdicion = nil
-            textoAntesEdicion = nil
-            adjuntosAntesEdicion = []
-            documentosAntesEdicion = []
-            texto = ""
-            adjuntos = []
-            documentosAdjuntos = []
+            // Lo que había en el cuadro antes de editar vuelve a él.
+            cancelarEdicion()
+            olvidarBorradasEnElChat()
             return conversacion
         }
         if conversacion.mensajes.isEmpty {
             conversacion.actualizarTituloAutomatico(conTexto: limpio, contieneImagen: !adjuntos.isEmpty,
                                                     contieneDocumento: !documentosAdjuntos.isEmpty)
         }
-        conversacion.mensajes.append(MensajeConversacionVLM(rol: .usuario, texto: limpio,
-                                                             imagenes: adjuntos, documentos: documentosAdjuntos,
+        conversacion.mensajes.append(MensajeConversacionVLM(rol: .usuario, texto: dichoEnMensaje,
+                                                             imagenes: adjuntos, documentos: documentos,
                                                              consultaInternet: consumirConsultaInternet(limpio), dicho: dicho))
         conversacionActivaID = conversacion.id
         guard guardar(conversacion) else { return nil }
+        personaNueva = nil
+        memoriaNueva = false
+        borradores.guardar(BorradorConversacionVLM(), en: claveAnterior, de: self)
+        olvidarBorradasEnElChat()
         // Con el servidor aún sin contestar pasan segundos desde Enviar: lo que se haya escrito después se queda en el cuadro.
         let escrito = texto.trimmingCharacters(in: .whitespacesAndNewlines)
         texto = escrito.hasPrefix(limpio) ? String(escrito.dropFirst(limpio.count)).trimmingCharacters(in: .whitespacesAndNewlines) : escrito
@@ -1578,10 +1966,15 @@ final class AlmacenChatVLM {
 
     /// Mensaje automático tras aprobar una acción: mismo camino que `enviar()`, sin adjuntos ni texto del campo.
     func enviarSeguimiento(_ mensaje: String) async {
-        guard !ocupado, let modeloElegido = modelo else { return }
+        await preparando { [weak self] in await self?.prepararSeguimiento(mensaje) }
+    }
+
+    private func prepararSeguimiento(_ mensaje: String) async {
+        guard !conTurno, let modeloElegido = modelo else { return }
         guard await decidirHerramientas(),
               await prepararServicioParaContinuar(modelo: modeloElegido,
-                                                  continuacion: .seguimiento(mensaje)) else { return }
+                                                  continuacion: .seguimiento(mensaje)), !Task.isCancelled else { return }
+        guard !respondeOtraVentana else { return avisoConfirmacion = TextosZona02a.t("chat.otra-ventana.respondiendo") }
         reiniciarContadoresDeSolicitudHaz()
         var conversacion = conversacionActiva ?? ConversacionVLM(modelo: modeloElegido, razonamiento: razonamiento,
                                                                   harness: harness?.rawValue)
@@ -1598,8 +1991,13 @@ final class AlmacenChatVLM {
 
     /// Vuelve a pedir la respuesta al último mensaje del usuario, que sigue guardado si falla.
     func reintentar() async {
-        guard !ocupado, let conversacion = conversacionActiva,
+        await preparando { [weak self] in await self?.prepararReintento() }
+    }
+
+    private func prepararReintento() async {
+        guard !conTurno, !respondeOtraVentana, var conversacion = conversacionActiva,
               let ultimo = conversacion.mensajes.last, ultimo.rol == .usuario else { return }
+        conModeloElegido(&conversacion)
         guard await decidirHerramientas(),
               await prepararServicioParaContinuar(modelo: conversacion.modelo,
                                                   continuacion: .responder(conversacion)) else { return }
@@ -1608,12 +2006,24 @@ final class AlmacenChatVLM {
         await responderEnTarea(conversacion)
     }
 
-    /// Sustituye la última respuesta del modelo. La anterior sigue guardada y visible hasta que llega la nueva:
-    /// si la nueva falla o se detiene sin texto, no se pierde.
+    /// Contesta el modelo que está elegido ahora, no el de la última respuesta.
+    private func conModeloElegido(_ conversacion: inout ConversacionVLM) {
+        conversacion.modelo = modelo ?? conversacion.modelo
+        conversacion.razonamiento = razonamiento
+        conversacion.harness = harness?.rawValue
+    }
+
+    /// Pide otra respuesta. La anterior sigue guardada y visible hasta que llega la nueva, y después queda como otra versión; si la
+    /// nueva falla o se detiene sin texto, se queda la anterior.
     func regenerar() async {
-        guard !ocupado, var conversacion = conversacionActiva,
+        await preparando { [weak self] in await self?.prepararOtraRespuesta() }
+    }
+
+    private func prepararOtraRespuesta() async {
+        guard !conTurno, !respondeOtraVentana, var conversacion = conversacionActiva,
               let ultimo = conversacion.mensajes.last, ultimo.rol == .modelo else { return }
         conversacion.mensajes.removeLast()
+        conModeloElegido(&conversacion)
         guard await decidirHerramientas(),
               await prepararServicioParaContinuar(modelo: conversacion.modelo,
                                                   continuacion: .responder(conversacion)) else { return }
@@ -1624,13 +2034,21 @@ final class AlmacenChatVLM {
 
     /// Corta la respuesta en curso o la espera de carga del servicio. Lo ya escrito y las cifras medidas se conservan.
     func detener() async {
-        if confirmacionServicioPendiente != nil {
+        if confirmacionServicioPendiente != nil, preparacion == nil {
             cancelarConfirmacionServicio()
             return
         }
-        guard estado == .enviando || estado == .iniciando else { return }
+        guard preparacion != nil || estado == .enviando || estado == .iniciando else { return }
         cancelacionesMismaSolicitudHaz += 1
         ultimaSenalHaz = Date.timeIntervalSinceReferenceDate
+        if preparacion != nil {
+            // Aún no se ha pedido nada al modelo: lo escrito sigue en el cuadro, o el mensaje en su sitio.
+            dejarDePreparar()
+            cancelarConfirmacionServicio()
+            limpiarProgreso()
+            estado = .detenido
+            return
+        }
         cancelandoTurno = true
         pasosAlDetener = pasosDelTurno()
         tareaEnvio?.cancel()
@@ -1642,8 +2060,10 @@ final class AlmacenChatVLM {
     /// Se pasa a otra conversación con esta a medio contestar: se corta y lo que llevaba se queda en ella, salvo que se haya
     /// borrado. Lo que aún llegue de ese turno no toca la que se abre.
     private func dejarTurno() {
+        dejarDePreparar()
         guard let tareaEnvio else { return }
         if estado == .enviando, var conversacion = conversacionActiva {
+            if let mensajesDelTurno { conversacion.mensajes = Array(conversacion.mensajes.prefix(mensajesDelTurno)) }
             anotarDetenido(en: &conversacion, metricas: nil, pasos: pasosDelTurno())
             _ = guardar(conversacion)
         }
@@ -1663,6 +2083,15 @@ final class AlmacenChatVLM {
     }
 
     private func responderEnTarea(_ base: ConversacionVLM) async {
+        // Lo que se pidió en una conversación no se contesta en otra: allí sigue el mensaje, con «Reintentar».
+        guard base.id == conversacionActivaID, !Task.isCancelled else { return }
+        preparacion = nil
+        guard !respondeOtraVentana, sigueVigente(base) else {
+            limpiarProgreso()
+            estado = .listo
+            avisoAdjunto = TextosZona02a.t("chat.otra-ventana.cambiada")
+            return
+        }
         (alRegistrarUso ?? Self.alInstalarUsoPorDefecto)?(base.modelo, ModalidadBrida.texto.rawValue)
         let tarea = Task { await responder(base) }, este = turno
         tareaEnvio = tarea
@@ -1681,11 +2110,34 @@ final class AlmacenChatVLM {
             if !yaSeResolvio(pendiente.confirmacion) { await enviarSeguimiento(pendiente.mensaje) }
         }
         if cierreAplazado { await cerrarSesion() }
+        ponerTitulo(base.id)
+    }
+
+    /// Tras la primera respuesta, un título corto en lugar del principio de la pregunta. Va por detrás, con el modelo que ha contestado, y
+    /// se deja en cuanto se envía algo más. Si no sale, se queda el que había.
+    private func ponerTitulo(_ id: UUID) {
+        guard let titular, !ocupado, modeloDeVoz == nil, !capturaSimulada, presencia.hay,
+              let conversacion = conversaciones.first(where: { $0.id == id }), !conversacion.tituloManual,
+              let (pregunta, respuesta) = conversacion.primerIntercambio else { return }
+        let anterior = conversacion.titulo
+        let peticion = PeticionTituloChat(modelo: respuesta.modelo ?? conversacion.modelo, conHerramientas: turnoConHerramientas,
+                                          pregunta: pregunta.texto, respuesta: respuesta.texto)
+        tareaTitulo?.cancel()
+        tareaTitulo = Task { [weak self] in
+            let propuesto: String?
+            do { propuesto = TituloChat.limpio(try await titular(peticion)) } catch { return }
+            guard let self, !Task.isCancelled, let propuesto, var actual = conversaciones.first(where: { $0.id == id }),
+                  !actual.tituloManual, actual.titulo == anterior else { return }
+            actual.titulo = propuesto
+            _ = guardar(actual)
+        }
     }
 
     /// Pide la respuesta de `base`, la consume por eventos y la guarda al terminar.
     private func responder(_ base: ConversacionVLM) async {
         let este = turno
+        mensajesDelTurno = base.mensajes.count
+        modeloDelTurno = (turnoConHerramientas ? modeloDeVoz?.id : nil) ?? base.modelo
         var conversacion = base
         var medidor = MedidorRespuestaChatVLM(comienzo: ProcessInfo.processInfo.systemUptime)
         defer {
@@ -1709,10 +2161,15 @@ final class AlmacenChatVLM {
                                                                      pregunta: pregunta)
             // Las fuentes de un proyecto son documentos y páginas.
             // Y lo que lleva este mensaje sigue en la conversación aunque luego se quite la persona o la memoria.
-            if contextoProyecto?.isEmpty == false || haLeidoDeFuera(conversacion) { anotarTextoDeFuera(en: conversacion.id) }
-            let contexto = [contextoProyecto, busqueda, enVozAlta && modeloDeVoz == nil ? TextosZona02a.t("voz.asistente.indicacion") : nil,
+            let deLaSeccion = contextoDeSeccion?()
+            if contextoProyecto?.isEmpty == false || deLaSeccion != nil || haLeidoDeFuera(conversacion) {
+                anotarTextoDeFuera(en: conversacion.id, privado: deLaSeccion != nil)
+            }
+            let contexto = [contextoProyecto, deLaSeccion, busqueda, enVozAlta && modeloDeVoz == nil ? TextosZona02a.t("voz.asistente.indicacion") : nil,
                             enVozAlta && modeloDeVoz == nil && trasInterrumpir ? TextosZona02a.t("voz.asistente.indicacion.interrumpe") : nil]
                 .compactMap(\.self).joined(separator: "\n\n")
+            // Lo preparado puede ser de un envío que no llegó a salir: solo vale para sus propias imágenes.
+            let imagenes = conversacion.mensajes.last?.imagenes.map(\.id) ?? []
             var ajustes = ajustesParaEnvio(conversacion)
             if !turnoConHerramientas { ajustes.systemPrompt = instruccionesSinHerramientas(ajustes.systemPrompt) }
             let solicitud = try await Self.solicitud(conversacion: conversacion,
@@ -1723,8 +2180,8 @@ final class AlmacenChatVLM {
                                                        contextoAdicional: contexto,
                                                        conHerramientas: turnoConHerramientas,
                                                        ve: !turnoConHerramientas || (modeloDeVoz == nil && herramientas.ve(conversacion.modelo)),
-                                                       imagenesPreparadas: preparacionImagenes?.uris,
-                                                       imagenesLeidas: preparacionLecturas?.leidas)
+                                                       imagenesPreparadas: preparacionImagenes.flatMap { $0.ids == imagenes ? $0.uris : nil },
+                                                       imagenesLeidas: preparacionLecturas.flatMap { $0.ids == imagenes ? $0.leidas : nil })
             try Task.checkCancellation()
             medidor = MedidorRespuestaChatVLM(comienzo: ProcessInfo.processInfo.systemUptime)
             var fin: FinRespuestaChatVLM?
@@ -1859,6 +2316,31 @@ final class AlmacenChatVLM {
         }
     }
 
+    /// El botón del aviso. Si había una búsqueda esperando, sigue ella y se repite sola.
+    func aceptarAvisoInternet() {
+        if esperaAvisoInternet == nil { Task { await ajustarInternet(true, avisado: true) } } else { responderAvisoInternet(true) }
+    }
+
+    private func responderAvisoInternet(_ acepta: Bool) {
+        esperaAvisoInternet?.resume(returning: acepta)
+        esperaAvisoInternet = nil
+    }
+
+    /// Pregunta si acepta a los demás buscadores y espera. Sin nadie delante que conteste, no.
+    private func aceptaLosDemasBuscadores() async -> Bool {
+        guard presencia.hay, !avisoInternetDescartado, !mostrandoAvisoInternet else { return false }
+        let acepta = await withTaskCancellationHandler {
+            await withCheckedContinuation { espera in
+                esperaAvisoInternet = espera
+                mostrandoAvisoInternet = true
+            }
+        } onCancel: {
+            Task { @MainActor in self.mostrandoAvisoInternet = false }
+        }
+        avisoInternetDescartado = !acepta && !Task.isCancelled
+        return acepta
+    }
+
     /// Con lo que hay escrito ahora, la pregunta anterior iría también a buscar.
     var enviaTambienLaAnterior: Bool {
         guard let sola = ConsultaInternet.texto(texto, anterior: nil) else { return false }
@@ -1874,14 +2356,16 @@ final class AlmacenChatVLM {
         return ConsultaInternet.texto(limpio, anterior: previa?.consultaInternet == nil ? nil : previa?.texto)
     }
 
-    /// Hay algo de la persona más allá de sus preguntas: archivos, un proyecto, memoria o un texto pegado.
+    /// Hay algo de la persona más allá de sus preguntas: archivos, un proyecto, memoria, un texto pegado o lo que enseña la sección
+    /// que lleva el chat al lado, como lo guardado de X.
     private func hayAlgoPrivado(_ limpio: String) -> Bool {
-        if !adjuntos.isEmpty || !documentosAdjuntos.isEmpty || ConsultaInternet.esLargo(limpio) { return true }
+        if contextoDeSeccion != nil || !adjuntos.isEmpty || !documentosAdjuntos.isEmpty || ConsultaInternet.esLargo(limpio) { return true }
         return conversacionActiva.map { hayAlgoPrivado(en: $0) } ?? false
     }
 
     private func hayAlgoPrivado(en conversacion: ConversacionVLM) -> Bool {
-        conversacion.memoriaActiva
+        contextoDeSeccion != nil || conversacion.memoriaActiva || conversacion.vioLoPrivado
+            || conversaciones.first { $0.id == conversacion.id }?.vioLoPrivado == true
             || conversacion.mensajes.contains {
                 !$0.imagenes.isEmpty || !$0.documentos.isEmpty || ConsultaInternet.esLargo($0.texto) && $0.rol == .usuario
             }
@@ -1927,7 +2411,13 @@ final class AlmacenChatVLM {
         defer { buscandoEnInternet = nil }
         let motivo: String
         do {
-            let respuesta = try await buscadorInternet.busquedaWeb(.buscar(consulta))
+            var respuesta = try await buscadorInternet.busquedaWeb(.buscar(consulta))
+            try Task.checkCancellation()
+            // Solo aceptó Exa, cuando no había otro, y ha fallado: con un clic se busca con los demás.
+            if respuesta.error != nil, respuesta.activa, !respuesta.avisado, await aceptaLosDemasBuscadores() {
+                await ajustarInternet(true, avisado: true)
+                respuesta = try await buscadorInternet.busquedaWeb(.buscar(consulta))
+            }
             try Task.checkCancellation()
             if let error = respuesta.error {
                 motivo = error.mensaje
@@ -1994,7 +2484,8 @@ final class AlmacenChatVLM {
     }
 
     private func traeTextoDeFuera(_ conversacion: ConversacionVLM) -> Bool {
-        conversacion.leyoDeFuera || conversaciones.first { $0.id == conversacion.id }?.leyoDeFuera == true || conversacion.mensajes.contains {
+        // La sesión se abre antes de enviar: ya tiene que saber que llegará lo que enseña la sección.
+        contextoDeSeccion != nil || conversacion.leyoDeFuera || conversaciones.first { $0.id == conversacion.id }?.leyoDeFuera == true || conversacion.mensajes.contains {
             // Un texto largo suele ser algo pegado: un correo, un artículo.
             !$0.documentos.isEmpty || !$0.imagenes.isEmpty || $0.rol == .usuario && ConsultaInternet.esLargo($0.texto)
         }
@@ -2023,11 +2514,14 @@ final class AlmacenChatVLM {
         }
     }
 
-    private func anotarTextoDeFuera(en id: UUID?) {
-        guard let indice = conversaciones.firstIndex(where: { $0.id == id }), !conversaciones[indice].leyoDeFuera else { return }
+    private func anotarTextoDeFuera(en id: UUID?, privado: Bool = false) {
+        guard let indice = conversaciones.firstIndex(where: { $0.id == id }),
+              !conversaciones[indice].leyoDeFuera || privado && !conversaciones[indice].vioLoPrivado else { return }
+        if privado { conversaciones[indice].vioLoPrivado = true }
         // Primero en memoria: si el disco falla, la marca no se pierde. La guarda también el final del turno.
         conversaciones[indice].leyoDeFuera = true
-        if (try? repositorio.guardar(conversaciones[indice])) != nil { anunciarCambioDeHistorial() }
+        guard !idsBorrados.contains(conversaciones[indice].id) else { return }
+        if (try? repositorio.guardar(conversaciones[indice])) != nil { anunciarCambioDeHistorial(guardada: conversaciones[indice]) }
     }
 
     /// El servidor espera un momento la decisión: si llega en ese rato, la acción se hace en el mismo turno y no hay que
@@ -2085,12 +2579,16 @@ final class AlmacenChatVLM {
         let pensamiento = (fin.razonamiento ?? razonamientoEnCurso)
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let pasos = pasosDelTurno()
+        let anterior = respuestaAnterior(a: conversacion)
         // Sin una palabra del modelo, lo que hizo se sigue viendo.
         if !textoRespuesta.isEmpty || !pensamiento.isEmpty || fin.truncado || pasos != nil {
-            conversacion.mensajes.append(MensajeConversacionVLM(
+            conversacion.mensajes.append(ConversacionVLM.conVersion(MensajeConversacionVLM(
                 rol: .modelo, texto: textoRespuesta, razonamiento: pensamiento.isEmpty ? nil : pensamiento,
-                truncado: fin.truncado, metricas: metricas, busqueda: busquedaEnCurso, pasos: pasos
-            ))
+                truncado: fin.truncado, metricas: metricas, busqueda: busquedaEnCurso, pasos: pasos,
+                modelo: fin.modelo ?? modeloQueContesta(conversacion)
+            ), detrasDe: anterior))
+        } else {
+            conversacion.mensajes += anterior
         }
         busquedaEnCurso = nil
         conversacion.actualizada = .now
@@ -2122,14 +2620,32 @@ final class AlmacenChatVLM {
         }
     }
 
+    private func modeloQueContesta(_ conversacion: ConversacionVLM) -> String {
+        modeloDelTurno ?? conversacion.modelo
+    }
+
+    /// Lo que hay guardado donde irá la respuesta que se está pidiendo: la que se regenera. Vacío si es la primera.
+    private func respuestaAnterior(a conversacion: ConversacionVLM) -> ArraySlice<MensajeConversacionVLM> {
+        guard let guardada = conversaciones.first(where: { $0.id == conversacion.id }),
+              guardada.mensajes.count > conversacion.mensajes.count,
+              guardada.mensajes[conversacion.mensajes.count].rol == .modelo,
+              zip(guardada.mensajes, conversacion.mensajes).allSatisfy({ $0.id == $1.id }) else { return [] }
+        return guardada.mensajes[conversacion.mensajes.count...]
+    }
+
     /// Siempre queda una marca visible del turno cancelado, aunque no llegara ningún texto. Un mensaje sin texto no se envía al
-    /// modelo en el siguiente turno (ver `solicitud`).
+    /// modelo en el siguiente turno (ver `solicitud`). Al regenerar, si no llegó texto ni se cambió nada, se queda la respuesta que había.
     private func anotarDetenido(en conversacion: inout ConversacionVLM, metricas: MetricasRespuestaVLM?, pasos: PasosRespuesta?) {
-        conversacion.mensajes.append(MensajeConversacionVLM(
-            rol: .modelo, texto: respuestaEnCurso.trimmingCharacters(in: .whitespacesAndNewlines),
-            razonamiento: razonamientoEnCurso.isEmpty ? nil : razonamientoEnCurso,
-            metricas: metricas, detenido: true, busqueda: busquedaEnCurso, pasos: pasos
-        ))
+        let texto = respuestaEnCurso.trimmingCharacters(in: .whitespacesAndNewlines)
+        let anterior = respuestaAnterior(a: conversacion)
+        if texto.isEmpty, !anterior.isEmpty, pasos?.pasos.contains(where: ResumenPasosAsistente.cambia) != true {
+            conversacion.mensajes += anterior
+        } else {
+            conversacion.mensajes.append(ConversacionVLM.conVersion(MensajeConversacionVLM(
+                rol: .modelo, texto: texto, razonamiento: razonamientoEnCurso.isEmpty ? nil : razonamientoEnCurso,
+                metricas: metricas, detenido: true, busqueda: busquedaEnCurso, pasos: pasos, modelo: modeloQueContesta(conversacion)
+            ), detrasDe: anterior))
+        }
         conversacion.actualizada = .now
         ponerAlDia(&conversacion)
     }
@@ -2193,6 +2709,7 @@ final class AlmacenChatVLM {
     /// dejaría a medias lo que se le ha pedido.
     func cerrarSesion() async {
         guard !presencia.hay, !voz.activa else { return }
+        mostrandoAvisoInternet = false
         cancelarConfirmacionServicio()
         await pararControlMac()
         // Ha vuelto mientras se paraba: lo que hay abierto ya es suyo.
@@ -2201,6 +2718,7 @@ final class AlmacenChatVLM {
         dejarDeEsperarAlServidor()
         guard !ocupado else { return cierreAplazado = true }
         cierreAplazado = false
+        tareaTitulo?.cancel()
         await herramientas.cerrar()
         guard !aLaVista, permiteDetenerServicio, !capturaSimulada, let gestorServicio else { return }
         permiteDetenerServicio = false
@@ -2530,6 +3048,8 @@ final class AlmacenChatVLM {
         var actual = try await gestorServicio.estadoServicio()
         servicio = actual
         permiteDetenerServicio = actual.estado == "activo"
+        // Lo que sigue se cuenta en la conversación abierta: si ya no se espera aquí, no se toca.
+        try Task.checkCancellation()
         if actual.estado == "aplazado" {
             let motivo = actual.aplazadoMotivo ?? TextosZona02a.t("zona02a.chatvlmalmacenchatvlmswift.080")
             estado = .aplazado(TextoVivo(motivo))
@@ -2579,6 +3099,11 @@ final class AlmacenChatVLM {
         if actual.estado != "activo" {
             try Task.checkCancellation()
             actual = try await gestorServicio.iniciarServicio(modelo: solicitado)
+            if Task.isCancelled {
+                servicio = actual
+                permiteDetenerServicio = actual.estado == "activo"
+                throw CancellationError()
+            }
         }
         if actual.estado == "aplazado" {
             let motivo = actual.aplazadoMotivo ?? TextosZona02a.t("zona02a.chatvlmalmacenchatvlmswift.105")
@@ -2620,6 +3145,8 @@ final class AlmacenChatVLM {
                 return false
             }
             return true
+        } catch where Task.isCancelled {
+            return false
         } catch let error as ErrorChatVLM {
             estado = Self.estado(error)
             return false
@@ -2653,6 +3180,8 @@ final class AlmacenChatVLM {
                 return .confirmar
             }
             return .autocarga(pendiente)
+        } catch where Task.isCancelled {
+            return .fallo
         } catch let error as ErrorChatVLM {
             estado = Self.estado(error)
             return .fallo
@@ -2687,15 +3216,20 @@ final class AlmacenChatVLM {
         let continuacion = continuacionConfirmacionServicio
         confirmacionServicioPendiente = nil
         continuacionConfirmacionServicio = nil
+        let este = turno
         let tarea = Task { @MainActor [weak self] in
             guard let self else { return }
+            defer { if self.turno == este { self.tareaEnvio = nil } }
             do {
                 guard try await self.prepararServicio(modelo: solicitud.modeloDestino,
                                                       autorizacion: solicitud) else {
                     self.continuacionConfirmacionServicio = continuacion
                     return
                 }
+                guard self.turno == este else { return }
                 if let continuacion { await self.continuarDespuesDeConfirmar(continuacion) }
+            } catch where self.turno != este {
+                return
             } catch is CancellationError {
                 self.estado = .detenido
             } catch let error as ErrorChatVLM {
@@ -2703,7 +3237,6 @@ final class AlmacenChatVLM {
             } catch {
                 self.estado = .error(TextoVivo(Self.texto(error)))
             }
-            self.tareaEnvio = nil
         }
         tareaEnvio = tarea
         return tarea
@@ -2722,20 +3255,18 @@ final class AlmacenChatVLM {
 
     @discardableResult
     private func guardar(_ nueva: ConversacionVLM) -> Bool {
+        guard !idsBorrados.contains(nueva.id) else { return false }
         var conversacion = nueva
         // El turno en curso trabaja con su copia, de antes de anotarlo.
         if conversaciones.first(where: { $0.id == nueva.id })?.leyoDeFuera == true { conversacion.leyoDeFuera = true }
+        if conversaciones.first(where: { $0.id == nueva.id })?.vioLoPrivado == true { conversacion.vioLoPrivado = true }
         do {
             try repositorio.guardar(conversacion)
-            if let indice = conversaciones.firstIndex(where: { $0.id == conversacion.id }) {
-                conversaciones[indice] = conversacion
-            } else {
-                conversaciones.append(conversacion)
-            }
-            conversaciones = OrdenConversacionesChatVLM.ordenadas(conversaciones)
+            poner(conversacion)
             indexadorSpotlight.indexarChats([conversacion])
+            if conversacion.id == conversacionActivaID { revisarContexto() }
             avisoHistorial = nil
-            anunciarCambioDeHistorial()
+            anunciarCambioDeHistorial(guardada: conversacion)
             return true
         } catch {
             avisoHistorial = TextoVivo(Self.texto(error))
@@ -2747,6 +3278,9 @@ final class AlmacenChatVLM {
     func aplicarLimiteTokensSesion(_ nuevo: Int) {
         limiteTokensSesion = nuevo
     }
+
+    /// Los que acompañan al último cuando se conversa sin herramientas.
+    private static let mensajesPrevios = 39
 
     private static func solicitud(conversacion: ConversacionVLM,
                                   razonamiento: RazonamientoVLM,
@@ -2792,7 +3326,7 @@ final class AlmacenChatVLM {
         let todos = conversacion.mensajes.dropLast()
             .filter { $0.rol == .usuario || !$0.texto.isEmpty || $0.tieneRazonamiento }
         // La sesión con herramientas guarda la conversación: tiene que verla entera para saber si es la misma.
-        let anteriores = conHerramientas ? Array(todos) : Array(todos.suffix(39))
+        let anteriores = conHerramientas ? Array(todos) : Array(todos.suffix(mensajesPrevios))
         let mensajes = anteriores.map {
             MensajeSolicitudVLM(rol: $0.rol == .usuario ? .usuario : .modelo,
                                 texto: textoConDocumentos($0.texto, documentos: $0.documentos),
@@ -2950,7 +3484,9 @@ final class AlmacenChatVLM {
         let rutaOriginal = URL(fileURLWithPath: referencia.ruta, isDirectory: false)
         let url: URL
         var bookmarkObsoleto = false
-        if let bookmark = referencia.bookmark {
+        if let pegada = ImagenesPegadasChat().propia(referencia.ruta) {
+            url = pegada
+        } else if let bookmark = referencia.bookmark {
             do {
                 url = try URL(resolvingBookmarkData: bookmark, options: [.withSecurityScope],
                               relativeTo: nil, bookmarkDataIsStale: &bookmarkObsoleto)

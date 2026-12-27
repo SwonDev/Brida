@@ -2,6 +2,7 @@
 //  LectorAdjuntosAsistenteTests.swift — qué se lee de un adjunto y qué se rechaza antes de abrirlo.
 //
 
+import ArbolPulsable
 import CoreGraphics
 import CoreText
 import Foundation
@@ -24,7 +25,8 @@ struct LectorAdjuntosAsistenteTests {
         #expect(texto.contains("2]"))
     }
 
-    @Test("De una página escaneada se reconoce el texto de su imagen")
+    @Test("De una página escaneada se reconoce el texto de su imagen",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func pdfEscaneado() throws {
         let texto = try leer(pdf: Self.pdfDibujado([.imagen("CONTRATO ESCANEADO")]))
         #expect(texto.uppercased().contains("CONTRATO ESCANEADO"))
@@ -92,7 +94,8 @@ struct LectorAdjuntosAsistenteTests {
 
     // MARK: Imágenes
 
-    @Test("Lee el texto de una imagen")
+    @Test("Lee el texto de una imagen",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func imagenConTexto() throws {
         let png = try Self.imagen(.png, texto: "ERROR 4242 EN LA CARGA")
         #expect(try LectorAdjuntosAsistente.leer(.pegado(png), tipo: .captura).contains("4242"))

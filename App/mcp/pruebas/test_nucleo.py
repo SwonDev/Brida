@@ -170,9 +170,11 @@ class BuscarFueraTrasLeerLoPrivado(Banco):
     def test_el_catalogo_marca_lo_que_manda_texto_fuera_y_lo_que_lee_lo_privado(self):
         operaciones = {operacion["id"]: operacion for operacion in catalogo_backend()["operaciones"]}
         # Ficha, plan y encaje mandan el nombre que escriba el modelo: puede llevar dentro lo que ha leído.
-        for fuera in ("modelos_buscar", "modelo_ficha", "modelo_cabe", "descarga_planear", "licencia_preparar", "ui_filtrar"):
+        for fuera in ("modelos_buscar", "modelo_ficha", "modelo_cabe", "descarga_planear", "licencia_preparar", "ui_filtrar", "x_leer"):
             self.assertTrue(operaciones[fuera]["approval"]["after_private"], fuera)
         self.assertEqual(operaciones["ui_filtrar"]["approval"]["unless"], {"seccion": ["inventario", "recomendados"]})
+        # En X, un usuario o un enlace no llevan nada suyo; una búsqueda es texto libre.
+        self.assertEqual(operaciones["x_leer"]["approval"]["unless"], {"que": ["perfil", "publicaciones", "hilo"]})
         # Preparar la descarga hace la misma consulta que planearla: con el mismo permiso y enseñando lo mismo.
         bajar, planear = operaciones["modelo_descargar"], operaciones["descarga_planear"]
         self.assertEqual(bajar["execution"]["prepare"]["after_private"], {"arg": "recurso", "ask": "descarga_planear"})

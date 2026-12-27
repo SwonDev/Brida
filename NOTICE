@@ -43,8 +43,9 @@ Los paquetes de Rust que enlaza el binario `brida` están en esa relación, uno 
 interfaz de píxel son de pixelarticons (Gerrit Halfmann, MIT), los demás juegos se dibujaron para Brida, y los logotipos de fabricantes, de lobe-icons (LobeHub,
 MIT); las marcas pertenecen a sus titulares y solo sirven para identificarlos. GLTFKit2 lleva dentro cgltf
 (MIT), KTX-Software (Apache-2.0), Basis Universal (Apache-2.0) y Zstandard (BSD-3-Clause). El cálculo de
-memoria de los modelos adapta código de llmfit (Alex Jones, MIT), y la gestión de motores, de
-atomic-chat-core (AtomicBot, MIT).
+memoria de los modelos adapta código de llmfit (Alex Jones, MIT); la gestión de motores, de atomic-chat-core
+(AtomicBot, MIT); y la lectura de X, de Agent-Reach (© 2025 Agent Eyes, MIT) y OpenCLI (© 2025 jackwener,
+Apache-2.0), reescrita para Brida.
 
 ## Intérprete de Python incluido
 

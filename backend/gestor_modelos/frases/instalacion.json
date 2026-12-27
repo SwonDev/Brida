@@ -6002,5 +6002,49 @@
  "la copia de lo descargado": [
   "copying the download",
   "复制下载内容"
+ ],
+ "no se pudo leer la versión instalada: {1}": [
+  "couldn’t read the installed version: {1}",
+  "无法读取已安装的版本：{1}"
+ ],
+ "la prueba real no pasó; no se promovió la versión: {1}": [
+  "the real test didn’t pass, so the version wasn’t activated: {1}",
+  "实际测试未通过，未启用该版本：{1}"
+ ],
+ "la instalación no se pudo completar: {1}": [
+  "the installation couldn’t be completed: {1}",
+  "无法完成安装：{1}"
+ ],
+ "la versión cambió y no se pudo restaurar: {1}": [
+  "the version changed and couldn’t be restored: {1}",
+  "版本已更改且无法恢复：{1}"
+ ],
+ "se aplazó y no se cambió la versión: {1}": [
+  "it was postponed and the version didn’t change: {1}",
+  "已推迟，版本未更改：{1}"
+ ],
+ "{1} lista, pendiente de prueba ({2})": [
+  "{1} ready, waiting to be tested ({2})",
+  "{1} 已就绪，等待测试（{2}）"
+ ],
+ "no arranca o no es la {1}": [
+  "it doesn’t start or isn’t version {1}",
+  "无法启动，或不是版本 {1}"
+ ],
+ "no entiende {1}": [
+  "it doesn’t understand {1}",
+  "不支持 {1}"
+ ],
+ "no se pudo arrancar para probarla ({1})": [
+  "it couldn’t be started to test it ({1})",
+  "无法启动以进行测试（{1}）"
+ ],
+ "arranca y entiende las opciones de Brida; ningún modelo la usa todavía para probarla entera": [
+  "it starts and understands Brida’s options; no model uses it yet to test it fully",
+  "可以启动并支持 Brida 的选项；尚无模型使用它来进行完整测试"
+ ],
+ "mkserve doctor pasa; ningún modelo la usa todavía para probarla entera": [
+  "mkserve doctor passes; no model uses it yet to test it fully",
+  "mkserve doctor 通过；尚无模型使用它来进行完整测试"
  ]
 }

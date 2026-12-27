@@ -1,3 +1,4 @@
+import ArbolPulsable
 import Foundation
 import GestorModelosCore
 import PDFKit
@@ -97,7 +98,8 @@ struct ChatTests {
         }
     }
 
-    @Test("El Asistente recibe el texto de las imágenes, y un documento no puede salirse de su bloque")
+    @Test("El Asistente recibe el texto de las imágenes, y un documento no puede salirse de su bloque",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     @MainActor
     func adjuntosConHarness() async throws {
         let carpeta = FileManager.default.temporaryDirectory.appendingPathComponent("r416-img-\(UUID().uuidString)")

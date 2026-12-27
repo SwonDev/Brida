@@ -317,6 +317,11 @@ def _paquetes_instalados(actual: str) -> list[tuple[str, str]] | None:
     return _paquetes_site_packages(sitios)
 
 
+def lock_instalado(actual: str) -> str:
+    """Los paquetes del entorno instalado en `actual`, escritos como un lock; vacío si no hay ninguno que leer."""
+    return "".join(f"{nombre}=={version}\n" for nombre, version in _paquetes_instalados(actual) or [])
+
+
 def textos_avisos(
     ficha: dict | None, *, ident: str, nombre: str | None = None, codigo: str | None = None,
 ) -> list[str]:
@@ -533,6 +538,11 @@ def _identidades(avisos: list[str]) -> set[tuple[str, str]]:
     return pares
 
 
+def identificadores(avisos: list[str]) -> list[str]:
+    """Los ids de «paquete==versión: GHSA-…,PYSEC-…», sin repetir."""
+    return list(dict.fromkeys(ident for aviso in avisos for ident in aviso.partition(": ")[2].split(",") if ident))
+
+
 def comprobar_lock(texto: str, *, actualizar: bool, instalado: str = "") -> tuple[bool, str, list[str]]:
     """Decisión del instalador sobre el entorno resuelto.
 
@@ -540,7 +550,10 @@ def comprobar_lock(texto: str, *, actualizar: bool, instalado: str = "") -> tupl
     `instalado` no pasa (se conserva la instalación hasta que publiquen otra). Si todos los avisos
     los tiene ya la versión instalada, pasa: conservarla no protege y retiene los demás arreglos. Una instalación
     nueva pedida por el usuario también pasa. En los dos casos los avisos quedan anotados en su ficha. La versión
-    corregida la decide la resolución con el corte vigente."""
+    corregida la decide la resolución con el corte vigente.
+
+    Al retener, los avisos que devuelve son solo los que añade la versión nueva; ninguno si no se pudieron consultar los de la
+    instalada, que no dice nada de la nueva y se vuelve a mirar más tarde."""
     try:
         avisos = avisos_lock(texto)
     except (OSError, ValueError) as error:
@@ -551,7 +564,8 @@ def comprobar_lock(texto: str, *, actualizar: bool, instalado: str = "") -> tupl
         try:
             previos = avisos_lock(instalado)
         except (OSError, ValueError):
-            previos = []
-        if not _identidades(avisos) <= _identidades(previos):
-            return False, idioma.texto("avisos_sin_arreglo"), avisos
+            return False, idioma.texto("avisos_sin_comparar"), []
+        conocidos = _identidades(previos)
+        if nuevos := [aviso for aviso in avisos if not _identidades([aviso]) <= conocidos]:
+            return False, idioma.texto("avisos_sin_arreglo"), nuevos
     return True, "", avisos

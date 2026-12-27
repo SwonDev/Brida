@@ -83,7 +83,7 @@ jobs:
   python:
     name: Backend en Python
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -112,6 +112,18 @@ jobs:
           persist-credentials: false
       - name: Compilar
         run: swift build --package-path App --only-use-versions-from-resolved-file
+      - name: FFmpeg y ffprobe, los mismos que instala la app
+        run: |
+          mkdir -p "$RUNNER_TEMP/herramientas"
+          for pieza in ffmpeg ffprobe; do
+            jq -r --arg id "$pieza" '.componentes[] | select(.id == $id) | "\(.origen) \(.sha256)"' \
+              backend/gestor_modelos/base_dependencias.json > "$RUNNER_TEMP/pieza"
+            read -r origen huella < "$RUNNER_TEMP/pieza"
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/$pieza.zip" "$origen"
+            echo "$huella  $RUNNER_TEMP/$pieza.zip" | shasum -a 256 -c -
+            unzip -oq "$RUNNER_TEMP/$pieza.zip" "$pieza" -d "$RUNNER_TEMP/herramientas"
+          done
+          echo "$RUNNER_TEMP/herramientas" >> "$GITHUB_PATH"
       - name: Pruebas
         run: |
           mkdir -p "$RUNNER_TEMP/brida/tmp" "$RUNNER_TEMP/brida/builds"

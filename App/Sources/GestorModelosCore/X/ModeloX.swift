@@ -20,6 +20,8 @@ public struct PublicacionX: Codable, Equatable, Hashable, Sendable {
     public let fecha: Date?
     public let medios: [URL]
     public let enlaces: [EnlaceX]
+    /// La publicación de otra persona que esta cita, si la página la enseñaba.
+    public var cita: CitaX? = nil
 
     /// El enlace con el que se guardó no decía de quién era.
     public var sinAutor: Bool { URLCanonicaX.esSinUsuario(usuario) }
@@ -36,14 +38,32 @@ public struct PublicacionX: Codable, Equatable, Hashable, Sendable {
         let faltanImagenes = medios.isEmpty && !otra.medios.isEmpty
         // Lo que se guardó con enlaces acortados aprende adónde van.
         let faltanDestinos = !otra.enlaces.isEmpty && otra.enlaces.count(where: \.acortado) < enlaces.count(where: \.acortado)
-        guard faltaAutor || faltaTexto || faltanImagenes || faltanDestinos else { return self }
+        let faltaCita = cita == nil && otra.cita != nil
+        guard faltaAutor || faltaTexto || faltanImagenes || faltanDestinos || faltaCita else { return self }
         let conAutor = faltaAutor ? otra : self
         let conTexto = (faltaAutor || faltaTexto) && !otra.texto.isEmpty ? otra : self
         return PublicacionX(usuario: conAutor.usuario, identificador: identificador, urlCanonica: conAutor.urlCanonica,
                             texto: conTexto.texto, fecha: otra.fecha ?? fecha,
                             medios: otra.medios.isEmpty ? medios : otra.medios,
-                            enlaces: otra.enlaces.isEmpty ? enlaces : otra.enlaces)
+                            enlaces: otra.enlaces.isEmpty ? enlaces : otra.enlaces, cita: cita ?? otra.cita)
     }
+}
+
+/// Una publicación citada dentro de otra: quién, cuál y qué decía.
+public struct CitaX: Codable, Equatable, Hashable, Sendable {
+    public static let maximoTexto = 4_000
+    public let usuario: String
+    public let urlCanonica: String
+    public let texto: String
+
+    /// `nil` si el enlace no es de una publicación de X o no dice nada.
+    public init?(url: String, texto: String) {
+        let limpio = String(texto.trimmingCharacters(in: .whitespacesAndNewlines).prefix(Self.maximoTexto))
+        guard let tweet = URLCanonicaX.tweet(de: url), !limpio.isEmpty else { return nil }
+        (usuario, urlCanonica, self.texto) = (tweet.usuario, URLCanonicaX.clave(tweet), limpio)
+    }
+
+    var esValida: Bool { CitaX(url: urlCanonica, texto: texto) == self }
 }
 
 /// Enlace saliente de una publicación. Un enlace acortado por X (`t.co`) se marca: su destino real
@@ -59,6 +79,10 @@ public enum OrigenCapturaX: String, Codable, Sendable {
     case botonBrida
     /// El usuario eligió Brida en el menú Compartir de macOS.
     case hojaCompartir
+    /// El usuario pidió traer sus marcadores de X, desde la sección o al Asistente.
+    case marcadorX
+    /// El usuario pidió guardar un enlace que tenía copiado.
+    case enlaceCopiado
 }
 
 /// De dónde sale un elemento: cuándo, desde qué página y con qué selectores.
@@ -83,6 +107,8 @@ public struct ElementoX: Codable, Equatable, Identifiable, Sendable {
     public let procedencia: ProcedenciaX
     /// Marcador de Brida. `nil` hasta que el usuario marca el elemento; el archivo sigue en versión 1 mientras no haya ninguno.
     public var marcador: MarcadorBridaX? = nil
+    /// Se trajo de los marcadores de X y, al volver a recorrerlos, ya no estaba.
+    public var fueraDeX: Bool? = nil
 
     /// Raíz y respuestas.
     public var publicaciones: [PublicacionX] { [raiz] + respuestas }
@@ -93,16 +119,37 @@ public struct ElementoX: Codable, Equatable, Identifiable, Sendable {
     }
 
     /// La primera imagen de la publicación, en su tamaño pequeño y solo del servidor de imágenes de X.
-    public var miniatura: URL? {
-        for medio in publicaciones.lazy.flatMap(\.medios) {
-            guard PoliticaImagenes.permiteInicial(medio), medio.host?.lowercased() == PoliticaImagenes.hostX,
-                  var partes = URLComponents(url: medio, resolvingAgainstBaseURL: false) else { continue }
-            if let parametros = partes.queryItems, parametros.contains(where: { $0.name == "name" }) {
-                partes.queryItems = parametros.map { $0.name == "name" ? URLQueryItem(name: "name", value: "small") : $0 }
-            }
-            return partes.url
+    public var miniatura: URL? { publicaciones.lazy.flatMap(\.medios).compactMap(MedioX.init).first?.pequena }
+
+    /// Las imágenes y las carátulas de sus vídeos, sin repetir.
+    public var imagenes: [MedioX] {
+        var vistas = Set<URL>()
+        return publicaciones.flatMap(\.medios).compactMap(MedioX.init).filter { vistas.insert($0.pequena).inserted }
+    }
+}
+
+/// Una imagen de una publicación o la carátula de un vídeo suyo. Solo del servidor de imágenes de X.
+public struct MedioX: Equatable, Identifiable, Sendable {
+    public let pequena: URL
+    public let grande: URL
+    /// X guarda la carátula de cada vídeo en una carpeta propia; el vídeo no se descarga.
+    public let esVideo: Bool
+    public var id: URL { pequena }
+
+    public init?(_ medio: URL) {
+        guard PoliticaImagenes.permiteInicial(medio), medio.host?.lowercased() == PoliticaImagenes.hostX,
+              let pequena = Self.tamano("small", de: medio), let grande = Self.tamano("large", de: medio) else { return nil }
+        self.pequena = pequena
+        self.grande = grande
+        esVideo = medio.pathComponents.contains { ["ext_tw_video_thumb", "amplify_video_thumb", "tweet_video_thumb"].contains($0) }
+    }
+
+    private static func tamano(_ nombre: String, de medio: URL) -> URL? {
+        guard var partes = URLComponents(url: medio, resolvingAgainstBaseURL: false) else { return nil }
+        if let parametros = partes.queryItems, parametros.contains(where: { $0.name == "name" }) {
+            partes.queryItems = parametros.map { $0.name == "name" ? URLQueryItem(name: "name", value: nombre) : $0 }
         }
-        return nil
+        return partes.url
     }
 }
 
@@ -117,6 +164,11 @@ public struct CapturaX: Equatable, Sendable {
 extension CapturaX {
     /// Captura de una publicación compartida desde macOS: solo se conocen su enlace y su texto.
     /// `nil` si el enlace no es de una publicación de X.
+    /// La de un enlace suelto: solo dice qué publicación es.
+    public init?(enlace: String) {
+        self.init(compartida: EnvioCompartidoX(url: enlace, texto: ""))
+    }
+
     public init?(compartida envio: EnvioCompartidoX) {
         guard let tweet = URLCanonicaX.tweet(de: envio.url) else { return nil }
         let urlCanonica = URLCanonicaX.clave(tweet)

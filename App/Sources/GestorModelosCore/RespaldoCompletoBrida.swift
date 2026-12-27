@@ -558,7 +558,9 @@ extension ExportadorBrida {
         favoritos: EstadoFavoritos,
         conversaciones: [ConversacionRespaldoBrida],
         carpetasConversaciones: [CarpetaConversacionesRespaldoBrida] = [],
+        imagenesConversaciones: [ImagenPegadaRespaldo] = [],
         coleccionesX: [ElementoX],
+        categoriasX: [CategoriaX]? = nil,
         perfilesInferencia: [PerfilInferenciaRespaldo],
         recetasModelos: [RecetaModeloRespaldo],
         cuentasReferencia: [CuentaReferenciaRespaldo],
@@ -573,7 +575,8 @@ extension ExportadorBrida {
         }
         var doc = DocumentoBrida(
             tipo: DocumentoBrida.tipo,
-            version: DocumentoBrida.versionCompleta,
+            version: !imagenesConversaciones.isEmpty ? DocumentoBrida.versionConImagenes
+                : categoriasX == nil ? DocumentoBrida.versionCompleta : DocumentoBrida.versionConCategoriasX,
             generado: generado,
             preferencias: preferencias,
             manifiesto: manifiesto,
@@ -583,6 +586,7 @@ extension ExportadorBrida {
             conversaciones: conversaciones,
             carpetasConversaciones: carpetasConversaciones,
             coleccionesX: coleccionesX,
+            categoriasX: categoriasX,
             perfilesInferencia: perfilesInferencia,
             recetasModelos: recetasModelos.map(\.saneada).filter(\.esValida),
             cuentasReferencia: cuentasReferencia,
@@ -590,6 +594,7 @@ extension ExportadorBrida {
             personasAsistente: personasAsistente,
             integridad: nil
         )
+        doc.imagenesConversaciones = imagenesConversaciones.isEmpty ? nil : imagenesConversaciones
         doc.integridad = try calcularIntegridad(de: doc)
         return doc
     }
@@ -720,7 +725,8 @@ extension ExportadorBrida {
                 let publicaciones = AlmacenColeccionesX.sinRepetir(actual.publicaciones + entrante.publicaciones)
                 // Gana lo local, salvo que solo la copia tenga el resumen o la colección que eligió la persona.
                 let soloLaCopiaLeida = actual.marcador?.resumen == nil && entrante.marcador?.resumen != nil
-                let marcador = soloLaCopiaLeida ? entrante.marcador : actual.marcador ?? entrante.marcador
+                var marcador = soloLaCopiaLeida ? entrante.marcador : actual.marcador ?? entrante.marcador
+                marcador?.nota = actual.marcador?.nota ?? entrante.marcador?.nota
                 let coleccion = ColeccionX.esPorOmision(actual.coleccion) ? entrante.coleccion : actual.coleccion
                 if publicaciones != actual.publicaciones || marcador != actual.marcador || coleccion != actual.coleccion {
                     resultado[idx] = ElementoX(
@@ -784,6 +790,7 @@ extension ExportadorBrida {
               pub.enlaces.count <= ValidadorCapturaX.maximoEnlaces else {
             return false
         }
+        guard pub.cita?.esValida ?? true else { return false }
         guard pub.medios.allSatisfy({ $0.scheme?.lowercased() == "https" }) else { return false }
         guard pub.enlaces.allSatisfy({ enlace in
             guard let s = enlace.url.scheme?.lowercased(), s == "https" || s == "http",

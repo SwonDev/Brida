@@ -456,11 +456,19 @@ def _despachar_b8(argv: list[str], stdin=None) -> dict | None:
 
         funcion = _novedades.motores_descubrir if argv[0] == "motores-descubrir" else _novedades.novedades_x
         return funcion(refrescar="--refrescar" in argv[1:])
-    # Lo guardado de X por la persona, para el Asistente. Solo lectura.
+    # Lo guardado de X por la persona, lo que hay en X y las novedades de lo que le interesa.
     if argv[:1] == ["x-guardados"]:
         from . import guardados_x
 
         return guardados_x.despachar(argv[1:], _leer_json_limitado(stdin) if argv[-1] == "--json-stdin" else None)
+    if argv[:1] == ["x-leer"]:
+        from . import lectura_x
+
+        return lectura_x.despachar(argv[1:], _leer_json_limitado(stdin) if argv[-1] == "--json-stdin" else None)
+    if argv[:1] == ["x-descubrir"]:
+        from . import descubrir_x
+
+        return descubrir_x.despachar(argv[1:], _leer_json_limitado(stdin) if argv[-1] == "--json-stdin" else None)
     # Historial persistente de `benchmark-ejecutar` (filas «ejecucion» de medidas.jsonl), sin red ni
     # carga.
     if argv[:2] == ["benchmark-historial", "--json"]:

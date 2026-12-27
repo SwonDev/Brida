@@ -77,7 +77,9 @@ CON_CONTEXTO = {("modelo", accion, "<v>", "--contexto", "<v>", forma)
 
 # Órdenes que solo usa el Asistente: la app elige y propone en su propia pantalla.
 SOLO_ASISTENTE = {("generar", que, "--json-stdin") for que in ("proponer", "entradas")} | {
-    ("x-guardados", "consultar", "--json-stdin"), ("descargas", "--con-restos")}
+    ("x-guardados", "consultar", "--json-stdin"), ("x-guardados", "categoria", "--json-stdin"), ("x-guardados", "anotar", "--json-stdin"),
+    ("x-leer", "--json-stdin"),
+    ("descargas", "--con-restos")}
 # Las que lanza la barra de menús y no la app, con la forma en que las escribe la ayuda del CLI.
 DE_LA_BARRA = {
     ("cerrar", "<v>"): "cerrar <pid>", ("liberar", "--todos"): "liberar --todos", ("ignorar", "<v>"): "ignorar <repo>",

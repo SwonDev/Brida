@@ -21,7 +21,7 @@ enum FaseNovedadesX: Sendable, Equatable {
     case cargando
     case listo
     case vacio
-    /// Falta el programa que lee X. No es un fallo: guardar publicaciones no lo necesita.
+    /// No hay con qué leer X ahora. No es un fallo: guardar publicaciones no lo necesita.
     case sinLector(String)
     case error(String)
 }
@@ -35,6 +35,9 @@ final class AlmacenNovedadesX {
 
     init(cliente: BackendCliente = BackendCliente()) { self.cliente = cliente }
 
+    /// Brida cerrada, sin sesión de X, o X pidiendo un descanso: se arregla sin tocar nada aquí.
+    private static let esperan: Set<String> = ["no_disponible", "requiere_sesion", "limite"]
+
     /// Solo hay una lectura en curso; el estado inicial no bloquea la primera.
     var cargando: Bool { fase == .cargando }
 
@@ -44,9 +47,10 @@ final class AlmacenNovedadesX {
         do {
             let datos = try await cliente.novedadesX()
             respuesta = datos
-            if datos.estado == "no_disponible" {
+            // Lo recogido antes se enseña aunque la última lectura no haya podido hacerse.
+            if Self.esperan.contains(datos.estado) {
                 fase = datos.items.isEmpty ? .sinLector(Self.causa(datos)) : .listo
-            } else if datos.estado != "ok" {
+            } else if !["ok", "vacia", "sin_datos"].contains(datos.estado) {
                 fase = .error(Self.causa(datos))
             } else if datos.items.isEmpty {
                 fase = .vacio
@@ -63,10 +67,11 @@ final class AlmacenNovedadesX {
     /// Mensaje del backend tal cual, nunca inventado.
     static func causa(_ resp: RespuestaNovedadesX) -> String {
         if case let .fallo(codigo, mensaje) = resp.error, !mensaje.isEmpty {
-            if codigo == "no_disponible" { return mensaje }
+            if esperan.contains(codigo) { return mensaje }
             return TextosZona02a.t("zona02a.almacennovedadesxswift.001", String(describing: (resp.estado)), String(describing: (mensaje)))
         }
         if let primerError = resp.errores.first {
+            if esperan.contains(resp.estado) { return primerError }
             return TextosZona02a.t("zona02a.almacennovedadesxswift.002", String(describing: (resp.estado)), String(describing: (primerError)))
         }
         return resp.estado

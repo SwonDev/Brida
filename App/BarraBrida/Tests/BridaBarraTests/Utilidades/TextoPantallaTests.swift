@@ -1,3 +1,4 @@
+import ArbolPulsable
 import AppKit
 import CoreGraphics
 import Foundation
@@ -49,7 +50,8 @@ struct TextoPantallaTests {
         #expect(permisos.pedidos.isEmpty, "mirar el permiso no lo pide")
     }
 
-    @Test("Leer una zona copia lo leído, y cierra el panel antes de marcar")
+    @Test("Leer una zona copia lo leído, y cierra el panel antes de marcar",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func leerZonaCopia() async throws {
         capturador.imagen = ImagenesDePrueba.texto(["Hola Brida"])
         let u = utilidad()
@@ -81,7 +83,8 @@ struct TextoPantallaTests {
         #expect(u.estado == TextosTextoPantalla.t("pantalla.estado.lista"))
     }
 
-    @Test("Una zona en blanco avisa sin tratarlo como fallo")
+    @Test("Una zona en blanco avisa sin tratarlo como fallo",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func zonaEnBlanco() async throws {
         capturador.imagen = ImagenesDePrueba.liso()
         let u = utilidad()
@@ -95,7 +98,8 @@ struct TextoPantallaTests {
         #expect(salida.copiados.isEmpty)
     }
 
-    @Test("Si el portapapeles rechaza la copia, se avisa del fallo")
+    @Test("Si el portapapeles rechaza la copia, se avisa del fallo",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func portapapelesQueRechaza() async throws {
         capturador.imagen = ImagenesDePrueba.texto(["Hola"])
         salida.acepta = false
@@ -157,7 +161,8 @@ struct TextoPantallaTests {
         #expect(selector.instrucciones.count == 1)
     }
 
-    @Test("Vision reconoce español, inglés y chino en imágenes en memoria")
+    @Test("Vision reconoce español, inglés y chino en imágenes en memoria",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func visionTresIdiomas() throws {
         for linea in ["Buenos días, mañana revisamos el pingüino.", "Hello world 12345", "你好世界，屏幕上的文字"] {
             guard let imagen = ImagenesDePrueba.texto([linea]) else {
@@ -171,7 +176,8 @@ struct TextoPantallaTests {
         }
     }
 
-    @Test("Vision encuentra el contenido de un código QR y no inventa texto")
+    @Test("Vision encuentra el contenido de un código QR y no inventa texto",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func visionQR() throws {
         guard let imagen = ImagenesDePrueba.qr("https://example.com/brida") else {
             Issue.record("No se pudo dibujar el código QR de prueba")

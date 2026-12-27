@@ -1,3 +1,4 @@
+import ArbolPulsable
 import AppKit
 import Foundation
 import SwiftUI
@@ -192,7 +193,8 @@ struct ProgramaPrincipalTests {
         #expect(AlmacenPiezasBase.compartido.fases.isEmpty)
     }
 
-    @Test("El total de la puesta en marcha suma OMP y Tern si faltan", arguments: [("faltan", "73,5 GB", "77,4 GB"), ("listas", "73 GB", "76,7 GB")])
+    @Test("El total de la puesta en marcha suma OMP y Tern si faltan",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)), arguments: [("faltan", "73,5 GB", "77,4 GB"), ("listas", "73 GB", "76,7 GB")])
     func total(modo: String, descarga: String, ocupa: String) async throws {
         let temporal = FileManager.default.temporaryDirectory.appending(path: "total-\(UUID().uuidString)", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: temporal, withIntermediateDirectories: true)

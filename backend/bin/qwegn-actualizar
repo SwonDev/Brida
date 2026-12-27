@@ -51,7 +51,7 @@ from harness_mantenimiento import edad_actualizaciones_h
 from gestor_modelos import procedencia
 from gestor_modelos.mantenedores import con_red
 from gestor_modelos.util import candado
-from gestor_modelos.motores_prueba import ESPERA_TRAS_COMPILAR_S, EX_TEMPFAIL, anotar_estado, anotar_fallo, fallo_reciente, probar
+from gestor_modelos.motores_prueba import ESPERA_TRAS_COMPILAR_S, EX_TEMPFAIL, anotar_estado, anotar_fallo, fallo_reciente, modelos_con_motor, probar
 from gestor_modelos.argumentos import revisar
 
 H = os.path.expanduser("~")
@@ -141,6 +141,8 @@ def prueba_pendiente() -> None:
     if marcada != actual:
         desmarcar_pendiente()
         return
+    if not modelos_con_motor("qwegn"):
+        return   # se probó sin modelo; la prueba completa espera a que haya uno que lo use
     estado, detalle = probar("qwegn", f"{RAIZ}/actual/qwg")
     if estado == "ok":
         desmarcar_pendiente()
@@ -281,6 +283,32 @@ def enlazar_si_arranca(destino: str, version: str) -> bool:
     return True
 
 
+# Con lo que Brida enciende este motor (`orden_qwegn` en el servidor): si le falta algo de esto, ningún modelo arrancaría.
+OPCIONES_SERVIR = ("--host", "--port", "--kv-mode", "--context-tokens", "--no-lazy", "--memory-policy", "--os-reserve",
+                   "--cache-dir", "--max-concurrent-sessions")
+
+
+def probar_sin_modelo(destino: str, version: str) -> tuple[str, str]:
+    """Ningún modelo de este Mac usa Qwegn: esperar a uno dejaba la versión pendiente para siempre. Se comprueba lo que se puede
+    sin modelo: que arranca, que es esa versión, que trae sus kernels de Metal y que entiende las opciones de Brida."""
+    import tempfile
+    for kernel in ("kernel.metallib", "kernel_std.metallib"):
+        if not (os.path.isfile(f"{destino}/{kernel}") and os.path.getsize(f"{destino}/{kernel}")):
+            return "fallo", f"falta {kernel}"
+    with tempfile.TemporaryDirectory(prefix="qwegn-") as casa:
+        try:
+            dice, ayuda = (subprocess.run([f"{destino}/qwg", *orden], capture_output=True, text=True, timeout=60, cwd=casa,
+                                          stdin=subprocess.DEVNULL, env={"HOME": casa, "TMPDIR": casa, "PATH": "/usr/bin:/bin"})
+                           for orden in (("--version",), ("help", "serve")))
+        except (OSError, subprocess.SubprocessError) as error:
+            return "aplazada", f"no se pudo arrancar para probarla ({type(error).__name__})"
+    if dice.returncode != 0 or dice.stdout.strip() != version:
+        return "fallo", f"no arranca o no es la {version}"
+    if faltan := [o for o in OPCIONES_SERVIR if o not in ayuda.stdout.split()]:
+        return "fallo", f"no entiende {', '.join(faltan)}"
+    return "ok", "arranca y entiende las opciones de Brida; ningún modelo la usa todavía para probarla entera"
+
+
 def main() -> int:
     actual = enlace("actual") or ""
     if "--estado" in sys.argv:
@@ -347,7 +375,8 @@ def main() -> int:
     if not destino:
         anotar_estado("qwegn", resultado=f"no pude compilar la {version}")
         return 1 if con_red() else EX_TEMPFAIL
-    estado, detalle = probar("qwegn", f"{destino}/qwg")
+    sin_modelo = not modelos_con_motor("qwegn")
+    estado, detalle = probar_sin_modelo(destino, version) if sin_modelo else probar("qwegn", f"{destino}/qwg")
     if estado == "aplazada":
         log(f"{version} compilada; la prueba queda para la siguiente pasada ({detalle})")
         # sin `actual` no hay nada que servir. Si la prueba se aplaza y el binario
@@ -373,7 +402,10 @@ def main() -> int:
     if actual:
         apuntar("anterior", actual)
     apuntar("actual", version)
-    desmarcar_pendiente()   # la versión nueva pasó su prueba completa: el marcador viejo, sin sujeto
+    if sin_modelo:
+        marcar_pendiente(version)   # cuando un modelo la use, la pasada siguiente la prueba entera
+    else:
+        desmarcar_pendiente()   # la versión nueva pasó su prueba completa: el marcador viejo, sin sujeto
     desvetar_probada("qwegn", version)
     log(f"Qwegn {actual or '—'} → {version} ({detalle})")
     anotar_estado("qwegn", instalada=version, resultado=f"actualizado de {actual} a {version}", prueba=detalle)

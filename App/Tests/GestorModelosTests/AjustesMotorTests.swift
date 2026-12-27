@@ -716,8 +716,10 @@ nonisolated struct EntornoAjustesMotor {
     private var pidsSimulados: Set<Int32> = []
 
     var diagnosticoLog: String {
-        let ruta = sandbox.appendingPathComponent("estado/servidor-simulado.log")
-        return (try? String(contentsOf: ruta, encoding: .utf8)) ?? "(sin log)"
+        ["log", "err"].map { tipo in
+            let ruta = sandbox.appendingPathComponent("estado/servidor-simulado.\(tipo)")
+            return (try? String(contentsOf: ruta, encoding: .utf8)) ?? "(sin \(tipo))"
+        }.joined(separator: "\n")
     }
 
     static func preparar(baseBloque: Int = bloquePruebaBase) async throws -> EntornoAjustesMotor {
@@ -789,6 +791,8 @@ nonisolated struct EntornoAjustesMotor {
                 "GESTOR_PUERTOS_PRUEBA_BASE": String(baseBloque),
                 "GESTOR_SIMULADO_PUERTO": String(puerto),
                 "GESTOR_SIMULADO_VERSIONES": "1.7.2,1.8.0",
+                // Sin esto pregunta por la GPU a `system_profiler`, que en un Mac virtual tarda más que el plazo de arranque.
+                "BRIDA_HARDWARE_GPU": "40,metal4",
             ]
             return EntornoAjustesMotor(control: control,
                                        entorno: entorno, sandbox: sandbox, puerto: puerto, bloque: bloque)

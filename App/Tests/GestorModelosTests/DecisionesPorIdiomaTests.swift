@@ -133,7 +133,10 @@ struct DecisionesPorIdiomaTests {
         await RegistroIdiomaActivo.$compartido.withValue(registro) {
             registro.poner(.ingles)
             let chat = AlmacenChatVLM(transporte: TransporteModeloDirectoVLM(), repositorio: DiscoLleno())
-            chat.conversacionParaBorrar = UUID()
+            let guardada = ConversacionVLM(titulo: "Chat", modelo: "m")
+            chat.aplicarConversacionesCapturaProyectos([guardada], modeloActivo: "m")
+            chat.modelo = nil
+            chat.conversacionParaBorrar = guardada.id
             chat.borrarConfirmado()
             chat.texto = "Hola"
             await chat.enviar()

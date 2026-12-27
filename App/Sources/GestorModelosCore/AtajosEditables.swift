@@ -1,7 +1,7 @@
 //
 //  AtajosEditables.swift — modelo puro de los atajos reasignables
 //
-//  Sin SwiftUI ni AppKit: combinaciones, los 24 comandos del catálogo con su
+//  Sin SwiftUI ni AppKit: combinaciones, los 26 comandos del catálogo con su
 //  ámbito, atajos reservados por la app o por macOS, detección de conflictos y
 //  el formato de la copia de atajos. La app los persiste y los aplica al menú
 //  y a las superficies sin reiniciar (`AlmacenAtajos`).
@@ -170,6 +170,10 @@ public enum CatalogoAtajos {
                                       grupo: "Ver", ambito: .aplicacion,
                                       defecto: CombinacionAtajo("\(seccion.numero)", comando: true), detalle: nil))
         }
+        for (id, combinacion) in [("nueva", CombinacionAtajo("n", comando: true)), ("historial", CombinacionAtajo("h", comando: true, mayusculas: true))] {
+            lista.append(ComandoAtajo(id: "asistente.\(id)", titulo: TextosZona02e.t("core.atajos-editables.asistente-\(id)"), grupo: "Asistente",
+                                      ambito: .aplicacion, defecto: combinacion, detalle: TextosZona02e.t("core.atajos-editables.asistente-delante")))
+        }
         // Los de Trabajar que no tienen un botón a la vista.
         if Seccion.todasPorId["trabajar"] != nil {
             for (id, tecla) in [("anterior", "["), ("siguiente", "]"), ("espera", "u")] {
@@ -226,7 +230,6 @@ public enum CatalogoAtajos {
             AtajoReservado(combinacion: CombinacionAtajo("3", comando: true, mayusculas: true), origen: .sistema, uso: TextosZona02e.t("core.atajos-editables.captura-pantalla")),
             AtajoReservado(combinacion: CombinacionAtajo("4", comando: true, mayusculas: true), origen: .sistema, uso: TextosZona02e.t("core.atajos-editables.captura-pantalla")),
             AtajoReservado(combinacion: CombinacionAtajo("5", comando: true, mayusculas: true), origen: .sistema, uso: TextosZona02e.t("core.atajos-editables.captura-pantalla")),
-            AtajoReservado(combinacion: CombinacionAtajo("n", comando: true), origen: .sistema, uso: TextosZona02e.t("core.atajos-editables.crear-documento")),
             AtajoReservado(combinacion: CombinacionAtajo("s", comando: true), origen: .sistema, uso: TextosZona02e.t("core.orden-backend-analisis.guardar")),
             AtajoReservado(combinacion: CombinacionAtajo("a", comando: true), origen: .sistema, uso: TextosZona02e.t("core.atajos-editables.seleccionar-todo")),
             AtajoReservado(combinacion: CombinacionAtajo("x", comando: true), origen: .sistema, uso: TextosZona02e.t("core.atajos-editables.cortar")),

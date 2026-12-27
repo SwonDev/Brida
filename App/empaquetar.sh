@@ -707,6 +707,18 @@ printf '{"arquitectura":"arm64","huella_fuente":"%s","version_declarada":"%s"}\n
     "$OPERADOR_HUELLA_FUENTE" "$OPERADOR_VERSION_DECLARADA" \
     > "$OPERADOR_BUILD/gestor-operador.manifest.json"
 
+# El navegador sin ventana con el que `busqueda_web.py` abre la página de resultados del buscador.
+NAVEGADOR_BUILD="$SCRATCH/brida-navegador"
+mkdir -p "$NAVEGADOR_BUILD/module-cache"
+cp "$BACKEND_ORIGEN/gestor_modelos/navegador/brida-navegador.swift" "$NAVEGADOR_BUILD/main.swift"
+if ! brida_swiftc -swift-version 6 -O -target "arm64-apple-macosx$LS_MIN" \
+        -module-cache-path "$NAVEGADOR_BUILD/module-cache" \
+        "$NAVEGADOR_BUILD/main.swift" -o "$NAVEGADOR_BUILD/brida-navegador" || \
+        ! brida_lipo -verify_arch arm64 "$NAVEGADOR_BUILD/brida-navegador"; then
+    echo "error: falló la compilación arm64 del navegador de búsquedas" >&2
+    exit 1
+fi
+
 # swift recibe --package-path: el paquete se localiza desde ROOT y el empaquetado no depende del directorio desde el que se lance.
 if [ "$ES_PRUEBAS" -eq 1 ]; then
     echo "==> Construyendo Brida Pruebas ($CONFIG, swift build -j 4, Atajos del sistema desactivados)"
@@ -859,6 +871,10 @@ chmod 644 "$APP/Contents/Resources/gestor-operador.manifest.json"
 if [ ! -x "$APP/Contents/Helpers/gestor-operador" ] || \
         [ ! -s "$APP/Contents/Resources/gestor-operador.manifest.json" ]; then
     echo "error: el firmador de operador o su manifiesto no está completo" >&2
+    exit 1
+fi
+if ! /usr/bin/install -m 755 "$NAVEGADOR_BUILD/brida-navegador" "$APP/Contents/Helpers/brida-navegador"; then
+    echo "error: no se pudo incluir el navegador de búsquedas en la App" >&2
     exit 1
 fi
 

@@ -55,6 +55,7 @@ PETICIONES_IDIOMAS: dict[str, dict[str, str]] = {id_: {"en": en, "zh": zh} for i
     ("personal_favorito", "Add org/modelo-c to my favorites", "把 org/modelo-c 加入我的收藏"),
     ("personal_recordar", "Remember that I'm allergic to shellfish", "记住我对贝类过敏"),
     ("internet_buscar", "Search the web for the release date of the next macOS", "在网上查一下下一版 macOS 什么时候发布"),
+    ("internet_leer", "Read https://ejemplo.org/guia and tell me what it says", "看看 https://ejemplo.org/guia 这个网页写了什么"),
     ("mac_abrir", "Open Notes and use that app for me", "打开“备忘录”，帮我操作这个应用"),
     ("entrenamiento_lora_lanzar", "Train a LoRA with the images in /datos", "用 /datos 里的图片训练一个 LoRA"),
 )}

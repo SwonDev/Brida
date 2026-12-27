@@ -19,7 +19,7 @@ import Observation
 @MainActor
 @Observable
 final class AnalizadorGuardadosX {
-    static let compartido = AnalizadorGuardadosX()
+    static let compartido = AnalizadorGuardadosX(categorias: AlmacenCategoriasX(archivo: ModeloX.archivoDeCategorias))
 
     /// Por qué no avanza lo pendiente.
     enum Espera: Equatable {
@@ -30,9 +30,19 @@ final class AnalizadorGuardadosX {
 
     /// La publicación que está leyendo el modelo ahora.
     private(set) var analizando: UUID?
+    /// Hay una pasada leyendo con el modelo. Entre una publicación y la siguiente sigue siendo cierto.
+    private(set) var leyendo = false
     private(set) var espera: Espera?
+    /// La persona ha pedido que no siga leyendo. Dura hasta que lo cambie o cierre Brida.
+    var enPausa = false {
+        didSet { if !enPausa, oldValue { solicitar() } }
+    }
     /// Aumenta cada vez que se guarda algo averiguado.
     private(set) var cambios = 0
+
+    /// Con miles por leer, cada tantas se deja el modelo un momento a quien reparte en categorías.
+    @ObservationIgnored var alLeerVarias: (() async -> Void)?
+    private static let cadaCuantas = 50
 
     typealias Generar = @Sendable (_ modelo: String, _ sistema: String, _ prompt: String) async throws -> RespuestaTextoEstudio
 
@@ -49,6 +59,8 @@ final class AnalizadorGuardadosX {
     private static let deModelo = "modelo:"
 
     @ObservationIgnored private let almacen: AlmacenColeccionesX
+    /// Las categorías de la persona: el modelo pone en ellas lo que sus pistas no encuentran.
+    @ObservationIgnored private let categorias: AlmacenCategoriasX?
     @ObservationIgnored private let investigador: InvestigadorX
     @ObservationIgnored private let generar: Generar
     @ObservationIgnored private let ahora: () -> Date
@@ -66,6 +78,10 @@ final class AnalizadorGuardadosX {
 
     /// Lo averiguado que aún no está escrito.
     @ObservationIgnored private var porGuardar: [UUID: ElementoX] = [:]
+    /// Dónde quiere poner el modelo cada publicación, hasta que se escriba.
+    @ObservationIgnored private var elegidas: [UUID: String] = [:]
+    /// Las que van a una categoría que ya existe, por su publicación.
+    @ObservationIgnored private var paraCategoria: [String: UUID] = [:]
     @ObservationIgnored private var ultimaEscritura: ContinuousClock.Instant?
     /// Lo que ya pasó por el primer paso, tal como estaba escrito.
     @ObservationIgnored private var clasificadas: [UUID: ElementoX] = [:]
@@ -84,11 +100,12 @@ final class AnalizadorGuardadosX {
     @ObservationIgnored private var culpas: [UUID: Int] = [:]
     @ObservationIgnored private var fallosSeguidos: [String: Int] = [:]
 
-    init(almacen: AlmacenColeccionesX = AlmacenColeccionesX(archivo: ModeloX.archivoPorOmision),
+    init(almacen: AlmacenColeccionesX = AlmacenColeccionesX(archivo: ModeloX.archivoPorOmision), categorias: AlmacenCategoriasX? = nil,
          investigador: InvestigadorX = InvestigadorX(transporte: TransporteRedInvestigadorX()),
          generar: @escaping Generar = AnalizadorGuardadosX.generarConBrida,
          ahora: @escaping () -> Date = Date.init, cadencia: Duration = .seconds(2), pausa: Duration = .seconds(60)) {
         self.almacen = almacen
+        self.categorias = categorias
         self.investigador = investigador
         self.generar = generar
         self.ahora = ahora
@@ -144,7 +161,7 @@ final class AnalizadorGuardadosX {
 
     /// Lo que está encendido y ocupado, y los sitios y modelos que descansan, se vuelven a probar sin que nadie avise.
     private func programarReintento() {
-        guard arrancado, quedaTrabajo, espera != .sinModelo else { return }
+        guard arrancado, quedaTrabajo, !enPausa, espera != .sinModelo else { return }
         reintento = Task { [weak self, pausa] in
             do { try await Task.sleep(for: pausa) } catch { return }
             self?.solicitar()
@@ -180,13 +197,20 @@ final class AnalizadorGuardadosX {
     private func pasada() async {
         comprobadas = []
         leidas = []
+        defer { leyendo = false }
+        var seguidas = 0
         do {
             while true {
                 let elementos = try await alDia()
                 if let elemento = siguientePorComprobar(elementos) {
                     await comprobar(elemento)
-                } else if let elemento = siguientePorLeer(elementos) {
+                } else if !enPausa, let elemento = siguientePorLeer(elementos) {
                     guard await leer(elemento) else { break }
+                    seguidas += 1
+                    if seguidas.isMultiple(of: Self.cadaCuantas), let alLeerVarias {
+                        try await guardar()
+                        await alLeerVarias()
+                    }
                 } else {
                     break
                 }
@@ -248,10 +272,31 @@ final class AnalizadorGuardadosX {
     private func guardar() async throws {
         guard !porGuardar.isEmpty else { return }
         let tanda = porGuardar
-        let guardados = try await almacen.guardarAnalisis(Array(tanda.values))
-        for (id, elemento) in tanda where porGuardar[id] == elemento { porGuardar[id] = nil }
+        let guardados = try await almacen.guardarAnalisis(Array(tanda.values), colecciones: elegidas)
+        for (id, elemento) in tanda where porGuardar[id] == elemento {
+            porGuardar[id] = nil
+            elegidas[id] = nil
+        }
+        await repartirEnCategorias()
         ultimaEscritura = .now
         if !guardados.isEmpty { cambios += 1 }
+    }
+
+    /// Que no se pueda no frena lo averiguado: queda para la próxima escritura.
+    private func repartirEnCategorias() async {
+        guard let categorias else { return }
+        for (id, suyas) in Dictionary(grouping: paraCategoria.keys, by: { paraCategoria[$0]! }) {
+            do {
+                try await categorias.poner(suyas, en: id, true)
+                for una in suyas { paraCategoria[una] = nil }
+            } catch { continue }
+        }
+    }
+
+    /// Las categorías de la persona. Si su archivo no se entiende, la sección ya lo dice.
+    private func categoriasHechas() async -> [CategoriaX] {
+        guard let categorias else { return [] }
+        do { return try await categorias.todas() } catch { return [] }
     }
 
     /// Lo que se calcula sobre el texto de otra persona no puede parar la ventana, tarde lo que tarde.
@@ -351,10 +396,12 @@ final class AnalizadorGuardadosX {
         leidas.insert(elemento.id)
         let vez = repeticiones[elemento.id]
         analizando = elemento.id
+        leyendo = true
         defer { analizando = nil }
         var (ocupado, averiado) = (false, false)
+        let hechas = await categoriasHechas()
         for modelo in candidatos {
-            let respuesta = await preguntar(a: modelo.id, por: elemento)
+            let respuesta = await preguntar(a: modelo.id, por: elemento, categorias: hechas.map(\.nombre))
             switch respuesta {
             case .ocupado: ocupado = true
             case .apagado: continue
@@ -370,7 +417,11 @@ final class AnalizadorGuardadosX {
                 culpas[elemento.id] = nil
                 if repeticiones[elemento.id] == vez {
                     pedidas.remove(elemento.id)
-                    apuntar(anotado(respuesta, en: elemento), de: elemento)
+                    if case let .propuesta(propuesta) = respuesta, let nombre = propuesta.coleccion,
+                       let categoria = hechas.first(where: { $0.nombre == nombre }), !BuscableX(elemento).casa(con: categoria) {
+                        paraCategoria[elemento.raiz.identificador] = categoria.id
+                    }
+                    apuntar(anotado(respuesta, en: elemento, categorias: hechas.map(\.nombre)), de: elemento)
                 }
                 return true
             }
@@ -395,9 +446,11 @@ final class AnalizadorGuardadosX {
         }
     }
 
-    private func preguntar(a modelo: String, por elemento: ElementoX) async -> Respuesta {
+    private func preguntar(a modelo: String, por elemento: ElementoX, categorias: [String]) async -> Respuesta {
         do {
-            let mensaje = await Self.fueraDelHiloPrincipal { ExtractoraX.mensaje(elemento) }
+            let colecciones = Array((categorias + (try await coleccionesEnUso()).filter { !categorias.contains($0) }).prefix(ExtractoraX.maximoColecciones))
+            let etiquetas = try await etiquetasEnUso()
+            let mensaje = await Self.fueraDelHiloPrincipal { ExtractoraX.mensaje(elemento, colecciones: colecciones, etiquetas: etiquetas) }
             let respuesta = try await generar(modelo, ExtractoraX.instrucciones(idioma: IdiomaApp.localeActiva.identifier), mensaje)
             switch respuesta.error?.codigo {
             case "sin-modelo": return .apagado
@@ -406,7 +459,7 @@ final class AnalizadorGuardadosX {
             case "salida-vacia": return .ilegible
             case nil where respuesta.estado == "ok":
                 let (texto, instante) = (respuesta.texto ?? "", ahora())
-                return await Self.fueraDelHiloPrincipal { ExtractoraX.leer(texto, de: elemento, ahora: instante) }.map(Respuesta.propuesta) ?? .ilegible
+                return await Self.fueraDelHiloPrincipal { ExtractoraX.leer(texto, de: elemento, colecciones: colecciones, etiquetas: etiquetas, ahora: instante) }.map(Respuesta.propuesta) ?? .ilegible
             default: return .averia
             }
         } catch {
@@ -414,12 +467,46 @@ final class AnalizadorGuardadosX {
         }
     }
 
-    private func anotado(_ respuesta: Respuesta, en elemento: ElementoX) -> MarcadorBridaX {
+    enum Consulta { case texto(String), espera(Espera) }
+
+    /// Una pregunta suelta al primer modelo encendido que atienda.
+    func consultar(sistema: String, _ mensaje: String) async -> Consulta {
+        var espera = Espera.sinModelo
+        for modelo in encendidos.sorted(by: { ($0.trabajando ? 1 : 0, -($0.memoriaGib ?? 0)) < ($1.trabajando ? 1 : 0, -($1.memoriaGib ?? 0)) }) {
+            do {
+                let respuesta = try await generar(modelo.id, sistema, mensaje)
+                if respuesta.estado == "ok", let texto = respuesta.texto { return .texto(texto) }
+                if respuesta.error?.codigo == "ocupado" { espera = .ocupado } else if respuesta.error?.codigo != "sin-modelo" { espera = .averiado }
+            } catch {
+                espera = .averiado
+            }
+        }
+        return .espera(espera)
+    }
+
+    /// Las que hay, con las que se acaban de elegir y aún no se han escrito.
+    private func coleccionesEnUso() async throws -> [String] {
+        let todas = try await almacen.todos().map(\.coleccion).filter { !ColeccionX.esPorOmision($0) } + elegidas.values
+        return Dictionary(grouping: todas) { $0 }.sorted { ($1.value.count, $0.key) < ($0.value.count, $1.key) }
+            .prefix(ExtractoraX.maximoColecciones).map(\.key)
+    }
+
+    /// Las más usadas, para que lo parecido lleve la misma.
+    private func etiquetasEnUso() async throws -> [String] {
+        let todas = try await conLoAveriguado().flatMap { $0.marcador?.etiquetas ?? [] }
+        return Dictionary(grouping: todas) { $0 }.sorted { ($1.value.count, $0.key) < ($0.value.count, $1.key) }
+            .prefix(ExtractoraX.maximoEtiquetasEnUso).map(\.key)
+    }
+
+    private func anotado(_ respuesta: Respuesta, en elemento: ElementoX, categorias: [String]) -> MarcadorBridaX {
         var marcador = elemento.marcador ?? .nuevo(ahora: ahora())
         switch respuesta {
         case let .propuesta(propuesta):
             marcador.tema = propuesta.tema
             marcador.resumen = propuesta.resumen
+            if !marcador.etiquetasDePersona { marcador.etiquetas = propuesta.etiquetas }
+            // Si ha elegido una categoría, va a ella: una colección con el mismo nombre sería la misma cosa dos veces.
+            elegidas[elemento.id] = categorias.contains { $0 == propuesta.coleccion } ? nil : propuesta.coleccion
             marcador.entidades = propuesta.entidades.map { nueva in
                 guard let previa = marcador.entidades.first(where: { $0.clave == nueva.clave }), previa.comprobada else { return nueva }
                 // Lo que ya confirmó su fuente manda sobre lo que diga el modelo. GitHub no distingue un motor de otro

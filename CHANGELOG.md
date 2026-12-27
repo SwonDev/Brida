@@ -6,9 +6,33 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
+X inside Brida, and a more complete Assistant.
+
+### Added
+
+- **X**: import all your bookmarks with one button or by asking the Assistant, and save copied links.
+- **X**: categories that fill themselves (Blood and Rune are included), and a view with the repositories, models, papers and videos they mention.
+- **X**: the Assistant’s chat next to what you saved.
+- **X**: **Discover**, with news on the topics you follow and an X search: words, accounts and conversations with their replies. News is off until you turn it on. The Assistant can read X too.
+- **X**: favorites, notes and tags; the model tags and you have the last word. Filters, multiple selection, export, search by meaning and ⌘Z.
+- **X**: what you bookmark or copy in the X browser is saved right away, new bookmarks arrive on their own, and a bare link gets its text and thread.
+- **X**: it tells you about news on your topics and when X asks you to sign in again, and marks what is no longer in your X bookmarks.
+- **X news** no longer needs `agent-reach` while Brida is open.
+- **Assistant**: delete conversations, one or several at once, and get them back if you change your mind.
+- **Assistant**: editing or regenerating loses nothing: you can move between versions. **Continue** picks up an answer that was cut off.
+- **Assistant**: paste images, keep unsent text in each conversation, search with ⌘F and get short titles.
+- **Internet**: Brida reads pages from your Mac, with no quota and no reading service in between. To search, it asks several search engines and tries another if one fails.
+- **Search Brida** (⌘K) also finds conversations and what you saved from X.
+
 ### Fixed
 
+- **X**: the save button is back in the browser; it had stopped showing when X changed its page.
 - Free space on the internal drive now also says how much macOS is using that it would release if needed: that’s what Finder counts on top.
+- **Internet**: the Assistant could no longer search once Exa reached its limit.
+- **Engines**: pending updates now install on their own; the installer was rejecting one of its own options. If one fails or the engine is in use, Brida tries again.
+- **Assistant**: if you switched conversations while the model was loading, the message or the answer could end up in the other one.
 
 ## [0.1.2] - 2026-12-26
 
@@ -16,7 +40,7 @@ Talking to the Assistant is clearer.
 
 ### Fixed
 
-- If your Mac has no microphone, like a Mac Studio or a Mac mini, **Talk** says so right away, before loading the voice.
+- If your Mac has no microphone, like a Mac mini, **Talk** says so right away, before loading the voice.
 - Talking to the Assistant now also fits with two large models running. If there isn’t enough memory, Brida tells you which one to turn off.
 - The first time, Brida waits for the voice to finish loading instead of stopping it after 30 seconds.
 

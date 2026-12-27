@@ -51,6 +51,20 @@ public enum URLCanonicaX {
         tweet(de: texto).map(clave)
     }
 
+    /// Un usuario escrito por una persona: `nombre`, `@nombre` o la dirección de su perfil. `nil` si no puede ser uno.
+    public static func usuario(_ texto: String) -> String? {
+        var limpio = texto.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let componentes = URLComponents(string: limpio), let host = componentes.host?.lowercased() {
+            guard esHostDeTweet(host), let primero = componentes.path.split(separator: "/").first else { return nil }
+            limpio = String(primero)
+        }
+        if limpio.hasPrefix("@") { limpio.removeFirst() }
+        return esUsuario(limpio) && !rutasPropias.contains(limpio.lowercased()) ? limpio : nil
+    }
+
+    /// Páginas de X que ocupan el sitio de un usuario en la dirección.
+    private static let rutasPropias: Set<String> = [sinUsuario, "home", "explore", "search", "notifications", "messages", "settings", "intent", "login", "compose"]
+
     /// Enlace saliente normalizado: `http(s)` fuera de X, sin parámetros de seguimiento.
     public static func enlaceSaliente(_ texto: String) -> URL? {
         guard var componentes = URLComponents(string: texto.trimmingCharacters(in: .whitespacesAndNewlines)),

@@ -15598,19 +15598,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El texto de tu pregunta, solo con la búsqueda en Internet del chat encendida"
+            "value": "El texto de tu pregunta, solo con la búsqueda en Internet del chat encendida: a DuckDuckGo o, si no contesta, a los siguientes, y a las fuentes del tema del que trate. Si cuentan poco, se abren las primeras páginas encontradas"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The text of your question, only with web search turned on in the chat"
+            "value": "The text of your question, only with web search turned on in the chat: to DuckDuckGo or, if it doesn’t answer, to the next ones, and to the sources on its subject. If they say little, the first pages found are opened"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的问题文本，仅在对话中开启网络搜索时发送"
+            "value": "你的问题文本，仅在对话中开启网络搜索时发送：先发送给 DuckDuckGo，如果它没有响应，则发送给后面的搜索引擎，并发送给与问题主题相关的来源。如果返回的内容太少，会打开排在最前面的网页"
           }
         }
       }

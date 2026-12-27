@@ -36,8 +36,8 @@ CONTRATOS = frozenset({"json", "json-stdin", "json+stdin", "json-directo", "text
 # fuera de la tabla es una segunda lista de formas y falla la prueba.
 VERBOS_HEREDADOS = frozenset({"sondear", "playground"})
 # Operaciones públicas del CLI que no tienen consumidor en la app: la vista acepta la licencia directamente y lee lo
-# guardado de X de su propio archivo; el Asistente sí las lanza.
-VERBOS_CLI_SOLO = frozenset({"licencia-modelo", "x-guardados"})
+# guardado de X de su propio archivo y X con su navegador; el Asistente sí las lanza.
+VERBOS_CLI_SOLO = frozenset({"licencia-modelo", "x-guardados", "x-leer"})
 # Exigen la firma de la clave de operador, que la app no tiene: son órdenes de terminal. El CLI las
 # despacha y la ayuda las documenta, pero ni ORDENES_APP ni `OrdenBackend` las declaran. El valor es
 # el rechazo propio de cada orden ante un objeto vacío: demuestra que llegó a su función.

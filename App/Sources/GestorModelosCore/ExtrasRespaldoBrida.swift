@@ -41,9 +41,14 @@ public struct ExtrasMensajeRespaldo: Codable, Sendable, Equatable {
     public var dicho: Bool?
     /// Ausente en las copias anteriores y en lo que no usó herramientas.
     public var pasos: PasosRespuesta?
+    /// El modelo que escribió la respuesta. Ausente en las copias anteriores.
+    public var modelo: String?
+    /// Lo que había antes de editar o de regenerar. Ausente en las copias anteriores.
+    public var versiones: VersionesMensajeRespaldo?
 
     public init(documentos: [DocumentoMensajeRespaldo], interno: Bool?, consultaInternet: String?,
-                metricas: MetricasRespuestaVLM?, idsImagenes: [UUID], pasos: PasosRespuesta? = nil, dicho: Bool? = nil) {
+                metricas: MetricasRespuestaVLM?, idsImagenes: [UUID], pasos: PasosRespuesta? = nil, dicho: Bool? = nil,
+                modelo: String? = nil, versiones: VersionesMensajeRespaldo? = nil) {
         self.documentos = documentos
         self.interno = interno
         self.consultaInternet = consultaInternet
@@ -51,6 +56,18 @@ public struct ExtrasMensajeRespaldo: Codable, Sendable, Equatable {
         self.idsImagenes = idsImagenes
         self.dicho = dicho
         self.pasos = pasos
+        self.modelo = modelo
+        self.versiones = versiones
+    }
+}
+
+public struct VersionesMensajeRespaldo: Codable, Sendable, Equatable {
+    public var otras: [[MensajeConversacionRespaldo]]
+    public var actual: Int
+
+    public init(otras: [[MensajeConversacionRespaldo]], actual: Int) {
+        self.otras = otras
+        self.actual = actual
     }
 }
 
@@ -60,13 +77,32 @@ public struct DocumentoMensajeRespaldo: Codable, Sendable, Equatable {
     public var nombre: String
     public var tipo: String
     public var contenido: String
+    /// Es el mensaje de la persona, que no cabía en el suyo. Ausente en los adjuntos y en las copias anteriores.
+    public var esMensaje: Bool?
 
-    public init(id: UUID, nombre: String, tipo: String, contenido: String) {
+    public init(id: UUID, nombre: String, tipo: String, contenido: String, esMensaje: Bool? = nil) {
         self.id = id
         self.nombre = nombre
         self.tipo = tipo
         self.contenido = contenido
+        self.esMensaje = esMensaje
     }
+}
+
+/// Una imagen pegada en el chat, entera: en el otro Mac no hay ningún archivo del que volver a cogerla.
+public struct ImagenPegadaRespaldo: Codable, Sendable, Equatable {
+    /// La de la imagen en su mensaje.
+    public var id: UUID
+    public var datos: Data
+
+    public init(id: UUID, datos: Data) {
+        self.id = id
+        self.datos = datos
+    }
+
+    /// Lo que se lleva entre todas. En el archivo ocupan un tercio más.
+    public static let maximoEntreTodas = 64 * 1024 * 1024
+    static let maximoCuantas = 10_000
 }
 
 public struct AjustesChatRespaldo: Codable, Sendable, Equatable {

@@ -671,12 +671,14 @@ struct FocoBotonFilaBrida: ViewModifier {
     let mover: (DireccionNavegacionFilas) -> Bool
     /// `true` en vistas propias sin control nativo (fila de Descargas).
     var enfocable = false
+    /// La barra espaciadora, si hace otra cosa que abrir (marcar la fila).
+    var espacio: (() -> Void)?
 
     func body(content: Content) -> some View {
         if let foco {
             content.filaNavegableBrida(foco: foco, id: fila, activa: activa,
                                        abrir: abrir, volver: volver, mover: mover,
-                                       enfocable: enfocable)
+                                       espacio: espacio, enfocable: enfocable)
         } else {
             content
         }

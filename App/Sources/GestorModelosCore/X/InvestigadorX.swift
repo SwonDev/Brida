@@ -341,6 +341,9 @@ struct DatosFuenteX: Sendable {
     var formatos: Set<String> = []
     /// Qué es, si la fuente lo dice: un LoRA se publica en el mismo sitio que un modelo.
     var tipo: TipoEntidadX? = nil
+    var descripcion: String? = nil
+    var estrellas: Int? = nil
+    var lenguaje: String? = nil
     /// URL consultada: la cita de todo lo que esta fuente aportó.
     let fuenteURL: String
 }
@@ -795,6 +798,12 @@ public struct InvestigadorX: Sendable {
                 datosFuente.licencia = normalizarLicencia(licencia)
             }
             if let tamano = objeto["size"] as? Int { datosFuente.bytes = tamano * 1024 }
+            if let texto = (objeto["description"] as? String).map(TextoAjenoX.limpio), !texto.isEmpty {
+                datosFuente.descripcion = TextoAjenoX.recortado(texto, EntidadX.maximoDescripcion)
+            }
+            if let estrellas = objeto["stargazers_count"] as? Int, estrellas >= 0 { datosFuente.estrellas = estrellas }
+            if let lenguaje = (objeto["language"] as? String).map(TextoAjenoX.limpio),
+               (1...EntidadX.maximoLenguaje).contains(lenguaje.count) { datosFuente.lenguaje = lenguaje }
             if let actividad = objeto["pushed_at"] as? String { datosFuente.ultimaActividad = fechaISO8601(actividad) }
             if datosFuente.ultimaActividad == nil, let actualizado = objeto["updated_at"] as? String {
                 datosFuente.ultimaActividad = fechaISO8601(actualizado)
@@ -888,6 +897,10 @@ public struct InvestigadorX: Sendable {
         } else if ficha.licenciaSpdx.valor == nil {
             notas.append(TextosZona02e.t("core.investigador-x.licencia-no-encontrada-fuentes"))
         }
+
+        ficha.descripcion = validas.lazy.compactMap(\.descripcion).first ?? ficha.descripcion
+        ficha.estrellas = validas.lazy.compactMap(\.estrellas).first ?? ficha.estrellas
+        ficha.lenguaje = validas.lazy.compactMap(\.lenguaje).first ?? ficha.lenguaje
 
         let conBytes = validas.first(where: { $0.bytes != nil })
         if let fuente = conBytes?.fuenteURL, let valor = conBytes?.bytes {

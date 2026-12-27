@@ -25,12 +25,16 @@ public enum TipoAvisoBrida: String, Codable, Sendable, CaseIterable {
     /// Una sesión de Trabajar pide permiso, pregunta algo o necesita una cuenta.
     case trabajoEspera
     case trabajoTerminado
+    /// Han salido novedades de lo que la persona guarda de X.
+    case novedadesX
+    /// Los marcadores de X no se pueden poner al día sin la persona.
+    case atencionX
 
     /// Los que esta copia de Brida puede llegar a dar.
     public static let disponibles = allCases.filter { ![.trabajoEspera, .trabajoTerminado].contains($0) || PiezasTerminal.deEstaApp != nil }
 
     /// Tipos que se resumen en un solo aviso cuando hay varios pendientes.
-    public var seResume: Bool { self == .avisoVigilante || self == .actualizacionDisponible }
+    public var seResume: Bool { [.avisoVigilante, .actualizacionDisponible, .novedadesX].contains(self) }
 
     /// Etiqueta corta del interruptor de Ajustes.
     public var etiqueta: String {
@@ -45,6 +49,8 @@ public enum TipoAvisoBrida: String, Codable, Sendable, CaseIterable {
         case .actualizacionDisponible: return TextosZona02e.t("core.notificacion.tipo.actualizaciones")
         case .trabajoEspera: return TextosZona02e.t("core.notificacion.tipo.trabajo-espera")
         case .trabajoTerminado: return TextosZona02e.t("core.notificacion.tipo.trabajo-terminado")
+        case .novedadesX: return TextosZona02e.t("core.notificacion.tipo.novedades-x")
+        case .atencionX: return TextosZona02e.t("core.notificacion.tipo.atencion-x")
         }
     }
 
@@ -61,6 +67,8 @@ public enum TipoAvisoBrida: String, Codable, Sendable, CaseIterable {
         case .actualizacionDisponible: return TextosZona02e.t("core.notificacion.detalle.actualizacion")
         case .trabajoEspera: return TextosZona02e.t("core.notificacion.detalle.trabajo-espera")
         case .trabajoTerminado: return TextosZona02e.t("core.notificacion.detalle.trabajo-terminado")
+        case .novedadesX: return TextosZona02e.t("core.notificacion.detalle.novedades-x")
+        case .atencionX: return TextosZona02e.t("core.notificacion.detalle.atencion-x")
         }
     }
 }
@@ -134,7 +142,7 @@ public enum NotificacionesBridaMapa {
             return [.reintentar, .abrir, .descartar]
         case .descargaEnCurso:
             return variante == .descargaPausada ? [.reanudar, .abrir] : [.pausar, .abrir]
-        case .benchmarkTerminado, .motorNuevo, .actualizacionDisponible, .trabajoEspera, .trabajoTerminado:
+        case .benchmarkTerminado, .motorNuevo, .actualizacionDisponible, .trabajoEspera, .trabajoTerminado, .novedadesX, .atencionX:
             return [.abrir, .descartar]
         case .generacionTerminada:
             return [.abrir, .repetir, .descartar]
@@ -179,6 +187,8 @@ public enum NotificacionesBridaMapa {
         CategoriaAvisoBrida(tipo: .actualizacionDisponible),
         CategoriaAvisoBrida(tipo: .trabajoEspera),
         CategoriaAvisoBrida(tipo: .trabajoTerminado),
+        CategoriaAvisoBrida(tipo: .novedadesX),
+        CategoriaAvisoBrida(tipo: .atencionX),
     ]
 
     public static var categorias: [String] {
@@ -224,6 +234,8 @@ public enum NotificacionesBridaMapa {
             case .avisoVigilante: return "brida://avisos"
             case .actualizacionDisponible: return "brida://seccion/inventario"
             case .benchmarkTerminado, .motorNuevo: return "brida://seccion/motores"
+            case .novedadesX: return "brida://seccion/x?pestana=descubrir"
+            case .atencionX: return "brida://seccion/x?pestana=guardados"
             case .trabajoEspera, .trabajoTerminado:
                 if id == EnlaceTrabajar.tareas { return EnlaceTrabajar.urlTareas()?.absoluteString }
                 return (UUID(uuidString: id).map(EnlaceTrabajar.url(sesion:)) ?? EnlaceTrabajar.url())?.absoluteString
@@ -253,6 +265,10 @@ public enum NotificacionesBridaMapa {
             return (TextosZona02e.t("core.notificacion.trabajo-espera.titulo"), TextosZona02e.t("core.notificacion.trabajo-espera.cuerpo"))
         case .trabajoTerminado:
             return (TextosZona02e.t("core.notificacion.trabajo-terminado.titulo"), TextosZona02e.t("core.notificacion.trabajo-terminado.cuerpo"))
+        case .novedadesX:
+            return (TextosZona02e.t("core.notificacion.novedades-x.titulo"), TextosZona02e.t("core.notificacion.novedades-x.cuerpo"))
+        case .atencionX:
+            return (TextosZona02e.t("core.notificacion.atencion-x.titulo"), TextosZona02e.t("core.notificacion.atencion-x.cuerpo"))
         }
     }
 
@@ -278,6 +294,11 @@ public enum NotificacionesBridaMapa {
             return (
                 TextosZona02e.t(total == 1 ? "core.notificacion.actualizacion.titulo" : "core.notificacion.actualizaciones.titulo"),
                 TextosZona02e.t(total == 1 ? "core.notificacion.actualizaciones.cuerpo-uno" : "core.notificacion.actualizaciones.cuerpo-varios", FormatoNumeros.entero(total))
+            )
+        case .novedadesX:
+            return (
+                TextosZona02e.t("core.notificacion.novedades-x.titulo"),
+                TextosZona02e.t(total == 1 ? "core.notificacion.novedades-x.cuerpo-una" : "core.notificacion.novedades-x.cuerpo-varias", FormatoNumeros.entero(total))
             )
         default:
             return texto(tipo: tipo)

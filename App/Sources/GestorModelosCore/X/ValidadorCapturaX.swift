@@ -52,6 +52,65 @@ public enum ValidadorCapturaX {
         }
     }
 
+    /// Un paso por los marcadores de X, ya comprobado.
+    public struct PasoMarcadores: Equatable, Sendable {
+        public let capturas: [CapturaX]
+        /// Lo que la página enseñaba y no se pudo leer entero.
+        public let ilegibles: Int
+        /// La página sigue siendo la de los marcadores.
+        public let enMarcadores: Bool
+        /// No queda más página hacia abajo.
+        public let alFinal: Bool
+        /// X aún está trayendo publicaciones.
+        public let cargando: Bool
+        /// Hay publicaciones y ninguna dice cuál es: X ha cambiado su página.
+        public let estructuraCambiada: Bool
+        /// Respuestas, reposts, me gusta y vistas de cada publicación, por su identificador.
+        public var cifras: [String: CifrasX] = [:]
+        /// La ruta de la página leída, para saber que ya es la pedida y no la anterior.
+        public var ruta = ""
+    }
+
+    static let maximoPorPaso = 200
+
+    /// Valida lo que devuelve `SelectoresX.llamadaPaso`, con las mismas reglas que una captura suelta.
+    public static func validarPaso(_ datos: Data) -> PasoMarcadores? {
+        let leido: Any
+        // Lo que no es JSON es que la página aún no responde.
+        do { leido = try JSONSerialization.jsonObject(with: datos) } catch { return nil }
+        guard let mensaje = leido as? [String: Any],
+              let version = mensaje["version"] as? String,
+              let pagina = (mensaje["paginaOrigen"] as? String).flatMap(URLComponents.init(string:)),
+              let diagnostico = mensaje["diagnostico"] as? [String: Any],
+              let articulos = diagnostico["articulos"] as? Int,
+              let conPermalink = diagnostico["conPermalink"] as? Int,
+              let entradas = mensaje["publicaciones"] as? [[String: Any]],
+              let alFinal = mensaje["alFinal"] as? Bool,
+              let cargando = mensaje["cargando"] as? Bool else { return nil }
+        let leidas = entradas.prefix(maximoPorPaso).map(leer)
+        let publicaciones = leidas.compactMap { leida in if case let .success(publicacion) = leida { publicacion } else { nil } }
+        return PasoMarcadores(
+            capturas: publicaciones.map {
+                CapturaX(raiz: $0, respuestas: [], paginaOrigen: "https://x.com", versionSelectores: String(version.prefix(32)))
+            },
+            ilegibles: leidas.count - publicaciones.count,
+            enMarcadores: pagina.path.lowercased().split(separator: "/").contains("bookmarks"),
+            alFinal: alFinal, cargando: cargando,
+            estructuraCambiada: articulos > 0 && conPermalink == 0,
+            cifras: Dictionary(entradas.prefix(maximoPorPaso).compactMap { entrada in
+                (entrada["url"] as? String).flatMap(URLCanonicaX.tweet(de:)).map { ($0.identificador, CifrasX(entrada["cifras"])) }
+            }, uniquingKeysWith: { primera, _ in primera }),
+            ruta: pagina.path)
+    }
+
+    /// Cuándo se publicó, según el propio identificador: X mete dentro los milisegundos desde noviembre de 2010.
+    /// `nil` para los anteriores, que eran un simple contador.
+    static func fechaDe(identificador: String) -> Date? {
+        guard let numero = UInt64(identificador), numero > 30_000_000_000 else { return nil }
+        let fecha = Date(timeIntervalSince1970: Double((numero >> 22) + 1_288_834_974_657) / 1000)
+        return fecha < Date.now.addingTimeInterval(86_400) ? fecha : nil
+    }
+
     private static func leer(_ entrada: [String: Any]) -> Result<PublicacionX, MotivoRoturaX> {
         guard let url = entrada["url"] as? String,
               let tweet = URLCanonicaX.tweet(de: url),
@@ -75,9 +134,13 @@ public enum ValidadorCapturaX {
             identificador: tweet.identificador,
             urlCanonica: URLCanonicaX.clave(tweet),
             texto: texto,
-            fecha: fecha(entrada["fecha"] as? String),
+            fecha: fecha(entrada["fecha"] as? String) ?? fechaDe(identificador: tweet.identificador),
             medios: medios,
-            enlaces: enlaces
+            enlaces: enlaces,
+            cita: (entrada["cita"] as? [String: Any]).flatMap { cita in
+                guard let url = cita["url"] as? String, let texto = cita["texto"] as? String else { return nil }
+                return CitaX(url: url, texto: texto)
+            }
         ))
     }
 

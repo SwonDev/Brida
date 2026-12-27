@@ -80,7 +80,8 @@ class LoQueSePideConLasMismasPalabras(unittest.TestCase):
         "un objeto 3D": ("imagenes_para_3d", "objeto3d_crear", "objeto3d_construir", "objeto3d_cambiar", "persona3d_crear"),
         "un trabajo": ("trabajo_ver", "trabajo_cancelar"),
         "la memoria que hará falta": ("memoria_ver", "modelo_prever", "modelo_cabe"),
-        "lo de X": ("x_novedades", "x_guardados_ver"),
+        "lo de X": ("x_novedades", "x_leer", "x_guardados_ver", "x_marcadores_traer", "x_categoria_guardar", "x_guardado_anotar", "x_descubrir_ver",
+                    "internet_buscar", "internet_leer"),
         "lo que sabe de la persona": ("personal_ver", "personal_recordar", "personal_recuerdo"),
         "quitar un motor": ("motor_desinstalar", "motor_retirar", "motor_conservar"),
     }

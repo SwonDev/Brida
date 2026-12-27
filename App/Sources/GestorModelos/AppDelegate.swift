@@ -87,7 +87,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MainActor.assumeIsolated {
             DrenajeBuzonX.compartido.alGuardar = { AnalizadorGuardadosX.compartido.solicitar() }
             DrenajeBuzonX.compartido.engancharAlCicloDeVida()
-            if !ArgumentosCaptura.esCaptura { AnalizadorGuardadosX.compartido.arrancar() }
+            if !ArgumentosCaptura.esCaptura {
+                AnalizadorGuardadosX.compartido.arrancar()
+                SincronizadorMarcadoresX.compartido.arrancar()
+                AtencionLecturasX.compartida.arrancar()
+                AvisosX.compartidos.arrancar()
+                ImportadorMarcadoresX.compartido.alAcabar = { AvisosX.compartidos.marcadores(pidenAtencion: $0, automatica: $1) }
+            }
             CopiaDeAlmacen.compartida.vigilar()
             UsoDeBrida.compartido.empezar()
             if !ArgumentosCaptura.esCaptura { IndicadorControlMac.compartido.activar() }

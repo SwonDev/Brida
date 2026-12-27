@@ -166,11 +166,10 @@ struct XMarcadorTests {
         let dir = try directorioTemporal()
         defer { try? FileManager.default.removeItem(at: dir) }
         let archivo = dir.appendingPathComponent("x.json")
-        // La versión 5 ya es legible (lleva el análisis); la futura es la 6.
-        let original = contenido(version: 6)
+        let original = contenido(version: 8)
         try original.write(to: archivo)
 
-        await #expect(throws: AlmacenColeccionesX.Fallo.versionNoSoportada(6)) {
+        await #expect(throws: AlmacenColeccionesX.Fallo.versionNoSoportada(8)) {
             try await AlmacenColeccionesX(archivo: archivo).marcar(UUID(uuidString: Self.idV1)!, marcador())
         }
         #expect(try Data(contentsOf: archivo) == original)

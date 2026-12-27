@@ -28,7 +28,7 @@ AREAS: dict[str, Area] = {
         "pasado, avisos, peticiones; consumo; cuentas vinculadas; relaciones de un modelo"),
     "modelos": Area(
         textos("Modelos", "Models", "模型"),
-        "cargar, liberar, reiniciar o fijar uno, y cómo van las cargas; encender o apagar uno de imagen; vaciar la "
+        "cargar, liberar, reiniciar o fijar uno, y cómo van; encender o apagar uno de imagen; vaciar la "
         "memoria; versiones nuevas: actualizar, volver atrás o borrar la anterior; probar los descargados que "
         "esperaban; convertir a GGUF o MLX"),
     "descargas": Area(
@@ -39,8 +39,8 @@ AREAS: dict[str, Area] = {
     "archivos": Area(
         textos("Archivos de los modelos", "Model files", "模型文件"),
         "los de un modelo: cuáles son, procedencia, verificar, mover, copiar, restaurar o borrar del disco; los "
-        "modelos y archivos de este Mac que Brida aún no usa, como los que bajó otro programa: buscarlos, "
-        "identificarlos, importarlos, activarlos"),
+        "modelos y archivos de este Mac que Brida aún no usa, como los que bajó otro programa: buscar, "
+        "identificar, importar, activar"),
     "motores": Area(
         textos("Motores", "Engines", "引擎"),
         "motores, como ComfyUI: instalar, desinstalar, quitar, actualizar uno o todos, volver atrás; dejar una versión con "
@@ -97,12 +97,14 @@ AREAS: dict[str, Area] = {
         "con imágenes o Haru; pedir texto a otro modelo"),
     "buscar": Area(
         textos("Buscar", "Search", "搜索"),
-        "recomendar modelos o dejar de proponer uno; buscarlos en Hugging Face, Civitai o el catálogo de Brida, su "
-        "ficha y cuantizaciones; por significado en la actividad; filtrar lo que hay en pantalla; LoRAs; en "
-        "Internet; novedades y guardados de X"),
+        "recomendar modelos o dejar de proponer uno; buscarlos en Hugging Face, Civitai o Brida, su "
+        "ficha y cuantizaciones; por significado en actividad; filtrar pantalla; LoRAs"),
+    "internet": Area(
+        textos("Internet y X", "Internet and X", "互联网和 X"),
+        "buscar en Internet y en X, leer páginas; X: novedades, guardados, marcadores"),
     "personal": Area(
         textos("Tus cosas", "Your things", "你的内容"),
-        "favoritos, alias, proyectos, estilos, glosario y prompts de la persona; sus recuerdos"),
+        "favoritos, alias, proyectos, estilos, glosario, prompts, recuerdos"),
     "documentos": Area(
         textos("Tus documentos", "Your documents", "你的文档"),
         "preguntar a colecciones de documentos, carpetas o páginas web"),
@@ -122,7 +124,7 @@ AREAS: dict[str, Area] = {
         "los motores nuevos"),
     "ejecutar": Area(
         textos("Ejecutar otros modelos", "Run other models", "运行其他模型"),
-        "ejecutar un clasificador u otro modelo sin motor propio, cuáles se pueden y su resultado"),
+        "ejecutar un clasificador u otro modelo sin motor propio y cuáles se pueden"),
     "mac": Area(
         textos("Otras apps del Mac", "Other apps on the Mac", "Mac 上的其他应用"),
         "manejar otra app, como Notas: abrirla, ver, pulsar, escribir; acciones que esperan permiso"),

@@ -58,7 +58,7 @@ struct Plantillas {
 }
 
 /// Textos de interfaz localizados (`_TEXTOS` de `idioma.py`).
-static TEXTOS: [(&str, Plantillas); 580] = [
+static TEXTOS: [(&str, Plantillas); 584] = [
     (
         "chat_sin_modelo",
         Plantillas {
@@ -1233,6 +1233,22 @@ static TEXTOS: [(&str, Plantillas); 580] = [
             es: "no hay versión corregida compatible; se conserva la instalación actual hasta que publiquen otra",
             en: "there is no compatible fixed version; the current installation is kept until another one is released",
             zh: "没有兼容的已修复版本；在发布其他版本之前保留当前安装",
+        },
+    ),
+    (
+        "avisos_sin_comparar",
+        Plantillas {
+            es: "no se pudieron consultar los avisos de seguridad de la versión instalada; se conserva la instalación actual y se reintenta",
+            en: "the installed version’s security advisories couldn’t be checked; the current installation is kept and it will be retried",
+            zh: "无法查询已安装版本的安全公告；保留当前安装并稍后重试",
+        },
+    ),
+    (
+        "motor_solo_ultima",
+        Plantillas {
+            es: "{nombre} solo se puede poner en su última versión, la {version}",
+            en: "{nombre} can only be put on its latest version, {version}",
+            zh: "{nombre} 只能更新到最新版本 {version}",
         },
     ),
     (
@@ -4169,6 +4185,22 @@ static TEXTOS: [(&str, Plantillas); 580] = [
             es: "Funciona. La {nueva} falló con un modelo tuyo, así que sigue la {actual}. Brida volverá a intentarlo sola.",
             en: "It works. Version {nueva} failed with one of your models, so {actual} stays. Brida will try again on its own.",
             zh: "运行正常。版本 {nueva} 在你的某个模型上出现故障，因此保留 {actual}。Brida 会自动重试。",
+        },
+    ),
+    (
+        "situacion_por_probar",
+        Plantillas {
+            es: "Funciona. La {version} está lista y falta probarla: {motivo}. Brida lo intenta sola en cuanto se puede; para no esperar, apaga los modelos cargados y pide la actualización.",
+            en: "It works. Version {version} is ready but still has to be tested: {motivo}. Brida tries on its own as soon as it can; to avoid waiting, turn off the loaded models and ask for the update.",
+            zh: "运行正常。版本 {version} 已就绪，仍需测试：{motivo}。Brida 会在条件允许时自动尝试；如不想等待，请关闭已加载的模型并请求更新。",
+        },
+    ),
+    (
+        "situacion_no_se_puso",
+        Plantillas {
+            es: "Funciona. La {version} no se ha puesto: {motivo}. Si quieres usarla igualmente, pídela desde la ficha del motor.",
+            en: "It works. Version {version} hasn’t been set up: {motivo}. If you want to use it anyway, ask for it from the engine’s page.",
+            zh: "运行正常。版本 {version} 未启用：{motivo}。如仍想使用，请在引擎页面中请求。",
         },
     ),
     (

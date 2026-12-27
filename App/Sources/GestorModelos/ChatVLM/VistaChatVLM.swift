@@ -23,6 +23,9 @@ final class InterfazChatVLM {
     private(set) var sugerenciaElegida = 0
     /// Los archivos que se pueden nombrar con «@».
     private(set) var menciones: [MencionChatVLM] = []
+    private(set) var buscandoEnHilo = false
+    var consultaHilo = ""
+    var halladoEnHilo: UUID?
     let lectura: ControlLecturaVozAltaChat
     @ObservationIgnored private var adjuntando = false
     @ObservationIgnored private let leerGaleria: @Sendable () -> [URL]
@@ -40,6 +43,15 @@ final class InterfazChatVLM {
         sugerenciasOcultasPara = texto
         sugerenciaElegida = 0
         lectura.detener()
+        dejarDeBuscarEnHilo()
+    }
+
+    func buscarEnHilo() { buscandoEnHilo = true }
+
+    func dejarDeBuscarEnHilo() {
+        buscandoEnHilo = false
+        consultaHilo = ""
+        halladoEnHilo = nil
     }
 
     /// Vuelve a mirar qué archivos hay, fuera del hilo principal: la galería puede tener miles.
@@ -97,17 +109,23 @@ struct VistaChatVLM: View {
     @Binding var cabeceraRecogida: Bool
     /// Documentos del Asistente: sus archivos reales son los que se pueden adjuntar con «@».
     var documentos: AlmacenDocumentos?
+    /// Las preguntas de muestra de la sección que lleva el chat al lado; sin ellas, las del Asistente.
+    var ejemplosPropios: [String]?
     @State var moviendoAMano = false
+    /// El hilo baja con la respuesta mientras se lea el final.
+    @State var siguiendoHilo = true
+    @State var puntero = PunteroHiloChatVLM()
     @Environment(AlmacenApp.self) var appAlmacen: AlmacenApp?
     @Environment(\.openWindow) var openWindow
     @Environment(\.reducirMovimientoBrida) var reducir
 
     init(almacen: AlmacenChatVLM, cabeceraRecogida: Binding<Bool> = .constant(false),
-         documentos: AlmacenDocumentos? = nil, interfaz: InterfazChatVLM? = nil) {
+         documentos: AlmacenDocumentos? = nil, ejemplos: [String]? = nil, interfaz: InterfazChatVLM? = nil) {
         self.almacen = almacen
         _interfaz = State(initialValue: interfaz ?? InterfazChatVLM())
         _cabeceraRecogida = cabeceraRecogida
         self.documentos = documentos
+        ejemplosPropios = ejemplos
     }
 
     private var almacenamiento: NombreAlmacenamiento { appAlmacen?.nombreAlmacenamiento ?? .actual }
@@ -121,11 +139,13 @@ struct VistaChatVLM: View {
     @State var imagenesGeneradas: [EntradaGaleria] = []
     @State var sobrevolando = false
     @State var campoEnfocado = false
+    /// La flecha de versión con el teclado o VoiceOver: al cambiar de versión, el mensaje es otro y hay que volver a ella.
+    @FocusState var versionEnfocada: PasoVersionChatVLM?
+    @AccessibilityFocusState var versionLeida: PasoVersionChatVLM?
+    @State var vueltaAVersion: VueltaAVersionChatVLM?
     @State var posicionHilo = ScrollPosition(edge: .bottom)
     @State var interfaz: InterfazChatVLM
     @State var copiado: String?
-    @State private var avisoExportacionHistorial: String?
-    @State private var errorAvisoHistorial = false
 
     /// Lo que el chat añade al menú del texto seleccionado en una respuesta.
     var accionesSeleccion: AccionesSeleccionBrida {
@@ -171,6 +191,10 @@ struct VistaChatVLM: View {
     func cancelarLoQueSeVe() -> Bool {
         // Hablando, Escape es de «Terminar», que ocupa el sitio del cuadro.
         if almacen.mostrandoVoz { return false }
+        if interfaz.buscandoEnHilo {
+            interfaz.dejarDeBuscarEnHilo()
+            return true
+        }
         if !sugerenciasPrompt.isEmpty || !sugerenciasMencion.isEmpty {
             interfaz.ocultarSugerencias(para: almacen.texto)
             return true
@@ -242,9 +266,18 @@ struct VistaChatVLM: View {
             }
             // Una sola posición en el árbol: al enviar el primer mensaje el campo se mueve, no se vuelve a crear.
             estadoOperacion
+            otraVentana
+            if !almacen.borradasHacePoco.isEmpty, !almacen.mostrandoHistorial { avisoBorradas }
             compositor
             if sinMensajes { ejemplos }
         }
+        .contentShape(Rectangle())
+        .onDrop(of: [.fileURL], isTargeted: $sobrevolando) { soltar($0) }
+        .background {
+            BotonSoloAtajo(TextosZona02a.t("chat.hilo.buscar")) { almacen.vecesBuscarEnHilo += 1 }
+                .keyboardShortcut("f", modifiers: .command).disabled(sinMensajes)
+        }
+        .onChange(of: almacen.vecesBuscarEnHilo) { if !sinMensajes { interfaz.buscarEnHilo() } }
         .task(id: claveMenciones) {
             await interfaz.renovarMenciones(colecciones: documentos?.colecciones ?? [])
         }
@@ -301,7 +334,7 @@ struct VistaChatVLM: View {
             VisorImagenesChatVLMVista(visor: visor)
         }
         .hojaBrida(isPresented: $almacen.mostrandoHistorial, titulo: TextosZona02a.t("chat.hoja.historial"), anchoMaximo: 1400) {
-            ContenidoVivoHoja { historial }
+            VistaHistorialChatVLM(almacen: almacen, nuevaCarpeta: { creandoCarpeta = true })
         }
         .hojaBrida(isPresented: $mostrandoBiblioteca, titulo: TextosZona02a.t("chat.hoja.biblioteca"), anchoMaximo: 900) {
             HojaBibliotecaPrompts(almacen: almacen)
@@ -346,9 +379,20 @@ struct VistaChatVLM: View {
                 get: { almacen.conversacionParaBorrar != nil },
                 set: { if !$0 { almacen.conversacionParaBorrar = nil } }
             ),
-            mensaje: TextosZona02a.t("chat.borrar.mensaje"),
+            mensaje: TextosZona02a.t(almacen.mostrandoHistorial ? "chat.borrar.mensaje" : "chat.borrar.mensaje.chat"),
             confirmar: AccionDialogoBrida(titulo: TextosZona02a.t("chat.borrar.titulo"), destructiva: true) {
                 almacen.borrarConfirmado()
+            }
+        )
+        .dialogoBrida(
+            TextosZona02a.t("chat.borrar-varias.titulo", String(almacen.conversacionesParaBorrar.count)),
+            isPresented: Binding(
+                get: { !almacen.conversacionesParaBorrar.isEmpty },
+                set: { if !$0 { almacen.conversacionesParaBorrar = [] } }
+            ),
+            mensaje: TextosZona02a.t("chat.borrar-varias.mensaje"),
+            confirmar: AccionDialogoBrida(titulo: TextosZona02a.t("comun.borrar"), destructiva: true) {
+                almacen.borrarVariasConfirmado()
             }
         )
         .dialogoBrida(
@@ -378,7 +422,7 @@ struct VistaChatVLM: View {
             isPresented: $almacen.mostrandoAvisoInternet,
             mensaje: TextosZona02a.t("chat.internet.aviso"),
             confirmar: AccionDialogoBrida(titulo: TextosZona02a.t("chat.internet.aviso.activar"), destructiva: false) {
-                Task { await almacen.ajustarInternet(true, avisado: true) }
+                almacen.aceptarAvisoInternet()
             }
         )
         .escapeBrida { cancelarLoQueSeVe() }
@@ -387,9 +431,8 @@ struct VistaChatVLM: View {
         .onDisappear { interfaz.lectura.detener() }
         .presencia(en: almacen.presencia, alIrse: { Task { await almacen.cerrarSesion() } })
         .onChange(of: almacen.mostrandoHistorial) { _, abierto in
-            guard abierto else { return }
+            guard abierto else { return almacen.olvidarBorradas() }
             almacen.limpiarMensajeHistorial()
-            mostrarAvisoHistorial(nil)
         }
         .onChange(of: almacen.estado) { anterior, actual in
             guard let texto = AnunciosChatVLM.texto(anterior: anterior, actual: actual) else { return }
@@ -468,6 +511,33 @@ struct VistaChatVLM: View {
         }
     }
 
+    /// Lo pasajero que solo cuenta lo que hace otra ventana: no es un fallo.
+    @ViewBuilder
+    private var otraVentana: some View {
+        if almacen.respondeOtraVentana {
+            Text(TextosZona02a.t("chat.otra-ventana.respondiendo")).font(Estilo.descripcion).foregroundStyle(Estilo.textoSecundario)
+                .fixedSize(horizontal: false, vertical: true)
+                .modifier(LineaDeColumnaChatVLM())
+                .onAppear { AccessibilityNotification.Announcement(TextosZona02a.t("chat.otra-ventana.respondiendo")).post() }
+        }
+    }
+
+    /// Borrada desde el chat: se recupera aquí mismo.
+    private var avisoBorradas: some View {
+        HStack(spacing: Estilo.espacioControl) {
+            Text(TextosZona02a.t("chat.borradas", String(almacen.borradasHacePoco.count)))
+                .font(Estilo.descripcion).foregroundStyle(Estilo.textoCuerpo)
+            Button(TextosZona02a.t("chat.borradas.recuperar")) { almacen.recuperarBorradas() }
+                .buttonStyle(.bridaSecundario)
+            Button(TextosZona02a.t("comun.cerrar")) { almacen.olvidarBorradas() }
+                .buttonStyle(EstiloBotonPlanoBrida()).foregroundStyle(Estilo.textoSecundario)
+            Spacer(minLength: 0)
+        }
+        .modifier(LineaDeColumnaChatVLM())
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("chat.borradas")
+    }
+
     private func indicador(_ texto: String) -> some View {
         HStack(spacing: Estilo.espacioControl) {
             OrbesPensamiento(activo: true)
@@ -482,309 +552,6 @@ struct VistaChatVLM: View {
             .foregroundStyle(tono == .error ? Estilo.estadoError : Estilo.estadoTrabajando)
             .fixedSize(horizontal: false, vertical: true)
             .modifier(LineaDeColumnaChatVLM())
-    }
-
-    private var historial: some View {
-        VStack(spacing: 0) {
-            HStack(alignment: .center) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(TextosZona02a.t("chat.historial.titulo")).font(Estilo.mono(17)).foregroundStyle(Estilo.textoEnfasis)
-                    Text(TextosZona02a.t("chat.historial.descripcion"))
-                        .font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario)
-                }
-                Spacer(minLength: Estilo.espacioControl)
-                Button(TextosZona02a.t("comun.importar-archivo")) { importarHistorialJSON() }
-                    .buttonStyle(.bridaSecundario)
-                    .accessibilityHint(TextosZona02a.t("chat.importar.hint"))
-                Button(TextosZona02a.t("comun.cerrar")) { almacen.mostrandoHistorial = false }
-                    .buttonStyle(.bridaSecundario)
-            }
-            .padding(.horizontal, Estilo.espacioTarjeta)
-            .padding(.vertical, Estilo.espacioControl)
-            ReglaBrida()
-            HStack(spacing: 0) {
-                panelCarpetas
-                    .frame(minWidth: 210, idealWidth: 280, maxWidth: 320)
-                Rectangle().fill(Estilo.linea).frame(width: 1)
-                panelConversaciones
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .layoutPriority(1)
-            }
-        }
-        .background(Estilo.superficie)
-        .frame(minWidth: 760, idealWidth: 1_120, maxWidth: .infinity,
-               minHeight: 540, idealHeight: 680, alignment: .topLeading)
-    }
-
-    private var panelCarpetas: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text(TextosZona02a.t("chat.carpetas")).font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario)
-                Spacer(minLength: 0)
-                Button {
-                    almacen.limpiarMensajeHistorial()
-                    almacen.nombreCarpetaEdicion = ""
-                    creandoCarpeta = true
-                } label: {
-                    IconoPixel(.crearCarpeta)
-                }
-                .buttonStyle(EstiloBotonPlanoBrida(margen: -4))
-                .foregroundStyle(Estilo.acento)
-                .accessibilityLabel(TextosZona02a.t("chat.carpeta.crear-titulo"))
-                .accessibilityHint(TextosZona02a.t("chat.crear-carpeta.hint"))
-            }
-            .padding(.horizontal, Estilo.espacioControl)
-            .padding(.vertical, 12)
-            ScrollView {
-                VStack(spacing: 2) {
-                    filaCarpeta(TextosZona02a.t("chat.carpeta.todas"), recuento: almacen.conversaciones.count, filtro: .todas)
-                    filaCarpeta(TextosZona02a.t("chat.carpeta.sin-carpeta"), recuento: almacen.conversaciones.filter { $0.carpetaID == nil }.count,
-                                filtro: .sinCarpeta, destinoDrop: nil, admiteArrastre: true)
-                    ForEach(almacen.carpetas) { carpeta in
-                        filaCarpeta(carpeta.nombre,
-                                    recuento: almacen.conversaciones.filter { $0.carpetaID == carpeta.id }.count,
-                                    filtro: .carpeta(carpeta.id), destinoDrop: carpeta.id, admiteArrastre: true,
-                                    carpeta: carpeta)
-                    }
-                }
-                .padding(.horizontal, 8)
-                .padding(.bottom, 10)
-            }
-            .barrasBrida()
-            Spacer(minLength: 0)
-            Text(TextosZona02a.t("zona02a.chatvlmvistachatvlmswift.003"))
-                .font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(Estilo.espacioControl)
-        }
-        .frame(maxHeight: .infinity, alignment: .topLeading)
-    }
-
-    private func filaCarpeta(_ titulo: String,
-                             recuento: Int,
-                             filtro: FiltroCarpetaConversacionesVLM,
-                             destinoDrop: UUID? = nil,
-                             admiteArrastre: Bool = false,
-                             carpeta: CarpetaConversacionesVLM? = nil) -> some View {
-        let seleccionada = almacen.filtroCarpeta == filtro
-        return HStack(spacing: 4) {
-            Button { almacen.filtroCarpeta = filtro } label: {
-                HStack(spacing: 8) {
-                    Text(titulo).font(Estilo.cuerpo).lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Spacer(minLength: 2)
-                    Text("\(recuento)").font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario)
-                }
-                .foregroundStyle(seleccionada ? Estilo.textoEnfasis : Estilo.texto)
-                .padding(.horizontal, 9)
-                .frame(minHeight: 34)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .fondoDeFila(seleccionada)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(EstiloBotonPlanoBrida())
-            .accessibilityLabel(TextosZona02a.t("chat.carpeta.accesible", titulo, String(recuento)))
-            if let carpeta {
-                MenuAccionesBrida(TextosZona02a.t("chat.carpeta.acciones"), acciones: [
-                    AccionMenuBrida(titulo: TextosZona02a.t("chat.menu.exportar-markdown")) {
-                        exportarCarpeta(carpeta, formato: .markdown)
-                    },
-                    AccionMenuBrida(titulo: TextosZona02a.t("chat.menu.exportar-archivo")) {
-                        exportarCarpeta(carpeta, formato: .json)
-                    },
-                    AccionMenuBrida(titulo: TextosZona02a.t("chat.carpeta.renombrar")) {
-                        almacen.pedirRenombradoCarpeta(carpeta.id)
-                    },
-                    AccionMenuBrida(titulo: TextosZona02a.t("chat.borrar-carpeta.titulo"), destructiva: true) {
-                        almacen.pedirBorradoCarpeta(carpeta.id)
-                    },
-                ], estiloIconoFila: true, identificadorCaptura: "historial-carpeta")
-                .accessibilityLabel(TextosZona02a.t("chat.carpeta.acciones.accesible", carpeta.nombre))
-            }
-        }
-        .dropDestination(for: String.self) { elementos, _ in
-            guard admiteArrastre,
-                  let valor = elementos.first,
-                  let id = UUID(uuidString: valor),
-                  almacen.conversaciones.contains(where: { $0.id == id }) else { return false }
-            almacen.moverConversacion(id: id, a: destinoDrop)
-            return true
-        }
-    }
-
-    private var panelConversaciones: some View {
-        VStack(alignment: .leading, spacing: Estilo.espacioControl) {
-            VStack(alignment: .leading, spacing: Estilo.espacioControl) {
-                HStack(spacing: Estilo.espacioControl) {
-                    CampoBusquedaBrida(texto: $almacen.busquedaConversaciones,
-                                       indicacion: TextosZona02a.t("chat.buscar.indicacion"),
-                                       etiquetaAccesibleCampo: TextosZona02a.t("chat.buscar.accesible"))
-                        .onChange(of: almacen.busquedaConversaciones) { _, _ in
-                            almacen.cambiarConsultaHistorial()
-                        }
-                    MenuAccionesBrida(TextosZona02a.t("chat.exportar-seleccion"), acciones: [
-                        AccionMenuBrida(titulo: TextosZona02a.t("chat.menu.como-markdown")) { exportarFiltroActual(formato: .markdown) },
-                        AccionMenuBrida(titulo: TextosZona02a.t("chat.menu.como-archivo")) { exportarFiltroActual(formato: .json) },
-                    ])
-                    .disabled(almacen.conversacionesFiltradas.isEmpty)
-                    .accessibilityLabel(TextosZona02a.t("chat.exportar.accesible"))
-                }
-                HStack {
-                    Button(TextosZona02a.t("chat.buscar-significado")) {
-                        Task { @MainActor in
-                            await almacen.buscarConversacionesPorSignificado()
-                        }
-                    }
-                    .buttonStyle(.bridaSecundario)
-                    .disabled(almacen.busquedaConversaciones.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                              || almacen.buscandoPorSignificado)
-                    .accessibilityLabel(TextosZona02a.t("chat.buscar-significado"))
-                    .accessibilityHint(TextosZona02a.t("chat.buscar-significado.hint"))
-                    Spacer(minLength: 0)
-                }
-            }
-            .padding(.horizontal, Estilo.espacioTarjeta)
-            .padding(.top, Estilo.espacioTarjeta)
-            if almacen.busquedaPorSignificadoNoDisponible {
-                Text(TextosZona02a.t("chat.significado.no-disponible"))
-                    .font(Estilo.ayuda).foregroundStyle(Estilo.estadoTrabajando)
-                    .padding(.horizontal, Estilo.espacioTarjeta)
-                    .accessibilityLabel(TextosZona02a.t("chat.significado.no-disponible.accesible"))
-            }
-            if let error = almacen.mensajeHistorial {
-                HStack(alignment: .top, spacing: Estilo.espacioControl) {
-                    Text(error).font(Estilo.ayuda).foregroundStyle(Estilo.estadoError)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Spacer(minLength: 0)
-                    Button(TextosZona02a.t("comun.cerrar")) { almacen.limpiarMensajeHistorial() }
-                        .buttonStyle(EstiloBotonPlanoBrida(margen: -2))
-                        .foregroundStyle(Estilo.textoSecundario)
-                }
-                .padding(.horizontal, Estilo.espacioTarjeta)
-                .accessibilityElement(children: .contain)
-            }
-            AvisoExportacionHistorial(texto: $avisoExportacionHistorial, esError: $errorAvisoHistorial)
-            ContenidoConversacionesHistorial(
-                almacen: almacen,
-                filaConversacion: { filaConversacion($0) },
-                estadoVacio: { estadoVacioHistorial }
-            )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-    }
-
-    @ViewBuilder
-    private var estadoVacioHistorial: some View {
-        if almacen.busquedaPorSignificadoActiva && !almacen.busquedaPorSignificadoNoDisponible {
-            estadoHistorial(TextosZona02a.t("chat.historial.coincidencias-titulo"), detalle: TextosZona02a.t("chat.historial.sin-significado"))
-        } else if !almacen.busquedaConversaciones.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            estadoHistorial(TextosZona02a.t("chat.historial.coincidencias-titulo"), detalle: TextosZona02a.t("chat.historial.prueba"))
-        } else if !almacen.conversaciones.isEmpty {
-            estadoHistorial(TextosZona02a.t("chat.historial.carpeta-vacia-titulo"), detalle: TextosZona02a.t("chat.historial.carpeta-vacia-detalle"))
-        } else if let error = almacen.mensajeHistorial {
-            estadoHistorial(TextosZona02a.t("chat.historial.error-cargar"), detalle: error)
-        } else {
-            estadoHistorial(TextosZona02a.t("chat.historial.vacio-titulo"), detalle: TextosZona02a.t("chat.historial.vacio-detalle"))
-        }
-    }
-
-    private func estadoHistorial(_ titulo: String, detalle: String) -> some View {
-        VStack(alignment: .leading, spacing: Estilo.espacioControl) {
-            Text(titulo).font(Estilo.mono(14)).foregroundStyle(Estilo.textoEnfasis)
-            Text(detalle).font(Estilo.ayuda).foregroundStyle(Estilo.textoSecundario)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-        .padding(Estilo.espacioTarjeta)
-    }
-
-    private func filaConversacion(_ item: ConversacionVLM) -> some View {
-        let visibles = item.mensajes.filter(\.visibleEnChat)
-        let harness = HarnessChat.titulo(item.harness.flatMap(HarnessChat.init(rawValue:)))
-        return HStack(alignment: .top, spacing: Estilo.espacioControl) {
-            Button {
-                almacen.abrir(item.id)
-                almacen.mostrandoHistorial = false
-            } label: {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 7) {
-                        Text(item.titulo).font(Estilo.mono(13)).foregroundStyle(Estilo.textoEnfasis).lineLimit(1)
-                        if item.fijada {
-                            Text(TextosZona02a.t("chat.fijada")).font(Estilo.procedencia).foregroundStyle(Estilo.estadoActivo)
-                                .accessibilityLabel(TextosZona02a.t("chat.fijada.accesible"))
-                        }
-                        ForEach(item.etiquetas, id: \.self) { etiqueta in
-                            Text(etiqueta)
-                                .font(Estilo.etiqueta)
-                                .foregroundStyle(Estilo.textoEnfasis)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(Estilo.relleno, in: Estilo.forma(.panel))
-                                .overlay { Estilo.forma(.panel).strokeBorder(Estilo.linea, lineWidth: 1) }
-                                .accessibilityLabel(TextosZona02a.t("chat.etiqueta.accesible", etiqueta))
-                        }
-                    }
-                    Text(TextosZona02a.t("chat.conversacion.resumen", FormatoNumeros.fechaAbreviada(item.actualizada), NombreModelo.presentable(item.modelo), harness, String(visibles.count)))
-                        .font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario).lineLimit(1)
-                    Text(fragmento(item, mensajes: visibles))
-                        .font(Estilo.cuerpo).foregroundStyle(Estilo.texto).lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(EstiloBotonPlanoBrida(margen: -2))
-            .draggable(item.id.uuidString)
-            .accessibilityLabel(TextosZona02a.t("chat.abrir.accesible", item.titulo))
-            BotonFichaUniversal(
-                entidad: IdFichaUniversal(tipo: .chat, referencia: item.id.uuidString, titulo: item.titulo),
-                compacto: true)
-            MenuAccionesBrida(TextosZona02a.t("chat.conversacion.acciones"), acciones: accionesConversacion(item),
-                              estiloIconoFila: true,
-                              alinearMenuDerecha: true,
-                              identificadorCaptura: "historial-conversacion")
-            .accessibilityLabel(TextosZona02a.t("chat.carpeta.acciones.accesible", item.titulo))
-        }
-        .padding(.vertical, 11)
-        .overlay(alignment: .bottom) { Rectangle().fill(Estilo.linea).frame(height: 1) }
-    }
-
-    private func fragmento(_ conversacion: ConversacionVLM, mensajes: [MensajeConversacionVLM]) -> String {
-        if let ultimoTexto = mensajes.reversed().first(where: { !$0.texto.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })?.texto {
-            let limpio = ultimoTexto.split(whereSeparator: \.isWhitespace).joined(separator: " ")
-            return limpio.count > 160 ? String(limpio.prefix(159)) + "…" : limpio
-        }
-        let imagenes = mensajes.flatMap(\.imagenes).map(\.nombre).filter { !$0.isEmpty }
-        return imagenes.isEmpty ? TextosZona02a.t("chat.sin-mensajes") : TextosZona02a.t("chat.imagenes.lista", imagenes.joined(separator: ", "))
-    }
-
-    private func accionesConversacion(_ item: ConversacionVLM) -> [AccionMenuBrida] {
-        var acciones = [
-            AccionMenuBrida(titulo: item.fijada ? TextosZona02a.t("chat.desfijar") : TextosZona02a.t("chat.fijar")) {
-                almacen.alternarFijacion(item.id)
-            },
-            AccionMenuBrida(titulo: TextosZona02a.t("chat.renombrar")) { almacen.pedirRenombrado(item.id) },
-            AccionMenuBrida(titulo: TextosZona02a.t("chat.mover.sin-carpeta"), habilitada: item.carpetaID != nil) {
-                almacen.moverConversacion(id: item.id, a: nil)
-            },
-        ]
-        acciones.append(contentsOf: almacen.carpetas.map { carpeta in
-            AccionMenuBrida(titulo: TextosZona02a.t("chat.mover.a", carpeta.nombre), habilitada: item.carpetaID != carpeta.id) {
-                almacen.moverConversacion(id: item.id, a: carpeta.id)
-            }
-        })
-        acciones.append(contentsOf: [
-            AccionMenuBrida(titulo: TextosZona02a.t("chat.menu.exportar-markdown")) {
-                exportarConversacion(item, formato: .markdown)
-            },
-            AccionMenuBrida(titulo: TextosZona02a.t("chat.menu.exportar-archivo")) {
-                exportarConversacion(item, formato: .json)
-            },
-            AccionMenuBrida(titulo: TextosZona02a.t("chat.borrar.titulo"), destructiva: true) {
-                almacen.conversacionParaBorrar = item.id
-            },
-        ])
-        return acciones
     }
 
     private func formularioCarpeta(titulo: String, guardar: @escaping () -> Void, cancelar: @escaping () -> Void) -> some View {
@@ -805,103 +572,6 @@ struct VistaChatVLM: View {
         }
         .padding(Estilo.espacioTarjeta)
         .frame(width: 460, alignment: .topLeading)
-    }
-
-    private enum FormatoExportacionHistorial: Equatable {
-        case markdown
-        case json
-    }
-
-    private func exportarConversacion(_ conversacion: ConversacionVLM, formato: FormatoExportacionHistorial) {
-        exportarHistorial([conversacion], carpetaNombre: nil, nombre: conversacion.titulo, formato: formato)
-    }
-
-    private func exportarCarpeta(_ carpeta: CarpetaConversacionesVLM, formato: FormatoExportacionHistorial) {
-        let conversaciones = ExportadorHistorialChatVLM.conversacionesDeCarpeta(carpeta, en: almacen.conversaciones)
-        exportarHistorial(conversaciones, carpetaNombre: carpeta.nombre, nombre: carpeta.nombre, formato: formato)
-    }
-
-    private func exportarFiltroActual(formato: FormatoExportacionHistorial) {
-        let nombre: String
-        let carpetaNombre: String?
-        switch almacen.filtroCarpeta {
-        case .todas: nombre = TextosZona02a.t("chat.exportar.nombre-historial"); carpetaNombre = nil
-        case .sinCarpeta: nombre = TextosZona02a.t("chat.exportar.nombre-sin-carpeta"); carpetaNombre = nil
-        case .carpeta(let id):
-            carpetaNombre = almacen.carpetas.first(where: { $0.id == id })?.nombre
-            nombre = carpetaNombre ?? TextosZona02a.t("chat.historial.titulo")
-        }
-        exportarHistorial(almacen.conversacionesFiltradas, carpetaNombre: carpetaNombre, nombre: nombre, formato: formato)
-    }
-
-    private func exportarHistorial(_ conversaciones: [ConversacionVLM],
-                                   carpetaNombre: String?,
-                                   nombre: String,
-                                   formato: FormatoExportacionHistorial) {
-        guard !conversaciones.isEmpty else {
-            mostrarAvisoHistorial(TextosZona02a.t("chat.exportar.sin-conversaciones"), error: true)
-            return
-        }
-        let ext = formato == .json ? "json" : "md"
-        let contenido: Data
-        do {
-            switch formato {
-            case .json: contenido = try ExportadorHistorialChatVLM.json(conversaciones: conversaciones, carpetaNombre: carpetaNombre)
-            case .markdown: contenido = Data(ExportadorHistorialChatVLM.markdown(conversaciones: conversaciones, carpetaNombre: carpetaNombre).utf8)
-            }
-        } catch {
-            mostrarAvisoHistorial(TextosZona02a.t("chat.exportar.error.preparar"), error: true)
-            return
-        }
-        let panel = NSSavePanel()
-        panel.allowedContentTypes = [UTType(filenameExtension: ext) ?? .plainText]
-        panel.nameFieldStringValue = "\(nombre).\(ext)"
-        panel.isExtensionHidden = false
-        panel.message = TextosZona02a.t("chat.exportar.panel.mensaje")
-        guard panel.runModal() == .OK, let destino = panel.url else { return }
-        do {
-            try contenido.write(to: destino, options: .atomic)
-            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: destino.path)
-            mostrarAvisoHistorial(TextosZona02a.t("chat.exportar.guardada", destino.lastPathComponent))
-        } catch {
-            mostrarAvisoHistorial(TextosZona02a.t("chat.exportar.error.guardar"), error: true)
-        }
-    }
-
-    private func importarHistorialJSON() {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.json]
-        panel.allowsMultipleSelection = false
-        panel.canChooseDirectories = false
-        panel.canChooseFiles = true
-        guard panel.runModal() == .OK, let url = panel.url else { return }
-        do {
-            let valores = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
-            guard valores.isRegularFile == true, valores.isSymbolicLink != true,
-                  let bytes = valores.fileSize, bytes <= ExportadorHistorialChatVLM.limiteDocumento else {
-                mostrarAvisoHistorial(TextosZona02a.t("chat.importar.no-regular", FormatoNumeros.bytes(ExportadorHistorialChatVLM.limiteDocumento)), error: true)
-                return
-            }
-            let datos = try Data(contentsOf: url, options: [.mappedIfSafe])
-            guard datos.count <= ExportadorHistorialChatVLM.limiteDocumento else {
-                mostrarAvisoHistorial(TextosZona02a.t("chat.importar.limite", FormatoNumeros.bytes(ExportadorHistorialChatVLM.limiteDocumento)), error: true)
-                return
-            }
-            if almacen.importarJSON(datos) {
-                mostrarAvisoHistorial(almacen.mensajeHistorial)
-                almacen.limpiarMensajeHistorial()
-            } else {
-                mostrarAvisoHistorial(almacen.mensajeHistorial ?? TextosZona02a.t("chat.importar.error"), error: true)
-                almacen.limpiarMensajeHistorial()
-            }
-        } catch {
-            mostrarAvisoHistorial(TextosZona02a.t("chat.importar.error.leer"), error: true)
-        }
-    }
-
-    private func mostrarAvisoHistorial(_ texto: String?, error: Bool = false) {
-        avisoExportacionHistorial = texto
-        errorAvisoHistorial = error
     }
 
     private var renombrar: some View {
@@ -1018,6 +688,8 @@ struct HojaBibliotecaPrompts: View {
     @State private var nombrePreset = ""
     @State private var instruccionPreset = ""
     @State private var ajustesPreset = AjustesConversacionChatVLM.predeterminados
+    /// La que se está cambiando; sin ella, los campos guardan una nueva.
+    @State private var editando: PresetChatVLM?
     /// Prompt cuya eliminación espera confirmación en su fila.
     @State private var presetAEliminar: UUID?
 
@@ -1045,6 +717,7 @@ struct HojaBibliotecaPrompts: View {
                                         .foregroundStyle(Estilo.estadoError)
                                     Button(TextosZona02a.t("comun.confirmar")) {
                                         almacen.borrarPresetChat(preset.id)
+                                        if editando?.id == preset.id { vaciar() }
                                         presetAEliminar = nil
                                     }
                                     .buttonStyle(.bridaSecundario)
@@ -1052,6 +725,9 @@ struct HojaBibliotecaPrompts: View {
                                     Button(TextosZona02a.t("comun.cancelar")) { presetAEliminar = nil }
                                         .buttonStyle(.bridaSecundario)
                                 } else {
+                                    Button(TextosZona02a.t("chat.editar")) { editar(preset) }
+                                        .buttonStyle(.bridaSecundario)
+                                        .accessibilityLabel(TextosZona02a.t("chat.prompt.editar.accesible", preset.nombre))
                                     Button(TextosZona02a.t("comun.eliminar")) { presetAEliminar = preset.id }
                                         .buttonStyle(.bridaSecundario)
                                         .accessibilityLabel(TextosZona02a.t("chat.prompt.eliminar.accesible", preset.nombre))
@@ -1066,22 +742,21 @@ struct HojaBibliotecaPrompts: View {
                 .frame(maxHeight: 260)
             }
             ReglaBrida()
-            Text(TextosZona02a.t("chat.biblioteca.guardar-titulo")).font(Estilo.encabezado)
+            Text(TextosZona02a.t(editando == nil ? "chat.biblioteca.guardar-titulo" : "chat.biblioteca.editar-titulo")).font(Estilo.encabezado)
             CampoTextoBrida(TextosZona02a.t("chat.biblioteca.campo.nombre"), texto: $nombrePreset)
                 .accessibilityLabel(TextosZona02a.t("chat.biblioteca.campo.nombre.accesible"))
             CampoPromptBrida(indicacion: TextosZona02a.t("chat.biblioteca.campo.instruccion"),
                              texto: $instruccionPreset, lineas: 2...5)
                 .accessibilityLabel(TextosZona02a.t("chat.biblioteca.campo.instruccion.accesible"))
-            Button(TextosZona02a.t("chat.biblioteca.guardar")) {
-                if almacen.guardarPresetChat(nombre: nombrePreset, instruccion: instruccionPreset,
-                                             ajustes: ajustesPreset) {
-                    nombrePreset = ""
-                    instruccionPreset = ""
+            HStack(spacing: Estilo.espacioControl) {
+                Button(TextosZona02a.t(editando == nil ? "chat.biblioteca.guardar" : "chat.biblioteca.guardar-cambios"), action: guardar)
+                    .buttonStyle(.bridaPrimario)
+                    .disabled(nombrePreset.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                              || instruccionPreset.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                if editando != nil {
+                    Button(TextosZona02a.t("comun.cancelar"), action: vaciar).buttonStyle(.bridaSecundario)
                 }
             }
-            .buttonStyle(.bridaPrimario)
-            .disabled(nombrePreset.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                      || instruccionPreset.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             if let error = almacen.errorBibliotecaPrompts {
                 Text(error).font(Estilo.ayuda).foregroundStyle(Estilo.estadoError)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1096,66 +771,31 @@ struct HojaBibliotecaPrompts: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .onAppear { ajustesPreset = almacen.ajustesChatActuales }
     }
-}
 
-/// Resultado de exportar o importar. Recibe enlaces porque el estado es de la vista que abre
-/// la hoja, y la hoja solo se entera de sus cambios si los lee una vista suya.
-struct AvisoExportacionHistorial: View {
-    @Binding var texto: String?
-    @Binding var esError: Bool
-
-    var body: some View {
-        if let aviso = texto {
-            HStack(spacing: Estilo.espacioControl) {
-                Text(aviso).font(Estilo.ayuda)
-                    .foregroundStyle(esError ? Estilo.estadoError : Estilo.estadoActivo)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-                Button(TextosZona02a.t("comun.cerrar")) { texto = nil }
-                    .buttonStyle(EstiloBotonPlanoBrida(margen: -2)).foregroundStyle(Estilo.textoSecundario)
-            }
-            .padding(.horizontal, Estilo.espacioTarjeta)
-            .accessibilityElement(children: .contain)
-        }
+    private func editar(_ preset: PresetChatVLM) {
+        almacen.limpiarErrorBibliotecaPrompts()
+        presetAEliminar = nil
+        editando = preset
+        nombrePreset = preset.nombre
+        instruccionPreset = preset.instruccion
     }
-}
 
-/// Mantiene la lectura del almacén dentro de un `body` propio al presentarse
-/// dentro de la capa `AnyView` de `.hojaBrida`.
-private struct ContenidoConversacionesHistorial<Fila: View, EstadoVacio: View>: View {
-    @Bindable var almacen: AlmacenChatVLM
-    let filaConversacion: (ConversacionVLM) -> Fila
-    let estadoVacio: () -> EstadoVacio
+    private func vaciar() {
+        almacen.limpiarErrorBibliotecaPrompts()
+        editando = nil
+        nombrePreset = ""
+        instruccionPreset = ""
+    }
 
-    @ViewBuilder
-    var body: some View {
-        if almacen.buscandoPorSignificado {
-            VStack(spacing: Estilo.espacioControl) {
-                OrbesPensamiento(activo: true)
-                Text(TextosZona02a.t("chat.buscando-significado")).font(Estilo.ayuda).foregroundStyle(Estilo.textoSecundario)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .accessibilityElement(children: .combine)
-        } else if almacen.estado == .cargando {
-            VStack(spacing: Estilo.espacioControl) {
-                OrbesPensamiento(activo: true)
-                Text(TextosZona02a.t("chat.cargando-historial")).font(Estilo.ayuda).foregroundStyle(Estilo.textoSecundario)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .accessibilityElement(children: .combine)
-        } else if almacen.conversacionesFiltradas.isEmpty {
-            estadoVacio()
+    /// Al editar se conservan su identidad y sus ajustes.
+    private func guardar() {
+        let hecho = if let editando {
+            almacen.biblioteca.cambiar(PresetChatVLM(id: editando.id, nombre: nombrePreset, instruccion: instruccionPreset,
+                                                     ajustes: editando.ajustes))
         } else {
-            ScrollView {
-                LazyVStack(spacing: 0) {
-                    ForEach(almacen.conversacionesFiltradas) { item in
-                        filaConversacion(item)
-                    }
-                }
-                .padding(.horizontal, Estilo.espacioTarjeta)
-            }
-            .barrasBrida()
+            almacen.guardarPresetChat(nombre: nombrePreset, instruccion: instruccionPreset, ajustes: ajustesPreset)
         }
+        if hecho { vaciar() }
     }
 }
 
@@ -1176,8 +816,8 @@ struct PanelAjustesChatVLM: View {
         self.alCerrar = alCerrar
         self.alAbrirMemoria = alAbrirMemoria
         _borrador = State(initialValue: almacen.ajustesChatActuales)
-        _personaElegida = State(initialValue: almacen.conversacionActiva?.personaID)
-        _memoriaActiva = State(initialValue: almacen.conversacionActiva?.memoriaActiva ?? false)
+        _personaElegida = State(initialValue: almacen.personaActual)
+        _memoriaActiva = State(initialValue: almacen.memoriaActual)
     }
 
     private var opcionesPersona: [(valor: UUID?, titulo: String)] {
@@ -1187,20 +827,18 @@ struct PanelAjustesChatVLM: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Estilo.espacioControl) {
-            if almacen.conversacionActiva != nil {
-                Text(TextosZona02a.t("chat.ajustes.persona-memoria")).font(Estilo.etiqueta).foregroundStyle(Estilo.textoEnfasis)
-                MenuBrida(TextosZona02a.t("chat.ajustes.persona"), opciones: opcionesPersona, seleccion: $personaElegida)
-                    .onChange(of: personaElegida) { _, nuevo in
-                        if !almacen.aplicarPersona(nuevo, modelosDisponibles: almacen.modelosValidos()) {
-                            personaElegida = almacen.conversacionActiva?.personaID
-                        }
+            Text(TextosZona02a.t("chat.ajustes.persona-memoria")).font(Estilo.etiqueta).foregroundStyle(Estilo.textoEnfasis)
+            MenuBrida(TextosZona02a.t("chat.ajustes.persona"), opciones: opcionesPersona, seleccion: $personaElegida)
+                .onChange(of: personaElegida) { _, nuevo in
+                    if !almacen.aplicarPersona(nuevo, modelosDisponibles: almacen.modelosValidos()) {
+                        personaElegida = almacen.personaActual
                     }
-                InterruptorBrida(TextosZona02a.t("chat.ajustes.usar-memoria"), activo: $memoriaActiva)
-                    .onChange(of: memoriaActiva) { _, nuevo in almacen.actualizarMemoriaActiva(nuevo) }
-                Button(TextosZona02a.t("chat.ajustes.memoria-personas")) { alAbrirMemoria() }
-                    .buttonStyle(.bridaSecundario)
-                ReglaBrida()
-            }
+                }
+            InterruptorBrida(TextosZona02a.t("chat.ajustes.usar-memoria"), activo: $memoriaActiva)
+                .onChange(of: memoriaActiva) { _, nuevo in almacen.actualizarMemoriaActiva(nuevo) }
+            Button(TextosZona02a.t("chat.ajustes.memoria-personas")) { alAbrirMemoria() }
+                .buttonStyle(.bridaSecundario)
+            ReglaBrida()
             Text(TextosZona02a.t("chat.ajustes.instrucciones-sistema")).font(Estilo.etiqueta).foregroundStyle(Estilo.textoEnfasis)
             CampoPromptBrida(indicacion: TextosZona02a.t("chat.ajustes.instrucciones-chat"),
                              texto: $borrador.systemPrompt, lineas: 2...5)

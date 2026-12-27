@@ -154,7 +154,7 @@ struct PlanRepartoVista: View {
         VStack(alignment: .leading, spacing: Estilo.espacioControl) {
             Text(TextosTareas.t("reparto.pensando", NombreCorto.de(modelos.nombre(reparto.modelo)))).font(Estilo.cuerpo).foregroundStyle(Estilo.texto)
                 .fixedSize(horizontal: false, vertical: true)
-            EstadoCargando(seccion: TextosTareas.t("reparto.titulo"), forma: .lineas)
+            EstadoCargando(seccion: TextosTareas.t("reparto.cargando"), forma: .lineas)
         }
     }
 

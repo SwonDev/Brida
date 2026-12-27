@@ -2,7 +2,7 @@
 
 import AVFoundation
 
-/// Un Mac mini, un Mac Studio o un Mac Pro no traen micrófono. Se mira antes de pedir permiso y de cargar la voz.
+/// Un Mac mini o un Mac Pro no traen micrófono. Se mira antes de pedir permiso y de cargar la voz.
 enum MicrofonoDelMac {
     static var hay: Bool { AVCaptureDevice.default(for: .audio) != nil }
 

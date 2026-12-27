@@ -2,6 +2,7 @@
 //  AdjuntosChatTests.swift — de punta a punta: cada adjunto llega al modelo o se explica por qué no.
 //
 
+import ArbolPulsable
 import CoreGraphics
 import Foundation
 import GestorModelosCore
@@ -125,7 +126,8 @@ struct AdjuntosChatTests {
         #expect(almacen.conversacionActiva?.mensajes.first?.imagenes.count == 2)
     }
 
-    @Test("Un modelo sin visión recibe el texto que se lee en la imagen")
+    @Test("Un modelo sin visión recibe el texto que se lee en la imagen",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func modeloSinVisionRecibeTextoDeLaImagen() async throws {
         let carpeta = try carpetaTemporal("sin-vision")
         defer { try? FileManager.default.removeItem(at: carpeta) }
@@ -144,7 +146,8 @@ struct AdjuntosChatTests {
         #expect(almacen.conversacionActiva?.mensajes.last?.texto.contains("4242") == true)
     }
 
-    @Test("Un modelo sin visión no envía una imagen sin texto: lo dice, conserva el cuadro y no registra el mensaje")
+    @Test("Un modelo sin visión no envía una imagen sin texto: lo dice, conserva el cuadro y no registra el mensaje",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func modeloSinVisionNoEnviaImagenSinTexto() async throws {
         let carpeta = try carpetaTemporal("sin-texto")
         defer { try? FileManager.default.removeItem(at: carpeta) }

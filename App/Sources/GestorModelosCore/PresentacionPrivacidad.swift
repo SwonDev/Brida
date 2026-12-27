@@ -48,10 +48,10 @@ public enum PresentacionPrivacidad {
                                proposito: TextosZona02e.t("core.presentacion-privacidad.galeria-fichas-muestras-planes-descarga")),
             ContactoPrivacidad(id: "x", nombre: "X",
                                proposito: TextosZona02e.t("core.presentacion-privacidad.novedades-motores-comprobacion-versiones")),
-            ContactoPrivacidad(id: "exa", nombre: "Exa",
+            ContactoPrivacidad(id: "exa", nombre: "DuckDuckGo, Exa, Parallel, Wikipedia, GitHub, Hacker News, Stack Overflow, arXiv",
                                proposito: TextosBrida.texto(
                                    "privacidad.exa",
-                                   respaldo: "El texto de tu pregunta, solo con la búsqueda en Internet del chat encendida")),
+                                   respaldo: "El texto de tu pregunta, solo con la búsqueda en Internet del chat encendida: a DuckDuckGo o, si no contesta, a los siguientes, y a las fuentes del tema del que trate. Si cuentan poco, se abren las primeras páginas encontradas")),
         ]
     }
 }

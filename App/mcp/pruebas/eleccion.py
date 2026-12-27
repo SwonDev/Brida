@@ -46,10 +46,10 @@ from .peticiones_idiomas import casos_en
 # Abrir un área o dos, un par de consultas y la acción caben de sobra; más vueltas son dar palos de ciego.
 MAX_PASOS = 8
 # Son acciones porque lanzan un trabajo, pero no cambian nada de la persona: cuentan como consultar. Buscar modelos
-# nuevos lo hace ya Brida sola cada media hora, y repetirlo da lo mismo. Buscar en Internet espera a que la persona
+# nuevos lo hace ya Brida sola cada media hora, y repetirlo da lo mismo. Buscar o leer en Internet espera a que la persona
 # lea lo que se va a enviar.
 SOLO_MIRAN = frozenset({"archivo_identificar", "componentes_comprobar", "modelo_verificar", "modelos_sincronizar",
-                        "duplicados_comprobar", "internet_buscar"})
+                        "duplicados_comprobar", "internet_buscar", "internet_leer"})
 # Lo que hace falta antes de algunas acciones: saber lo que se oye en la grabación cuya voz se copia, tener a la
 # vista la sección cuya lista se cambia o abrir la sesión de la app que se maneja. Actualizar los motores uno a uno no
 # hace daño, pero tampoco llega si no se actualizan todos.

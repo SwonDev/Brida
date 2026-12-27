@@ -504,7 +504,7 @@ struct InfraestructuraIdiomasTests {
         let registro = RegistroIdiomaActivo()
         registro.poner(idioma)
         RegistroIdiomaActivo.$compartido.withValue(registro) {
-            for clave in ["quitar-accesible", "confirmar-quitar", "abrir-publicacion", "ficha"] {
+            for clave in ["abrir-publicacion", "ficha"] {
                 let frase = ModeloX.frase(clave, autor: "i") { "@\($0)" }
                 #expect(!frase.contains("@i") && !frase.contains("sin-autor."), "\(clave)")
                 #expect(ModeloX.frase(clave, autor: "ana") { "@\($0)" } == "@ana")

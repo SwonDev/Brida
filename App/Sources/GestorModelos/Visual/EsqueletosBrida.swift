@@ -112,7 +112,7 @@ enum PulsoEsqueleto {
     static let opacidadAlta = 1.0
     static let opacidadBaja = 0.6
     /// Duración de cada sentido: cuatro veces el token «entrada», lenta y suave.
-    static let semiciclo = MovimientoBrida.Token.entrada.duracion * 4
+    static var semiciclo: Double { MovimientoBrida.Token.entrada.duracion * 4 }
 
     /// Solo late mientras carga y si el usuario no pidió menos movimiento.
     static func late(activo: Bool, reducirMovimiento: Bool) -> Bool { activo && !reducirMovimiento }

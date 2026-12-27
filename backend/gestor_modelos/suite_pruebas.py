@@ -223,15 +223,32 @@ MODULOS_CON_BIBLIOTECA = frozenset({
 })
 
 
+# Lo que el Mac de las pruebas tiene libre como mínimo: si solo se fijara la memoria total, en un Mac con poca libre los
+# planes que caben de sobra en uno de 128 GB dirían que no caben.
+LIBRE_MINIMA = 64 * 1024**3
+ORDENES_DEL_EQUIPO = {
+    "sysctl": '#!/bin/sh\n[ "$*" != "-n hw.memsize" ] || { echo "$GESTOR_PRUEBA_RAM"; exit; }\nexec /usr/sbin/sysctl "$@"\n',
+    "vm_stat": f"""#!/bin/sh
+[ $# -eq 0 ] || exec /usr/bin/vm_stat "$@"
+/usr/bin/vm_stat | /usr/bin/awk '
+    /page size of/ {{ for (i = 1; i < NF; i++) if ($i == "of") minimo = int({LIBRE_MINIMA} / $(i + 1)) }}
+    /^Pages free:/ && $3 + 0 < minimo {{ printf "Pages free: %d.\\n", minimo; next }}
+    {{ print }}'
+""",
+}
+
+
 def equipo_fijo(hook_dir: str) -> str:
-    """Carpeta con el `sysctl` que da la memoria fijada a lo que la pregunta por el PATH; lo demás lo contesta el de macOS."""
+    """Carpeta con el `sysctl` y el `vm_stat` del Mac de las pruebas, para lo que los busca por el PATH: la memoria fijada
+    y sitio libre en ella. Lo demás lo contestan los de macOS."""
     carpeta = os.path.join(hook_dir, "bin")
-    orden = os.path.join(carpeta, "sysctl")
-    if not os.path.exists(orden):
-        os.makedirs(carpeta, exist_ok=True)
-        with open(orden, "w", encoding="utf-8") as f:
-            f.write('#!/bin/sh\n[ "$*" != "-n hw.memsize" ] || { echo "$GESTOR_PRUEBA_RAM"; exit; }\nexec /usr/sbin/sysctl "$@"\n')
-        os.chmod(orden, 0o755)
+    os.makedirs(carpeta, exist_ok=True)
+    for nombre, guion in ORDENES_DEL_EQUIPO.items():
+        orden = os.path.join(carpeta, nombre)
+        if not os.path.exists(orden):
+            with open(orden, "w", encoding="utf-8") as f:
+                f.write(guion)
+            os.chmod(orden, 0o755)
     return carpeta
 
 

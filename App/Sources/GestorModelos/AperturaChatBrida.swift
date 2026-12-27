@@ -14,7 +14,7 @@ enum AperturaChatBrida {
         let store = almacen ?? AlmacenChatVLM.paraEsteMac()
         Task { @MainActor in
             await store.cargar()
-            store.abrir(id, mantenerModeloActivo: true)
+            store.abrir(id)
         }
     }
 }

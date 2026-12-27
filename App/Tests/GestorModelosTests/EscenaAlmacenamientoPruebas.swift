@@ -19,12 +19,18 @@ struct DetectorVolumenesSimulado: DetectorVolumenes {
 
 /// La base del temporal propio de la prueba: `BRIDA_TMP`, o `TMPDIR`, o el temporal del proceso.
 /// Sólo se aceptan rutas absolutas; las relativas se descartan para no depender del cwd.
-private func baseTemporal() -> URL {
+/// Tampoco una de `/Volumes`: si el repositorio está en un disco externo, los discos simulados de la prueba no lo
+/// incluyen y Brida, con razón, lo daría por desconectado.
+func baseTemporal() -> URL {
     for clave in ["BRIDA_TMP", "TMPDIR"] {
         if let texto = ProcessInfo.processInfo.environment[clave], !texto.isEmpty {
             let url = URL(fileURLWithPath: texto, isDirectory: true).standardizedFileURL
-            if url.path.hasPrefix("/") { return url }
+            if url.path.hasPrefix("/"), !url.path.hasPrefix("/Volumes/") { return url }
         }
+    }
+    var ruta = [CChar](repeating: 0, count: Int(PATH_MAX))
+    if confstr(_CS_DARWIN_USER_TEMP_DIR, &ruta, ruta.count) > 0 {
+        return URL(fileURLWithPath: String(cString: ruta), isDirectory: true).standardizedFileURL
     }
     return FileManager.default.temporaryDirectory.standardizedFileURL
 }

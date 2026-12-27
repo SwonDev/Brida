@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Marcadores</title>
+<!-- Maquetación de X desde diciembre de 2026: sin data-testid ni <time>. Textos y cuentas inventados. -->
+<style>article { display: block; min-height: 500px }</style>
+<!-- Un botón de la página que no es de ninguna publicación: leer no lo puede pulsar. -->
+<button onclick="window.pulsado = true">Seguir</button>
+<main id="lista">
+  <article>
+    <div id="p2005000000000000001-author"><a href="/una">Nombre</a> <a href="/una">@una</a></div>
+    <a id="p2005000000000000001-time" href="/una/status/2005000000000000001">2 h</a>
+    <div lang="es"><div id="p2005000000000000001-text" dir="auto">Con cita</div></div>
+    <article><div id="c1-author"><a href="/citada">@citada</a></div><a id="c1-time" href="/citada/status/2009000000000000009">3 h</a>
+      <div lang="es"><div id="c1-text" dir="auto">Texto de la cita</div></div></article>
+    <div role="group"><button data-engagement-action="reply">1</button><button data-engagement-action="like">2</button></div>
+  </article>
+  <article>
+    <div id="p2005000000000000002-author"><a href="/dos">Nombre</a> <a href="/dos">@dos</a></div>
+    <a id="p2005000000000000002-time" href="/dos/status/2005000000000000002">2 h</a>
+    <div lang="es"><div id="p2005000000000000002-text" dir="auto">Principio</div><button onclick="document.getElementById('p2005000000000000002-text').innerHTML += ' y final: <a href=&quot;https://t.co/aaa&quot; title=&quot;https://huggingface.co/org-prueba/modelo-prueba&quot;>huggingface.co/org-pru…</a>'; this.remove()">Mostrar más</button></div>
+    <a href="https://t.co/aaa"><img src="https://pbs.twimg.com/card_img/1/tarjeta.jpg"></a>
+    <div role="group"><button data-engagement-action="reply">1</button><button data-engagement-action="like">2</button></div>
+  </article>
+  <article>
+    <div id="p2005000000000000003-author"><a href="/tres">Nombre</a> <a href="/tres">@tres</a></div>
+    <a id="p2005000000000000003-time" href="/tres/status/2005000000000000003">2 h</a>
+    <div lang="es"><div id="p2005000000000000003-text" dir="auto">Con vídeo</div></div>
+    <div role="group"><button>Reproducir</button></div><video poster="https://pbs.twimg.com/ext_tw_video_thumb/1/pu/img/v.jpg"></video>
+    <div role="group"><button data-engagement-action="reply">1</button><button data-engagement-action="like">2</button></div>
+  </article>
+</main>
+<template id="mas">
+  <article>
+    <div id="p2005000000000000004-author"><a href="/cuatro">Nombre</a> <a href="/cuatro">@cuatro</a></div>
+    <a id="p2005000000000000004-time" href="/cuatro/status/2005000000000000004">2 h</a>
+    <div><div id="p2005000000000000004-text" dir="auto">Llega al bajar</div></div>
+    <div role="group"><button data-engagement-action="reply">1</button><button data-engagement-action="like">2</button></div>
+  </article>
+</template>
+<script>
+  // Como X: lo siguiente se trae al bajar.
+  addEventListener("scroll", function () {
+    const mas = document.getElementById("mas");
+    if (mas) { document.getElementById("lista").append(mas.content); mas.remove(); }
+  });
+</script>
+</html>

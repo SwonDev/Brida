@@ -292,16 +292,21 @@ def _fallo_guardado() -> str | None:
     return motores_prueba._fallo(MOTOR).get("version")
 
 
-def _anotar_fallo(version: str | None) -> None:
+def _anotar_fallo(version: str | None, motivo: str = "") -> None:
     from . import motores_prueba
-    motores_prueba.anotar_estado(MOTOR, fallo={"version": version, "en": int(time.time())} if version else None)
+    motores_prueba.anotar_estado(MOTOR, fallo={"version": version, "en": int(time.time()), "motivo": motivo} if version else None)
+
+
+def pendiente(resultado: str) -> bool:
+    """¿Lo que devolvió `ciclo` es que la nueva espera a poder probarse?"""
+    return " lista, pendiente de prueba (" in resultado
 
 
 def anotar_vuelta(mala: str, buena: str, motivo: str) -> None:
     """Brida ha vuelto a la anterior porque la activa no funcionó con un modelo de la persona."""
     from . import motores_prueba
     motores_prueba.anotar_estado(MOTOR, instalada=buena, resultado=texto_vuelta(mala, buena, motivo),
-                                 fallo={"version": mala, "en": int(time.time())})
+                                 fallo={"version": mala, "en": int(time.time()), "motivo": motivo})
     audit("vuelta", version=mala, sigue=buena, motivo=motivo)
 
 
@@ -324,7 +329,7 @@ def recuperar(motor: str | None, encender, motivo: str = "no arrancó al encende
 
 def ciclo(forzar: bool = False, ahora: float | None = None, consultar=None, *, pedido: bool = False) -> str:
     """Una pasada: pone la última estable. Devuelve lo que se anota en el estado del motor. Con `pedido` la persona quiere
-    la versión de Brida aunque ahora use una suya."""
+    la versión de Brida aunque ahora use una suya o no se pueda probar todavía."""
     from . import procedencia
     from .almacenamiento_config import inaccesible
 
@@ -348,10 +353,12 @@ def ciclo(forzar: bool = False, ahora: float | None = None, consultar=None, *, p
     if actual and actual in instaladas():
         resultado, motivo = probar(version, actual)
         # Una que ya falló aquí no se vuelve a poner sin probarla: dejaría a la persona sin modelo en cada pasada.
-        if resultado == "fallo" or (resultado == "aplazada" and _fallo_guardado() == version):
-            if resultado == "fallo":
-                _anotar_fallo(version)
-                audit("vuelta", version=version, sigue=actual, motivo=motivo)
+        if resultado == "aplazada" and _fallo_guardado() == version and not pedido:   # no poder probarla ahora no es que falle otra vez
+            log(f"{version} lista; su prueba espera ({motivo}) y sigue {actual}")
+            return f"{version} lista, pendiente de prueba ({motivo})"[:300]
+        if resultado == "fallo":
+            _anotar_fallo(version, motivo)
+            audit("vuelta", version=version, sigue=actual, motivo=motivo)
             log(f"{version} no funciona; sigue {actual}: {motivo}")
             return texto_vuelta(version, actual, motivo)
     usar(version)
@@ -372,12 +379,14 @@ def quizas_actualizar(*, por_recargar: bool = False, ahora: float | None = None,
     """Lanza la pasada en segundo plano si toca, esté o no ocupado el Mac: no corta ninguna respuesta. También instala
     Splash en un Mac nuevo. Solo la frena lo que haya decidido la persona. `por_recargar`: un modelo que nadie usa sigue
     con otra versión, así que toca ya."""
-    from . import actualizaciones_elemento as ae, mantenedores, motores, motores_desinstalados, procedencia
+    from . import actualizaciones_elemento as ae, mantenedores, motores, motores_desinstalados, motores_prueba, procedencia
     ahora = time.time() if ahora is None else ahora
     ficha = motores.registro().get(MOTOR) or {}
     politica = lambda elemento, cat: ae._politica_de(ae._leer(), elemento, cat)  # noqa: E731
-    # Lo que anotó una Brida que lo retenía no cuenta como mirado.
-    retenido = str(mantenedores._anotado(MOTOR).get("resultado") or "").startswith(("bloqueado", "se conserva"))
+    # Lo que anotó una Brida que lo retenía no cuenta como mirado; lo que espera a poder probarse, tampoco.
+    anotado = str(mantenedores._anotado(MOTOR).get("resultado") or "")
+    por_probar = pendiente(anotado)
+    retenido = por_probar or anotado.startswith(("bloqueado", "se conserva"))
     if util.reciente(leer(INTENTO, {}).get("en"), ENTRE_INTENTOS_S, ahora):
         return False
     if (not retenido and not por_recargar and util.reciente(mantenedores.mirado(MOTOR, mantenedores.MOTORES[MOTOR].orden), CADENCIA_S, ahora)
@@ -385,6 +394,8 @@ def quizas_actualizar(*, por_recargar: bool = False, ahora: float | None = None,
             or not motores.cumple_requisitos(ficha) or procedencia.es_suya(RAIZ)):
         return False
     guardar(INTENTO, {"en": ahora})
+    if por_probar and not motores_prueba.nadie_trabajando()[0]:   # sigue sin poder probarse: ni se lanza
+        return False
     (lanzar or subprocess.Popen)(
         [rutas.orden_propia("splash-actualizar")], start_new_session=True, stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=rutas.cwd_seguro())

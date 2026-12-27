@@ -202,12 +202,15 @@ struct ArmazonTests {
         try await escena.asentar()
         escena.menu.ejecutar(.exportar)
         try await escena.asentar(2500)
+        // Con el equipo cargado, Ajustes tarda más en montarse y en bajar hasta la ficha.
+        for _ in 0..<60 where recorrido(escena.host) <= 0.9 { try await escena.asentar(300) }
         #expect(escena.estado.seccion.id == "ajustes")
         #expect(escena.estado.solicitudControlUI == nil, "Ajustes no atendió lo que pidió el menú")
         let copia = recorrido(escena.host)
         #expect(copia > 0.9, "la ficha de copias es la última: \(copia)")
         escena.menu.ejecutar(.acercarAcercaDe)
         try await escena.asentar(1500)
+        for _ in 0..<60 where recorrido(escena.host) >= copia - 0.02 { try await escena.asentar(300) }
         let acerca = recorrido(escena.host)
         #expect(acerca > 0.3 && acerca < copia - 0.02, "«Acerca de» está por encima: \(acerca)")
     }

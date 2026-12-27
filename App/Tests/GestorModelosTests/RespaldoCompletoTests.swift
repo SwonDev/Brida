@@ -24,6 +24,47 @@ private func memoriaPersonasTemporal() -> AlmacenMemoriaPersonas {
 @Suite("Copia de seguridad completa", .estadoDePruebaPropio)
 struct RespaldoCompletoTests {
 
+    @Test("Las categorías de X van en la copia, y al fusionar mandan las de aquí")
+    func categoriasX() async throws {
+        let base = FileManager.default.temporaryDirectory.appending(path: "categorias-x-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: base) }
+        let repo = RepositorioRespaldoBrida(directorioBase: base)
+        #expect(await repo.leerCategoriasX() == nil)
+        #expect(try documentoCompletoEjemplo().version == DocumentoBrida.versionCompleta)
+
+        var doc = try documentoCompletoEjemplo()
+        var ajena = CategoriaX.deSerie[0]
+        ajena.incluidas = ["1001"]
+        doc.version = DocumentoBrida.versionConCategoriasX
+        doc.categoriasX = [ajena, CategoriaX(nombre: "Motores", pistas: ["mlx"])]
+        doc.integridad = try ExportadorBrida.calcularIntegridad(de: doc)
+        let leido = try ExportadorBrida.importar(try #require(doc.codificado())).get()
+        #expect(leido.categoriasX == doc.categoriasX)
+        // Un cambio en las categorías rompe la huella.
+        var tocado = doc
+        tocado.categoriasX = [ajena]
+        #expect(throws: ErrorImportacionBrida.self) { try ExportadorBrida.importar(try #require(tocado.codificado())).get() }
+        // Quien no lleva la sección de X tampoco lleva las categorías.
+        #expect(try ExportadorBrida.construirPaquete(desde: doc, seleccion: [.ajustes], consentimientoCuentas: false).categoriasX == nil)
+
+        try await repo.restaurarCategoriasX([CategoriaX(nombre: "motores", pistas: ["vllm"]), CategoriaX(nombre: "Rust", pistas: ["rust"])], modo: .sustituir)
+        let previas = await repo.leerCategoriasX()
+        try await repo.restaurarCategoriasX(try #require(leido.categoriasX), modo: .fusionar)
+        #expect(await repo.leerCategoriasX()?.map(\.nombre) == ["motores", "Rust", "Blood"])
+        try await repo.reponerCategoriasX(previas)
+        #expect(await repo.leerCategoriasX() == previas)
+        try await repo.reponerCategoriasX(nil)
+        #expect(await repo.leerCategoriasX() == nil)
+
+        // Lo que no se entiende se guarda aparte antes de copiar; lo de otra versión no se toca.
+        try Data("nada".utf8).write(to: repo.archivoCategoriasX)
+        #expect(try await repo.apartarIlegibles([.coleccionesX], deOtraVersion: false).count == 1)
+        try Data(#"{"version":9}"#.utf8).write(to: repo.archivoCategoriasX)
+        await #expect(throws: ErrorRepositorioRespaldoBrida.otraVersion(repo.archivoCategoriasX)) {
+            _ = try await repo.apartarIlegibles([.coleccionesX], deOtraVersion: false)
+        }
+    }
+
     private func elementoXEjemplo(id: UUID = UUID(), tweetId: String = "1001", texto: String = "Hola X") -> ElementoX {
         let pub = PublicacionX(
             usuario: "brida_dev",

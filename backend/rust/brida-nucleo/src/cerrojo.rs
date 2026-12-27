@@ -207,18 +207,9 @@ impl Cerrojo {
             .open(ruta)
             .map_err(|causa| Error::io("al abrir el archivo de cerrojo", causa))?;
         let flockado: io::Result<()> = if modo == Modo::Inmediato {
-            // Ventana de fork: un hijo lanzado con el descriptor abierto lo hereda y mantiene
-            // el flock hasta ejecutar y terminar. Reintento una vez tras una espera mínima;
-            // si sigue tomado, el motivo visible (CerrojoOcupado) se mantiene.
-            let primer = archivo.try_lock().map_err(io::Error::from);
-            match primer {
-                Ok(()) => Ok(()),
-                Err(causa) if causa.kind() == io::ErrorKind::WouldBlock => {
-                    thread::sleep(Duration::from_millis(REINTENTO_MS));
-                    archivo.try_lock().map_err(io::Error::from)
-                }
-                Err(otro) => Err(otro),
-            }
+            intentar_dos_veces(&archivo, || {
+                thread::sleep(Duration::from_millis(REINTENTO_MS));
+            })
         } else {
             archivo.lock()
         };
@@ -233,6 +224,19 @@ impl Cerrojo {
             }
             Err(causa) => Err(error_de_bloqueo(ruta, causa, modo)),
         }
+    }
+}
+
+/// Toma el `flock` sin esperar a que lo suelten. Ventana de fork: un hijo lanzado con el descriptor abierto lo hereda y mantiene
+/// el `flock` hasta ejecutar y terminar. Por eso, si está tomado, hace la `pausa` y lo intenta una vez más; si sigue tomado, el
+/// motivo visible (`CerrojoOcupado`) se mantiene.
+fn intentar_dos_veces(archivo: &File, pausa: impl FnOnce()) -> io::Result<()> {
+    match archivo.try_lock().map_err(io::Error::from) {
+        Err(causa) if causa.kind() == io::ErrorKind::WouldBlock => {
+            pausa();
+            archivo.try_lock().map_err(io::Error::from)
+        }
+        otro => otro,
     }
 }
 
@@ -378,6 +382,20 @@ mod pruebas {
         assert!(matches!(ocupado, Error::CerrojoOcupado { .. }));
         let otro = error_de_bloqueo(ruta, io::Error::from_raw_os_error(2), Modo::Esperar);
         assert!(matches!(otro, Error::Io { .. }));
+    }
+
+    /// Quien lo tiene lo suelta justo en la pausa: con un reloj, un Mac cargado lo soltaría tarde y la prueba fallaría sin motivo.
+    #[test]
+    fn si_lo_sueltan_en_la_pausa_el_segundo_intento_lo_toma() {
+        let base = base("reintento");
+        let ruta = base.join("pasada.lock");
+        let externo = File::create(&ruta).unwrap();
+        externo.try_lock().unwrap();
+        let archivo = File::open(&ruta).unwrap();
+        let sigue_tomado = intentar_dos_veces(&archivo, || {}).unwrap_err();
+        assert_eq!(sigue_tomado.kind(), io::ErrorKind::WouldBlock);
+        intentar_dos_veces(&archivo, || drop(externo)).unwrap();
+        fs::remove_dir_all(base).unwrap();
     }
 
     #[test]

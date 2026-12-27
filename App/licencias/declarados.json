@@ -61,6 +61,7 @@
       "Contents/MacOS/Brida",
       "Contents/Helpers/brida",
       "Contents/Helpers/gestor-operador",
+      "Contents/Helpers/brida-navegador",
       "Contents/PlugIns/BridaWidget.appex/Contents/MacOS/BridaWidget",
       "Contents/PlugIns/BridaCompartir.appex/Contents/MacOS/BridaCompartir",
       "Contents/Library/LoginItems/BridaBarra.app/Contents/MacOS/BridaBarra",
@@ -485,6 +486,34 @@
       "origen": "https://github.com/rust-lang/rust",
       "textos": [
         "App/licencias/avisos/Rust.txt"
+      ]
+    },
+    {
+      "nombre": "Agent-Reach",
+      "tipo": "biblioteca",
+      "dentro_de": "Brida",
+      "version": "af15a76",
+      "licencia": "MIT",
+      "origen": "https://github.com/Panniantong/Agent-Reach",
+      "textos": [
+        "App/licencias/avisos/Agent-Reach.txt"
+      ],
+      "adapta": [
+        "App/Sources/GestorModelos/X/LectorX.swift"
+      ]
+    },
+    {
+      "nombre": "OpenCLI",
+      "tipo": "biblioteca",
+      "dentro_de": "Brida",
+      "version": "58cef04",
+      "licencia": "Apache-2.0",
+      "origen": "https://github.com/jackwener/opencli",
+      "textos": [
+        "App/licencias/avisos/OpenCLI.txt"
+      ],
+      "adapta": [
+        "App/Sources/GestorModelos/X/LectorX.swift"
       ]
     },
     {

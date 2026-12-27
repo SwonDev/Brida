@@ -23,6 +23,8 @@ enum FamiliaPaleta: Int, CaseIterable, Sendable {
     case seccion = 1
     case modelo = 2
     case generacion = 3
+    case conversacion = 4
+    case guardadoX = 5
 
     var titulo: String {
         switch self {
@@ -30,6 +32,8 @@ enum FamiliaPaleta: Int, CaseIterable, Sendable {
         case .seccion: TextosZona02b.texto("zona02b.paletaaccionesswift.002")
         case .modelo: TextosZona02b.texto("zona02b.paletaaccionesswift.003")
         case .generacion: TextosZona02b.texto("zona02b.paletaaccionesswift.004")
+        case .conversacion: TextosZona02b.texto("zona02b.paleta.conversaciones")
+        case .guardadoX: TextosZona02b.texto("zona02b.paleta.guardados-x")
         }
     }
 
@@ -40,6 +44,8 @@ enum FamiliaPaleta: Int, CaseIterable, Sendable {
         case .seccion: TextosZona02b.texto("zona02b.paleta.es-seccion")
         case .modelo: TextosZona02b.texto("zona02b.paleta.es-modelo")
         case .generacion: TextosZona02b.texto("zona02b.paleta.es-creacion")
+        case .conversacion: TextosZona02b.texto("zona02b.paleta.es-conversacion")
+        case .guardadoX: TextosZona02b.texto("zona02b.paleta.es-guardado-x")
         }
     }
 }
@@ -63,6 +69,8 @@ enum AccionPaleta: Hashable {
     /// El id con el que el servicio conoce al modelo.
     case trabajarCon(modelo: String)
     case sesionTrabajar(UUID)
+    case conversacion(UUID)
+    case guardadoX(UUID)
     /// Abre el panel de la barra de menús en esa utilidad.
     case utilidad(IdUtilidadBarra)
     case preguntar(String)
@@ -210,6 +218,30 @@ enum CatalogoPaleta {
         } + sesiones.map { sesion in
             EntradaPaleta(id: "trabajar:sesion:\(sesion.id.uuidString)", familia: .accion, titulo: TextosZona02c.t("trabajar.paleta.sesion", sesion.titulo),
                           detalle: sesion.carpeta, visual: .icono(.trabajar, .crear), destino: .accion(.sesionTrabajar(sesion.id)), terminos: ["omp"])
+        }
+    }
+
+    /// Las conversaciones del Asistente, por su título.
+    static func conversaciones(_ conversaciones: [ConversacionVLM]) -> [EntradaPaleta] {
+        conversaciones.map { conversacion in
+            EntradaPaleta(id: "conversacion:\(conversacion.id.uuidString)", familia: .conversacion, titulo: conversacion.titulo,
+                          detalle: FormatoNumeros.fechaAbreviada(conversacion.actualizada), visual: .icono(.asistente, .crear),
+                          destino: .accion(.conversacion(conversacion.id)))
+        }
+    }
+
+    /// Lo guardado de X: por su texto, su resumen, quién lo escribió, sus etiquetas y los proyectos que nombra.
+    static func guardadosX(_ elementos: [ElementoX]) -> [EntradaPaleta] {
+        elementos.map { elemento in
+            let escrito = elemento.publicaciones.map(\.texto).joined(separator: " ")
+            let resumen = elemento.marcador?.resumen
+            let titulo = [resumen, escrito].compactMap(\.self).first { !$0.isEmpty } ?? elemento.raiz.urlCanonica
+            return EntradaPaleta(
+                id: "guardado-x:\(elemento.id.uuidString)", familia: .guardadoX,
+                titulo: String(titulo.replacing(/\s+/, with: " ").prefix(120)), detalle: ModeloX.autor(elemento.raiz.usuario),
+                visual: .icono(.guardadosX, .buscar), destino: .accion(.guardadoX(elemento.id)),
+                terminos: [String(escrito.prefix(600)), elemento.marcador?.nota ?? ""] + (elemento.marcador?.etiquetas ?? [])
+                    + (elemento.marcador?.entidades ?? []).map(\.nombre))
         }
     }
 

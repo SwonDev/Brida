@@ -1,0 +1,20 @@
+{
+  "comentario": "Los mismos casos para CategoriasX.swift y categorias_x.py. Publicaciones inventadas.",
+  "casos": [
+    {"texto": "Blood 1.2 is out: https://github.com/anomalyco/blood", "enlaces": ["https://github.com/anomalyco/blood"], "autor": "uno", "en": ["Blood", "Desarrollo"]},
+    {"texto": "Track public repos", "enlaces": ["https://github.com/anomalyco/blood-watch/issues/3"], "autor": "uno", "en": ["Blood", "Desarrollo"]},
+    {"texto": "I wrote my first app in Blood and it is stupidly fast. Anomaly did it again", "enlaces": [], "autor": "uno", "en": ["Blood"]},
+    {"texto": "Donate blood today, it saves lives", "enlaces": [], "autor": "uno", "en": []},
+    {"texto": "Bloodborne on PC with a new compiler", "enlaces": [], "autor": "uno", "en": ["Desarrollo"]},
+    {"texto": "A desktop client built with Rune", "enlaces": ["https://github.com/anomalyco/opencode-rune/"], "autor": "uno", "en": ["Rune", "Desarrollo"]},
+    {"texto": "An old rune found in Norway", "enlaces": [], "autor": "uno", "en": []},
+    {"texto": "How to prune a Rust dependency tree", "enlaces": [], "autor": "uno", "en": ["Rust"]},
+    {"texto": "Rune bindings written in Blood", "enlaces": [], "autor": "uno", "en": ["Blood", "Rune"]},
+    {"texto": "用 Blood 写的编译器", "enlaces": [], "autor": "uno", "en": ["Blood"]},
+    {"texto": "Hoy nada", "enlaces": [], "autor": "Vigilado", "en": ["Propia"]},
+    {"texto": "La PROGRAMACIÓN de motores", "enlaces": [], "autor": "uno", "en": ["Propia"]},
+    {"texto": "Pesos", "enlaces": ["https://hf.co/org-prueba/Clip-9B?download=true"], "autor": "uno", "en": ["Modelos", "Propia"]},
+    {"texto": "Otros pesos", "enlaces": ["https://huggingface.co/org-prueba/Clip-9B-Instruct"], "autor": "uno", "en": ["Modelos"]}
+  ],
+  "propia": {"nombre": "Propia", "pistas": ["@vigilado", "programacion", "https://huggingface.co/org-prueba/Clip-9B"]}
+}

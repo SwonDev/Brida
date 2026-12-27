@@ -63,6 +63,9 @@ fn nombre_seguro() -> &'static Regex {
     })
 }
 
+/// El motor cuyo actualizador no lo instala, solo lo pone al día (`instalar_motor.SOLO_AL_DIA`).
+const SOLO_AL_DIA: &str = "strata";
+
 /// `propuesta(ident, version)` hasta tomar la fase del motor.
 fn propuesta(ident: &str, version: Option<&str>, registro: &Map<String, Value>) -> Respuesta {
     let rechazo = |codigo: &str, mensaje: Value| Ok(salida(ident, codigo, &mensaje));
@@ -89,8 +92,8 @@ fn propuesta(ident: &str, version: Option<&str>, registro: &Map<String, Value>) 
     {
         return Err(Fallo::Original);
     }
-    // El que instala su propio actualizador y falta lo propone el original.
-    if CON_MANTENEDOR.contains(&ident) {
+    // El que instala o pone al día su propio actualizador lo propone el original.
+    if CON_MANTENEDOR.contains(&ident) || ident == SOLO_AL_DIA {
         return Err(Fallo::Original);
     }
     if entrada.is_empty() || entrada.get("gestion").and_then(Value::as_str) != Some("registro") {
@@ -183,7 +186,11 @@ mod pruebas {
             "lme": {"gestion": "registro", "nombre": "LM Studio", "origen": {"tipo": "github-tag"}},
             "o2": {"gestion": "registro", "nombre": "Mi Ollama"},
             "c": {"gestion": "otra"},
+            "strata": {"gestion": "actualizador"},
+            "splash": {"gestion": "actualizador"},
         });
+        assert_eq!(veredicto("strata", None, &registro), "original");
+        assert_eq!(veredicto("splash", None, &registro), "original");
         assert_eq!(veredicto("m", None, &registro), "original");
         assert_eq!(veredicto("m", Some("v1.2.3"), &registro), "original");
         assert_eq!(veredicto("v", None, &registro), "original");

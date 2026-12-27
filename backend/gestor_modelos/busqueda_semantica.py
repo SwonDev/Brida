@@ -10,14 +10,16 @@ el Llavero, tokens ni registros con cabeceras. Solo se indexa lo que ya está en
 piden fichas ni model cards nuevas ni se toca HF/Civitai. Si el servicio no responde (o la URL
 no es loopback), se hace búsqueda literal con aviso; el servicio no se arranca ni se para.
 
-Facetas: la consulta en lenguaje natural se traduce a facetas estructuradas («MoE de Qwen en MLX
-que quepa» → {moe: true, fabricante: "qwen", formato: "mlx", cabe: true}) y los documentos se
-filtran por ellas antes de puntuar; la entrada admite también `filtros` explícitos (misma forma,
-aditiva; ausente = sin filtros). Los datos estructurados normalizados por modelo viven en
-`modelo_metadatos.py`; la tabla de fabricantes en `fabricantes.py` (la misma que usa la app para
-los logos). La salida añade «facetas» (etiquetas en español de las facetas activas) y «facetas»
-por resultado (datos estructurados del documento), plus «avisos» con los términos de dominio no
-reconocidos en la consulta natural.
+Facetas: la consulta en lenguaje natural se traduce a facetas estructuradas («MoE de Qwen en MLX que quepa»
+→ {moe: true, fabricante: "qwen", formato: "mlx", cabe: true}) y los documentos se filtran por ellas antes
+de puntuar; la entrada admite también `filtros` explícitos (misma forma, aditiva; ausente = sin filtros).
+Los datos estructurados normalizados por modelo viven en `modelo_metadatos.py`; la tabla de fabricantes en
+`fabricantes.py` (la misma que usa la app para los logos). La salida añade «facetas» (etiquetas en español
+de las facetas activas) y «facetas» por resultado (datos estructurados del documento), plus «avisos» con los
+términos de dominio no reconocidos en la consulta natural.
+
+El ámbito «guardados_x» delega en `guardados_x.consultar`, que lee lo guardado de X y tiene su propio índice
+(`guardados_x_indice`): son miles de publicaciones y no caben en el plazo ni en el tope de este.
 
 El ámbito «inventario» es específico: documenta SOLO datos locales ya existentes (catálogo,
 motores.json, versiones.json, medidas.jsonl y estado real de runtimes) — sin red y sin lecturas
@@ -66,7 +68,7 @@ TIMEOUT_S = 5.0
 CARGA_BATCH = 16
 
 AMBITOS = ("catalogo", "recomendaciones", "detectados", "descargas", "fichas", "actividad", "inventario",
-           "conversaciones", "artefactos")
+           "conversaciones", "artefactos", "guardados_x")
 URLS_LOOP = ("127.0.0.1", "localhost", "::1")
 URL_DEFAULT = "http://127.0.0.1:8737"
 
@@ -1165,20 +1167,75 @@ def _buscar_con_artefactos(consulta, ambitos, limite, filtros_explicitos, direct
         }
         return salida
 
-    # Mixto: fusionar, ordenar por puntuación (desempate por id), aplicar el límite.
-    resultados = base.get("resultados") or []
-    resultados = resultados + resultados_art
+    return _unir(base, resultados_art, limite, _aviso_artefactos(estado_valor, resultados_art))
+
+
+def _unir(base, otros, limite, aviso):
+    """Mixto: fusiona con la búsqueda de los demás ámbitos, ordena por puntuación (desempate por id) y aplica el límite."""
+    resultados = (base.get("resultados") or []) + otros
     resultados.sort(key=lambda r: (-r["puntuacion"], r["id"] or ""))
     resultados = resultados[:limite]
 
     salida = dict(base)
     salida["resultados"] = resultados
     salida["recuentos"] = _recuentos([{"id": r["id"], "facetas": r.get("facetas") or {}} for r in resultados])
-    aviso_art = _aviso_artefactos(estado_valor, resultados_art)
-    if aviso_art:
+    if aviso:
         aviso_base = salida.get("aviso")
-        salida["aviso"] = aviso_art if not aviso_base else f"{aviso_base} {aviso_art}"
+        salida["aviso"] = aviso if not aviso_base else f"{aviso_base} {aviso}"
     return salida
+
+
+def _resultado_guardado_x(g):
+    """Una publicación guardada → contrato `busqueda_semantica`. Lo escrito es de otra persona: sale
+    redactado y como dato."""
+    return {
+        "id": g["id"],
+        "ambito": "guardados_x",
+        "ambitos": ["guardados_x"],
+        "titulo": f"@{g['autor']}" if g.get("autor") else "X",
+        "puntuacion": g.get("parecido", 1.0),
+        "procedencia": g.get("enlace") or "",
+        "fragmento": _redactar(g.get("resumen") or g.get("texto"), MAX_CHARS_FRAGMENTO),
+        "facetas": {},
+    }
+
+
+def _buscar_con_guardados_x(consulta, ambitos, limite, filtros_explicitos, directorio_conversaciones):
+    """Ámbito «guardados_x»: la lectura, el índice y la caída a palabras son los de `guardados_x`.
+
+    Solo, la consulta llega entera («Qwen» no es aquí una faceta). Una publicación no tiene datos de modelo, así que con
+    filtros explícitos no sale ninguna, como cualquier documento sin ese dato.
+    """
+    from . import guardados_x
+
+    base = None
+    if restantes := [a for a in ambitos if a != "guardados_x"]:
+        datos = {"consulta": consulta, "ambitos": restantes, "limite": limite, "filtros": filtros_explicitos}
+        if "conversaciones" in restantes:
+            datos["directorio_conversaciones"] = directorio_conversaciones
+        base = buscar(datos)
+        if base.get("error"):
+            return base
+    x = guardados_x.consultar({"version_contrato": 1, "texto": consulta, "por_significado": True, "limite": limite})
+    if x["error"]:
+        return _error(x["error"]["codigo"], x["error"]["mensaje"])
+    resultados = [] if filtros_explicitos else [_resultado_guardado_x(g) for g in x["guardados"]]
+    if base is not None:
+        salida = _unir(base, resultados, limite, x["aviso"])
+        # Con un lado por palabras, las puntuaciones no son todas parecidos: no se presenta como semántica.
+        return salida if x["modo"] == "semantico" else {**salida, "modo": "texto"}
+    return {
+        "version_contrato": VERSION_CONTRATO,
+        "error": None,
+        "modo": x["modo"],
+        "aviso": x["aviso"] or (None if x["total"] else "No hay documentos en disco para los ámbitos pedidos"),
+        "resultados": resultados,
+        "facetas": consultas_facetas.etiquetas_de(filtros_explicitos),
+        "avisos": [],
+        "facetas_filtros": filtros_explicitos,
+        "recuentos": {},
+        "texto_libre": consulta,
+    }
 
 
 def buscar(datos):
@@ -1188,6 +1245,9 @@ def buscar(datos):
         consulta, ambitos, limite, filtros_explicitos, directorio_conversaciones = _validar(datos)
     except Exception:
         return _entrada_invalida()
+
+    if "guardados_x" in ambitos:
+        return _buscar_con_guardados_x(consulta, ambitos, limite, filtros_explicitos, directorio_conversaciones)
 
     if "artefactos" in ambitos:
         # El ámbito «artefactos» delega a artefactos_busqueda (un solo índice y un solo embedding); la

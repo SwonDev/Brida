@@ -335,10 +335,10 @@ struct RespaldoAtajosTests {
 @Suite("Catálogo completo y valor vigente", .estadoDePruebaPropio)
 struct AtajosRonda2Tests {
 
-    @Test("Los 24 comandos del catálogo son reasignables y cada fila de la Ayuda es uno de ellos")
+    @Test("Los 26 comandos del catálogo son reasignables y cada fila de la Ayuda es uno de ellos")
     func catalogoCompleto() {
-        #expect(CatalogoAtajos.editables.count == 24)
-        #expect(Set(CatalogoAtajos.editables.map(\.id)).count == 24)
+        #expect(CatalogoAtajos.editables.count == 26)
+        #expect(Set(CatalogoAtajos.editables.map(\.id)).count == 26)
         let filas = AtajosBrida.todos
         #expect(filas.count == CatalogoAtajos.editables.count)
         #expect(filas.allSatisfy { CatalogoAtajos.esEditable($0.comando) }, "ninguna fila queda fija")

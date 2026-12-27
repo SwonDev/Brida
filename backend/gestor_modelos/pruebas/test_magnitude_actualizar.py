@@ -17,6 +17,7 @@ import sys
 import tarfile
 import tempfile
 import threading
+import time
 import unittest
 import urllib.error
 from contextlib import redirect_stderr, redirect_stdout
@@ -611,36 +612,44 @@ class LanzadorTests(unittest.TestCase):
 
 
 class RegistroActualizadoresTests(unittest.TestCase):
-    """La pasada de `modelos-control actualizar-motores` lanza cada actualizador y el fallo de uno no corta los demás."""
+    """`modelos-control actualizar-motores`: la lanza en segundo plano, y al acabar retira la marca y avisa al panel."""
 
-    def test_la_pasada_lanza_todos_y_retira_su_marca(self):
-        casa = tempfile.mkdtemp(prefix="actualizar-motores-", dir=os.environ["GESTOR_PRUEBA"])
-        self.addCleanup(shutil.rmtree, casa, True)
-        os.mkdir(os.path.join(casa, ".minimax"))
-        marca = os.path.join(casa, "marca'; echo ajeno; '")
-        lanzadas = []
-
-        def lanzar(orden, **_opciones):
-            lanzadas.append((orden, os.path.exists(marca)))
-            if orden[0].endswith("/qwegn-actualizar"):
-                raise OSError("no arranca")
-
+    def setUp(self):
+        self.casa = tempfile.mkdtemp(prefix="actualizar-motores-", dir=os.environ["GESTOR_PRUEBA"])
+        self.addCleanup(shutil.rmtree, self.casa, True)
+        os.mkdir(os.path.join(self.casa, ".minimax"))
+        self.marca = os.path.join(self.casa, "marca'; echo ajeno; '")
+        self.lanzadas = []
         src = open(os.path.join(entorno.binarios(BACKEND), "modelos-control"), encoding="utf-8").read()
-        ns = {"os": os, "contextlib": contextlib, "H": casa, "PATH_COMPLETO": "/usr/bin:/bin",
-              "subprocess": mock.Mock(run=lanzar, DEVNULL=subprocess.DEVNULL),
-              "_rutas": mock.Mock(orden_propia=lambda nombre: f"/app/backend/bin/{nombre}")}
+        self.ns = {"os": os, "time": time, "H": self.casa, "subprocess": mock.Mock(run=lambda orden, **_: self.lanzadas.append(orden)),
+                   "_rutas": mock.Mock(orden_propia=lambda nombre: f"/app/backend/bin/{nombre}")}
         for n in ast.parse(src).body:
-            nombres = ({n.name} if isinstance(n, ast.FunctionDef) else
-                       {t.id for t in getattr(n, "targets", []) if isinstance(t, ast.Name)})
-            if nombres & {"ACTUALIZADORES", "actualizar_motores_ahora"}:
-                exec(compile(ast.Module([n], []), "modelos-control", "exec"), ns)
-        ns["actualizar_motores_ahora"](marca)
-        self.assertEqual([orden for orden, _ in lanzadas],
-                         [[f"/app/backend/bin/{o.split()[0]}", *o.split()[1:]] for _, o in ns["ACTUALIZADORES"]]
-                         + [["/app/backend/bin/modelos-panel", "actualizar-motores"]])
-        self.assertIn((["/app/backend/bin/magnitude-actualizar", "--instalar"], True), lanzadas)
-        self.assertEqual([con_marca for _, con_marca in lanzadas], [True] * len(ns["ACTUALIZADORES"]) + [False])
-        self.assertIn("Qwegn: no arranca", open(f"{casa}/.minimax/motores-actualizar.log", encoding="utf-8").read())
+            if isinstance(n, ast.FunctionDef) and n.name == "actualizar_motores_ahora":
+                exec(compile(ast.Module([n], []), "modelos-control", "exec"), self.ns)
+
+    def test_la_orden_que_lanza_el_boton_existe(self):
+        """El empezó a lanzarse con `--ahora`, que `modelos-control` rechazaba: salía con 2 sin que nadie lo viera."""
+        control = SourceFileLoader("modelos_control_ahora", os.path.join(entorno.binarios(BACKEND), "modelos-control"))
+        modulo = module_from_spec(spec_from_loader(control.name, control))
+        control.exec_module(modulo)
+        with mock.patch.object(modulo, "actualizar_motores_ahora") as pasada, \
+                mock.patch.object(sys, "argv", ["modelos-control", "actualizar-motores", "--ahora"]):
+            self.assertFalse(modulo.main())
+        pasada.assert_called_once()
+
+    def test_al_acabar_avisa_al_panel_y_guarda_el_registro(self):
+        from gestor_modelos import actualizar_motores as todos
+        filas = {"magnitude": {"estado": "completado", "de": "1", "a": "2", "motivo": None},
+                 "qwegn": {"estado": "fallido", "de": "1", "a": "1", "motivo": "no arranca"}}
+        with parches_motores.parchear(motores, "registro", lambda: {i: {"nombre": i.title()} for i in filas}), \
+                parches_motores.parchear(motores, "adoptar_legados", lambda: []), \
+                mock.patch.object(todos, "uno", lambda ident, m: filas[ident]), \
+                mock.patch("gestor_modelos.avisos.registrar_aviso_vigilante"):
+            self.ns["actualizar_motores_ahora"](self.marca)
+        self.assertFalse(os.path.exists(self.marca))
+        self.assertEqual(self.lanzadas, [["/app/backend/bin/modelos-panel", "actualizar-motores"]])
+        self.assertIn("qwegn: fallido · 1 → 1 · no arranca",
+                      open(f"{self.casa}/.minimax/motores-actualizar.log", encoding="utf-8").read())
 
 
 class TextosDinamicosTests(unittest.TestCase):

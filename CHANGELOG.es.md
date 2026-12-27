@@ -6,9 +6,33 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+## [0.2.0] - 2026-12-27
+
+X en Brida, y un Asistente más completo.
+
+### Añadido
+
+- **X**: trae todos tus marcadores con un botón o pidiéndoselo al Asistente, y guarda enlaces copiados.
+- **X**: categorías que se llenan solas (vienen Blood y Rune), y una vista con los repositorios, modelos, artículos y vídeos que mencionan.
+- **X**: chat del Asistente junto a lo guardado.
+- **X**: **Descubrir**, con novedades de los temas que sigues y un buscador de X: palabras, cuentas y conversaciones con sus respuestas. Las novedades vienen apagadas hasta que las enciendes. El Asistente también puede leer en X.
+- **X**: favoritas, notas y etiquetas; el modelo etiqueta y la persona manda. Filtros, selección de varias, exportar, búsqueda por significado y ⌘Z.
+- **X**: lo que marcas o copias en el navegador de X se guarda en el momento, los marcadores nuevos llegan solos y de un enlace suelto se trae el texto y el hilo.
+- **X**: avisa de las novedades de tus temas y de si X pide volver a entrar, y señala lo que ya no está en tus marcadores de X.
+- **Novedades de X** ya no necesita `agent-reach` si Brida está abierta.
+- **Asistente**: borra conversaciones, una o varias a la vez, y recupéralas si te equivocas.
+- **Asistente**: editar o regenerar no pierde nada: vas de una versión a otra. **Continuar** sigue una respuesta cortada.
+- **Asistente**: pega imágenes, guarda lo que dejas sin enviar en cada conversación, busca con ⌘F y pone títulos cortos.
+- **Internet**: Brida lee páginas desde tu Mac, sin cupo y sin pasar por un servicio de lectura. Para buscar pregunta a varios buscadores y, si uno falla, prueba con otro.
+- **Buscar en Brida** (⌘K) encuentra también conversaciones y lo guardado de X.
+
 ### Corregido
 
+- **X**: vuelve el botón de guardar en el navegador, que había dejado de salir al cambiar X su página.
 - El espacio libre del disco interno dice también cuánto ocupa macOS que soltaría si hiciera falta: es lo que el Finder cuenta de más.
+- **Internet**: el Asistente se quedaba sin búsqueda cuando Exa llegaba a su límite.
+- **Motores**: las actualizaciones pendientes se instalan solas; el instalador rechazaba una de sus propias opciones. Si una falla o el motor está en uso, Brida vuelve a probar.
+- **Asistente**: si cambiabas de conversación mientras se cargaba el modelo, el mensaje o la respuesta podían acabar en otra.
 
 ## [0.1.2] - 2026-12-26
 
@@ -16,7 +40,7 @@ Hablar con el Asistente, más claro.
 
 ### Corregido
 
-- Si el Mac no tiene micrófono, como un Mac Studio o un Mac mini, **Hablar** lo dice enseguida, antes de cargar la voz.
+- Si el Mac no tiene micrófono, como un Mac mini, **Hablar** lo dice enseguida, antes de cargar la voz.
 - Hablar con el Asistente cabe también con dos modelos grandes encendidos. Si no queda memoria, Brida dice cuál apagar.
 - La primera vez, Brida espera a que la voz termine de cargar en vez de cortarla a los 30 segundos.
 

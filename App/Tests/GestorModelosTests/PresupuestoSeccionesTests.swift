@@ -148,6 +148,9 @@ struct PresupuestoSeccionesTests {
         let contador = Contador(try RespuestasDeMuestra(locale: Locale(identifier: "es")))
         let servicio = LecturasEnVuelo(contador, ventana: .seconds(3_600))
         let entorno = CapturasInterfazTests.Entorno(idioma: .espanol, carpeta: temporal, ejecutor: servicio)
+        // La muestra de Almacenamiento se está volviendo a medir, y eso se pregunta cada dos segundos mientras dure: en un
+        // Mac lento caía en la vuelta y parecía otra lectura al entrar.
+        entorno.almacen.pausaRecalculoAlmacenamiento = .seconds(3_600)
         entorno.almacen.inventario.valor = nil
         entorno.almacen.inventario.fase = .cargando
         entorno.almacen.origenRecomendados = OrigenRecomendados(

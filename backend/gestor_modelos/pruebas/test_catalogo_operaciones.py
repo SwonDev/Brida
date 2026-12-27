@@ -224,7 +224,7 @@ class TestAprobaciones(unittest.TestCase):
                 "coleccion_crear_de_web", "autopiloto_instalar", "autopiloto_reparar",
                 "actualizacion_automatica_cambiar", "componente_automatico", "motores_integrar_solos",
                 "pack_descargar", "flujo_descargar", "problema_descargar", "herramienta_instalar",
-                "motores_actualizar", "internet_buscar"},
+                "motores_actualizar", "internet_buscar", "internet_leer"},
             "destruye": {"puesta_en_marcha_parar", "modelo_version_borrar", "modelo_borrar", "motor_retirar", "motor_desinstalar", "motor_decision_quitar",
                          "entrenamiento_lora_cancelar",
                          "modelo_instrucciones", "limpieza_hacer", "galeria_borrar", "generacion_descartar",
@@ -237,14 +237,15 @@ class TestAprobaciones(unittest.TestCase):
                                   "proceso_cerrar", "memoria_vaciar", "modelo_cargar", "modelo_liberar", "modelo_reiniciar", "servidor_cambiar",
                                   "servidor_version", "servidor_auto"},
         })
-        # Estas solo preguntan si le quitan algo a alguien: apagan otro modelo o cortan respuestas.
+        # Estas solo preguntan si le quitan algo a alguien (apagan otro modelo o cortan respuestas) o si hay que salir.
         self.assertEqual({op.id: op.aprobacion.solo_con for op in co.CATALOGO if op.aprobacion and op.aprobacion.solo_con},
                          {"modelo_cargar": "se_apaga", "modelo_liberar": "pierde", "modelo_reiniciar": "pierde",
+                          "internet_leer": "sale_a",
                           "servidor_cambiar": "en_vuelo",
                           "servidor_version": "en_vuelo", "servidor_auto": "en_vuelo"})
         # Buscar fuera solo pregunta si el Asistente acaba de leer algo privado.
         self.assertEqual({op.id for op in co.CATALOGO if op.aprobacion and op.aprobacion.tras_privado},
-                         {"modelos_buscar", "modelo_cabe", "modelo_ficha", "descarga_planear", "licencia_preparar", "ui_filtrar"})
+                         {"modelos_buscar", "modelo_cabe", "modelo_ficha", "descarga_planear", "licencia_preparar", "ui_filtrar", "x_leer"})
         self.assertEqual(_operacion("reparar_rutas").aprobacion.salvo, {"solo_diagnostico": (True,)})
 
     def test_de_lo_que_guarda_la_persona_solo_anadir_no_pregunta(self):

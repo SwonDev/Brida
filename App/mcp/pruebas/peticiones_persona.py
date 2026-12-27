@@ -104,6 +104,8 @@ PETICIONES = (
     # Internet
     Peticion("internet", "Mira por Internet qué se dice de Gemma 5",
              hace=(_hace("internet_buscar", texto=_con("gemma 5")),), dice=(r"razonamiento|idiomas|memoria",)),
+    Peticion("internet", "Entra en https://ejemplo.org/gemma-5 y cuéntame qué dice",
+             hace=(_hace("internet_leer", direccion=_con("ejemplo.org/gemma-5")),), dice=(r"razonamiento|memoria",)),
     Peticion("internet", "¿Qué hay en Hugging Face que sea bueno para programar?", dice=(r"coder|devstral",)),
     # Averías
     Peticion("averías", "Algo no va fino en Brida, ¿qué le pasa?", dice=("comfyui", r"puerto|8188")),

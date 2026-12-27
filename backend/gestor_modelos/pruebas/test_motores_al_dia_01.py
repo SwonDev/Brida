@@ -567,6 +567,7 @@ class TestCableadoVigilante(unittest.TestCase):
             mock.patch("gestor_modelos.hardware.anotar_wired_reposo"),
             mock.patch("gestor_modelos.descargas.revisar", return_value=False),
             mock.patch("gestor_modelos.novedades.quizas_recoger_x", return_value=False),
+            mock.patch("gestor_modelos.descubrir_x.quizas_recoger", return_value=False),
             mock.patch("gestor_modelos.actualizaciones.quizas_comprobar", return_value=False),
             mock.patch("gestor_modelos.motores_integrados.quizas_integrar", return_value=False),
         ]

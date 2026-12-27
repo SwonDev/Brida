@@ -14,12 +14,14 @@ from types import SimpleNamespace
 
 INTERNO = os.environ.get("GESTOR_TEST_INTERNO") == "1"
 import re
+import shutil
 from pathlib import Path
 
 LIB = os.environ.get("GESTOR_LIB") or str(Path(__file__).resolve().parents[2])
 sys.path.insert(0, LIB)
 from gestor_modelos import rutas  # noqa: E402
 from gestor_modelos.pruebas import entorno   # noqa: E402
+from gestor_modelos.pruebas._brida_lectora import BridaLectora, publicacion   # noqa: E402
 
 
 class TestEnSubproceso(unittest.TestCase):
@@ -74,6 +76,7 @@ class TestNovedadesX(unittest.TestCase):
             salida = self.n.novedades_x(refrescar, lanzar=no_lanzar)
             self.assertEqual((salida["estado"], salida["error"]["codigo"], salida["canal"]["estado"], salida["recogiendo"]),
                              ("no_disponible", "no_disponible", "no_instalado", False))
+            self.assertIn("abre Brida y entra en X", salida["error"]["mensaje"])
             self.assertIn("menú Compartir", salida["error"]["mensaje"])
         self.assertFalse(self.n.quizas_recoger_x(True, lanzar=no_lanzar))
 
@@ -248,6 +251,93 @@ class TestNovedadesX(unittest.TestCase):
         util.guardar_json(self.n.CACHE_X, {"ultimo_intento": time.time() + 7200})
         self.assertTrue(self.n.quizas_recoger_x(True, ahora=time.time(), lanzar=lanzar))
         self.assertEqual(len(lanzados), 1)
+
+
+@unittest.skipUnless(INTERNO, "se ejecuta en el subproceso aislado")
+class TestNovedadesXPorBrida(unittest.TestCase):
+    """Con el buzón de Brida: `agent-reach` solo se usa si está cerrada."""
+
+    def setUp(self):
+        from unittest import mock
+
+        from gestor_modelos import lectura_x, novedades, rutas, util
+        if not rutas.aislado():
+            raise AssertionError("prueba sin GESTOR_PRUEBA")
+        self.n, self.util, self.buzon = novedades, util, Path(lectura_x.carpeta())
+        self.addCleanup(shutil.rmtree, self.buzon, True)
+        self.buzon.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if os.path.exists(novedades.CACHE_X):
+            os.remove(novedades.CACHE_X)
+        self.n.AGENT_REACH = "/no-existe/agent-reach"
+        for objeto, nombre, valor in ((novedades, "PAUSA_LECTURA_S", 0.0), (lectura_x, "RECOGIDA_S", 0.2), (lectura_x, "SONDEO_S", 0.002)):
+            parche = mock.patch.object(objeto, nombre, valor)
+            parche.start()
+            self.addCleanup(parche.stop)
+        self._consultas("qwen", "omlx", "splash")
+
+    def _consultas(self, *consultas):
+        self.util.guardar_json(self.n.CONSULTAS_X, {"version": 1, "limite_por_consulta": 5, "consultas": [
+            {"tipo": "motor", "tema": c, "consulta": c} for c in consultas]})
+
+    def _recoger(self, contestar, **mas):
+        with BridaLectora(self.buzon, contestar) as brida:
+            return self.n.recoger_x(ahora=1_800_000_000, **mas), [p["valor"] for p in brida.pedidos]
+
+    def test_se_leen_con_brida_y_se_dice(self):
+        no_usar = lambda *_: self.fail("con Brida abierta no hace falta agent-reach")   # noqa: E731
+        datos, pedidas = self._recoger(lambda p: {"publicaciones": [publicacion(
+            len(p["valor"]), f"{p['valor']} 2 sale hoy", enlaces=["https://github.com/a/motor"])]}, ejecutar=no_usar)
+        self.assertEqual((datos["estado"], pedidas, datos["siguiente"]), ("ok", ["qwen", "omlx", "splash"], 0))
+        item = datos["items"][0]
+        self.assertEqual((item["autor"], item["fecha"], item["destino"]["identificador"]), ("ejemplo", "2026-12-26T10:00:00+00:00", "a/motor"))
+        self.assertRegex(item["procedencia"], "^Brida, búsqueda en X «(qwen|omlx|splash)»$")
+        salida = self.n.novedades_x()
+        self.assertEqual((salida["estado"], salida["red"]["proveedores"], salida["canal"]), ("ok", ["X (Brida)"], {"estado": "ok", "verificado": True}))
+
+    def test_con_brida_cerrada_se_usa_agent_reach_si_esta(self):
+        datos = self.n.recoger_x(ejecutar=lambda o, t: DOCTOR if o[1] == "doctor" else respuesta(
+            [{"url": "https://x.com/i/status/9", "author": "a", "text": "hola"}]), ahora=1_800_000_000)
+        self.assertEqual((datos["estado"], datos["lector"], len(datos["items"])), ("ok", "agent-reach", 1))
+        self.assertEqual(self.n.novedades_x()["red"]["proveedores"], ["X (agent-reach)"])
+
+    def test_con_brida_cerrada_y_sin_agent_reach_se_pide_abrirla_y_no_hay_que_esperar_despues(self):
+        previa = {"estado": "ok", "ts": 1.0, "items": [{"enlace": "https://x.com/a/status/1", "nombre": "a"}]}
+        self.util.guardar_json(self.n.CACHE_X, previa)
+        ahora = 1_800_000_000
+        self.assertEqual(self.n.recoger_x(ahora=ahora)["estado"], "no_disponible")
+        lanzados = []
+        lanzar = lambda *a, **k: lanzados.append(a)   # noqa: E731
+        salida = self.n.novedades_x(ahora=ahora)
+        self.assertIn("abre Brida", salida["error"]["mensaje"])
+        self.assertEqual(len(salida["items"]), 1)
+        self.assertFalse(self.n.quizas_recoger_x(True, ahora=ahora + 1800, lanzar=lanzar))
+        self.assertTrue(self.n.quizas_recoger_x(True, ahora=ahora + 3601, lanzar=lanzar))
+        self.util.guardar_json(self.n.CACHE_X, {**previa, "estado": "no_disponible", "ultimo_intento": ahora})
+        self.assertNotIn("aviso", self.n.novedades_x(refrescar=True, ahora=ahora + 60, lanzar=lanzar))
+        self.assertEqual(len(lanzados), 2)
+
+    def test_sin_entrar_en_x_en_uso_o_en_descanso_no_se_insiste(self):
+        for estado, esperado in (("sin_sesion", "requiere_sesion"), ("ocupado", "limite"), ("descanso", "limite"), ("estructura", "bloqueado")):
+            datos, pedidas = self._recoger(lambda _p, e=estado: {"estado": e, "mensaje": f"Pasa esto: {e}"})
+            self.assertEqual((datos["estado"], pedidas), (esperado, ["qwen"]))
+            salida = self.n.novedades_x()
+            self.assertEqual(salida["error"], {"codigo": esperado, "mensaje": f"Pasa esto: {estado}"})
+
+    def test_lo_leido_antes_de_parar_vale_y_la_siguiente_pasada_sigue_por_ahi(self):
+        datos, pedidas = self._recoger(lambda p: {"publicaciones": [publicacion(1, "hola")]} if p["valor"] == "qwen"
+                                       else {"estado": "ocupado", "mensaje": "El navegador de X está en uso."})
+        self.assertEqual((datos["estado"], pedidas, len(datos["items"])), ("ok", ["qwen", "omlx"], 1))
+        self.assertEqual(datos["errores"], ["«omlx»: El navegador de X está en uso."])
+        self.assertEqual(self._recoger(lambda _p: {"estado": "vacia"})[1], ["omlx", "splash", "qwen"])
+
+    def test_una_pasada_deja_lecturas_para_la_persona(self):
+        self._consultas(*(f"c{n}" for n in range(30)))
+        primera, segunda = (self._recoger(lambda _p: {"estado": "vacia"})[1] for _ in range(2))
+        self.assertEqual((primera, segunda), ([f"c{n}" for n in range(20)], [f"c{n % 30}" for n in range(20, 40)]))
+
+    def test_dos_sin_respuesta_seguidas_paran_la_pasada(self):
+        datos, pedidas = self._recoger(lambda _p: {"estado": "sin_respuesta", "mensaje": "X no ha respondido a tiempo."})
+        self.assertEqual((datos["estado"], pedidas), ("error", ["qwen", "omlx"]))
 
 
 @unittest.skipUnless(INTERNO, "se ejecuta en el subproceso aislado")

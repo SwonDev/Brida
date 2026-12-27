@@ -277,6 +277,14 @@ _FIJAS: dict[str, Datos] = {
          "texto": "Vídeo de 10 segundos en local", "nombra": "Modelo V", "enlace": "https://x.com/ejemplo/2"},
         {"autor": "@otra", "guardado": "2026-12-19T08:00:00+00:00", "tema": "imagen", "resumen": "Un LoRA de acuarela",
          "texto": "Acuarela para Krea 2", "enlace": "https://x.com/otra/7"}]},
+    "x_leer": {"elementos": [
+        {"autor": "ejemplo", "fecha": "2026-12-23T09:00:00+00:00", "texto": "Qwen 4 va muy bien en un Mac", "me_gusta": 120,
+         "enlace": "https://x.com/ejemplo/status/9"}]},
+    "x_descubrir_ver": {"encendido": True, "buscado": "2026-12-23T08:00:00+00:00", "elementos": [
+        {"que_es": "repositorio", "titulo": "ejemplo/blood-visor", "descripcion": "Un visor de PDF escrito en Blood", "interes": "Blood",
+         "fecha": "2026-12-20", "enlace": "https://github.com/ejemplo/blood-visor", "estrellas": 240, "sin_ver": True}]},
+    "x_guardado_anotar": {"cambiadas": 1, "elementos": [
+        {"enlace": "https://x.com/ejemplo/status/2", "favorita": True, "etiquetas": "vídeo", "etiquetas_antes": "vídeo"}]},
     "x_novedades": {"recogidas": "2026-12-23", "canal": "bien", "elementos": [
         {"tema": "MTPLX", "autor": "@ejemplo", "fecha": "2026-12-22", "texto": "Nueva versión 1.3",
          "enlace": "https://x.com/ejemplo/1"}]},

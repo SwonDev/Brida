@@ -2,7 +2,7 @@
 //  RespaldoConversaciones.swift — las conversaciones de ida y vuelta a la copia de seguridad
 //
 //  `paraCopia` lleva todo lo que la persona tiene en una conversación. Fuera quedan solo la ruta y el permiso de acceso de
-//  cada imagen, que no valen en otro Mac: viaja su nombre. `sanearConversacion` es lo que se comparte al exportar un chat o
+//  cada imagen, que no valen en otro Mac: viaja su nombre, y las pegadas en el chat van enteras aparte. `sanearConversacion` es lo que se comparte al exportar un chat o
 //  un proyecto, sin instrucciones, persona ni documentos.
 //
 
@@ -22,10 +22,11 @@ extension RepositorioRespaldoBrida {
         copia.metricas = nil   // van enteras en los extras
         copia.extras = ExtrasMensajeRespaldo(
             documentos: mensaje.documentos.map {
-                DocumentoMensajeRespaldo(id: $0.id, nombre: $0.nombre, tipo: $0.tipo.rawValue, contenido: $0.contenido)
+                DocumentoMensajeRespaldo(id: $0.id, nombre: $0.nombre, tipo: $0.tipo.rawValue, contenido: $0.contenido, esMensaje: $0.esMensaje)
             },
             interno: mensaje.interno, consultaInternet: mensaje.consultaInternet, metricas: mensaje.metricas,
-            idsImagenes: mensaje.imagenes.map(\.id), pasos: mensaje.pasos, dicho: mensaje.dicho)
+            idsImagenes: mensaje.imagenes.map(\.id), pasos: mensaje.pasos, dicho: mensaje.dicho, modelo: mensaje.modelo,
+            versiones: mensaje.versiones.map { VersionesMensajeRespaldo(otras: $0.otras.map { $0.map(paraCopia) }, actual: $0.actual) })
         return copia
     }
 
@@ -57,7 +58,7 @@ extension RepositorioRespaldoBrida {
     }
 
     private static func sanearMensaje(_ mensaje: MensajeConversacionVLM) -> MensajeConversacionRespaldo {
-        MensajeConversacionRespaldo(
+        var copia = MensajeConversacionRespaldo(
             id: mensaje.id, rol: mensaje.rol.rawValue, texto: mensaje.texto, creado: mensaje.creado,
             imagenes: mensaje.imagenes.map { ImagenConversacionRespaldo(nombre: $0.nombre, mime: $0.mime) },
             razonamiento: mensaje.razonamiento, truncado: mensaje.truncado,
@@ -66,6 +67,16 @@ extension RepositorioRespaldoBrida {
                                         tokensSalida: $0.tokensSalida, memoriaGib: $0.memoriaModeloGib)
             },
             detenido: mensaje.detenido, busqueda: mensaje.busqueda)
+        // Lo que no cabía en el mensaje también lo escribió la persona. Los documentos, no.
+        let dicho = mensaje.rol == .usuario ? mensaje.documentos.filter { $0.esMensaje == true } : []
+        if !dicho.isEmpty {
+            copia.extras = ExtrasMensajeRespaldo(
+                documentos: dicho.map {
+                    DocumentoMensajeRespaldo(id: $0.id, nombre: $0.nombre, tipo: $0.tipo.rawValue, contenido: $0.contenido, esMensaje: true)
+                },
+                interno: nil, consultaInternet: nil, metricas: nil, idsImagenes: [])
+        }
+        return copia
     }
 
     /// La conversación de la copia lista para guardarse aquí. De la que ya hubiera con la misma identidad (`previa`) se
@@ -74,7 +85,7 @@ extension RepositorioRespaldoBrida {
     static func hidratarConversacion(_ conv: ConversacionRespaldoBrida, previa: ConversacionVLM? = nil,
                                      carpetasPermitidas: Set<UUID> = [], personas: [UUID: UUID] = [:]) throws -> ConversacionVLM {
         let mensajesPrevios = Dictionary((previa?.mensajes ?? []).map { ($0.id, $0) }, uniquingKeysWith: { primero, _ in primero })
-        let imagenesPrevias = previa?.mensajes.flatMap(\.imagenes) ?? []
+        let imagenesPrevias = previa?.mensajesConVersiones.flatMap(\.imagenes) ?? []
         var final = ConversacionVLM(
             id: conv.id, titulo: conv.titulo, tituloManual: conv.tituloManual, creada: conv.creada,
             actualizada: conv.actualizada, modelo: conv.modelo, razonamiento: RazonamientoVLM(rawValue: conv.razonamiento) ?? .off,
@@ -110,6 +121,7 @@ extension RepositorioRespaldoBrida {
             $0.leyoDeFuera || $0.mensajes != final.mensajes || $0.ajustesChat != final.ajustesChat || $0.personaID != final.personaID
                 || $0.memoriaActiva != final.memoriaActiva
         } ?? true
+        final.vioLoPrivado = previa?.vioLoPrivado ?? false
         return final
     }
 
@@ -134,17 +146,34 @@ extension RepositorioRespaldoBrida {
                                          decodeTokS: $0.tokPorSegundo, memoriaModeloGib: $0.memoriaGib)
                 },
                 detenido: copia.detenido, interno: puedeSerInterno ? true : nil,
-                consultaInternet: previo?.consultaInternet, busqueda: copia.busqueda, pasos: previo?.pasos, dicho: previo?.dicho)
+                consultaInternet: previo?.consultaInternet, busqueda: copia.busqueda, pasos: previo?.pasos, dicho: previo?.dicho,
+                modelo: previo?.modelo, versiones: previo?.versiones)
         }
         return MensajeConversacionVLM(
             id: copia.id, rol: rol, texto: copia.texto, creado: copia.creado, imagenes: imagenes,
             documentos: extras.documentos.map {
                 AdjuntoDocumentoConversacionVLM(id: $0.id, nombre: $0.nombre, tipo: TipoAdjuntoDocumentoChatVLM(rawValue: $0.tipo) ?? .texto,
-                                                contenido: $0.contenido)
+                                                contenido: $0.contenido, esMensaje: $0.esMensaje)
             },
             razonamiento: copia.razonamiento, truncado: copia.truncado, metricas: extras.metricas, detenido: copia.detenido,
             interno: extras.interno == true && !puedeSerInterno ? nil : extras.interno, consultaInternet: extras.consultaInternet, busqueda: copia.busqueda,
-            pasos: extras.pasos, dicho: extras.dicho ?? previo?.dicho)
+            pasos: extras.pasos, dicho: extras.dicho ?? previo?.dicho, modelo: extras.modelo ?? previo?.modelo,
+            versiones: try versiones(extras.versiones, previo: previo, imagenes: previas) ?? previo?.versiones)
+    }
+
+    /// Lo que no se ve se comprueba igual que lo que se ve: se puede volver a ello con un clic.
+    private static func versiones(_ copia: VersionesMensajeRespaldo?, previo: MensajeConversacionVLM?,
+                                  imagenes: [ReferenciaImagenConversacionVLM]) throws -> VersionesMensajeVLM? {
+        guard let copia else { return nil }
+        let previas = previo?.versiones?.otras ?? []
+        let otras = try copia.otras.enumerated().map { indice, cola in
+            let suya = previas.indices.contains(indice) ? previas[indice] : []
+            return try cola.map { mensaje in
+                try hidratar(mensaje, previo: suya.first { $0.id == mensaje.id }, imagenes: imagenes)
+            }
+        }
+        let versiones = VersionesMensajeVLM(otras: otras, actual: copia.actual)
+        return versiones.seEntienden ? versiones : nil
     }
 
     /// Un mensaje interno no se ve y el modelo sí lo lee, así que no basta con que lo diga el archivo, que cualquiera puede

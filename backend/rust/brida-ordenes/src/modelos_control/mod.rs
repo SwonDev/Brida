@@ -89,6 +89,7 @@ const CONOCIDAS: &[&str] = &[
     "--ligeras",
     "--apagando",
     "--corregir",
+    "--ahora",
 ];
 
 /// Lo común antes de responder una orden de `modelos-control`: la línea pasa `revisar` y las rutas

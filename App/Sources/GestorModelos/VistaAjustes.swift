@@ -194,9 +194,9 @@ struct VistaAjustes: View {
         }
     }
 
-    /// Los paneles tardan un momento en estar: antes no hay adónde ir.
+    /// Los paneles tardan en estar, y más con el Mac ocupado: antes no hay adónde ir y la petición se perdería.
     private func esperarFichas() async {
-        for _ in 0..<12 {
+        for _ in 0..<100 {
             if montada, !fichas.isEmpty { break }
             try? await Task.sleep(for: .milliseconds(150))
         }

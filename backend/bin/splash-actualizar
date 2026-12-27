@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
         print(motivo)
         return 0
     try:
-        resultado = sa.ciclo(forzar="--forzar" in args)
+        resultado = sa.ciclo(forzar="--forzar" in args, pedido=os.environ.get(motores_desinstalados.VARIABLE_PEDIDO) == "splash")
     except Exception as error:
         from gestor_modelos import cliente_github
         if not cliente_github.es_pasajero(error):
@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     print(resultado)
     for ident in sa.recargar():
         print(f"{ident}: recargado")
-    return 0
+    return EX_TEMPFAIL if sa.pendiente(resultado) else 0
 
 
 if __name__ == "__main__":

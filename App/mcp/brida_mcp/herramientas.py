@@ -254,6 +254,10 @@ class Interfaz:
         self._solicitar(f"brida://comando/{quote(comando, safe='.-')}")
         return {"comando": comando}
 
+    def _traer_marcadores(self, _argumentos: dict) -> dict:
+        self._solicitar("brida://comando/x.traer-marcadores")
+        return {"estado": "empezado"}
+
     def resumen_navegar(self, argumentos: Mapping[str, Any]) -> dict:
         """La pestaña es texto en el esquema: solo pasa a la auditoría si existe en esa sección."""
         seccion, pestana = argumentos.get("seccion"), argumentos.get("pestana")
@@ -264,6 +268,7 @@ class Interfaz:
     MANEJADORES: Mapping[str, Callable[["Interfaz", dict], dict]] = {
         "ui_estado": _estado, "ui_navegar": _navegar, "ui_filtrar": _filtrar,
         "ui_abrir_modelo": _abrir_modelo, "ui_comando": _comando, "abrir_area": _abrir_area,
+        "x_marcadores_traer": _traer_marcadores,
     }
 
 

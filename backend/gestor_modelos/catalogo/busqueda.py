@@ -5,12 +5,12 @@ dónde sale. Traer una página de Internet pide aprobación, porque la direcció
 """
 from __future__ import annotations
 
-from .contrato import (REPOSITORIO, Aprobacion, Preparacion, Vista, accion, con_descripcion, consulta, segun, textos,
+from .contrato import (ARGUMENTOS_LISTA, REPOSITORIO, Aprobacion, Preparacion, Vista, accion, con_descripcion, consulta, segun, textos,
                        tras_lo_privado)
 from .descargas import DESCARGA
 from .galeria import DIA, GENERACION
 
-AREA, CONSULTAS, DOCUMENTOS, GALERIA = "buscar", "consultas", "documentos", "galeria"
+AREA, CONSULTAS, DOCUMENTOS, GALERIA, INTERNET = "buscar", "consultas", "documentos", "galeria", "internet"
 _TEXTO = {"type": "string", "minLength": 1, "maxLength": 500}
 _COLECCION = {"coleccion": {"type": "string", "maxLength": 64, "pattern": "^[A-Za-z0-9_-]{1,64}$",
                             "description": "El id de colecciones_ver."}}
@@ -132,28 +132,99 @@ OPERACIONES = (
             "se_puede": "nodo.accion.tipo", "activar": "nodo.accion.activar", "enlace": "nodo.accion.url",
             "repo": "nodo.accion.repo", "motor": "nodo.accion.motor", "ruta": "nodo.accion.ruta"}, ajeno=True)),
     consulta(
-        AREA, "x_novedades", textos("Consultar las novedades de X", "Check news from X", "查询 X 上的新动态"),
-        "Lo último que se ha publicado en X sobre modelos y motores, con su enlace. Solo si la persona pide X.",
+        INTERNET, "x_novedades", textos("Consultar las novedades de X", "Check news from X", "查询 X 上的新动态"),
+        "Lo último publicado en X sobre modelos y motores, ya recogido. Solo si la persona pide X.",
         "novedades-x --json", dueno="novedades",
         vista=Vista({"recogidas": "ultima_recogida", "canal": "canal.estado"}, "items", {
             "tema": "nombre", "autor": "autor", "fecha": "fecha", "texto": "resumen", "enlace": "enlace",
             "recurso": "destino.identificador"}, recorte=280, ajeno=True)),
     consulta(
-        AREA, "x_guardados_ver", textos("Consultar lo que guardaste de X", "Check what you saved from X",
+        INTERNET, "x_leer", textos("Leer en X", "Read X", "阅读 X 上的内容"),
+        "Busca en X qué se dice de algo, o lee un perfil, lo último de alguien o una conversación con sus respuestas. "
+        "Lo que la persona guardó está en x_guardados_ver.",
+        "x-leer --json-stdin", dueno="lectura_x", plazo_s=130,
+        propiedades={"que": {"type": "string", "enum": ["buscar", "perfil", "publicaciones", "hilo"], "default": "buscar",
+                             "description": "hilo: una conversación; publicaciones: lo último de alguien."},
+                     "valor": {"type": "string", "minLength": 1, "maxLength": 300,
+                               "description": "Qué buscar, usuario o enlace."},
+                     "destacadas": {"type": "boolean", "default": False, "description": "Lo más visto, no lo último."},
+                     "cuantas": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}},
+        requeridas=("valor",),
+        entrada={"version_contrato": 1, "accion": "{que}", "valor": "{valor}", "recientes": segun("destacadas", si=False, no=True),
+                 "limite": "{cuantas}"},
+        vista=Vista({"nota": "mensaje", "usuario": "perfil.usuario", "nombre": "perfil.nombre", "biografia": "perfil.biografia",
+                     "seguidores": "perfil.seguidores", "siguiendo": "perfil.siguiendo", "lugar": "perfil.lugar", "alta": "perfil.alta",
+                     "web": "perfil.enlace"}, "publicaciones", {
+            "autor": "autor", "fecha": "fecha", "texto": "texto", "cita_a": "cita.usuario", "texto_citado": "cita.texto", "lleva_a": "enlaces",
+            "me_gusta": "me_gusta", "reposts": "reposts", "respuestas": "respuestas", "vistas": "vistas", "enlace": "enlace"},
+            recorte=600, ajeno=True),
+        # Un usuario o un enlace no llevan nada suyo; una búsqueda es texto libre.
+        aprobacion=tras_lo_privado("valor", {"que": ("perfil", "publicaciones", "hilo")}, textos(
+            "Busca ese texto en X con tu cuenta. Te lo pregunta porque en esta conversación el Asistente ha leído algo tuyo.",
+            "Searches X for that text with your account. You are asked because the Assistant has read something of yours in this "
+            "conversation.",
+            "使用你的账号在 X 上搜索该文本。之所以询问你，是因为助手在本次对话中读取了你的内容。"))),
+    consulta(
+        INTERNET, "x_guardados_ver", textos("Consultar lo que guardaste de X", "Check what you saved from X",
                                         "查询你从 X 保存的内容"),
         "Las publicaciones que la persona guardó de X, con su resumen y su enlace. Las fechas son de cuando las guardó.",
-        "x-guardados consultar --json-stdin", dueno="guardados_x",
-        propiedades={"texto": {"type": "string", "minLength": 1, "maxLength": 200, "description": "Tema, palabra o autor."},
+        "x-guardados consultar --json-stdin", dueno="guardados_x", plazo_s=60,
+        propiedades={"texto": {"type": "string", "minLength": 1, "maxLength": 200, "description": "Tema, autor, enlace o palabras, en cualquier orden."},
+                     "por_significado": {"type": "boolean", "default": False,
+                                         "description": "Por la idea de «texto», aunque la publicación use otras palabras."},
+                     "favorita": {"type": "boolean", "description": "Solo las favoritas, o solo las que no lo son."},
+                     "etiqueta": {"type": "string", "minLength": 1, "maxLength": 40},
                      "dias": {"type": "integer", "minimum": 1, "maximum": 3650, "description": "Los últimos."},
                      "desde_dia": con_descripcion(DIA, "AAAA-MM-DD"), "hasta_dia": DIA},
-        entrada={"version_contrato": 1, "texto": "{texto}", "dias": "{dias}", "desde": "{desde_dia}",
-                 "hasta": "{hasta_dia}", "limite": 100},
-        vista=Vista({"guardados_en_total": "total", "sin_resumir": "pendientes"}, "guardados", {
-            "autor": "autor", "guardado": "guardado", "tema": "tema", "coleccion": "coleccion", "resumen": "resumen",
-            "texto": "texto", "nombra": "nombra.0.nombre", "enlace_de_lo_que_nombra": "nombra.0.enlace",
-            "enlace": "enlace"}, recorte=300, ajeno=True)),
+        entrada={"version_contrato": 1, "texto": "{texto}", "favorita": "{favorita}", "etiqueta": "{etiqueta}", "dias": "{dias}", "desde": "{desde_dia}",
+                 "hasta": "{hasta_dia}", "por_significado": "{por_significado}",
+                 # Por palabras, lo que las lleva; por significado todo se parece algo, y solo interesa lo primero.
+                 "limite": segun("por_significado", si=20, no=100)},
+        vista=Vista({"guardados_en_total": "total", "sin_resumir": "pendientes", "nota": "aviso"}, "guardados", {
+            "autor": "autor", "guardado": "guardado", "tema": "tema", "categorias": "categorias", "coleccion": "coleccion", "resumen": "resumen",
+            "favorita": "favorita", "etiquetas": "etiquetas", "apunte_de_la_persona": "nota", "texto": "texto", "nombra": "nombra.0.nombre", "enlace_de_lo_que_nombra": "nombra.0.enlace",
+            "enlace": "enlace", "parecido": "parecido"}, recorte=300, ajeno=True)),
+    consulta(
+        INTERNET, "x_descubrir_ver", textos("Consultar las novedades de lo que te interesa", "Check news on what interests you",
+                                        "查询你感兴趣内容的新动态"),
+        "Repositorios, modelos, artículos y noticias nuevos de lo que interesa a la persona, según lo que guarda de X.",
+        "x-descubrir ver --json-stdin", dueno="descubrir_x", entrada={"version_contrato": 1},
+        vista=Vista({"encendido": "activo", "buscado": "actualizado", "sin_respuesta": "sin_respuesta"}, "hallazgos", {
+            "que_es": "clase", "titulo": "titulo", "descripcion": "descripcion", "interes": "interes", "fecha": "fecha", "enlace": "enlace",
+            "estrellas": "datos.estrellas", "descargas": "datos.descargas", "puntos": "datos.puntos", "sin_ver": "nuevo", "decision": "decision"},
+            recorte=280, ajeno=True)),
     accion(
-        AREA, "internet_buscar", textos("Buscar en Internet", "Search the web", "搜索网络"),
+        INTERNET, "x_guardado_anotar", textos("Marcar y etiquetar lo guardado de X", "Mark and tag what you saved from X", "标记和添加标签：从 X 保存的内容"),
+        "Marca como favoritas publicaciones guardadas de X, les pone etiquetas o les apunta una nota. Solo cambia lo que se da.",
+        "x-guardados anotar", dueno="guardados_x", argumentos=("--json-stdin",),
+        propiedades={"enlaces": {"type": "array", "minItems": 1, "maxItems": 50, "items": {"type": "string", "maxLength": 200},
+                                 "description": "Los de x_guardados_ver."},
+                     "favorita": {"type": "boolean"},
+                     "etiquetas": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 40},
+                                   "description": "Todas las que quedan: sustituyen a las que hay."},
+                     "nota": {"type": "string", "maxLength": 4000, "description": "Sustituye a la que hay; vacía, la quita."}},
+        requeridas=("enlaces",),
+        entrada={"version_contrato": 1, "enlaces": "{enlaces}", "favorita": "{favorita}", "etiquetas": "{etiquetas}", "nota": "{nota}"},
+        # Lo de antes, para poder volver a ponerlo.
+        vista=Vista({"cambiadas": "cambiadas"}, "publicaciones", {
+            "enlace": "enlace", "favorita": "favorita", "etiquetas": "etiquetas", "etiquetas_antes": "antes.etiquetas",
+            "nota_antes": "antes.nota"}, recorte=4000, ajeno=True),
+        reversibilidad="condicional", auditoria={"tipo": "x_guardado_anotar"}),
+    accion(
+        INTERNET, "x_categoria_guardar", textos("Ordenar lo guardado de X", "Organize what you saved from X", "整理从 X 保存的内容"),
+        "Crea una categoría de lo guardado de X, que se llena sola con lo que cumpla una pista, o añade a la que hay.",
+        "x-guardados categoria", dueno="guardados_x", argumentos=("--json-stdin",),
+        propiedades={"nombre": {"type": "string", "minLength": 1, "maxLength": 40},
+                     "pistas": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 120},
+                                "description": "Palabra, enlace, @autor o «blood + anomaly» (las dos)."},
+                     "enlaces": {"type": "array", "maxItems": 50, "items": {"type": "string", "maxLength": 200},
+                                 "description": "Publicaciones que van en ella."}},
+        requeridas=("nombre",),
+        entrada={"version_contrato": 1, "nombre": "{nombre}", "pistas": "{pistas}", "enlaces": "{enlaces}"},
+        vista=Vista({"categoria": "categoria", "pistas": "pistas", "publicaciones": "coincidencias", "nueva": "nueva"}),
+        reversibilidad="condicional", auditoria={"tipo": "x_categoria_guardar"}),
+    accion(
+        INTERNET, "internet_buscar", textos("Buscar en Internet", "Search the web", "搜索网络"),
         "Busca páginas en Internet para responder con algo reciente que no sabe Brida. No busca modelos.",
         "busqueda-web", dueno="busqueda_web", argumentos=("--json-stdin",),
         propiedades={"texto": {"type": "string", "minLength": 1, "maxLength": 400,
@@ -162,14 +233,38 @@ OPERACIONES = (
         vista=Vista(lista="resultados", campos={"titulo": "titulo", "enlace": "url", "fecha": "fecha",
                                                 "texto": "fragmento"}, recorte=300, ajeno=True),
         # Apagada no se pregunta nada: se dice dónde se enciende.
-        preparar=Preparacion(("--json-stdin",), Vista({"impedimento": "impedimento", "buscador": "proveedor.nombre"}),
-                             huella=None, entrada={"version_contrato": 1, "operacion": "estado"}),
+        preparar=Preparacion(("--json-stdin",), Vista({"impedimento": "impedimento", "buscadores": "buscadores"}),
+                             huella=None, entrada={"version_contrato": 1, "operacion": "estado", "consulta": "{texto}"}),
         aprobacion=Aprobacion(
             motivo="sale_del_mac", objeto=textos("«{texto}»", "«{texto}»", "«{texto}»"),
-            efecto=textos("Envía ese texto, y nada más, a {previa.buscador} para buscarlo en Internet.",
-                          "Sends that text, and nothing else, to {previa.buscador} to search the web.",
-                          "仅将该文本发送给 {previa.buscador} 以搜索网络。")),
+            efecto=textos("Envía ese texto, y nada más, para buscarlo en Internet. Puede llegar a {previa.buscadores}. Si "
+                          "cuentan poco, abre las primeras páginas encontradas.",
+                          "Sends that text, and nothing else, to search the web. It may reach {previa.buscadores}. If they "
+                          "say little, it opens the first pages found.",
+                          "仅发送该文本以搜索网络，可能发送到 {previa.buscadores}。如果返回的内容太少，会打开排在最前面的网页。")),
         auditoria={"tipo": "internet_buscar"}),
+    accion(
+        INTERNET, "internet_leer", textos("Leer una página web", "Read a web page", "阅读网页"),
+        "Lee la página web de una dirección: qué pone y sus enlaces.",
+        "busqueda-web", dueno="busqueda_web", argumentos=("--json-stdin",),
+        propiedades={"direccion": {"type": "string", "minLength": 10, "maxLength": 1000, "pattern": "^https?://[^ ]+$"},
+                     "busca": {"type": "string", "maxLength": 200},
+                     "desde": ARGUMENTOS_LISTA["desde"]},
+        requeridas=("direccion",),
+        # Sin el permiso de la preparación solo se sigue leyendo lo que ya se abrió con él.
+        entrada={"version_contrato": 1, "operacion": "leer", "direccion": "{direccion}", "busca": "{busca}",
+                 "con_permiso": "{preparado.sale_a}"},
+        vista=Vista({"titulo": "titulo", "direccion": "direccion", "caracteres": "caracteres"}, texto="texto", ajeno=True),
+        preparar=Preparacion(("--json-stdin",), Vista({"impedimento": "impedimento", "sale_a": "sale_a"}), huella=None,
+                             entrada={"version_contrato": 1, "operacion": "comprobar", "direccion": "{direccion}"}),
+        aprobacion=Aprobacion(
+            motivo="sale_del_mac", solo_con="sale_a", objeto=textos("«{direccion}»", "«{direccion}»", "«{direccion}»"),
+            efecto=textos("Abre esa dirección desde este Mac, sin intermediarios, y lee su texto. {previa.sale_a} verá la "
+                          "dirección IP de tu conexión.",
+                          "Opens that address from this Mac, with no go-between, and reads its text. {previa.sale_a} will see "
+                          "your connection’s IP address.",
+                          "从这台 Mac 直接打开该地址并读取其文本。{previa.sale_a} 会看到你连接的 IP 地址。")),
+        auditoria={"tipo": "internet_leer"}),
     consulta(
         DOCUMENTOS, "colecciones_ver", textos("Consultar tus colecciones", "Check your collections", "查询你的合集"),
         "Las colecciones de documentos de la persona, con su id.", "documentos listar --json", dueno="documentos",

@@ -221,7 +221,8 @@ class CatalogoUI(unittest.TestCase):
                     ("ui_filtrar", {"seccion": "inventario", "consulta": "Inkling"},
                      "brida://seccion/inventario?q=Inkling"),
                     ("ui_abrir_modelo", {"modelo": "hy4-flash"}, "brida://modelo/hy4-flash"),
-                    ("ui_comando", {"comando": "ver.tema.coral"}, "brida://comando/ver.tema.coral"))
+                    ("ui_comando", {"comando": "ver.tema.coral"}, "brida://comando/ver.tema.coral"),
+                    ("x_marcadores_traer", {}, "brida://comando/x.traer-marcadores"))
         for nombre, argumentos, enlace in llamadas:
             with self.subTest(herramienta=nombre):
                 resultado = inv.invocar(nombre, argumentos)

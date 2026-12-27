@@ -60,6 +60,8 @@ final class SesionWebX: NSObject, WKNavigationDelegate, WKUIDelegate {
 
     /// Cuerpo JSON de una captura validable, entregado en el hilo principal.
     var alRecibirCaptura: ((Data) -> Void)?
+    /// La página de X ha dicho que hay sesión.
+    @ObservationIgnored var alEntrar: (() -> Void)?
 
     @ObservationIgnored private let identificador: UUID
     @ObservationIgnored private let pista: PistaSesionX
@@ -77,7 +79,11 @@ final class SesionWebX: NSObject, WKNavigationDelegate, WKUIDelegate {
     /// Mientras se cierra la sesión la vista es de relevo: no carga ni navega nada.
     @ObservationIgnored private var cerrando = false
     /// La vista está en reposo: se vació al salir del navegador y vuelve a cargar X al entrar.
-    @ObservationIgnored private var enReposo = false
+    @ObservationIgnored private(set) var enReposo = false
+    /// Identificadores de lo que ya está en Brida: el botón de esas publicaciones lo dice.
+    @ObservationIgnored var guardadas: Set<String> = [] {
+        didSet { if guardadas != oldValue { marcarGuardadas() } }
+    }
 
     /// Muestra local de pruebas: solo existe en el build de pruebas. Se pide con `--x-muestra=<html>`
     /// (capturas) o con la variable `BRIDA_X_MUESTRA`. Sin ninguna, la vista abre X.
@@ -103,6 +109,7 @@ final class SesionWebX: NSObject, WKNavigationDelegate, WKUIDelegate {
     private static let inicioX = URL(string: "https://x.com/home")!
     /// Página de acceso: «Volver a entrar» lleva aquí en un clic. X redirige solo si no hay sesión.
     private static let inicioSesionX = URL(string: "https://x.com/i/flow/login")!
+    private static let marcadoresX = URL(string: "https://x.com/i/bookmarks")!
 
     /// `duracionAviso`: cuánto tiempo se muestra un fallo del detector antes de retirarse.
     /// `identificador`: almacén de WebKit; por omisión, el de esta instancia. Las pruebas pasan
@@ -149,22 +156,51 @@ final class SesionWebX: NSObject, WKNavigationDelegate, WKUIDelegate {
     /// Carga la página de inicio (o la muestra local) si el navegador está en reposo o sin página.
     func iniciarSiHaceFalta() {
         guard !cerrando, enReposo || (web.url == nil && !cargando) else { return }
-        enReposo = false
-        web.setAllMediaPlaybackSuspended(false)
+        despertar()
         irAInicio()
     }
 
     /// Abre solo una URL de compositor creada por Brida; la página nunca publica por sí sola.
     func navegarAlCompositor(_ url: URL) {
         guard url.scheme == "https", url.host == "x.com", url.path == "/intent/post" else { return }
+        despertar()
+        turno += 1
         web.load(URLRequest(url: url))
     }
 
-    func irAInicio() {
+    func irAInicio() { abrir(Self.inicioX) }
+
+    /// Los marcadores de la cuenta que tenga la sesión abierta.
+    func abrirMarcadores() {
+        guard !cerrando else { return }
+        despertar()
+        errorCarga = nil
+        abrir(Self.marcadoresX)
+    }
+
+    /// Sale del reposo sin pasar por el inicio de X, que pisaría la página que se va a abrir.
+    private func despertar() {
+        enReposo = false
+        web.setAllMediaPlaybackSuspended(false)
+    }
+
+    /// Abre una publicación para leerla. Solo la suya.
+    func abrirPublicacion(_ clave: String) {
+        guard !cerrando, let limpia = URLCanonicaX.canonica(clave), let url = URL(string: limpia) else { return }
+        despertar()
+        errorCarga = nil
+        abrir(url)
+    }
+
+    /// Aumenta cada vez que alguien lleva la página a otro sitio. Quien la usaba lo mira antes de soltarla: si ha cambiado, ya no es suya.
+    @ObservationIgnored private(set) var turno = 0
+
+    private func abrir(_ url: URL) {
+        turno += 1
         if let muestra = Self.muestra {
             web.loadFileURL(muestra, allowingReadAccessTo: muestra.deletingLastPathComponent())
         } else {
-            web.load(URLRequest(url: Self.inicioX))
+            web.load(URLRequest(url: url))
         }
     }
 
@@ -174,11 +210,8 @@ final class SesionWebX: NSObject, WKNavigationDelegate, WKUIDelegate {
         reentradaSolicitada = true
         sesionInvalidada = false
         comprobacionSesion?.cancel()
-        if let muestra = Self.muestra {
-            web.loadFileURL(muestra, allowingReadAccessTo: muestra.deletingLastPathComponent())
-        } else {
-            web.load(URLRequest(url: Self.inicioSesionX))
-        }
+        despertar()
+        abrir(Self.inicioSesionX)
     }
 
     /// Al salir del navegador: corta la carga, suspende los medios y vacía la página. Así no queda
@@ -192,6 +225,54 @@ final class SesionWebX: NSObject, WKNavigationDelegate, WKUIDelegate {
         web.loadHTMLString("", baseURL: nil)
     }
 
+    /// Dónde sigue la página cuando se sale del navegador a media importación.
+    @ObservationIgnored private var ventanaApartada: NSPanel?
+
+    /// WebKit congela una página que no se ve: no la pinta y X no trae más. Se queda en una ventana transparente, con
+    /// dos puntos dentro de la pantalla, que no recibe el ratón ni el teclado.
+    func apartar() {
+        guard !enReposo, !cerrando, ventanaApartada == nil, let vista else { return }
+        let marco = NSRect(x: 0, y: 0, width: 1_000, height: 900)
+        let panel = NSPanel(contentRect: marco, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        panel.isReleasedWhenClosed = false
+        panel.level = .floating
+        panel.alphaValue = 0
+        panel.hasShadow = false
+        panel.ignoresMouseEvents = true
+        panel.hidesOnDeactivate = false
+        panel.isExcludedFromWindowsMenu = true
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+        panel.setAccessibilityElement(false)
+        vista.removeFromSuperview()
+        vista.frame = marco
+        vista.autoresizingMask = [.width, .height]
+        panel.contentView?.addSubview(vista)
+        if let pantalla = NSScreen.main?.frame {
+            panel.setFrameOrigin(NSPoint(x: pantalla.maxX - 2, y: pantalla.minY))
+        }
+        panel.orderFrontRegardless()
+        ventanaApartada = panel
+    }
+
+    /// El navegador vuelve a estar a la vista: su página ya está en él.
+    func recuperar() {
+        ventanaApartada?.close()
+        ventanaApartada = nil
+    }
+
+    /// Sigue en su ventana apartada.
+    var apartada: Bool { ventanaApartada != nil }
+
+    /// Nadie la está mirando ni hay otra cosa en marcha con ella.
+    var libre: Bool { !cerrando && ventanaApartada == nil && vista?.window == nil }
+
+    /// Lo que se hacía con la página apartada acabó. Si nadie la mira, se vacía como al salir del navegador.
+    func importacionTerminada() {
+        guard ventanaApartada != nil else { return }
+        recuperar()
+        reposar()
+    }
+
     func recargar() { web.reload() }
     func atras() { web.goBack() }
     func adelante() { web.goForward() }
@@ -201,6 +282,7 @@ final class SesionWebX: NSObject, WKNavigationDelegate, WKUIDelegate {
     /// solo después se borra el almacén. Un fallo se muestra como error de carga, nunca en silencio.
     func cerrarSesion() async {
         cerrando = true
+        recuperar()
         comprobacionSesion?.cancel()
         defer { cerrando = false }
         let soltada = soltarVista()
@@ -357,20 +439,11 @@ final class SesionWebX: NSObject, WKNavigationDelegate, WKUIDelegate {
         guard !cerrando, Self.esPaginaDeX(web.url, permiteMuestraLocal: Self.permiteMuestraLocal) else {
             return true
         }
-        let almacen = almacenWebKitPrueba ?? WKWebsiteDataStore(forIdentifier: identificador)
-        let cookies = await almacen.httpCookieStore.allCookies()
-        // `auth_token` es la cookie de sesión de X. Una caducada que WebKit aún no purgó no
-        // cuenta: X ya no la acepta y la página pedirá acceso.
-        let ahora = Date.now
-        let conectado = cookies.contains { cookie in
-            cookie.name == "auth_token"
-                && Self.esDominioDeX(cookie.domain)
-                && (cookie.expiresDate == nil || cookie.expiresDate! > ahora)
-        }
-        if conectado {
+        if await haySesion() {
             pista.marcarIniciada()
             sesionInvalidada = false
             reentradaSolicitada = false
+            alEntrar?()
             return true
         }
         // Sin sesión previa no hay nada caducado que anunciar; tras pulsar «Volver a entrar»
@@ -385,6 +458,16 @@ final class SesionWebX: NSObject, WKNavigationDelegate, WKUIDelegate {
             return false
         default:
             return false
+        }
+    }
+
+    /// `auth_token` es la cookie de sesión de X. Una caducada que WebKit aún no purgó no cuenta: X ya no la acepta y la
+    /// página pedirá acceso.
+    func haySesion() async -> Bool {
+        let almacen = almacenWebKitPrueba ?? WKWebsiteDataStore(forIdentifier: identificador)
+        let ahora = Date.now
+        return await almacen.httpCookieStore.allCookies().contains { cookie in
+            cookie.name == "auth_token" && Self.esDominioDeX(cookie.domain) && cookie.expiresDate.map { $0 > ahora } ?? true
         }
     }
 
@@ -470,6 +553,19 @@ final class SesionWebX: NSObject, WKNavigationDelegate, WKUIDelegate {
                 in: nil,
                 contentWorld: mundo
             )
+            marcarGuardadas()
+        }
+    }
+
+    private func marcarGuardadas() {
+        guard let vista, !guardadas.isEmpty else { return }
+        let ids = Array(guardadas)
+        Task { @MainActor in
+            do {
+                _ = try await vista.callAsyncJavaScript(
+                    SelectoresX.llamadaMarcar, arguments: ["ids": ids], in: nil,
+                    contentWorld: .world(name: SelectoresX.nombreMundo))
+            } catch { /* Solo marca en la página lo ya guardado: si la página se fue, no hay nada que marcar. */ }
         }
     }
 
@@ -574,6 +670,54 @@ final class SesionWebX: NSObject, WKNavigationDelegate, WKUIDelegate {
         guard let esquema = url.scheme?.lowercased(), esquema == "https" || esquema == "http" else { return false }
         return !URLCanonicaX.esHostDeX(url.host ?? "")
     }
+}
+
+extension SesionWebX: PaginaMarcadoresX {
+    var vaciada: Bool { enReposo || cerrando }
+    var fallo: String? { errorCarga }
+    var enOtraCosa: Bool {
+        ventanaApartada == nil && !enReposo && web.window?.isVisible == true && web.url?.path != Self.marcadoresX.path
+    }
+
+    func paso() async -> Data? {
+        do {
+            let valor = try await web.callAsyncJavaScript(
+                SelectoresX.llamadaPaso, arguments: [:], in: nil, contentWorld: .world(name: SelectoresX.nombreMundo))
+            return (valor as? String).map { Data($0.utf8) }
+        } catch {
+            return nil
+        }
+    }
+
+    /// Lo que se guardaría de esa publicación, con el resto de su hilo si es su propia página. `nil` si no está a la vista.
+    func capturar(_ identificador: String) async -> Data? {
+        do {
+            let valor = try await web.callAsyncJavaScript(
+                SelectoresX.llamadaCaptura, arguments: ["id": identificador], in: nil, contentWorld: .world(name: SelectoresX.nombreMundo))
+            return (valor as? String).map { Data($0.utf8) }
+        } catch {
+            return nil
+        }
+    }
+
+    func abrirLectura(_ peticion: PeticionX) {
+        guard !cerrando else { return }
+        despertar()
+        errorCarga = nil
+        abrir(peticion.direccion)
+    }
+
+    func perfil() async -> Data? {
+        do {
+            let valor = try await web.callAsyncJavaScript(
+                SelectoresX.llamadaPerfil, arguments: [:], in: nil, contentWorld: .world(name: SelectoresX.nombreMundo))
+            return (valor as? String).map { Data($0.utf8) }
+        } catch {
+            return nil
+        }
+    }
+
+    func pideEntrar() async -> Bool { await estadoDeSesionEnLaPagina() == "sinSesion" }
 }
 
 /// Puente de mensajes del script. WebKit retiene a sus manejadores: si el manejador fuera la sesión,

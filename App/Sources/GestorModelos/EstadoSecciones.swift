@@ -234,11 +234,31 @@ final class EstadoSecciones {
 
     /// Vuelve a la publicación guardada, con su ficha abierta.
     func volverAlGuardado() {
-        guard let origen = guardadoDeOrigen, let x = Seccion.todasPorId["x"] else { return }
+        guard let origen = guardadoDeOrigen else { return }
         guardadoDeOrigen = nil
         seccionRelacionada = nil
-        solicitarControl(seccion: x.id, consulta: origen.id.uuidString, pestana: "guardado")
+        abrirGuardadoDeX(origen.id)
+    }
+
+    func abrirGuardadoDeX(_ id: UUID) {
+        guard let x = Seccion.todasPorId["x"] else { return }
+        solicitarControl(seccion: x.id, consulta: id.uuidString, pestana: "guardado")
         seleccionar(x)
+    }
+
+    /// Lo guardado que lleva esa publicación. Si la sección X aún no se ha abierto, se mira en su archivo.
+    func guardadoDeX(_ publicacion: URLCanonicaX.Tweet, archivo: URL = ModeloX.archivoPorOmision) async -> UUID? {
+        func buscar(_ elementos: [ElementoX]) -> UUID? {
+            elementos.first { $0.publicaciones.contains { $0.identificador == publicacion.identificador } }?.id
+        }
+        if let id = buscar(memoria.x.elementos) { return id }
+        do { return buscar(try await AlmacenColeccionesX(archivo: archivo).todos()) } catch { return nil }
+    }
+
+    /// Todo lo guardado de X, también si su sección aún no se ha abierto. Si no se puede leer, la sección X dice por qué.
+    func todoLoGuardadoDeX(archivo: URL = ModeloX.archivoPorOmision) async -> [ElementoX] {
+        guard memoria.x.elementos.isEmpty else { return memoria.x.elementos }
+        do { return try await AlmacenColeccionesX(archivo: archivo).todos() } catch { return [] }
     }
 
     /// La pestaña que enseña una sección. La de una sección que ya no está delante no cuenta.

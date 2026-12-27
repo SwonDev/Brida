@@ -3,7 +3,7 @@ import GestorModelosCore
 import Testing
 @testable import GestorModelos
 
-@Suite("Lo que el Finder cuenta de más")
+@Suite("Lo que el Finder cuenta de más", .estadoDePruebaPropio)
 struct NotaEspacioPurgableTests {
     @Test("Solo se aclara si la diferencia se nota, y en un disco externo no hay nada que aclarar")
     func cuandoSeDice() {

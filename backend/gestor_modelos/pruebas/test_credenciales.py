@@ -93,7 +93,8 @@ class TestEntornoDeLaSuite(unittest.TestCase):
     def test_cada_subproceso_recibe_un_entorno_sin_el_servicio_del_llavero(self):
         suite = self._suite()
         proc = subprocess.CompletedProcess(args=[], returncode=0, stdout="", stderr="Ran 1 test\nOK\n")
-        with mock.patch.object(suite.guarda, "entorno_vigilado", side_effect=lambda env, *a: env), \
+        with mock.patch.object(suite, "equipo_fijo", return_value="/equipo"), \
+                mock.patch.object(suite.guarda, "entorno_vigilado", side_effect=lambda env, *a: env), \
                 mock.patch.object(suite.guarda, "ejecutar_vigilado",
                                   return_value=(proc, 0, [])) as lanzar:
             suite.ejecutar_archivo("test_ejemplo", "/sandbox",
@@ -102,7 +103,7 @@ class TestEntornoDeLaSuite(unittest.TestCase):
         env = lanzar.call_args.args[1]
         self.assertNotIn("UNIFICADA_KEYCHAIN_SERVICIO", env)
         self.assertEqual((env["BRIDA_TMP"], env["GESTOR_PRUEBA"]), ("/sandbox", "/sandbox/pruebas-gestor/s"))
-        self.assertEqual(env["PATH"], "/usr/bin:/bin")
+        self.assertEqual(env["PATH"], "/equipo:/usr/bin:/bin")
 
     def test_el_servicio_del_llavero_no_llega_al_subproceso_aunque_este_en_os_environ(self):
         """El valor ficticio vive en `os.environ` del proceso que lanza la suite: el subproceso que

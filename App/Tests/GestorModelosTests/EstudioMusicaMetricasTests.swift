@@ -5,6 +5,7 @@
 //  Ninguna prueba lanza una generación ni lee archivos personales.
 //
 
+import ArbolPulsable
 import AppKit
 import Foundation
 @testable import GestorModelos
@@ -269,7 +270,8 @@ struct SalidaMusicaTests {
         return almacen
     }
 
-    @Test("ACE instrumental desactiva y descarta la letra guardada")
+    @Test("ACE instrumental desactiva y descarta la letra guardada",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func aceInstrumentalIgnoraLetra() throws {
         let almacen = try almacenACEInstrumental()
         almacen.letra = "[verse]\nLetra que no debe enviarse"
@@ -311,7 +313,8 @@ struct SalidaMusicaTests {
         #expect(!texto.contains("Escribe la letra o usa [instrumental]."))
     }
 
-    @Test("Sin modelo no se dibujan ni la estimación ni los formatos, y lo que no salió lo cuenta el lienzo")
+    @Test("Sin modelo no se dibujan ni la estimación ni los formatos, y lo que no salió lo cuenta el lienzo",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func sinModeloNiEstimacionNiFormatos() throws {
         let almacen = AlmacenEstudio()
         almacen.modalidad = .musica
@@ -326,7 +329,8 @@ struct SalidaMusicaTests {
         #expect(!texto.contains("kHz"))
     }
 
-    @Test("Con un modelo inventariado pero sin elegir tampoco se anuncia salida")
+    @Test("Con un modelo inventariado pero sin elegir tampoco se anuncia salida",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func modeloSinElegir() throws {
         let almacen = try almacenConCover()
         almacen.modeloMusicaId = ""
@@ -334,7 +338,8 @@ struct SalidaMusicaTests {
         #expect(try !textoDibujado(BarraAccionMusica(almacen: almacen)).contains("WAV"))
     }
 
-    @Test("Con modelo se dibujan la estimación en segundos y pasos, y los formatos de salida")
+    @Test("Con modelo se dibujan la estimación en segundos y pasos, y los formatos de salida",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func conModeloEstimacionYFormatos() throws {
         let almacen = try almacenConCover()
         let pasos = FormatoNumeros.plural(almacen.pasosMusica, "paso", "pasos")
@@ -356,7 +361,8 @@ struct SalidaMusicaTests {
         #expect(almacen.salidaMusica?.formatos == "FLAC · estéreo · 48 kHz")
     }
 
-    @Test("La hoja que confirma el audio del cover lleva dentro la licencia y su advertencia")
+    @Test("La hoja que confirma el audio del cover lleva dentro la licencia y su advertencia",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func hojaConLicencia() throws {
         let almacen = try almacenConCover()
         almacen.archivoPorConfirmar = URL(fileURLWithPath: "/sintetico/maqueta.wav")
@@ -369,7 +375,8 @@ struct SalidaMusicaTests {
         #expect(texto.contains("Copiar y usar"))
     }
 
-    @Test("El resultado vacío dice qué pulsar para crear una canción")
+    @Test("El resultado vacío dice qué pulsar para crear una canción",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func elVacioDelResultadoOrienta() throws {
         let almacen = AlmacenEstudio()
         let texto = try textoDibujado(ResultadoMusica(almacen: almacen))
@@ -402,7 +409,8 @@ struct SalidaMusicaTests {
         return almacen
     }
 
-    @Test("La hoja con licencia no declarada dice «Licencia desconocida»")
+    @Test("La hoja con licencia no declarada dice «Licencia desconocida»",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func hojaConLicenciaDesconocida() throws {
         let almacen = try almacenConLicenciaNoDeclarada()
         almacen.archivoPorConfirmar = URL(fileURLWithPath: "/sintetico/maqueta.wav")

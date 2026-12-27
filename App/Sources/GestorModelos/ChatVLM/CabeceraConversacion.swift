@@ -33,35 +33,145 @@ nonisolated enum PlegadoCabecera {
 
 /// La línea que queda arriba mientras se conversa.
 struct CabeceraConversacion: View {
-    let titulo: String
+    let almacen: AlmacenChatVLM
     let pestana: Binding<PestanaAsistente>
-    let ocupado: Bool
-    let nueva: () -> Void
-    let historial: () -> Void
+    @Environment(PreferenciasApp.self) private var preferencias: PreferenciasApp?
+    @State private var aviso: String?
+    @State private var avisoEsError = false
+
+    private var titulo: String { almacen.conversacionActiva?.titulo ?? TextosZona02c.t("vista-asistente.titulo-chat") }
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            linea
+            AvisoExportacionHistorial(texto: $aviso, esError: $avisoEsError)
+        }
+    }
+
+    private var linea: some View {
         HStack(spacing: Estilo.espacioControl) {
             Text(verbatim: titulo).font(Estilo.valorTarjeta).foregroundStyle(Estilo.texto)
                 .lineLimit(1).truncationMode(.tail)
                 .tooltipBrida(titulo)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("asistente.cabecera-recogida")
+            MenuConversacionVLM(almacen: almacen, aviso: $aviso, avisoEsError: $avisoEsError)
             Spacer(minLength: Estilo.espacioControl)
             MenuBrida(TextosZona02c.t("vista-asistente.vista-accesible"), opciones: PestanaAsistente.allCases.map { ($0, $0.titulo) },
                       seleccion: pestana, mostrarEtiqueta: false)
                 .fixedSize()
-            Button(TextosZona02a.t("chat.nueva-conversacion"), action: nueva)
+            MenuRecientesVLM(almacen: almacen)
+            Button(TextosZona02a.t("chat.nueva-conversacion")) { almacen.nuevaConversacion() }
                 .buttonStyle(.bridaSecundario)
-                .disabled(ocupado)
+                .disabled(almacen.ocupado)
                 .fixedSize()
+                .tooltipBrida(preferencias?.atajos.combinacion(de: "asistente.nueva")?.visible)
                 .accessibilityLabel(TextosZona02a.t("chat.nueva-conversacion.accesible"))
-            Button(TextosZona02a.t("chat.historial.titulo"), action: historial)
+            Button(TextosZona02a.t("chat.historial.titulo")) { almacen.mostrandoHistorial = true }
                 .buttonStyle(.bridaSecundario)
                 .fixedSize()
+                .tooltipBrida(preferencias?.atajos.combinacion(de: "asistente.historial")?.visible)
                 .accessibilityLabel(TextosZona02a.t("chat.historial.accesible"))
         }
         .padding(.horizontal, Estilo.espacioMargen)
         .padding(.vertical, Estilo.espacioControl)
+    }
+}
+
+/// «⋯»: lo que se hace con la conversación abierta. Va junto a su nombre, esté recogida la cabecera o no.
+struct MenuConversacionVLM: View {
+    let almacen: AlmacenChatVLM
+    @Binding var aviso: String?
+    @Binding var avisoEsError: Bool
+
+    var body: some View {
+        if let conversacion = almacen.conversacionActiva {
+            MenuAccionesBrida(TextosZona02a.t("chat.conversacion.acciones"), acciones: acciones(conversacion),
+                              estiloIconoFila: true, iconoSiempreVisible: true)
+                .accessibilityIdentifier("asistente.conversacion.acciones")
+        }
+    }
+
+    private func acciones(_ conversacion: ConversacionVLM) -> [AccionMenuBrida] {
+        [
+            AccionMenuBrida(titulo: TextosZona02a.t("chat.renombrar")) { almacen.pedirRenombrado(conversacion.id) },
+            AccionMenuBrida(titulo: TextosZona02a.t(conversacion.fijada ? "chat.desfijar" : "chat.fijar")) {
+                almacen.alternarFijacion(conversacion.id)
+            },
+            AccionMenuBrida(titulo: TextosZona02a.t("chat.hilo.buscar")) { almacen.vecesBuscarEnHilo += 1 },
+            AccionMenuBrida(titulo: TextosZona02a.t("chat.menu.exportar-markdown"), abreGrupo: true) { exportar(conversacion, .markdown) },
+            AccionMenuBrida(titulo: TextosZona02a.t("chat.menu.exportar-archivo")) { exportar(conversacion, .json) },
+            AccionMenuBrida(titulo: TextosZona02a.t("chat.borrar.titulo"), destructiva: true, habilitada: !almacen.ocupado, abreGrupo: true) {
+                almacen.conversacionParaBorrar = conversacion.id
+            },
+        ]
+    }
+
+    private func exportar(_ conversacion: ConversacionVLM, _ formato: FormatoExportacionHistorial) {
+        guard let resultado = ExportacionHistorialChatVLM.guardar([conversacion], carpetaNombre: nil, nombre: conversacion.titulo,
+                                                                  formato: formato) else { return }
+        (aviso, avisoEsError) = resultado
+    }
+}
+
+/// Las últimas conversaciones, para cambiar sin abrir el historial.
+struct MenuRecientesVLM: View {
+    static let maximo = 8
+    let almacen: AlmacenChatVLM
+
+    static func recientes(_ conversaciones: [ConversacionVLM]) -> [ConversacionVLM] {
+        Array(conversaciones.sorted { $0.actualizada > $1.actualizada }.prefix(maximo))
+    }
+
+    var acciones: [AccionMenuBrida] {
+        Self.recientes(almacen.conversaciones).map { conversacion in
+            let titulo = conversacion.titulo.count > 48 ? "\(conversacion.titulo.prefix(47))…" : conversacion.titulo
+            return AccionMenuBrida(titulo: almacen.tieneBorrador(conversacion.id) ? TextosZona02a.t("chat.sin-enviar.titulo", titulo) : titulo,
+                                   marcada: conversacion.id == almacen.conversacionActivaID) { almacen.abrir(conversacion.id) }
+        }
+    }
+
+    var body: some View {
+        let acciones = acciones
+        MenuAccionesBrida(TextosZona02a.t("chat.recientes"), acciones: acciones, alinearMenuDerecha: true)
+            .fixedSize()
+            .disabled(acciones.isEmpty)
+            .accessibilityLabel(TextosZona02a.t("chat.recientes.accesible"))
+    }
+}
+
+/// Los atajos de la conversación valen mientras el Asistente está delante, esté o no su botón a la vista.
+struct AtajosConversacionVLM: View {
+    let almacen: AlmacenChatVLM
+    @Environment(PreferenciasApp.self) private var preferencias: PreferenciasApp?
+
+    var body: some View {
+        ZStack {
+            boton("asistente.nueva", TextosZona02a.t("chat.nueva-conversacion")) { if !almacen.ocupado { almacen.nuevaConversacion() } }
+            boton("asistente.historial", TextosZona02a.t("chat.historial.titulo")) { almacen.mostrandoHistorial = true }
+        }
+    }
+
+    private func boton(_ comando: String, _ titulo: String, _ accion: @escaping () -> Void) -> some View {
+        BotonSoloAtajo(titulo, accion: accion).keyboardShortcut(preferencias?.atajos.clave(de: comando))
+    }
+}
+
+/// Un botón que solo existe por su atajo: tiene nombre, pero ni se ve ni ocupa sitio.
+struct BotonSoloAtajo: View {
+    let titulo: String
+    let accion: () -> Void
+
+    init(_ titulo: String, accion: @escaping () -> Void) {
+        self.titulo = titulo
+        self.accion = accion
+    }
+
+    var body: some View {
+        Button(action: accion) { Color.clear.frame(width: 0, height: 0) }
+            .buttonStyle(EstiloBotonPlanoBrida())
+            .accessibilityLabel(titulo).frame(width: 0, height: 0)
+            .opacity(0).accessibilityHidden(true).focusable(false)
     }
 }
 

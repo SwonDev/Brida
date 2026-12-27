@@ -157,6 +157,7 @@ _REG = os.environ.get("GESTOR_GUARDA_REGISTRO")
 _PREFIJOS = tuple(p for p in os.environ.get("GESTOR_GUARDA_PREFIJOS", "").split(os.pathsep) if p)
 _RAICES_EXACTAS = frozenset(p.rstrip(os.sep) for p in _PREFIJOS if p.endswith(os.sep))
 _ESCRITURA = ("w", "a", "x", "+")
+_PROYECTO = os.path.join(os.environ["GESTOR_APP_ROOT"], "") if os.environ.get("GESTOR_APP_ROOT") else None
 _DENTRO = [False]
 
 
@@ -188,6 +189,12 @@ def _registrar(evento, ruta):
         _DENTRO[0] = False
 
 
+def _escribe(args):
+    _, modo, flags = (list(args) + [None, None, None])[:3]
+    return (isinstance(modo, str) and any(c in modo for c in _ESCRITURA)) or (
+        isinstance(flags, int) and flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC))
+
+
 def _gancho(evento, args):
     if _DENTRO[0]:
         return
@@ -195,16 +202,18 @@ def _gancho(evento, args):
         # Toda apertura o listado bajo /Volumes (lea o escriba) se registra: ninguna prueba puede
         # abrir ni enumerar el volumen real; la suite falla el archivo si encuentra alguna.
         ruta_abs = _ruta_abs((list(args) + [None])[0])
-        if ruta_abs and (ruta_abs == "/Volumes" or ruta_abs.startswith("/Volumes/")):
+        en_volumen = ruta_abs and (ruta_abs == "/Volumes" or ruta_abs.startswith("/Volumes/"))
+        # Con el repositorio en un disco externo, leer sus fuentes no es tocar la biblioteca. Escribir en él sí se cuenta.
+        if en_volumen and _PROYECTO and (ruta_abs + "/").startswith(_PROYECTO) and (evento != "open" or not _escribe(args)):
+            return
+        if en_volumen:
             _registrar("volumen", ruta_abs)
             _registrar("quien", _quien())
             return
         if evento != "open":
             return
-        ruta, modo, flags = (list(args) + [None, None, None])[:3]
-        escribe = (isinstance(modo, str) and any(c in modo for c in _ESCRITURA)) or (
-            isinstance(flags, int) and flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC))
-        if not escribe:
+        ruta = args[0]
+        if not _escribe(args):
             return
     elif evento in ("os.remove", "os.rmdir", "os.mkdir", "os.utime", "os.truncate"):
         ruta = args[0]

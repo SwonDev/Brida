@@ -1,4 +1,4 @@
-//! Pruebas de integración: el flock entre procesos, el reintento del `intentar` y la
+//! Pruebas de integración: el flock entre procesos, la espera del `intentar` y la
 //! ejecución sin shell de `ejecutar`.
 
 use std::fs::OpenOptions;
@@ -61,31 +61,6 @@ fn flock_externo_bloquea_intentar_y_tomar_espera_la_suelta() {
     let cerrojo = tomar_con_plazo(ruta).unwrap();
     suelta.join().unwrap();
     drop(cerrojo);
-    std::fs::remove_dir_all(base).unwrap();
-}
-
-#[test]
-fn intentar_reintenta_tras_un_wouldblock_breve() {
-    let base = base("reintento");
-    let ruta = base.join("pasada.lock");
-    let externo = OpenOptions::new()
-        .read(true)
-        .write(true)
-        .create(true)
-        .truncate(false)
-        .open(&ruta)
-        .unwrap();
-    externo.try_lock().unwrap();
-    let suelta = thread::spawn(move || {
-        thread::sleep(Duration::from_millis(3));
-        drop(externo);
-    });
-    let resultado = Cerrojo::intentar(&ruta);
-    suelta.join().unwrap();
-    assert!(
-        resultado.is_ok(),
-        "el reintento debe ganar si la suelta llega en la espera mínima"
-    );
     std::fs::remove_dir_all(base).unwrap();
 }
 

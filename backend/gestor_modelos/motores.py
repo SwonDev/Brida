@@ -26,6 +26,8 @@ from .tabla_procesos import salida_ps
 from .motores_registro import (
     API_GITHUB,
     Aplazada,
+    AvisosSinArreglo,
+    PruebaNoSuperada,
     CANALES,
     CANAL_CONGELADA,
     CANAL_ESTABLE,

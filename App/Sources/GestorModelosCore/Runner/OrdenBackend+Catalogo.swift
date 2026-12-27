@@ -57,7 +57,7 @@ public extension OrdenBackend {
         // MARK: Todo lo demás no toca la instantánea de catálogo
         case .estadoApp, .agentesEstado, .baseEstado, .basePiezas, .baseEstadoVersion, .logs, .medidas, .benchmarkMultimedia, .recomendaciones,
              .catalogoRecomendados, .preflightMagnitude, .ggufLocales, .uso, .usoRango,
-             .peticiones, .buscarSemantico, .mejoraPrompt, .textoEstudio, .busquedaWeb,
+             .peticiones, .buscarSemantico, .xGuardadosBuscar, .xDescubrirVer, .xDescubrirRefrescar, .xDescubrirDecidir, .mejoraPrompt, .textoEstudio, .busquedaWeb,
              .perfiles, .perfilesParametros, .perfilesGuardar, .perfilesPreset,
              .perfilesActivar, .perfilesRestablecer, .retencion, .prometheusEstado,
              .prometheusArchivo, .retencionCambio, .descargas, .trabajoPausar,

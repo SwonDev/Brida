@@ -109,6 +109,12 @@ def aplicado(**extra) -> dict:
     return {"estado": "aplicado", "motor": "llamacpp", "contexto": 32768, "ok": True, **extra}
 
 
+def con_gancho(lib: str) -> str:
+    """`lib` delante del `PYTHONPATH` de la suite: ahí va el gancho que fija la memoria del Mac de las pruebas. Sin él, el CLI
+    mide la de verdad y en un Mac pequeño dice que el contexto no cabe."""
+    return os.pathsep.join(filter(None, (lib, os.environ.get("PYTHONPATH"))))
+
+
 def cli_bajo_prueba(lib: str) -> str:
     """El CLI de la lib bajo prueba en su disposición: el `bin` cuelga de la lib (repo/borrador) o de
     su padre (instalada). `entorno.binarios` resuelve las dos disposiciones y `GESTOR_BIN` manda."""
@@ -1191,7 +1197,7 @@ class TestPuntaAPuntaCLI(unittest.TestCase):
                 "GESTOR_PRUEBA_RAIZ": entorno.volumen_de_sandbox(self.estado_dir),
                 "GESTOR_LIB": lib,
                 "GESTOR_BIN": self.bin_dir,
-                "PYTHONPATH": lib,
+                "PYTHONPATH": con_gancho(lib),
                 "PYTHONDONTWRITEBYTECODE": "1",
                 "E2E_ESTADO": self.estado_dir,
                 "E2E_SPEC": self.spec_file,
@@ -1231,7 +1237,7 @@ class TestPuntaAPuntaCLI(unittest.TestCase):
         env = dict(os.environ)
         env.update({"HOME": self.home, "GESTOR_PRUEBA": self.estado_dir,
                     "GESTOR_PRUEBA_RAIZ": entorno.volumen_de_sandbox(self.estado_dir), "GESTOR_LIB": LIB,
-                    "PYTHONPATH": LIB, "PYTHONDONTWRITEBYTECODE": "1"})
+                    "PYTHONPATH": con_gancho(LIB), "PYTHONDONTWRITEBYTECODE": "1"})
         env.pop("GESTOR_TEST_INTERNO", None)
         return subprocess.run([os.path.join(LIB, "bin", "modelos-control"), *args],
                               cwd=LIB, capture_output=True, text=True, env=env, timeout=120)
@@ -1295,7 +1301,7 @@ class TestPuntaAPuntaCLI(unittest.TestCase):
         env = dict(os.environ)
         env.update({"HOME": self.home, "GESTOR_PRUEBA": self.estado_dir,
                     "GESTOR_PRUEBA_RAIZ": entorno.volumen_de_sandbox(self.estado_dir), "GESTOR_LIB": LIB,
-                    "PYTHONPATH": LIB, "PYTHONDONTWRITEBYTECODE": "1",
+                    "PYTHONPATH": con_gancho(LIB), "PYTHONDONTWRITEBYTECODE": "1",
                     "E2E_ESTADO": self.estado_dir, "E2E_IDENT": self.IDENT,
                     "E2E_CLI": os.path.join(LIB, "bin", "modelos-control")})
         env.pop("GESTOR_TEST_INTERNO", None)

@@ -194,14 +194,14 @@ def doctor(carpeta: str) -> str:
 def prueba(destino: str) -> tuple[str, str]:
     if os.path.exists(SINTOMAS):
         return "bloqueado", "hay síntomas de watchdog/IOGPU registrados"
+    candidatos = modelos_con_motor("megakernel")
     libre, motivo = memoria_libre()   # NADA cargado, ni el servicio dedicado de MTPLX
-    if not libre:
+    if candidatos and not libre:
         return "aplazada", motivo
     if (malas := doctor(destino)):
         return "fallo", f"mkserve doctor: {malas}"
-    candidatos = modelos_con_motor("megakernel")
-    if not candidatos:
-        return "aplazada", "ningún modelo del catálogo usa megakernel"
+    if not candidatos:   # esperar a un modelo la dejaría pendiente para siempre; al dar de alta uno se prueba con él
+        return "ok", "mkserve doctor pasa; ningún modelo la usa todavía para probarla entera"
     ident, spec = candidatos[0]
     estado, detalle, _ = probar_spec({**spec, "motor": "megakernel", "binario": f"{destino}/.venv/bin/python"}, ident,
                                      con_cargados=False)

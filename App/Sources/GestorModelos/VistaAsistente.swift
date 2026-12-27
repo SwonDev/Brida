@@ -12,6 +12,7 @@ import GestorModelosCore
 import SwiftUI
 
 struct VistaAsistente: View {
+    @Environment(PreferenciasApp.self) private var preferencias: PreferenciasApp?
     @Environment(AlmacenApp.self) private var almacen
     @Environment(EstadoSecciones.self) private var estado
     @State private var abrirOMP = false
@@ -51,6 +52,8 @@ struct VistaAsistente: View {
 
     /// La cabecera está recogida: se conversa y no se ha subido al principio.
     @State private var recogida = false
+    @State private var avisoExportacion: String?
+    @State private var avisoExportacionEsError = false
     @Environment(\.reducirMovimientoBrida) private var reducir
     private var conversando: Bool { recogida && esVistaVision && !identificando && !chatVLM.sinMensajes }
 
@@ -92,7 +95,12 @@ struct VistaAsistente: View {
             let borradores = AlmacenBorradoresMensaje.compartido
             borradores.preparar()
             // Lo que quedó sin enviar vuelve solo a su cuadro. Nada se envía.
-            if let texto = borradores.reanudar(.chat, conservando: chatVLM.texto) { chatVLM.texto = texto }
+            chatVLM.retomarBorrador()
+            // El borrador único de las versiones anteriores pasa a los de cada conversación.
+            if let texto = borradores.reanudar(.chat) {
+                chatVLM.adoptarBorrador(texto)
+                borradores.enviado(.chat)
+            }
             if let texto = borradores.reanudar(.asistente, conservando: almacen.asistente.entrada) { almacen.asistente.entrada = texto }
             chatVLM.vincularProyectos(AlmacenProyectos.compartido)
             if let pendiente = AlmacenChatVLM.modeloInicialPendiente {
@@ -166,9 +174,6 @@ struct VistaAsistente: View {
         .onChange(of: almacen.asistente.entrada) { _, nuevo in
             AlmacenBorradoresMensaje.compartido.programar(.asistente, texto: nuevo)
         }
-        .onChange(of: chatVLM.texto) { _, nuevo in
-            AlmacenBorradoresMensaje.compartido.programar(.chat, texto: nuevo)
-        }
         .onChange(of: chatVLM.modelo) { _, modelo in
             chatVLM.perfilActivo = almacen.parametrosParaChat(modelo: modelo)
             // El perfil del modelo puede cambiar cómo se abre la sesión: que esté lista antes de escribir.
@@ -201,9 +206,7 @@ struct VistaAsistente: View {
             if !identificando {
                 Group {
                     if conversando {
-                        CabeceraConversacion(titulo: chatVLM.conversacionActiva?.titulo ?? TextosZona02c.t("vista-asistente.titulo-chat"),
-                                             pestana: pestana, ocupado: chatVLM.ocupado, nueva: { chatVLM.nuevaConversacion() },
-                                             historial: { chatVLM.mostrandoHistorial = true })
+                        CabeceraConversacion(almacen: chatVLM, pestana: pestana)
                     } else {
                         selectorVistas
                     }
@@ -216,6 +219,7 @@ struct VistaAsistente: View {
                 ReglaBrida()
             }
             vistaCentral
+                .background { if esVistaVision && !identificando { AtajosConversacionVLM(almacen: chatVLM) } }
             if !identificando && esVistaFicha {
                 ReglaBrida()
                 compositor
@@ -306,6 +310,15 @@ struct VistaAsistente: View {
 
     /// Las pestañas y, conversando, lo que cambia de conversación: la única fila de mandos sobre el cuadro.
     private var selectorVistas: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            filaVistas
+            if esVistaVision { AvisoExportacionHistorial(texto: $avisoExportacion, esError: $avisoExportacionEsError) }
+        }
+        .padding(.horizontal, Estilo.espacioMargen)
+        .padding(.vertical, Estilo.espacioControl)
+    }
+
+    private var filaVistas: some View {
         HStack(spacing: Estilo.espacioControl) {
             pestanas
             if esVistaVision {
@@ -313,15 +326,17 @@ struct VistaAsistente: View {
                     Button(TextosZona02a.t("chat.nueva-conversacion")) { chatVLM.nuevaConversacion() }
                         .buttonStyle(.bridaSecundario)
                         .disabled(chatVLM.ocupado)
+                        .tooltipBrida(preferencias?.atajos.combinacion(de: "asistente.nueva")?.visible)
                         .accessibilityLabel(TextosZona02a.t("chat.nueva-conversacion.accesible"))
                 }
+                MenuRecientesVLM(almacen: chatVLM)
                 Button(TextosZona02a.t("chat.historial.titulo")) { chatVLM.mostrandoHistorial = true }
                     .buttonStyle(.bridaSecundario)
+                    .tooltipBrida(preferencias?.atajos.combinacion(de: "asistente.historial")?.visible)
                     .accessibilityLabel(TextosZona02a.t("chat.historial.accesible"))
+                MenuConversacionVLM(almacen: chatVLM, aviso: $avisoExportacion, avisoEsError: $avisoExportacionEsError)
             }
         }
-        .padding(.horizontal, Estilo.espacioMargen)
-        .padding(.vertical, Estilo.espacioControl)
     }
 
     private var pestana: Binding<PestanaAsistente> {
@@ -554,7 +569,7 @@ func bloqueoEnvioAsistente(
 }
 
 /// Campo de texto de Brida que crece hasta 4 líneas. Retorno envía;
-/// ⌥Retorno añade una línea. Es un campo de AppKit: publica cada cambio,
+/// ⇧Retorno o ⌥Retorno añaden una línea. Es un campo de AppKit: publica cada cambio,
 /// incluido el que llega por accesibilidad, antes de que el compositor decida
 /// si puede enviar.
 struct CampoMultilineaBrida: View {
@@ -569,6 +584,8 @@ struct CampoMultilineaBrida: View {
     var alMoverSugerencia: ((Int) -> Bool)?
     /// Retorno con sugerencias abiertas: elige la resaltada en vez de enviar.
     var alConfirmarSugerencia: (() -> Bool)?
+    /// ⌘V con algo que no es un texto que quepa: devuelve true si se ha hecho cargo.
+    var alPegar: (() -> Bool)?
     var alEnviar: () -> Void
     @State private var puente = PuenteCampoNativoBrida()
     @State private var enfocado = false
@@ -577,6 +594,7 @@ struct CampoMultilineaBrida: View {
     init(_ indicacion: String, texto: Binding<String>, focoDelCuadro: Binding<Bool>? = nil,
          maximoLineas: Int = 4, tomaElFoco: Bool = false,
          alMoverSugerencia: ((Int) -> Bool)? = nil, alConfirmarSugerencia: (() -> Bool)? = nil,
+         alPegar: (() -> Bool)? = nil,
          alEnviar: @escaping () -> Void) {
         self.indicacion = indicacion
         _texto = texto
@@ -585,6 +603,7 @@ struct CampoMultilineaBrida: View {
         self.tomaElFoco = tomaElFoco
         self.alMoverSugerencia = alMoverSugerencia
         self.alConfirmarSugerencia = alConfirmarSugerencia
+        self.alPegar = alPegar
         self.alEnviar = alEnviar
     }
 
@@ -606,11 +625,16 @@ struct CampoMultilineaBrida: View {
                 alEnviar()
             },
             alMoverSugerencia: alMoverSugerencia,
-            alConfirmarSugerencia: alConfirmarSugerencia
+            alConfirmarSugerencia: alConfirmarSugerencia,
+            alPegar: alPegar
         )
         // Mide siempre lo que su texto: si no, con la letra grande y poco sitio se cortaba la línea que se escribe.
         .fixedSize(horizontal: false, vertical: true)
         .menuEdicionBrida { focoSolicitado = true }
+        // Quien lleva el cuadro también puede pedirle el foco, como al citar o al cerrar la búsqueda.
+        .onChange(of: focoDelCuadro?.wrappedValue) { _, pedido in
+            if pedido == true, !enfocado { focoSolicitado = true }
+        }
         .onAppear {
             guard tomaElFoco else { return }
             // Un instante después: lo que había en su sitio, como un terminal, aún tiene el teclado.

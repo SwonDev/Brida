@@ -48,6 +48,18 @@ motorfalso serve --model ./modelo.gguf --host 127.0.0.1 --port 8000 --api-key lo
 ```
 """
 
+
+def python_del_motor() -> str:
+    """Un Python instalado en el sistema. El de las pruebas no vale: suele colgar de la carpeta personal o de un disco
+    externo, y desde ahí el recinto no deja leer nada."""
+    vedadas = ("/Users/", "/Volumes/", "/private/tmp/", "/private/var/")
+    de_xcode = subprocess.run(["/usr/bin/xcrun", "-f", "python3"], capture_output=True, text=True, timeout=60).stdout.strip()
+    for ruta in ("/opt/homebrew/bin/python3", "/usr/local/bin/python3", de_xcode):
+        if ruta and os.access(ruta, os.X_OK) and not os.path.realpath(ruta).startswith(vedadas):
+            return ruta
+    raise AssertionError("hace falta el Python de Homebrew o el de las herramientas de Xcode")
+
+
 LANZADOR_C = r"""
 #include <libgen.h>
 #include <mach-o/dyld.h>
@@ -59,7 +71,7 @@ int main(int argc, char **argv) {
     _NSGetExecutablePath(p, &n); realpath(p, real);
     snprintf(script, sizeof script, "%s/motor.py", dirname(real));
     char **a = calloc(argc + 4, sizeof *a);
-    a[0] = "/opt/homebrew/bin/python3.12"; a[1] = "-I"; a[2] = script;
+    a[0] = PYTHON; a[1] = "-I"; a[2] = script;
     for (int i = 1; i < argc; i++) a[i + 2] = argv[i];
     execv(a[0], a); return 127;
 }
@@ -334,7 +346,7 @@ class TestIntegracion(unittest.TestCase):
         with open(fuente, "w") as f:
             f.write(LANZADOR_C)
         cls.lanzador = os.path.join(cls.base, "lanzador")
-        subprocess.run(["/usr/bin/clang", "-arch", "arm64", "-o", cls.lanzador, fuente], check=True,
+        subprocess.run(["/usr/bin/clang", "-arch", "arm64", f'-DPYTHON="{python_del_motor()}"', "-o", cls.lanzador, fuente], check=True,
                        capture_output=True)
 
     def setUp(self):

@@ -282,6 +282,10 @@ class Mac:
             {"titulo": "Comparativa de modelos abiertos", "enlace": "https://ejemplo.net/comparativa", "fecha": "2026-12-19",
              "texto": "Gemma 5 27B queda segundo, por detrás de Qwen4, y destaca en idiomas."}]}
 
+    def _internet_leer(self, v: dict) -> dict:
+        return {"titulo": "Gemma 5, a prueba", "direccion": v["direccion"], "caracteres": 74,
+                "texto": "Mejora mucho en razonamiento y usa menos memoria que la versión anterior."}
+
     def _trabajo_ver(self, v: dict) -> dict:
         if v["trabajo"] not in self.trabajos:
             raise ErrorModelosControl("no hay ningún trabajo con ese id")
@@ -369,9 +373,10 @@ class Mac:
     def contestar(self, operacion: Mapping[str, Any], valores: Mapping[str, Any], *, prepara: bool) -> dict:
         id_, valores = operacion["id"], {c: v for c, v in valores.items() if c not in ("preparado", "confirmacion")}
         propia = getattr(self, f"_{id_}", None)
-        if id_ == "internet_buscar" and not prepara:
+        de_fuera = id_ in ("internet_buscar", "internet_leer")
+        if de_fuera and not prepara:
             self.anotar(id_, valores)
-        if propia is not None and not (prepara and id_ == "internet_buscar"):
+        if propia is not None and not (prepara and de_fuera):
             return Directo(propia(valores))
         if operacion["risk"] == "lectura":
             if id_ == "entrenamiento_lora":

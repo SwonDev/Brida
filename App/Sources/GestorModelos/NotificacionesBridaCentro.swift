@@ -273,6 +273,22 @@ final class NotificacionesBrida: NSObject, UNUserNotificationCenterDelegate {
                        registrarCentro: true)
     }
 
+    /// Lo encontrado para la persona en X → Descubrir, en un solo aviso: el nuevo sustituye al de antes.
+    func novedadesX(_ ids: [String]) async {
+        let texto = NotificacionesBridaMapa.texto(tipo: .novedadesX, cantidad: ids.count)
+        await publicar(tipo: .novedadesX, id: "resumen-\(NotificacionesBridaMapa.huella(ids))", titulo: texto.titulo, cuerpo: texto.cuerpo,
+                       identificador: NotificacionesBridaMapa.identificadorResumen(tipo: .novedadesX), idCentro: "resumen",
+                       accionVigilante: nil, variante: .normal, registrarCentro: true)
+    }
+
+    /// Los marcadores de X esperan a la persona, o ya no: entonces se retira para poder avisar otra vez.
+    func atencionX(_ hace: Bool) async {
+        if hace { return await avisar(tipo: .atencionX, id: "marcadores") }
+        registro.olvidar(tipo: .atencionX, id: "marcadores")
+        registroCentro.olvidar(tipo: .atencionX, id: "marcadores")
+        retirar(tipo: .atencionX, id: "marcadores")
+    }
+
     /// Avisos activos del vigilante: un resumen por conjunto, con la misma
     /// severidad y la misma acción que el panel. Un solo caso agotado ofrece
     /// Reintentar/Descartar; un solo chat ofrece Recargar (sin Descartar); un

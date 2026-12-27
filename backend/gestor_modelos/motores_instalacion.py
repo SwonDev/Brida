@@ -24,6 +24,7 @@ from .motores_registro import (
     FaltanHerramientasApple,
     INSTALADOS,
     NOMBRE_SEGURO,
+    PruebaNoSuperada,
     SinMotor,
     _clave_version,
     _estable_o_compilacion,
@@ -289,7 +290,7 @@ def instalar(ident: str, probar, version: dict | None = None, al_progreso=None, 
                 raise Aplazada(f"{m['nombre']} {info['version']}: prueba aplazada ({detalle})")
             if estado != "ok":
                 _anotar_malo(ident, info["version"], f"la reprueba falló: {detalle}")
-                raise SinMotor(f"{m['nombre']} {info['version']}: la prueba no pasó ({detalle})")
+                raise PruebaNoSuperada(f"{m['nombre']} {info['version']}: la prueba no pasó ({detalle})")
             with candado_vetos():
                 # El orden importa y todo va bajo el mismo cerrojo. Primero se comprueba que el destino sigue siendo
                 # el que pasó el humo y se activa; solo si la activación termina bien se retira el veto. Si algo
@@ -479,6 +480,11 @@ def _instalar_en_etapa(ident, m, info, base, final, etapa, probar, al_progreso, 
     # El veto que pueda aparecer mientras dura el humo se detecta comparando este estado con el de la
     # activación, que se hace en la misma sección crítica que la comprobación.
     veto_previo = None if veto_aceptado else _meta_propio(ident, info["version"])
+    # La persona aceptó los avisos con los que se retuvo esta versión, no un veto: si ahora trae otros, no los ha visto.
+    solo_avisos = bool(veto_aceptado and veto_aceptado.get("cves")) and veto_aceptado.get("causa") == "cve" and veto_vigente(ident, info["version"]) is None
+    mirar_avisos = {"actualizar": hay_sana and (solo_avisos or not veto_aceptado)}
+    if solo_avisos:
+        mirar_avisos["aceptados"] = list(veto_aceptado.get("cves") or [])
     try:
         origen = m.get("origen") or {}
         if se_compila(origen):
@@ -488,7 +494,7 @@ def _instalar_en_etapa(ident, m, info, base, final, etapa, probar, al_progreso, 
             ejecutable = os.path.join(etapa, m["binario"])
         elif origen.get("tipo") in ENTORNO_PYTHON or origen.get("formato") == "rueda":
             extra = _instalar_entorno(m, info, etapa, al_progreso)
-            _comprobar_avisos_lock(m, info, base, etapa, extra, actualizar=hay_sana and not veto_aceptado)
+            _comprobar_avisos_lock(m, info, base, etapa, extra, **mirar_avisos)
             binario_rel = m["binario"]
             nativo = origen.get("binario_release")
             if nativo:
@@ -517,7 +523,7 @@ def _instalar_en_etapa(ident, m, info, base, final, etapa, probar, al_progreso, 
             os.chmod(ejecutable, os.stat(ejecutable).st_mode | 0o111)
             if origen.get("servidor"):
                 extra = _instalar_servidor(m, info, etapa, al_progreso)
-                _comprobar_avisos_lock(m, info, base, etapa, extra, actualizar=hay_sana and not veto_aceptado)
+                _comprobar_avisos_lock(m, info, base, etapa, extra, **mirar_avisos)
         _exigir_firma(m, ejecutable)
         if not m.get("descriptor") and not se_compila(origen):  # esos solo se ejecutan en el recinto de su prueba
             _ayuda(m, etapa, ejecutable)
@@ -543,7 +549,7 @@ def _instalar_en_etapa(ident, m, info, base, final, etapa, probar, al_progreso, 
                 causa = detalle if estado == "rechazada" else f"la prueba de humo falló: {detalle}"
                 _anotar_malo(ident, info["version"], causa)
             _revertir_pin_si_toca(ident, m, info, detalle)
-            raise SinMotor(f"{m['nombre']} {info['version']}: la prueba no pasó ({detalle})")
+            raise PruebaNoSuperada(f"{m['nombre']} {info['version']}: la prueba no pasó ({detalle})")
         shutil.rmtree(averiada, ignore_errors=True)
         if os.path.lexists(final):   # solo al rehacerla: `instalar` no llega aquí con una carpeta que no sea suya
             os.replace(final, averiada)

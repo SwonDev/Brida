@@ -30,12 +30,24 @@ struct ReferenciaImagenConversacionVLM: Codable, Sendable, Equatable, Identifiab
     }
 }
 
+/// Otras maneras de seguir la conversación desde un mensaje: lo que había antes de editarlo o de regenerar la respuesta. Cada
+/// una es ese mensaje y todo lo que vino detrás, así que volver a ella lo devuelve entero.
+struct VersionesMensajeVLM: Codable, Sendable, Equatable {
+    /// Las que no se ven, en orden.
+    var otras: [[MensajeConversacionVLM]]
+    /// El sitio de la que se ve entre todas.
+    var actual: Int
+
+    var total: Int { otras.count + 1 }
+    var seEntienden: Bool { !otras.isEmpty && (0...otras.count).contains(actual) && otras.allSatisfy { !$0.isEmpty } }
+}
+
 struct MensajeConversacionVLM: Codable, Sendable, Equatable, Identifiable {
     var id: UUID = UUID()
     let rol: RolConversacionVLM
     let texto: String
     let creado: Date
-    let imagenes: [ReferenciaImagenConversacionVLM]
+    var imagenes: [ReferenciaImagenConversacionVLM]
     let documentos: [AdjuntoDocumentoConversacionVLM]
     let razonamiento: String?
     let truncado: Bool
@@ -54,6 +66,9 @@ struct MensajeConversacionVLM: Codable, Sendable, Equatable, Identifiable {
     var pasos: PasosRespuesta?
     /// Se pidió de viva voz. Una palabra se puede oír mal, así que lo delicado pide permiso también al repetirlo o tras reabrir Brida.
     let dicho: Bool?
+    /// En una respuesta, el modelo que la escribió; ausente en las de antes, que solo saben el de la conversación.
+    let modelo: String?
+    var versiones: VersionesMensajeVLM?
 
     /// Falso para los mensajes internos: el hilo los omite; el modelo sí los recibe.
     var visibleEnChat: Bool { interno != true }
@@ -62,7 +77,8 @@ struct MensajeConversacionVLM: Codable, Sendable, Equatable, Identifiable {
          imagenes: [ReferenciaImagenConversacionVLM] = [], documentos: [AdjuntoDocumentoConversacionVLM] = [],
          razonamiento: String? = nil, truncado: Bool = false,
          metricas: MetricasRespuestaVLM? = nil, detenido: Bool = false, interno: Bool? = nil,
-         consultaInternet: String? = nil, busqueda: BusquedaRespuesta? = nil, pasos: PasosRespuesta? = nil, dicho: Bool? = nil) {
+         consultaInternet: String? = nil, busqueda: BusquedaRespuesta? = nil, pasos: PasosRespuesta? = nil, dicho: Bool? = nil,
+         modelo: String? = nil, versiones: VersionesMensajeVLM? = nil) {
         self.id = id
         self.rol = rol
         self.texto = texto
@@ -78,11 +94,13 @@ struct MensajeConversacionVLM: Codable, Sendable, Equatable, Identifiable {
         self.busqueda = busqueda
         self.pasos = pasos
         self.dicho = dicho
+        self.modelo = modelo
+        self.versiones = versiones
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, rol, texto, creado, imagenes, documentos, razonamiento, truncado, metricas, detenido, interno
-        case consultaInternet, busqueda, pasos, dicho
+        case consultaInternet, busqueda, pasos, dicho, modelo, versiones
     }
 
     init(from decoder: Decoder) throws {
@@ -103,6 +121,9 @@ struct MensajeConversacionVLM: Codable, Sendable, Equatable, Identifiable {
         pasos = Self.siSeEntiende { try c.decodeIfPresent(PasosRespuesta.self, forKey: .pasos) }
         // Si no se entiende, se supone que sí: solo hace preguntar de más.
         dicho = c.contains(.dicho) ? Self.siSeEntiende { try c.decodeIfPresent(Bool.self, forKey: .dicho) } ?? true : nil
+        modelo = Self.siSeEntiende { try c.decodeIfPresent(String.self, forKey: .modelo) }
+        versiones = Self.siSeEntiende { try c.decodeIfPresent(VersionesMensajeVLM.self, forKey: .versiones) }
+            .flatMap { $0.seEntienden ? $0 : nil }
     }
 
     /// Unas fuentes que no se entienden no impiden abrir la conversación.
@@ -139,6 +160,9 @@ struct ConversacionVLM: Codable, Sendable, Equatable, Identifiable {
     var memoriaActiva: Bool
     /// Una herramienta o una búsqueda trajo texto que no es de la persona ni de Brida. No se deshace, y pasa a sus ramas.
     var leyoDeFuera = false
+    /// Se habló de ella junto a una sección que enseña cosas de la persona, como lo guardado de X. Sigue siendo así aunque
+    /// luego se abra en el Asistente.
+    var vioLoPrivado = false
 
     init(id: UUID = UUID(), titulo: String = TextosZona02a.t("zona02a.chatvlmconversacionesvlmswift.001"), tituloManual: Bool = false,
          creada: Date = .now, actualizada: Date = .now, modelo: String,
@@ -168,7 +192,7 @@ struct ConversacionVLM: Codable, Sendable, Equatable, Identifiable {
 
     private enum CodingKeys: String, CodingKey {
         case id, titulo, tituloManual, creada, actualizada, modelo, razonamiento, mensajes, fijada, carpetaID, harness, etiquetas, comparacion
-        case ajustesChat, ramaDe, personaID, memoriaActiva, leyoDeFuera
+        case ajustesChat, ramaDe, personaID, memoriaActiva, leyoDeFuera, vioLoPrivado
     }
 
     init(from decoder: Decoder) throws {
@@ -195,6 +219,7 @@ struct ConversacionVLM: Codable, Sendable, Equatable, Identifiable {
         leyoDeFuera = (try? c.decodeIfPresent(Bool.self, forKey: .leyoDeFuera))
             // Las de antes no lo anotaban: con herramientas o búsquedas pudo entrar.
             ?? (harness != nil || mensajes.contains { $0.busqueda != nil })
+        vioLoPrivado = try c.decodeIfPresent(Bool.self, forKey: .vioLoPrivado) ?? false
     }
 
     mutating func alternarFijacion() {
@@ -210,9 +235,52 @@ struct ConversacionVLM: Codable, Sendable, Equatable, Identifiable {
         rama.tituloManual = true
         rama.creada = .now
         rama.actualizada = .now
-        rama.mensajes = Array(mensajes.prefix(through: indice))
+        // Las otras versiones se quedan en la de origen: la rama es lo que se ve.
+        rama.mensajes = mensajes.prefix(through: indice).map {
+            var mensaje = $0
+            mensaje.versiones = nil
+            return mensaje
+        }
         rama.fijada = false
         return rama
+    }
+
+    // MARK: Versiones
+
+    /// `nueva` ocupa el sitio de `anterior`, que se conserva entera como otra versión.
+    static func conVersion(_ nueva: MensajeConversacionVLM, detrasDe anterior: ArraySlice<MensajeConversacionVLM>) -> MensajeConversacionVLM {
+        guard !anterior.isEmpty else { return nueva }
+        var nueva = nueva
+        let todas = todasLasVersiones(anterior)
+        nueva.versiones = VersionesMensajeVLM(otras: todas, actual: todas.count)
+        return nueva
+    }
+
+    private static func todasLasVersiones(_ cola: ArraySlice<MensajeConversacionVLM>) -> [[MensajeConversacionVLM]] {
+        var vista = Array(cola)
+        guard let versiones = vista.first?.versiones else { return [vista] }
+        vista[0].versiones = nil
+        var todas = versiones.otras
+        todas.insert(vista, at: versiones.actual)
+        return todas
+    }
+
+    /// Deja a la vista la versión `indice` de un mensaje, con lo que venía detrás. Falso si no la hay.
+    mutating func mostrarVersion(_ indice: Int, de mensajeID: UUID) -> Bool {
+        guard let sitio = mensajes.firstIndex(where: { $0.id == mensajeID }), let versiones = mensajes[sitio].versiones,
+              versiones.actual != indice, (0..<versiones.total).contains(indice) else { return false }
+        var todas = Self.todasLasVersiones(mensajes[sitio...])
+        var cola = todas.remove(at: indice)
+        cola[0].versiones = VersionesMensajeVLM(otras: todas, actual: indice)
+        mensajes.replaceSubrange(sitio..., with: cola)
+        return true
+    }
+
+    /// Los mensajes que se ven y los de sus otras versiones.
+    var mensajesConVersiones: [MensajeConversacionVLM] { Self.conVersiones(mensajes) }
+
+    private static func conVersiones(_ mensajes: [MensajeConversacionVLM]) -> [MensajeConversacionVLM] {
+        mensajes.flatMap { [$0] + conVersiones($0.versiones?.otras.flatMap(\.self) ?? []) }
     }
 
     mutating func actualizarTituloAutomatico(conTexto texto: String, contieneImagen: Bool,

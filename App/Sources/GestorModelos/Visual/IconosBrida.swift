@@ -72,12 +72,15 @@ enum IconoBrida: String, CaseIterable, Sendable {
     case guardadosX
     // Trabajar: el maletín, no un terminal; quien entra no tiene por qué saber qué es.
     case trabajar
+    // Borrar para siempre algo guardado: la papelera. `quitarElemento` solo lo saca de una lista.
+    case borrarGuardado
 
     /// Archivo SVG de pixelarticons (sin el prefijo `px-` ni la extensión).
     nonisolated var archivo: String {
         switch self {
         case .inicio: return "home"
         case .trabajar: return "briefcase"
+        case .borrarGuardado: return "trash"
         case .inventario: return "package"
         case .recomendados: return "star"
         case .descargas: return "download"

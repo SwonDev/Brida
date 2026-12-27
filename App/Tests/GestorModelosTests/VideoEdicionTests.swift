@@ -614,9 +614,10 @@ struct VideoEdicionTests {
                                                                       atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: control.path)
         let entorno = ["PATH": "/usr/bin:/bin", "BRIDA_MODELOS_CONTROL": control.path]
+        // Python la devuelve sin enlaces, y la carpeta temporal de macOS (`/var`) es uno.
         #expect(EnsambladoVideoNucleo.detectarFFprobe(
             entorno: entorno, recursosBundle: nil, casa: casa.path
-        ) == binarios.appendingPathComponent("ffprobe"),
+        )?.resolvingSymlinksInPath() == binarios.appendingPathComponent("ffprobe").resolvingSymlinksInPath(),
                 "el consumidor Swift acepta el mismo estado que emite base.estado")
         let fila = ResolvedorEjecutables.dependenciaBase(
             "ffprobe", recursosBundle: nil, entorno: entorno, casa: casa.path)

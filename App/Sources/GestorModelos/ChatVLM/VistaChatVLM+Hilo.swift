@@ -13,12 +13,64 @@ extension VistaChatVLM {
     /// Ancho de un párrafo; el código y las tablas usan la columna entera.
     static let anchoParrafo = VistaMarkdownChatVLM.anchoParrafo
 
+    /// ⌘F encuentra en lo que se ve; la barra y el hilo leen la misma lista.
+    var halladosEnHilo: [UUID] {
+        interfaz.buscandoEnHilo ? BusquedaHiloChatVLM.hallados(interfaz.consultaHilo, en: almacen.conversacionActiva?.mensajes ?? []) : []
+    }
+
     var hilo: some View {
+        ScrollViewReader { lector in
+            desplazable
+                .onChange(of: interfaz.halladoEnHilo) { _, id in
+                    guard let id else { return }
+                    siguiendoHilo = false
+                    lector.scrollTo(id, anchor: .center)
+                }
+        }
+        .onChange(of: interfaz.buscandoEnHilo) { _, buscando in if !buscando { campoEnfocado = true } }
+        .onChange(of: vueltaAVersion) { _, vuelta in volverALaVersion(vuelta) }
+        .overlay(alignment: .bottom) {
+            if !siguiendoHilo { botonIrAlFinal.transition(.opacity) }
+        }
+        .animation(MovimientoBrida.fundido(.estandar, reducir: reducir), value: siguiendoHilo)
+        .overlay(alignment: .topTrailing) {
+            if interfaz.buscandoEnHilo {
+                BarraBuscarHilo(texto: $interfaz.consultaHilo, hallados: halladosEnHilo, actual: $interfaz.halladoEnHilo,
+                                vecesPedida: almacen.vecesBuscarEnHilo, cerrar: { interfaz.dejarDeBuscarEnHilo() })
+                    .padding(Estilo.espacioControl)
+            }
+        }
+    }
+
+    private var botonIrAlFinal: some View {
+        Button {
+            siguiendoHilo = true
+            bajarAlFinal()
+        } label: {
+            HStack(spacing: Estilo.espacioControl) {
+                IconoPixel(.ordenDescendente).accessibilityHidden(true)
+                Text(TextosZona02a.t("chat.ir-al-final"))
+            }
+        }
+        .buttonStyle(.bridaSecundario)
+        .cajaFlotanteBrida(borde: Estilo.lineaFuerte)
+        .padding(.bottom, Estilo.espacioControl)
+        .accessibilityIdentifier("chat.ir-al-final")
+    }
+
+    private var desplazable: some View {
         ScrollView(.vertical) {
             LazyVStack(alignment: .leading, spacing: Estilo.espacioSeccion) {
                 ForEach(almacen.conversacionActiva?.mensajes.filter(\.visibleEnChat) ?? []) { mensaje in
                     Group {
                         if mensaje.rol == .usuario { mensajePersona(mensaje) } else { respuesta(mensaje) }
+                    }
+                    .onHover { puntero.atender($0, mensaje.id) }
+                    .overlay {
+                        if interfaz.halladoEnHilo == mensaje.id, interfaz.buscandoEnHilo {
+                            Estilo.forma(.panel).strokeBorder(Estilo.acento, lineWidth: Estilo.grosorFoco)
+                                .padding(-Estilo.espacioControl).allowsHitTesting(false)
+                        }
                     }
                     .id(mensaje.id)
                     // La pregunta sube desde el cuadro. La respuesta ya estaba a la vista mientras se escribía:
@@ -37,7 +89,8 @@ extension VistaChatVLM {
                        value: almacen.conversacionActiva?.mensajes.count { $0.rol == .usuario })
             .frame(maxWidth: Self.anchoColumna)
             .padding(.horizontal, Estilo.espacioMargen)
-            .padding(.top, Estilo.espacioSeccion)
+            // La barra de buscar va encima: el primer mensaje le deja sitio.
+            .padding(.top, interfaz.buscandoEnHilo ? Estilo.espacioSeccion + 56 : Estilo.espacioSeccion)
             .frame(maxWidth: .infinity)
         }
         .barrasBrida()
@@ -50,12 +103,24 @@ extension VistaChatVLM {
         } action: { antes, ahora in
             let siguiente = PlegadoCabecera.siguiente(cabeceraRecogida, de: antes, a: ahora, aMano: moviendoAMano)
             if siguiente != cabeceraRecogida { cabeceraRecogida = siguiente }
+            let sigue = SeguimientoHilo.siguiente(siguiendoHilo, de: antes, a: ahora, aMano: moviendoAMano)
+            if sigue != siguiendoHilo { siguiendoHilo = sigue }
         }
-        .onChange(of: almacen.conversacionActiva?.mensajes.count) { _, _ in bajarAlFinal() }
-        .onChange(of: almacen.respuestaEnCurso.count) { _, _ in bajarAlFinal() }
+        .onChange(of: almacen.conversacionActivaID) { _, _ in
+            siguiendoHilo = true
+            bajarAlFinal()
+        }
+        .onChange(of: almacen.conversacionActiva?.mensajes.count) { _, _ in
+            // Lo que se acaba de mandar se ve siempre.
+            if almacen.conversacionActiva?.mensajes.last?.rol == .usuario, almacen.ocupado { siguiendoHilo = true }
+            seguirSiToca()
+        }
+        .onChange(of: almacen.respuestaEnCurso.count) { _, _ in seguirSiToca() }
         // El mensaje guardado sustituye a la respuesta en curso y mide otra cosa.
-        .onChange(of: almacen.streaming) { _, sigue in if !sigue { bajarAlFinal() } }
+        .onChange(of: almacen.streaming) { _, sigue in if !sigue { seguirSiToca() } }
     }
+
+    private func seguirSiToca() { if siguiendoHilo { bajarAlFinal() } }
 
     /// Al borde, no a un elemento: la altura de una respuesta larga se sabe después de pedirlo, sobre todo con la ventana
     /// detrás, y el borde se sigue cuando cambia.
@@ -136,7 +201,7 @@ extension VistaChatVLM {
                 if FilasMetricasChatVLM.muestranEn(harness: almacen.harness),
                    !mensaje.texto.isEmpty || mensaje.tieneRazonamiento || mensaje.truncado {
                     VistaMetricasRespuestaChatVLM(
-                        modelo: nombreModelo(almacen.conversacionActiva?.modelo ?? ""), metricas: mensaje.metricas)
+                        modelo: modeloDe(mensaje), metricas: mensaje.metricas)
                 }
             }
             .sinDibujoDetras()
@@ -144,6 +209,11 @@ extension VistaChatVLM {
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(TextosZona02a.t("chat.mensaje.asistente"))
+    }
+
+    /// Quien escribió esta respuesta; en las antiguas, que no lo guardaban, el de la conversación.
+    private func modeloDe(_ mensaje: MensajeConversacionVLM) -> String {
+        nombreModelo(mensaje.modelo ?? almacen.conversacionActiva?.modelo ?? "")
     }
 
     /// Lo que se lee de una respuesta, sobre un plano que no deja asomar el dibujo del fondo. Es el mismo mientras se
@@ -161,18 +231,29 @@ extension VistaChatVLM {
         if mensaje.agotadoRazonando {
             AvisoLimiteRazonamientoChatVLM(
                 limiteActual: almacen.limiteTokensActual,
-                mostrarAcciones: ultima && !almacen.ocupado,
+                mostrarAcciones: ultima && !almacen.ocupado && !almacen.respondeOtraVentana,
                 alContinuar: { Task { await almacen.continuarTrasLimite() } },
                 alSubirLimite: { Task { await almacen.subirLimiteYReintentar() } }
             )
         } else if mensaje.truncado {
             nota(TextosZona02a.t("chat.respuesta.limite-tokens"), Estilo.estadoTrabajando)
+            botonContinuar(mensaje, ultima: ultima)
         } else if mensaje.detenido {
             nota(TextosZona02a.t(mensaje.texto.isEmpty ? "chat.respuesta.cancelada.sin-texto"
                                                        : "chat.respuesta.cancelada.parcial"), Estilo.textoSecundario)
                 .accessibilityLabel(TextosZona02a.t("chat.respuesta.cancelada"))
+            botonContinuar(mensaje, ultima: ultima)
         } else if mensaje.texto.isEmpty {
             nota(TextosZona02a.t("chat.respuesta.vacia"), Estilo.textoSecundario)
+        }
+    }
+
+    @ViewBuilder
+    private func botonContinuar(_ mensaje: MensajeConversacionVLM, ultima: Bool) -> some View {
+        if ultima, !almacen.ocupado, !almacen.respondeOtraVentana, mensaje.sePuedeContinuar {
+            Button(TextosZona02a.t("comun.continuar")) { Task { await almacen.continuarRespuesta() } }
+                .buttonStyle(.bridaSecundario)
+                .accessibilityLabel(TextosZona02a.t("chat.continuar.accesible"))
         }
     }
 
@@ -186,7 +267,7 @@ extension VistaChatVLM {
     /// Copiar y repetir a la vista; lo demás, en el menú.
     private func acciones(de mensaje: MensajeConversacionVLM) -> some View {
         let esPersona = mensaje.rol == .usuario
-        let libre = !almacen.ocupado
+        let libre = !almacen.ocupado, editable = libre && !almacen.respondeOtraVentana
         let leyendo = interfaz.lectura.estaLeyendo(mensaje: mensaje.id)
         var otras: [AccionMenuBrida] = []
         if libre {
@@ -204,6 +285,13 @@ extension VistaChatVLM {
             }
         }
         return HStack(spacing: Estilo.espacioMicro) {
+            if esPersona { HoraMensajeChatVLM(mensaje: mensaje, modelo: nil, puntero: puntero) }
+            if let versiones = mensaje.versiones {
+                VersionesMensajeVista(versiones: versiones, mensaje: mensaje.id, foco: $versionEnfocada, lector: $versionLeida) { indice in
+                    cambiarVersion(a: indice, desde: versiones.actual, de: mensaje.id)
+                }
+                    .disabled(!editable || almacen.mensajeEnEdicion != nil || !almacen.confirmaciones.isEmpty)
+            }
             if !mensaje.texto.isEmpty {
                 let hecho = copiado == mensaje.id.uuidString
                 BotonDiscretoChatVLM(titulo: TextosZona02a.t(hecho ? "chat.copiado" : "comun.copiar"),
@@ -220,14 +308,14 @@ extension VistaChatVLM {
                 .accessibilityLabel(TextosZona02a.t(leyendo ? "chat.seleccion.dejar-leer" : "chat.seleccion.leer"))
                 .accessibilityHint(TextosZona02a.t("chat.seleccion.leer-ayuda"))
             }
-            if esPersona, libre, almacen.confirmaciones.isEmpty {
+            if esPersona, editable, almacen.confirmaciones.isEmpty {
                 BotonDiscretoChatVLM(titulo: TextosZona02a.t("chat.editar"), icono: .actualizacionManual) {
                     almacen.iniciarEdicion(mensaje.id)
                 }
                 .accessibilityLabel(TextosZona02a.t("chat.editar.accesible"))
                 .accessibilityHint(TextosZona02a.t("chat.editar.hint"))
             }
-            if !esPersona, libre, almacen.conversacionActiva?.mensajes.last?.id == mensaje.id {
+            if !esPersona, editable, almacen.conversacionActiva?.mensajes.last?.id == mensaje.id {
                 BotonDiscretoChatVLM(titulo: TextosZona02a.t("chat.regenerar"), icono: .usarReceta) {
                     Task { await almacen.regenerar() }
                 }
@@ -237,9 +325,30 @@ extension VistaChatVLM {
                 MenuAccionesBrida(TextosZona02a.t("chat.mensaje.mas"), acciones: otras, estiloIconoFila: true,
                                   iconoSiempreVisible: true)
             }
+            if !esPersona { HoraMensajeChatVLM(mensaje: mensaje, modelo: mensaje.modelo.map(nombreModelo), puntero: puntero) }
         }
         // El icono del primer botón queda a plomo con el texto del mensaje.
         .padding(.leading, esPersona ? 0 : -Estilo.espacioControl)
+    }
+
+    /// La respuesta de otra versión es otro mensaje en el mismo sitio, con sus propias flechas.
+    private func cambiarVersion(a indice: Int, desde anterior: Int, de id: UUID) {
+        let conTeclado = versionEnfocada?.mensaje == id, conLector = versionLeida?.mensaje == id
+        guard let sitio = almacen.conversacionActiva?.mensajes.firstIndex(where: { $0.id == id }), almacen.mostrarVersion(indice, de: id),
+              let mensajes = almacen.conversacionActiva?.mensajes, mensajes.indices.contains(sitio),
+              let versiones = mensajes[sitio].versiones else { return }
+        let avanza = indice > anterior
+        let destino = PasoVersionChatVLM(mensaje: mensajes[sitio].id, siguiente: avanza ? indice + 1 < versiones.total : indice == 0)
+        if conTeclado || conLector { vueltaAVersion = VueltaAVersionChatVLM(destino: destino, conTeclado: conTeclado, conLector: conLector) }
+        AccessibilityNotification.Announcement(
+            TextosZona02a.t("chat.version.accesible", String(versiones.actual + 1), String(versiones.total))).post()
+    }
+
+    func volverALaVersion(_ vuelta: VueltaAVersionChatVLM?) {
+        guard let vuelta else { return }
+        if vuelta.conTeclado { versionEnfocada = vuelta.destino }
+        if vuelta.conLector { versionLeida = vuelta.destino }
+        vueltaAVersion = nil
     }
 
     // MARK: - En curso y fallo

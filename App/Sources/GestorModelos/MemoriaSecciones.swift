@@ -45,7 +45,7 @@ final class MemoriaSecciones {
     private(set) lazy var indiceSemantico = EstadoIndiceSemantico(cliente: cliente)
     private(set) lazy var galeria = AlmacenGaleria(cliente: cliente, firmador: firmador)
     private(set) lazy var artefactos = AlmacenArtefactosBusqueda(cliente: cliente)
-    private(set) lazy var x = ModeloX()
+    private(set) lazy var x = ModeloX(porSignificado: ModeloX.enElServicio)
     private(set) lazy var documentos = AlmacenDocumentos(cliente: cliente, espera: .compartida)
     lazy var resultadosProyecto = AlmacenResultadosProyecto(cliente: cliente)
     private(set) lazy var limpieza = AlmacenLimpieza(cliente: cliente, firmador: firmador)

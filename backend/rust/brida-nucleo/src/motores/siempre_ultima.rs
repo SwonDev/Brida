@@ -29,7 +29,10 @@ pub fn anotar_vuelta(rutas: &RutasBrida, motor: &str, mala: &str, buena: &str) -
             "resultado".to_owned(),
             Value::from(format!("vuelta de {mala} a {buena}: {AL_ENCENDER}")),
         ),
-        ("fallo".to_owned(), json!({"version": mala, "en": ahora})),
+        (
+            "fallo".to_owned(),
+            json!({"version": mala, "en": ahora, "motivo": AL_ENCENDER}),
+        ),
     ]);
     barra::anotar(rutas, motor, campos)
 }
@@ -122,6 +125,7 @@ mod tests {
         let estado = barra::leer(&rutas).expect("estado de los motores");
         let ficha = estado.get("splash").expect("ficha de Splash");
         assert_eq!(ficha["fallo"]["version"], "1.9.2");
+        assert_eq!(ficha["fallo"]["motivo"], "no arrancó al encender un modelo");
         assert_eq!(
             ficha["resultado"],
             "vuelta de 1.9.2 a 1.9.1: no arrancó al encender un modelo"

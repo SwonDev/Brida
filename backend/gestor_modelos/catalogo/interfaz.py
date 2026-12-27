@@ -34,6 +34,7 @@ PESTANAS_UI = {
     "civitai": {"catalogo", "similares"},
     "asistente": {"ficha", "razonamiento", "diagnostico", "vision", "documentos", "comparar"},
     "harnesses": {"instancias", "conectar"},
+    "x": {"guardados", "enlaces", "descubrir", "navegador"},
     "motores": {
         "lista", "runtimes", "nodos", "curvas", "benchmarks", "pruebasPesadas",
         "servidores", "novedades",
@@ -68,6 +69,7 @@ COMANDOS: dict[str, ComandoUI] = {
         ("cielo", "Cielo"), ("sintonia", "Sintonía"), ("tinta", "Tinta"), ("cartucho", "Cartucho"),
         ("azulejo", "Azulejo"), ("papiroflexia", "Papiroflexia"),
     )},
+    "x.traer-marcadores": ComandoUI("Trae a Brida los marcadores de X", "accion"),
     # [:9] = las primeras nueve secciones de `Seccion.todas`, las que llevan atajo ⌘1…⌘9.
     **{f"ver.seccion.{id_}": ComandoUI(f"Abre la sección {titulo}", "navegacion")
        for id_, titulo in list(SECCIONES.items())[:9]},
@@ -92,8 +94,8 @@ def operacion_comando(comandos: Mapping[str, ComandoUI]) -> Operacion:
             efecto=textos("Ejecuta en Brida: {comando}", "Runs in Brida: {comando}", "在 Brida 中执行：{comando}"),
             salvo={"comando": seguros} if seguros else {},
             etiquetas={"comando": {id_: comando.efecto for id_, comando in destructivos.items()}})
-    # Abrir secciones y pestañas ya lo ofrece `ui_navegar`: repetirlas aquí solo gastaría contexto.
-    propios = [id_ for id_ in sorted(comandos) if not id_.startswith(("ver.seccion.", "pestana."))]
+    # Lo que ya ofrecen `ui_navegar` y `x_marcadores_traer`: repetirlo aquí solo gastaría contexto.
+    propios = [id_ for id_ in sorted(comandos) if not id_.startswith(("ver.seccion.", "pestana.", "x."))]
     return Operacion(
         id="ui_comando",
         titulos=textos("Ejecutar un comando de interfaz", "Run an interface command", "执行界面命令"),
@@ -161,5 +163,14 @@ OPERACIONES = (
         salida=salida(objeto({"modelo": {"type": "string"}}, ("modelo",))),
         riesgo="navegacion", progreso="inmediato", reversibilidad="si", propietario="app.ui", area=NUCLEO,
         auditoria={"tipo": "ficha_modelo", "seccion": "inventario"}),
+    Operacion(
+        id="x_marcadores_traer",
+        titulos=textos("Traer tus marcadores de X", "Import your X bookmarks", "导入你的 X 书签"),
+        descripcion="Trae y guarda en Brida todos los marcadores (bookmarks) que la persona tiene en X. "
+                    "Tarda; después los da x_guardados_ver.",
+        entrada=VACIO,
+        salida=salida(objeto({"estado": {"type": "string"}}, ("estado",))),
+        riesgo="accion", progreso="segundo_plano", reversibilidad="condicional", propietario="app.ui", area="internet",
+        auditoria={"tipo": "comando", "comando": "x.traer-marcadores"}),
     operacion_comando(COMANDOS),
 )

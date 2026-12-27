@@ -259,13 +259,13 @@ public enum GuardiaUI {
         // de atajos ni en el menú: no se autoriza a la automatización.
         for codigo: UInt16 in [
             3, 4, 6, 8, 9, 13, 18, 19, 20, 21, 22, 23, 25, 26, 28, 29,
-            36, 40, 43, 46,
+            36, 40, 43, 45, 46,
         ] {
             permitidos.insert(Combinacion(codigo, [.comando]))
         }
         // ⌘⇧ + tecla (nueva ventana de ficha ⌘⇧O, planificar ⌘⇧P, ayuda ⌘⇧?,
-        // rehacer ⌘⇧Z)
-        for codigo: UInt16 in [6, 31, 35, 44] {
+        // rehacer ⌘⇧Z, historial del Asistente ⌘⇧H)
+        for codigo: UInt16 in [4, 6, 31, 35, 44] {
             permitidos.insert(Combinacion(codigo, [.comando, .mayusculas]))
         }
         // ⌘⌥ + cifra: modalidades del Estudio (⌘⌥1…5) y pestañas de la Galería

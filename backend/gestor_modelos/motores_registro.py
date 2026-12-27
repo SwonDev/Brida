@@ -34,6 +34,8 @@ class SinMotor(RuntimeError):
 class HuellaDistinta(SinMotor):
     """Lo descargado no es lo que publica su fuente."""
 
+    codigo = "hash"
+
 
 class DescargaExcedida(SinMotor):
     """La descarga pasa del tamaño que anuncia su fuente."""
@@ -54,9 +56,21 @@ class AvisosSinArreglo(SinMotor):
 
     codigo = "seguridad"
 
+    def __init__(self, mensaje: str, avisos: list[str] | None = None):
+        super().__init__(mensaje)
+        self.avisos = list(avisos or [])   # «paquete==versión: GHSA-…», solo los que la instalada no tiene
+
+
+class PruebaNoSuperada(SinMotor):
+    """La versión se probó y no hizo su trabajo: no se activa."""
+
+    codigo = "prueba"
+
 
 class Aplazada(SinMotor):
     """La prueba no se pudo hacer ahora (memoria ocupada, otra prueba en curso): no es culpa del motor."""
+
+    codigo = "aplazada"
 
 
 class FaltanHerramientasApple(SinMotor):

@@ -113,6 +113,19 @@ class Prueba(unittest.TestCase):
 
 
 class TestCacheY304(Prueba):
+    def test_las_busquedas_viejas_salen_de_la_cache_y_lo_demas_se_queda(self):
+        self.parchear(cliente_github, "obtener_gh", lambda _url: None)
+        servidor, dia = Servidor(self), 86400
+        ahora = 1_800_000_000.0
+        entrada = lambda dias: {"etag": "x", "fecha": ahora - dias * dia, "cuerpo": {}}
+        api = cliente_github.API_GITHUB
+        cliente_github._escribir("cache", {f"{api}search/repositories?q=vieja": entrada(40),
+                                           f"{api}search/repositories?q=reciente": entrada(3),
+                                           f"{api}repos/a/b": entrada(400)})
+        cliente_github.obtener(f"{api}repos/c/d", abrir=servidor, ahora=ahora)
+        self.assertEqual(set(cliente_github._leer("cache")),
+                         {f"{api}search/repositories?q=reciente", f"{api}repos/a/b", f"{api}repos/c/d"})
+
     def test_el_304_se_sirve_desde_cache(self):
         srv = Servidor(self)
         url = "https://api.github.com/repos/x/y/tags"
@@ -357,7 +370,9 @@ class TestConsumidores(Prueba):
                     continue
                 # base.py localiza `gh` para el cliente: usarlo desde allí sería circular. Consulta pocas
                 # direcciones fijas, con su propia caché de 15 minutos, y sin respuesta dice «sin comprobar».
-                if nombre in ("cliente_github.py", "base.py"):
+                # busqueda_web.py lleva lo que la persona escribe en el chat: va sin la sesión de `gh` y no se guarda en
+                # la caché del cliente, como promete PRIVACY.md.
+                if nombre in ("cliente_github.py", "base.py", "busqueda_web.py"):
                     continue
                 ruta = os.path.join(carpeta, nombre)
                 contenido = open(ruta, encoding="utf-8").read()

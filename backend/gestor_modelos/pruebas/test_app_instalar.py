@@ -327,7 +327,7 @@ class Instalador:
         if estado != "ok":
             from gestor_modelos import motores
 
-            raise motores.SinMotor(detalle)
+            raise motores.PruebaNoSuperada(detalle)   # lo que lanza el de verdad
         al_progreso("promoviendo sd-cpp")
         return self.resultado or {
             "version": version["version"],
@@ -445,6 +445,36 @@ class TestIniciar(Aislado):
         self.assertNotIn("promoviendo", sal["progreso"]["fases"])
         self.assertEqual(sal["rollback"], {"disponible": False, "estado": "manual"})
         self.assertEqual(trabajos.leer(sal["job_id"])["estado"], "fallido")
+
+    def test_el_error_dice_su_motivo_y_su_clase_la_da_el_tipo(self):
+        """«No se pudo leer la versión instalada» salía de cualquier motivo que dijera «versión», también de una retención."""
+        from gestor_modelos import motores
+        aviso = "MTPLX 3.2.0: no hay versión corregida compatible (pillow==13.0.0: GHSA-rr9w-vmjp-9cg9)"
+        for error, codigo in ((motores.AvisosSinArreglo(aviso, ["pillow==13.0.0: GHSA-rr9w-vmjp-9cg9"]), "seguridad"),
+                              (motores.HuellaDistinta("la huella no es la publicada para esta versión"), "hash"),
+                              (motores.PruebaNoSuperada("la prueba no pasó con esta versión"), "prueba"),
+                              (motores.Aplazada("versión lista: hay modelos cargados"), "aplazada"),
+                              (motores.SinMotor("esa versión no trae prueba ni hash"), "instalacion"),
+                              (OSError("disco lleno"), "instalacion")):
+            with self.subTest(type(error).__name__):
+                sal = self.ejecutar(self.datos(), instalador=Instalador(error))
+                self.assertEqual(sal["error"]["codigo"], codigo)
+                self.assertIn(str(error), sal["error"]["mensaje"])
+                self.assertNotIn("leer la versión", sal["error"]["mensaje"])
+
+    def test_lo_retenido_por_avisos_se_ensena_al_volver_a_pedirlo_y_se_puede_aceptar(self):
+        from gestor_modelos import instalar_motor, motores
+        import motores_prueba
+        self.addCleanup(motores_prueba.anotar_estado, "sd-cpp", fallo=None)
+        retenida = motores.AvisosSinArreglo("retenida", ["pillow==13.0.0: GHSA-rr9w-vmjp-9cg9"])
+        self.ejecutar(self.datos(), instalador=Instalador(retenida))
+        veto = instalar_motor._avisos_retenidos("sd-cpp", VERSION["version"])
+        self.assertEqual((veto["causa"], veto["cves"]), ("cve", ["GHSA-rr9w-vmjp-9cg9"]))
+        self.assertIsNone(instalar_motor._avisos_retenidos("sd-cpp", "otra"), "solo esa versión")
+        with parches_motores.parchear(motores, "veto_vigente", lambda *_: None):
+            p = self.propuesta(explicita=True)
+        self.assertEqual(p["veto"]["cves"], ["GHSA-rr9w-vmjp-9cg9"])
+        self.assertTrue(p["vetada"])
 
     def test_vuelta_atras_cuando_el_fallo_cambio_la_version(self):
         revertidos = []

@@ -171,6 +171,17 @@ public final class PilaDeshacer {
                                  deshacer: deshacer, rehacer: rehacer))
     }
 
+    /// Igual que `registrarAccion`, pero devuelve la entrada para poder retirarla si la acción se deshace por otro camino.
+    func registrarRetirable(titulo: String, tipo: TipoAccionDeshacer, deshacer: @escaping @MainActor () async -> Bool,
+                            rehacer: @escaping @MainActor () async -> Bool) -> UUID {
+        let entrada = EntradaDeshacer(id: UUID(), titulo: titulo, tipo: tipo, deshacer: deshacer, rehacer: rehacer)
+        _ = insertar(entrada)
+        return entrada.id
+    }
+
+    /// Ya no hay nada que deshacer ahí: se hizo desde su propio aviso.
+    func retirar(_ id: UUID) { pilaDeshacer.removeAll { $0.id == id } }
+
     private func insertar(_ entrada: EntradaDeshacer) -> Bool {
         pilaDeshacer.append(entrada)
         if pilaDeshacer.count > limite {

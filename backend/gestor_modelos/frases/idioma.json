@@ -843,6 +843,14 @@
   "there is no compatible fixed version; the current installation is kept until another one is released",
   "没有兼容的已修复版本；在发布其他版本之前保留当前安装"
  ],
+ "no se pudieron consultar los avisos de seguridad de la versión instalada; se conserva la instalación actual y se reintenta": [
+  "the installed version’s security advisories couldn’t be checked; the current installation is kept and it will be retried",
+  "无法查询已安装版本的安全公告；保留当前安装并稍后重试"
+ ],
+ "{1} solo se puede poner en su última versión, la {2}": [
+  "{1} can only be put on its latest version, {2}",
+  "{1} 只能更新到最新版本 {2}"
+ ],
  "{1} {2}: no hay ninguna decisión que deshacer": [
   "{1} {2}: there is no decision to undo",
   "{1} {2}：没有可撤销的决定"
@@ -1522,6 +1530,14 @@
  "Funciona. La {1} falló con un modelo tuyo, así que sigue la {2}. Brida volverá a intentarlo sola.": [
   "It works. Version {1} failed with one of your models, so {2} stays. Brida will try again on its own.",
   "运行正常。版本 {1} 在你的某个模型上出现故障，因此保留 {2}。Brida 会自动重试。"
+ ],
+ "Funciona. La {1} está lista y falta probarla: {2}. Brida lo intenta sola en cuanto se puede; para no esperar, apaga los modelos cargados y pide la actualización.": [
+  "It works. Version {1} is ready but still has to be tested: {2}. Brida tries on its own as soon as it can; to avoid waiting, turn off the loaded models and ask for the update.",
+  "运行正常。版本 {1} 已就绪，仍需测试：{2}。Brida 会在条件允许时自动尝试；如不想等待，请关闭已加载的模型并请求更新。"
+ ],
+ "Funciona. La {1} no se ha puesto: {2}. Si quieres usarla igualmente, pídela desde la ficha del motor.": [
+  "It works. Version {1} hasn’t been set up: {2}. If you want to use it anyway, ask for it from the engine’s page.",
+  "运行正常。版本 {1} 未启用：{2}。如仍想使用，请在引擎页面中请求。"
  ],
  "Funciona. La versión siguiente no se ha puesto y se queda la de ahora.": [
   "It works. The next version hasn’t been set up, so the current one stays.",
@@ -3135,6 +3151,50 @@
   "latest",
   "最新版本"
  ],
+ "{1}: actualizado de {2} a {3}": [
+  "{1}: updated from {2} to {3}",
+  "{1}：已从 {2} 更新到 {3}"
+ ],
+ "{1}: aplazado, se volverá a intentar ({2})": [
+  "{1}: postponed, it will be tried again ({2})",
+  "{1}：已推迟，稍后重试（{2}）"
+ ],
+ "{1}: sigue en {2} ({3})": [
+  "{1}: stays on {2} ({3})",
+  "{1}：保持 {2}（{3}）"
+ ],
+ "{1}: no se pudo actualizar ({2})": [
+  "{1}: couldn’t be updated ({2})",
+  "{1}：无法更新（{2}）"
+ ],
+ "Al día: {1}": [
+  "Up to date: {1}",
+  "已是最新：{1}"
+ ],
+ "No hay ningún motor instalado que actualizar": [
+  "There is no installed engine to update",
+  "没有可更新的已安装引擎"
+ ],
+ "tiene la versión fijada": [
+  "its version is pinned",
+  "版本已固定"
+ ],
+ "usas esa versión por decisión tuya": [
+  "you chose to use that version",
+  "你已选择使用该版本"
+ ],
+ "hay otra actualización de motores en marcha": [
+  "another engine update is running",
+  "另一项引擎更新正在进行"
+ ],
+ "Buscando versiones nuevas de los motores. Al terminar, los avisos dicen qué ha pasado con cada uno.": [
+  "Looking for new engine versions. When it finishes, the notices say what happened with each one.",
+  "正在查找引擎新版本。完成后，通知会说明每个引擎的结果。"
+ ],
+ "Ya se están actualizando. Hasta ahora:\n{1}": [
+  "They are already being updated. So far:\n{1}",
+  "已在更新中。目前进度：\n{1}"
+ ],
  "esas conversaciones guardadas ya no están": [
   "those saved conversations are gone",
   "这些已保存的对话已不存在"
@@ -3759,17 +3819,49 @@
   "That search isn’t well formed.",
   "该搜索的参数不正确。"
  ],
- "Exa no responde. Comprueba la conexión a Internet.": [
-  "Exa isn’t responding. Check your Internet connection.",
-  "Exa 没有响应。请检查网络连接。"
+ "Ningún buscador responde. Comprueba la conexión a Internet.": [
+  "No search engine is responding. Check your Internet connection.",
+  "所有搜索引擎都没有响应。请检查网络连接。"
  ],
- "Exa ha llegado a su límite de búsquedas gratuitas. Vuelve a intentarlo dentro de un rato.": [
-  "Exa has reached its free search limit. Try again in a while.",
-  "Exa 已达到免费搜索上限。请稍后再试。"
+ "Los buscadores gratuitos han llegado a su límite o no contestan. Vuelve a intentarlo dentro de un rato.": [
+  "The free search engines have reached their limit or aren’t answering. Try again in a while.",
+  "免费搜索引擎已达到上限或没有响应。请稍后再试。"
  ],
- "Exa ha contestado algo que Brida no entiende.": [
-  "Exa answered something Brida can’t read.",
-  "Exa 返回了 Brida 无法识别的内容。"
+ "Los buscadores han contestado algo que Brida no entiende.": [
+  "The search engines answered something Brida can’t read.",
+  "搜索引擎返回了 Brida 无法识别的内容。"
+ ],
+ "Exa ha llegado a su límite o no contesta, y es el único buscador que has aceptado. Para que Brida pruebe con otros, apaga «Internet» en el cuadro del chat y vuelve a encenderlo.": [
+  "Exa has reached its limit or isn’t answering, and it’s the only search engine you’ve accepted. To let Brida try others, turn “Internet” off in the chat box and on again.",
+  "Exa 已达到上限或没有响应，而它是你唯一同意使用的搜索引擎。若要让 Brida 尝试其他搜索引擎，请在聊天输入框中关闭“联网”，然后重新打开。"
+ ],
+ "Esa página ya no está a mano: hay que volver a pedir permiso para abrirla.": [
+  "That page is no longer at hand: permission to open it has to be asked for again.",
+  "该网页已不在手边：需要重新请求打开许可。"
+ ],
+ "No se ha podido leer esa página: no responde, pide entrar con una cuenta o solo se ve en un navegador.": [
+  "That page couldn’t be read: it isn’t responding, asks you to sign in or only shows in a browser.",
+  "无法读取该网页：它没有响应、需要登录，或只能在浏览器中显示。"
+ ],
+ "Esa dirección no es de una página pública de Internet.": [
+  "That address isn’t a public web page.",
+  "该地址不是公开的网页。"
+ ],
+ "Esa dirección no lleva a una página de texto.": [
+  "That address doesn’t lead to a text page.",
+  "该地址不是文本网页。"
+ ],
+ "Este Mac sale a Internet por un proxy, y Brida no abre páginas a través de él.": [
+  "This Mac reaches the Internet through a proxy, and Brida doesn’t open pages through it.",
+  "这台 Mac 通过代理连接互联网，而 Brida 不会通过代理打开网页。"
+ ],
+ "Esa página lleva a otro sitio: {1}. Para leerlo, pide esa dirección.": [
+  "That page leads to another site: {1}. To read it, ask for that address.",
+  "该网页指向另一个网站：{1}。要读取它，请请求该地址。"
+ ],
+ "Enlaces:": [
+  "Links:",
+  "链接："
  ],
  "música": [
   "music",

@@ -297,12 +297,15 @@ struct AdjuntoDocumentoConversacionVLM: Codable, Sendable, Equatable, Identifiab
     let nombre: String
     let tipo: TipoAdjuntoDocumentoChatVLM
     let contenido: String
+    /// No es un archivo: es el mensaje de la persona, que no cabía en el suyo. Ausente en los adjuntos y en los de antes.
+    let esMensaje: Bool?
 
-    nonisolated init(id: UUID = UUID(), nombre: String, tipo: TipoAdjuntoDocumentoChatVLM, contenido: String) {
+    nonisolated init(id: UUID = UUID(), nombre: String, tipo: TipoAdjuntoDocumentoChatVLM, contenido: String, esMensaje: Bool? = nil) {
         self.id = id
         self.nombre = String(nombre.prefix(255))
         self.tipo = tipo
         self.contenido = contenido
+        self.esMensaje = esMensaje
     }
 
     nonisolated var etiquetaTipo: String {
@@ -345,10 +348,12 @@ nonisolated enum ExtractorAdjuntoChatVLM {
     }
 
     @concurrent
-    nonisolated static func extraer(_ origen: URL) async throws(ErrorExtractorAdjuntoChatVLM) -> AdjuntoDocumentoConversacionVLM {
+    nonisolated static func extraer(_ origen: URL, caracteres: Int = LimitesTextoChatVLM.sinContexto)
+        async throws(ErrorExtractorAdjuntoChatVLM) -> AdjuntoDocumentoConversacionVLM {
         guard let tipo = tipo(para: origen), tipo != .imagen else { throw .tipoNoAdmitido }
         var limites = LimitesLecturaAdjunto()
         limites.bytes = maximoBytes
+        limites.caracteres = caracteres
         do {
             let texto: String
             if tipo == .pdf {

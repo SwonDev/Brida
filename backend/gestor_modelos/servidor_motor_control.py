@@ -248,12 +248,16 @@ def _lanzar_simulado(puerto: int, plazo: _Plazo, entorno: dict | None = None) ->
         if _pid_simulado() is not None or (_PROCESO_SIMULADO is not None and _PROCESO_SIMULADO.poll() is None):
             return "el motor de prueba anterior sigue en marcha y no se pudo parar"
     try:
-        proceso = subprocess.Popen(
-            [sys.executable or "python3", _ejecutable_simulado(), "--motor-simulado", "--puerto", str(puerto)],
-            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            env={**os.environ, **(entorno or {})},
-            start_new_session=True, close_fds=True,
-        )
+        # Lo que escriba queda en un archivo: si no llega a responder, dice en qué se quedó.
+        salida_errores = rutas.estado("servidor-simulado.err")
+        os.makedirs(os.path.dirname(salida_errores), exist_ok=True)
+        with open(salida_errores, "wb") as errores:
+            proceso = subprocess.Popen(
+                [sys.executable or "python3", _ejecutable_simulado(), "--motor-simulado", "--puerto", str(puerto)],
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=errores,
+                env={**os.environ, "PYTHONFAULTHANDLER": "1", **(entorno or {})},
+                start_new_session=True, close_fds=True,
+            )
     except OSError:
         return "no se encontró el motor de prueba; revisa la instalación del gestor"
     _PROCESO_SIMULADO = proceso
@@ -270,6 +274,8 @@ def _lanzar_simulado(puerto: int, plazo: _Plazo, entorno: dict | None = None) ->
         if restante <= 0:
             break
         time.sleep(min(0.25, restante))
+    # Con PYTHONFAULTHANDLER, esta señal lo cierra y deja escrito por dónde iba.
+    proceso.send_signal(signal.SIGABRT)
     _terminar_proceso(proceso, max(0.5, min(2.0, plazo.restante())))
     if proceso.poll() is not None:
         _PROCESO_SIMULADO = None

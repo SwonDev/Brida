@@ -161,6 +161,14 @@
       }
     },
     {
+      "id": "internet",
+      "titulos": {
+        "es": "Internet y X",
+        "en": "Internet and X",
+        "zh-Hans": "互联网和 X"
+      }
+    },
+    {
       "id": "personal",
       "titulos": {
         "es": "Tus cosas",
@@ -293,6 +301,21 @@
         "es": "Abrir la ficha de un modelo",
         "en": "Open a model's card",
         "zh-Hans": "打开模型信息卡"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
+      "nombre": "x_marcadores_traer",
+      "area": "internet",
+      "titulos": {
+        "es": "Traer tus marcadores de X",
+        "en": "Import your X bookmarks",
+        "zh-Hans": "导入你的 X 书签"
       },
       "limites": {},
       "firma": [],
@@ -3244,7 +3267,7 @@
     },
     {
       "nombre": "x_novedades",
-      "area": "buscar",
+      "area": "internet",
       "titulos": {
         "es": "Consultar las novedades de X",
         "en": "Check news from X",
@@ -3263,8 +3286,32 @@
       "de_fuera": true
     },
     {
+      "nombre": "x_leer",
+      "area": "internet",
+      "titulos": {
+        "es": "Leer en X",
+        "en": "Read X",
+        "zh-Hans": "阅读 X 上的内容"
+      },
+      "limites": {
+        "cuantas": {
+          "minimo": 1,
+          "maximo": 100
+        },
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
       "nombre": "x_guardados_ver",
-      "area": "buscar",
+      "area": "internet",
       "titulos": {
         "es": "Consultar lo que guardaste de X",
         "en": "Check what you saved from X",
@@ -3287,8 +3334,58 @@
       "de_fuera": true
     },
     {
+      "nombre": "x_descubrir_ver",
+      "area": "internet",
+      "titulos": {
+        "es": "Consultar las novedades de lo que te interesa",
+        "en": "Check news on what interests you",
+        "zh-Hans": "查询你感兴趣内容的新动态"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": true,
+      "de_fuera": true
+    },
+    {
+      "nombre": "x_guardado_anotar",
+      "area": "internet",
+      "titulos": {
+        "es": "Marcar y etiquetar lo guardado de X",
+        "en": "Mark and tag what you saved from X",
+        "zh-Hans": "标记和添加标签：从 X 保存的内容"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": true
+    },
+    {
+      "nombre": "x_categoria_guardar",
+      "area": "internet",
+      "titulos": {
+        "es": "Ordenar lo guardado de X",
+        "en": "Organize what you saved from X",
+        "zh-Hans": "整理从 X 保存的内容"
+      },
+      "limites": {},
+      "firma": [],
+      "pide_aprobacion": false,
+      "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": false
+    },
+    {
       "nombre": "internet_buscar",
-      "area": "buscar",
+      "area": "internet",
       "titulos": {
         "es": "Buscar en Internet",
         "en": "Search the web",
@@ -3298,6 +3395,26 @@
       "firma": [],
       "pide_aprobacion": true,
       "pregunta_segun_el_efecto": false,
+      "consulta": false,
+      "de_fuera": true
+    },
+    {
+      "nombre": "internet_leer",
+      "area": "internet",
+      "titulos": {
+        "es": "Leer una página web",
+        "en": "Read a web page",
+        "zh-Hans": "阅读网页"
+      },
+      "limites": {
+        "desde": {
+          "minimo": 0,
+          "maximo": 100000
+        }
+      },
+      "firma": [],
+      "pide_aprobacion": true,
+      "pregunta_segun_el_efecto": true,
       "consulta": false,
       "de_fuera": true
     },

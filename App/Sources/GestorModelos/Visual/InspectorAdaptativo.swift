@@ -15,13 +15,29 @@ extension Estilo {
     static let anchoMinimoInspectorLateral: CGFloat = 1100
 }
 
+/// Entre qué anchos se arrastra una columna y dónde se recuerda el elegido.
+struct MedidasInspector {
+    let clave: String
+    let minimo, ideal, maximo: CGFloat
+
+    static var ficha: Self {
+        Self(clave: "vista.inspector.ancho", minimo: Estilo.anchoInspectorMin, ideal: Estilo.anchoInspectorIdeal, maximo: Estilo.anchoInspectorMax)
+    }
+    /// Un chat se lee y se escribe: necesita más columna que una ficha.
+    static var chat: Self {
+        Self(clave: "vista.inspector.ancho-chat", minimo: Estilo.holgado(360), ideal: Estilo.holgado(440), maximo: Estilo.holgado(640))
+    }
+
+    func ancho(_ pedido: Double) -> CGFloat { min(maximo, max(minimo, CGFloat(pedido))) }
+}
+
 extension View {
-    /// Inspector nativo de columna (300–360 pt), que empuja el contenido.
+    /// Inspector nativo de columna (300–360 pt, o la de un chat), que empuja el contenido.
     func inspectorAdaptativo<Panel: View>(
-        abierto: Binding<Bool>, alCerrar: @escaping () -> Void = {},
+        abierto: Binding<Bool>, medidas: MedidasInspector = .ficha, alCerrar: @escaping () -> Void = {},
         @ViewBuilder panel: @escaping () -> Panel
     ) -> some View {
-        modifier(InspectorAdaptativo(abierto: abierto, panel: panel, alCerrar: alCerrar))
+        modifier(InspectorAdaptativo(abierto: abierto, medidas: medidas, panel: panel, alCerrar: alCerrar))
     }
 }
 
@@ -37,12 +53,16 @@ struct InspectorAdaptativo<Panel: View>: ViewModifier {
     }
 
     /// Lo que la persona dejó de ancho.
-    @AppStorage("vista.inspector.ancho") private var anchoElegido = Double(Estilo.anchoInspectorIdeal)
+    @AppStorage private var anchoElegido: Double
     @State private var alEmpezar: Double?
+    private let medidas: MedidasInspector
 
-    /// Dentro de sus límites, que crecen con la letra. Función pura (pruebas).
-    static func ancho(_ pedido: Double) -> CGFloat {
-        min(Estilo.anchoInspectorMax, max(Estilo.anchoInspectorMin, CGFloat(pedido)))
+    init(abierto: Binding<Bool>, medidas: MedidasInspector = .ficha, panel: @escaping () -> Panel, alCerrar: @escaping () -> Void) {
+        _abierto = abierto
+        self.medidas = medidas
+        self.panel = panel
+        self.alCerrar = alCerrar
+        _anchoElegido = AppStorage(wrappedValue: Double(medidas.ideal), medidas.clave)
     }
 
     /// El borde que se arrastra para ensanchar la ficha.
@@ -53,9 +73,9 @@ struct InspectorAdaptativo<Panel: View>: ViewModifier {
             .pointerStyle(.columnResize)
             .gesture(DragGesture(minimumDistance: 1, coordinateSpace: .global)
                 .onChanged { gesto in
-                    let desde = alEmpezar ?? Double(Self.ancho(anchoElegido))
+                    let desde = alEmpezar ?? Double(medidas.ancho(anchoElegido))
                     alEmpezar = desde
-                    anchoElegido = Double(Self.ancho(desde - gesto.translation.width))
+                    anchoElegido = Double(medidas.ancho(desde - gesto.translation.width))
                 }
                 .onEnded { _ in alEmpezar = nil })
             .accessibilityHidden(true)
@@ -70,7 +90,7 @@ struct InspectorAdaptativo<Panel: View>: ViewModifier {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                         .planoDeFicha(.alLado)
                         .overlay(alignment: .leading) { asa }
-                        .frame(width: Self.ancho(anchoElegido))
+                        .frame(width: medidas.ancho(anchoElegido))
                         // La lista ya ocupa su ancho nuevo; solo se mueve la ficha.
                         .transition(reducirMovimiento ? .opacity : .entraDesde(.trailing, reducir: false))
                 }

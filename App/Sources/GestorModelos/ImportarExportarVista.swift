@@ -226,7 +226,9 @@ final class AlmacenImportacion {
             ? []
             : (try? DirectorioConversacionesVLM(directorio: repositorio.directorioConversaciones).cargarCarpetas()) ?? []
         let convsPrevias = convsOriginalesPrevias.map(RepositorioRespaldoBrida.paraCopia)
+        let imagenesPrevias = await repositorio.imagenesPegadas(de: convsOriginalesPrevias)
         let colsXPrevias = favoritos.soloMemoriaParaCaptura ? [] : await repositorio.leerColeccionesX()
+        let categoriasXPrevias = favoritos.soloMemoriaParaCaptura ? nil : await repositorio.leerCategoriasX()
         let perfilesPrevios = favoritos.soloMemoriaParaCaptura ? [] : repositorio.leerPerfiles()
         // Los del servicio solo se tocan si antes han entrado en la copia previa.
         var perfilesDelServicio: [PerfilInferenciaRespaldo]?
@@ -244,7 +246,9 @@ final class AlmacenImportacion {
             sinOrigen: estadoLocal.sinOrigen,
             conversaciones: convsPrevias,
             carpetasConversaciones: repositorio.leerCarpetas(),
+            imagenesConversaciones: imagenesPrevias.imagenes,
             coleccionesX: colsXPrevias,
+            categoriasX: categoriasXPrevias,
             perfiles: perfilesDelServicio ?? perfilesPrevios,
             recetas: recetasPrevias
         )
@@ -291,13 +295,15 @@ final class AlmacenImportacion {
                         conversaciones,
                         modo: modo,
                         carpetasImportadas: documento.carpetasConversaciones,
-                        personas: modo == .fusionar || !seleccion.contains(.personasAsistente) ? personasDeAqui(documento) : [:]
+                        personas: modo == .fusionar || !seleccion.contains(.personasAsistente) ? personasDeAqui(documento) : [:],
+                        imagenes: documento.imagenesConversaciones ?? []
                     )
                     convsModificadas = true
                 }
                 if seleccion.contains(.coleccionesX), let coleccionesX = documento.coleccionesX {
                     descartadosX = try await repositorio.restaurarColeccionesX(coleccionesX, modo: modo)
                     colsXModificadas = true
+                    if let categoriasX = documento.categoriasX { try await repositorio.restaurarCategoriasX(categoriasX, modo: modo) }
                 }
                 if seleccion.contains(.recetasModelos), let recetas = documento.recetasModelos {
                     try repositorio.restaurarRecetas(recetas, modo: modo)
@@ -345,6 +351,7 @@ final class AlmacenImportacion {
             }
             if colsXModificadas {
                 _ = try? await repositorio.restaurarColeccionesX(colsXPrevias, modo: .sustituir)
+                do { try await repositorio.reponerCategoriasX(categoriasXPrevias) } catch { /* El fallo que se cuenta es el de la importación. */ }
             }
             if convsModificadas {
                 try? repositorio.restaurarConversacionesOriginales(
@@ -427,6 +434,10 @@ final class AlmacenImportacion {
             avisos.append(TextosZona02b.texto(ilegibles == 1 ? "zona02b.copias.perfil-ilegible" : "zona02b.copias.perfiles-ilegibles",
                                               [FormatoNumeros.entero(ilegibles)]))
         }
+        if let fuera = paquete.paquete?.imagenesFuera {
+            avisos.append(TextosZona02b.texto(fuera == 1 ? "zona02b.copias.imagen-fuera" : "zona02b.copias.imagenes-fuera",
+                                              [FormatoNumeros.entero(fuera)]))
+        }
         if let tapadas = paquete.paquete?.clavesTapadas, tapadas > 0 {
             avisos.append(TextosZona02b.texto(tapadas == 1 ? "zona02b.copias.clave-tapada" : "zona02b.copias.claves-tapadas",
                                               [FormatoNumeros.entero(tapadas)]))
@@ -476,7 +487,9 @@ final class AlmacenImportacion {
         sinOrigen: [ModeloSinOrigenManifiesto],
         conversaciones: [ConversacionRespaldoBrida],
         carpetasConversaciones: [CarpetaConversacionesRespaldoBrida],
+        imagenesConversaciones: [ImagenPegadaRespaldo] = [],
         coleccionesX: [ElementoX],
+        categoriasX: [CategoriaX]? = nil,
         perfiles: [PerfilInferenciaRespaldo],
         recetas: [RecetaModeloRespaldo]
     ) throws -> DocumentoBrida {
@@ -520,7 +533,9 @@ final class AlmacenImportacion {
             favoritos: favoritos.estado,
             conversaciones: conversaciones,
             carpetasConversaciones: carpetasConversaciones,
+            imagenesConversaciones: imagenesConversaciones,
             coleccionesX: coleccionesX,
+            categoriasX: categoriasX,
             perfilesInferencia: perfiles,
             recetasModelos: recetas,
             cuentasReferencia: Self.cuentasReferencia(desde: almacen?.cuentas.valor),

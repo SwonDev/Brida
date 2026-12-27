@@ -1071,6 +1071,16 @@ _TEXTOS = {
         "en": "there is no compatible fixed version; the current installation is kept until another one is released",
         "zh-Hans": "没有兼容的已修复版本；在发布其他版本之前保留当前安装",
     },
+    "avisos_sin_comparar": {
+        "es": "no se pudieron consultar los avisos de seguridad de la versión instalada; se conserva la instalación actual y se reintenta",
+        "en": "the installed version’s security advisories couldn’t be checked; the current installation is kept and it will be retried",
+        "zh-Hans": "无法查询已安装版本的安全公告；保留当前安装并稍后重试",
+    },
+    "motor_solo_ultima": {
+        "es": "{nombre} solo se puede poner en su última versión, la {version}",
+        "en": "{nombre} can only be put on its latest version, {version}",
+        "zh-Hans": "{nombre} 只能更新到最新版本 {version}",
+    },
     "motor_sin_decision": {
         "es": "{nombre} {version}: no hay ninguna decisión que deshacer",
         "en": "{nombre} {version}: there is no decision to undo",
@@ -2004,6 +2014,16 @@ _TEXTOS = {
         "es": "Funciona. La {nueva} falló con un modelo tuyo, así que sigue la {actual}. Brida volverá a intentarlo sola.",
         "en": "It works. Version {nueva} failed with one of your models, so {actual} stays. Brida will try again on its own.",
         "zh-Hans": "运行正常。版本 {nueva} 在你的某个模型上出现故障，因此保留 {actual}。Brida 会自动重试。",
+    },
+    "situacion_por_probar": {
+        "es": "Funciona. La {version} está lista y falta probarla: {motivo}. Brida lo intenta sola en cuanto se puede; para no esperar, apaga los modelos cargados y pide la actualización.",
+        "en": "It works. Version {version} is ready but still has to be tested: {motivo}. Brida tries on its own as soon as it can; to avoid waiting, turn off the loaded models and ask for the update.",
+        "zh-Hans": "运行正常。版本 {version} 已就绪，仍需测试：{motivo}。Brida 会在条件允许时自动尝试；如不想等待，请关闭已加载的模型并请求更新。",
+    },
+    "situacion_no_se_puso": {
+        "es": "Funciona. La {version} no se ha puesto: {motivo}. Si quieres usarla igualmente, pídela desde la ficha del motor.",
+        "en": "It works. Version {version} hasn’t been set up: {motivo}. If you want to use it anyway, ask for it from the engine’s page.",
+        "zh-Hans": "运行正常。版本 {version} 未启用：{motivo}。如仍想使用，请在引擎页面中请求。",
     },
     "situacion_nueva_no_puesta": {
         "es": "Funciona. La versión siguiente no se ha puesto y se queda la de ahora.",

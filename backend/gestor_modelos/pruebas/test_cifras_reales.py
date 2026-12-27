@@ -79,11 +79,13 @@ class CifrasReales(unittest.TestCase):
                     proceso.kill()
 
     def ordenes(self, *pids: int, puerta: str = "") -> dict[str, dict]:
-        """Lo que contesta cada orden, mirando solo esos procesos: los modelos de quien pasa las pruebas no cuentan."""
+        """Lo que contesta cada orden, mirando solo esos procesos: los modelos de quien pasa las pruebas no cuentan. La memoria
+        del Mac es la de verdad, no la que la suite fija para las demás pruebas."""
+        ram = sistema("/usr/sbin/sysctl", "-n", "hw.memsize").strip()
         def pedir(orden: str) -> dict:
             r = subprocess.run([sys.executable, str(BIN / "modelos-control"), orden, "--json"], capture_output=True, text=True,
                                timeout=120, env={**os.environ, "BRIDA_PROGRAMAS_PRUEBA": ",".join(map(str, pids)),
-                                                  "BRIDA_PUERTA": puerta})
+                                                  "BRIDA_PUERTA": puerta, "GESTOR_PRUEBA_RAM": ram})
             self.assertEqual(r.returncode, 0, r.stderr[-800:])
             return json.loads(r.stdout)
         return cuadre.lecturas(pedir)

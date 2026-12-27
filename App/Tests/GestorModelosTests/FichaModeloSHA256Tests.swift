@@ -1,3 +1,4 @@
+import ArbolPulsable
 import AppKit
 import GestorModelosCore
 import SwiftUI
@@ -8,7 +9,8 @@ import Vision
 @Suite("Ficha de modelo · SHA-256", .estadoCompartidoEnSerie)
 @MainActor
 struct FichaModeloSHA256Tests {
-    @Test("La fila real de integridad renderiza la etiqueta y la huella completa")
+    @Test("La fila real de integridad renderiza la etiqueta y la huella completa",
+          .enabled(if: LectorDeImagenes.funciona, Comment(rawValue: LectorDeImagenes.motivo)))
     func muestraSha256() throws {
         let hash = String(repeating: "a1b2", count: 16)
         let renderer = ImageRenderer(

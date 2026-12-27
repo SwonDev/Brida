@@ -322,6 +322,8 @@ final class EscenaArmazon {
         let defaults = DefaultsDePrueba.nuevo()
         if tamano != .estandar { defaults.set(tamano.rawValue, forKey: "tamanoTexto") }
         if let tema { defaults.set(BaseEstilo(tema).rawValue, forKey: PreferenciasAspecto.claveTema) }
+        // macOS no deja fotografiar su cristal: con él, la foto de la ventana sale vacía y ningún aro se vería.
+        defaults.set(0, forKey: PreferenciasAspecto.claveCristal)
         Estilo.tamanoActual = tamano
         carpeta = FileManager.default.temporaryDirectory.appendingPathComponent("recorrido-armazon-\(UUID().uuidString)")
         try? FileManager.default.createDirectory(at: carpeta, withIntermediateDirectories: true)

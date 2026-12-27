@@ -48,9 +48,12 @@ enum ConstructorCopiaBrida {
             }
         }
 
-        let conversaciones = repositorio.leerConversaciones()
+        let originales = repositorio.leerConversacionesOriginales()
+        let conversaciones = originales.map(RepositorioRespaldoBrida.paraCopia)
+        let pegadas = await repositorio.imagenesPegadas(de: originales)
         let carpetas = repositorio.leerCarpetas()
         let coleccionesX = await repositorio.leerColeccionesX()
+        let categoriasX = await repositorio.leerCategoriasX()
         let perfiles = try await almacen.perfilesParaCopia(repositorio)
         let modelos = almacen.inventario.valor?.map(\.resumen.modelo) ?? []
         let retencion = almacen.retencion.valor?.modelos ?? [:]
@@ -65,11 +68,14 @@ enum ConstructorCopiaBrida {
             sinOrigen: sinOrigen,
             conversaciones: conversaciones,
             carpetasConversaciones: carpetas,
+            imagenesConversaciones: pegadas.imagenes,
             coleccionesX: coleccionesX,
+            categoriasX: categoriasX,
             perfiles: perfiles.perfiles,
             recetas: recetas
         )
         documento.perfilesIlegibles = perfiles.ilegibles
+        documento.imagenesFuera = pegadas.fuera
         return documento
     }
 }

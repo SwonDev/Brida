@@ -2,20 +2,33 @@
 //  VistaXNavegador.swift — navegador de X: barra de navegación, progreso, avisos, errores y visor WebKit
 //
 
+import GestorModelosCore
 import SwiftUI
 import WebKit
 
 struct VistaXNavegador: View {
     let sesion: SesionWebX
     let modelo: ModeloX
+    let importador: ImportadorMarcadoresX
+    let alTraerMarcadores: () -> Void
+    let alVerGuardados: () -> Void
+    /// Abre la ficha de lo que se acaba de guardar.
+    var alVer: (UUID) -> Void = { _ in }
+    var captura = CapturaAlVueloX.compartida
     let alCerrarSesion: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: Estilo.espacioControl) {
             barra
-            // Permanente: X solo admite su propio inicio de sesión dentro de Brida.
-            Text(TextosZona02d.t("x.navegador.solo-usuario"))
-                .font(Estilo.ayuda).foregroundStyle(Estilo.textoSecundario)
+            VistaImportacionX(importador: importador, alVerGuardados: alVerGuardados)
+            FlujoBrida(espacio: Estilo.espacioTarjeta) {
+                InterruptorBrida(TextosZona02e.t("x.al-vuelo"), activo: Bindable(captura).activa)
+                    .font(Estilo.ayuda)
+                    .tooltipBrida(TextosZona02e.t("x.al-vuelo.ayuda"))
+                // Permanente: X solo admite su propio inicio de sesión dentro de Brida.
+                Text(TextosZona02d.t("x.navegador.solo-usuario"))
+                    .font(Estilo.ayuda).foregroundStyle(Estilo.textoSecundario)
+            }
             if sesion.intentoLoginTercero {
                 Text(TextosZona02d.t("x.navegador.boton-no-funciona"))
                     .font(Estilo.ayuda).foregroundStyle(Estilo.textoCuerpo)
@@ -27,9 +40,6 @@ struct VistaXNavegador: View {
             }
             if sesion.sesionInvalidada {
                 avisoSesionCaducada
-            }
-            if let aviso = modelo.aviso {
-                VistaAvisoCapturaX(aviso: aviso)
             }
             if sesion.fallosDetector > 0 {
                 InsigniaBrida(TextosZona02d.t("x.navegador.detector-problemas"), tono: .error)
@@ -46,12 +56,17 @@ struct VistaXNavegador: View {
                     .id(ObjectIdentifier(sesion.web))
                     .accessibilityLabel(TextosZona02d.t("x.navegador.pagina"))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .avisoFlotanteX(modelo.aviso, alVer: modelo.ultimaGuardada.map { id in { alVer(id) } })
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .task(id: ObjectIdentifier(sesion.web)) { sesion.iniciarSiHaceFalta() }
-        // Al salir, la página se vacía: sin red ni audio mientras la sección está cerrada.
-        .onDisappear { sesion.reposar() }
+        .onAppear { sesion.recuperar() }
+        .task { await captura.vigilar(sesion, en: modelo) { AnalizadorGuardadosX.compartido.solicitar() } }
+        // Al salir, la página se vacía: sin red ni audio mientras la sección está cerrada. Una importación sigue aparte.
+        .onDisappear {
+            if importador.enMarcha { sesion.apartar() } else { sesion.reposar() }
+        }
     }
 
     /// X invalidó la sesión: un aviso con salida en un clic. No borra cookies ni guardados.
@@ -90,6 +105,10 @@ struct VistaXNavegador: View {
             Button(TextosZona02d.t("x.navegador.inicio")) { sesion.irAInicio() }
                 .buttonStyle(.bridaSecundario)
             Spacer(minLength: Estilo.espacioControl)
+            Button(TextosZona02e.t("x.marcadores.traer"), action: alTraerMarcadores)
+                .buttonStyle(.bridaPrimario)
+                .tooltipBrida(TextosZona02e.t("x.marcadores.ayuda"))
+                .disabled(importador.enMarcha)
             Button(TextosZona02d.t("x.cerrar-sesion"), action: alCerrarSesion)
                 .buttonStyle(EstiloBotonBrida(tipo: .destructivo))
         }
@@ -100,7 +119,10 @@ struct VistaXNavegador: View {
 struct XWebView: NSViewRepresentable {
     let web: WKWebView
 
-    func makeNSView(context: Context) -> WKWebView { web }
+    func makeNSView(context: Context) -> WKWebView {
+        web.removeFromSuperview()
+        return web
+    }
 
     func updateNSView(_ vista: WKWebView, context: Context) {}
 }

@@ -177,7 +177,9 @@ enum ValidadorImagenChatVLM {
 
     static func previsualizar(_ referencia: ReferenciaImagenConversacionVLM) -> NSImage? {
         let url: URL
-        if let bookmark = referencia.bookmark {
+        if let pegada = ImagenesPegadasChat().propia(referencia.ruta) {
+            url = pegada
+        } else if let bookmark = referencia.bookmark {
             var obsoleto = false
             guard let resuelta = try? URL(resolvingBookmarkData: bookmark, options: [.withSecurityScope],
                                           relativeTo: nil, bookmarkDataIsStale: &obsoleto), !obsoleto else { return nil }

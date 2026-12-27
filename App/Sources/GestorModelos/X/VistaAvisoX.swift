@@ -10,20 +10,27 @@ import SwiftUI
 
 struct VistaAvisoCapturaX: View {
     let aviso: ModeloX.Aviso
+    var alRecuperar: () -> Void = {}
+    /// Abre lo que se acaba de guardar.
+    var alVer: (() -> Void)?
 
     var body: some View {
         switch aviso {
         case .guardado:
-            InsigniaBrida(TextosZona02d.t("x.aviso.guardado"), tono: .activo)
+            guardada(TextosZona02d.t("x.aviso.guardado"))
         case .yaGuardado:
-            InsigniaBrida(TextosZona02d.t("x.aviso.ya-guardado"), tono: .activo)
+            guardada(TextosZona02d.t("x.aviso.ya-guardado"))
         case .hiloActualizado(nuevas: 0):
-            InsigniaBrida(TextosZona02e.t("x.aviso.completada"), tono: .activo)
+            guardada(TextosZona02e.t("x.aviso.completada"))
         case let .hiloActualizado(nuevas):
-            InsigniaBrida(TextosZona02d.cantidad(nuevas,
-                                                 uno: "x.aviso.hilo-uno",
-                                                 varios: "x.aviso.hilo-varios"),
-                          tono: .activo)
+            guardada(TextosZona02d.cantidad(nuevas, uno: "x.aviso.hilo-uno", varios: "x.aviso.hilo-varios"))
+        case let .hecho(texto):
+            InsigniaBrida(texto, tono: .activo)
+        case let .quitadas(cuantas):
+            HStack(spacing: Estilo.espacioGrupo) {
+                InsigniaBrida(ModeloX.cuantas("x.aviso.quitadas", cuantas), tono: .neutro)
+                Button(TextosZona02e.t("x.recuperar"), action: alRecuperar).buttonStyle(.bridaSecundario)
+            }
         case let .rotura(motivo):
             VStack(alignment: .leading, spacing: Estilo.espacioMicro) {
                 InsigniaBrida(TextosZona02d.t("x.aviso.captura-no-disponible"), tono: .error)
@@ -41,6 +48,13 @@ struct VistaAvisoCapturaX: View {
         }
     }
 
+    private func guardada(_ texto: String) -> some View {
+        HStack(spacing: Estilo.espacioGrupo) {
+            InsigniaBrida(texto, tono: .activo)
+            if let alVer { Button(TextosZona02e.t("x.recursos.ver"), action: alVer).buttonStyle(.bridaSecundario) }
+        }
+    }
+
     private static func causa(de motivo: MotivoRoturaX) -> String {
         switch motivo {
         case .estructuraCambiada:
@@ -49,6 +63,23 @@ struct VistaAvisoCapturaX: View {
             TextosZona02d.t("x.aviso.sin-identidad")
         case .sinContenido:
             TextosZona02d.t("x.aviso.sin-contenido")
+        }
+    }
+}
+
+extension View {
+    /// El aviso flota al pie, encima de lo que haya: aparecer o irse no mueve la lista ni la página.
+    func avisoFlotanteX(_ aviso: ModeloX.Aviso?, alRecuperar: @escaping () -> Void = {}, alVer: (() -> Void)? = nil) -> some View {
+        overlay(alignment: .bottom) {
+            if let aviso {
+                VistaAvisoCapturaX(aviso: aviso, alRecuperar: alRecuperar, alVer: alVer)
+                    .padding(.horizontal, Estilo.espacioTarjeta).padding(.vertical, Estilo.espacioGrupo)
+                    .background { FondoFlotante() }
+                    .overlay { Estilo.forma(.flotante).strokeBorder(Estilo.bordeControl, lineWidth: 1) }
+                    .padding(Estilo.espacioTarjeta)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityAddTraits(.updatesFrequently)
+            }
         }
     }
 }

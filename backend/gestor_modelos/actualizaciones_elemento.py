@@ -67,6 +67,7 @@ MAX_DETALLE = 300
 VIGENCIA_S = 24 * 3600   # Ventana de la pasada automática que lanza el vigilante
 CERROJO_ELEMENTOS = rutas.estado("actualizaciones-elementos.lock")
 ID_MODELO = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,99}\Z")
+REINTENTO_MAX_S = 3600   # lo aplazado se reintenta a los 15 min, a la media hora y, desde ahí, cada hora
 CADA_S = 6 * 3600  # cadencia de la pasada de motores y vigencia de cada consulta anónima
 REINTENTO_S = 900
 # Orígenes con versiones publicadas: un commit fijado no las tiene y el feed firmado lo vigila su actualizador.
@@ -575,6 +576,8 @@ def _por_que_no_se_puso(nombre: str, version: str, instalada: str | None, fallo:
     """El motivo, qué sigue funcionando y cuándo se vuelve a intentar, para la fila del motor."""
     if fallo.get("causa") == "seguridad":
         motivo = idioma.texto("version_con_avisos", nombre=nombre, version=version)
+        if avisos := [a for a in fallo.get("avisos") or [] if isinstance(a, str)]:
+            motivo += f" ({'; '.join(avisos)})"
     else:
         motivo = idioma.texto("version_no_puesta", nombre=nombre, version=version,
                               motivo=idioma_frases.dicho(str(fallo.get("motivo") or "")).rstrip(". "))
@@ -1864,8 +1867,9 @@ def _autorizada_en_pasada(reg: dict, elemento: str, categoria: str, *, en_seco: 
     return _autorizada(reg, elemento, categoria)
 
 
-def _pasada_mantenedores(categoria: str | None, col: dict, resumen: dict, ahora: float) -> None:
-    """Los motores y las piezas con mantenedor propio, uno detrás de otro mientras el Mac siga libre."""
+def _pasada_mantenedores(categoria: str | None, col: dict, resumen: dict, ahora: float, solo: set | None = None) -> list[str]:
+    """Los motores y las piezas con mantenedor propio, uno detrás de otro mientras el Mac siga libre. Con `solo`, esos y
+    aunque se acaben de mirar: es el reintento de lo aplazado. Devuelve los que se quedaron sin atender."""
     from . import mantenedores, procedencia
     procedencia.reconocer_antiguas((*mantenedores.PIEZAS, "llamacpp", "mlx-serve"))
     politica_ = lambda elemento, cat: _politica_de(_leer(), elemento, cat)  # noqa: E731
@@ -1875,19 +1879,37 @@ def _pasada_mantenedores(categoria: str | None, col: dict, resumen: dict, ahora:
               if categoria in (None, "motor")]
     turnos += [(f"runtime:bin/{n}", partial(mantenedores.atender_pieza, n, aplicar=partial(_aplicar_pieza, ahora=ahora)))
                for n in mantenedores.PIEZAS if categoria in (None, "runtime")]
-    for elemento, atender in turnos:
+    if solo is not None:
+        turnos = [(e, partial(atender, insistir=True)) for e, atender in turnos if e in solo]
+    for turno, (elemento, atender) in enumerate(turnos):
         propios = {**col, **{k: partial(_con_progreso, elemento, col[k]) for k in ("ejecutar_mantenedor", "ejecutar_runtimes")}}
         try:
             fila = atender(col=propios, politica=politica_, ahora=ahora)
         except mantenedores.SinSitio as motivo:
             resumen["aplazados"].append({"elemento": elemento, "motivo": str(motivo)})
-            return
+            puesto = lambda e: (col["version_mantenida"](_partir(e)[1]) if e.startswith("motor:")  # noqa: E731
+                                else col["links_runtime"](e.rpartition("/")[2])["actual"])
+            return [e for e, _ in turnos[turno:] if puesto(e)]
         except Exception as error:   # noqa: BLE001 — uno roto no deja a los demás sin actualizar
             fila = {"estado": "fallido", "motivo": f"{type(error).__name__}: {str(error)[:200]}"}
         if fila is None:
             continue
         resumen[destinos[fila["estado"]]].append({"elemento": elemento, **fila})
         _anotar_mantenido(elemento, fila, ahora)
+    return []
+
+
+def _anotar_reintento(reg: dict, resumen: dict, sin_atender: list[str], ahora: float) -> None:
+    """Lo que solo esperaba a que el Mac estuviera libre no espera a la pasada siguiente, que puede coincidir otra vez con un
+    modelo en uso: se queda apuntado y `quizas_actualizar` lo vuelve a intentar pronto."""
+    esperan = {f["elemento"] for f in resumen["aplazados"]} | set(sin_atender)
+    esperan = sorted(e for e in esperan if e.startswith(("motor:", "runtime:bin/")))
+    previo = reg.get("reintento") if isinstance(reg.get("reintento"), dict) else {}
+    if esperan:
+        veces = previo.get("veces", 0) + 1 if set(esperan) <= set(previo.get("elementos") or []) else 1
+        reg["reintento"] = {"elementos": esperan, "veces": veces, "en": ahora}
+    else:
+        reg.pop("reintento", None)
 
 
 def _con_progreso(elemento: str, ejecutar, *args, **opciones):
@@ -1942,8 +1964,9 @@ def _motivo_sin_automatico(e: dict, col: dict) -> str | None:
 
 
 def automatico(*, ocioso: bool, aplicar_cambios: bool = True, colaboradores=None,
-               ahora: float | None = None, categoria: str | None = None) -> dict:
-    """Pasada automática: comprueba y, si está autorizado, aplica con snapshot y prueba. `revisados` son los que su
+               ahora: float | None = None, categoria: str | None = None, reintento: bool = False) -> dict:
+    """Pasada automática: comprueba y, si está autorizado, aplica con snapshot y prueba. Con `reintento`, solo lo que la
+    anterior dejó aplazado y sin volver a preguntar qué se ha publicado. `revisados` son los que su
     mantenedor miró y siguen como estaban; `repetidos`, las versiones que ya fallaron y por las que no ha pasado nada nuevo."""
     from . import mantenedores, motores_prueba
     ahora = ahora or time.time()
@@ -1955,10 +1978,11 @@ def automatico(*, ocioso: bool, aplicar_cambios: bool = True, colaboradores=None
     # El sello de la ventana se escribe al empezar la pasada: un fallo persistente que mate al hijo a mitad deja
     # sellado el intento, y la siguiente ronda del vigilante espera los 24 h en vez de relanzar la pasada.
     reg = _leer()
+    solo = set((reg.get("reintento") or {}).get("elementos") or []) if reintento else None
     reg["ultimo_automatico"] = {"fecha": _iso(ahora)}
     _guardar(reg)
     col = _colaboradores(colaboradores)
-    for c in (categoria,) if categoria else ("motor", "runtime", "nodo"):
+    for c in () if reintento else (categoria,) if categoria else ("motor", "runtime", "nodo"):
         try:
             comprobar({"categoria": c}, colaboradores=col, ahora=ahora)
         except Exception as e:   # noqa: BLE001
@@ -1966,6 +1990,8 @@ def automatico(*, ocioso: bool, aplicar_cambios: bool = True, colaboradores=None
     reg = _leer()
     lista = elementos(categoria=categoria, colaboradores=col, ahora=ahora)["elementos"]
     for e in lista:
+        if solo is not None and e["id"] not in solo:
+            continue
         if e["categoria"] == "modelo":
             if e["estado"] in ("actualizacion", "reciente"):
                 resumen["omitidos"].append({"elemento": e["id"],
@@ -2000,13 +2026,14 @@ def automatico(*, ocioso: bool, aplicar_cambios: bool = True, colaboradores=None
         resumen[destino].append({"elemento": e["id"], **resultado})
         reg = _leer()
     if aplicar_cambios:
-        _pasada_mantenedores(categoria, col, resumen, ahora)
-        if categoria is None and col["hay_sitio"]()[0]:
+        sin_atender = _pasada_mantenedores(categoria, col, resumen, ahora, solo)
+        if categoria is None and not reintento and col["hay_sitio"]()[0]:
             codigo, detalle = col["ejecutar_mantenedor"](mantenedores.REGISTRADOR)
             if codigo:
                 lista = "aplazados" if codigo == motores_prueba.EX_TEMPFAIL else "fallidos"
                 resumen[lista].append({"elemento": "motor", "motivo": detalle})
         reg = _leer()
+        _anotar_reintento(reg, resumen, sin_atender, ahora)
     reg["ultimo_automatico"] = {**{k: len(v) for k, v in resumen.items() if isinstance(v, list)},
                                 "fecha": _iso(ahora)}
     _guardar(reg)
@@ -2040,11 +2067,18 @@ def _momento_arranque() -> float:
     return time.time() - time.clock_gettime(time.CLOCK_MONOTONIC)
 
 
+def _toca_reintento(reg: dict, ahora: float) -> bool:
+    datos = reg.get("reintento")
+    if not isinstance(datos, dict) or not datos.get("elementos"):
+        return False
+    veces = datos.get("veces") if isinstance(datos.get("veces"), int) else 1
+    return not util.reciente(datos.get("en"), min(REINTENTO_S * 2 ** min(max(veces, 1) - 1, 4), REINTENTO_MAX_S), ahora)
+
+
 def quizas_actualizar(ocioso: bool, *, ahora: float | None = None, lanzar=None) -> bool:
-    """Para los extras del vigilante: una sola pasada programada con su cerrojo. La de elementos corre como mucho cada
-    24 h y revisa motores, runtimes y nodos; la de motores sola corre tras cada arranque y cada 6 h, solo con
-    `pasada_motores` fijado y vencido. Ambas van en un proceso aparte y con el mismo cerrojo; solo aplican lo que la
-    política autorizada por elemento permite. Devuelve True si lanzó la pasada."""
+    """Para los extras del vigilante: una sola pasada programada con su cerrojo. La de elementos corre como mucho cada 24 h y revisa motores, runtimes y nodos;
+    la de motores sola corre tras cada arranque y cada 6 h, solo con `pasada_motores` fijado y vencido. Lo que quedó aplazado se reintenta antes. Todas van
+    en un proceso aparte y con el mismo cerrojo; solo aplican lo que la política autorizada por elemento permite. Devuelve True si lanzó la pasada."""
     import fcntl
     import subprocess
 
@@ -2087,6 +2121,16 @@ def quizas_actualizar(ocioso: bool, *, ahora: float | None = None, lanzar=None) 
                 _lanzar_pasada(lanzar or subprocess.Popen, fd, ("--categoria", "motor"))
             except BaseException:
                 _guardar(previo)  # un lanzamiento fallido no consume la ventana
+                raise
+            return True
+        if _toca_reintento(reg, ahora):
+            previo = dict(reg)
+            reg["reintento"] = {**reg["reintento"], "en": ahora}
+            _guardar(reg)
+            try:
+                _lanzar_pasada(lanzar or subprocess.Popen, fd, ("--reintento",))
+            except BaseException:
+                _guardar(previo)
                 raise
             return True
         return False
@@ -2301,6 +2345,7 @@ def _main(argv: list[str]) -> int:
     a.add_argument("--seco", action="store_true", help="automatico: comprueba y no aplica")
     a.add_argument("--aplicar", action="store_true",
                    help="automatico: aplica lo autorizado por elemento (lo lanza el vigilante)")
+    a.add_argument("--reintento", action="store_true", help="automatico: solo lo que la pasada anterior dejó aplazado")
     arg = a.parse_args(argv)
     datos = {}
     if arg.json_stdin:
@@ -2331,7 +2376,7 @@ def _main(argv: list[str]) -> int:
     elif arg.verbo == "cancelar":
         salida = cancelar(datos)
     else:
-        salida = automatico(ocioso=bool(datos.get("ocioso", True)), categoria=arg.categoria,
+        salida = automatico(ocioso=bool(datos.get("ocioso", True)), categoria=arg.categoria, reintento=arg.reintento,
                             aplicar_cambios=(bool(datos.get("aplicar", False)) or arg.aplicar) and not arg.seco)
     print(json.dumps(salida, indent=2, ensure_ascii=False))
     return 0 if salida.get("estado") not in ("error", "fallido") else 1

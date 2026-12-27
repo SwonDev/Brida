@@ -38,7 +38,7 @@ struct UnaSolaVerdadTests {
         "AjustesMotorContratos.swift", "ServidorMotorContratos.swift", "PerfilesInferencia.swift",
         "BusquedaWebContratos.swift", "RespaldoCompletoBrida.swift",
         "GlosarioPromptNucleo.swift", "ContratosServiciosVoz.swift", "ManosLibresVoz.swift",
-        "BackendCliente+DocumentosVigilancia.swift", "AgentesBridaContratos.swift", "BusquedaWebContratos.swift",
+        "BackendCliente+DocumentosVigilancia.swift", "BackendCliente+DescubrirX.swift", "AgentesBridaContratos.swift", "BusquedaWebContratos.swift",
     ]
 
     private static func fuentes(_ carpeta: String) throws -> [(archivo: String, texto: String)] {

@@ -31,6 +31,7 @@ API_GITHUB = "https://api.github.com/"
 AGENTE = "cliente-http"
 PLAZO = 30
 MAX_CUERPO = 4 * 1024 * 1024
+VIGENCIA_BUSQUEDA_S = 35 * 86400
 UA_API = "Mozilla/5.0 (compatible; RuntimeMetadata/1.0)"  # genérico: ni el proyecto ni datos del usuario
 
 # Ruta de la API (repos/<org>/<repo>/…, con una consulta sencilla): nunca empieza por «-» (no es una opción de gh).
@@ -186,6 +187,12 @@ def obtener_gh(url: str):
     return None
 
 
+def _busqueda_vieja(url: str, entrada: object, ahora: float) -> bool:
+    """Una búsqueda lleva una fecha en su dirección: pasado un tiempo nadie la repite, y ocupa mucho."""
+    return url.startswith(f"{API_GITHUB}search/") and not util.reciente(
+        entrada.get("fecha") if isinstance(entrada, dict) else None, VIGENCIA_BUSQUEDA_S, ahora)
+
+
 def obtener_con_antiguedad(url: str, *, abrir=None, plazo: int = PLAZO, ahora: float | None = None):
     """`(datos, antigüedad)`. La antigüedad son los segundos de la entrada servida de la caché, o None si los
     datos se trajeron de la red. Con el límite agotado no sale ninguna petición: se responde de la caché con su
@@ -210,7 +217,7 @@ def obtener_con_antiguedad(url: str, *, abrir=None, plazo: int = PLAZO, ahora: f
     reinicia = float(cabeceras.get("X-RateLimit-Reset", 0) or 0)
     _anotar_limite(int(cabeceras.get("X-RateLimit-Remaining", 1)), reinicia,
                    _espera_servidor(cabeceras, reinicia, ahora), ahora)
-    _escribir("cache", {**_leer("cache"),
+    _escribir("cache", {**{u: e for u, e in _leer("cache").items() if not _busqueda_vieja(u, e, ahora)},
                         url: {"etag": cabeceras.get("ETag"), "fecha": ahora, "cuerpo": datos}})
     return datos, None
 

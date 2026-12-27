@@ -309,23 +309,33 @@ struct PantallasDeDatosTests {
     @Test("«Leyendo …» se completa con lo que se lee, no con otra frase")
     func rotulosDeCarga() throws {
         let app = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        let fuentes = app.appendingPathComponent("Sources/GestorModelos")
-        var textos: [String: String] = [:], codigo = ""
+        let fuentes = app.appendingPathComponent("Sources")
+        // Cada catálogo por separado: hay claves con el mismo nombre en más de uno.
+        var textos: [String: [String: String]] = [:], catalogoDe: [String: String] = [:], codigo = ""
         let archivos = FileManager.default.enumerator(at: fuentes, includingPropertiesForKeys: nil)
         while let archivo = archivos?.nextObject() as? URL {
-            if archivo.pathExtension == "swift" { codigo += try String(contentsOf: archivo, encoding: .utf8) }
+            if archivo.pathExtension == "swift" {
+                let texto = try String(contentsOf: archivo, encoding: .utf8)
+                codigo += texto
+                for tabla in texto.matches(of: /enum (Textos\w*)[^{]*\{[^}]*?tabla\w*[:=\s]+"([^"]+)"/.ignoresCase()) {
+                    catalogoDe[String(tabla.output.1)] = String(tabla.output.2)
+                }
+            }
             guard archivo.pathExtension == "xcstrings",
                   let raiz = try JSONSerialization.jsonObject(with: Data(contentsOf: archivo)) as? [String: Any],
                   let entradas = raiz["strings"] as? [String: [String: Any]] else { continue }
             for (clave, entrada) in entradas {
                 let espanol = (entrada["localizations"] as? [String: [String: Any]])?["es"]?["stringUnit"] as? [String: Any]
-                textos[clave] = espanol?["value"] as? String
+                textos[archivo.deletingPathExtension().lastPathComponent, default: [:]][clave] = espanol?["value"] as? String
             }
         }
-        let claves = codigo.matches(of: /EstadoCargando\(\s*seccion:\s*\w+\.\w+\("([^"]+)"/).map { String($0.output.1) }
+        let claves = codigo.matches(of: /EstadoCargando\(\s*seccion:\s*(\w+)\.\w+\("([^"]+)"/).map { [String($0.output.1), String($0.output.2)] }
         #expect(claves.count > 60)
         for clave in Set(claves) {
-            let texto = try #require(textos[clave], "\(clave)")
+            guard let texto = catalogoDe[clave[0]].flatMap({ textos[$0]?[clave[1]] }) else {
+                Issue.record("\(clave) no tiene texto en español")
+                continue
+            }
             #expect(texto.first?.isUppercase == false && !texto.hasSuffix("…"), "\(clave): Leyendo \(texto)")
         }
     }

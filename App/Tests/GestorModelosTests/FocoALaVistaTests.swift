@@ -77,8 +77,21 @@ struct InspectorDeFoco {
         return mapa.representation(using: .png, properties: [:])
     }
 
+    /// Todos los puntos de una cuadrícula, del mismo color.
+    private func fotoVacia() -> Bool {
+        guard let datos = foto(host.bounds), let mapa = NSBitmapImageRep(data: datos) else { return true }
+        var colores = Set<NSColor>()
+        for x in stride(from: 4, to: mapa.pixelsWide, by: 8) {
+            for y in stride(from: 4, to: mapa.pixelsHigh, by: 8) {
+                if let color = mapa.colorAt(x: x, y: y), colores.insert(color).inserted, colores.count > 1 { return false }
+            }
+        }
+        return true
+    }
+
     /// Los controles que no se ven enteros con el foco puesto, o en los que nada cambia al recibirlo.
     func ciegos(en paradas: [NSView]) async -> [String] {
+        guard !fotoVacia() else { return ["la foto de la ventana sale vacía: así no se puede ver ningún aro"] }
         var ciegos: [String] = []
         for control in paradas where (control as? NSControl)?.isEnabled ?? true {   // en lo desactivado Tab no se para
             var problema: String?

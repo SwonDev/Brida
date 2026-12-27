@@ -658,6 +658,30 @@ fn si_no_llega_a_abrirse_se_dice_y_no_se_insiste_sin_fin() {
 }
 
 #[test]
+fn la_orden_que_no_ha_podido_abrirlo_no_reanima_la_parada_al_cerrarse() {
+    let mut mac = Mac::nuevo(1, 1);
+    mac.pedir("a", "qwen");
+    mac.vuelta();
+    assert!(matches!(mac.mirar()[..], [Accion::Abrir { .. }]));
+    let causa = Causa::NoAbre { frase: None };
+    mac.poner(
+        "a",
+        Fase::Parada {
+            causa: causa.clone(),
+        },
+    );
+    // La sesión sigue viva mientras la orden se cierra, pero no hay cuidador ni, por tanto, programa.
+    let cerrandose = Sesion {
+        viva: true,
+        senal: Some(Senal::Trabajando),
+    };
+    mac.visto.sesiones.insert("a".to_owned(), cerrandose);
+    mac.visto.ahora += 1;
+    assert_eq!(mac.mirar(), []);
+    assert_eq!(mac.fase("a"), &Fase::Parada { causa });
+}
+
+#[test]
 fn mientras_se_abre_no_esta_trabajando_ni_se_pide_otra_vez() {
     let mut mac = Mac::nuevo(1, 1);
     mac.pedir("a", "qwen");

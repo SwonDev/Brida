@@ -21,6 +21,10 @@ use serde_json::{Value, json};
 
 const BRIDA: &str = env!("CARGO_BIN_EXE_brida");
 
+/// Lo que se espera a que algo llegue a pasar antes de darlo por colgado. No mide lo que tarda: Brida guarda cada paso hasta el
+/// disco, y en una tarjeta SD cada vez cuesta 0,1 s, o 1 s si hay más escribiendo. Lo que tiene que cortarse a tiempo lleva el suyo.
+const PLAZO: Duration = Duration::from_secs(120);
+
 /// Como el de verdad, no guarda su conversación hasta que el modelo le contesta. Apunta con qué se abre y se queda hasta que le dejan un archivo «acaba», con el código que ponga. Mientras, manda a Brida lo que le
 /// dejen en «dice». Sin pantalla, contesta lo que ponga «lee.json» en lo que lee.
 const OMP: &str = r#"#!/usr/bin/env -S /bin/sh -
@@ -350,7 +354,7 @@ impl Mac {
 
     /// Da vueltas hasta que `id` esté en `fase`.
     fn hasta(&mut self, id: &str, fase: &str) -> Value {
-        let limite = Instant::now() + Duration::from_secs(25);
+        let limite = Instant::now() + PLAZO;
         loop {
             let vista = self.vuelta();
             let tarea = de(&vista, id);
@@ -365,7 +369,7 @@ impl Mac {
     /// Lo que deja el programa de una tarea en su copia.
     fn dejado(&self, id: &str, nombre: &str) -> String {
         let ruta = self.arbol(id).join(nombre);
-        let limite = Instant::now() + Duration::from_secs(20);
+        let limite = Instant::now() + PLAZO;
         loop {
             if let Ok(texto) = fs::read_to_string(&ruta)
                 && texto.ends_with('\n')
@@ -384,7 +388,7 @@ impl Mac {
 
     /// Ya no pide nada más: la app puede dejar de mirar.
     fn vueltas_sin_nada_que_hacer(&mut self) {
-        let limite = Instant::now() + Duration::from_secs(20);
+        let limite = Instant::now() + PLAZO;
         while self.vuelta()["acciones"] != json!([]) {
             assert!(Instant::now() < limite, "sigue pidiendo algo");
             thread::sleep(Duration::from_millis(100));
@@ -599,7 +603,7 @@ fn al_acabar_sin_repaso_tambien_se_guarda() {
     mac.en(&id, "b.txt", "uno\n");
     mac.acaba_bien(&id);
     mac.hasta(&id, "lista");
-    let limite = Instant::now() + Duration::from_secs(20);
+    let limite = Instant::now() + PLAZO;
     loop {
         let vista = mac.vuelta();
         let registro = fs::read_to_string(mac.arbol(&id).with_file_name("copia.json"));
@@ -920,7 +924,7 @@ impl Mac {
         let _ = fs::remove_file(arbol.join("contesta.txt"));
         fs::write(arbol.join("dice.nuevo"), llama(herramienta, argumentos)).expect("mensaje");
         fs::rename(arbol.join("dice.nuevo"), arbol.join("dice")).expect("mensaje");
-        let limite = Instant::now() + Duration::from_secs(20);
+        let limite = Instant::now() + PLAZO;
         while arbol.join("dicho").exists() || !arbol.join("contesta.txt").exists() {
             assert!(Instant::now() < limite, "no contesta");
             thread::sleep(Duration::from_millis(30));
@@ -941,7 +945,7 @@ impl Mac {
 
     /// Espera a que se haya abierto por enésima vez y devuelve lo que se le dijo entonces.
     fn abierta_por(&mut self, id: &str, veces: usize) -> String {
-        let limite = Instant::now() + Duration::from_secs(30);
+        let limite = Instant::now() + PLAZO;
         loop {
             // Puede que aún no tenga copia: la que sigue a otra espera a que aquella esté guardada.
             if de(&self.vuelta(), id)["arbol"].is_null() {
@@ -1044,7 +1048,7 @@ fn al_acabar_se_prueba_y_se_repasa_y_lo_grave_vuelve_al_agente() {
     );
     assert!(mac.aparte().is_empty(), "no queda ninguna copia");
     // Lo que gasta quien repasa es gasto de la tarea: dos peticiones suyas y otras dos de las lecturas. Lo suyo se apunta cada poco.
-    let limite = Instant::now() + Duration::from_secs(15);
+    let limite = Instant::now() + PLAZO;
     loop {
         let gasto = de(&mac.vuelta(), &id)["gasto"].clone();
         if gasto["peticiones"] == 4 && gasto["hoy"]["peticiones"] == 4 {
@@ -1207,7 +1211,7 @@ impl Mac {
         self.abierta_por(&id, 1);
         cambia(&self.arbol(&id));
         self.acaba_bien(&id);
-        let limite = Instant::now() + Duration::from_secs(40);
+        let limite = Instant::now() + PLAZO;
         let tarea = loop {
             let tarea = de(&self.vuelta(), &id);
             if tarea["fase"] == "lista" || tarea["repaso"]["vueltas"] == 1 {
@@ -1471,7 +1475,7 @@ fn un_repaso_cortado_se_repite_y_no_deja_nada_detras() {
     mac.en(&id, "b.txt", "uno\n");
     mac.acaba_bien(&id);
     mac.hasta(&id, "repasando");
-    let limite = Instant::now() + Duration::from_secs(20);
+    let limite = Instant::now() + PLAZO;
     while mac.aparte().is_empty() {
         assert!(Instant::now() < limite, "no empieza");
         mac.vuelta();
@@ -1503,7 +1507,7 @@ fn parar_una_que_se_comprueba_corta_sus_pruebas() {
     mac.en(&id, "b.txt", "uno\n");
     mac.acaba_bien(&id);
     mac.hasta(&id, "repasando");
-    let limite = Instant::now() + Duration::from_secs(20);
+    let limite = Instant::now() + PLAZO;
     while mac.aparte().is_empty() {
         assert!(Instant::now() < limite, "no empieza");
         mac.vuelta();
@@ -1538,7 +1542,7 @@ fn volver_a_un_guardado_vale_con_su_programa_abierto() {
     assert_eq!(hecho["tarea"]["causa"]["codigo"], "pedida", "{hecho}");
     assert_eq!(hecho["acciones"][0]["accion"], "cerrar", "{hecho}");
     assert!(mac.arbol(&id).join("b.txt").exists(), "aún está abierto");
-    let limite = Instant::now() + Duration::from_secs(20);
+    let limite = Instant::now() + PLAZO;
     while mac.arbol(&id).join("b.txt").exists() {
         assert!(Instant::now() < limite, "no vuelve");
         mac.vuelta();
@@ -1845,7 +1849,7 @@ impl Mac {
         let aparte = ruta.with_extension("nuevo");
         fs::write(&aparte, datos.to_string()).expect("encargo");
         fs::rename(&aparte, &ruta).expect("encargo");
-        let limite = Instant::now() + Duration::from_secs(20);
+        let limite = Instant::now() + PLAZO;
         while ruta.exists() {
             assert!(Instant::now() < limite, "no hace {que}: {datos}");
             thread::sleep(Duration::from_millis(20));
@@ -1867,7 +1871,7 @@ impl Mac {
         let ruta = self.arbol(id).join("contesta.txt");
         let _ = fs::remove_file(&ruta);
         self.encarga(id, "dice", &datos);
-        let limite = Instant::now() + Duration::from_secs(20);
+        let limite = Instant::now() + PLAZO;
         let contesta: Value = loop {
             let texto = fs::read_to_string(&ruta).unwrap_or_default();
             if let Ok(contesta) = serde_json::from_str(&texto) {
@@ -2225,7 +2229,7 @@ fn una_sesion_en_la_carpeta_se_abre_con_sus_ajustes_y_cuenta_como_va() {
         hijo.expect("se abre")
     };
     let listo = || {
-        let limite = Instant::now() + Duration::from_secs(20);
+        let limite = Instant::now() + PLAZO;
         while !carpeta.join("listo.txt").exists() {
             assert!(Instant::now() < limite, "no se abre");
             thread::sleep(Duration::from_millis(20));

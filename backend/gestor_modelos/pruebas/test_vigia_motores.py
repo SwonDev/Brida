@@ -707,8 +707,8 @@ class Programador(Base):
             self.ae._main(["automatico", "--aplicar", "--categoria", "motor"])
             self.ae._main(["automatico"])
         self.assertEqual([c.kwargs for c in pasada.call_args_list],
-                         [{"ocioso": True, "categoria": "motor", "aplicar_cambios": True},
-                          {"ocioso": True, "categoria": None, "aplicar_cambios": False}])
+                         [{"ocioso": True, "categoria": "motor", "reintento": False, "aplicar_cambios": True},
+                          {"ocioso": True, "categoria": None, "reintento": False, "aplicar_cambios": False}])
 
     def test_cadencia_sigue_la_pasada_completa_a_las_24h(self):
         # Hijo real simulado: automatico() sella siempre, también tras la pasada de motores.

@@ -391,18 +391,21 @@ class VeredictoTests(Base):
         for repo, (_, archivos) in de.items():
             escribir_modelo(repo, archivos)
 
-        def borrables() -> set[str]:
+        def retenidos() -> dict[str, str]:
             vista = limpieza.preparar({"version_contrato": 1, "repos": list(de)}, descarga_viva=lambda: False)
-            return {e["nombre"] for e in vista["elementos"] if e["ejecutable"]}
-        with mock.patch.object(limpieza, "abierto", lambda ruta: False):
+            self.assertEqual({e["nombre"] for e in vista["elementos"]}, set(de))
+            return {e["nombre"]: e["motivo_no_ejecutable"] for e in vista["elementos"] if not e["ejecutable"]}
+        # Spotlight abre un momento lo recién escrito: aquí se mira de quién es cada modelo, no quién lo tiene abierto.
+        with mock.patch.object(limpieza, "abierto", lambda ruta: False), \
+                mock.patch.object(limpieza.pesos_en_uso, "abiertos", lambda archivos: set()):
             # Los dos últimos y el segundo los descarga también otro motor, que aquí falta: basta con el que está.
             with parches_motores.parchear(motores, "instalado", side_effect=lambda m: m in ("mflux", "mlx-audio")):
                 self.assertEqual({m["repo"]: (m["estado"], m["motor"]["id"]) for m in me.listar()["modelos"]},
                                  {repo: ("motor_habitual", motor) for repo, (motor, _) in de.items()})
-                self.assertEqual(borrables(), set())
+                self.assertEqual(set(retenidos()), set(de))
             with parches_motores.parchear(motores, "instalado", return_value=False):
                 self.assertEqual({m["estado"] for m in me.listar()["modelos"]}, {"falta_motor"})
-                self.assertEqual(borrables(), set(de))
+                self.assertEqual(retenidos(), {})
 
     def test_un_repositorio_de_dos_motores_es_del_que_este_instalado(self):
         suyos = ("laya-mlx", "otro-lector")

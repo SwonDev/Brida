@@ -2,7 +2,9 @@
 //  BusquedaWebContratos.swift — contrato JSON de `busqueda-web --json-stdin`
 //
 //  Buscar en Internet viene apagado y lo decide `busqueda_web.py`: apagado, la orden responde con un
-//  fallo y no abre ninguna conexión. A quien busca solo le llega la consulta.
+//  fallo y no abre ninguna conexión. A los buscadores solo les llega la consulta.
+//  Si la consulta trae enlaces, se abren esas páginas y no se pregunta a ningún buscador.
+//  `avisado` falso con `activa` verdadero: la persona aceptó solo Exa. Si falla, el chat enseña el aviso de ahora.
 //
 
 import Foundation

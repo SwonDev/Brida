@@ -9171,17 +9171,33 @@
   "“{1}” was removed during the test",
   "“{1}”在测试期间已被删除"
  ],
- "En este Mac no está agent-reach, el programa con el que Brida lee las novedades de X. Para guardar una publicación no hace falta: compártela con Brida desde el menú Compartir o guárdala desde la sección X.": [
-  "agent-reach, the program Brida uses to read news from X, isn’t on this Mac. You don’t need it to save a post: share it with Brida from the Share menu or save it from the X section.",
-  "这台 Mac 上没有 agent-reach，即 Brida 用来读取 X 动态的程序。保存帖子并不需要它：可从“共享”菜单分享到 Brida，或在“X”中保存。"
+ "Para leer las novedades de X, abre Brida y entra en X. Para guardar una publicación no hace falta: compártela con Brida desde el menú Compartir o guárdala desde la sección X.": [
+  "To read news from X, open Brida and log in to X. You don’t need to in order to save a post: share it with Brida from the Share menu or save it from the X section.",
+  "要读取 X 的动态，请打开 Brida 并登录 X。保存帖子则不需要：可从“共享”菜单分享到 Brida，或在“X”中保存。"
  ],
  "«{1}» debe ser una fecha como 2026-12-23": [
   "“{1}” must be a date like 2026-12-23",
   "“{1}”必须是日期，例如 2026-12-23"
  ],
- "«{1}» debe ser un texto de hasta 200 caracteres": [
-  "“{1}” must be text of up to 200 characters",
-  "“{1}”必须是不超过 200 个字符的文本"
+ "«{1}» debe ser un texto de hasta {2} caracteres": [
+  "“{1}” must be text of up to {2} characters",
+  "“{1}”必须是不超过 {2} 个字符的文本"
+ ],
+ "«por_significado» debe ser verdadero o falso": [
+  "“por_significado” must be true or false",
+  "“por_significado”必须为 true 或 false"
+ ],
+ "Escribe qué quieres buscar.": [
+  "Type what you want to search for.",
+  "请输入要搜索的内容。"
+ ],
+ "La búsqueda por significado no está disponible ahora; se muestran resultados por palabras": [
+  "Semantic search isn’t available right now; showing keyword results",
+  "语义搜索目前不可用；改为显示关键词结果"
+ ],
+ "Publicaciones que aún no se pueden buscar por significado: {1}. Vuelve a buscar para incluir más": [
+  "Posts that can’t be searched by meaning yet: {1}. Search again to include more",
+  "尚不能按语义搜索的帖子：{1}。再次搜索可纳入更多"
  ],
  "«{1}» debe ser uno de estos: {2}": [
   "“{1}” must be one of these: {2}",
@@ -9690,5 +9706,161 @@
  "caché de paquetes": [
   "package cache",
   "软件包缓存"
+ ],
+ "El archivo de categorías de X no se puede leer.": [
+  "The X categories file can’t be read.",
+  "无法读取 X 类别文件。"
+ ],
+ "El nombre de la categoría debe tener de 1 a {1} letras.": [
+  "The category name must have 1 to {1} characters.",
+  "类别名称必须为 1 到 {1} 个字符。"
+ ],
+ "Ya hay {1} categorías. Quita alguna para crear otra.": [
+  "There are already {1} categories. Remove one to create another.",
+  "已有 {1} 个类别。请先移除一个再新建。"
+ ],
+ "Otro cambio de categorías está en marcha. Vuelve a probar.": [
+  "Another change to the categories is in progress. Try again.",
+  "另一项类别更改正在进行。请重试。"
+ ],
+ "se espera nombre y, si acaso, pistas y enlaces": [
+  "expected a name and, optionally, clues and links",
+  "需要名称，可另附线索和链接"
+ ],
+ "pistas y enlaces son listas de textos": [
+  "clues and links are lists of text",
+  "线索和链接应为文本列表"
+ ],
+ "Alguno de esos enlaces no es de una publicación guardada.": [
+  "One of those links isn’t from a saved post.",
+  "其中有链接不属于已保存的帖子。"
+ ],
+ "No se pudo leer lo que elegiste en las novedades para ti. Vuelve a probar.": [
+  "Couldn’t read your choices for the news for you. Try again.",
+  "无法读取你在“为你推荐的新动态”中的选择。请重试。"
+ ],
+ "«decision» debe ser una de estas: {1}": [
+  "“decision” must be one of these: {1}",
+  "“decision”必须是以下之一：{1}"
+ ],
+ "Esa novedad ya no está en la lista.": [
+  "That item is no longer in the list.",
+  "该条新动态已不在列表中。"
+ ],
+ "Se espera el nombre de un interés, de 2 a {1} letras, y fijar, silenciar o quitar.": [
+  "Expected the name of an interest, 2 to {1} letters long, and fijar, silenciar or quitar.",
+  "需要一个兴趣名称（2 到 {1} 个字符），以及 fijar、silenciar 或 quitar。"
+ ],
+ "Las novedades para ti están apagadas.": [
+  "News for you is turned off.",
+  "“为你推荐的新动态”已关闭。"
+ ],
+ "Todavía no hay intereses que buscar. Guarda publicaciones de X o fija un interés.": [
+  "There are no interests to search for yet. Save posts from X or pin an interest.",
+  "还没有可搜索的兴趣。请保存 X 上的帖子或固定一个兴趣。"
+ ],
+ "Solo se puede buscar una vez por hora.": [
+  "You can only search once an hour.",
+  "每小时只能搜索一次。"
+ ],
+ "Ya hay una búsqueda en marcha.": [
+  "A search is already in progress.",
+  "搜索已在进行中。"
+ ],
+ "Ya hay {1}. Quita alguno para añadir otro.": [
+  "There are already {1}. Remove one to add another.",
+  "已有 {1} 个。请先移除一个再添加。"
+ ],
+ "Hay otro cambio en marcha. Vuelve a probar.": [
+  "Another change is in progress. Try again.",
+  "另一项更改正在进行。请重试。"
+ ],
+ "No se pudo leer o guardar el estado de las novedades para ti. Vuelve a probar.": [
+  "Couldn’t read or save the state of the news for you. Try again.",
+  "无法读取或保存“为你推荐的新动态”的状态。请重试。"
+ ],
+ "se espera id y decision, vistos, interes y accion, o activo": [
+  "expected id and decision, vistos, interes and accion, or activo",
+  "需要 id 和 decision、vistos、interes 和 accion，或 activo"
+ ],
+ "«vistos» debe ser una lista de hasta {1} novedades": [
+  "“vistos” must be a list of up to {1} items",
+  "“vistos”必须是最多 {1} 项的列表"
+ ],
+ "Para leer en X, abre Brida. Lee con tu cuenta, así que tienes que haber entrado en la sección X.": [
+  "To read X, open Brida. It reads with your account, so you need to have logged in from the X section.",
+  "要读取 X，请打开 Brida。它使用你的账号读取，因此你需要先在“X”中登录。"
+ ],
+ "Brida no ha terminado de leer en X. Vuelve a probar dentro de un momento.": [
+  "Brida hasn’t finished reading X. Try again in a moment.",
+  "Brida 尚未完成对 X 的读取。请稍后再试。"
+ ],
+ "No se pudo leer en X. Vuelve a probar.": [
+  "X couldn’t be read. Try again.",
+  "无法读取 X。请重试。"
+ ],
+ "«valor» debe ser un usuario de X, como @ejemplo": [
+  "“valor” must be an X username, such as @example",
+  "“valor”必须是 X 用户名，例如 @example"
+ ],
+ "«valor» debe ser el enlace de una publicación de X": [
+  "“valor” must be the link to an X post",
+  "“valor”必须是 X 帖子的链接"
+ ],
+ "«accion» debe ser una de estas: {1}": [
+  "“accion” must be one of these: {1}",
+  "“accion”必须是以下之一：{1}"
+ ],
+ "«recientes» debe ser verdadero o falso": [
+  "“recientes” must be true or false",
+  "“recientes”必须为 true 或 false"
+ ],
+ "Brida, búsqueda en X «{1}»": [
+  "Brida, X search “{1}”",
+  "Brida，X 搜索“{1}”"
+ ],
+ "«favorita» debe ser verdadero o falso": [
+  "“favorita” must be true or false",
+  "“favorita”必须为 true 或 false"
+ ],
+ "No se pudo cambiar lo guardado de X. Abre la sección X de Brida para ver qué pasa.": [
+  "Couldn’t change what you saved from X. Open the X section of Brida to see what’s wrong.",
+  "无法更改你从 X 保存的内容。请打开 Brida 的 X 部分查看原因。"
+ ],
+ "«etiquetas» es una lista de textos": [
+  "“etiquetas” is a list of text",
+  "“etiquetas”应为文本列表"
+ ],
+ "Las etiquetas necesitan alguna letra o cifra.": [
+  "Tags need at least one letter or number.",
+  "标签至少需要包含一个字母或数字。"
+ ],
+ "Una publicación puede tener hasta {1} etiquetas.": [
+  "A post can have up to {1} tags.",
+  "一条帖子最多可有 {1} 个标签。"
+ ],
+ "Cada etiqueta puede tener hasta {1} caracteres.": [
+  "Each tag can have up to {1} characters.",
+  "每个标签最多 {1} 个字符。"
+ ],
+ "«nota» es un texto": [
+  "“nota” is text",
+  "“nota”应为文本"
+ ],
+ "La nota puede tener hasta {1} caracteres.": [
+  "The note can have up to {1} characters.",
+  "备注最多 {1} 个字符。"
+ ],
+ "se esperan enlaces y, al menos, favorita, etiquetas o nota": [
+  "expected links and at least favorita, etiquetas or nota",
+  "需要链接，以及 favorita、etiquetas 或 nota 中至少一项"
+ ],
+ "«enlaces» es una lista de 1 a {1} enlaces de publicaciones": [
+  "“enlaces” is a list of 1 to {1} post links",
+  "“enlaces”应为 1 到 {1} 个帖子链接的列表"
+ ],
+ "Brida está guardando algo de X ahora mismo. Vuelve a probar.": [
+  "Brida is saving something from X right now. Try again.",
+  "Brida 正在保存 X 的内容。请重试。"
  ]
 }

@@ -106,6 +106,7 @@ struct CatalogoOperacionesBackendTests {
             "civitai": Set(PestanaCivitai.allCases.map(\.rawValue)),
             "asistente": Set(ModoVistaAsistente.allCases.map(\.rawValue)),
             "harnesses": Set(PestanaVistaHarnesses.allCases.map(\.rawValue)),
+            "x": Set(VistaX.Modo.allCases.map(\.rawValue)),
             "motores": Set(ModoVistaMotores.allCases.map(\.rawValue))
                 .union(Set(PestanaBenchmark.allCases.map { "benchmark_\($0.rawValue)" })),
         ]

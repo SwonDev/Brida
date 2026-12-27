@@ -69,12 +69,14 @@ extension AlmacenChatVLM {
     @MainActor
     static func paraVentana(transporte: (any TransporteChat)? = nil,
                             repositorio: (any RepositorioConversacionesVLM)? = nil) -> AlmacenChatVLM {
-        construir(casa: NSHomeDirectory(), transporte: transporte, repositorio: repositorio)
+        // Dos ventanas con una conversación nueva no comparten lo que se escribe en ella.
+        construir(casa: NSHomeDirectory(), transporte: transporte, repositorio: repositorio, claveNueva: "ventana-\(UUID().uuidString)")
     }
 
     @MainActor
     private static func construir(casa: String, transporte: (any TransporteChat)? = nil,
-                                  repositorio: (any RepositorioConversacionesVLM)? = nil) -> AlmacenChatVLM {
+                                  repositorio: (any RepositorioConversacionesVLM)? = nil,
+                                  claveNueva: String = BorradoresConversacionVLM.nueva) -> AlmacenChatVLM {
         let confirmador = ConfirmadorAccionAsistente.deEsteMac()
         var transporteDirecto: any TransporteChat = TransporteModeloDirectoVLM()
         if let transporte { transporteDirecto = transporte }
@@ -84,12 +86,17 @@ extension AlmacenChatVLM {
         }
         #endif
         let repositorioConversaciones: any RepositorioConversacionesVLM = repositorio ?? DirectorioConversacionesVLM()
+        let borradores: BorradoresConversacionVLM? = repositorio == nil ? .compartidos : nil
+        // Con otro transporte no hay modelo de verdad al que pedirle un título.
+        var titular: GeneradorTituloChat?
+        if transporte == nil { titular = { peticion in try await TituloChat.pedir(peticion, endpoint: Self.endpointOmp()) } }
         return AlmacenChatVLM(transporte: transporteDirecto, repositorio: repositorioConversaciones,
                               harnessesAptos: CatalogoHarnessChat.aptos { _ in CatalogoHarnessChat.programaOmp() != nil },
                               modoDeSerie: { HarnessChat.deSerie(en: DefaultsDePrueba.paraProceso()) },
                               endpointOpenAIOmp: Self.endpointOmp(),
                               fichaOmp: { fichaOmp($0, casa: casa) },
-                              confirmador: confirmador, servidorMCP: confirmador?.servidor, buscadorInternet: BackendCliente())
+                              confirmador: confirmador, servidorMCP: confirmador?.servidor, buscadorInternet: BackendCliente(),
+                              borradores: borradores, claveNueva: claveNueva, titular: titular)
     }
 
     /// El servidor común de chat de Brida: carga el modelo que se le pide sin cortar a otro que esté respondiendo.

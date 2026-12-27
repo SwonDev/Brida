@@ -132,9 +132,10 @@ struct SistemaVisualTests {
             "ControlesBrida.swift": [DetectorNativos.reglaCampo],
             "ComponentesBrida.swift": [".textSelection("],
             "ComandosBrida.swift": [DetectorNativos.reglaMenuNativo],
+            "BarrasDesplazamientoBrida.swift": [".scrollIndicators("],
         ]
         #expect(Set(excepciones.keys).isSubset(of: Set([
-            "ControlesBrida.swift", "ComponentesBrida.swift", "ComandosBrida.swift",
+            "ControlesBrida.swift", "ComponentesBrida.swift", "ComandosBrida.swift", "BarrasDesplazamientoBrida.swift",
         ])))
         let archivos = FileManager.default.enumerator(at: Self.raizFuentes, includingPropertiesForKeys: nil)?
             .compactMap { $0 as? URL }.filter { $0.pathExtension == "swift" } ?? []
@@ -280,6 +281,10 @@ struct SistemaVisualTests {
         scrollEncontrado.contentView.scroll(to: NSPoint(x: 0, y: 800))
         scrollEncontrado.reflectScrolledClipView(scrollEncontrado.contentView)
         #expect(barra.doubleValue > 0)
+        // Por encima del contenido con cualquier ajuste del sistema: no le quita ancho, y el eje que no se desplaza no la tiene.
+        #expect(scrollEncontrado.scrollerStyle == .overlay)
+        #expect(scrollEncontrado.contentView.frame.width == scrollEncontrado.bounds.width)
+        #expect(scrollEncontrado.horizontalScroller?.isHidden != false)
         // Con «Mostrar siempre», la regla separa la barra del contenido; en el margen rozaría los botones de la derecha.
         scrollEncontrado.scrollerStyle = .legacy
         scrollEncontrado.tile()
@@ -287,6 +292,10 @@ struct SistemaVisualTests {
         scrollEncontrado.reflectScrolledClipView(scrollEncontrado.contentView)
         let propia = try #require(scrollEncontrado.verticalScroller as? ScrollerBrida)
         #expect(propia.reglaVisible == !enMargen)
+        // Y se puede coger sin haber desplazado antes.
+        let asa = try #require(scrollEncontrado.subviews.compactMap { $0 as? AsaBarras }.first)
+        #expect(asa.hitTest(NSPoint(x: propia.frame.midX, y: propia.frame.midY)) === propia)
+        #expect(asa.hitTest(NSPoint(x: propia.frame.minX - 1, y: propia.frame.midY)) == nil)
         ventana.contentView = nil
     }
 
@@ -388,6 +397,8 @@ nonisolated enum DetectorNativos {
         "ControlesBrida.swift": [reglaCampo],
         "ComponentesBrida.swift": [".textSelection("],
         "ComandosBrida.swift": [reglaMenuNativo],
+        // Quita las del sistema para poner las de Brida.
+        "BarrasDesplazamientoBrida.swift": [".scrollIndicators("],
     ]
 
     /// Sin exenciones pendientes: ya se aplicaron `.tooltipBrida`,

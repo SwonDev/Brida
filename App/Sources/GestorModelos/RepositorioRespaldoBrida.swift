@@ -84,6 +84,10 @@ struct RepositorioRespaldoBrida: Sendable {
             .appendingPathComponent("guardados.json")
     }
 
+    var archivoCategoriasX: URL {
+        archivoColeccionesX.deletingLastPathComponent().appendingPathComponent("categorias.json")
+    }
+
     var archivoPerfiles: URL {
         directorioBase.appendingPathComponent("perfiles-inferencia.json", isDirectory: false)
     }
@@ -122,6 +126,10 @@ struct RepositorioRespaldoBrida: Sendable {
             } catch AlmacenColeccionesX.Fallo.versionNoSoportada {
                 throw ErrorRepositorioRespaldoBrida.otraVersion(archivoColeccionesX)
             }
+            do { _ = try await AlmacenCategoriasX(archivo: archivoCategoriasX).todas() } catch let fallo as AlmacenCategoriasX.Fallo {
+                if fallo == .otraVersion, !deOtraVersion { throw ErrorRepositorioRespaldoBrida.otraVersion(archivoCategoriasX) }
+                if let copia = AlmacenBrida.apartarDanado(archivoCategoriasX) { copias.append(copia) }
+            }
         }
         if secciones.contains(.recetasModelos) { try apartar(archivoRecetas) { _ = try recetasGuardadas() } }
         if secciones.contains(.perfilesInferencia) { try apartar(archivoPerfiles) { _ = try perfilesGuardados() } }
@@ -139,6 +147,33 @@ struct RepositorioRespaldoBrida: Sendable {
         leerConversacionesOriginales().map(Self.paraCopia)
     }
 
+    private var imagenesPegadasAqui: ImagenesPegadasChat {
+        ImagenesPegadasChat(directorio: directorioBase.appendingPathComponent("imagenes-pegadas", isDirectory: true))
+    }
+
+    /// Las imágenes pegadas de esas conversaciones, empezando por las más recientes, hasta el tope; y cuántas se quedan fuera.
+    /// Las que la persona eligió de su disco no van: el archivo es suyo y sigue donde estaba.
+    func imagenesPegadas(
+        de conversaciones: [ConversacionVLM], tope: Int = ImagenPegadaRespaldo.maximoEntreTodas
+    ) async -> (imagenes: [ImagenPegadaRespaldo], fuera: Int) {
+        let carpeta = imagenesPegadasAqui
+        let referencias = conversaciones.sorted { $0.actualizada > $1.actualizada }.flatMap(\.mensajesConVersiones).flatMap(\.imagenes)
+            .map { (id: $0.id, ruta: carpeta.actual($0.ruta)) }.filter { carpeta.esSuya($0.ruta) }
+        return await Task.detached {
+            var vistas: Set<UUID> = [], imagenes: [ImagenPegadaRespaldo] = [], llevado = 0, fuera = 0
+            for referencia in referencias where vistas.insert(referencia.id).inserted {
+                guard FileManager.default.fileExists(atPath: referencia.ruta) else { continue }
+                do {
+                    let datos = try Data(contentsOf: URL(fileURLWithPath: referencia.ruta))
+                    guard datos.count <= ErrorChatVLM.maximoImagen, llevado + datos.count <= tope else { fuera += 1; continue }
+                    llevado += datos.count
+                    imagenes.append(ImagenPegadaRespaldo(id: referencia.id, datos: datos))
+                } catch { fuera += 1 }
+            }
+            return (imagenes, fuera)
+        }.value
+    }
+
     func leerCarpetas() -> [CarpetaConversacionesRespaldoBrida] {
         let repo = DirectorioConversacionesVLM(directorio: directorioConversaciones)
         return ((try? repo.cargarCarpetas()) ?? []).map {
@@ -150,8 +185,10 @@ struct RepositorioRespaldoBrida: Sendable {
         _ importadas: [ConversacionRespaldoBrida],
         modo: ModoRestauracionBrida,
         carpetasImportadas: [CarpetaConversacionesRespaldoBrida]? = nil,
-        personas: [UUID: UUID] = [:]
+        personas: [UUID: UUID] = [:],
+        imagenes: [ImagenPegadaRespaldo] = []
     ) throws {
+        var pegadas = ImagenesDeUnaCopia(imagenes, en: imagenesPegadasAqui)
         let repo = DirectorioConversacionesVLM(directorio: directorioConversaciones)
         let actuales = try repo.cargar()
         let carpetasActuales = try repo.cargarCarpetas()
@@ -207,12 +244,13 @@ struct RepositorioRespaldoBrida: Sendable {
                 conv.carpetaID = carpetasImportadas == nil
                     ? conv.carpetaID ?? actualesPorId[conv.id]?.carpetaID
                     : conv.carpetaID.map { carpetaDeAqui[$0] ?? $0 }
-                let hidratada = try Self.hidratarConversacion(
+                var hidratada = try Self.hidratarConversacion(
                     conv,
                     previa: actualesPorId[conv.id],
                     carpetasPermitidas: idsCarpetas,
                     personas: personas
                 )
+                try pegadas.poner(en: &hidratada)
                 try repo.guardar(hidratada)
                 escritas.append(conv.id)
             }
@@ -301,6 +339,22 @@ struct RepositorioRespaldoBrida: Sendable {
             : filtrado.validos
         try await almacen.reemplazarTodos(finales)
         return filtrado.descartados
+    }
+
+    /// `nil` si la persona no ha cambiado las de serie.
+    func leerCategoriasX() async -> [CategoriaX]? {
+        // Lo que no se entiende se aparta y se dice antes de copiar, en `apartarIlegibles`.
+        do { return try await AlmacenCategoriasX(archivo: archivoCategoriasX).paraCopia() } catch { return nil }
+    }
+
+    func restaurarCategoriasX(_ importadas: [CategoriaX], modo: ModoRestauracionBrida) async throws {
+        try await AlmacenCategoriasX(archivo: archivoCategoriasX).restaurar(importadas, fusionar: modo == .fusionar)
+    }
+
+    /// Deja las que había antes de restaurar.
+    func reponerCategoriasX(_ previas: [CategoriaX]?) async throws {
+        let almacen = AlmacenCategoriasX(archivo: archivoCategoriasX)
+        if let previas { try await almacen.restaurar(previas, fusionar: false) } else { try await almacen.olvidar() }
     }
 
     // MARK: - Perfiles de inferencia
@@ -560,5 +614,51 @@ struct RepositorioRespaldoBrida: Sendable {
             try? fm.removeItem(at: temporal)
             throw error
         }
+    }
+}
+
+/// Las imágenes pegadas que trae una copia, según van haciendo falta. La copia pudo escribirla cualquiera: solo entra lo que de
+/// verdad es una imagen, y su nombre de archivo lo pone Brida.
+private struct ImagenesDeUnaCopia {
+    private let datos: [UUID: Data]
+    private let carpeta: ImagenesPegadasChat
+    private var puestas: [UUID: URL] = [:]
+
+    init(_ imagenes: [ImagenPegadaRespaldo], en carpeta: ImagenesPegadasChat) {
+        datos = Dictionary(imagenes.map { ($0.id, $0.datos) }, uniquingKeysWith: { primera, _ in primera })
+        self.carpeta = carpeta
+    }
+
+    /// Las que ya están en este Mac se quedan como están.
+    mutating func poner(en conversacion: inout ConversacionVLM) throws {
+        guard !datos.isEmpty else { return }
+        for indice in conversacion.mensajes.indices {
+            var puso = try poner(en: &conversacion.mensajes[indice])
+            if var versiones = conversacion.mensajes[indice].versiones {
+                for otra in versiones.otras.indices {
+                    for mensaje in versiones.otras[otra].indices where try poner(en: &versiones.otras[otra][mensaje]) { puso = true }
+                }
+                conversacion.mensajes[indice].versiones = versiones
+            }
+            if puso { conversacion.leyoDeFuera = true }
+        }
+    }
+
+    private mutating func poner(en mensaje: inout MensajeConversacionVLM) throws -> Bool {
+        var puso = false
+        for (indice, imagen) in mensaje.imagenes.enumerated()
+        where imagen.ruta.isEmpty || !FileManager.default.fileExists(atPath: imagen.ruta) {
+            guard let suyos = datos[imagen.id] else { continue }
+            let archivo: URL
+            if let puesta = puestas[imagen.id] { archivo = puesta } else {
+                do { archivo = try carpeta.restaurar(suyos, nombre: TextosZona02a.t("chat.pegado.imagen")) }
+                catch is ErrorImagenPegada { continue }
+                puestas[imagen.id] = archivo
+            }
+            mensaje.imagenes[indice] = ReferenciaImagenConversacionVLM(
+                id: imagen.id, ruta: archivo.path, nombre: imagen.nombre, mime: archivo.pathExtension == "png" ? "image/png" : "image/jpeg")
+            puso = true
+        }
+        return puso
     }
 }

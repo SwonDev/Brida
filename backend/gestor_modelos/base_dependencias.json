@@ -493,7 +493,12 @@
     "export.arxiv.org",
     "registry.npmjs.org",
     "rekor.sigstore.dev",
-    "token.actions.githubusercontent.com", "exa.ai", "mcp.exa.ai"],
+    "token.actions.githubusercontent.com", "exa.ai", "mcp.exa.ai",
+    "mcp.parallel.ai",
+    "html.duckduckgo.com",
+    "hn.algolia.com",
+    "api.stackexchange.com",
+    "pbs.twimg.com"],
   "dominios_referencia": [
     "ai.google.dev",
     "aider.chat",
@@ -528,7 +533,12 @@
     "arxiv.org",
     "platform.claude.com",
     "platform.openai.com",
-    "api-docs.deepseek.com"],
+    "api-docs.deepseek.com",
+    "parallel.ai",
+    "duckduckgo.com",
+    "www.wikipedia.org",
+    "news.ycombinator.com",
+    "stackoverflow.com"],
   "fuentes_dinamicas": {
     "motores": [
       "backend/gestor_modelos/motores.json",

@@ -248,6 +248,13 @@ func items(estado: EstadoMenuBrida, asignaciones: [String: AsignacionAtajo] = [:
              .seleccionarPestana(seccion: "motores", pestana: pestana))
     }
 
+    for (modo, titulo) in [("guardados", TextosZona02d.t("x.modo.guardados")), ("enlaces", TextosZona02e.t("x.modo.enlaces")),
+                           ("descubrir", TextosZona02e.t("x.modo.descubrir")), ("navegador", TextosZona02d.t("x.modo.navegador"))] {
+        item("pestana.x.\(modo)", "Control UI", "X: \(titulo)", nil, nil, true, nil, .seleccionarPestana(seccion: "x", pestana: modo))
+    }
+    item("x.traer-marcadores", "Control UI", TextosZona02e.t("x.marcadores.traer"), nil, nil, true, nil,
+         .seleccionarPestana(seccion: "x", pestana: "marcadores"))
+
     // Modelo
     let motivoActuar = estado.motivoActuarSobreModelos ?? TextosZona02a.t("zona02a.comandosbridaswift.008")
     let bloqueadoModelo = !estado.hayModelos || estado.motivoActuarSobreModelos != nil
@@ -549,6 +556,7 @@ func etiquetaGrupoAtajos(_ grupo: String) -> String {
     case "Modelo": return TextosZona02a.t("zona02a.comandosbridaswift.grupo.modelo")
     case "Ventana": return TextosZona02a.t("zona02a.comandosbridaswift.grupo.ventana")
     case "Trabajar": return Seccion.todasPorId["trabajar"]?.titulo ?? grupo
+    case "Asistente": return Seccion.todasPorId["asistente"]?.titulo ?? grupo
     case "Ayuda": return TextosZona02a.t("zona02a.comandosbridaswift.grupo.ayuda")
     case "Galería": return TextosZona02e.t("asistente.seccion.galeria")
     case "Control UI": return TextosZona02a.t("zona02a.comandosbridaswift.grupo.control-ui")

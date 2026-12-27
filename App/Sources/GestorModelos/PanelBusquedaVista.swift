@@ -34,6 +34,11 @@ func ejecutarAccionPaleta(_ accion: AccionPaleta, estado: EstadoSecciones,
         TrabajarConModelo.abrir(modelo, terminal: preferencias.terminal, estado: estado, cliente: cliente)
     case let .sesionTrabajar(id):
         estado.abrirTrabajar(sesion: id)
+    case let .conversacion(id):
+        estado.abrirAsistente(.vision)
+        AperturaChatBrida.abrir(id: id)
+    case let .guardadoX(id):
+        estado.abrirGuardadoDeX(id)
     case let .utilidad(id):
         ArranqueBarraBrida.mostrarUtilidad(id)
     }
@@ -64,6 +69,8 @@ struct PanelBusquedaVista: View {
     @State private var puntero = SeguimientoPuntero()
     @State private var anunciador = AnunciadorLista()
     @State private var catalogo = CatalogoVivoPaleta<ClaveCatalogoPaleta>()
+    /// Lo guardado de X, ya preparado para comparar. Va aparte: pueden ser miles.
+    @State private var guardadosX: [EntradaBuscable] = []
     @State private var monitor: Any?
     @State private var actualizaciones = AlmacenActualizaciones()
     @State private var mostrarEstadoActualizaciones = false
@@ -83,7 +90,8 @@ struct PanelBusquedaVista: View {
     private func grupos() -> [GrupoPaleta] {
         let filtradas = hayConsulta
             // Las sesiones, aparte: cambian sin que cambie nada de lo que decide el catálogo.
-            ? CatalogoPaleta.filtrar(consulta, en: catalogo.buscables(clave, construir: todo) + deTrabajar.map { EntradaBuscable($0) })
+            ? CatalogoPaleta.filtrar(consulta, en: catalogo.buscables(clave, construir: todo) + (deTrabajar + deConversaciones).map { EntradaBuscable($0) })
+                + CatalogoPaleta.filtrar(consulta, en: guardadosX, limite: Self.maximoGuardadosX)
             : catalogo.destinos(clave) {
                 CatalogoPaleta.destinos(modelos: almacen.inventario.valor ?? [], atajo: atajo, cargado: cargado)
             }
@@ -118,6 +126,19 @@ struct PanelBusquedaVista: View {
         CatalogoPaleta.entradas(modelos: almacen.inventario.valor ?? [], generaciones: contexto.galeria.elementos,
                                 atajo: atajo, cargado: cargado)
             + accionesGlobales + comandosModelo.map(\.entrada) + (hayBarra ? CatalogoPaleta.utilidades() : [])
+    }
+
+    private var deConversaciones: [EntradaPaleta] {
+        CatalogoPaleta.conversaciones(AlmacenChatVLM.paraEsteMac().conversaciones)
+    }
+
+    private static let maximoGuardadosX = 8
+
+    private func prepararGuardadosX() async {
+        let entradas = CatalogoPaleta.guardadosX(await estado.todoLoGuardadoDeX())
+        let textos = await TextoBuscable.aparte(entradas.map { ($0.titulo, $0.detalle ?? "", $0.terminos) })
+        guard !Task.isCancelled else { return }
+        guardadosX = zip(entradas, textos).map { EntradaBuscable($0, texto: $1) }
     }
 
     private var deTrabajar: [EntradaPaleta] {
@@ -237,6 +258,7 @@ struct PanelBusquedaVista: View {
             instalarMonitor()
             puntero.empezar(elegir)
         }
+        .task { await prepararGuardadosX() }
         .onDisappear {
             quitarMonitor()
             puntero.parar()
@@ -275,6 +297,7 @@ struct PanelBusquedaVista: View {
         )
         .task {
             await almacen.cargarSiHaceFalta(.inventario)
+            await AlmacenChatVLM.paraEsteMac().cargar()
             if contexto.galeria.elementos.isEmpty {
                 await contexto.galeria.preparar()
                 await contexto.galeria.recargar()
@@ -382,7 +405,7 @@ struct PanelBusquedaVista: View {
             return acciones
         case .accion(.tema):
             return [AccionPaletaPie(titulo: texto("usar-estilo")) { ejecutar(entrada) }]
-        case .accion(.trabajarCon), .accion(.sesionTrabajar):
+        case .accion(.trabajarCon), .accion(.sesionTrabajar), .accion(.conversacion):
             return [AccionPaletaPie(titulo: texto("abrir")) { ejecutar(entrada) }]
         case .accion(.buscarSignificado):
             return [AccionPaletaPie(titulo: texto("buscar")) { ejecutar(entrada) }]

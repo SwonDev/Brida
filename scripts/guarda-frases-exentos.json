@@ -37,6 +37,17 @@
   "a medias$": "Estado de una descarga que solo lee el Asistente, como «en cola».",
   "sin acceso al feed$": "Marca que apunta el actualizador de un motor; la app enseña su frase.",
   "sin censura$": "Parte del nombre de un modelo, que se dice igual en todos los idiomas.",
+  "que cual cuales quien quienes como": "Palabras vacías de una pregunta: se quitan antes de buscar, no se enseñan.",
+  "código abierto$": "Reconoce de qué trata una búsqueda; no se enseña.",
+  "escrito en blood$": "Pista de una categoría de X: se busca en lo guardado, no se enseña.",
+  "hecho con rune$": "Pista de una categoría de X: se busca en lo guardado, no se enseña.",
+  "cargo + crate$": "Pista de una categoría de X: se busca en lo guardado, no se enseña.",
+  "escrito en rust$": "Pista de una categoría de X: se busca en lo guardado, no se enseña.",
+  "motor de inferencia$": "Pista de una categoría de X: se busca en lo guardado, no se enseña.",
+  "pesos abiertos$": "Pista de una categoría de X: se busca en lo guardado, no se enseña.",
+  "blood + compilador$": "Pista de una categoría de X: se busca en lo guardado, no se enseña.",
+  "blood + lenguaje$": "Pista de una categoría de X: se busca en lo guardado, no se enseña.",
+  "artículos? científicos?$": "Reconoce de qué trata una búsqueda; no se enseña.",
   "aa ab ae af ak am an": "Los códigos de idioma que se reconocen en la ficha de un modelo.",
   "Eres un asistente técnico": "Texto para un modelo, no para la persona.",
   "Esta es la plantilla de chat": "Texto para un modelo, no para la persona.",
@@ -215,7 +226,9 @@
   "actividad {}$": "Texto del índice semántico: se busca en él y no se enseña.",
   "explorar solo admite --json-stdin$": "El catálogo lo dice; «explorar» es el nombre de la orden.",
   "no space left on device$": "Lo que escribe el sistema o un motor al quedarse sin disco: se reconoce y no se enseña.",
-  "modelo-ejecucion listar$": "Es una orden, no una frase."
+  "modelo-ejecucion listar$": "Es una orden, no una frase.",
+  "\n    ia ai ml dl llm": "Palabras que se comparan para saber qué es un interés: no se enseñan.",
+  "\n    about above after again algo": "Palabras que se pasan por alto al comparar textos: no se enseñan."
  },
  "palabras": {
   "auto": "Igual en los tres idiomas.",

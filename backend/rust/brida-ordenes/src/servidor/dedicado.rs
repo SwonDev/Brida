@@ -692,7 +692,9 @@ impl Dedicado {
         let mut encendido = Self::encender(gestor, (ident, servicio), (&["kickstart"], 20), || {
             self.esperar_respuesta(gestor, ident, (Some(desde), EnMarcha::Aun))
         });
+        // Si lo que falta es sitio, la versión de su motor no tiene la culpa.
         if matches!(encendido, Ok(Encendido::Cerrado | Encendido::SinRespuesta))
+            && convivencia::espera_desde(rutas, ident, desde).is_none()
             && self.con_el_motor_anterior(gestor, (ident, servicio))
         {
             encendido = Ok(Encendido::Listo);

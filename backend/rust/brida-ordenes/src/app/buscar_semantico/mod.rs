@@ -3,11 +3,11 @@
 //!
 //! Se responde aquí la entrada que no cumple el contrato (con los filtros con tabla) y la búsqueda
 //! entera en los ámbitos que no dependen de los metadatos de modelo: detectados, descargas, fichas y
-//! actividad, el historial de conversaciones y los artefactos, solos o junto a esos ámbitos.
-//! La consulta pasa a facetas, los documentos se leen del disco con los secretos redactados, el
-//! servicio local de embeddings da los vectores (en loopback y con un presupuesto de 5 s) y los
-//! índices guardan los nuevos: `busqueda/index.json` y, junto a cada conversación, el suyo. Todo lo
-//! que puede derivar se comprueba antes de la primera petición.
+//! actividad, el historial de conversaciones y los artefactos, solos o junto a esos ámbitos. Lo
+//! guardado de X lo responde el original. La consulta pasa a facetas, los documentos se leen del disco
+//! con los secretos redactados, el servicio local de embeddings da los vectores (en loopback y con un
+//! presupuesto de 5 s) y los índices guardan los nuevos: `busqueda/index.json` y, junto a cada
+//! conversación, el suyo. Todo lo que puede derivar se comprueba antes de la primera petición.
 
 mod artefactos;
 mod conversaciones;
@@ -42,7 +42,7 @@ const MAX_LIMITE: i64 = 50;
 /// El tope de `directorio_conversaciones`.
 const MAX_DIRECTORIO: usize = 4096;
 /// `AMBITOS`.
-const AMBITOS: [&str; 9] = [
+const AMBITOS: [&str; 10] = [
     "catalogo",
     "recomendaciones",
     "detectados",
@@ -52,6 +52,7 @@ const AMBITOS: [&str; 9] = [
     "inventario",
     "conversaciones",
     "artefactos",
+    "guardados_x",
 ];
 /// Los filtros cuyo valor se contrasta con una tabla (`consultas_facetas`, `fabricantes`).
 const FILTROS_DE_TABLA: [&str; 6] = [
@@ -839,6 +840,7 @@ mod pruebas {
         assert!(
             !con(json!({"ambitos": ["catalogo", "catalogo"]})) && !con(json!({"ambitos": [[1]]}))
         );
+        assert!(con(json!({"ambitos": ["guardados_x", "artefactos"]})));
         assert!(!con(json!({"directorio_conversaciones": "/x"})));
         assert!(con(json!({"directorio_conversaciones": null})));
     }

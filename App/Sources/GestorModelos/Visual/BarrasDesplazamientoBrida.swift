@@ -16,6 +16,12 @@
 //  temporizadores ni estado de SwiftUI por fotograma, y en reposo no cuesta
 //  nada.
 //
+//  Las barras van siempre por encima del contenido, también con «Mostrar
+//  siempre» (lo de fábrica con un ratón): la clásica del sistema le quitaría
+//  17 puntos al contenido un instante después de colocarlo, y las cabeceras
+//  fijas, que están fuera del `ScrollView`, dejarían de cuadrar con sus filas.
+//  Por eso SwiftUI no pone las suyas (`.never`) y las pone el instalador.
+//
 //  Uso: `.barrasBrida()` va DIRECTAMENTE sobre el `ScrollView`, sin `padding`
 //  ni `frame` en medio: el instalador busca el `NSScrollView` con su mismo
 //  marco en la ventana.
@@ -29,7 +35,7 @@ extension View {
     /// Sustituye las barras del sistema por las de Brida en el `ScrollView`
     /// al que se aplica. Debe ir directamente sobre el `ScrollView`.
     func barrasBrida() -> some View {
-        background(InstaladorBarrasBrida())
+        scrollIndicators(.never).background(InstaladorBarrasBrida())
     }
 
     /// Para una lista que llega de borde a borde dentro de una hoja o de un panel: la barra corre por el margen que
@@ -37,6 +43,7 @@ extension View {
     /// contenedor deje al menos `barraEnMargen` a la derecha.
     func barrasEnMargenBrida() -> some View {
         contentMargins(.trailing, ScrollerBrida.barraEnMargen, for: .scrollContent)
+            .scrollIndicators(.never)
             .background(InstaladorBarrasBrida(enMargen: true))
             .padding(.trailing, -ScrollerBrida.barraEnMargen)
     }
@@ -134,7 +141,12 @@ final class ScrollerBrida: NSScroller {
     override func draw(_ dirtyRect: NSRect) {}
 
     /// «Siempre» en el sistema (o capturas): la barra no se oculta.
-    private var siempreVisible: Bool { scrollerStyle == .legacy || Self.forzarVisibles }
+    private var siempreVisible: Bool {
+        scrollerStyle == .legacy || Self.preferredScrollerStyle == .legacy || Self.forzarVisibles
+    }
+
+    /// Se puede pulsar aunque no se esté desplazando: la barra está siempre a la vista.
+    var siemprePulsable: Bool { siempreVisible && hayRecorrido && !isHidden }
 
     /// Hay algo que desplazar (si todo cabe, no se dibuja nada).
     private var hayRecorrido: Bool { isEnabled && knobProportion > 0 && knobProportion < 1 }
@@ -175,7 +187,7 @@ final class ScrollerBrida: NSScroller {
     }
 
     /// Recoloca la barra sobre el indicador que calcula AppKit.
-    private func colocar() {
+    func colocar() {
         guard let capa = layer else { return }
         if barra.superlayer !== capa {
             capa.addSublayer(reglaPista)
@@ -316,6 +328,15 @@ struct InstaladorBarrasBrida: NSViewRepresentable {
         var enMargen = false
         private var estiloPintado: AspectoBrida?
 
+        override init(frame: NSRect) {
+            super.init(frame: frame)
+            // Al cambiar «Mostrar barras de desplazamiento», AppKit devuelve a cada `NSScrollView` el estilo del sistema.
+            NotificationCenter.default.addObserver(self, selector: #selector(programarInstalacion),
+                                                   name: NSScroller.preferredScrollerStyleDidChangeNotification, object: nil)
+        }
+
+        @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
+
         override func hitTest(_ point: NSPoint) -> NSView? { nil }
 
         override func isAccessibilityElement() -> Bool { false }
@@ -333,7 +354,7 @@ struct InstaladorBarrasBrida: NSViewRepresentable {
             programarInstalacion()
         }
 
-        func programarInstalacion() {
+        @objc func programarInstalacion() {
             guard !instalacionPendiente else { return }
             instalacionPendiente = true
             DispatchQueue.main.async { [weak self] in
@@ -347,6 +368,12 @@ struct InstaladorBarrasBrida: NSViewRepresentable {
             guard window != nil else { return }
             if destino == nil || destino?.window !== window { destino = localizar() }
             guard let destino else { return }
+            // SwiftUI no ha puesto ninguna: se ofrecen las dos y AppKit esconde la del eje que no se desplaza.
+            if !destino.hasVerticalScroller || !destino.hasHorizontalScroller {
+                destino.autohidesScrollers = true
+                destino.hasVerticalScroller = true
+                destino.hasHorizontalScroller = true
+            }
             InstaladorBarrasBrida.aplicar(a: destino)
             (destino.verticalScroller as? ScrollerBrida)?.enMargen = enMargen
             FundidoBordesBrida.aplicar(a: destino)
@@ -394,11 +421,33 @@ struct InstaladorBarrasBrida: NSViewRepresentable {
 
     /// Pone `ScrollerBrida` en ambos ejes (idempotente).
     static func aplicar(a scroll: NSScrollView) {
+        if scroll.scrollerStyle != .overlay { scroll.scrollerStyle = .overlay }
         if !(scroll.verticalScroller is ScrollerBrida) {
             scroll.verticalScroller = ScrollerBrida()
         }
         if scroll.hasHorizontalScroller, !(scroll.horizontalScroller is ScrollerBrida) {
             scroll.horizontalScroller = ScrollerBrida()
         }
+        if !scroll.subviews.contains(where: { $0 is AsaBarras }) { scroll.addSubview(AsaBarras(frame: scroll.bounds)) }
+        for barra in [scroll.verticalScroller, scroll.horizontalScroller] { (barra as? ScrollerBrida)?.colocar() }
+    }
+}
+
+/// Con «Mostrar siempre», lleva a la barra lo que se pulsa sobre ella: AppKit solo le da el puntero a una barra superpuesta
+/// mientras se está desplazando.
+final class AsaBarras: NSView {
+    override init(frame: NSRect) {
+        super.init(frame: frame)
+        autoresizingMask = [.width, .height]
+    }
+
+    @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
+
+    override func isAccessibilityElement() -> Bool { false }
+
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        guard let scroll = superview as? NSScrollView else { return nil }
+        return [scroll.verticalScroller, scroll.horizontalScroller].lazy.compactMap { $0 as? ScrollerBrida }
+            .first { $0.siemprePulsable && $0.frame.contains(point) }
     }
 }

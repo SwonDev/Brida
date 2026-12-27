@@ -35,9 +35,12 @@ done
 [ -n "$SALIDA" ] || fallo "indica --salida"
 
 TRABAJO="$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/brida-entrega.XXXXXX")"
+# macOS no monta una imagen dentro de otro volumen: el montaje va en el temporal del sistema aunque TMPDIR esté en un disco externo.
+MONTAJE="$(/usr/bin/mktemp -d "$(/usr/bin/getconf DARWIN_USER_TEMP_DIR)brida-montaje.XXXXXX")"
 MONTADO=""
 limpiar() {
     [ -z "$MONTADO" ] || /usr/bin/hdiutil detach "$MONTADO" -quiet || true
+    /bin/rmdir "$MONTAJE" 2>/dev/null || true
     /bin/rm -rf "$TRABAJO"
 }
 trap limpiar EXIT
@@ -200,9 +203,9 @@ comprobar_archivos() {
     [ -f "$zip.sig" ] || fallo "falta ${zip##*/}.sig y la app rechazaría la actualización"
     firma_clave comprobar "$publica" "$zip" "$zip.sig"
     /usr/bin/codesign --verify --strict "$dmg" || fallo "la firma del dmg no es válida"
-    mkdir -p "$TRABAJO/montaje"
-    /usr/bin/hdiutil attach "$dmg" -quiet -readonly -nobrowse -noautoopen -mountpoint "$TRABAJO/montaje"
-    MONTADO="$TRABAJO/montaje"
+    /usr/bin/hdiutil attach "$dmg" -quiet -readonly -nobrowse -noautoopen -mountpoint "$MONTAJE" ||
+        fallo "no se puede montar $dmg"
+    MONTADO="$MONTAJE"
     app_valida "$MONTADO/Brida.app"
     [ "$(readlink "$MONTADO/Applications")" = /Applications ] || fallo "al dmg le falta el acceso a Aplicaciones"
     huella_app() { /usr/bin/codesign -dvvv "$1" 2>&1 | /usr/bin/sed -n 's/^CDHash=//p'; }

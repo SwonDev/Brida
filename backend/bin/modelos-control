@@ -900,45 +900,33 @@ def reparar() -> None:
         _di(salida or "Reparación terminada; avisos resueltos y aplazados reprogramados para ventana ociosa")
 
 
-ACTUALIZADORES = [("oMLX", "omlx-actualizar"), ("Qwegn", "qwegn-actualizar --manual"),
-                  ("Strata", "strata-actualizar --manual"),
-                  ("Splash", "splash-actualizar"),
-                  ("Ollama (motor)", "ollama-actualizar"),
-                  ("megakernel-zoo (experimental)", "megakernel-actualizar --manual"),
-                  ("Magnitude (experimental)", "magnitude-actualizar --instalar"),
-                  ("mlx-serve y llama.cpp", "runtimes-locales --forzar --solo mlx-serve,llamacpp")]
-
-
 def actualizar_motores_ahora(marca: str) -> None:
-    """La pasada de `actualizar_motores`, ya en su propio proceso: un fallo no impide actualizar los demás."""
+    """La pasada de `actualizar_motores`, ya en su propio proceso: el fallo de uno no impide actualizar los demás."""
+    from gestor_modelos import actualizar_motores as todos
     # La marca `actualizando` vive en el directorio que vigila el panel, así que su alta y su retirada
-    # ya lo despiertan; `modelos-panel` deja además el aviso explícito al terminar los actualizadores.
-    try:
-        with open(marca, "w", encoding="utf-8"), \
-                open(f"{H}/.minimax/motores-actualizar.log", "a", encoding="utf-8") as registro:
-            for nombre, orden in ACTUALIZADORES:
-                actualizador, *argumentos = orden.split()
-                try:
-                    subprocess.run([_rutas.orden_propia(actualizador), *argumentos], stdin=subprocess.DEVNULL,
-                                   stdout=registro, stderr=registro, env={**os.environ, "PATH": PATH_COMPLETO})
-                except OSError as error:
-                    print(f"{nombre}: {error}", file=registro, flush=True)
-    finally:
-        with contextlib.suppress(OSError):
-            os.unlink(marca)
-    subprocess.run([_rutas.orden_propia("modelos-panel"), "actualizar-motores"])
+    # ya lo despiertan; `modelos-panel` deja además el aviso explícito al terminar.
+    with open(f"{H}/.minimax/motores-actualizar.log", "a", encoding="utf-8") as registro:
+        try:
+            todos.pasada(marca, registro)
+        except Exception as error:   # noqa: BLE001 — corre suelta y sin salida: lo que no quede aquí no lo ve nadie
+            print(f"[{time.strftime('%F %T')}] la pasada se cortó: {type(error).__name__}: {error}", file=registro, flush=True)
+            raise
+        finally:
+            subprocess.run([_rutas.orden_propia("modelos-panel"), "actualizar-motores"])
 
 
 def actualizar_motores() -> None:
-    """Busca e instala ya las versiones nuevas de los motores, en segundo plano. Lo mismo hace sola la pasada de Brida;
-    como aquí lo pide la persona, `--manual` incluye también las versiones que lo automático tiene vetadas."""
+    """Busca e instala ya las versiones nuevas de los motores, en segundo plano. Lo mismo hace sola la pasada de Brida, pero
+    esta los recorre todos y deja el resumen de cada uno en los avisos y en `motores-actualizacion.json`."""
+    from gestor_modelos import actualizar_motores as todos, idioma
     os.makedirs(ESTADO_MOTORES, exist_ok=True)
     marca = f"{ESTADO_MOTORES}/actualizando"
     if os.path.exists(marca) and _util.reciente(os.path.getmtime(marca), 7200):
-        _di("Ya se están actualizando")
+        hechos = todos.leer().get("motores") or []
+        _di(idioma.texto("motores_todos_en_marcha", resumen=todos.frase(hechos)) if hechos else "Ya se están actualizando")
         return
     _lanzar_detached([_rutas.orden_propia("modelos-control"), "actualizar-motores", "--ahora"])
-    _di("Buscando versiones nuevas de los motores")
+    _di(idioma.texto("motores_todos_empieza"))
 
 
 # ── Gestor: cuentas, descargas, recomendaciones, imagen ──────
@@ -969,6 +957,11 @@ AYUDA_V2 = """
   modelos-control generar proponer --json-stdin  modelo, receta y destino de una generación, sin lanzarla
   modelos-control generar entradas --json-stdin  imágenes y audios que sirven de partida, con su id
   modelos-control x-guardados consultar --json-stdin   lo que la persona guardó de X, por texto y fecha (solo lectura)
+  modelos-control x-guardados buscar --json-stdin   lo mismo por significado: solo los ids, por orden, y su puntuación
+  modelos-control x-guardados anotar --json-stdin   destaca, etiqueta o apunta algo en publicaciones guardadas de X
+  modelos-control x-guardados categoria --json-stdin   crea una categoría de lo guardado de X o añade a la que hay
+  modelos-control x-leer --json-stdin   busca en X, o lee un perfil o una conversación, por medio de Brida (solo lectura)
+  modelos-control x-descubrir ver|refrescar|decidir --json-stdin   novedades de lo que te interesa según lo que guardas de X
   modelos-control autoaprovision disparar --motivo abrir-estudio|pestana|ocio|reintento --ventana <id> --ocioso si|no --json
   modelos-control autoaprovision observar --desde <n> --json   espera la siguiente publicación de la revisión
   modelos-control autoaprovision plan --json --capacidades <a,b> [--rechazadas <x,y>] [--ligeras <a>]   qué falta, cuánto ocupa y qué licencias pide (no descarga)
@@ -1051,6 +1044,10 @@ salud estado --json-stdin | json-stdin
 salud comprobar --json-stdin | json-stdin
 salud exportar --json-stdin | json-stdin
 buscar-semantico --json-stdin | json-stdin
+x-guardados buscar --json-stdin | json-stdin
+x-descubrir ver --json-stdin | json-stdin
+x-descubrir refrescar --json-stdin | json-stdin
+x-descubrir decidir --json-stdin | json-stdin
 busqueda-web --json-stdin | json-stdin
 mejora-prompt --json-stdin | json-stdin
 texto-estudio --json-stdin | json-stdin
@@ -1670,7 +1667,7 @@ def main() -> int:
         "--json", "--json-stdin", "--refrescar", "--si", "--dias", "--modelo", "--motor", "--por",
         "--concurrente", "--limite", "--contexto", "--todos", "--lineas", "--solo-diagnostico",
         "--motivo", "--ventana", "--ocioso", "--desde", "--compilada", "--raiz",
-        "--capacidades", "--rechazadas", "--ligeras", "--confirmado", "--apagando", "--corregir"})
+        "--capacidades", "--rechazadas", "--ligeras", "--confirmado", "--apagando", "--corregir", "--ahora"})
     if r is not None:
         return r
 
@@ -2029,7 +2026,7 @@ def main() -> int:
             "actualizaciones-elemento", "servidor-motor", "primera-ejecucion", "describir-imagen", "grafo", "salud",
             "aceleracion-applesilicon", "motores-integrados", "autoaprovision", "base", "agentes", "entrenamiento-lora",
             "licencia-modelo", "modelo-ejecucion", "mac-control", "motor-desinstalar", "conversaciones",
-            "espacio-retenido", "x-guardados")
+            "espacio-retenido", "x-guardados", "x-leer", "x-descubrir")
         or a == ["cuenta", "vincular", "--json-stdin"]
         or (len(a) == 4 and a[:2] == ["cuenta", "desvincular"]
             and a[2] in ("hf", "civitai") and a[3] == "--json")

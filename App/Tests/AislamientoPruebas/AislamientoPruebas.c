@@ -12,6 +12,7 @@
 
 #include <errno.h>
 #include <limits.h>
+#include <objc/runtime.h>
 #include <removefile.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -116,5 +117,24 @@ __attribute__((constructor)) static void preparar_entorno(void) {
         componer(prueba_propia, ruta, strrchr(carpeta_propia, '/') + 1);
         crear(prueba_propia);
         fijar("GESTOR_PRUEBA", prueba_propia);
+    }
+}
+
+static BOOL siempre(id objeto, SEL orden) {
+    (void)objeto;
+    (void)orden;
+    return YES;
+}
+
+// Las pruebas de Tab recorren también los botones, y eso depende de «Navegación por teclado» de Ajustes del
+// Sistema, apagada de fábrica. macOS la lee de las preferencias globales de la persona, que ni los argumentos
+// del proceso ni otra carpeta de inicio cambian; aquí se da por encendida solo en este proceso.
+__attribute__((constructor)) static void encender_navegacion_por_teclado(void) {
+    const char *metodos[][2] = {{"NSApplication", "isFullKeyboardAccessEnabled"}, {"NSWindow", "_allowsAnyValidResponder"}};
+    for (size_t i = 0; i < sizeof metodos / sizeof metodos[0]; i++) {
+        Method metodo = class_getInstanceMethod(objc_getClass(metodos[i][0]), sel_registerName(metodos[i][1]));
+        if (metodo != NULL) method_setImplementation(metodo, (IMP)siempre);
+        else fprintf(stderr, "Aislamiento de las pruebas: %s ya no tiene «%s»; Tab dependerá de Ajustes del Sistema\n",
+                     metodos[i][0], metodos[i][1]);
     }
 }

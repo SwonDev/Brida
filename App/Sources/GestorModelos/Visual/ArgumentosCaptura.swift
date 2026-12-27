@@ -375,11 +375,10 @@ enum ArgumentosCaptura {
         return valor
     }
 
-    /// Abre al arrancar la confirmación de «Quitar» del guardado pedido (`--quitar-x=<id>`),
-    /// solo en capturas. No confirma nada: solo deja el diálogo a la vista.
-    static func confirmarQuitarX(en argumentos: [String] = CommandLine.arguments) -> String? {
+    /// Marca al arrancar el guardado pedido (`--marcar-x=<id>`), solo en capturas: enseña la barra de lo marcado.
+    static func marcarX(en argumentos: [String] = CommandLine.arguments) -> String? {
         guard esCaptura(en: argumentos),
-              let valor = valor("quitar-x", en: argumentos), !valor.isEmpty else { return nil }
+              let valor = valor("marcar-x", en: argumentos), !valor.isEmpty else { return nil }
         return valor
     }
 

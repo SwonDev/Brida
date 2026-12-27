@@ -61,8 +61,7 @@ esac
 """
 
 # Servidor simulado con las rutas de uzu: /v1/models y chat; /health no existe.
-SERVIDOR_FALSO = """#!/opt/homebrew/bin/python3.12
-import json, os, socketserver, sys
+SERVIDOR_FALSO = f"#!{sys.executable}\n" + """import json, os, socketserver, sys
 from http.server import BaseHTTPRequestHandler
 
 args = sys.argv[1:]

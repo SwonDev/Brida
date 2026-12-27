@@ -19,6 +19,8 @@ enum PresentacionMarcadorX {
         switch origen {
         case .botonBrida: TextosBrida.texto("x.origen.navegador", respaldo: "Navegador de X")
         case .hojaCompartir: TextosBrida.texto("x.origen.hoja", respaldo: "Menú Compartir")
+        case .marcadorX: TextosZona02e.t("x.origen.marcadores")
+        case .enlaceCopiado: TextosZona02e.t("x.origen.enlace")
         }
     }
 

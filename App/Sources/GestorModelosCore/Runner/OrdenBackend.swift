@@ -65,6 +65,9 @@ public enum OrdenBackend: Sendable, Equatable {
     case mejoraPrompt
     /// Buscar en Internet con el buscador que la persona ha encendido (`busqueda-web --json-stdin`).
     case busquedaWeb
+    case xGuardadosBuscar
+    /// Novedades de lo que le interesa a la persona: lo encontrado, buscar otra vez y lo que decide.
+    case xDescubrirVer, xDescubrirRefrescar, xDescubrirDecidir
     /// Generación de texto con los LLM locales (`texto-estudio --json-stdin`).
     case textoEstudio
     /// Describe una imagen guardada por Brida con el mlx-vlm gestionado (`describir-imagen <ruta> --json`).
@@ -377,6 +380,10 @@ extension OrdenBackend {
         case .mejoraPrompt: return ["mejora-prompt", "--json-stdin"]
         case .textoEstudio: return ["texto-estudio", "--json-stdin"]
         case .busquedaWeb: return ["busqueda-web", "--json-stdin"]
+        case .xGuardadosBuscar: return ["x-guardados", "buscar", "--json-stdin"]
+        case .xDescubrirVer: return ["x-descubrir", "ver", "--json-stdin"]
+        case .xDescubrirRefrescar: return ["x-descubrir", "refrescar", "--json-stdin"]
+        case .xDescubrirDecidir: return ["x-descubrir", "decidir", "--json-stdin"]
         case let .descripcionImagen(ruta): return ["describir-imagen", ruta, "--json"]
         case .perfiles: return ["perfiles", "--json"]
         case .perfilesParametros: return ["perfiles", "parametros", "--json-stdin"]
@@ -656,7 +663,8 @@ extension OrdenBackend {
     /// entorno.
     public var usaStdinJSON: Bool {
         switch self {
-        case .buscarSemantico, .mejoraPrompt, .textoEstudio, .busquedaWeb: return true
+        case .buscarSemantico, .xGuardadosBuscar, .mejoraPrompt, .textoEstudio, .busquedaWeb: return true
+        case .xDescubrirVer, .xDescubrirRefrescar, .xDescubrirDecidir: return true
         case .licenciaModeloAceptar, .puestaEnMarchaConfirmar: return true
         case .modeloEjecucionVer, .modeloEjecucionIniciar, .modeloEjecucionAutorizar, .modeloEjecucionRevocar: return true
         case .macControlApp, .macControlAbrir, .macControlVer, .macControlPrevia, .macControlActuar,
@@ -739,6 +747,8 @@ extension OrdenBackend {
         case .buscarSemantico: return 16 * 1024  // Consulta ≤500 caracteres
         case .mejoraPrompt: return 64 * 1024     // MAX_ENTRADA de mejora_prompt.py
         case .textoEstudio: return 64 * 1024     // MAX_ENTRADA de texto_estudio.py
+        case .xGuardadosBuscar: return 8 * 1024
+        case .xDescubrirVer, .xDescubrirRefrescar, .xDescubrirDecidir: return 32 * 1024
         case .busquedaWeb: return 8 * 1024       // MAX_ENTRADA de busqueda_web.py
         case .preverMemoria, .capacidadConReserva: return 16 * 1024
         case .memoriaCalibrar: return 16 * 1024
@@ -863,7 +873,7 @@ extension OrdenBackend {
         // La primera vez, cargar el modelo lleva más de medio minuto. El servicio lo corta antes: a los 180 s la voz y a los 300 los demás.
         case .vozServicioIniciar, .vozServicioIniciarTTS: return .seconds(210)
         case .haruServicioIniciar, .vlmServicioIniciar: return .seconds(330)
-        case .busquedaWeb: return .seconds(40)
+        case .busquedaWeb, .xGuardadosBuscar: return .seconds(40)
         // El backend acota la descripción a su propio plazo (300 s por defecto); 600 s
         // dejan que llegue su error tipado «plazo» antes de que la app corte.
         case .descripcionImagen: return .seconds(600)

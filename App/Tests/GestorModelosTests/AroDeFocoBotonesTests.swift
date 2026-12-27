@@ -15,7 +15,9 @@ struct AroDeFocoBotonesTests {
     private static let conAroPropio: [String: Int] = [
         "VistaAjustes+Iconos.swift": 1, "VistaDescargas+Filas.swift": 1, "VistaDescargas+Tabla.swift": 1,
         "VistaInventario.swift": 1, "TarjetaModelo.swift": 1, "VistaFlujosComfyUI.swift": 1, "GaleriaTarjeta.swift": 2,
-        "ComponentesBrida.swift": 1, "VistaXGuardados.swift": 1, "VistaAjustes+Estilos.swift": 3,
+        "ComponentesBrida.swift": 1, "VistaAjustes+Estilos.swift": 3, "VistaDescubrirX.swift": 1, "VistaEnlacesX.swift": 1,
+        // Una es la fila; la otra, su casilla, que no toma el foco: con el teclado se marca con Espacio desde la fila.
+        "FilaGuardadoX.swift": 2,
     ]
 
     @Test("Un botón plano usa EstiloBotonPlanoBrida: con .plain, el foco no se ve")

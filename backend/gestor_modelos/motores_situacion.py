@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from . import idioma
+from . import idioma, idioma_frases
 
 EN_USO, INSTALADO, ACTUALIZACION = "en_uso", "instalado", "actualizacion"
 NO_INSTALADO, PROBLEMA = "no_instalado", "problema"
@@ -18,6 +18,8 @@ _NO_PASO = ("no pasa el humo", "la prueba no pasó", "sin activar", "descartada"
 _NO_PUESTA = ("no se activa", "no pude instalar", "no pude compilar", "no se instala", "no se instaló")
 _SIN_VUELTA = "falla y no se pudo volver a"
 _VUELTA = re.compile(r"vuelta de (\S+) a (\S+): ")   # la nueva falló y Brida sigue con la que funcionaba
+_POR_PROBAR = re.compile(r"(\S+) lista, pendiente de prueba \((.+)\)$")   # descargada; lo que falta es poder probarla
+_NO_SE_PUSO = re.compile(r"(\S*\d\S*): (.+)$")   # «versión: por qué no», lo que apunta `motores_prueba.anotar_fallo`
 _SIN_PROGRAMA = {"a_medias": "situacion_falta_programa", "danado": "situacion_no_arranca"}
 _BAJO_DEMANDA = ("instalado, parado", "instalado (se arranca bajo demanda)")
 
@@ -70,7 +72,10 @@ def de(instalada: str | None, en_disco: str | None, pendiente: bool | None, resu
         return situacion, idioma.texto("situacion_nueva_no_paso")
     if any(p in r for p in _NO_PUESTA):
         return situacion, idioma.texto("situacion_nueva_no_puesta")
-    if pendiente:
+    if pendiente:   # nunca «hay otra versión» a secas: por qué no está puesta y qué puede hacer la persona
+        for patron, clave in ((_POR_PROBAR, "situacion_por_probar"), (_NO_SE_PUSO, "situacion_no_se_puso")):
+            if dicho := patron.match(texto):
+                return situacion, idioma.texto(clave, version=dicho[1], motivo=idioma_frases.dicho(dicho[2]).rstrip(". "))
         return situacion, None
     if r.startswith("reprobada y desvetada "):
         return situacion, idioma.texto("situacion_probada_otra_vez", version=texto.split(" ")[-1])

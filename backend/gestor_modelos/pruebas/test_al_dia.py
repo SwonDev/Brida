@@ -297,6 +297,49 @@ class Motores(Base):
         self.assertEqual(self.lanzadas(), ["runtimes-locales --forzar --solo llamacpp"])
         self.assertEqual(self.de(r, "motor:qwegn"), ("aplazados", {"elemento": "motor:qwegn", "motivo": "hay modelos respondiendo"}))
 
+    def reintentos(self, ahora: float) -> list:
+        lanzadas: list = []
+        with mock.patch.object(self.ae, "_momento_arranque", lambda: 0.0):
+            self.ae.quizas_actualizar(True, ahora=ahora, lanzar=lambda orden, **_: lanzadas.append(orden))
+        return lanzadas
+
+    def test_lo_aplazado_se_reintenta_solo_en_cuanto_se_puede(self):
+        """Antes esperaba a la pasada siguiente, seis horas después, que podía volver a coincidir con un modelo en uso."""
+        self.todas_las_ordenes()
+        self.poner("llamacpp")
+        self.poner("qwegn")
+        ahora = time.time()
+        reg = self.ae._leer()
+        reg["pasada_motores"] = reg["pasada_completa"] = ahora
+        self.ae._guardar(reg)
+        self.pasada("motor", hay_sitio=lambda: (False, "hay modelos respondiendo"))
+        self.assertEqual(self.lanzadas(), [])
+        self.assertEqual(self.ae._leer()["reintento"]["elementos"], ["motor:llamacpp", "motor:qwegn"], "también el que no llegó a su turno")
+        self.assertEqual(self.reintentos(ahora + 60), [])
+        orden, = self.reintentos(ahora + 16 * 60)
+        self.assertEqual(orden[-3:], ["automatico", "--aplicar", "--reintento"])
+        self.assertEqual(self.reintentos(ahora + 17 * 60), [], "uno cada vez")
+        base = {"descubrir_mlx": lambda: [], "pypi_mlx": dict, "estado_mlx": dict,
+                "fuente_externa": mock.Mock(side_effect=AssertionError("no se vuelve a preguntar qué hay publicado"))}
+        self.ae.automatico(ocioso=True, reintento=True, colaboradores=base)
+        self.assertEqual(self.lanzadas(), ["runtimes-locales --forzar --solo llamacpp", "qwegn-actualizar"])
+        self.assertNotIn("reintento", self.ae._leer())
+        self.assertEqual(self.reintentos(ahora + 5 * 3600), [])
+
+    def test_lo_que_sigue_sin_poder_ser_se_espacia_sin_dejarlo(self):
+        ahora = time.time()
+        for veces, minutos in ((1, 15), (2, 30), (3, 60), (40, 60)):
+            reg = {"reintento": {"elementos": ["motor:qwegn"], "veces": veces, "en": ahora}}
+            self.assertFalse(self.ae._toca_reintento(reg, ahora + minutos * 60 - 5), veces)
+            self.assertTrue(self.ae._toca_reintento(reg, ahora + minutos * 60 + 5), veces)
+
+    def test_que_otro_no_pudiera_probarla_no_cuenta_como_mirada(self):
+        self.todas_las_ordenes()
+        self.poner("qwegn")
+        self.mp.anotar_estado("qwegn", resultado=f"{NUEVA} lista, pendiente de prueba (hay modelos cargados)")
+        self.pasada("motor")
+        self.assertEqual(self.lanzadas(), ["qwegn-actualizar"])
+
     def test_sin_firmador_queda_pendiente_y_la_ficha_lo_dice(self):
         self.todas_las_ordenes()
         self.poner("qwegn")
@@ -459,6 +502,7 @@ class VueltaAtras(Base):
             return otra_version(guion.RAIZ, version)
 
         guion.compilar = compilar
+        guion.modelos_con_motor = lambda motor: [("m", {})]
         guion.probar = lambda *a: ("fallo", "no genera")
         self.assertEqual(self.correr(guion), 1)
         self.assertEqual(self.version("qwegn"), VIEJA)
@@ -472,12 +516,51 @@ class VueltaAtras(Base):
         guion = cargar("qwegn-actualizar", self.casa)
         guion.api = lambda ruta: [{"tag_name": f"v{NUEVA}", "draft": False, "prerelease": False, "published_at": PUBLICADA}]
         guion.compilar = lambda tag, v: otra_version(guion.RAIZ, v)
+        guion.modelos_con_motor = lambda motor: [("m", {})]
         guion.probar = lambda *a: ("aplazada", "hay modelos cargados")
         self.assertEqual(self.correr(guion), 75)
         self.assertEqual(self.version("qwegn"), VIEJA)
         guion.probar = lambda *a: ("ok", "genera")
         self.assertEqual(self.correr(guion), 0)
         self.assertEqual((self.version("qwegn"), os.readlink(f"{guion.RAIZ}/anterior")), (NUEVA, VIEJA))
+
+    def test_qwegn_sin_ningun_modelo_que_lo_use_no_espera_para_siempre(self):
+        """La 0.57 llevaba semanas compilada: solo se probaba con un modelo suyo y no había ninguno."""
+        self.orden("qwegn-actualizar")
+        opciones = cargar("qwegn-actualizar", self.casa).OPCIONES_SERVIR
+        for version, entiende, codigo, queda in ((NUEVA, opciones, 0, NUEVA), (NUEVA, opciones[:-1], 1, VIEJA),
+                                                 ("9.9.9", opciones, 1, VIEJA)):
+            with self.subTest(version=version, opciones=len(entiende)):
+                self.setUp()
+                self.poner("qwegn")
+                self.orden("qwegn-actualizar")
+                guion = cargar("qwegn-actualizar", self.casa)
+                guion.api = lambda ruta: [{"tag_name": f"v{NUEVA}", "draft": False, "prerelease": False, "published_at": PUBLICADA}]
+                guion.modelos_con_motor = lambda motor: []
+                guion.probar = mock.Mock(side_effect=AssertionError("no hay con qué"))
+
+                def compilar(tag, v, version=version, entiende=entiende, guion=guion):
+                    destino = Path(otra_version(guion.RAIZ, v))
+                    for kernel in ("kernel.metallib", "kernel_std.metallib"):
+                        (destino / kernel).write_text("x")
+                    (destino / "qwg").write_text(f"#!/bin/sh\n[ \"$1\" = help ] && echo '{' '.join(entiende)}' || echo {version}\n")
+                    (destino / "qwg").chmod(0o755)
+                    return str(destino)
+
+                guion.compilar = compilar
+                self.assertEqual(self.correr(guion), codigo)
+                self.assertEqual(self.version("qwegn"), queda)
+
+    def test_megakernel_sin_ningun_modelo_que_lo_use_se_comprueba_y_se_activa(self):
+        guion = cargar("megakernel-actualizar", self.casa)
+        guion.modelos_con_motor = lambda motor: []
+        guion.memoria_libre = lambda: (False, "hay modelos cargados")
+        guion.doctor = lambda carpeta: ""
+        self.assertEqual(guion.prueba("x")[0], "ok")
+        guion.doctor = lambda carpeta: "NO metal"
+        self.assertEqual(guion.prueba("x")[0], "fallo")
+        guion.modelos_con_motor = lambda motor: [("m", {})]
+        self.assertEqual(guion.prueba("x"), ("aplazada", "hay modelos cargados"))
 
     def test_lo_que_no_compila_no_se_vuelve_a_compilar_en_cada_pasada(self):
         self.poner("qwegn")
@@ -832,6 +915,8 @@ class LoSuyo(VueltaAtras):
             guion.api = lambda ruta: [{"tag_name": f"v{NUEVA}", "draft": False, "prerelease": False, "published_at": PUBLICADA}]
             guion.compilar = lambda tag, v: otra_version(guion.RAIZ, v)
             guion.probar = lambda *a: ("ok", "genera")
+            if ident == "qwegn":
+                guion.modelos_con_motor = lambda motor: [("m", {})]
             return lambda: self.correr(guion)
         if ident == "megakernel":
             guion = cargar("megakernel-actualizar", self.casa)
@@ -1483,10 +1568,10 @@ OTRA_VIA = {
     "mcode-config": ("modelos-sincronizar", "cuando cambia un modelo"),
     "omp-modelos": ("modelos-sincronizar", "cuando cambia un modelo"),
     "gentle-shell-config": ("modelos-sincronizar", "cuando cambia un modelo"),
-    "omlx-actualizar": ("modelos-control", "el botón; delega en `motores-registro-actualizar`, que ya lanza la pasada"),
-    "ollama-actualizar": ("modelos-control", "el botón; delega en `motores-registro-actualizar`, que ya lanza la pasada"),
-    "magnitude-actualizar": ("modelos-control", "el botón: es un servicio experimental y no se mantiene solo"),
+    "magnitude-actualizar": ("../gestor_modelos/instalar_motor.py", "lo pide la persona: es un servicio experimental y no se mantiene solo"),
 }
+# Órdenes que solo quedan para quien las tenga en un guion suyo: delegan en `motores-registro-actualizar`, que lanza la pasada.
+RETIRADAS = {"omlx-actualizar", "ollama-actualizar"}
 
 
 class NadaSinDueno(Base):
@@ -1566,7 +1651,9 @@ class NadaSinDueno(Base):
         ordenes |= {"runtimes-locales", "modelos-recomendar", "omp-modelos"}
         quizas = {f"{m.__name__}.{f}" for m, f in self.periodicas()}
         self.assertGreaterEqual(len(quizas), 6)
-        self.assertEqual((ordenes | quizas) - set(OTRA_VIA) - hechas, set(),
+        for orden in RETIRADAS:
+            self.assertIn("queda retirado", (BIN / orden).read_text(encoding="utf-8"), orden)
+        self.assertEqual((ordenes | quizas) - set(OTRA_VIA) - RETIRADAS - hechas, set(),
                          "nadie las lanza dentro de Brida: añádelas al vigilante o explica en OTRA_VIA quién lo hace")
         self.assertEqual(set(OTRA_VIA) & hechas, set(), "ya las lanza la pasada: sobran en OTRA_VIA")
 

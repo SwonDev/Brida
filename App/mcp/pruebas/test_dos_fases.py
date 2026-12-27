@@ -409,7 +409,7 @@ class FormasDePreparar(unittest.TestCase):
     def test_internet_apagado_dice_donde_se_enciende_y_encendido_ensena_lo_que_envia(self):
         apagado = "print(json.dumps({'impedimento': 'Se enciende en el chat', 'proveedor': {'nombre': 'Exa'}}))"
         encendido = (
-            "print(json.dumps({'proveedor': {'nombre': 'Exa'}, 'resultados': "
+            "print(json.dumps({'buscadores': 'Exa, Parallel', 'resultados': "
             "[{'titulo': 'T' * 200, 'url': 'https://a.ejemplo/%d' % n, 'fragmento': 'x' * 1200} for n in range(5)]}))")
         for guion, espera in ((apagado, "error"), (encendido, "pendiente_confirmacion")):
             cliente = self.cliente(guion)
@@ -418,7 +418,7 @@ class FormasDePreparar(unittest.TestCase):
                                   Auditoria(self.raiz / "auditoria.jsonl"))
             pedida = invocador.invocar("internet_buscar", {"texto": "macOS nuevo"})
             self.assertEqual(pedida.estado, espera)
-            self.assertIn("Se enciende en el chat" if espera == "error" else "a Exa",
+            self.assertIn("Se enciende en el chat" if espera == "error" else "Puede llegar a Exa, Parallel.",
                           pedida.motivo if espera == "error" else pedida.confirmacion["impacto"])
         catalogo = {operacion["id"]: operacion for operacion in catalogo_backend()["operaciones"]}
         datos = cliente.ejecutar(catalogo["internet_buscar"], {"texto": "macOS nuevo"},
@@ -426,6 +426,26 @@ class FormasDePreparar(unittest.TestCase):
         self.assertGreaterEqual(len(datos["elementos"]), 2)
         self.assertNotIn("siguiente", datos, "no tiene páginas que pedir")
         self.assertIn("aviso", datos)
+
+    def test_leer_una_pagina_pregunta_a_quien_sale_y_seguir_leyendola_no(self):
+        """El doble contesta a la preparación y a la lectura según lo que recibe."""
+        guion = ("import sys; e = json.load(sys.stdin); print(json.dumps({'impedimento': None, 'sale_a': %s} "
+                 "if e['operacion'] == 'comprobar' else {'titulo': 'T', 'direccion': e['direccion'], 'caracteres': 9000, "
+                 "'texto': str(e.get('con_permiso')) + 'x' * 8000}))")
+        pagina = {"direccion": "https://a.ejemplo/x"}
+        for sale, espera in (("'a.ejemplo'", "pendiente_confirmacion"), ("None", "ejecutada")):
+            invocador = Invocador(construir_catalogo(self.cliente(guion % sale), lambda _url: None, idioma="es",
+                                                     catalogo=catalogo_backend()),
+                                  Confirmaciones(self.raiz / "confirmaciones", nuevo_par()[1]),
+                                  Auditoria(self.raiz / "auditoria.jsonl"))
+            pedida = invocador.invocar("internet_leer", pagina)
+            self.assertEqual(pedida.estado, espera, pedida.motivo)
+            if espera == "ejecutada":
+                self.assertTrue(pedida.datos["texto"].startswith("None"), "sin permiso solo vale lo ya leído")
+                self.assertGreater(pedida.datos["siguiente"], 0)
+                self.assertIn("aviso", pedida.datos)
+            else:
+                self.assertIn("a.ejemplo verá la dirección IP", pedida.confirmacion["impacto"])
 
     def test_un_impedimento_se_dice_aunque_no_haya_nada_que_confirmar(self):
         cliente = self.cliente("print(json.dumps({'motivos': [{'mensaje': 'está en uso'}]}))")

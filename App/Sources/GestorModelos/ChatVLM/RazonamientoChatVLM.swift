@@ -36,6 +36,9 @@ extension MensajeConversacionVLM {
         rol == .modelo && truncado && texto.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
+    /// Se cortó y hay de dónde seguir.
+    var sePuedeContinuar: Bool { rol == .modelo && (truncado || detenido && (!texto.isEmpty || tieneRazonamiento)) }
+
     var tieneRazonamiento: Bool {
         !(razonamiento?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
     }
@@ -63,6 +66,13 @@ extension AlmacenChatVLM {
             ? TextosZona02a.t("zona02a.chatvlmrazonamientochatvlmswift.001")
             : TextosZona02a.t("zona02a.chatvlmrazonamientochatvlmswift.002")
         await enviarSeguimiento(instruccion)
+    }
+
+    /// Sigue una respuesta que se quedó a medias, por el límite o porque la persona la detuvo.
+    func continuarRespuesta() async {
+        guard !ocupado, let ultima = conversacionActiva?.mensajes.last, ultima.sePuedeContinuar else { return }
+        if ultima.truncado { return await continuarTrasLimite() }
+        await enviarSeguimiento(TextosZona02a.t("zona02a.chatvlmrazonamientochatvlmswift.\(ultima.texto.isEmpty ? "002" : "001")"))
     }
 
     /// Sube el límite de tokens para la sesión y regenera la última respuesta.

@@ -23,7 +23,7 @@
         "en": "Models",
         "zh-Hans": "模型"
       },
-      "description": "cargar, liberar, reiniciar o fijar uno, y cómo van las cargas; encender o apagar uno de imagen; vaciar la memoria; versiones nuevas: actualizar, volver atrás o borrar la anterior; probar los descargados que esperaban; convertir a GGUF o MLX"
+      "description": "cargar, liberar, reiniciar o fijar uno, y cómo van; encender o apagar uno de imagen; vaciar la memoria; versiones nuevas: actualizar, volver atrás o borrar la anterior; probar los descargados que esperaban; convertir a GGUF o MLX"
     },
     "descargas": {
       "titles": {
@@ -39,7 +39,7 @@
         "en": "Model files",
         "zh-Hans": "模型文件"
       },
-      "description": "los de un modelo: cuáles son, procedencia, verificar, mover, copiar, restaurar o borrar del disco; los modelos y archivos de este Mac que Brida aún no usa, como los que bajó otro programa: buscarlos, identificarlos, importarlos, activarlos"
+      "description": "los de un modelo: cuáles son, procedencia, verificar, mover, copiar, restaurar o borrar del disco; los modelos y archivos de este Mac que Brida aún no usa, como los que bajó otro programa: buscar, identificar, importar, activar"
     },
     "motores": {
       "titles": {
@@ -159,7 +159,15 @@
         "en": "Search",
         "zh-Hans": "搜索"
       },
-      "description": "recomendar modelos o dejar de proponer uno; buscarlos en Hugging Face, Civitai o el catálogo de Brida, su ficha y cuantizaciones; por significado en la actividad; filtrar lo que hay en pantalla; LoRAs; en Internet; novedades y guardados de X"
+      "description": "recomendar modelos o dejar de proponer uno; buscarlos en Hugging Face, Civitai o Brida, su ficha y cuantizaciones; por significado en actividad; filtrar pantalla; LoRAs"
+    },
+    "internet": {
+      "titles": {
+        "es": "Internet y X",
+        "en": "Internet and X",
+        "zh-Hans": "互联网和 X"
+      },
+      "description": "buscar en Internet y en X, leer páginas; X: novedades, guardados, marcadores"
     },
     "personal": {
       "titles": {
@@ -167,7 +175,7 @@
         "en": "Your things",
         "zh-Hans": "你的内容"
       },
-      "description": "favoritos, alias, proyectos, estilos, glosario y prompts de la persona; sus recuerdos"
+      "description": "favoritos, alias, proyectos, estilos, glosario, prompts, recuerdos"
     },
     "documentos": {
       "titles": {
@@ -207,7 +215,7 @@
         "en": "Run other models",
         "zh-Hans": "运行其他模型"
       },
-      "description": "ejecutar un clasificador u otro modelo sin motor propio, cuáles se pueden y su resultado"
+      "description": "ejecutar un clasificador u otro modelo sin motor propio y cuáles se pueden"
     },
     "mac": {
       "titles": {
@@ -272,7 +280,7 @@
     {
       "id": "abrir_area",
       "version": 1,
-      "description": "Abre un área y cierra la anterior. Áreas:\n- consultas: memoria: libre, qué modelos caben, cuánta pedirá uno; trabajos: cómo van o acabaron, detenerlos; qué ha pasado, avisos, peticiones; consumo; cuentas vinculadas; relaciones de un modelo\n- modelos: cargar, liberar, reiniciar o fijar uno, y cómo van las cargas; encender o apagar uno de imagen; vaciar la memoria; versiones nuevas: actualizar, volver atrás o borrar la anterior; probar los descargados que esperaban; convertir a GGUF o MLX\n- descargas: descargar un modelo que no está en el Mac, de Hugging Face o Civitai; qué bajaría y su licencia; lo que falta a los de imagen, a Fish o 3D; avance, pausar, seguir, cancelar, quitar de la lista; servidor, proxy, límite\n- archivos: los de un modelo: cuáles son, procedencia, verificar, mover, copiar, restaurar o borrar del disco; los modelos y archivos de este Mac que Brida aún no usa, como los que bajó otro programa: buscarlos, identificarlos, importarlos, activarlos\n- motores: motores, como ComfyUI: instalar, desinstalar, quitar, actualizar uno o todos, volver atrás; dejar una versión con avisos; los propuestos; autopiloto: planes, errores, qué le falta a uno o a un modelo e instalarlo\n- servidores: servidores de motor, como splash: ver, arrancar, parar, reiniciar, ajustar, cambiar de versión, registros; los procesos que dejó abiertos otro programa: ver, cerrar; cortar una respuesta\n- red: que otras apps o equipos usen los modelos: API unificada, red local; puertos: el de un modelo y el rango\n- velocidad: velocidad y benchmarks de texto, imagen, vídeo o sonido; acelerar ComfyUI; dar a un modelo visión o borrador; memoria real de un modelo; probar embeddings o decisión\n- ajustes: de un modelo: razonamiento, contexto, motor, temperatura, instrucciones, perfil, cuánto tarda sin uso en salir de la memoria y hora de carga; qué ajustó Brida sola en él y por qué usa ese motor\n- preferencias: aspecto: icono, tema de color, vista de lista o rejilla, tamaño del texto, fondo; idioma, sonidos, avisos; tareas en segundo plano; guardar métricas; rendimiento de todo Brida: ahorrar o ir al máximo\n- inicio: primera puesta en marcha: qué falta para conversar o crear imágenes, vídeo, voz o música, cómo va, seguir o parar; componentes de Brida, como uv o FFmpeg\n- harnesses: programas (harness), como OMP: abrirlos, conectarlos, modelo; Trabajar en carpetas: sesiones\n- generar: crear, editar o ampliar una imagen o un dibujo; un vídeo o animar una foto; mejorar un prompt; con qué modelo se genera\n- tresd: objetos y personas en 3D: crear, cambiar, guardar; imágenes para 3D\n- flujos: flujos de ComfyUI: ver, traer, descargar sus modelos, usar o guardar\n- audio: crear música, efectos de sonido, ambientes y ruido de fondo; decir un texto en voz alta, clonar o cambiar una voz, transcribir; audios de partida\n- galeria: la Galería y su papelera: ver, buscar por lo que se ve o suena, describir una imagen, parecidas, cómo se hizo algo y con qué prompt, generarlo otra vez, borrar, restaurar, guardar o descartar lo temporal; índice de búsqueda y sus carpetas\n- texto: voz del Asistente y dictado: qué modelo usan, cambiarlo, medir voces; encender o apagar el chat por voz, con imágenes o Haru; pedir texto a otro modelo\n- buscar: recomendar modelos o dejar de proponer uno; buscarlos en Hugging Face, Civitai o el catálogo de Brida, su ficha y cuantizaciones; por significado en la actividad; filtrar lo que hay en pantalla; LoRAs; en Internet; novedades y guardados de X\n- personal: favoritos, alias, proyectos, estilos, glosario y prompts de la persona; sus recuerdos\n- documentos: preguntar a colecciones de documentos, carpetas o páginas web\n- reparar: salud de Brida; algo falla, la bloquea o no responde, como un motor: qué es, qué comprobar, repararlo o deshacerlo; descargas atascadas; modo seguro; rutas que ya no existen; avisos: reintentar, descartar; informe de ayuda\n- espacio: disco: cuánto queda, qué ocupa cada modelo o carpeta; qué se puede limpiar, como descargas a medias, limpiarlo o deshacerlo; modelos repetidos; lo que guardan los chats; qué retiene espacio; mover los motores\n- automatismos: runtimes, como MLX, y nodos de ComfyUI: versiones, actualizar, volver atrás, encender; actualización automática de motores, runtimes, nodos y modelos: todos o uno, fijar su versión o la beta; integrar solos los motores nuevos\n- ejecutar: ejecutar un clasificador u otro modelo sin motor propio, cuáles se pueden y su resultado\n- mac: manejar otra app, como Notas: abrirla, ver, pulsar, escribir; acciones que esperan permiso\n- entrenar: entrenar un LoRA con imágenes, pausar, seguir; los ya hechos",
+      "description": "Abre un área y cierra la anterior. Áreas:\n- consultas: memoria: libre, qué modelos caben, cuánta pedirá uno; trabajos: cómo van o acabaron, detenerlos; qué ha pasado, avisos, peticiones; consumo; cuentas vinculadas; relaciones de un modelo\n- modelos: cargar, liberar, reiniciar o fijar uno, y cómo van; encender o apagar uno de imagen; vaciar la memoria; versiones nuevas: actualizar, volver atrás o borrar la anterior; probar los descargados que esperaban; convertir a GGUF o MLX\n- descargas: descargar un modelo que no está en el Mac, de Hugging Face o Civitai; qué bajaría y su licencia; lo que falta a los de imagen, a Fish o 3D; avance, pausar, seguir, cancelar, quitar de la lista; servidor, proxy, límite\n- archivos: los de un modelo: cuáles son, procedencia, verificar, mover, copiar, restaurar o borrar del disco; los modelos y archivos de este Mac que Brida aún no usa, como los que bajó otro programa: buscar, identificar, importar, activar\n- motores: motores, como ComfyUI: instalar, desinstalar, quitar, actualizar uno o todos, volver atrás; dejar una versión con avisos; los propuestos; autopiloto: planes, errores, qué le falta a uno o a un modelo e instalarlo\n- servidores: servidores de motor, como splash: ver, arrancar, parar, reiniciar, ajustar, cambiar de versión, registros; los procesos que dejó abiertos otro programa: ver, cerrar; cortar una respuesta\n- red: que otras apps o equipos usen los modelos: API unificada, red local; puertos: el de un modelo y el rango\n- velocidad: velocidad y benchmarks de texto, imagen, vídeo o sonido; acelerar ComfyUI; dar a un modelo visión o borrador; memoria real de un modelo; probar embeddings o decisión\n- ajustes: de un modelo: razonamiento, contexto, motor, temperatura, instrucciones, perfil, cuánto tarda sin uso en salir de la memoria y hora de carga; qué ajustó Brida sola en él y por qué usa ese motor\n- preferencias: aspecto: icono, tema de color, vista de lista o rejilla, tamaño del texto, fondo; idioma, sonidos, avisos; tareas en segundo plano; guardar métricas; rendimiento de todo Brida: ahorrar o ir al máximo\n- inicio: primera puesta en marcha: qué falta para conversar o crear imágenes, vídeo, voz o música, cómo va, seguir o parar; componentes de Brida, como uv o FFmpeg\n- harnesses: programas (harness), como OMP: abrirlos, conectarlos, modelo; Trabajar en carpetas: sesiones\n- generar: crear, editar o ampliar una imagen o un dibujo; un vídeo o animar una foto; mejorar un prompt; con qué modelo se genera\n- tresd: objetos y personas en 3D: crear, cambiar, guardar; imágenes para 3D\n- flujos: flujos de ComfyUI: ver, traer, descargar sus modelos, usar o guardar\n- audio: crear música, efectos de sonido, ambientes y ruido de fondo; decir un texto en voz alta, clonar o cambiar una voz, transcribir; audios de partida\n- galeria: la Galería y su papelera: ver, buscar por lo que se ve o suena, describir una imagen, parecidas, cómo se hizo algo y con qué prompt, generarlo otra vez, borrar, restaurar, guardar o descartar lo temporal; índice de búsqueda y sus carpetas\n- texto: voz del Asistente y dictado: qué modelo usan, cambiarlo, medir voces; encender o apagar el chat por voz, con imágenes o Haru; pedir texto a otro modelo\n- buscar: recomendar modelos o dejar de proponer uno; buscarlos en Hugging Face, Civitai o Brida, su ficha y cuantizaciones; por significado en actividad; filtrar pantalla; LoRAs\n- internet: buscar en Internet y en X, leer páginas; X: novedades, guardados, marcadores\n- personal: favoritos, alias, proyectos, estilos, glosario, prompts, recuerdos\n- documentos: preguntar a colecciones de documentos, carpetas o páginas web\n- reparar: salud de Brida; algo falla, la bloquea o no responde, como un motor: qué es, qué comprobar, repararlo o deshacerlo; descargas atascadas; modo seguro; rutas que ya no existen; avisos: reintentar, descartar; informe de ayuda\n- espacio: disco: cuánto queda, qué ocupa cada modelo o carpeta; qué se puede limpiar, como descargas a medias, limpiarlo o deshacerlo; modelos repetidos; lo que guardan los chats; qué retiene espacio; mover los motores\n- automatismos: runtimes, como MLX, y nodos de ComfyUI: versiones, actualizar, volver atrás, encender; actualización automática de motores, runtimes, nodos y modelos: todos o uno, fijar su versión o la beta; integrar solos los motores nuevos\n- ejecutar: ejecutar un clasificador u otro modelo sin motor propio y cuáles se pueden\n- mac: manejar otra app, como Notas: abrirla, ver, pulsar, escribir; acciones que esperan permiso\n- entrenar: entrenar un LoRA con imágenes, pausar, seguir; los ya hechos",
       "titles": {
         "es": "Buscar la herramienta adecuada",
         "en": "Find the right tool",
@@ -303,6 +311,7 @@
               "galeria",
               "texto",
               "buscar",
+              "internet",
               "personal",
               "documentos",
               "reparar",
@@ -1014,6 +1023,124 @@
       }
     },
     {
+      "id": "x_marcadores_traer",
+      "version": 1,
+      "description": "Trae y guarda en Brida todos los marcadores (bookmarks) que la persona tiene en X. Tarda; después los da x_guardados_ver.",
+      "titles": {
+        "es": "Traer tus marcadores de X",
+        "en": "Import your X bookmarks",
+        "zh-Hans": "导入你的 X 书签"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "ejecutada",
+              "pendiente_confirmacion",
+              "denegada",
+              "error"
+            ]
+          },
+          "datos": {
+            "type": "object",
+            "properties": {
+              "estado": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "estado"
+            ],
+            "additionalProperties": false
+          },
+          "motivo": {
+            "type": "string"
+          },
+          "varios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirmacion": {
+            "type": "object",
+            "properties": {
+              "firma": {
+                "type": "object",
+                "properties": {
+                  "accion": {
+                    "type": "string"
+                  },
+                  "huella": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "accion",
+                  "huella"
+                ],
+                "additionalProperties": false
+              },
+              "id": {
+                "type": "string"
+              },
+              "herramienta": {
+                "type": "string"
+              },
+              "huella": {
+                "type": "string"
+              },
+              "expira_ms": {
+                "type": "integer"
+              },
+              "impacto": {
+                "type": "string"
+              },
+              "nivel": {
+                "type": "string"
+              },
+              "objetivo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "herramienta",
+              "huella",
+              "expira_ms",
+              "impacto",
+              "nivel"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "estado"
+        ],
+        "additionalProperties": false
+      },
+      "errors": [
+        "entrada",
+        "ejecucion"
+      ],
+      "risk": "accion",
+      "progress": "segundo_plano",
+      "reversibility": "condicional",
+      "owner": "app.ui",
+      "area": "internet",
+      "audit": {
+        "tipo": "comando",
+        "comando": "x.traer-marcadores"
+      }
+    },
+    {
       "id": "ui_comando",
       "version": 1,
       "description": "Pone la vista de lista o de rejilla, cambia el tema de color o abre el buscador.",
@@ -1070,6 +1197,10 @@
               "pestana.motores.pruebasPesadas",
               "pestana.motores.runtimes",
               "pestana.motores.servidores",
+              "pestana.x.descubrir",
+              "pestana.x.enlaces",
+              "pestana.x.guardados",
+              "pestana.x.navegador",
               "ver.alternar-navegacion",
               "ver.buscar",
               "ver.lista",
@@ -1102,7 +1233,8 @@
               "ver.tema.sintonia",
               "ver.tema.tinta",
               "ver.tema.vidrio",
-              "ver.tema.violeta"
+              "ver.tema.violeta",
+              "x.traer-marcadores"
             ]
           }
         },
@@ -32203,7 +32335,7 @@
     {
       "id": "x_novedades",
       "version": 1,
-      "description": "Lo último que se ha publicado en X sobre modelos y motores, con su enlace. Solo si la persona pide X.",
+      "description": "Lo último publicado en X sobre modelos y motores, ya recogido. Solo si la persona pide X.",
       "titles": {
         "es": "Consultar las novedades de X",
         "en": "Check news from X",
@@ -32331,7 +32463,7 @@
       "progress": "inmediato",
       "reversibility": "si",
       "owner": "backend.novedades",
-      "area": "buscar",
+      "area": "internet",
       "orden_cli": [
         "modelos-control",
         "novedades-x",
@@ -32365,6 +32497,248 @@
       "foreign": true
     },
     {
+      "id": "x_leer",
+      "version": 1,
+      "description": "Busca en X qué se dice de algo, o lee un perfil, lo último de alguien o una conversación con sus respuestas. Lo que la persona guardó está en x_guardados_ver.",
+      "titles": {
+        "es": "Leer en X",
+        "en": "Read X",
+        "zh-Hans": "阅读 X 上的内容"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "que": {
+            "type": "string",
+            "enum": [
+              "buscar",
+              "perfil",
+              "publicaciones",
+              "hilo"
+            ],
+            "default": "buscar",
+            "description": "hilo: una conversación; publicaciones: lo último de alguien."
+          },
+          "valor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Qué buscar, usuario o enlace."
+          },
+          "destacadas": {
+            "type": "boolean",
+            "default": false,
+            "description": "Lo más visto, no lo último."
+          },
+          "cuantas": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "filtro": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Solo lo que contenga esto."
+          },
+          "desde": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "valor"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "ejecutada",
+              "pendiente_confirmacion",
+              "denegada",
+              "error"
+            ]
+          },
+          "datos": {
+            "type": "object",
+            "properties": {
+              "elementos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "total": {
+                "type": "integer"
+              },
+              "siguiente": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          },
+          "motivo": {
+            "type": "string"
+          },
+          "varios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirmacion": {
+            "type": "object",
+            "properties": {
+              "firma": {
+                "type": "object",
+                "properties": {
+                  "accion": {
+                    "type": "string"
+                  },
+                  "huella": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "accion",
+                  "huella"
+                ],
+                "additionalProperties": false
+              },
+              "id": {
+                "type": "string"
+              },
+              "herramienta": {
+                "type": "string"
+              },
+              "huella": {
+                "type": "string"
+              },
+              "expira_ms": {
+                "type": "integer"
+              },
+              "impacto": {
+                "type": "string"
+              },
+              "nivel": {
+                "type": "string"
+              },
+              "objetivo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "herramienta",
+              "huella",
+              "expira_ms",
+              "impacto",
+              "nivel"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "estado"
+        ],
+        "additionalProperties": false
+      },
+      "errors": [
+        "entrada",
+        "ejecucion"
+      ],
+      "risk": "lectura",
+      "progress": "inmediato",
+      "reversibility": "si",
+      "owner": "backend.lectura_x",
+      "area": "internet",
+      "orden_cli": [
+        "modelos-control",
+        "x-leer",
+        "--json-stdin"
+      ],
+      "execution": {
+        "args": [],
+        "stdin": {
+          "version_contrato": 1,
+          "accion": "{que}",
+          "valor": "{valor}",
+          "recientes": {
+            "arg": "destacadas",
+            "cases": {
+              "true": false,
+              "false": true
+            }
+          },
+          "limite": "{cuantas}"
+        },
+        "result": "vista",
+        "timeout_s": 130,
+        "view": {
+          "data": {
+            "nota": "mensaje",
+            "usuario": "perfil.usuario",
+            "nombre": "perfil.nombre",
+            "biografia": "perfil.biografia",
+            "seguidores": "perfil.seguidores",
+            "siguiendo": "perfil.siguiendo",
+            "lugar": "perfil.lugar",
+            "alta": "perfil.alta",
+            "web": "perfil.enlace"
+          },
+          "list": "publicaciones",
+          "fields": {
+            "autor": "autor",
+            "fecha": "fecha",
+            "texto": "texto",
+            "cita_a": "cita.usuario",
+            "texto_citado": "cita.texto",
+            "lleva_a": "enlaces",
+            "me_gusta": "me_gusta",
+            "reposts": "reposts",
+            "respuestas": "respuestas",
+            "vistas": "vistas",
+            "enlace": "enlace"
+          },
+          "clip": 600,
+          "foreign": true
+        },
+        "detached": false,
+        "prepare": null
+      },
+      "approval": {
+        "reason": "sale_del_mac",
+        "target": {
+          "es": "«{valor}»",
+          "en": "«{valor}»",
+          "zh-Hans": "«{valor}»"
+        },
+        "effect": {
+          "es": "Busca ese texto en X con tu cuenta. Te lo pregunta porque en esta conversación el Asistente ha leído algo tuyo.",
+          "en": "Searches X for that text with your account. You are asked because the Assistant has read something of yours in this conversation.",
+          "zh-Hans": "使用你的账号在 X 上搜索该文本。之所以询问你，是因为助手在本次对话中读取了你的内容。"
+        },
+        "unless": {
+          "que": [
+            "perfil",
+            "publicaciones",
+            "hilo"
+          ]
+        },
+        "labels": {},
+        "preview": null,
+        "after_private": true
+      },
+      "private": true,
+      "foreign": true
+    },
+    {
       "id": "x_guardados_ver",
       "version": 1,
       "description": "Las publicaciones que la persona guardó de X, con su resumen y su enlace. Las fechas son de cuando las guardó.",
@@ -32380,7 +32754,21 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "description": "Tema, palabra o autor."
+            "description": "Tema, autor, enlace o palabras, en cualquier orden."
+          },
+          "por_significado": {
+            "type": "boolean",
+            "default": false,
+            "description": "Por la idea de «texto», aunque la publicación use otras palabras."
+          },
+          "favorita": {
+            "type": "boolean",
+            "description": "Solo las favoritas, o solo las que no lo son."
+          },
+          "etiqueta": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
           },
           "dias": {
             "type": "integer",
@@ -32518,7 +32906,7 @@
       "progress": "inmediato",
       "reversibility": "si",
       "owner": "backend.guardados_x",
-      "area": "buscar",
+      "area": "internet",
       "orden_cli": [
         "modelos-control",
         "x-guardados",
@@ -32530,29 +32918,44 @@
         "stdin": {
           "version_contrato": 1,
           "texto": "{texto}",
+          "favorita": "{favorita}",
+          "etiqueta": "{etiqueta}",
           "dias": "{dias}",
           "desde": "{desde_dia}",
           "hasta": "{hasta_dia}",
-          "limite": 100
+          "por_significado": "{por_significado}",
+          "limite": {
+            "arg": "por_significado",
+            "cases": {
+              "true": 20,
+              "false": 100
+            }
+          }
         },
         "result": "vista",
-        "timeout_s": 30,
+        "timeout_s": 60,
         "view": {
           "data": {
             "guardados_en_total": "total",
-            "sin_resumir": "pendientes"
+            "sin_resumir": "pendientes",
+            "nota": "aviso"
           },
           "list": "guardados",
           "fields": {
             "autor": "autor",
             "guardado": "guardado",
             "tema": "tema",
+            "categorias": "categorias",
             "coleccion": "coleccion",
             "resumen": "resumen",
+            "favorita": "favorita",
+            "etiquetas": "etiquetas",
+            "apunte_de_la_persona": "nota",
             "texto": "texto",
             "nombra": "nombra.0.nombre",
             "enlace_de_lo_que_nombra": "nombra.0.enlace",
-            "enlace": "enlace"
+            "enlace": "enlace",
+            "parecido": "parecido"
           },
           "clip": 300,
           "foreign": true
@@ -32562,6 +32965,554 @@
       },
       "private": true,
       "foreign": true
+    },
+    {
+      "id": "x_descubrir_ver",
+      "version": 1,
+      "description": "Repositorios, modelos, artículos y noticias nuevos de lo que interesa a la persona, según lo que guarda de X.",
+      "titles": {
+        "es": "Consultar las novedades de lo que te interesa",
+        "en": "Check news on what interests you",
+        "zh-Hans": "查询你感兴趣内容的新动态"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filtro": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Solo lo que contenga esto."
+          },
+          "desde": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "ejecutada",
+              "pendiente_confirmacion",
+              "denegada",
+              "error"
+            ]
+          },
+          "datos": {
+            "type": "object",
+            "properties": {
+              "elementos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "total": {
+                "type": "integer"
+              },
+              "siguiente": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          },
+          "motivo": {
+            "type": "string"
+          },
+          "varios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirmacion": {
+            "type": "object",
+            "properties": {
+              "firma": {
+                "type": "object",
+                "properties": {
+                  "accion": {
+                    "type": "string"
+                  },
+                  "huella": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "accion",
+                  "huella"
+                ],
+                "additionalProperties": false
+              },
+              "id": {
+                "type": "string"
+              },
+              "herramienta": {
+                "type": "string"
+              },
+              "huella": {
+                "type": "string"
+              },
+              "expira_ms": {
+                "type": "integer"
+              },
+              "impacto": {
+                "type": "string"
+              },
+              "nivel": {
+                "type": "string"
+              },
+              "objetivo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "herramienta",
+              "huella",
+              "expira_ms",
+              "impacto",
+              "nivel"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "estado"
+        ],
+        "additionalProperties": false
+      },
+      "errors": [
+        "entrada",
+        "ejecucion"
+      ],
+      "risk": "lectura",
+      "progress": "inmediato",
+      "reversibility": "si",
+      "owner": "backend.descubrir_x",
+      "area": "internet",
+      "orden_cli": [
+        "modelos-control",
+        "x-descubrir",
+        "ver",
+        "--json-stdin"
+      ],
+      "execution": {
+        "args": [],
+        "stdin": {
+          "version_contrato": 1
+        },
+        "result": "vista",
+        "timeout_s": 30,
+        "view": {
+          "data": {
+            "encendido": "activo",
+            "buscado": "actualizado",
+            "sin_respuesta": "sin_respuesta"
+          },
+          "list": "hallazgos",
+          "fields": {
+            "que_es": "clase",
+            "titulo": "titulo",
+            "descripcion": "descripcion",
+            "interes": "interes",
+            "fecha": "fecha",
+            "enlace": "enlace",
+            "estrellas": "datos.estrellas",
+            "descargas": "datos.descargas",
+            "puntos": "datos.puntos",
+            "sin_ver": "nuevo",
+            "decision": "decision"
+          },
+          "clip": 280,
+          "foreign": true
+        },
+        "detached": false,
+        "prepare": null
+      },
+      "private": true,
+      "foreign": true
+    },
+    {
+      "id": "x_guardado_anotar",
+      "version": 1,
+      "description": "Marca como favoritas publicaciones guardadas de X, les pone etiquetas o les apunta una nota. Solo cambia lo que se da.",
+      "titles": {
+        "es": "Marcar y etiquetar lo guardado de X",
+        "en": "Mark and tag what you saved from X",
+        "zh-Hans": "标记和添加标签：从 X 保存的内容"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "enlaces": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "description": "Los de x_guardados_ver."
+          },
+          "favorita": {
+            "type": "boolean"
+          },
+          "etiquetas": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "description": "Todas las que quedan: sustituyen a las que hay."
+          },
+          "nota": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "Sustituye a la que hay; vacía, la quita."
+          }
+        },
+        "required": [
+          "enlaces"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "ejecutada",
+              "pendiente_confirmacion",
+              "denegada",
+              "error"
+            ]
+          },
+          "datos": {
+            "type": "object",
+            "properties": {
+              "elementos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "total": {
+                "type": "integer"
+              },
+              "siguiente": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          },
+          "motivo": {
+            "type": "string"
+          },
+          "varios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirmacion": {
+            "type": "object",
+            "properties": {
+              "firma": {
+                "type": "object",
+                "properties": {
+                  "accion": {
+                    "type": "string"
+                  },
+                  "huella": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "accion",
+                  "huella"
+                ],
+                "additionalProperties": false
+              },
+              "id": {
+                "type": "string"
+              },
+              "herramienta": {
+                "type": "string"
+              },
+              "huella": {
+                "type": "string"
+              },
+              "expira_ms": {
+                "type": "integer"
+              },
+              "impacto": {
+                "type": "string"
+              },
+              "nivel": {
+                "type": "string"
+              },
+              "objetivo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "herramienta",
+              "huella",
+              "expira_ms",
+              "impacto",
+              "nivel"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "estado"
+        ],
+        "additionalProperties": false
+      },
+      "errors": [
+        "entrada",
+        "ejecucion"
+      ],
+      "risk": "accion",
+      "progress": "inmediato",
+      "reversibility": "condicional",
+      "owner": "backend.guardados_x",
+      "area": "internet",
+      "orden_cli": [
+        "modelos-control",
+        "x-guardados",
+        "anotar"
+      ],
+      "execution": {
+        "args": [
+          "--json-stdin"
+        ],
+        "stdin": {
+          "version_contrato": 1,
+          "enlaces": "{enlaces}",
+          "favorita": "{favorita}",
+          "etiquetas": "{etiquetas}",
+          "nota": "{nota}"
+        },
+        "result": "vista",
+        "timeout_s": 30,
+        "view": {
+          "data": {
+            "cambiadas": "cambiadas"
+          },
+          "list": "publicaciones",
+          "fields": {
+            "enlace": "enlace",
+            "favorita": "favorita",
+            "etiquetas": "etiquetas",
+            "etiquetas_antes": "antes.etiquetas",
+            "nota_antes": "antes.nota"
+          },
+          "clip": 4000,
+          "foreign": true
+        },
+        "detached": false,
+        "prepare": null
+      },
+      "audit": {
+        "tipo": "x_guardado_anotar"
+      },
+      "private": true,
+      "foreign": true
+    },
+    {
+      "id": "x_categoria_guardar",
+      "version": 1,
+      "description": "Crea una categoría de lo guardado de X, que se llena sola con lo que cumpla una pista, o añade a la que hay.",
+      "titles": {
+        "es": "Ordenar lo guardado de X",
+        "en": "Organize what you saved from X",
+        "zh-Hans": "整理从 X 保存的内容"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "pistas": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "description": "Palabra, enlace, @autor o «blood + anomaly» (las dos)."
+          },
+          "enlaces": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "description": "Publicaciones que van en ella."
+          }
+        },
+        "required": [
+          "nombre"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "ejecutada",
+              "pendiente_confirmacion",
+              "denegada",
+              "error"
+            ]
+          },
+          "datos": {
+            "type": "object",
+            "properties": {
+              "elementos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "total": {
+                "type": "integer"
+              },
+              "siguiente": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          },
+          "motivo": {
+            "type": "string"
+          },
+          "varios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirmacion": {
+            "type": "object",
+            "properties": {
+              "firma": {
+                "type": "object",
+                "properties": {
+                  "accion": {
+                    "type": "string"
+                  },
+                  "huella": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "accion",
+                  "huella"
+                ],
+                "additionalProperties": false
+              },
+              "id": {
+                "type": "string"
+              },
+              "herramienta": {
+                "type": "string"
+              },
+              "huella": {
+                "type": "string"
+              },
+              "expira_ms": {
+                "type": "integer"
+              },
+              "impacto": {
+                "type": "string"
+              },
+              "nivel": {
+                "type": "string"
+              },
+              "objetivo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "herramienta",
+              "huella",
+              "expira_ms",
+              "impacto",
+              "nivel"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "estado"
+        ],
+        "additionalProperties": false
+      },
+      "errors": [
+        "entrada",
+        "ejecucion"
+      ],
+      "risk": "accion",
+      "progress": "inmediato",
+      "reversibility": "condicional",
+      "owner": "backend.guardados_x",
+      "area": "internet",
+      "orden_cli": [
+        "modelos-control",
+        "x-guardados",
+        "categoria"
+      ],
+      "execution": {
+        "args": [
+          "--json-stdin"
+        ],
+        "stdin": {
+          "version_contrato": 1,
+          "nombre": "{nombre}",
+          "pistas": "{pistas}",
+          "enlaces": "{enlaces}"
+        },
+        "result": "vista",
+        "timeout_s": 30,
+        "view": {
+          "data": {
+            "categoria": "categoria",
+            "pistas": "pistas",
+            "publicaciones": "coincidencias",
+            "nueva": "nueva"
+          },
+          "list": null,
+          "fields": {}
+        },
+        "detached": false,
+        "prepare": null
+      },
+      "audit": {
+        "tipo": "x_categoria_guardar"
+      }
     },
     {
       "id": "internet_buscar",
@@ -32692,7 +33643,7 @@
       "progress": "inmediato",
       "reversibility": "si",
       "owner": "backend.busqueda_web",
-      "area": "buscar",
+      "area": "internet",
       "orden_cli": [
         "modelos-control",
         "busqueda-web"
@@ -32727,13 +33678,14 @@
           ],
           "stdin": {
             "version_contrato": 1,
-            "operacion": "estado"
+            "operacion": "estado",
+            "consulta": "{texto}"
           },
           "timeout_s": 30,
           "view": {
             "data": {
               "impedimento": "impedimento",
-              "buscador": "proveedor.nombre"
+              "buscadores": "buscadores"
             },
             "list": null,
             "fields": {}
@@ -32751,9 +33703,9 @@
           "zh-Hans": "«{texto}»"
         },
         "effect": {
-          "es": "Envía ese texto, y nada más, a {previa.buscador} para buscarlo en Internet.",
-          "en": "Sends that text, and nothing else, to {previa.buscador} to search the web.",
-          "zh-Hans": "仅将该文本发送给 {previa.buscador} 以搜索网络。"
+          "es": "Envía ese texto, y nada más, para buscarlo en Internet. Puede llegar a {previa.buscadores}. Si cuentan poco, abre las primeras páginas encontradas.",
+          "en": "Sends that text, and nothing else, to search the web. It may reach {previa.buscadores}. If they say little, it opens the first pages found.",
+          "zh-Hans": "仅发送该文本以搜索网络，可能发送到 {previa.buscadores}。如果返回的内容太少，会打开排在最前面的网页。"
         },
         "unless": {},
         "labels": {},
@@ -32761,6 +33713,219 @@
       },
       "audit": {
         "tipo": "internet_buscar"
+      },
+      "foreign": true
+    },
+    {
+      "id": "internet_leer",
+      "version": 1,
+      "description": "Lee la página web de una dirección: qué pone y sus enlaces.",
+      "titles": {
+        "es": "Leer una página web",
+        "en": "Read a web page",
+        "zh-Hans": "阅读网页"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "direccion": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1000,
+            "pattern": "^https?://[^ ]+$"
+          },
+          "busca": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "desde": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "direccion"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "ejecutada",
+              "pendiente_confirmacion",
+              "denegada",
+              "error"
+            ]
+          },
+          "datos": {
+            "type": "object",
+            "properties": {
+              "elementos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "total": {
+                "type": "integer"
+              },
+              "siguiente": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          },
+          "motivo": {
+            "type": "string"
+          },
+          "varios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirmacion": {
+            "type": "object",
+            "properties": {
+              "firma": {
+                "type": "object",
+                "properties": {
+                  "accion": {
+                    "type": "string"
+                  },
+                  "huella": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "accion",
+                  "huella"
+                ],
+                "additionalProperties": false
+              },
+              "id": {
+                "type": "string"
+              },
+              "herramienta": {
+                "type": "string"
+              },
+              "huella": {
+                "type": "string"
+              },
+              "expira_ms": {
+                "type": "integer"
+              },
+              "impacto": {
+                "type": "string"
+              },
+              "nivel": {
+                "type": "string"
+              },
+              "objetivo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "herramienta",
+              "huella",
+              "expira_ms",
+              "impacto",
+              "nivel"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "estado"
+        ],
+        "additionalProperties": false
+      },
+      "errors": [
+        "entrada",
+        "ejecucion"
+      ],
+      "risk": "accion",
+      "progress": "inmediato",
+      "reversibility": "si",
+      "owner": "backend.busqueda_web",
+      "area": "internet",
+      "orden_cli": [
+        "modelos-control",
+        "busqueda-web"
+      ],
+      "execution": {
+        "args": [
+          "--json-stdin"
+        ],
+        "stdin": {
+          "version_contrato": 1,
+          "operacion": "leer",
+          "direccion": "{direccion}",
+          "busca": "{busca}",
+          "con_permiso": "{preparado.sale_a}"
+        },
+        "result": "vista",
+        "timeout_s": 30,
+        "view": {
+          "data": {
+            "titulo": "titulo",
+            "direccion": "direccion",
+            "caracteres": "caracteres"
+          },
+          "list": null,
+          "fields": {},
+          "text": "texto",
+          "foreign": true
+        },
+        "detached": false,
+        "prepare": {
+          "args": [
+            "--json-stdin"
+          ],
+          "stdin": {
+            "version_contrato": 1,
+            "operacion": "comprobar",
+            "direccion": "{direccion}"
+          },
+          "timeout_s": 30,
+          "view": {
+            "data": {
+              "impedimento": "impedimento",
+              "sale_a": "sale_a"
+            },
+            "list": null,
+            "fields": {}
+          },
+          "fingerprint": null,
+          "action": null,
+          "item": null
+        }
+      },
+      "approval": {
+        "reason": "sale_del_mac",
+        "target": {
+          "es": "«{direccion}»",
+          "en": "«{direccion}»",
+          "zh-Hans": "«{direccion}»"
+        },
+        "effect": {
+          "es": "Abre esa dirección desde este Mac, sin intermediarios, y lee su texto. {previa.sale_a} verá la dirección IP de tu conexión.",
+          "en": "Opens that address from this Mac, with no go-between, and reads its text. {previa.sale_a} will see your connection’s IP address.",
+          "zh-Hans": "从这台 Mac 直接打开该地址并读取其文本。{previa.sale_a} 会看到你连接的 IP 地址。"
+        },
+        "unless": {},
+        "labels": {},
+        "preview": null,
+        "only_with": "sale_a"
+      },
+      "audit": {
+        "tipo": "internet_leer"
       },
       "foreign": true
     },
@@ -50513,6 +51678,12 @@
         "conectar",
         "instancias"
       ],
+      "x": [
+        "descubrir",
+        "enlaces",
+        "guardados",
+        "navegador"
+      ],
       "motores": [
         "benchmark_3d",
         "benchmark_audio_voz",
@@ -50563,6 +51734,7 @@
       "ver.tema.cartucho": "Aplica el tema Cartucho",
       "ver.tema.azulejo": "Aplica el tema Azulejo",
       "ver.tema.papiroflexia": "Aplica el tema Papiroflexia",
+      "x.traer-marcadores": "Trae a Brida los marcadores de X",
       "ver.seccion.inicio": "Abre la sección Inicio",
       "ver.seccion.inventario": "Abre la sección Inventario",
       "ver.seccion.recomendados": "Abre la sección Recomendados",
@@ -50598,6 +51770,10 @@
       "pestana.asistente.vision": "Abre la pestaña vision de Asistente",
       "pestana.harnesses.conectar": "Abre la pestaña conectar de Programas",
       "pestana.harnesses.instancias": "Abre la pestaña instancias de Programas",
+      "pestana.x.descubrir": "Abre la pestaña descubrir de X",
+      "pestana.x.enlaces": "Abre la pestaña enlaces de X",
+      "pestana.x.guardados": "Abre la pestaña guardados de X",
+      "pestana.x.navegador": "Abre la pestaña navegador de X",
       "pestana.motores.benchmark_3d": "Abre la pestaña benchmark_3d de Motores",
       "pestana.motores.benchmark_audio_voz": "Abre la pestaña benchmark_audio_voz de Motores",
       "pestana.motores.benchmark_decision": "Abre la pestaña benchmark_decision de Motores",

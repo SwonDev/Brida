@@ -1,9 +1,9 @@
 //
 //  VistaXGuardados.swift — lo guardado de X por temas o por colecciones
 //
-//  Cada fila enseña la imagen de la publicación, qué cuenta, qué nombra y de dónde salió. Abre su ficha
-//  debajo (clic o Intro); las flechas recorren la lista en el orden en que se ve y Escape cierra la ficha
-//  devolviendo el foco a su fila, con el mismo mecanismo de teclado que Descargas.
+//  Cada fila dice quién, cuándo, qué cuenta y qué nombra; si hay imagen, va al final. Abre su ficha debajo (clic o Intro);
+//  las flechas recorren la lista en el orden en que se ve y Escape cierra la ficha y devuelve el foco a su fila. Con la
+//  casilla, ⌘ clic, ⇧ clic, espacio o ⇧ y las flechas se marcan varias. Quitar no pregunta: se recupera desde el aviso o con ⌘Z.
 //
 
 import GestorModelosCore
@@ -11,20 +11,29 @@ import SwiftUI
 
 /// Medidas de la lista. Las filas y el esqueleto de carga (`EsqueletosBrida`) usan las mismas para no saltar.
 enum MedidasListaX {
-    /// Ancho máximo: el texto se lee como línea y «Quitar» queda cerca.
-    static let ancho: CGFloat = 1100
+    static let ancho: CGFloat = 860
+    /// Hasta aquí se lee como una línea.
+    static let texto: CGFloat = 640
     static let miniatura = CGSize(width: 96, height: 64)
-    static let lateral: CGFloat = 80
+    /// La casilla o el punto de lo que falta por leer.
+    static let margen: CGFloat = 16
+    /// El corazón y el menú de cada fila.
+    static let lateral: CGFloat = 60
+    static let altoAcciones: CGFloat = 28
 }
 
 struct VistaXGuardados: View {
     let modelo: ModeloX
     let analizador: AnalizadorGuardadosX
-    /// Lleva al navegador de X para empezar a guardar.
-    let alAbrirNavegador: () -> Void
+    let alTraerMarcadores: () -> Void
+    var alPreguntar: () -> Void = {}
+    var alEditarCategoria: (UUID) -> Void = { _ in }
+    var alOrganizar: () -> Void = {}
+    var alEtiquetar: (Set<UUID>) -> Void = { _ in }
+    var trayendo = false
 
-    /// Publicación cuyo «Quitar» espera confirmación. Una sola para toda la lista.
-    @State private var pendienteQuitar: ElementoX?
+    /// Desde dónde se extiende la selección con ⇧.
+    @State private var ancla: UUID?
     /// Foco de teclado de la lista: el id de la fila enfocada (mismo patrón que Descargas).
     @FocusState private var focoFila: String?
     /// Última fila a la que el foco se ordenó; las flechas parten de ella en listas perezosas.
@@ -43,15 +52,17 @@ struct VistaXGuardados: View {
             .centrado()
         case .vacio:
             EstadoSinDatos(
-                titulo: TextosZona02d.t("x.guardados.vacio-titulo"),
-                causa: TextosZona02d.t("x.guardados.vacio-causa"),
+                titulo: trayendo ? TextosZona02e.t("x.guardados.trayendo-titulo") : TextosZona02d.t("x.guardados.vacio-titulo"),
+                causa: trayendo ? TextosZona02e.t("x.guardados.trayendo-causa") : TextosZona02d.t("x.guardados.vacio-causa"),
                 esError: false,
-                accion: TextosZona02d.t("x.guardados.abrir-navegador"),
-                refrescar: alAbrirNavegador
+                accion: trayendo ? nil : TextosZona02e.t("x.marcadores.traer"),
+                refrescar: trayendo ? nil : alTraerMarcadores
             )
             .centrado()
         case .listo:
-            if modelo.filtrados.isEmpty {
+            if modelo.filtrados.isEmpty, modelo.buscandoParecidas {
+                InsigniaBrida(TextosZona02e.t("x.buscar.buscando"), tono: .trabajando).frame(maxWidth: .infinity, minHeight: 200)
+            } else if modelo.filtrados.isEmpty {
                 EstadoSinDatos(
                     titulo: TextosZona02d.t("x.guardados.sin-coincidencias-titulo"),
                     causa: TextosZona02d.t("x.guardados.sin-coincidencias-causa"),
@@ -78,17 +89,17 @@ struct VistaXGuardados: View {
     }
 
     private var lista: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        let primero = modelo.grupos.first?.id
+        return VStack(alignment: .leading, spacing: 0) {
             avisoPendientes
             FilasRecicladas(modelo.grupos.flatMap { [.grupo($0)] + $0.elementos.map(Renglon.publicacion) },
-                            id: \.id, altoEstimado: 75) { renglon, _ in
+                            id: \.id, altoEstimado: 104) { renglon, _ in
                 switch renglon {
                 case let .grupo(grupo):
-                    cabecera(grupo)
+                    cabecera(grupo, primera: grupo.id == primero)
                 case let .publicacion(elemento):
                     VStack(alignment: .leading, spacing: 0) {
                         fila(elemento)
-                        if pendienteQuitar?.id == elemento.id { confirmacionQuitar(elemento) }
                         if modelo.seleccionado == elemento.id { ficha(elemento).id(elemento.id) }
                         ReglaBrida()
                     }
@@ -99,6 +110,8 @@ struct VistaXGuardados: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lista-guardados-x")
         .focusSection()
+        .onDeleteCommand { quitar(modelo.seleccion.isEmpty ? focoFila.flatMap(UUID.init(uuidString:)).map { [$0] } ?? [] : modelo.seleccion) }
+        .onCommand(#selector(NSResponder.selectAll(_:))) { modelo.seleccion = Set(modelo.filtrados.map(\.id)) }
         // Los escenarios de captura se aplican cuando la lista ya tiene sus elementos
         // (la carga y la semilla terminan antes de que la lista aparezca).
         .task(id: modelo.elementos.count) {
@@ -116,30 +129,48 @@ struct VistaXGuardados: View {
         }
     }
 
-    private func cabecera(_ grupo: ModeloX.Grupo) -> some View {
+    private func cabecera(_ grupo: ModeloX.Grupo, primera: Bool) -> some View {
         VStack(alignment: .leading, spacing: Estilo.espacioControl) {
             HStack(alignment: .firstTextBaseline, spacing: Estilo.espacioControl) {
                 Text(grupo.titulo).font(Estilo.encabezado).foregroundStyle(Estilo.texto)
+                    .accessibilityAddTraits(.isHeader)
                 Text(FormatoNumeros.entero(grupo.elementos.count))
                     .font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario).monospacedDigit()
+                if grupo.id == ModeloX.grupoSinCategoria, grupo.elementos.count >= 3 {
+                    Spacer(minLength: Estilo.espacioControl)
+                    Button(TextosZona02e.t("x.organizar"), action: alOrganizar)
+                        .buttonStyle(.bridaSecundario)
+                        .tooltipBrida(TextosZona02e.t("x.organizar.ayuda"))
+                }
+                if let categoria = grupo.categoria {
+                    Spacer(minLength: Estilo.espacioControl)
+                    MenuAccionesBrida(TextosZona02e.t("x.categoria.acciones", grupo.titulo), acciones: [
+                        AccionMenuBrida(titulo: TextosZona02e.t("x.categoria.editar")) { alEditarCategoria(categoria) },
+                        AccionMenuBrida(titulo: TextosZona02e.t("x.seleccionar-todas")) { modelo.seleccion.formUnion(grupo.elementos.map(\.id)) },
+                    ], estiloIconoFila: true, iconoSiempreVisible: true, alinearMenuDerecha: true, icono: .masAcciones)
+                }
             }
+            .accessibilityElement(children: .contain)
+            .padding(.horizontal, Estilo.espacioControl)
             ReglaBrida()
         }
-        .padding(.top, Estilo.espacioSeccion)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
+        .padding(.top, primera ? 0 : Estilo.espacioSeccion)
     }
 
-    /// Por qué hay publicaciones sin leer, dicho una vez para todas.
+    /// Cómo va la lectura y, si se ha parado, por qué: dicho una vez para todas.
     @ViewBuilder
     private var avisoPendientes: some View {
-        if modelo.pendientes > 0, let espera = analizador.espera {
+        if modelo.pendientes > 0, let texto = Self.situacion(analizador, pendientes: modelo.pendientes, total: modelo.elementos.count) {
             HStack(alignment: .firstTextBaseline, spacing: Estilo.espacioGrupo) {
-                Text(Self.aviso(espera, pendientes: modelo.pendientes))
-                    .font(Estilo.descripcion).foregroundStyle(Estilo.textoCuerpo)
+                Text(texto)
+                    .font(Estilo.descripcion).foregroundStyle(Estilo.textoCuerpo).monospacedDigit()
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
-                if espera != .ocupado {
+                if analizador.enPausa {
+                    Button(TextosZona02e.t("x.lectura.seguir")) { analizador.enPausa = false }.buttonStyle(.bridaSecundario)
+                } else if analizador.espera == nil {
+                    Button(TextosZona02e.t("x.lectura.pausar")) { analizador.enPausa = true }.buttonStyle(.bridaSecundario)
+                } else if analizador.espera != .ocupado {
                     Button(TextosZona02e.t("x.pendientes.elegir-modelo")) {
                         if let inventario = Seccion.todasPorId["inventario"] { secciones.seleccionar(inventario) }
                     }
@@ -148,6 +179,13 @@ struct VistaXGuardados: View {
             }
             .bandaBrida(margen: 0)
         }
+    }
+
+    private static func situacion(_ analizador: AnalizadorGuardadosX, pendientes: Int, total: Int) -> String? {
+        if analizador.enPausa { return TextosZona02e.t("x.lectura.en-pausa", FormatoNumeros.entero(pendientes)) }
+        if let espera = analizador.espera { return aviso(espera, pendientes: pendientes) }
+        guard analizador.leyendo else { return nil }
+        return TextosZona02e.t("x.lectura.van", FormatoNumeros.entero(total - pendientes), FormatoNumeros.entero(total))
     }
 
     private static func aviso(_ espera: AnalizadorGuardadosX.Espera, pendientes: Int) -> String {
@@ -161,68 +199,80 @@ struct VistaXGuardados: View {
 
     // MARK: - Fila
 
-    /// La fila es un botón (como en Descargas): una parada de Tab, con el aro, las flechas y Return/Escape de
-    /// `NavegacionTecladoFilas`. «Quitar» va en una capa fuera de la etiqueta: ningún botón queda dentro de otro.
     private func fila(_ elemento: ElementoX) -> some View {
-        Button {
-            alternar(elemento)
-        } label: {
-            HStack(alignment: .top, spacing: Estilo.espacioTarjeta) {
-                miniatura(elemento)
-                VStack(alignment: .leading, spacing: Estilo.espacioMicro) {
-                    Text(Self.titular(elemento))
-                        .font(Estilo.cuerpo).foregroundStyle(Estilo.texto).lineLimit(2)
-                        .multilineTextAlignment(.leading)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    if let nombradas = Self.nombradas(elemento) {
-                        Text(nombradas).font(Estilo.procedencia).foregroundStyle(Estilo.textoCuerpo)
-                            .lineLimit(1).truncationMode(.tail)
-                    }
-                    Text(Self.procedencia(elemento))
-                        .font(Estilo.procedencia).foregroundStyle(Estilo.textoSecundario).lineLimit(1)
-                    if let insignia = PresentacionMarcadorX.insigniaEnLista(elemento, analizando: analizador.analizando) {
-                        InsigniaBrida(insignia.texto, tono: insignia.tono)
-                    }
-                }
-                // «Quitar» vive en la capa de la fila, fuera de esta etiqueta.
-                Color.clear.frame(width: MedidasListaX.lateral, height: Estilo.altoControl)
-            }
-            .padding(.vertical, Estilo.espacioGrupo)
-            .padding(.horizontal, Estilo.espacioControl)
-            .fondoDeFila(modelo.seleccionado == elemento.id)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .modifier(FocoBotonFilaBrida(foco: $focoFila, fila: elemento.id.uuidString,
-                                     abrir: { abrir(elemento) }, volver: cerrarFicha, mover: moverFoco))
-        .overlay(alignment: .topTrailing) {
-            EnDosTiempos {
-                Button(TextosZona02d.t("comun.quitar")) { pendienteQuitar = elemento }
-                    .buttonStyle(.bridaSecundario)
-                    .accessibilityLabel(ModeloX.frase("quitar-accesible", autor: elemento.raiz.usuario) {
-                        TextosZona02d.t("x.guardados.quitar-accesible", $0)
-                    })
-            }
-                .padding(.trailing, Estilo.espacioControl)
-                .padding(.top, Estilo.espacioGrupo)
-        }
-        .anilloFocoFilaBrida(id: elemento.id.uuidString, foco: $focoFila)
-        .accessibilityIdentifier("fila-guardado-x")
-        .accessibilityLabel(etiquetaFila(elemento))
-        .accessibilityAddTraits(modelo.seleccionado == elemento.id ? [.isSelected] : [])
-        .accessibilityActions {
-            Button(TextosBrida.texto("x.guardados.ver-ficha", respaldo: "Ver ficha"), action: { abrir(elemento) })
-        }
+        FilaGuardadoX(
+            elemento: elemento, marcada: modelo.seleccion.contains(elemento.id), marcando: !modelo.seleccion.isEmpty,
+            abierta: modelo.seleccionado == elemento.id, analizando: analizador.analizando == elemento.id, foco: $focoFila,
+            acciones: { acciones(elemento) }, alPulsar: { pulsar(elemento) }, alAbrir: { abrir(elemento) },
+            alMarcar: { marcar(elemento) },
+            alDestacar: { destacar([elemento.id], elemento.marcador?.favorita != true) },
+            alVolver: volver, alMover: moverFoco, alExtender: { extender(elemento, $0) })
     }
 
-    /// Solo si la publicación trae imagen: un hueco vacío no dice nada.
-    @ViewBuilder
-    private func miniatura(_ elemento: ElementoX) -> some View {
-        if let url = elemento.miniatura {
-            ImagenCivitai(url: url, descripcion: TextosZona02e.t("x.miniatura"), compacta: true, seccion: "x")
-                .id(url)
-                .frame(width: MedidasListaX.miniatura.width, height: MedidasListaX.miniatura.height)
-                .accessibilityHidden(true)
+    /// Lo que se puede hacer con una; si está entre las marcadas, con todas ellas.
+    private func acciones(_ elemento: ElementoX) -> [AccionMenuBrida] {
+        let ids = modelo.elegidas(con: elemento.id)
+        var acciones: [AccionMenuBrida] = []
+        if ids.count == 1 {
+            acciones = [
+                AccionMenuBrida(titulo: TextosBrida.texto("x.ficha.abrir-en-x", respaldo: "Abrir en X")) {
+                    if let url = URL(string: elemento.raiz.urlCanonica) { modelo.abrirEnlace(url) }
+                },
+                AccionMenuBrida(titulo: TextosZona02e.t("x.chat.preguntar")) { abrir(elemento); alPreguntar() },
+                AccionMenuBrida(titulo: TextosZona02e.t("x.seleccionar")) { modelo.seleccion.insert(elemento.id); ancla = elemento.id },
+            ]
+        }
+        let destacadas = modelo.elementos.filter { ids.contains($0.id) }.allSatisfy { $0.marcador?.favorita == true }
+        acciones += [
+            AccionMenuBrida(titulo: TextosZona02e.t(destacadas ? "x.favorita.quitar" : "x.favorita.poner")) { destacar(ids, !destacadas) },
+            AccionMenuBrida(titulo: TextosZona02e.t("x.etiquetas.menu")) { alEtiquetar(ids) },
+            AccionMenuBrida(titulo: TextosZona02e.t("x.enlaces.copiar")) { modelo.copiarEnlaces(de: ids) },
+        ]
+        for (indice, categoria) in modelo.categorias.enumerated() {
+            let dentro = ids.allSatisfy { modelo.categoriasDe[$0]?.contains(categoria.id) == true }
+            acciones.append(AccionMenuBrida(titulo: categoria.titulo, marcada: dentro, abreGrupo: indice == 0) {
+                Task { await modelo.poner(ids, en: categoria.id, !dentro).map(modelo.avisar) }
+            })
+        }
+        acciones.append(AccionMenuBrida(titulo: TextosZona02d.t("comun.quitar"), destructiva: true, abreGrupo: true) { quitar(ids) })
+        return acciones
+    }
+
+    private func destacar(_ ids: Set<UUID>, _ favorita: Bool) {
+        Task { await modelo.destacar(ids, favorita).map(modelo.avisar) }
+    }
+
+    /// La casilla y la barra espaciadora.
+    private func marcar(_ elemento: ElementoX) {
+        if modelo.seleccion.isEmpty { modelo.cerrarFicha() }
+        modelo.seleccion.formSymmetricDifference([elemento.id])
+        ancla = elemento.id
+    }
+
+    /// ⇧ y una flecha: el tramo crece o mengua hasta la siguiente.
+    private func extender(_ elemento: ElementoX, _ paso: Int) {
+        let ids = modelo.filtrados.map(\.id)
+        guard let aqui = ids.firstIndex(of: elemento.id), ids.indices.contains(aqui + paso) else { return }
+        let desde = modelo.seleccion.isEmpty ? elemento.id : ancla ?? elemento.id
+        modelo.cerrarFicha()
+        ancla = desde
+        modelo.seleccion = Self.tramo(ids, desde: desde, hasta: ids[aqui + paso])
+        filaActiva = ids[aqui + paso].uuidString
+        focoFila = filaActiva
+        desplazadorFoco?.desplazar(ids[aqui + paso].uuidString, a: nil)
+    }
+
+    private func quitar(_ ids: Set<UUID>) {
+        guard !ids.isEmpty else { return }
+        // El foco pasa a la siguiente que se queda.
+        let lista = modelo.filtrados.map(\.id)
+        if let ultima = lista.lastIndex(where: ids.contains) {
+            let vecina = lista[ultima...].first { !ids.contains($0) } ?? lista[..<ultima].last { !ids.contains($0) }
+            filaActiva = vecina?.uuidString
+        }
+        Task {
+            await modelo.quitar(ids)
+            focoFila = filaActiva
         }
     }
 
@@ -238,16 +288,18 @@ struct VistaXGuardados: View {
         return nombres.isEmpty ? nil : nombres.joined(separator: " · ")
     }
 
+    /// Quién y cuándo lo publicó; si no se sabe cuándo, cuándo se guardó.
     static func procedencia(_ elemento: ElementoX) -> String {
-        var partes = [ModeloX.autor(elemento.raiz.usuario), FormatoNumeros.fecha(elemento.procedencia.capturadaEn),
-                      PresentacionMarcadorX.etiquetaOrigen(elemento.procedencia.origen)]
+        var partes = [ModeloX.autor(elemento.raiz.usuario)]
+        partes.append(elemento.raiz.fecha.map { FormatoNumeros.fecha($0) }
+            ?? TextosBrida.texto("x.ficha.guardado-el", respaldo: "Guardado el %@", causa: FormatoNumeros.fecha(elemento.procedencia.capturadaEn)))
         if !elemento.respuestas.isEmpty {
             partes.append(FormatoNumeros.plural(1 + elemento.respuestas.count, TextosZona02e.t("x.mensaje-uno"), TextosZona02e.t("x.mensaje-otros")))
         }
         return partes.joined(separator: " · ")
     }
 
-    private func etiquetaFila(_ elemento: ElementoX) -> String {
+    static func etiquetaFila(_ elemento: ElementoX) -> String {
         let guardada = FormatoNumeros.fecha(elemento.procedencia.capturadaEn)
         let estado = PresentacionMarcadorX.insignia(elemento).texto
         let quien = URLCanonicaX.esSinUsuario(elemento.raiz.usuario)
@@ -255,18 +307,45 @@ struct VistaXGuardados: View {
             : TextosBrida.texto("x.guardados.etiqueta-fila",
                                 respaldo: "Publicación de @%@, guardada el %@. Estado: %@. Intro abre la ficha.",
                                 argumentos: [elemento.raiz.usuario, guardada, estado])
-        return "\(Self.titular(elemento)). \(quien)"
+        let destacada = elemento.marcador?.favorita == true ? [TextosZona02e.t("x.favorita")] : []
+        return ([titular(elemento), quien] + destacada).joined(separator: ". ")
     }
 
     // MARK: - Ficha y foco
 
     private func ficha(_ elemento: ElementoX) -> some View {
-        VistaFichaMarcadorX(elemento: elemento, modelo: modelo, analizador: analizador, alCerrar: cerrarFicha)
+        VistaFichaMarcadorX(elemento: elemento, modelo: modelo, analizador: analizador, alPreguntar: alPreguntar, alEtiquetar: { alEtiquetar([elemento.id]) }, alCerrar: cerrarFicha)
     }
 
     private func abrir(_ elemento: ElementoX) {
         modelo.seleccionar(elemento.id)
         filaActiva = elemento.id.uuidString
+    }
+
+    /// Con ⌘ se marca o se desmarca; con ⇧, todo lo que haya desde la última; sin nada, se abre.
+    private func pulsar(_ elemento: ElementoX) {
+        let teclas = NSApp?.currentEvent?.modifierFlags.intersection([.command, .shift]) ?? []
+        if teclas.contains(.shift), let desde = ancla ?? modelo.seleccionado {
+            modelo.seleccion.formUnion(Self.tramo(modelo.filtrados.map(\.id), desde: desde, hasta: elemento.id))
+        } else if teclas.contains(.command) || !modelo.seleccion.isEmpty {
+            // Con una ficha abierta, la primera marcada es la suya, como en Finder.
+            if modelo.seleccion.isEmpty, let abierta = modelo.cerrarFicha(), abierta != elemento.id { modelo.seleccion = [abierta] }
+            modelo.seleccion.formSymmetricDifference([elemento.id])
+            ancla = elemento.id
+        } else {
+            ancla = elemento.id
+            alternar(elemento)
+        }
+    }
+
+    static func tramo(_ ids: [UUID], desde: UUID, hasta: UUID) -> Set<UUID> {
+        guard let una = ids.firstIndex(of: desde), let otra = ids.firstIndex(of: hasta) else { return [hasta] }
+        return Set(ids[min(una, otra)...max(una, otra)])
+    }
+
+    /// Escape: primero suelta las marcadas; si no hay, cierra la ficha.
+    private func volver() {
+        if modelo.seleccion.isEmpty { cerrarFicha() } else { modelo.seleccion = [] }
     }
 
     private func alternar(_ elemento: ElementoX) {
@@ -293,40 +372,19 @@ struct VistaXGuardados: View {
                                           activa: &filaActiva, desplazador: desplazadorFoco)
     }
 
-    /// Confirmación en línea bajo la fila: Brida no usa superposiciones nativas (DESIGN.md).
-    private func confirmacionQuitar(_ elemento: ElementoX) -> some View {
-        VStack(alignment: .leading, spacing: Estilo.espacioMicro) {
-            Text(ModeloX.frase("confirmar-quitar", autor: elemento.raiz.usuario) {
-                TextosZona02d.t("x.guardados.confirmar-quitar", $0)
-            })
-                .font(Estilo.ayuda).foregroundStyle(Estilo.textoCuerpo)
-            HStack(spacing: Estilo.espacioControl) {
-                Button(TextosZona02d.t("comun.quitar")) {
-                    pendienteQuitar = nil
-                    Task { await modelo.quitar(elemento) }
-                }
-                .buttonStyle(EstiloBotonBrida(tipo: .destructivo))
-                Button(TextosZona02d.t("comun.cancelar")) { pendienteQuitar = nil }
-                    .buttonStyle(.bridaSecundario)
-            }
-        }
-        .padding(.vertical, Estilo.espacioMicro)
-        .padding(.horizontal, Estilo.espacioControl)
-    }
-
     // MARK: - Capturas
 
-    /// Solo capturas (`--ficha-x`, `--quitar-x`): abren la ficha o la confirmación de
-    /// «Quitar» del elemento pedido sin simular clics. La app normal nunca lee esto.
+    /// Solo capturas (`--ficha-x`, `--marcar-x`): abren la ficha o marcan el elemento pedido sin simular clics. La app
+    /// normal nunca lee esto.
     private func aplicarEscenariosCaptura() {
         guard ArgumentosCaptura.esCaptura else { return }
         if let pedido = ArgumentosCaptura.fichaMarcadorX(), let id = UUID(uuidString: pedido),
            modelo.elementos.contains(where: { $0.id == id }) {
             modelo.seleccionar(id)
         }
-        if let pedido = ArgumentosCaptura.confirmarQuitarX(), let id = UUID(uuidString: pedido),
-           let elemento = modelo.elementos.first(where: { $0.id == id }) {
-            pendienteQuitar = elemento
+        if let pedido = ArgumentosCaptura.marcarX(), let id = UUID(uuidString: pedido),
+           modelo.elementos.contains(where: { $0.id == id }) {
+            modelo.seleccion = [id]
         }
     }
 

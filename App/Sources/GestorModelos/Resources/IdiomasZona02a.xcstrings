@@ -8563,19 +8563,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se borrará el historial local de esta conversación. Los archivos de imagen originales no se modificarán."
+            "value": "Se borrará de este Mac. Hasta que cierres el historial podrás recuperarla. Tus archivos originales no se tocan."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This conversation’s local history will be deleted. The original image files won’t be modified."
+            "value": "It will be deleted from this Mac. You can restore it until you close the history. Your original files are not touched."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将删除此对话的本地历史记录。原始图像文件不会被修改。"
+            "value": "此对话将从此 Mac 中删除。关闭历史记录之前可以恢复。原始文件不受影响。"
           }
         }
       }
@@ -9368,19 +9368,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Editando el último mensaje"
+            "value": "Editando un mensaje. Al enviarlo se responde de nuevo; lo de antes queda como otra versión."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Editing the last message"
+            "value": "Editing a message. Sending it gets a new response; what was there stays as another version."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在编辑上一条消息"
+            "value": "正在编辑消息。发送后会重新回答；之前的内容会保留为另一个版本。"
           }
         }
       }
@@ -9414,19 +9414,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Editar este mensaje y continuar en una rama"
+            "value": "Editar este mensaje y volver a responder"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit this message and continue in a branch"
+            "value": "Edit this message and get a new response"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "编辑此消息并在分支中继续"
+            "value": "编辑此消息并重新回答"
           }
         }
       }
@@ -9437,19 +9437,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conserva la conversación original"
+            "value": "Lo que había se conserva como otra versión"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keeps the original conversation"
+            "value": "What was there is kept as another version"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "保留原始对话"
+            "value": "之前的内容会保留为另一个版本"
           }
         }
       }
@@ -11576,19 +11576,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La respuesta alcanzó el límite de tokens. Puedes continuar en el siguiente mensaje."
+            "value": "La respuesta se ha cortado porque llegó al límite de tokens."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The response reached the token limit. You can continue in the next message."
+            "value": "The response was cut off because it reached the token limit."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "回答已达到 token 上限。你可以在下一条消息中继续。"
+            "value": "回答已达到 token 上限，因此被截断。"
           }
         }
       }
@@ -25440,6 +25440,581 @@
         }
       }
     },
+    "pasos.consulto.internet": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "consultó Internet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "checked the Internet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查询了互联网"
+          }
+        }
+      }
+    },
+    "pasos.hizo.x_categoria_guardar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cambió una categoría de X"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "changed an X category"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改了一个 X 分类"
+          }
+        }
+      }
+    },
+    "pasos.hizo.x_guardado_anotar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cambió algo de lo que guardaste de X"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "changed something you saved from X"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改了你从 X 保存的内容"
+          }
+        }
+      }
+    },
+    "pasos.hizo.x_marcadores_traer": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "empezó a traer tus marcadores de X"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "started bringing in your X bookmarks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始导入你的 X 书签"
+          }
+        }
+      }
+    },
+    "chat.abierta-ahora": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abierta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已打开"
+          }
+        }
+      }
+    },
+    "chat.borradas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se {ha|han} borrado %@ {conversación|conversaciones}."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ {conversation|conversations} deleted."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除 %@ 个对话。"
+          }
+        }
+      }
+    },
+    "chat.borradas.recuperar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复"
+          }
+        }
+      }
+    },
+    "chat.borrar-varias.mensaje": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se borrarán de este Mac. Hasta que cierres el historial podrás recuperarlas. Tus archivos originales no se tocan."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They will be deleted from this Mac. You can restore them until you close the history. Your original files are not touched."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些对话将从此 Mac 中删除。关闭历史记录之前可以恢复。原始文件不受影响。"
+          }
+        }
+      }
+    },
+    "chat.borrar-varias.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar %@ {conversación|conversaciones}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %@ {conversation|conversations}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除 %@ 个对话"
+          }
+        }
+      }
+    },
+    "chat.borrar.accesible": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar la conversación %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the conversation %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除对话 %@"
+          }
+        }
+      }
+    },
+    "chat.elegidas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ {elegida|elegidas}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ selected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已选择 %@ 个"
+          }
+        }
+      }
+    },
+    "chat.elegir.accesible": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir la conversación %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select the conversation %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择对话 %@"
+          }
+        }
+      }
+    },
+    "chat.elegir.ninguna": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全不选"
+          }
+        }
+      }
+    },
+    "chat.elegir.todas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全选"
+          }
+        }
+      }
+    },
+    "chat.exportar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出"
+          }
+        }
+      }
+    },
+    "chat.mover": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a carpeta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移动到文件夹"
+          }
+        }
+      }
+    },
+    "chat.seleccionar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择"
+          }
+        }
+      }
+    },
+    "chat.seleccionar.hecho": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hecho"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        }
+      }
+    },
+    "chat.seleccionar.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige varias conversaciones para moverlas, exportarlas o borrarlas a la vez"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select several conversations to move, export or delete them together"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择多个对话，以便一起移动、导出或删除"
+          }
+        }
+      }
+    },
+    "chat.tramo.antes": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hace más de un mes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over a month ago"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一个多月前"
+          }
+        }
+      }
+    },
+    "chat.tramo.ayer": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昨天"
+          }
+        }
+      }
+    },
+    "chat.tramo.fijadas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fijadas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已固定"
+          }
+        }
+      }
+    },
+    "chat.tramo.hoy": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天"
+          }
+        }
+      }
+    },
+    "chat.tramo.mes": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último mes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last month"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近一个月"
+          }
+        }
+      }
+    },
+    "chat.tramo.semana": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimos 7 días"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 7 days"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近 7 天"
+          }
+        }
+      }
+    },
     "pasos.consulto.ajustes": {
       "extractionState": "manual",
       "localizations": {
@@ -26402,6 +26977,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "搜索了互联网"
+          }
+        }
+      }
+    },
+    "pasos.hizo.internet_leer": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leyó una página web"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "read a web page"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阅读了网页"
           }
         }
       }
@@ -47838,29 +48436,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "聊天在安全模式下不发送消息。请在设置中退出此模式。"
-          }
-        }
-      }
-    },
-    "zona02a.chatvlmalmacenchatvlmswift.033": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El texto no puede superar los 8.000 caracteres."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The text can’t exceed 8,000 characters."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文本不能超过 8,000 个字符。"
           }
         }
       }
@@ -80738,19 +81313,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ dice la versión «%2$@», pero el paquete es la «%3$@»"
+            "value": "%@ dice la versión «%@», pero el paquete es la «%@»"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ reports version “%2$@”, but the package is “%3$@”"
+            "value": "%@ reports version “%@”, but the package is “%@”"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ 的版本为“%2$@”，但软件包版本为“%3$@”"
+            "value": "%@ 的版本为“%@”，但软件包版本为“%@”"
           }
         }
       }
@@ -82580,19 +83155,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Con cada mensaje, Brida enviará el texto de tu pregunta a Exa (exa.ai), un buscador externo. Si la pregunta es muy corta, también la anterior. Exa verá además la dirección IP de tu conexión. No se envían los archivos, la memoria ni el resto de la conversación, y si los hay, Brida te preguntará antes de cada búsqueda. Con las herramientas de Brida, el Asistente también puede proponer sus propias búsquedas, y siempre te las enseña antes de enviarlas. Puedes apagarla cuando quieras."
+            "value": "Con cada mensaje, Brida enviará el texto de tu pregunta a un buscador externo: DuckDuckGo o, si no contesta, Exa (exa.ai), Parallel o Wikipedia. Si la pregunta va de lo suyo, también a GitHub, Hugging Face, Hacker News, Stack Overflow o arXiv. Si es muy corta, irá además la anterior. Si pegas un enlace, Brida abrirá esa página en lugar de buscar, y cuando los buscadores cuenten poco abrirá las primeras que encuentren. Todos esos sitios verán la dirección IP de tu conexión. No se envían los archivos, la memoria ni el resto de la conversación, y si los hay, Brida te preguntará antes de cada búsqueda. Con las herramientas de Brida, el Asistente también puede proponer sus propias búsquedas y páginas, y siempre te las enseña antes. Puedes apagarla cuando quieras."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With each message, Brida will send the text of your question to Exa (exa.ai), an external search engine. If the question is very short, the previous one too. Exa will also see your connection’s IP address. Files, memory and the rest of the conversation aren’t sent, and if there are any, Brida will ask you before each search. With Brida’s tools, the Assistant can also suggest searches of its own, and always shows them to you before sending them. You can turn it off at any time."
+            "value": "With each message, Brida will send the text of your question to an external search engine: DuckDuckGo or, if it doesn’t answer, Exa (exa.ai), Parallel or Wikipedia. If the question is about what they cover, also to GitHub, Hugging Face, Hacker News, Stack Overflow or arXiv. If it’s very short, the previous one goes too. If you paste a link, Brida will open that page instead of searching, and when the search engines say little it will open the first pages they find. All those sites will see your connection’s IP address. Files, memory and the rest of the conversation aren’t sent, and if there are any, Brida will ask you before each search. With Brida’s tools, the Assistant can also suggest searches and pages of its own, and always shows them to you first. You can turn it off at any time."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每次发送消息时，Brida 会把你的问题文本发送给外部搜索引擎 Exa（exa.ai）。如果问题很短，也会发送上一个问题。Exa 还会看到你的网络 IP 地址。文件、记忆和对话的其余内容不会发送；如果对话中有这些内容，Brida 会在每次搜索前询问你。使用 Brida 的工具时，助手也可以自行提出搜索，并且每次发送前都会先给你看。你可以随时关闭。"
+            "value": "每次发送消息时，Brida 会把你的问题文本发送给外部搜索引擎：DuckDuckGo；如果它没有响应，则发送给 Exa（exa.ai）、Parallel 或 Wikipedia。如果问题涉及相关内容，还会发送给 GitHub、Hugging Face、Hacker News、Stack Overflow 或 arXiv。如果问题很短，也会发送上一个问题。如果你粘贴链接，Brida 会直接打开该网页而不进行搜索；如果搜索引擎返回的内容太少，则会打开它们找到的前几个网页。所有这些网站都会看到你的网络 IP 地址。文件、记忆和对话的其余内容不会发送；如果对话中有这些内容，Brida 会在每次搜索前询问你。使用 Brida 的工具时，助手也可以自行提出搜索和网页，并且每次都会先给你看。你可以随时关闭。"
           }
         }
       }
@@ -82879,19 +83454,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En esta conversación hay archivos, un proyecto, memoria o textos tuyos. A Exa se enviaría solo esto:"
+            "value": "En esta conversación hay archivos, un proyecto, memoria o textos tuyos. A los buscadores que has aceptado se enviaría solo esto:"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This conversation has files, a project, memory or text of yours. Only this would be sent to Exa:"
+            "value": "This conversation has files, a project, memory or text of yours. Only this would be sent to the search engines you’ve accepted:"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此对话包含你的文件、项目、记忆或文本。只会向 Exa 发送以下内容："
+            "value": "此对话包含你的文件、项目、记忆或文本。只会向你已同意使用的搜索引擎发送以下内容："
           }
         }
       }
@@ -83109,19 +83684,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu pregunta se envía a Exa para buscar; el resto de la conversación se queda en tu Mac."
+            "value": "Tu pregunta se envía a buscadores externos y, si lleva un enlace, se abre esa página; el resto de la conversación se queda en tu Mac."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your question is sent to Exa to search; the rest of the conversation stays on your Mac."
+            "value": "Your question is sent to external search engines and, if it has a link, that page is opened; the rest of the conversation stays on your Mac."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的问题会发送给 Exa 进行搜索；对话的其余内容只保留在你的 Mac 上。"
+            "value": "你的问题会发送给外部搜索引擎；如果其中有链接，则会打开该网页。对话的其余内容只保留在你的 Mac 上。"
           }
         }
       }
@@ -83132,19 +83707,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es muy corta: se envían a Exa esta pregunta y la anterior. El resto se queda en tu Mac."
+            "value": "Es muy corta: se envían a buscadores externos esta pregunta y la anterior. El resto se queda en tu Mac."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It’s very short: this question and the previous one are sent to Exa. The rest stays on your Mac."
+            "value": "It’s very short: this question and the previous one are sent to external search engines. The rest stays on your Mac."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这个问题很短：它和上一个问题都会发送给 Exa。其余内容只保留在你的 Mac 上。"
+            "value": "这个问题很短：它和上一个问题都会发送给外部搜索引擎。其余内容只保留在你的 Mac 上。"
           }
         }
       }
@@ -94424,6 +94999,52 @@
         }
       }
     },
+    "pasos.miro.x_leer": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leyó en X"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "read on X"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阅读了 X 上的内容"
+          }
+        }
+      }
+    },
+    "pasos.miro.x_descubrir_ver": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "consultó lo que has descubierto de tus temas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "checked what turned up on your topics"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查询了你关注主题的新发现"
+          }
+        }
+      }
+    },
     "pasos.pestana-en-seccion": {
       "extractionState": "manual",
       "localizations": {
@@ -98009,19 +98630,870 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En marcha con %1$@ %2$@"
+            "value": "En marcha con %@ %@"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Running with %1$@ %2$@"
+            "value": "Running with %@ %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在使用 %1$@ %2$@ 运行"
+            "value": "正在使用 %@ %@ 运行"
+          }
+        }
+      }
+    },
+    "chat.borrar-varias.fallo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of %@ conversations weren’t deleted. %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han borrado %@ de %@ conversaciones. %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 %@ 个对话未能删除（共 %@ 个）。%@"
+          }
+        }
+      }
+    },
+    "chat.pegado.imagen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasted image"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagen pegada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴的图片"
+          }
+        }
+      }
+    },
+    "chat.pegado.imagen.grande": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pasted image is larger than %@. Make it smaller and paste it again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La imagen pegada ocupa más de %@. Hazla más pequeña y vuelve a pegarla."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴的图片超过 %@。请缩小后重新粘贴。"
+          }
+        }
+      }
+    },
+    "chat.pegado.imagen.ilegible": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brida can’t read the image on the clipboard. Save it as PNG or JPEG and attach it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brida no entiende la imagen del portapapeles. Guárdala en PNG o JPEG y adjúntala."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brida 无法读取剪贴板中的图片。请将其存为 PNG 或 JPEG 后再附加。"
+          }
+        }
+      }
+    },
+    "chat.pegado.imagen.disco": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pasted image couldn’t be saved. Check that there’s free disk space and paste it again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido guardar la imagen pegada. Mira si queda espacio en el disco y vuelve a pegarla."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存粘贴的图片。请检查磁盘空间后重新粘贴。"
+          }
+        }
+      }
+    },
+    "chat.pegado.texto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasted text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto pegado"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴的文本"
+          }
+        }
+      }
+    },
+    "chat.texto-largo.no-cabe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The text has %@ characters and this model can take %@. Paste part of it or choose a model with a larger context."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El texto tiene %@ letras y a este modelo le caben %@. Pega una parte o elige un modelo con más contexto."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文本有 %@ 个字符，此模型最多可容纳 %@ 个。请只粘贴一部分，或选择上下文更大的模型。"
+          }
+        }
+      }
+    },
+    "chat.texto-largo.sin-sitio": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The message is long and has to go as a file, but there are already four. Remove one or shorten the message."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El mensaje es largo y tiene que ir como archivo, pero ya hay cuatro. Quita uno o acorta el mensaje."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消息过长，需要作为文件发送，但已有四个附件。请移除一个或缩短消息。"
+          }
+        }
+      }
+    },
+    "chat.texto-largo.entre-todos": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The message and files add up to %@ characters and this model can take %@. Remove a file or choose a model with a larger context."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre el mensaje y los archivos hay %@ letras y a este modelo le caben %@. Quita un archivo o elige un modelo con más contexto."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消息和文件共 %@ 个字符，此模型最多可容纳 %@ 个。请移除一个文件，或选择上下文更大的模型。"
+          }
+        }
+      }
+    },
+    "chat.texto-largo.mensaje": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My whole message is in the attached file because it’s long. Answer what I say there."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi mensaje va entero en el archivo adjunto porque es largo. Responde a lo que digo en él."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的消息较长，全文在附件中。请根据其中的内容回答。"
+          }
+        }
+      }
+    },
+    "chat.texto-largo.nombre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long message"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensaje largo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "长消息"
+          }
+        }
+      }
+    },
+    "chat.titulo.indicacion": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a title of three to six words for this conversation, in the language of the question. Reply with the title only, without quotes or a final period.\n\nQuestion:\n%@\n\nAnswer:\n%@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un título de tres a seis palabras para esta conversación, en el idioma de la pregunta. Contesta solo con el título, sin comillas ni punto final.\n\nPregunta:\n%@\n\nRespuesta:\n%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请为这段对话写一个三到六个词的标题，使用提问所用的语言。只回复标题，不要引号和句号。\n\n问题：\n%@\n\n回答：\n%@"
+          }
+        }
+      }
+    },
+    "chat.continuar.accesible": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue this response"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar esta respuesta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续此回答"
+          }
+        }
+      }
+    },
+    "chat.version.cuenta": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/%@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/%@"
+          }
+        }
+      }
+    },
+    "chat.version.accesible": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ of %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión %@ de %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@/%@"
+          }
+        }
+      }
+    },
+    "chat.version.anterior": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier version"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión anterior"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一个版本"
+          }
+        }
+      }
+    },
+    "chat.version.siguiente": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Later version"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión siguiente"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一个版本"
+          }
+        }
+      }
+    },
+    "chat.ir-al-final": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to the end"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir al final"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳到末尾"
+          }
+        }
+      }
+    },
+    "chat.enviar.pista": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return sends. ⇧ Return adds a line."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retorno envía. ⇧ Retorno salta de línea."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 Return 发送。按 ⇧ Return 换行。"
+          }
+        }
+      }
+    },
+    "chat.campo.ayuda": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return sends and Shift Return adds a line. You can also paste images and files."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retorno envía y Mayúsculas Retorno salta de línea. También puedes pegar imágenes y archivos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 Return 发送，按 Shift Return 换行。也可以粘贴图片和文件。"
+          }
+        }
+      }
+    },
+    "chat.contexto.lleno": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The beginning of this conversation no longer fits in the model’s context, so it isn’t taken into account."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo primero de esta conversación ya no cabe en el contexto del modelo y no lo tiene en cuenta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此对话开头的内容已超出模型的上下文，模型不会再参考。"
+          }
+        }
+      }
+    },
+    "chat.recientes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recientes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近"
+          }
+        }
+      }
+    },
+    "chat.recientes.accesible": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent conversations"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversaciones recientes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近的对话"
+          }
+        }
+      }
+    },
+    "chat.sin-enviar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sent"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin enviar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未发送"
+          }
+        }
+      }
+    },
+    "chat.sin-enviar.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · not sent"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · sin enviar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 未发送"
+          }
+        }
+      }
+    },
+    "chat.sin-enviar.accesible": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has an unsent message"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiene un mensaje sin enviar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有一条未发送的消息"
+          }
+        }
+      }
+    },
+    "chat.hilo.buscar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search in this conversation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar en esta conversación"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在此对话中搜索"
+          }
+        }
+      }
+    },
+    "chat.hilo.cuenta": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %@ 个，共 %@ 个"
+          }
+        }
+      }
+    },
+    "chat.hilo.nada": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无结果"
+          }
+        }
+      }
+    },
+    "chat.hilo.anterior": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous message with that text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensaje anterior con ese texto"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一条匹配的消息"
+          }
+        }
+      }
+    },
+    "chat.hilo.siguiente": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next message with that text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensaje siguiente con ese texto"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一条匹配的消息"
+          }
+        }
+      }
+    },
+    "chat.biblioteca.editar-titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit the instruction"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar la instrucción"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑指令"
+          }
+        }
+      }
+    },
+    "chat.biblioteca.guardar-cambios": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save changes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar cambios"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存更改"
+          }
+        }
+      }
+    },
+    "chat.prompt.editar.accesible": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit /%@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar /%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑 /%@"
+          }
+        }
+      }
+    },
+    "chat.otra-ventana.respondiendo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conversation is replying in another window. You can continue here when it finishes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta conversación está respondiendo en otra ventana. Aquí podrás seguir cuando termine."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此对话正在另一个窗口中回复。完成后即可在此继续。"
+          }
+        }
+      }
+    },
+    "chat.otra-ventana.cambiada": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conversation has changed in another window. Try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta conversación ha cambiado en otra ventana. Vuelve a intentarlo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此对话已在另一个窗口中更改。请重试。"
+          }
+        }
+      }
+    },
+    "chat.borrar.mensaje.chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It will be deleted from this Mac. You can restore it from the chat until you send another message. Your original files are not touched."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se borrará de este Mac. Podrás recuperarla desde el chat hasta que envíes otro mensaje. Tus archivos originales no se tocan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此对话将从此 Mac 中删除。在发送下一条消息之前，可以从聊天中恢复。原始文件不受影响。"
           }
         }
       }

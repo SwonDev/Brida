@@ -99,7 +99,7 @@ class Auxiliar(unittest.TestCase):
         self.assertFalse({"GESTOR_LIB", "GESTOR_BIN", "PYTHONSTARTUP", "BRIDA_CUALQUIERA", "LANG"} & set(entorno))
 
     @unittest.skipIf("disabled" in subprocess.run(["/usr/bin/csrutil", "status"], capture_output=True, text=True).stdout,
-                     "sin la protección del sistema, macOS deja cargar bibliotecas en cualquier programa")
+                     "sin la protección del sistema, macOS deja cargar código ajeno en cualquier programa")
     def test_no_se_le_puede_cargar_una_biblioteca(self):
         fuente = self.raiz / "ajena.c"
         fuente.write_text('#include <stdio.h>\n__attribute__((constructor)) static void f(void) { puts("cargada"); }\n',

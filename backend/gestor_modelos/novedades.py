@@ -1,15 +1,17 @@
 """Novedades de motores y de X. Nunca instala nada.
 
-- `motores-descubrir --json [--refrescar]`: motores de inferencia para Apple Silicon que el gestor aún no gestiona,
-  buscados en GitHub con unas consultas fijas (API pública, sin token) más las novedades de X marcadas como motor.
-  Caché de 24 h; la actualización bajo demanda, como mucho una por hora. Se diferencia de `version_disponible`: eso
-  es la versión nueva de un motor que YA está; esto, motores que no están.
-- `novedades-x --json [--refrescar]`: la app solo lee la caché. La recoge el backend con
-  `agent-reach twitter search` (las cookies y la sesión de X se quedan en el navegador dedicado de agent-reach; aquí
-  no se leen ni se guardan). Recogida: en los extras del vigilante, como mucho cada 6 h y solo con todo ocioso; bajo
+- `motores-descubrir --json [--refrescar]`: motores de inferencia para Apple Silicon que el gestor aún no gestiona, buscados
+  en GitHub con unas consultas fijas (API pública, sin token) más las novedades de X marcadas como motor. Caché de 24 h; la
+  actualización bajo demanda, como mucho una por hora. Se diferencia de `version_disponible`: eso es la versión nueva de un
+  motor que YA está; esto, motores que no están.
+- `novedades-x --json [--refrescar]`: la app solo lee la caché. La recoge el backend por medio de Brida (`lectura_x`), que lee
+  con su navegador y la sesión de la persona, o, si Brida no está abierta y ese programa existe, con
+  `agent-reach twitter search`. Las cookies y la sesión se quedan en el navegador de cada uno; aquí no se leen ni se
+  guardan. Recogida: en los extras del vigilante, como mucho cada 6 h y solo con todo ocioso; bajo
   demanda desde la app, como mucho una por hora. Las consultas están en un archivo editable
   (`~/.config/modelos-locales/novedades-x.json`). Solo se guardan campos públicos y el enlace; el texto, redactado y
-  recortado. Nunca se ejecuta `login`, `setup` ni `update` de agent-reach, y ante un límite no se reintenta.
+  recortado. Nunca se ejecuta `login`, `setup` ni `update` de agent-reach, y ante un límite no se reintenta. Brida admite 60
+  lecturas por hora en total: una pasada gasta como mucho `MAX_LECTURAS_X`, y la siguiente sigue por donde se quedó.
 """
 from __future__ import annotations
 
@@ -39,6 +41,8 @@ INTERVALO_X_S = 6 * 3600          # recogida periódica (vigilante)
 LIMITE_DEMANDA_S = 3600           # «Actualizar» desde la app: una por hora
 MAX_ITEMS_X, MAX_RESUMEN = 200, 280
 TIEMPO_CONSULTA_X_S = 120
+# Entre dos lecturas se deja un hueco: Brida las atiende por orden y la persona también puede pedir la suya.
+MAX_LECTURAS_X, PAUSA_LECTURA_S = 20, 2.0
 
 MODALIDADES_B2 = {"texto", "codigo", "imagen", "video", "audio_voz", "musica", "embeddings", "multimodal", "3d"}
 TEMAS_TEXTO = {"mlx-community", "lmstudio-community", "unsloth", "qwen", "gemma", "llama", "mistral",
@@ -162,6 +166,8 @@ def categoria(topics, descripcion) -> tuple[str, str, list[str]]:
     return "otro", "sin señales de motor ni de cliente", modalidades
 ESTADOS_X = {"NEED_LOGIN": "requiere_sesion", "RATE_LIMITED": "limite", "BUSY": "limite",
              "PLATFORM_BLOCKED": "bloqueado", "NEED_SETUP": "sin_configurar"}
+# Lo que contesta el lector de Brida, con los mismos nombres.
+LECTURAS_X = {"sin_sesion": "requiere_sesion", "descanso": "limite", "ocupado": "limite", "estructura": "bloqueado"}
 RE_ENLACE_X = re.compile(r"https://(?:x\.com|twitter\.com)/[A-Za-z0-9_/]{1,120}")
 RE_AUTOR = re.compile(r"[A-Za-z0-9_]{1,15}")
 RE_REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}/[A-Za-z0-9._-]{1,100}")
@@ -410,7 +416,7 @@ def _destino_recurso(texto: str, tipo: str | None = None) -> dict | None:
     return None
 
 
-def _item_x(it: dict, c: dict, ahora: float) -> dict | None:
+def _item_x(it: dict, c: dict, ahora: float, procedencia: str = "agent-reach twitter search «{}»") -> dict | None:
     enlace = it.get("url")
     if not isinstance(enlace, str) or not RE_ENLACE_X.fullmatch(enlace):
         return None
@@ -418,8 +424,8 @@ def _item_x(it: dict, c: dict, ahora: float) -> dict | None:
     texto = it.get("text") or it.get("title") or ""
     return {"tipo": c["tipo"], "nombre": c["tema"], "enlace": enlace, "autor": autor,
             "fecha": _fecha(it.get("published_at")), "resumen": _resumen(texto),
-            "destino": _destino_recurso(texto, c.get("tipo")), "modalidad": _modalidad_consulta(c),
-            "procedencia": f"agent-reach twitter search «{_resumen(c['consulta'], 100) or ''}»",
+            "destino": _destino_recurso("\n".join([texto, *it.get("enlaces", ())]), c.get("tipo")), "modalidad": _modalidad_consulta(c),
+            "procedencia": procedencia.format(_resumen(c["consulta"], 100) or ""),
             "capturado": _iso(ahora)}
 
 
@@ -482,17 +488,70 @@ def _ejecutar_real(orden, timeout):
                           cwd=rutas.cwd_seguro(), env=entorno_minimo())
 
 
+def _con_brida(cfg: dict, previa: dict, ahora: float) -> dict | None:
+    """Una pasada con el lector de Brida; `None` si no está abierta. Para ante lo que otra lectura no va a cambiar."""
+    from . import lectura_x
+    if not lectura_x.hay_buzon():
+        return None
+    consultas = cfg["consultas"]
+    primera = previa.get("siguiente") if isinstance(previa.get("siguiente"), int) else 0
+    orden = [(primera + n) % len(consultas) for n in range(min(len(consultas), MAX_LECTURAS_X))]
+    estado, motivo, items, errores, leidas, seguidos = "ok", None, [], [], 0, 0
+    siguiente = (primera + len(orden)) % len(consultas) if consultas else 0
+    for numero, puesto in enumerate(orden):
+        c = consultas[puesto]
+        if numero:
+            time.sleep(PAUSA_LECTURA_S)
+        leido = lectura_x.leer("buscar", c["consulta"], limite=cfg["limite_por_consulta"])
+        if leido["estado"] in ("ok", "vacia"):
+            leidas, seguidos = leidas + 1, 0
+            items += [x for x in (_item_x({"url": p["enlace"], "author": p["autor"], "published_at": p["fecha"], "text": p["texto"],
+                                           "enlaces": p["enlaces"]}, c, ahora, "Brida, búsqueda en X «{}»")
+                                  for p in leido["publicaciones"]) if x]
+            continue
+        if leido["estado"] == "no_disponible" and not numero:
+            return None
+        seguidos += 1
+        errores.append(f"«{c['tema']}»: {leido['mensaje']}")
+        if leido["estado"] in lectura_x.PARAN or seguidos > 1:
+            siguiente = puesto
+            # Lo ya leído vale; sin haber entrado en X no hay más que decir hasta que la persona entre.
+            if not leidas or leido["estado"] == "sin_sesion":
+                estado, motivo = LECTURAS_X.get(leido["estado"], "error"), leido["mensaje"]
+            break
+    if estado == "ok" and not leidas and errores:
+        estado, motivo = "error", None
+    return {"estado": estado, "motivo": motivo, "items": items, "errores": errores, "siguiente": siguiente, "lector": "brida",
+            "canal": {"estado": estado, "verificado": estado == "ok"}}
+
+
 def recoger_x(*, ejecutar=None, ahora=None) -> dict:
     """Una pasada por las consultas. Para en seco ante sesión, límite, bloqueo o falta de configuración."""
-    ejecutar = ejecutar or _ejecutar_real
     ahora = ahora or time.time()
     previa = util.leer_json(CACHE_X, {}) or {}
     cfg = consultas_x()
-    if not os.path.isfile(AGENT_REACH) and ejecutar is _ejecutar_real:
-        datos = {**previa, "estado": "no_disponible", "ultimo_intento": ahora, "recogiendo": False,
-                 "canal": {"estado": "no_instalado", "verificado": False}}
-        util.guardar_json(CACHE_X, datos)
-        return datos
+    recogido = _con_brida(cfg, previa, ahora)
+    if recogido is None:
+        if not os.path.isfile(AGENT_REACH) and ejecutar is None:
+            datos = {**previa, "estado": "no_disponible", "ultimo_intento": ahora, "recogiendo": False, "lector": "brida", "motivo": None,
+                     "canal": {"estado": "cerrada", "verificado": False}}
+            util.guardar_json(CACHE_X, datos)
+            return datos
+        recogido = {**_con_agent_reach(cfg, ejecutar or _ejecutar_real, ahora), "siguiente": previa.get("siguiente", 0)}
+    vistos, juntos = set(), []
+    for it in recogido.pop("items") + [x for x in previa.get("items") or [] if isinstance(x, dict)]:
+        if it.get("enlace") not in vistos:
+            vistos.add(it.get("enlace"))
+            juntos.append(it)
+    juntos.sort(key=lambda x: x.get("fecha") or "", reverse=True)
+    datos = {**recogido, "ultimo_intento": ahora, "ts": ahora if recogido["estado"] == "ok" else previa.get("ts"),
+             "recogiendo": False, "errores": recogido["errores"][:20],
+             "consultas": [c["consulta"] for c in cfg["consultas"]], "items": juntos[:MAX_ITEMS_X]}
+    util.guardar_json(CACHE_X, datos)
+    return datos
+
+
+def _con_agent_reach(cfg: dict, ejecutar, ahora: float) -> dict:
     estado, items, errores = "ok", [], []
     for c in cfg["consultas"]:
         try:
@@ -515,17 +574,7 @@ def recoger_x(*, ejecutar=None, ahora=None) -> dict:
         items += [x for x in (_item_x(it, c, ahora) for it in d.get("items") or [] if isinstance(it, dict)) if x]
     if estado == "ok" and not items and errores:
         estado = "error"
-    vistos, juntos = set(), []
-    for it in items + [x for x in previa.get("items") or [] if isinstance(x, dict)]:
-        if it.get("enlace") not in vistos:
-            vistos.add(it.get("enlace"))
-            juntos.append(it)
-    juntos.sort(key=lambda x: x.get("fecha") or "", reverse=True)
-    datos = {"estado": estado, "ultimo_intento": ahora, "ts": ahora if estado == "ok" else previa.get("ts"),
-             "recogiendo": False, "canal": _canal_x(ejecutar), "errores": errores[:20],
-             "consultas": [c["consulta"] for c in cfg["consultas"]], "items": juntos[:MAX_ITEMS_X]}
-    util.guardar_json(CACHE_X, datos)
-    return datos
+    return {"estado": estado, "motivo": None, "items": items, "errores": errores, "lector": "agent-reach", "canal": _canal_x(ejecutar)}
 
 
 def _en_marcha() -> bool:
@@ -560,7 +609,10 @@ def novedades_x(refrescar: bool = False, *, ahora=None, lanzar=None) -> dict:
     items = [_con_destino(it) for it in cache.get("items") or [] if isinstance(it, dict)]
     items.sort(key=lambda item: item.get("fecha") or "", reverse=True)
     items.sort(key=lambda item: item.get("destino") is None)
-    instalado = os.path.isfile(AGENT_REACH)
+    from . import lectura_x
+    con_brida = lectura_x.hay_buzon()
+    instalado = con_brida or os.path.isfile(AGENT_REACH)
+    lector = cache.get("lector") or ("agent-reach" if cache.get("ts") or not con_brida else "brida")
     canal = cache.get("canal") or {"estado": "desconocido", "verificado": False}
     sal = _salida(cache.get("estado") or "sin_datos" if instalado else "no_disponible",
                   canal=canal if instalado else {"estado": "no_instalado", "verificado": False},
@@ -571,7 +623,8 @@ def novedades_x(refrescar: bool = False, *, ahora=None, lanzar=None) -> dict:
                   ultima_recogida=_iso(float(cache["ts"])) if cache.get("ts") else None)
     if refrescar and instalado:
         ultimo = float(cache.get("ultimo_intento") or 0)
-        if util.reciente(ultimo, LIMITE_DEMANDA_S, ahora):
+        # Con Brida cerrada no se llegó a pedir nada: al abrirla no hay que esperar.
+        if util.reciente(ultimo, LIMITE_DEMANDA_S, ahora) and cache.get("estado") != "no_disponible":
             sal["aviso"] = "solo se puede actualizar una vez por hora"
             sal["proximo_permitido"] = _iso(ultimo + LIMITE_DEMANDA_S)
         elif not cfg["valido"]:
@@ -581,15 +634,15 @@ def novedades_x(refrescar: bool = False, *, ahora=None, lanzar=None) -> dict:
         else:
             sal["aviso"] = "ya hay una recogida en marcha"
     if sal["estado"] in ("requiere_sesion", "limite", "bloqueado", "sin_configurar", "no_disponible"):
-        sal["error"] = {"codigo": sal["estado"], "mensaje": {
+        sal["error"] = {"codigo": sal["estado"], "mensaje": lector == "brida" and instalado and cache.get("motivo") or {
             "requiere_sesion": "X pide iniciar sesión en agent-reach (agent-reach login twitter); el gestor no lo hace",
             "limite": "X limita las peticiones; se reintentará en la próxima recogida",
             "bloqueado": "X bloquea la consulta; no se insiste",
             "sin_configurar": "el canal de X de agent-reach no está configurado",
-            "no_disponible": "En este Mac no está agent-reach, el programa con el que Brida lee las novedades de X. "
+            "no_disponible": "Para leer las novedades de X, abre Brida y entra en X. "
                              "Para guardar una publicación no hace falta: compártela con Brida desde el menú Compartir o "
                              "guárdala desde la sección X."}[sal["estado"]]}
-    sal["red"] = {"usa": bool(refrescar and sal["recogiendo"]), "proveedores": ["X (agent-reach)"],
+    sal["red"] = {"usa": bool(refrescar and sal["recogiendo"]), "proveedores": ["X (Brida)" if lector == "brida" else "X (agent-reach)"],
                   "peticiones_estimadas": len(cfg["consultas"]) if refrescar else 0, "coste_conocido": None}
     sal["destinos"] = _resumen_destinos(items)
     from . import catalogo_motores
@@ -599,12 +652,14 @@ def novedades_x(refrescar: bool = False, *, ahora=None, lanzar=None) -> dict:
 
 
 def quizas_recoger_x(ocioso: bool, *, ahora=None, lanzar=None) -> bool:
-    """Para los extras del vigilante: como mucho cada 6 h y solo con todo ocioso."""
-    if not ocioso or not os.path.isfile(AGENT_REACH):
+    """Para los extras del vigilante: como mucho cada 6 h y solo con todo ocioso. Si Brida estaba cerrada, se mira cada hora."""
+    from . import lectura_x
+    if not ocioso or not (lectura_x.hay_buzon() or os.path.isfile(AGENT_REACH)):
         return False
     ahora = ahora or time.time()
     cache = util.leer_json(CACHE_X, {}) or {}
-    if util.reciente(cache.get("ultimo_intento"), INTERVALO_X_S, ahora) or not consultas_x()["valido"]:
+    espera = LIMITE_DEMANDA_S if cache.get("estado") == "no_disponible" else INTERVALO_X_S
+    if util.reciente(cache.get("ultimo_intento"), espera, ahora) or not consultas_x()["valido"]:
         return False
     return _lanzar_recogida(lanzar)
 

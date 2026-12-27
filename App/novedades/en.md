@@ -1,7 +1,10 @@
-# 0.1.2
+# 0.2.0
 
-Talking to the Assistant is clearer.
+X inside Brida, and a more complete Assistant.
 
-- If your Mac has no microphone, like a Mac Studio or a Mac mini, **Talk** says so right away, before loading the voice.
-- Talking to the Assistant now also fits with two large models running. If there isn’t enough memory, Brida tells you which one to turn off.
-- The first time, Brida waits for the voice to finish loading instead of stopping it after 30 seconds.
+- In **X**, **Import my bookmarks** saves all of yours, with their links, and sorts them into categories that fill themselves. You can add tags, notes and favorites, and ask the Assistant about them.
+- **Discover** looks for news on the topics you follow. It’s off by default: turn it on with **Look for news**.
+- What you bookmark or copy in the X browser is saved right away.
+- In the **Assistant** you can delete conversations, go back to earlier versions, paste images and search with ⌘F.
+- Brida reads web pages from your Mac, with no quota, and if one search engine fails it tries another.
+- Pending engine updates install on their own.

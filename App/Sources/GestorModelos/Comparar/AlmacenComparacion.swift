@@ -677,6 +677,8 @@ nonisolated struct SolicitudColumnaComparacion: Sendable, Equatable {
     let modeloId: String
     let prompt: String
     let parametros: ParametrosEfectivosComparacion
+    /// Sin pensar antes, en los modelos que lo permiten.
+    var sinRazonar = false
 }
 
 nonisolated enum ErrorComparacion: Error, LocalizedError, Equatable, Sendable {
@@ -914,7 +916,7 @@ final class ClienteGatewayComparacion: TransporteComparacion, @unchecked Sendabl
         if !sistema.isEmpty { mensajes.append(["role": "system", "content": sistema]) }
         mensajes.append(["role": "user", "content": solicitud.prompt])
 
-        let cuerpo = try JSONSerialization.data(withJSONObject: [
+        var campos: [String: Any] = [
             "model": solicitud.modeloId,
             "messages": mensajes,
             "temperature": solicitud.parametros.temperatura,
@@ -922,7 +924,9 @@ final class ClienteGatewayComparacion: TransporteComparacion, @unchecked Sendabl
             "max_tokens": solicitud.parametros.maxTokens,
             "stream": true,
             "stream_options": ["include_usage": true],
-        ] as [String: Any])
+        ]
+        if solicitud.sinRazonar { campos["chat_template_kwargs"] = ["enable_thinking": false] }
+        let cuerpo = try JSONSerialization.data(withJSONObject: campos)
 
         var peticion = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 600)
         peticion.httpMethod = "POST"

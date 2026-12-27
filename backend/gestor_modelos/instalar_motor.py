@@ -53,6 +53,17 @@ MANTENEDORES = {
     "magnitude": ("magnitude-actualizar", "--instalar"),
     "splash": ("splash-actualizar", "--forzar"),
 }
+# Los que su actualizador pone al día, pero no instala: a Strata lo trae su propio programa.
+SOLO_AL_DIA = {"strata": ("strata-actualizar", "--manual")}
+
+
+def orden_de(ident: str) -> tuple[str, ...] | None:
+    """La orden del actualizador propio de un motor, o `None` si lo lleva el registro."""
+    return MANTENEDORES.get(ident) or SOLO_AL_DIA.get(ident)
+
+
+class VersionIlegible(RuntimeError):
+    """No se pudo leer qué versión hay antes de empezar: sin saberlo no se cambia nada."""
 
 
 class Cancelada(RuntimeError):
@@ -343,11 +354,9 @@ def _salida(motor, estado, error=None, **campos) -> dict:
 def via(ident: str, entrada: dict, version=None) -> str | None:
     """Cómo instala Brida un motor que pide una persona: con su `mantenedor`, desde el `registro` o de ninguna forma. Sin
     red: también la usa quien solo quiere saber si ofrecerlo."""
-    from . import motores, procedencia
+    from . import motores
 
-    # Si la versión puesta la compiló la persona, elegir la de Brida pasa también por su mantenedor.
-    if ident in MANTENEDORES and (procedencia.motivo_de(ident) or entrada.get("desinstalado")
-                                  or not motores.instalado(ident)):
+    if ident in MANTENEDORES or (ident in SOLO_AL_DIA and motores.instalado(ident)):
         return "mantenedor"
     return "registro" if entrada.get("gestion") == "registro" else None
 
@@ -379,7 +388,7 @@ def propuesta(ident, version=None, *, fuente=None, catalogo=None, rutas_mod=None
     entrada = reg.get(ident) or {}
     camino = via(ident, entrada, version) if explicita else entrada.get("gestion")
     if camino == "mantenedor":
-        return _propuesta_mantenedor(ident, entrada)
+        return _propuesta_mantenedor(ident, entrada, version)
     if camino != "registro":
         return _salida(ident, "error", ("entrada", "motor no instalable desde el registro"))
     if entrada.get("desinstalado") and not explicita:
@@ -413,12 +422,12 @@ def propuesta(ident, version=None, *, fuente=None, catalogo=None, rutas_mod=None
         return _salida(ident, "error", (getattr(e, "codigo", "destino"), str(e)))
 
 
-def _propuesta_mantenedor(ident, entrada) -> dict:
+def _propuesta_mantenedor(ident, entrada, version=None) -> dict:
     """La propuesta de un motor que instala su propio actualizador. La versión y su integridad las comprueba él al
     descargarla; lo que ata la confirmación es qué actualizador se va a ejecutar."""
     from . import actualizador_verificable, motores, motores_prueba, util
 
-    orden = MANTENEDORES[ident]
+    orden = orden_de(ident)
     huella_orden = actualizador_verificable.huella(rutas_orden := _rutas.orden_propia(orden[0]))
     if huella_orden is None:
         return _salida(ident, "error", ("origen", f"{os.path.basename(rutas_orden)}: " + idioma.texto(
@@ -429,13 +438,20 @@ def _propuesta_mantenedor(ident, entrada) -> dict:
         return _salida(ident, "error", (getattr(e, "codigo", "destino"), str(e)))
     previa = entrada.get("desinstalado") or {}
     anotado = (util.leer_json(motores_prueba.ESTADO, {}) or {}).get(ident) or {}
+    if version and anotado.get("publicada") and motores._sin_v(version) != motores._sin_v(anotado["publicada"]):
+        return _salida(ident, "error", ("version", idioma.texto(
+            "motor_solo_ultima", nombre=entrada.get("nombre") or ident, version=anotado["publicada"])))
+    # Su actualizador prueba lo que pone, así que solo se pregunta por lo que una prueba no ve.
+    veto = motores.veto_vigente(ident, anotado.get("publicada"))
+    con_veto = ({"veto": veto, "aviso": veto.get("motivo") or idioma.texto("motivo_bloqueado")}
+                if veto and veto["causa"] in ("cve", "bloqueo") else {})
     repo = str((entrada.get("origen") or {}).get("repo") or "")
-    sal = _salida(ident, "preparado",
+    sal = _salida(ident, "preparado", **con_veto,
                   version=str(anotado.get("publicada") or previa.get("version") or idioma.texto("motor_ultima_version")),
                   origen_oficial=f"https://github.com/{repo}", url_artefacto=f"https://github.com/{repo}",
                   sha256_esperado=huella_orden, artefacto=orden[0], bytes_artefacto=int(previa.get("bytes") or 0),
                   destino={"ruta": actualizador_verificable.raiz_de(ident) or motores.carpeta(ident),
-                           "staging_nvme": False}, vetada=False, bytes_instalado=previa.get("bytes"))
+                           "staging_nvme": False}, vetada=bool(con_veto), bytes_instalado=previa.get("bytes"))
     sal["confirmacion"]["huella"] = huella(sal)
     return sal
 
@@ -449,28 +465,26 @@ def _revalidar_mantenedor(datos):
         return None, (actual["error"]["codigo"], actual["error"]["mensaje"])
     if huella(actual) != huella(datos):
         return None, ("origen", idioma.texto("motor_veto_cambio"))
+    if error := _error_veto(datos, actual.get("veto")):
+        return None, error
     return {"version": actual["version"], "sha256": actual["sha256_esperado"], "url": actual["url_artefacto"],
             "asset": actual["artefacto"], "tam": actual["bytes_artefacto"]}, None
 
 
-def _con_mantenedor(ident, _probar, version=None, al_progreso=None, **_opciones):
-    """El «instalador» de un motor con actualizador propio: descarga, comprueba, prueba y activa él."""
-    import subprocess
-
-    from . import motores, motores_desinstalados, procedencia, splash_automatico
+def _con_mantenedor(ident, _probar, version=None, al_progreso=None, **_opciones) -> dict:
+    """El «instalador» de un motor con actualizador propio: descarga, comprueba, prueba y activa él. Devuelve la versión que
+    queda y qué ha pasado; si no la ha puesto, lanza con lo que dijo él."""
+    from . import mantenedores, motores, procedencia
 
     al_progreso(f"descargando {(motores.registro().get(ident) or {}).get('nombre') or ident}")
     procedencia.como_enlace(procedencia.raiz_de(ident))
-    if ident == "splash":
-        splash_automatico.reinstalar()
-        return
-    orden = MANTENEDORES[ident]
-    r = subprocess.run([_rutas.orden_propia(orden[0]), *orden[1:]], capture_output=True, text=True, timeout=7200,
-                       stdin=subprocess.DEVNULL, cwd=_rutas.cwd_seguro(),
-                       env={**os.environ, "PATH": _rutas.PATH_COMPLETO, motores_desinstalados.VARIABLE_PEDIDO: ident})
-    if not motores.instalado(ident) or procedencia.motivo_de(ident):
-        lineas = [x.strip() for x in (r.stdout + "\n" + r.stderr).splitlines() if x.strip()]
-        raise motores.SinMotor(lineas[-1][:300] if lineas else idioma.texto("motivo_origen_no_permite"))
+    hecho = mantenedores.poner_al_dia(ident, orden_de(ident), pedido=True)
+    motivo = hecho.get("motivo") or idioma.texto("motivo_origen_no_permite")
+    if hecho["estado"] == "aplazado":
+        raise motores.Aplazada(motivo)
+    if hecho["estado"] not in ("completado", "al_dia") or not motores.instalado(ident) or procedencia.motivo_de(ident):
+        raise motores.SinMotor(motivo)
+    return {"version": hecho.get("a"), "paso": hecho.get("motivo")}
 
 
 def _con_aviso(veto: dict) -> dict:
@@ -479,6 +493,19 @@ def _con_aviso(veto: dict) -> dict:
         "motor_vetos_ilegibles" if veto["causa"] == "ilegible" else "motivo_bloqueado")
     return {"veto": veto, "aviso": idioma.texto("motor_aviso_aceptar", motivo=motivo.rstrip("."),
                                                 riesgo=idioma.texto("motor_riesgo_bloqueo"))}
+
+
+def _avisos_retenidos(ident, version) -> dict | None:
+    """Los avisos de seguridad con los que Brida no quiso poner esa versión, con la forma de un veto: así la persona los ve y
+    puede aceptarlos. No es un veto: nada automático los acepta."""
+    import motores_prueba
+
+    from . import avisos_seguridad
+
+    fallo = motores_prueba.fallo_de(ident, version) or {}
+    avisos = [a for a in fallo.get("avisos") or [] if isinstance(a, str)] if fallo.get("causa") == "seguridad" else []
+    return {"causa": "cve", "motivo": str(fallo.get("motivo") or "; ".join(avisos)),
+            "cves": avisos_seguridad.identificadores(avisos)} if avisos else None
 
 
 def _resolver_version(ident, version, fuente, explicita) -> dict:
@@ -608,7 +635,7 @@ def _propuesta_verificada(ident, entrada, fuente, rmod, reg, version=None, expli
     if ocupara := (entrada.get("desinstalado") or {}).get("bytes"):
         extra["bytes_instalado"] = ocupara
     if explicita:
-        veto = motores.veto_vigente(ident, version)
+        veto = motores.veto_vigente(ident, version) or _avisos_retenidos(ident, version)
         vetada = veto is not None
         if veto:
             extra.update(_con_aviso(veto))
@@ -803,6 +830,31 @@ def _revertir_productivo(ident, anterior, *, motores_mod, instalador=None, versi
     return leer(ident) is None
 
 
+def _causa(error, prueba: dict, aplazada) -> tuple[str, str]:
+    """El código del contrato y el motivo real. Lo deciden el tipo del error y lo que dijo la prueba, nunca su texto: una
+    retención por seguridad salía como «no se pudo leer la versión instalada» porque su frase decía «versión»."""
+    from . import motores
+    from .hf import ocultar_credenciales
+
+    motivo = ocultar_credenciales(str(error).strip() or type(error).__name__)[:500]
+    if isinstance(error, (Cancelada, SystemExit)):
+        return "cancelado", "cancelación segura antes de promover"
+    if isinstance(error, VersionIlegible):
+        return "version", f"no se pudo leer la versión instalada: {motivo}"
+    codigo = error.codigo if isinstance(error, motores.SinMotor) and hasattr(error, "codigo") else None
+    if isinstance(error, aplazada) or (codigo is None and prueba.get("estado") == "aplazada"):
+        codigo = "aplazada"
+    elif codigo is None and prueba.get("estado") not in (None, "ok"):
+        codigo = "prueba"
+    if codigo == "aplazada":
+        return codigo, f"se aplazó y no se cambió la versión: {motivo}"
+    if codigo == "prueba":
+        return codigo, f"la prueba real no pasó; no se promovió la versión: {prueba.get('detalle') or motivo}"
+    if codigo or isinstance(error, motores.SinMotor):   # ya es una frase para la persona
+        return codigo or "instalacion", motivo
+    return "instalacion", f"la instalación no se pudo completar: {motivo}"
+
+
 def iniciar(datos, *, instalador=None, turno=None, trabajos_mod=None, procesos=None,
             pid=None, version_actual=None, revertir=None, fuente=None, catalogo=None,
             rutas_mod=None, motores_mod=None, senales=None, pedido=False, _firma_verificada=False) -> dict:
@@ -834,7 +886,7 @@ def iniciar(datos, *, instalador=None, turno=None, trabajos_mod=None, procesos=N
         return _salida(motor, "error", (motores.Desinstalado.codigo,
                                         str(motores.Desinstalado(motor, reg[motor].get("nombre")))))
     veto_aceptado = _veto_aceptado(datos)
-    mantenedor = motor in MANTENEDORES
+    mantenedor = orden_de(motor) is not None
     if mantenedor:
         oficial, error = _revalidar_mantenedor(datos)
     else:
@@ -940,7 +992,10 @@ def iniciar(datos, *, instalador=None, turno=None, trabajos_mod=None, procesos=N
     senal_mod.signal(senal_mod.SIGTERM, _cancelar_cooperativamente)
     try:
         leer = version_actual or (lambda: mm.version_instalada(motor))
-        anterior = leer()
+        try:
+            anterior = leer()
+        except Exception as e:
+            raise VersionIlegible(str(e)) from e
         rollback = {"disponible": True, "estado": "sin_cambios"}
         with _techo_compilacion():
             # Un fallo solo condena la versión si ya había un motor sano: en una primera instalación puede ser del
@@ -956,31 +1011,30 @@ def iniciar(datos, *, instalador=None, turno=None, trabajos_mod=None, procesos=N
                 # Punto seguro antes de tocar la etapa real.
                 estado.pendiente = False
                 raise Cancelada("SIGTERM: cancelación aplicada antes de la instalación")
-            instalar(motor, probar, version=info, al_progreso=avanzar, **opciones)
+            hecho = instalar(motor, probar, version=info, al_progreso=avanzar, **opciones)
         if pedido:
             from . import desinstalar_motor
             desinstalar_motor.al_instalar(motor)
         prueba = meta.get("prueba") or {}
         paso_ok = (idioma.texto("motor_usado_sin_prueba", detalle=prueba.get("detalle"))
                    if prueba.get("estado") not in (None, "ok") else meta["progreso"]["pasos"][-1])
+        if mantenedor and isinstance(hecho, dict):   # la versión y lo que ha pasado los dice su actualizador
+            sal["version"] = meta["version"] = hecho.get("version") or info["version"]
+            paso_ok = hecho.get("paso") or paso_ok
         avanzar("completado")
         tm.actualizar(jid, estado="completado", paso=paso_ok, meta=dict(meta))
         sal.update({"estado": "completado", "paso": paso_ok, "sha256_verificado": True,
                     "rollback": rollback})
     except Exception as e:
-        texto = str(e).lower()
-        # El tipo manda sobre el texto. `motores.instalar` lanza Aplazada con «… prueba aplazada (…)» y por
-        # subcadenas salía «prueba» («la prueba real no pasó»), que es falso y hacía abandonar los reintentos.
-        aplazada_cls = getattr(mm, "Aplazada", None)
-        codigo = ("cancelado" if isinstance(e, (Cancelada, SystemExit)) else
-                  "aplazada" if (aplazada_cls is not None and isinstance(e, aplazada_cls)) else
-                  "version" if ("version" in texto or "versi" in texto) else
-                  "prueba" if "prueba" in texto else
-                  "aplazada" if "aplazad" in texto else
-                  "hash" if "hash" in texto else "instalacion")
+        codigo, mensaje = _causa(e, meta.get("prueba") or {}, getattr(mm, "Aplazada", motores.Aplazada))
+        if isinstance(e, motores.AvisosSinArreglo):   # al volver a pedirla, la propuesta enseña los avisos
+            import motores_prueba
+            motores_prueba.anotar_fallo(motor, info["version"], e)
         rollback = {"disponible": False, "estado": "manual"}
         if codigo == "version":
             rollback = {"disponible": False, "estado": "sin_cambios"}
+        elif mantenedor and not instalador:
+            rollback = {"disponible": False, "estado": "sin_cambios"}   # si había que volver, ha vuelto él
         elif leer is not None and leer() != anterior:
             restaurar = revertir or (lambda ident, version: _revertir_productivo(
                 ident, version, motores_mod=mm,
@@ -992,15 +1046,8 @@ def iniciar(datos, *, instalador=None, turno=None, trabajos_mod=None, procesos=N
                     codigo = "rollback_requerido"
             except Exception:
                 codigo = "rollback_requerido"
-        mensaje = {
-            "prueba": "la prueba real no pasó; no se promovió la versión",
-            "aplazada": "la prueba se aplazó; no se promovió la versión",
-            "hash": "el hash no coincidió; no se promovió la versión",
-            "cancelado": "cancelación segura antes de promover",
-            "version": "no se pudo leer la versión instalada",
-            "rollback_requerido": "la versión cambió y no se pudo restaurar",
-            "instalacion": "la instalación no se pudo completar",
-        }.get(codigo, "fallo")
+        if codigo == "rollback_requerido":
+            mensaje = f"la versión cambió y no se pudo restaurar: {mensaje}"
         meta.update({"fase": codigo, "rollback": rollback,
                      "error": {"codigo": codigo, "mensaje": mensaje}})
         tm.actualizar(jid, estado=codigo if codigo == "cancelado" else "fallido",

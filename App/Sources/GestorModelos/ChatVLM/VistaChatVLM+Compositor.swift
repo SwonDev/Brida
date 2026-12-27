@@ -85,7 +85,7 @@ extension VistaChatVLM {
     }
 
     private var textosEjemplo: [String] {
-        EjemplosChatVLM.textos(conHerramientas: almacen.usaHerramientas,
+        ejemplosPropios ?? EjemplosChatVLM.textos(conHerramientas: almacen.usaHerramientas,
                                creaImagenes: appAlmacen?.puedeCrearImagenes ?? false)
     }
 
@@ -125,9 +125,15 @@ extension VistaChatVLM {
                     .font(Estilo.descripcion).foregroundStyle(Estilo.textoSecundario)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            if let error = interfaz.errorAdjunto ?? almacen.avisoAdjunto ?? almacen.errorInternet {
+            if let error = interfaz.errorAdjunto ?? almacen.avisoAdjunto ?? almacen.errorInternet ?? almacen.avisoBorrador {
                 Text(verbatim: error).font(Estilo.descripcion).foregroundStyle(Estilo.estadoError)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            if almacen.contextoLleno {
+                Text(TextosZona02a.t("chat.contexto.lleno")).font(Estilo.descripcion).foregroundStyle(Estilo.estadoTrabajando)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .sinDibujoDetras()
+                    .accessibilityIdentifier("chat.contexto.lleno")
             }
             pie
         }
@@ -144,7 +150,8 @@ extension VistaChatVLM {
                                                                                    : "chat.campo.indicacion.guardadas"), texto: $almacen.texto,
                                  focoDelCuadro: $campoEnfocado, maximoLineas: 8, tomaElFoco: true,
                                  alMoverSugerencia: { delta in moverSugerencia(delta) },
-                                 alConfirmarSugerencia: { confirmarSugerencia() }) {
+                                 alConfirmarSugerencia: { confirmarSugerencia() },
+                                 alPegar: { pegar() }) {
                 Task {
                     interfaz.errorAdjunto = nil
                     almacen.limpiarAvisoAdjunto()
@@ -152,19 +159,17 @@ extension VistaChatVLM {
                 }
             }
             .accessibilityLabel(TextosZona02a.t("chat.campo.accesible"))
-            HStack(spacing: Estilo.espacioControl) {
-                menuModelo
-                menuAdjuntar
-                if almacen.ofreceInternet {
-                    InterruptorBrida(TextosZona02a.t("chat.internet"),
-                                     activo: Binding(get: { almacen.internetActivo }, set: { almacen.pedirInternet($0) }))
-                        .disabled(almacen.ocupado)
-                        .tooltipBrida(TextosZona02a.t("chat.internet.pista"))
+            .accessibilityHint(TextosZona02a.t("chat.campo.ayuda"))
+            // En una columna estrecha, el modelo va en su propia línea.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Estilo.espacioControl) {
+                    menuModelo
+                    controlesMensaje
                 }
-                Spacer(minLength: 0)
-                botonHablar
-                botonMas
-                botonEnviar
+                VStack(alignment: .leading, spacing: Estilo.espacioControl) {
+                    menuModelo
+                    HStack(spacing: Estilo.espacioControl) { controlesMensaje }
+                }
             }
         }
         .padding(Estilo.espacioControl)
@@ -174,26 +179,50 @@ extension VistaChatVLM {
                                      lineWidth: campoEnfocado || sobrevolando ? Estilo.grosorFoco : Estilo.grosorLinea)
         }
         .hazBordeTramado(actividad: almacen.estado.hazActivo, senales: almacen.senalesHazBorde)
-        .onDrop(of: [.fileURL], isTargeted: $sobrevolando) { proveedores in
-            let candidatos = proveedores
-            guard !candidatos.isEmpty else { return false }
-            Task { @MainActor in
-                var urls: [URL] = []
-                var fallo = false
-                for proveedor in candidatos {
-                    if let url = await Self.urlDe(proveedor) {
-                        urls.append(url)
-                    } else {
-                        fallo = true
-                    }
+    }
+
+    /// Vale soltar en cualquier parte de la conversación.
+    func soltar(_ proveedores: [NSItemProvider]) -> Bool {
+        let candidatos = proveedores
+        guard !candidatos.isEmpty else { return false }
+        Task { @MainActor in
+            var urls: [URL] = []
+            var fallo = false
+            for proveedor in candidatos {
+                if let url = await Self.urlDe(proveedor) {
+                    urls.append(url)
+                } else {
+                    fallo = true
                 }
-                let aviso = await almacen.admitirAdjuntos(urls)
-                let noLeido = fallo ? TextosZona02a.t("chat.adjunto.error.leer") : nil
-                let mensaje = [aviso, noLeido].compactMap { $0 }.joined(separator: "\n")
-                interfaz.errorAdjunto = mensaje.isEmpty ? nil : mensaje
             }
-            return true
+            let aviso = await almacen.admitirAdjuntos(urls)
+            let noLeido = fallo ? TextosZona02a.t("chat.adjunto.error.leer") : nil
+            let mensaje = [aviso, noLeido].compactMap { $0 }.joined(separator: "\n")
+            interfaz.errorAdjunto = mensaje.isEmpty ? nil : mensaje
         }
+        return true
+    }
+
+    /// ⌘V con archivos, una imagen o un texto que no cabe en el mensaje: se adjuntan. Lo demás lo pega el cuadro.
+    private func pegar() -> Bool {
+        guard let pegado = PegadoChatVLM.leer() else { return false }
+        Task { interfaz.errorAdjunto = await almacen.admitirPegado(pegado) }
+        return true
+    }
+
+    @ViewBuilder
+    private var controlesMensaje: some View {
+        menuAdjuntar
+        if almacen.ofreceInternet {
+            InterruptorBrida(TextosZona02a.t("chat.internet"),
+                             activo: Binding(get: { almacen.internetActivo }, set: { almacen.pedirInternet($0) }))
+                .disabled(almacen.ocupado)
+                .tooltipBrida(TextosZona02a.t("chat.internet.pista"))
+        }
+        Spacer(minLength: 0)
+        botonHablar
+        botonMas
+        botonEnviar
     }
 
     private static func urlDe(_ proveedor: NSItemProvider) async -> URL? {
@@ -291,7 +320,8 @@ extension VistaChatVLM {
                 }
             }
             .buttonStyle(.bridaPrimario)
-            .disabled(almacen.ocupado || almacen.modelo == nil || !hayQueEnviar || almacen.preguntaInternet != nil)
+            .disabled(almacen.ocupado || almacen.respondeOtraVentana || almacen.modelo == nil || !hayQueEnviar || almacen.preguntaInternet != nil)
+            .tooltipBrida(TextosZona02a.t("chat.enviar.pista"))
             .accessibilityLabel(TextosZona02a.t(almacen.mensajeEnEdicion == nil ? "chat.enviar.accesible"
                                                                                 : "chat.actualizar.accesible"))
         }
@@ -502,7 +532,7 @@ struct PanelMasChatVLM: View {
             // Un panel nuevo por conversación: su borrador nace del valor guardado.
             PanelAjustesChatVLM(almacen: almacen, alCerrar: { panel = nil },
                                 alAbrirMemoria: { cerrar(y: alAbrirMemoria) })
-                .id(almacen.conversacionActiva?.id)
+                .id(almacen.conversacionActivaID)
         } else {
             opciones
         }

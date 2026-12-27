@@ -515,8 +515,8 @@ def anotar_fallo(motor: str, version: str, error: Exception | str) -> bool:
     veces = (_entero(previo.get("veces")) or 1) if repetido else 0
     fallo = {"version": version, "en": int(time.time()), "veces": veces + 1, "backend": huella_backend(), "motivo": str(error)[:300]}
     if isinstance(error, AvisosSinArreglo):
-        fallo["causa"] = error.codigo
-    anotar_estado(motor, resultado=f"{version}: {error}"[:200], fallo=fallo)
+        fallo.update(causa=error.codigo, avisos=error.avisos[:20])
+    anotar_estado(motor, resultado=f"{version}: {error}"[:400], fallo=fallo)
     return not repetido
 
 
