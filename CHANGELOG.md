@@ -6,6 +6,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-27
+
+X bookmarks, where X shows them now.
+
+### Changed
+
+- **X**: the browser fills the whole section. Its controls fit in one row, and **Save what I copy or bookmark in X** and **Sign out of X** are under **More**.
+
+### Fixed
+
+- **X**: **Import my bookmarks** works again now that X shows them under “History”. Brida opened the page, didn’t recognize it and said you had left it.
+- **X**: on a slow connection, Brida waits for your bookmarks to load instead of stopping.
+
 ## [0.2.0] - 2026-12-27
 
 X inside Brida, and a more complete Assistant.

@@ -6,6 +6,19 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+## [0.2.1] - 2026-12-27
+
+Los marcadores de X, donde X los enseña ahora.
+
+### Cambiado
+
+- **X**: el navegador ocupa la sección entera. Los mandos van en una sola fila, y **Guardar lo que copie o marque en X** y **Cerrar sesión de X** están en **Más**.
+
+### Corregido
+
+- **X**: **Traer mis marcadores** vuelve a funcionar ahora que X los enseña en «Historia». Brida leía la página, no la reconocía y decía que habías salido de ella.
+- **X**: con una conexión lenta, Brida espera a que carguen tus marcadores en lugar de parar.
+
 ## [0.2.0] - 2026-12-27
 
 X en Brida, y un Asistente más completo.

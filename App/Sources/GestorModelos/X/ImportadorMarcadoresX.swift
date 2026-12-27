@@ -231,7 +231,9 @@ final class ImportadorMarcadoresX {
     private func recorrer(_ mio: Int) async {
         let hastaLoConocido = !entera && defaults.bool(forKey: Self.claveCompleta)
         let reloj = ContinuousClock()
-        var ultimaRespuesta = reloj.now
+        let inicio = reloj.now
+        var ultimaRespuesta = inicio
+        var haLlegado = false
         var seguidas = 0, sinNada = 0, fuera = 0, sinEntender = 0
         var siguiente = Date.now
 
@@ -253,11 +255,25 @@ final class ImportadorMarcadoresX {
 
             guard leido.enMarcadores else {
                 fuera += 1
-                if fuera >= Self.pasosAlFinal { return await terminarSinPagina(.salio, mio) }
+                if haLlegado {
+                    if fuera >= Self.pasosAlFinal { return await terminarSinPagina(.salio, mio) }
+                } else {
+                    // Mientras carga la suya, responde la página de antes: no es que la persona se haya ido.
+                    if fuera >= Self.pasosAlFinal, await pagina.pideEntrar() {
+                        guard turno == mio else { return }
+                        return terminar(.sinSesion)
+                    }
+                    guard turno == mio else { return }
+                    if inicio.duration(to: reloj.now) > plazo {
+                        // Si X la ha llevado a otra página suya, es que la ha movido; si no, es que no carga.
+                        return terminar(leido.ruta.hasPrefix("/i/") ? .estructura : .sinRespuesta)
+                    }
+                }
                 await descansar()
                 continue
             }
             fuera = 0
+            haLlegado = true
 
             sinEntender = leido.estructuraCambiada ? sinEntender + 1 : 0
             if sinEntender >= Self.pasosAlFinal { return terminar(.estructura) }

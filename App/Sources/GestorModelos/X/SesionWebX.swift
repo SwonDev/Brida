@@ -676,7 +676,9 @@ extension SesionWebX: PaginaMarcadoresX {
     var vaciada: Bool { enReposo || cerrando }
     var fallo: String? { errorCarga }
     var enOtraCosa: Bool {
-        ventanaApartada == nil && !enReposo && web.window?.isVisible == true && web.url?.path != Self.marcadoresX.path
+        guard ventanaApartada == nil, !enReposo, web.window?.isVisible == true else { return false }
+        let pagina = web.url.flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false) }
+        return !(pagina.map(ValidadorCapturaX.esPaginaDeMarcadores) ?? false)
     }
 
     func paso() async -> Data? {

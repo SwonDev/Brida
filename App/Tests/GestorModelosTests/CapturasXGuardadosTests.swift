@@ -117,6 +117,29 @@ struct CapturasXGuardadosTests {
         func pideEntrar() async -> Bool { false }
     }
 
+    @Test("El navegador: una fila de mandos y X de borde a borde", .enabled(if: Self.carpeta != nil), arguments: ["es", "en", "zh-Hans"])
+    func navegador(codigo: String) async throws {
+        let salida = URL(fileURLWithPath: try #require(Self.carpeta), isDirectory: true)
+        try FileManager.default.createDirectory(at: salida, withIntermediateDirectories: true)
+        let registro = RegistroIdiomaActivo()
+        registro.poner(try #require(SeleccionIdiomaApp(rawValue: codigo)))
+        try await RegistroIdiomaActivo.$compartido.withValue(registro) {
+            let (modelo, _, temporal) = try await Self.escena(conModelo: true)
+            defer { try? FileManager.default.removeItem(at: temporal) }
+            let quieto = ImportadorMarcadoresX(pagina: PaginaFija(), almacen: AlmacenColeccionesX(archivo: temporal.appendingPathComponent("n.json")),
+                                               defaults: DefaultsDePrueba.nuevo())
+            for (ancho, oscuro) in [(1100, true), (1100, false), (620, true)] as [(CGFloat, Bool)] {
+                try await CapturasInterfazTests.fotografiar(
+                    MarcoSeccion(titulo: "X") { EmptyView() } contenido: { VistaX(modelo: modelo, importador: quieto, modo: .navegador) }
+                        .environment(EstadoSecciones(defaults: DefaultsDePrueba.nuevo()))
+                        .environment(SuperposicionesBrida())
+                        .background(Estilo.fondo),
+                    ancho: ancho, alto: 620, oscuro: oscuro,
+                    en: salida.appending(path: "xn-\(codigo)-\(Int(ancho))-\(oscuro ? "oscuro" : "claro").png"))
+            }
+        }
+    }
+
     @Test("Traer los marcadores: la sección entera y cada situación", .enabled(if: Self.carpeta != nil), arguments: ["es", "en", "zh-Hans"])
     func marcadores(codigo: String) async throws {
         let salida = URL(fileURLWithPath: try #require(Self.carpeta), isDirectory: true)

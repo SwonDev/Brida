@@ -73,6 +73,17 @@ public enum ValidadorCapturaX {
 
     static let maximoPorPaso = 200
 
+    /// X los enseña en `/i/bookmarks` o, desde 2026, en «Historia» (`/i/history`), junto a «Me gusta» y otras pestañas
+    /// que no son marcadores. Una carpeta suelta tampoco vale: solo tiene una parte.
+    public static func esPaginaDeMarcadores(_ pagina: URLComponents) -> Bool {
+        let tramos = pagina.path.lowercased().split(separator: "/")
+        guard tramos.first == "i", tramos.count > 1, tramos.last?.allSatisfy(\.isNumber) == false else { return false }
+        if tramos[1] == "bookmarks" { return true }
+        let pestaña = (pagina.queryItems ?? []).compactMap { $0.value?.lowercased() }
+        return tramos[1] == "history" && (tramos.count == 2 || tramos[2] == "bookmarks")
+            && !pestaña.contains { ["likes", "articles", "videos"].contains($0) }
+    }
+
     /// Valida lo que devuelve `SelectoresX.llamadaPaso`, con las mismas reglas que una captura suelta.
     public static func validarPaso(_ datos: Data) -> PasoMarcadores? {
         let leido: Any
@@ -94,7 +105,7 @@ public enum ValidadorCapturaX {
                 CapturaX(raiz: $0, respuestas: [], paginaOrigen: "https://x.com", versionSelectores: String(version.prefix(32)))
             },
             ilegibles: leidas.count - publicaciones.count,
-            enMarcadores: pagina.path.lowercased().split(separator: "/").contains("bookmarks"),
+            enMarcadores: esPaginaDeMarcadores(pagina),
             alFinal: alFinal, cargando: cargando,
             estructuraCambiada: articulos > 0 && conPermalink == 0,
             cifras: Dictionary(entradas.prefix(maximoPorPaso).compactMap { entrada in

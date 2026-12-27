@@ -114,7 +114,7 @@ struct VistaX: View {
             }
         }
         .cabeceraBrida(subtitulo: TextosZona02d.t("x.subtitulo"),
-                       demostracion: esDemostracion)
+                       demostracion: esDemostracion, recogida: modo == .navegador)
         .task {
             await LecturaAlEntrar.leer(modelo) { await modelo.cargar() }
             if !esDemostracion, !ArgumentosCaptura.esCaptura { await descubridor.cargar() }
@@ -394,25 +394,15 @@ struct VistaX: View {
         )
     }
 
-    /// El visor WebKit necesita toda la altura: no va dentro del desplazamiento de la sección.
+    /// El visor WebKit ocupa la sección entera: ni título ni desplazamiento de la sección.
     private var navegador: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            selectorModo
-                .padding(.horizontal, Estilo.espacioMargen)
-                .padding(.bottom, Estilo.espacioGrupo)
-            ReglaBrida()
-            VistaXNavegador(sesion: sesion, modelo: modelo, importador: importador,
-                            alTraerMarcadores: traerMarcadores, alVerGuardados: { modo = .guardados },
-                            alVer: { id in
-                                modo = .guardados
-                                modelo.abrir(id)
-                            },
-                            alCerrarSesion: { confirmarCierre = true })
-                .padding(.horizontal, Estilo.espacioMargen)
-                .padding(.vertical, Estilo.espacioTarjeta)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        VistaXNavegador(sesion: sesion, modelo: modelo, importador: importador,
+                        alTraerMarcadores: traerMarcadores, alVerGuardados: { modo = .guardados },
+                        alVer: { id in
+                            modo = .guardados
+                            modelo.abrir(id)
+                        },
+                        alCerrarSesion: { confirmarCierre = true }) { selectorModo }
     }
 
     private var barraFiltros: some View {

@@ -109,7 +109,10 @@ struct XMarcadoresTests {
         let sinSesion = PaginaPrueba(despues: paso(pagina: "https://x.com/i/flow/login"))
         sinSesion.entrar = true
         #expect(await traer(sinSesion).estado == .terminado(.sinSesion))
-        #expect(await traer(PaginaPrueba(despues: paso(pagina: "https://x.com/home"))).estado == .terminado(.salio))
+        let fuera = paso(pagina: "https://x.com/home")
+        #expect(await traer(PaginaPrueba([paso(1...2)], despues: fuera)).estado == .terminado(.salio))
+        #expect(await traer(PaginaPrueba(despues: fuera), plazo: .zero).estado == .terminado(.sinRespuesta))
+        #expect(await traer(PaginaPrueba(despues: paso(pagina: "https://x.com/i/otra")), plazo: .zero).estado == .terminado(.estructura))
         #expect(await traer(PaginaPrueba(despues: paso(alFinal: true, articulos: 0, conPermalink: 0))).estado == .terminado(.vacia))
         #expect(await traer(PaginaPrueba(despues: paso(alFinal: true, conPermalink: 0))).estado == .terminado(.estructura))
         #expect(await traer(PaginaPrueba([paso(1...2)], despues: paso(cargando: true))).estado == .terminado(.interrumpida))
@@ -117,6 +120,27 @@ struct XMarcadoresTests {
         let rota = PaginaPrueba()
         rota.fallo = "sin conexión"
         #expect(await traer(rota).estado == .terminado(.fallo("sin conexión")))
+    }
+
+    @Test("Espera a que carguen los marcadores aunque la página de antes siga respondiendo, también en Historia")
+    func llegaTarde() async {
+        let historia = "https://x.com/i/history"
+        let pagina = PaginaPrueba(Array(repeating: paso(pagina: "https://x.com/home"), count: 20) + [paso(11...13, pagina: historia)],
+                                  despues: paso(pagina: historia, alFinal: true))
+        let importador = await traer(pagina)
+        #expect(importador.estado == .terminado(.completa))
+        #expect(importador.cuenta == .init(nuevas: 3))
+    }
+
+    @Test("Reconoce los marcadores donde X los enseña, y no «Me gusta» ni una carpeta suelta", arguments: [
+        ("https://x.com/i/bookmarks", true), ("https://x.com/i/bookmarks/all", true),
+        ("https://x.com/i/history", true), ("https://x.com/i/history/", true), ("https://x.com/i/history/bookmarks", true),
+        ("https://x.com/i/history/likes", false), ("https://x.com/i/history?tab=likes", false),
+        ("https://x.com/i/history/articles", false), ("https://x.com/i/bookmarks/1234567890", false),
+        ("https://x.com/home", false), ("https://x.com/bookmarks", false), ("https://x.com/i/flow/login", false),
+    ])
+    func paginaDeMarcadores(_ direccion: String, _ esperado: Bool) throws {
+        #expect(ValidadorCapturaX.esPaginaDeMarcadores(try #require(URLComponents(string: direccion))) == esperado)
     }
 
     @Test("Si X deja de mandar, se descansa y se sigue solo sin contar dos veces lo ya visto")
