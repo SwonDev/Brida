@@ -35,7 +35,7 @@ unicode-normalization = "0.1.26"
 # Lectura de los plist de launchd (XML o binario), como `plistlib`.
 plist = { version = "1.10.5", default-features = false }
 # Validación sintáctica de YAML 1.2 en Rust puro (para `mcode-config`, sin PyYAML ni bun).
-saphyr-parser = "0.4.1"
+saphyr-parser = "0.5.0"
 # Enteros grandes para verificar Ed25519 como `brida_mcp/firma.py` (mismas aceptaciones y rechazos).
 num-bigint = "0.5.1"
 
