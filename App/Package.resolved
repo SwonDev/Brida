@@ -1,13 +1,13 @@
 {
-  "originHash" : "520e74755c27c98f7d1feca1d42c898a7eb2c4e8aa5aaf01b3b0b11c922a6e64",
+  "originHash" : "7ed6da332c56b21da972a839f4f4a3b1d813918ffef64d8c71cfe3f7607aec76",
   "pins" : [
     {
       "identity" : "gltfkit2",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/warrenm/GLTFKit2.git",
       "state" : {
-        "revision" : "e69e354c4f31ea07b7816b8cbe2ddb28e897d073",
-        "version" : "0.5.15"
+        "revision" : "f9f318f481827a40e7d0d04286913a94af604ac6",
+        "version" : "0.5.18"
       }
     }
   ],

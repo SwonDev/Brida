@@ -32,7 +32,7 @@ let package = Package(
         .executable(name: "BridaBarra", targets: ["BridaBarra"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/warrenm/GLTFKit2.git", exact: "0.5.15"),
+        .package(url: "https://github.com/warrenm/GLTFKit2.git", exact: "0.5.18"),
         // Interpolación de fotogramas 2×/4×. Va dentro del repositorio, sin dependencias
         // remotas; origen, revisión y cambios en `Vendor/RifeMetal/PROCEDENCIA.md`.
         .package(path: "Vendor/RifeMetal"),
